@@ -1,0 +1,164 @@
+import 'package:flutter/material.dart';
+
+/// AppColors — semantic color tokens exposed via [ThemeExtension].
+///
+/// Dark-only design system. Base colors come from the Material ColorScheme
+/// (seeded by brand primary `#FF4B00`); semantic tokens below cover the
+/// fintech-specific needs: success/error/warning/info + brand accents.
+@immutable
+class AppColors extends ThemeExtension<AppColors> {
+  const AppColors({
+    required this.brand,
+    required this.brandContainer,
+    required this.brandOnContainer,
+    required this.accent,
+    required this.success,
+    required this.successContainer,
+    required this.error,
+    required this.errorContainer,
+    required this.warning,
+    required this.warningContainer,
+    required this.info,
+    required this.infoContainer,
+    required this.surfaceRaised,
+    required this.surfacePopup,
+    required this.border,
+    required this.scrim,
+  });
+
+  /// Brand orange — primary actions, active states, highlights.
+  final Color brand;
+
+  /// Tinted orange surface (chips, selected backgrounds).
+  final Color brandContainer;
+
+  /// Text/icons on [brandContainer].
+  final Color brandOnContainer;
+
+  /// Supporting orange for gradients / accents.
+  final Color accent;
+
+  /// Positive balances, success toasts.
+  final Color success;
+
+  final Color successContainer;
+
+  /// Negative balances, failure toasts, destructive actions.
+  final Color error;
+
+  final Color errorContainer;
+
+  /// Warnings.
+  final Color warning;
+
+  final Color warningContainer;
+
+  /// Informational toasts, links.
+  final Color info;
+
+  final Color infoContainer;
+
+  /// Elevated surface (app bars, cards).
+  final Color surfaceRaised;
+
+  /// Popups, dialogs, sheets.
+  final Color surfacePopup;
+
+  /// Dividers, input borders.
+  final Color border;
+
+  /// Modal scrim.
+  final Color scrim;
+
+  @override
+  AppColors copyWith({
+    Color? brand,
+    Color? brandContainer,
+    Color? brandOnContainer,
+    Color? accent,
+    Color? success,
+    Color? successContainer,
+    Color? error,
+    Color? errorContainer,
+    Color? warning,
+    Color? warningContainer,
+    Color? info,
+    Color? infoContainer,
+    Color? surfaceRaised,
+    Color? surfacePopup,
+    Color? border,
+    Color? scrim,
+  }) =>
+      AppColors(
+        brand: brand ?? this.brand,
+        brandContainer: brandContainer ?? this.brandContainer,
+        brandOnContainer: brandOnContainer ?? this.brandOnContainer,
+        accent: accent ?? this.accent,
+        success: success ?? this.success,
+        successContainer: successContainer ?? this.successContainer,
+        error: error ?? this.error,
+        errorContainer: errorContainer ?? this.errorContainer,
+        warning: warning ?? this.warning,
+        warningContainer: warningContainer ?? this.warningContainer,
+        info: info ?? this.info,
+        infoContainer: infoContainer ?? this.infoContainer,
+        surfaceRaised: surfaceRaised ?? this.surfaceRaised,
+        surfacePopup: surfacePopup ?? this.surfacePopup,
+        border: border ?? this.border,
+        scrim: scrim ?? this.scrim,
+      );
+
+  @override
+  AppColors lerp(AppColors? other, double t) {
+    if (other == null) return this;
+    return AppColors(
+      brand: Color.lerp(brand, other.brand, t)!,
+      brandContainer: Color.lerp(brandContainer, other.brandContainer, t)!,
+      brandOnContainer:
+          Color.lerp(brandOnContainer, other.brandOnContainer, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
+      success: Color.lerp(success, other.success, t)!,
+      successContainer: Color.lerp(successContainer, other.successContainer, t)!,
+      error: Color.lerp(error, other.error, t)!,
+      errorContainer: Color.lerp(errorContainer, other.errorContainer, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      warningContainer:
+          Color.lerp(warningContainer, other.warningContainer, t)!,
+      info: Color.lerp(info, other.info, t)!,
+      infoContainer: Color.lerp(infoContainer, other.infoContainer, t)!,
+      surfaceRaised: Color.lerp(surfaceRaised, other.surfaceRaised, t)!,
+      surfacePopup: Color.lerp(surfacePopup, other.surfacePopup, t)!,
+      border: Color.lerp(border, other.border, t)!,
+      scrim: Color.lerp(scrim, other.scrim, t)!,
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Static palette (brand tokens) — reference values from the design system.
+// ---------------------------------------------------------------------------
+abstract final class Brand {
+  static const Color primary = Color(0xFFFF4B00);
+  static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color primaryContainer = Color(0xFF3A1A05);
+  static const Color onPrimaryContainer = Color(0xFFFFD8C7);
+  static const Color secondary = Color(0xFFFF7A45);
+
+  static const Color background = Color(0xFF0D0D0D);
+  static const Color surface = Color(0xFF121212);
+  static const Color surfaceContainer = Color(0xFF1E1E1E);
+  static const Color surfaceContainerHigh = Color(0xFF2A2A2A);
+  static const Color onSurface = Color(0xFFF5F5F5);
+  static const Color onSurfaceVariant = Color(0xFFA8A8A8);
+  static const Color outline = Color(0xFF3A3A3A);
+
+  static const Color success = Color(0xFF34C77B);
+  static const Color error = Color(0xFFFF5252);
+  static const Color warning = Color(0xFFFFB74D);
+  static const Color info = Color(0xFF4FC3F7);
+}
+
+/// Convenience: read AppColors from any BuildContext.
+extension AppColorsX on BuildContext {
+  AppColors get colors => Theme.of(this).extension<AppColors>()!;
+}

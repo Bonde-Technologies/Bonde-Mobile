@@ -1,0 +1,138 @@
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
+
+import '../errors/api_failure.dart';
+import 'dio_provider.dart';
+
+/// Typed HTTP gateway for feature code.
+///
+/// Thin wrapper over `DioProvider.apiDio` that translates every
+/// [DioException] into an [ApiFailure]. The token-refresh interceptor already
+/// handles 401 bubbling; this mapping is purely about error typing.
+@LazySingleton()
+class ApiClient {
+  ApiClient(this._dioProvider);
+
+  final DioProvider _dioProvider;
+
+  Dio get _dio => _dioProvider.apiDio;
+
+  Future<Response<T>> get<T>(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) =>
+      _safe(
+        () => _dio.get<T>(
+          path,
+          queryParameters: queryParameters,
+          cancelToken: cancelToken,
+        ),
+      );
+
+  Future<Response<T>> post<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) =>
+      _safe(
+        () => _dio.post<T>(
+          path,
+          data: data,
+          queryParameters: queryParameters,
+          cancelToken: cancelToken,
+        ),
+      );
+
+  Future<Response<T>> patch<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) =>
+      _safe(
+        () => _dio.patch<T>(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+        cancelToken: cancelToken,
+      ),
+    );
+
+  Future<Response<T>> put<T>(
+    String path, {
+    Object? data,
+    CancelToken? cancelToken,
+  }) =>
+      _safe(
+        () => _dio.put<T>(path, data: data, cancelToken: cancelToken),
+      );
+
+  Future<Response<T>> delete<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) =>
+      _safe(
+        () => _dio.delete<T>(
+          path,
+          data: data,
+          queryParameters: queryParameters,
+          cancelToken: cancelToken,
+        ),
+      );
+
+  Future<Response<T>> _safe<T>(Future<Response<T>> Function() run) async {
+    try {
+      return await run();
+    } on DioException catch (e) {
+      throw _dioProvider.toApiFailure(e);
+    }
+  }
+}
+
+/// Maps a [DioException] into an [ApiFailure] with a server-preferred message.
+ApiFailure mapDioError(DioException err) {
+  final message = _serverMessage(err);
+  return ApiFailure(
+    kind: _classify(err),
+    statusCode: err.response?.statusCode,
+    message: message,
+    cause: err,
+  );
+}
+
+FailureKind _classify(DioException err) {
+  final type = err.type;
+  if (type == DioExceptionType.connectionError ||
+      type == DioExceptionType.connectionTimeout ||
+      type == DioExceptionType.sendTimeout ||
+      type == DioExceptionType.receiveTimeout) {
+    return FailureKind.network;
+  }
+  if (type == DioExceptionType.cancel) {
+    return FailureKind.cancelled;
+  }
+  final status = err.response?.statusCode;
+  if (status == 401) return FailureKind.unauthorized;
+  if (status != null && status >= 500) return FailureKind.server;
+  if (status == 422) return FailureKind.validation;
+  if (status != null && (status == 403 || status == 404 || status == 409)) {
+    return FailureKind.business;
+  }
+  return FailureKind.unknown;
+}
+
+String _serverMessage(DioException err) {
+  final data = err.response?.data;
+  if (data is Map<String, dynamic>) {
+    final raw = data['message'];
+    if (raw is String && raw.isNotEmpty) return raw;
+    if (raw is List && raw.isNotEmpty) {
+      return raw.whereType<String>().join(', ');
+    }
+  }
+  return _classify(err).defaultMessage;
+}

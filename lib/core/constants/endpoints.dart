@@ -1,0 +1,67 @@
+/// REST endpoints consumed by the mobile app. Relative to the configured
+/// base URL (e.g. `http://localhost:3001/api`).
+abstract final class Endpoints {
+  static const _base = '';
+
+  // Auth
+  static const authRegister = '$_base/auth/register';
+  static const authVerifyEmail = '$_base/auth/verify-email';
+  static const authResendVerificationOtp = '$_base/auth/resend-verification-otp';
+  static const authLogin = '$_base/auth/login';
+  static const authRefresh = '$_base/auth/refresh';
+  static const authForgotPassword = '$_base/auth/forgot-password';
+  static const authVerifyResetOtp = '$_base/auth/verify-reset-otp';
+  static const authResetPassword = '$_base/auth/reset-password';
+  static const authMe = '$_base/auth/me';
+
+  // Profile / OTP
+  static const profile = '$_base/profile';
+  static const otpSend = '$_base/otp/send';
+  static const otpVerify = '$_base/otp/verify';
+
+  // Notifications
+  static const notifications = '$_base/notifications';
+  static String notificationRead(String id) => '$_base/notifications/$id/read';
+  static const notificationsReadAll = '$_base/notifications/read-all';
+
+  // Wallet / account / funding
+  static const account = '$_base/account';
+  static const wallet = '$_base/wallet';
+  static const walletDepositAccount = '$_base/wallet/deposit-account';
+  static const walletWithdrawals = '$_base/wallet/withdrawals';
+
+  // Cards
+  static const cards = '$_base/cards';
+  static String card(String id) => '$_base/cards/$id';
+  static String cardPause(String id) => '$_base/cards/$id/pause';
+  static String cardResume(String id) => '$_base/cards/$id/resume';
+  static String cardLimit(String id) => '$_base/cards/$id/limit';
+  static String cardTransactions(String id) => '$_base/cards/$id/transactions';
+  static String cardHistory(String id) => '$_base/cards/$id/history';
+  static String cardMerchants(String id) => '$_base/cards/$id/merchants';
+  static String cardFund(String id) => '$_base/cards/$id/fund';
+  static String cardWithdraw(String id) => '$_base/cards/$id/withdraw';
+  static String cardCancel(String id) => '$_base/cards/$id/cancel';
+  static String cardSyncTransactions(String id) =>
+      '$_base/cards/$id/transactions/sync';
+
+  // Transactions / approvals / thresholds
+  static const transactions = '$_base/transactions';
+  static String transaction(String id) => '$_base/transactions/$id';
+  static const approvals = '$_base/approvals';
+  static const thresholds = '$_base/thresholds';
+
+  // Chats
+  static const chats = '$_base/chats';
+  static String chatMessages(String chatId) => '$_base/chats/$chatId/messages';
+
+  // Biometrics
+  static const biometricDevices = '$_base/biometric-devices';
+
+  // Audit
+  static const auditLogs = '$_base/audit-logs';
+
+  // Storage
+  static const storageUploadUrl = '$_base/storage/upload-url';
+  static const storageSignedUrl = '$_base/storage/signed-url';
+}

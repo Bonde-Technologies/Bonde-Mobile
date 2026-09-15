@@ -1,0 +1,63 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
+
+// **************************************************************************
+// InjectableConfigGenerator
+// **************************************************************************
+
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
+import 'package:get_it/get_it.dart' as _i174;
+import 'package:injectable/injectable.dart' as _i526;
+import 'package:logger/logger.dart' as _i974;
+
+import '../network/api_client.dart' as _i557;
+import '../network/dio_provider.dart' as _i651;
+import '../services/biometric_service.dart' as _i374;
+import '../services/connectivity_cubit.dart' as _i429;
+import '../services/connectivity_service.dart' as _i47;
+import '../services/logging_service.dart' as _i520;
+import '../services/socket_service.dart' as _i411;
+import '../services/ui_feedback_service.dart' as _i31;
+import '../storage/prefs_storage.dart' as _i223;
+import '../storage/storage_module.dart' as _i699;
+import '../storage/token_storage.dart' as _i973;
+
+// initializes the registration of main-scope dependencies inside of GetIt
+_i174.GetIt $initGetIt(
+  _i174.GetIt getIt, {
+  String? environment,
+  _i526.EnvironmentFilter? environmentFilter,
+}) {
+  final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
+  final storageModule = _$StorageModule();
+  gh.lazySingleton<_i47.ConnectivityService>(() => _i47.ConnectivityService());
+  gh.lazySingleton<_i31.UiFeedbackService>(() => _i31.UiFeedbackService());
+  gh.lazySingleton<_i558.FlutterSecureStorage>(
+    () => storageModule.secureStorage,
+  );
+  gh.lazySingleton<_i411.SocketService>(() => _i411.WebSocketService());
+  gh.factory<_i429.ConnectivityCubit>(
+    () => _i429.ConnectivityCubit(gh<_i47.ConnectivityService>()),
+  );
+  gh.lazySingleton<_i374.BiometricService>(
+    () => _i374.LocalAuthBiometricService(gh<_i558.FlutterSecureStorage>()),
+  );
+  gh.lazySingleton<_i973.TokenStorage>(
+    () => _i973.SecureTokenStorage(gh<_i558.FlutterSecureStorage>()),
+  );
+  gh.lazySingleton<_i223.PrefsStorage>(() => _i223.SharedPrefsStorage());
+  gh.lazySingleton<_i557.ApiClient>(
+    () => _i557.ApiClient(gh<_i651.DioProvider>()),
+  );
+  gh.lazySingleton<_i520.LoggingService>(
+    () => _i520.LoggingService(level: gh<_i974.Level>()),
+  );
+  return getIt;
+}
+
+class _$StorageModule extends _i699.StorageModule {}

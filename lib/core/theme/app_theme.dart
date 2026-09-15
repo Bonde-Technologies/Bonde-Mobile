@@ -1,0 +1,173 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import 'app_palette.dart';
+
+/// Central ThemeData factory. Bonde is **dark-only** this release.
+abstract final class BondeTheme {
+  static const ColorScheme _darkScheme = ColorScheme.dark(
+    primary: Brand.primary,
+    onPrimary: Brand.onPrimary,
+    primaryContainer: Brand.primaryContainer,
+    onPrimaryContainer: Brand.onPrimaryContainer,
+    secondary: Brand.secondary,
+    onSecondary: Color(0xFF3A0E00),
+    secondaryContainer: Color(0xFF2B1205),
+    onSecondaryContainer: Color(0xFFFFD8C7),
+    error: Brand.error,
+    onError: Color(0xFF330000),
+    errorContainer: Color(0xFF3D0707),
+    onErrorContainer: Color(0xFFFFCDD2),
+    surface: Brand.surface,
+    onSurface: Brand.onSurface,
+    onSurfaceVariant: Brand.onSurfaceVariant,
+    outline: Brand.outline,
+    outlineVariant: Color(0xFF262626),
+    surfaceContainerLowest: Color(0xFF0A0A0A),
+    surfaceContainerLow: Color(0xFF171717),
+    surfaceContainer: Color(0xFF1E1E1E),
+    surfaceContainerHigh: Color(0xFF2A2A2A),
+    surfaceContainerHighest: Color(0xFF333333),
+    inverseSurface: Brand.onSurface,
+    inversePrimary: Color(0xFFFFB38F),
+  );
+
+  static ThemeData dark() {
+    const scheme = _darkScheme;
+    const colors = AppColors(
+      brand: Brand.primary,
+      brandContainer: Brand.primaryContainer,
+      brandOnContainer: Brand.onPrimaryContainer,
+      accent: Brand.secondary,
+      success: Brand.success,
+      successContainer: Color(0xFF0E331F),
+      error: Brand.error,
+      errorContainer: Color(0xFF3D0707),
+      warning: Brand.warning,
+      warningContainer: Color(0xFF33240A),
+      info: Brand.info,
+      infoContainer: Color(0xFF0A2A38),
+      surfaceRaised: Brand.surfaceContainer,
+      surfacePopup: Brand.surfaceContainerHigh,
+      border: Brand.outline,
+      scrim: Color(0x8A000000),
+    );
+
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: Brand.background,
+    );
+
+    return base.copyWith(
+      extensions: <ThemeExtension<dynamic>>[colors],
+      textTheme: base.textTheme.apply(
+        bodyColor: Brand.onSurface,
+        displayColor: Brand.onSurface,
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Brand.background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: false,
+        foregroundColor: Brand.onSurface,
+      ),
+      cardTheme: CardThemeData(
+        color: Brand.surfaceContainer,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: Brand.primary,
+          foregroundColor: Brand.onPrimary,
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Brand.onSurface,
+          side: const BorderSide(color: Brand.outline),
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Brand.surfaceContainer,
+        hintStyle: const TextStyle(color: Brand.onSurfaceVariant),
+        prefixIconColor: Brand.onSurfaceVariant,
+        suffixIconColor: Brand.onSurfaceVariant,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Brand.outline),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Brand.outline),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Brand.primary, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Brand.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Brand.error, width: 1.5),
+        ),
+      ),
+      dividerTheme:
+          const DividerThemeData(color: Brand.outline, thickness: 0.5),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: Brand.surfaceContainerHigh,
+        contentTextStyle: const TextStyle(color: Brand.onSurface),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: Brand.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Brand.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+      ),
+      progressIndicatorTheme:
+          const ProgressIndicatorThemeData(color: Brand.primary),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Brand.primary;
+          }
+          return Brand.onSurfaceVariant;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Brand.primary.withValues(alpha: 0.4);
+          }
+          return Brand.outline;
+        }),
+      ),
+      splashFactory: InkSparkle.splashFactory,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
+    );
+  }
+}

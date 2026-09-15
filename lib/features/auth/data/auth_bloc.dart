@@ -1,0 +1,230 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/constants/endpoints.dart';
+import '../../../core/errors/api_failure.dart';
+import '../../../core/network/api_client.dart';
+import '../../../core/services/ui_feedback_service.dart';
+import '../../../core/widgets/bonde_snackbar.dart';
+import '../presentation/session_cubit.dart';
+
+part 'auth_event.dart';
+part 'auth_state.dart';
+
+/// Handles all authentication flows (login, register, verify, forgot-password).
+///
+/// On a successful login/register, delegates session persistence to
+/// [SessionCubit]. The bloc itself is request-scoped per flow.
+class AuthBloc extends Bloc<AuthEvent, AuthState> {
+  AuthBloc({
+    required this._api,
+    required this._session,
+    this._feedback,
+  }) : super(const AuthInitial()) {
+    on<AuthLoginRequested>(_onLogin);
+    on<AuthRegisterRequested>(_onRegister);
+    on<AuthVerifyEmailRequested>(_onVerifyEmail);
+    on<AuthResendVerificationOtp>(_onResendOtp);
+    on<AuthForgotPasswordRequested>(_onForgotPassword);
+    on<AuthVerifyResetOtpRequested>(_onVerifyResetOtp);
+    on<AuthResetPasswordRequested>(_onResetPassword);
+    on<AuthLogoutRequested>(_onLogout);
+    on<AuthReset>((_, emit) => emit(const AuthInitial()));
+  }
+
+  final ApiClient _api;
+  final SessionCubit _session;
+  final UiFeedbackService? _feedback;
+
+  // ---- login ----
+
+  Future<void> _onLogin(
+    AuthLoginRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      final response = await _api.post<dynamic>(
+        Endpoints.authLogin,
+        data: <String, dynamic>{
+          'email': event.email,
+          'password': event.password,
+        },
+      );
+      final data = (response.data as Map<String, dynamic>?) ?? {};
+      final accessToken = (data['accessToken'] ?? data['access_token'] ?? data['token']) as String?;
+      final refreshToken = (data['refreshToken'] ?? data['refresh_token']) as String?;
+      final expiresIn = (data['expiresIn'] as num?)?.toInt() ?? 900;
+      final expiry = DateTime.now().add(Duration(seconds: expiresIn));
+
+      if (accessToken == null) {
+        emit(const AuthFailure('Login failed. Please try again.'));
+        return;
+      }
+
+      await _session.onAuthSuccess(
+        accessToken: accessToken,
+        refreshToken: refreshToken ?? '',
+        expiry: expiry,
+      );
+      emit(const AuthSuccess());
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  // ---- register ----
+
+  Future<void> _onRegister(
+    AuthRegisterRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      final response = await _api.post<dynamic>(
+        Endpoints.authRegister,
+        data: <String, dynamic>{
+          'email': event.email,
+          'password': event.password,
+          'fullName': event.fullName,
+        },
+      );
+      final data = (response.data as Map<String, dynamic>?) ?? {};
+      final registrationToken = data['registrationToken'] as String?;
+      _feedback?.showToast(
+        'Verification OTP sent to your email',
+        type: FeedbackType.info,
+      );
+      emit(AuthNeedsVerification(
+        email: event.email,
+        registrationToken: registrationToken,
+      ));
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  // ---- verify email ----
+
+  Future<void> _onVerifyEmail(
+    AuthVerifyEmailRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      await _api.post<dynamic>(
+        Endpoints.authVerifyEmail,
+        data: <String, dynamic>{
+          'token': event.token,
+          'code': event.otp,
+        },
+      );
+      _feedback?.showToast('Email verified', type: FeedbackType.success);
+      emit(const AuthSuccess());
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  // ---- resend verification OTP ----
+
+  Future<void> _onResendOtp(
+    AuthResendVerificationOtp event,
+    Emitter<AuthState> emit,
+  ) async {
+    try {
+      await _api.post<dynamic>(
+        Endpoints.authResendVerificationOtp,
+        data: <String, dynamic>{'email': event.email},
+      );
+      _feedback?.showToast('OTP resent', type: FeedbackType.info);
+    } on Exception catch (_) {}
+  }
+
+  // ---- forgot password ----
+
+  Future<void> _onForgotPassword(
+    AuthForgotPasswordRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      await _api.post<dynamic>(
+        Endpoints.authForgotPassword,
+        data: <String, dynamic>{'email': event.email},
+      );
+      _feedback?.showToast('Reset OTP sent', type: FeedbackType.info);
+      emit(AuthNeedsVerification(
+        email: event.email,
+        isResetFlow: true,
+      ));
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  // ---- verify reset OTP ----
+
+  Future<void> _onVerifyResetOtp(
+    AuthVerifyResetOtpRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      final response = await _api.post<dynamic>(
+        Endpoints.authVerifyResetOtp,
+        data: <String, dynamic>{
+          'email': event.email,
+          'code': event.otp,
+        },
+      );
+      final resetToken = (response.data as Map<String, dynamic>?)?['resetToken'] as String?;
+      emit(AuthResetTokenReady(
+        email: event.email,
+        resetToken: resetToken ?? '',
+      ));
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  // ---- reset password ----
+
+  Future<void> _onResetPassword(
+    AuthResetPasswordRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      await _api.patch<dynamic>(
+        Endpoints.authResetPassword,
+        data: <String, dynamic>{
+          'token': event.token,
+          'newPassword': event.newPassword,
+        },
+      );
+      _feedback?.showToast(
+        'Password reset. Please sign in.',
+        type: FeedbackType.success,
+      );
+      emit(const AuthSuccess());
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  // ---- logout ----
+
+  Future<void> _onLogout(
+    AuthLogoutRequested _,
+    Emitter<AuthState> emit,
+  ) async {
+    await _session.logout();
+    emit(const AuthLoggedOut());
+  }
+}
