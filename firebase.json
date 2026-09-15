@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"bonde-notif","appId":"1:322285598703:android:74f88e5300962cf02b681a","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"bonde-notif","configurations":{"android":"1:322285598703:android:74f88e5300962cf02b681a","ios":"1:322285598703:ios:528a06271862f60f2b681a"}}}}}}
