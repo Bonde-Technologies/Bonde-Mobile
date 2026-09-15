@@ -15,6 +15,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:logger/logger.dart' as _i974;
 
+import '../bloc/bonde_bloc_observer.dart' as _i539;
 import '../network/api_client.dart' as _i557;
 import '../network/dio_provider.dart' as _i651;
 import '../services/biometric_service.dart' as _i374;
@@ -23,9 +24,11 @@ import '../services/connectivity_service.dart' as _i47;
 import '../services/logging_service.dart' as _i520;
 import '../services/socket_service.dart' as _i411;
 import '../services/ui_feedback_service.dart' as _i31;
+import '../storage/offline_cache.dart' as _i153;
 import '../storage/prefs_storage.dart' as _i223;
 import '../storage/storage_module.dart' as _i699;
 import '../storage/token_storage.dart' as _i973;
+import '../theme/theme_cubit.dart' as _i611;
 
 // initializes the registration of main-scope dependencies inside of GetIt
 _i174.GetIt $initGetIt(
@@ -35,6 +38,7 @@ _i174.GetIt $initGetIt(
 }) {
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final storageModule = _$StorageModule();
+  gh.factory<_i611.ThemeCubit>(() => _i611.ThemeCubit());
   gh.lazySingleton<_i47.ConnectivityService>(() => _i47.ConnectivityService());
   gh.lazySingleton<_i31.UiFeedbackService>(() => _i31.UiFeedbackService());
   gh.lazySingleton<_i558.FlutterSecureStorage>(
@@ -44,6 +48,7 @@ _i174.GetIt $initGetIt(
   gh.factory<_i429.ConnectivityCubit>(
     () => _i429.ConnectivityCubit(gh<_i47.ConnectivityService>()),
   );
+  gh.lazySingleton<_i153.OfflineCache>(() => _i153.HiveOfflineCache());
   gh.lazySingleton<_i374.BiometricService>(
     () => _i374.LocalAuthBiometricService(gh<_i558.FlutterSecureStorage>()),
   );
@@ -56,6 +61,9 @@ _i174.GetIt $initGetIt(
   );
   gh.lazySingleton<_i520.LoggingService>(
     () => _i520.LoggingService(level: gh<_i974.Level>()),
+  );
+  gh.factory<_i539.BondeBlocObserver>(
+    () => _i539.BondeBlocObserver(gh<_i520.LoggingService>()),
   );
   return getIt;
 }

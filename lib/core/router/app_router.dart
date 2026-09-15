@@ -7,6 +7,7 @@ import '../../../features/auth/presentation/session_cubit.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
 import '../widgets/loading_view.dart';
+import 'app_routes.dart';
 import 'session_refresh_adapter.dart';
 
 /// Creates the application [GoRouter].
@@ -18,28 +19,26 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 
   return GoRouter(
     navigatorKey: AppGlobals.navigatorKey,
-    initialLocation: '/',
+    initialLocation: AppRoutes.splash,
     refreshListenable: adapter,
     routes: _routes,
     redirect: (context, state) {
       final sessionState = sessionCubit.state;
-      final isAuthRoute = state.matchedLocation.startsWith('/login') ||
-          state.matchedLocation.startsWith('/register') ||
-          state.matchedLocation.startsWith('/forgot-password') ||
-          state.matchedLocation.startsWith('/reset-password');
+      final location = state.matchedLocation;
+      final isAuthRoute = AppRoutes.isAuthRoute(location);
 
       switch (sessionState) {
         case SessionUnknown():
-          return state.matchedLocation == '/' ? null : '/';
+          return location == AppRoutes.splash ? null : AppRoutes.splash;
         case SessionLoggedOut():
-          return isAuthRoute ? null : '/login';
+          return isAuthRoute ? null : AppRoutes.login;
         case SessionAuthenticated():
-          if (state.matchedLocation == '/' || state.matchedLocation == '/onboarding') {
-            return '/app/home';
+          if (location == AppRoutes.splash || location == AppRoutes.onboarding) {
+            return AppRoutes.home;
           }
           return null;
         case SessionExpired():
-          return isAuthRoute ? null : '/login';
+          return isAuthRoute ? null : AppRoutes.login;
       }
     },
     errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),
@@ -47,38 +46,38 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 }
 
 final List<RouteBase> _routes = [
-  GoRoute(path: '/', builder: (_, _) => const _SplashScreen()),
-  GoRoute(path: '/login', builder: (_, _) => const _LoginScreen()),
-  GoRoute(path: '/register', builder: (_, _) => const _RegisterScreen()),
-  GoRoute(path: '/verify-email', builder: (_, _) => const _VerifyEmailScreen()),
-  GoRoute(path: '/forgot-password', builder: (_, _) => const _ForgotPasswordScreen()),
-  GoRoute(path: '/reset-password', builder: (_, _) => const _ResetPasswordScreen()),
-  GoRoute(path: '/onboarding', builder: (_, _) => const _OnboardingScreen()),
+  GoRoute(path: AppRoutes.splash, builder: (_, _) => const _SplashScreen()),
+  GoRoute(path: AppRoutes.login, builder: (_, _) => const _LoginScreen()),
+  GoRoute(path: AppRoutes.register, builder: (_, _) => const _RegisterScreen()),
+  GoRoute(path: AppRoutes.verifyEmail, builder: (_, _) => const _VerifyEmailScreen()),
+  GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const _ForgotPasswordScreen()),
+  GoRoute(path: AppRoutes.resetPassword, builder: (_, _) => const _ResetPasswordScreen()),
+  GoRoute(path: AppRoutes.onboarding, builder: (_, _) => const _OnboardingScreen()),
   StatefulShellRoute.indexedStack(
     builder: (_, _, navigationShell) => _AppShell(navigationShell: navigationShell),
     branches: [
       StatefulShellBranch(routes: [
-        GoRoute(path: '/app/home', builder: (_, _) => const _HomeScreen()),
+        GoRoute(path: AppRoutes.home, builder: (_, _) => const _HomeScreen()),
       ]),
       StatefulShellBranch(routes: [
-        GoRoute(path: '/app/wallet', builder: (_, _) => const _WalletScreen()),
+        GoRoute(path: AppRoutes.wallet, builder: (_, _) => const _WalletScreen()),
       ]),
       StatefulShellBranch(routes: [
-        GoRoute(path: '/app/transactions', builder: (_, _) => const _TransactionsScreen()),
+        GoRoute(path: AppRoutes.transactions, builder: (_, _) => const _TransactionsScreen()),
       ]),
       StatefulShellBranch(routes: [
-        GoRoute(path: '/app/cards', builder: (_, _) => const _CardsScreen()),
+        GoRoute(path: AppRoutes.cards, builder: (_, _) => const _CardsScreen()),
       ]),
       StatefulShellBranch(routes: [
-        GoRoute(path: '/app/profile', builder: (_, _) => const _ProfileScreen()),
+        GoRoute(path: AppRoutes.profile, builder: (_, _) => const _ProfileScreen()),
       ]),
     ],
   ),
-  GoRoute(path: '/app/chat/:chatId', builder: (_, _) => const _ChatDetailScreen()),
-  GoRoute(path: '/app/cards/:id', builder: (_, _) => const _CardDetailScreen()),
-  GoRoute(path: '/app/transactions/:id', builder: (_, _) => const _TransactionDetailScreen()),
-  GoRoute(path: '/app/notifications', builder: (_, _) => const _NotificationsScreen()),
-  GoRoute(path: '/app/settings', builder: (_, _) => const _SettingsScreen()),
+  GoRoute(path: AppRoutes.chatDetail, builder: (_, _) => const _ChatDetailScreen()),
+  GoRoute(path: AppRoutes.cardDetail, builder: (_, _) => const _CardDetailScreen()),
+  GoRoute(path: AppRoutes.transactionDetail, builder: (_, _) => const _TransactionDetailScreen()),
+  GoRoute(path: AppRoutes.notifications, builder: (_, _) => const _NotificationsScreen()),
+  GoRoute(path: AppRoutes.settings, builder: (_, _) => const _SettingsScreen()),
 ];
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,47 @@
+/// Central route constants used by GoRouter and `context.go()`/`push()`.
+abstract final class AppRoutes {
+  // Auth / entry
+  static const splash = '/';
+  static const login = '/login';
+  static const register = '/register';
+  static const verifyEmail = '/verify-email';
+  static const forgotPassword = '/forgot-password';
+  static const resetPassword = '/reset-password';
+  static const onboarding = '/onboarding';
+
+  // Authenticated shell
+  static const appShell = '/app';
+  static const home = '$appShell/home';
+  static const wallet = '$appShell/wallet';
+  static const transactions = '$appShell/transactions';
+  static const cards = '$appShell/cards';
+  static const profile = '$appShell/profile';
+
+  // Details / secondary
+  static const chatDetail = '$appShell/chat/:chatId';
+  static const cardDetail = '$appShell/cards/:id';
+  static const transactionDetail = '$appShell/transactions/:id';
+  static const notifications = '$appShell/notifications';
+  static const settings = '$appShell/settings';
+
+  /// Routes reachable without a session.
+  static const authRoutes = <String>[
+    login,
+    register,
+    verifyEmail,
+    forgotPassword,
+    resetPassword,
+  ];
+
+  static bool isAuthRoute(String location) =>
+      authRoutes.any((r) => location == r || location.startsWith('$r/'));
+}
+
+/// Helper builders for parameterized detail routes.
+extension AppRouteArgs on String {
+  /// `/app/cards/:id` + id → `/app/cards/123`
+  String withArg(String arg) => replaceFirst(':id', arg);
+
+  /// `/app/chat/:chatId` + id → `/app/chat/123`
+  String withChatArg(String chatId) => replaceFirst(':chatId', chatId);
+}
