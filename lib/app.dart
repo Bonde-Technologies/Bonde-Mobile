@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,7 +7,10 @@ import 'package:go_router/go_router.dart';
 
 import 'core/config/app_globals.dart';
 import 'core/di/di.dart';
+import 'core/models/session_state.dart';
 import 'core/network/api_client.dart';
+import 'core/notifications/push_message_listener.dart';
+import 'core/notifications/push_session_sync.dart';
 import 'core/router/app_router.dart';
 import 'core/services/connectivity_cubit.dart';
 import 'core/storage/token_storage.dart';
@@ -17,7 +22,8 @@ import 'features/auth/presentation/session_cubit.dart';
 ///
 /// Provides [SessionCubit], [ConnectivityCubit] and [ThemeCubit] at the top of
 /// the tree and delegates routing to [GoRouter]. The router reads session
-/// state via `BlocProvider.of<SessionCubit>`.
+/// state via `BlocProvider.of<SessionCubit>`. Push token registration tracks
+/// the session lifecycle; foreground pushes surface as banners.
 class BondeApp extends StatelessWidget {
   const BondeApp({super.key});
 
@@ -31,31 +37,50 @@ class BondeApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
         BlocProvider<SessionCubit>.value(value: sessionCubit),
-        BlocProvider<ConnectivityCubit>(
-          create: (_) => getIt<ConnectivityCubit>(),
-        ),
+        BlocProvider<ConnectivityCubit>(create: (_) => getIt<ConnectivityCubit>()),
         BlocProvider<ThemeCubit>(create: (_) => getIt<ThemeCubit>()),
       ],
-      child: Builder(
-        builder: (context) {
-          final router = createRouter(sessionCubit);
-          return ScreenUtilInit(
-            designSize: const Size(390, 844),
-            minTextAdapt: true,
-            splitScreenMode: true,
-            builder: (context, child) => BlocBuilder<ThemeCubit, ThemeMode>(
-              builder: (context, themeMode) => MaterialApp.router(
-                title: 'Bonde',
-                scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-                debugShowCheckedModeBanner: false,
-                theme: BondeTheme.dark(),
-                darkTheme: BondeTheme.dark(),
-                themeMode: themeMode,
-                routerConfig: router,
-              ),
-            ),
-          );
+      child: BlocListener<SessionCubit, SessionState>(
+        listenWhen: (prev, curr) => prev.runtimeType != curr.runtimeType,
+        listener: (context, state) {
+          final sync = getIt<PushSessionSync>();
+          switch (state) {
+            case SessionAuthenticated():
+              unawaited(sync.start());
+            case SessionLoggedOut():
+            case SessionExpired():
+              unawaited(sync.stop());
+            default:
+              break;
+          }
         },
+        child: Builder(
+          builder: (context) {
+            final router = createRouter(sessionCubit);
+            return ScreenUtilInit(
+              designSize: const Size(390, 844),
+              minTextAdapt: true,
+              splitScreenMode: true,
+              builder: (context, child) => BlocBuilder<ThemeCubit, ThemeMode>(
+                builder: (context, themeMode) => MaterialApp.router(
+                  title: 'Bonde',
+                  scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+                  debugShowCheckedModeBanner: false,
+                  theme: BondeTheme.dark(),
+                  darkTheme: BondeTheme.dark(),
+                  themeMode: themeMode,
+                  routerConfig: router,
+                  builder: (context, child) => Stack(
+                    children: [
+                      ?child,
+                      const PushMessageListener(),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
       ),
     );
   }

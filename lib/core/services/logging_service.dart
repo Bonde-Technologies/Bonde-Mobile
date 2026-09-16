@@ -3,19 +3,18 @@ import 'package:logger/logger.dart';
 
 /// Central logging facade.
 ///
-/// Wraps `logger` with a single configuration point (level chosen from the
-/// build flavor). Crash reporting (Firebase Crashlytics) hooks in here during
-/// Phase 12.
+/// Wraps `logger` with a single configuration point. Crash reporting (Firebase
+/// Crashlytics) hooks in during Phase 12 via error handlers in `main()`.
 @LazySingleton()
 class LoggingService {
-  LoggingService({Level level = Level.debug}) : _logger = Logger(
+  LoggingService() : _logger = Logger(
           printer: PrettyPrinter(
             methodCount: 1,
             errorMethodCount: 6,
             lineLength: 100,
             colors: false,
           ),
-          level: level,
+          level: Level.debug,
         );
 
   final Logger _logger;

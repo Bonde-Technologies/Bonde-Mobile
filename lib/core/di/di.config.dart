@@ -13,11 +13,15 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:logger/logger.dart' as _i974;
 
+import '../../features/notifications/data/notifications_repository.dart'
+    as _i50;
+import '../../features/notifications/notification_cubit.dart' as _i175;
 import '../bloc/bonde_bloc_observer.dart' as _i539;
 import '../network/api_client.dart' as _i557;
 import '../network/dio_provider.dart' as _i651;
+import '../notifications/push_service.dart' as _i593;
+import '../notifications/push_session_sync.dart' as _i1050;
 import '../services/biometric_service.dart' as _i374;
 import '../services/connectivity_cubit.dart' as _i429;
 import '../services/connectivity_service.dart' as _i47;
@@ -40,11 +44,15 @@ _i174.GetIt $initGetIt(
   final storageModule = _$StorageModule();
   gh.factory<_i611.ThemeCubit>(() => _i611.ThemeCubit());
   gh.lazySingleton<_i47.ConnectivityService>(() => _i47.ConnectivityService());
+  gh.lazySingleton<_i520.LoggingService>(() => _i520.LoggingService());
   gh.lazySingleton<_i31.UiFeedbackService>(() => _i31.UiFeedbackService());
   gh.lazySingleton<_i558.FlutterSecureStorage>(
     () => storageModule.secureStorage,
   );
   gh.lazySingleton<_i411.SocketService>(() => _i411.WebSocketService());
+  gh.factory<_i539.BondeBlocObserver>(
+    () => _i539.BondeBlocObserver(gh<_i520.LoggingService>()),
+  );
   gh.factory<_i429.ConnectivityCubit>(
     () => _i429.ConnectivityCubit(gh<_i47.ConnectivityService>()),
   );
@@ -55,15 +63,28 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i973.TokenStorage>(
     () => _i973.SecureTokenStorage(gh<_i558.FlutterSecureStorage>()),
   );
+  gh.lazySingleton<_i593.PushService>(
+    () => _i593.FirebasePushService(gh<_i520.LoggingService>()),
+  );
   gh.lazySingleton<_i223.PrefsStorage>(() => _i223.SharedPrefsStorage());
   gh.lazySingleton<_i557.ApiClient>(
     () => _i557.ApiClient(gh<_i651.DioProvider>()),
   );
-  gh.lazySingleton<_i520.LoggingService>(
-    () => _i520.LoggingService(level: gh<_i974.Level>()),
+  gh.lazySingleton<_i50.NotificationsRepository>(
+    () => _i50.NotificationsRepository(gh<_i557.ApiClient>()),
   );
-  gh.factory<_i539.BondeBlocObserver>(
-    () => _i539.BondeBlocObserver(gh<_i520.LoggingService>()),
+  gh.lazySingleton<_i1050.PushSessionSync>(
+    () => _i1050.PushSessionSync(
+      gh<_i593.PushService>(),
+      gh<_i50.NotificationsRepository>(),
+      gh<_i520.LoggingService>(),
+    ),
+  );
+  gh.lazySingleton<_i175.NotificationCubit>(
+    () => _i175.NotificationCubit(
+      gh<_i50.NotificationsRepository>(),
+      gh<_i520.LoggingService>(),
+    ),
   );
   return getIt;
 }

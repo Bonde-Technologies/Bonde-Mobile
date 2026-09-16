@@ -1,0 +1,204 @@
+import 'dart:async';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:injectable/injectable.dart';
+
+import '../services/logging_service.dart';
+import 'notification_models.dart';
+
+/// FCM push abstraction.
+///
+/// Owns token lifecycle, permission, foreground presentation via
+/// `flutter_local_notifications`, and deep-link extraction. Feature code
+/// depends on this interface so tests can swap a fake.
+abstract interface class PushService {
+  Future<bool> requestPermission();
+
+  Future<String?> getToken();
+
+  Stream<String> get onTokenRefresh;
+
+  /// Messages received while the app is foregrounded (banner + local notif).
+  Stream<NotificationMessage> get onForegroundMessage;
+
+  /// Push taps that should route the user somewhere (background/terminated).
+  Stream<NotificationDeepLink> get onNotificationOpened;
+
+  Future<void> initialize();
+
+  Future<void> showLocalNotification(NotificationMessage message);
+
+  Future<void> dispose();
+}
+
+/// [PushService] backed by Firebase Cloud Messaging.
+@LazySingleton(as: PushService)
+class FirebasePushService implements PushService {
+  FirebasePushService(this._log);
+
+  final LoggingService _log;
+
+  static const String _channelId = 'bonde_notifications';
+  static const String _icon = 'ic_stat_bonde';
+
+  final FlutterLocalNotificationsPlugin _local =
+      FlutterLocalNotificationsPlugin();
+  final _foreground = StreamController<NotificationMessage>.broadcast();
+  final _opened = StreamController<NotificationDeepLink>.broadcast();
+  int _localId = 1000;
+  bool _initialized = false;
+
+  @override
+  Future<void> initialize() async {
+    if (_initialized) return;
+    _initialized = true;
+
+    const channel = AndroidNotificationChannel(
+      _channelId,
+      'Notifications',
+      description: 'Bonde account activity, transactions and alerts',
+      importance: Importance.max,
+    );
+
+    await _local.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings(_icon),
+      ),
+    );
+
+    final android = _local
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+    await android?.createNotificationChannel(channel);
+
+    // iOS presentation while foregrounded.
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      try {
+        await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+      } catch (error, stackTrace) {
+        _log.warning('setForegroundNotificationPresentationOptions failed', error, stackTrace);
+      }
+    }
+
+    FirebaseMessaging.onMessage.listen(_onForegroundMessage);
+
+    FirebaseMessaging.onMessageOpenedApp.listen(
+      (message) => _emitDeepLink(message),
+    );
+
+    final initial = await FirebaseMessaging.instance.getInitialMessage();
+    if (initial != null) {
+      _emitDeepLink(initial);
+    }
+  }
+
+  void _onForegroundMessage(RemoteMessage message) {
+    final safe = _toNotificationMessage(message);
+    _foreground.add(safe);
+    unawaited(showLocalNotification(safe));
+  }
+
+  void _emitDeepLink(RemoteMessage message) {
+    final data = _stringData(message.data);
+    final entityType = data['entityType'];
+    if (entityType == null) return;
+    _opened.add(
+      NotificationDeepLink(entityType: entityType, entityId: data['entityId'] ?? ''),
+    );
+    _log.debug('push opened: $entityType ${data['entityId']}');
+  }
+
+  NotificationMessage _toNotificationMessage(RemoteMessage message) =>
+      NotificationMessage(
+        title: message.notification?.title,
+        body: message.notification?.body,
+        data: _stringData(message.data),
+      );
+
+  static Map<String, String> _stringData(Map<String, dynamic> data) => data.map(
+        (key, value) => MapEntry(key, value.toString()),
+      );
+
+  @override
+  Future<bool> requestPermission() async {
+    if (kIsWeb) return false;
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        final android = _local.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+        return (await android?.requestNotificationsPermission()) ?? false;
+      case TargetPlatform.iOS:
+        final ios = _local.resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin>();
+        return (await ios?.requestPermissions(alert: true, badge: true, sound: true)) ??
+            false;
+      default:
+        return false;
+    }
+  }
+
+  @override
+  Future<String?> getToken() async {
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      _log.debug('FCM token: ${token?.substring(0, token.length > 8 ? 8 : token.length)}…');
+      return token;
+    } catch (error, stackTrace) {
+      _log.warning('getToken failed', error, stackTrace);
+      return null;
+    }
+  }
+
+  @override
+  Stream<String> get onTokenRefresh {
+    try {
+      return FirebaseMessaging.instance.onTokenRefresh;
+    } catch (error, stackTrace) {
+      _log.warning('onTokenRefresh unavailable', error, stackTrace);
+      return const Stream<String>.empty();
+    }
+  }
+
+  @override
+  Stream<NotificationMessage> get onForegroundMessage => _foreground.stream;
+
+  @override
+  Stream<NotificationDeepLink> get onNotificationOpened => _opened.stream;
+
+  @override
+  Future<void> showLocalNotification(NotificationMessage message) async {
+    final title = message.title;
+    final body = message.body;
+    if ((title == null || title.isEmpty) && (body == null || body.isEmpty)) {
+      return;
+    }
+    await _local.show(
+      id: _localId++,
+      title: title ?? 'Bonde',
+      body: body ?? '',
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          'Notifications',
+          channelDescription: 'Bonde account activity, transactions and alerts',
+          icon: _icon,
+          importance: Importance.max,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+    );
+  }
+
+  @override
+  Future<void> dispose() async {
+    await _foreground.close();
+    await _opened.close();
+  }
+}
