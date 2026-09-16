@@ -13,9 +13,6 @@ jobs:
   analyze:
     name: Analyze & Test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Bonde-Mobile
     steps:
       - uses: actions/checkout@v4
 
@@ -44,14 +41,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage
-          path: Bonde-Mobile/coverage
+          path: coverage
 
   build-apk:
     name: Build APK (dev flavor)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Bonde-Mobile
+        working-directory: .
     steps:
       - uses: actions/checkout@v4
 
@@ -71,4 +68,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bonde-dev-apk
-          path: Bonde-Mobile/build/app/outputs/flutter-apk/*.apk
+          path: build/app/outputs/flutter-apk/*.apk
