@@ -44,14 +44,20 @@ app.*.map.json
 .env.*
 
 # Local generated config (flutterfire)
-lib/firebase_options.dart
+# NOTE: firebase_options.dart contains ONLY non-secret identifiers (project id,
+# app ids, Firebase *API* keys which are shipped inside the compiled app and are
+# not secrets). It is committed so CI can build deterministically without
+# flutterfire credentials. google-services.json / GoogleService-Info.plist stay
+# gitignored (they duplicate this info and are not required for the modern
+# FlutterFireOptions-based build).
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
+!lib/firebase_options.dart
 
 # Codegen
 *.di.config.dart
-*.freezed.dart
-*.g.dart
+!**/*.freezed.dart
+!**/*.g.dart
 
 # Android Studio will place build artifacts here
 /android/app/debug
