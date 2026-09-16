@@ -61,6 +61,9 @@ jobs:
       - name: Dart pub get
         run: flutter pub get
 
+      - name: Generate codegen (build_runner)
+        run: dart run build_runner build --delete-conflicting-outputs
+
       - name: Build debug APK
         run: flutter build apk --debug --flavor dev --dart-define=APP_ENV=dev
 
