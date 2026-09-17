@@ -178,6 +178,13 @@ abstract final class Brand {
 
   /// Leading/trailing icons inside input fields.
   static const Color fieldIcon = Color(0xFFCCCCCC);
+
+  // --- Destructive action tokens --------------------------------------------
+  /// Translucent red fill for destructive/tinted buttons.
+  static const Color rejectFill = Color(0x1FBC1111);
+
+  /// Subtle red border for destructive buttons.
+  static const Color rejectBorder = Color(0x66BC1111);
 }
 
 /// Convenience: read AppColors from any BuildContext.
