@@ -84,7 +84,9 @@ abstract final class BondeTheme {
           backgroundColor: Brand.primary,
           foregroundColor: Brand.onPrimary,
           minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
         ),
       ),
@@ -93,40 +95,50 @@ abstract final class BondeTheme {
           foregroundColor: Brand.onSurface,
           side: const BorderSide(color: Brand.outline),
           minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Brand.surfaceContainer,
-        hintStyle: const TextStyle(color: Brand.onSurfaceVariant),
-        prefixIconColor: Brand.onSurfaceVariant,
-        suffixIconColor: Brand.onSurfaceVariant,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        fillColor: Brand.fieldFill,
+        hintStyle: const TextStyle(color: Brand.fieldHint, fontSize: 16),
+        prefixIconColor: Brand.fieldIcon,
+        suffixIconColor: Brand.fieldIcon,
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 34,
+          minHeight: 40,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Brand.outline),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Brand.fieldBorder, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Brand.outline),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Brand.fieldBorder, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Brand.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Brand.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Brand.error, width: 1.5),
         ),
       ),
-      dividerTheme:
-          const DividerThemeData(color: Brand.outline, thickness: 0.5),
+      dividerTheme: const DividerThemeData(
+        color: Brand.outline,
+        thickness: 0.5,
+      ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: Brand.surfaceContainerHigh,
@@ -145,8 +157,9 @@ abstract final class BondeTheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
       ),
-      progressIndicatorTheme:
-          const ProgressIndicatorThemeData(color: Brand.primary),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: Brand.primary,
+      ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {

@@ -88,25 +88,24 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? surfacePopup,
     Color? border,
     Color? scrim,
-  }) =>
-      AppColors(
-        brand: brand ?? this.brand,
-        brandContainer: brandContainer ?? this.brandContainer,
-        brandOnContainer: brandOnContainer ?? this.brandOnContainer,
-        accent: accent ?? this.accent,
-        success: success ?? this.success,
-        successContainer: successContainer ?? this.successContainer,
-        error: error ?? this.error,
-        errorContainer: errorContainer ?? this.errorContainer,
-        warning: warning ?? this.warning,
-        warningContainer: warningContainer ?? this.warningContainer,
-        info: info ?? this.info,
-        infoContainer: infoContainer ?? this.infoContainer,
-        surfaceRaised: surfaceRaised ?? this.surfaceRaised,
-        surfacePopup: surfacePopup ?? this.surfacePopup,
-        border: border ?? this.border,
-        scrim: scrim ?? this.scrim,
-      );
+  }) => AppColors(
+    brand: brand ?? this.brand,
+    brandContainer: brandContainer ?? this.brandContainer,
+    brandOnContainer: brandOnContainer ?? this.brandOnContainer,
+    accent: accent ?? this.accent,
+    success: success ?? this.success,
+    successContainer: successContainer ?? this.successContainer,
+    error: error ?? this.error,
+    errorContainer: errorContainer ?? this.errorContainer,
+    warning: warning ?? this.warning,
+    warningContainer: warningContainer ?? this.warningContainer,
+    info: info ?? this.info,
+    infoContainer: infoContainer ?? this.infoContainer,
+    surfaceRaised: surfaceRaised ?? this.surfaceRaised,
+    surfacePopup: surfacePopup ?? this.surfacePopup,
+    border: border ?? this.border,
+    scrim: scrim ?? this.scrim,
+  );
 
   @override
   AppColors lerp(AppColors? other, double t) {
@@ -114,16 +113,26 @@ class AppColors extends ThemeExtension<AppColors> {
     return AppColors(
       brand: Color.lerp(brand, other.brand, t)!,
       brandContainer: Color.lerp(brandContainer, other.brandContainer, t)!,
-      brandOnContainer:
-          Color.lerp(brandOnContainer, other.brandOnContainer, t)!,
+      brandOnContainer: Color.lerp(
+        brandOnContainer,
+        other.brandOnContainer,
+        t,
+      )!,
       accent: Color.lerp(accent, other.accent, t)!,
       success: Color.lerp(success, other.success, t)!,
-      successContainer: Color.lerp(successContainer, other.successContainer, t)!,
+      successContainer: Color.lerp(
+        successContainer,
+        other.successContainer,
+        t,
+      )!,
       error: Color.lerp(error, other.error, t)!,
       errorContainer: Color.lerp(errorContainer, other.errorContainer, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
-      warningContainer:
-          Color.lerp(warningContainer, other.warningContainer, t)!,
+      warningContainer: Color.lerp(
+        warningContainer,
+        other.warningContainer,
+        t,
+      )!,
       info: Color.lerp(info, other.info, t)!,
       infoContainer: Color.lerp(infoContainer, other.infoContainer, t)!,
       surfaceRaised: Color.lerp(surfaceRaised, other.surfaceRaised, t)!,
@@ -156,6 +165,19 @@ abstract final class Brand {
   static const Color error = Color(0xFFFF5252);
   static const Color warning = Color(0xFFFFB74D);
   static const Color info = Color(0xFF4FC3F7);
+
+  // --- Input field tokens ---------------------------------------------------
+  /// Translucent white fill for input fields/containers.
+  static const Color fieldFill = Color(0x0EFFFFFF);
+
+  /// Subtle border around input fields/containers.
+  static const Color fieldBorder = Color(0x12FFFFFF);
+
+  /// Placeholder text inside input fields.
+  static const Color fieldHint = Color(0xFFB0B0B0);
+
+  /// Leading/trailing icons inside input fields.
+  static const Color fieldIcon = Color(0xFFCCCCCC);
 }
 
 /// Convenience: read AppColors from any BuildContext.
