@@ -1,0 +1,57 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Minimal 1x1 transparent PNG so `Image.asset` can decode in tests.
+const List<int> transparentPng = <int>[
+  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, //
+  0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, //
+  0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, //
+  0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, //
+  0x89, 0x00, 0x00, 0x00, 0x0A, 0x49, 0x44, 0x41, //
+  0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00, //
+  0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, //
+  0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, //
+  0x42, 0x60, 0x82,
+];
+
+/// PNG assets resolved by the default [mockImageAssets] manifest.
+const List<String> defaultImageAssets = <String>[
+  'assets/icons/app_icon.png',
+  'assets/icons/navbar/home.png',
+  'assets/icons/navbar/wallet.png',
+  'assets/icons/navbar/card.png',
+  'assets/icons/navbar/transaction.png',
+  'assets/icons/navbar/logomark.png',
+];
+
+/// Mocks the `flutter/assets` channel so `Image.asset` calls resolve: a real
+/// [AssetManifest] response for `AssetManifest.bin` and a 1x1 transparent
+/// PNG for every other key.
+void mockImageAssets(WidgetTester tester, {List<String>? assets}) {
+  final resolved = assets ?? defaultImageAssets;
+  final ByteData manifest = const StandardMessageCodec().encodeMessage(
+    <String, Object>{
+      for (final String asset in resolved)
+        asset: <Object?>[
+          <String, Object?>{'asset': asset, 'dpr': null},
+        ],
+    },
+  )!;
+
+  tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+    'flutter/assets',
+    (message) async {
+      if (message == null) return null;
+      final String key = utf8.decode(
+        message.buffer.asUint8List(
+          message.offsetInBytes,
+          message.lengthInBytes,
+        ),
+      );
+      if (key == 'AssetManifest.bin') return manifest;
+      return ByteData.sublistView(Uint8List.fromList(transparentPng));
+    },
+  );
+}

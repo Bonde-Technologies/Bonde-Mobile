@@ -6,6 +6,7 @@ import 'package:injectable/injectable.dart';
 
 import '../config/app_globals.dart';
 import '../theme/app_palette.dart';
+import '../widgets/bonde_loading_indicator.dart';
 import '../widgets/bonde_snackbar.dart';
 
 /// Single entry point for app feedback: toasts, snackbars, dialogs, sheets
@@ -14,10 +15,7 @@ import '../widgets/bonde_snackbar.dart';
 @lazySingleton
 class UiFeedbackService {
   /// Lightweight transient toast (fires regardless of context).
-  void showToast(
-    String message, {
-    FeedbackType type = FeedbackType.info,
-  }) {
+  void showToast(String message, {FeedbackType type = FeedbackType.info}) {
     Fluttertoast.showToast(
       msg: message,
       toastLength: Toast.LENGTH_SHORT,
@@ -108,9 +106,7 @@ class UiFeedbackService {
     final navigator = AppGlobals.navigatorKey.currentState;
     if (navigator == null || _loadingEntry != null) return;
 
-    _loadingEntry = OverlayEntry(
-      builder: (_) => const _LoadingMask(),
-    );
+    _loadingEntry = OverlayEntry(builder: (_) => const _LoadingMask());
     navigator.overlay?.insert(_loadingEntry!);
   }
 
@@ -125,11 +121,9 @@ class _LoadingMask extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Positioned.fill(
-      child: ColoredBox(
-        color: Colors.black.withValues(alpha: 0.35),
-        child: const Center(
-          child: CircularProgressIndicator(),
-        ),
-      ),
-    );
+    child: ColoredBox(
+      color: Colors.black.withValues(alpha: 0.35),
+      child: const Center(child: BondeLoadingIndicator(size: 56)),
+    ),
+  );
 }

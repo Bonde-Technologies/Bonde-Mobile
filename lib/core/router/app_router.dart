@@ -8,6 +8,7 @@ import '../config/app_globals.dart';
 import '../models/session_state.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/bonde_scaffold.dart';
+import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
 import 'app_routes.dart';
 import 'session_refresh_adapter.dart';
@@ -241,8 +242,12 @@ class _ErrorScreen extends StatelessWidget {
   const _ErrorScreen({required this.route});
   final String route;
   @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Text('Page not found: $route')));
+  Widget build(BuildContext context) => Scaffold(
+    body: ErrorView(
+      message: 'Page not found: $route',
+      onRetry: () => context.go(AppRoutes.home),
+    ),
+  );
 }
 
 class _AppShell extends StatelessWidget {
