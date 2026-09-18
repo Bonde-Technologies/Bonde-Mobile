@@ -185,6 +185,10 @@ abstract final class Brand {
 
   /// Subtle red border for destructive buttons.
   static const Color rejectBorder = Color(0x66BC1111);
+
+  // --- Filter / selection tokens ---------------------------------------------
+  /// Fill for unselected filter pills.
+  static const Color pillInactive = Color(0xFF232225);
 }
 
 /// Convenience: read AppColors from any BuildContext.
