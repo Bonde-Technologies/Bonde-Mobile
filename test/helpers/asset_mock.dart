@@ -24,6 +24,7 @@ const List<String> defaultImageAssets = <String>[
   'assets/icons/navbar/card.png',
   'assets/icons/navbar/transaction.png',
   'assets/icons/navbar/logomark.png',
+  'assets/logo/logo.png',
 ];
 
 /// Mocks the `flutter/assets` channel so `Image.asset` calls resolve: a real

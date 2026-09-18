@@ -9,7 +9,6 @@ import '../models/session_state.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/bonde_scaffold.dart';
 import '../widgets/error_view.dart';
-import '../widgets/loading_view.dart';
 import 'app_routes.dart';
 import 'session_refresh_adapter.dart';
 
@@ -137,7 +136,7 @@ class _SplashScreen extends StatelessWidget {
   const _SplashScreen();
   @override
   Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: LoadingView()));
+      Scaffold(body: Center(child: Image.asset('assets/logo/logo.png')));
 }
 
 class _LoginScreen extends StatelessWidget {

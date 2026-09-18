@@ -100,6 +100,7 @@ flutter:
     - assets/icons/
     - assets/icons/navbar/
     - assets/images/transaction/
+    - assets/logo/
 
   fonts:
     - family: Geist
@@ -142,6 +143,6 @@ flutter_launcher_icons:
 # Native splash screen generation (`dart run flutter_native_splash:create`)
 flutter_native_splash:
   color: "#181614"
-  image: assets/splash/splash_logo.png
+  image: assets/logo/logo.png
   android: true
   ios: true
