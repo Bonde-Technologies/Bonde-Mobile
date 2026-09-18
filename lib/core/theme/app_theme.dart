@@ -63,6 +63,7 @@ abstract final class BondeTheme {
     return base.copyWith(
       extensions: <ThemeExtension<dynamic>>[colors],
       textTheme: base.textTheme.apply(
+        fontFamily: 'Geist',
         bodyColor: Brand.onSurface,
         displayColor: Brand.onSurface,
       ),
