@@ -229,6 +229,23 @@ abstract final class Brand {
 
   /// Border of the wheel selection frame (15% white).
   static const Color timeFrameBorder = Color(0x26FFFFFF);
+
+  // --- Virtual card tokens ------------------------------------------------------
+  /// Indigo virtual card fill.
+  static const Color cardIndigo = Color(0xFF6155F5);
+
+  /// Green virtual card fill.
+  static const Color cardGreen = Color(0xFF34C759);
+
+  /// Tan virtual card fill.
+  static const Color cardTan = Color(0xFFAC7F5E);
+
+  /// Randomized card fill pool used when a color isn't supplied.
+  static const List<Color> virtualCardColors = <Color>[
+    cardIndigo,
+    cardGreen,
+    cardTan,
+  ];
 }
 
 /// Convenience: read AppColors from any BuildContext.

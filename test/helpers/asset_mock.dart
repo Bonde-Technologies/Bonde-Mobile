@@ -26,6 +26,7 @@ const List<String> defaultImageAssets = <String>[
   'assets/icons/navbar/logomark.png',
   'assets/icons/chat/mic.png',
   'assets/icons/chat/send.png',
+  'assets/images/card/card_pattern.png',
   'assets/logo/logo.png',
 ];
 
