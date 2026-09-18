@@ -222,6 +222,13 @@ abstract final class Brand {
 
   /// Fill of the selected day cell.
   static const Color calendarSelected = Color(0xFF421E0F);
+
+  // --- Time picker tokens ------------------------------------------------------
+  /// Muted fill of the Cancel button.
+  static const Color timeCancelFill = Color(0xFF242428);
+
+  /// Border of the wheel selection frame (15% white).
+  static const Color timeFrameBorder = Color(0x26FFFFFF);
 }
 
 /// Convenience: read AppColors from any BuildContext.
