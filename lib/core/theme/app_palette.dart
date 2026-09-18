@@ -189,6 +189,16 @@ abstract final class Brand {
   // --- Filter / selection tokens ---------------------------------------------
   /// Fill for unselected filter pills.
   static const Color pillInactive = Color(0xFF232225);
+
+  // --- Chat input tokens ------------------------------------------------------
+  /// Pill background of the chat input box.
+  static const Color chatInputFill = Color(0xFF212024);
+
+  /// Circular action button fill inside the chat input (e.g. add/plus).
+  static const Color chatActionFill = Color(0xFF2D2C31);
+
+  /// Placeholder text inside the chat input.
+  static const Color chatHint = Color(0xFF9E9E9E);
 }
 
 /// Convenience: read AppColors from any BuildContext.
