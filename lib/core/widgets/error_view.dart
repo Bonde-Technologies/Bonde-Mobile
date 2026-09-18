@@ -59,20 +59,17 @@ class _InlineError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: <Widget>[
-            const Icon(Icons.error_outline_rounded, color: Brand.error),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(message, style: Theme.of(context).textTheme.bodyMedium),
-            ),
-            if (onRetry != null)
-              TextButton(
-                onPressed: onRetry,
-                child: const Text('Retry'),
-              ),
-          ],
+    padding: const EdgeInsets.all(16),
+    child: Row(
+      children: <Widget>[
+        const Icon(Icons.error_outline_rounded, color: Brand.error),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(message, style: Theme.of(context).textTheme.bodyMedium),
         ),
-      );
+        if (onRetry != null)
+          TextButton(onPressed: onRetry, child: const Text('Retry')),
+      ],
+    ),
+  );
 }

@@ -7,12 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Widget wrap(Widget child) => MaterialApp(
-        theme: BondeTheme.dark(),
-        home: Scaffold(body: Center(child: child)),
-      );
+    theme: BondeTheme.dark(),
+    home: Scaffold(body: Center(child: child)),
+  );
 
-  testWidgets('BondeButton renders label and spinner when loading',
-      (tester) async {
+  testWidgets('BondeButton renders label and spinner when loading', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(
         BondeButton.primary(
@@ -29,12 +30,7 @@ void main() {
 
   testWidgets('BondeButton blocks taps while loading', (tester) async {
     await tester.pumpWidget(
-      wrap(
-        BondeButton.primary(
-          onPressed: () {},
-          label: 'Next',
-        ),
-      ),
+      wrap(BondeButton.primary(onPressed: () {}, label: 'Next')),
     );
 
     expect(find.text('Next'), findsOneWidget);
@@ -57,8 +53,9 @@ void main() {
     expect(find.text('Required'), findsOneWidget);
   });
 
-  testWidgets('BondeTextField obscures passwords and toggles visibility',
-      (tester) async {
+  testWidgets('BondeTextField obscures passwords and toggles visibility', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(
         BondeTextField(

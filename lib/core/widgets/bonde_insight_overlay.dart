@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_palette.dart';
+import 'bonde_chat_input_box.dart';
+import 'bonde_insight_header.dart';
+import 'bonde_talk_card.dart';
+import 'dashed_border_painter.dart';
+
+/// Stacked Bonde insight overlay: a dashed, primary-bordered insight card with
+/// the 'Talk to Bonde' card pulled up to overlap its bottom edge by
+/// [overlapOffset].
+///
+/// The talk card embeds the reusable [BondeChatInputBox], so this widget is
+/// self-contained: supply the copy and the input callbacks.
+class BondeInsightOverlay extends StatelessWidget {
+  const BondeInsightOverlay({
+    super.key,
+    required this.insightTitle,
+    required this.insightBody,
+    required this.talkTitle,
+    required this.talkSubtitle,
+    this.inputHint = 'Ask Bonde anything...',
+    this.overlapOffset = -54,
+    this.onSendPressed,
+    this.onAddPressed,
+    this.onMicPressed,
+  });
+
+  final String insightTitle;
+  final String insightBody;
+  final String talkTitle;
+  final String talkSubtitle;
+  final String inputHint;
+
+  /// Vertical offset that pulls the talk card up to overlap the insight card.
+  final double overlapOffset;
+
+  final ValueChanged<String>? onSendPressed;
+  final VoidCallback? onAddPressed;
+  final VoidCallback? onMicPressed;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      DashedBorder(
+        color: Brand.primary,
+        strokeWidth: 2.0,
+        dashWidth: 6,
+        dashSpace: 4,
+        borderRadius: 24,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 28.0),
+          decoration: BoxDecoration(
+            color: Brand.insightFill,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: BondeInsightHeader(title: insightTitle, body: insightBody),
+        ),
+      ),
+      Transform.translate(
+        offset: Offset(0, overlapOffset),
+        child: BondeTalkCard(
+          title: talkTitle,
+          subtitle: talkSubtitle,
+          inputBox: BondeChatInputBox(
+            hintText: inputHint,
+            onSendPressed: onSendPressed,
+            onAddPressed: onAddPressed,
+            onMicPressed: onMicPressed,
+          ),
+        ),
+      ),
+    ],
+  );
+}

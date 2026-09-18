@@ -38,18 +38,27 @@ class EmptyState extends StatelessWidget {
               child: Icon(icon, size: 40, color: Brand.onSurfaceVariant),
             ),
             const SizedBox(height: 20),
-            Text(title, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
             if (subtitle != null) ...<Widget>[
               const SizedBox(height: 8),
               Text(
                 subtitle!,
-                style: theme.textTheme.bodyMedium?.copyWith(color: Brand.onSurfaceVariant),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Brand.onSurfaceVariant,
+                ),
                 textAlign: TextAlign.center,
               ),
             ],
             if (actionLabel != null && onAction != null) ...<Widget>[
               const SizedBox(height: 20),
-              FilledButton.tonal(onPressed: onAction, child: Text(actionLabel!)),
+              FilledButton.tonal(
+                onPressed: onAction,
+                child: Text(actionLabel!),
+              ),
             ],
           ],
         ),

@@ -37,7 +37,11 @@ class BondeSnackBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: iconColor.withValues(alpha: 0.4)),
         boxShadow: const <BoxShadow>[
-          BoxShadow(color: Colors.black38, blurRadius: 12, offset: Offset(0, 4)),
+          BoxShadow(
+            color: Colors.black38,
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
         ],
       ),
       child: Row(
@@ -45,17 +49,11 @@ class BondeSnackBar extends StatelessWidget {
           Icon(icon, color: iconColor, size: 20),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              message,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            child: Text(message, style: Theme.of(context).textTheme.bodyMedium),
           ),
           if (actionLabel != null && onAction != null) ...<Widget>[
             const SizedBox(width: 8),
-            TextButton(
-              onPressed: onAction,
-              child: Text(actionLabel!),
-            ),
+            TextButton(onPressed: onAction, child: Text(actionLabel!)),
           ],
         ],
       ),

@@ -199,6 +199,16 @@ abstract final class Brand {
 
   /// Placeholder text inside the chat input.
   static const Color chatHint = Color(0xFF9E9E9E);
+
+  // --- Insight / talk overlay tokens ------------------------------------------
+  /// Fill of the insight callout card.
+  static const Color insightFill = Color(0xFF1B120E);
+
+  /// Fill of the 'Talk to Bonde' card.
+  static const Color talkCardFill = Color(0xFF1E1E22);
+
+  /// Body text inside the insight card.
+  static const Color insightBodyText = Color(0xFFD0D0D0);
 }
 
 /// Convenience: read AppColors from any BuildContext.
