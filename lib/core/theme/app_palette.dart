@@ -240,11 +240,19 @@ abstract final class Brand {
   /// Tan virtual card fill.
   static const Color cardTan = Color(0xFFAC7F5E);
 
+  /// Red virtual card fill.
+  static const Color cardRed = Color(0xFFFF383C);
+
+  /// Cyan virtual card fill.
+  static const Color cardCyan = Color(0xFF00C3D0);
+
   /// Randomized card fill pool used when a color isn't supplied.
   static const List<Color> virtualCardColors = <Color>[
     cardIndigo,
     cardGreen,
     cardTan,
+    cardRed,
+    cardCyan,
   ];
 }
 
