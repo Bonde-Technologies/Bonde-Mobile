@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../features/auth/presentation/session_cubit.dart';
+import '../../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
@@ -26,7 +27,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 
   return GoRouter(
     navigatorKey: AppGlobals.navigatorKey,
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.splash,
     refreshListenable: adapter,
     routes: _routes,
     redirect: (context, state) {
@@ -55,7 +56,12 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 }
 
 final List<RouteBase> _routes = [
-  GoRoute(path: AppRoutes.splash, builder: (_, _) => const _SplashScreen()),
+  GoRoute(
+    path: AppRoutes.splash,
+    builder: (context, _) => SplashScreen(
+      onFinished: () => context.go(AppRoutes.home),
+    ),
+  ),
   GoRoute(path: AppRoutes.login, builder: (_, _) => const _LoginScreen()),
   GoRoute(path: AppRoutes.register, builder: (_, _) => const _RegisterScreen()),
   GoRoute(
@@ -131,13 +137,6 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _SplashScreen extends StatelessWidget {
-  const _SplashScreen();
-  @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Image.asset('assets/logo/logo.png')));
-}
 
 class _LoginScreen extends StatelessWidget {
   const _LoginScreen();

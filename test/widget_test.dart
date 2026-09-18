@@ -47,6 +47,11 @@ void main() {
     await tester.pumpWidget(const BondeApp());
     await tester.pump();
 
+    // Splash plays first, then auto-advances into the authenticated shell.
+    expect(find.text('AI-POWERED WALLET'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
     expect(find.byType(BondeApp), findsOneWidget);
     expect(find.text('Home'), findsWidgets);
   });
