@@ -209,6 +209,19 @@ abstract final class Brand {
 
   /// Body text inside the insight card.
   static const Color insightBodyText = Color(0xFFD0D0D0);
+
+  // --- Calendar picker tokens --------------------------------------------------
+  /// Dialog surface of the calendar picker.
+  static const Color calendarSurface = Color(0xFF161618);
+
+  /// Base cell fill for days, months and years.
+  static const Color calendarCell = Color(0xFF222226);
+
+  /// Muted cell fill (weekday headers, Cancel button).
+  static const Color calendarCellMuted = Color(0xFF26262B);
+
+  /// Fill of the selected day cell.
+  static const Color calendarSelected = Color(0xFF421E0F);
 }
 
 /// Convenience: read AppColors from any BuildContext.
