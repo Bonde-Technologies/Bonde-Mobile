@@ -214,12 +214,9 @@ void main() {
     tester,
   ) async {
     final harness = await pumpSignUp(tester);
-    await tester.enterText(find.byType(TextField).at(0), '');
+    await tester.enterText(find.byType(TextField).at(0), ' ');
     await tester.enterText(find.byType(TextField).at(1), 'not-an-email');
     await tester.enterText(find.byType(TextField).at(2), 'short');
-    await tester.tap(find.byType(Checkbox));
-
-    await tester.tap(find.widgetWithText(BondeButton, 'Sign Up'));
     await tester.pump();
 
     expect(find.text('Name is required'), findsOneWidget);
@@ -236,8 +233,6 @@ void main() {
     await tester.enterText(find.byType(TextField).at(0), 'Amina Sule');
     await tester.enterText(find.byType(TextField).at(1), 'amina@bonde.app');
     await tester.enterText(find.byType(TextField).at(2), 'hunter2.secure');
-
-    await tester.tap(find.widgetWithText(BondeButton, 'Sign Up'));
     await tester.pump();
 
     expect(find.text('Please accept the terms to continue'), findsOneWidget);

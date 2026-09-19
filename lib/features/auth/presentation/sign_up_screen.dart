@@ -43,11 +43,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   bool _isAgreed = false;
   bool _submitting = false;
-  bool _showTermsError = false;
 
-  String? _nameError;
-  String? _emailError;
-  String? _passwordError;
+  bool _nameTouched = false;
+  bool _emailTouched = false;
+  bool _passwordTouched = false;
+  bool _termsTouched = false;
+
+  bool get _nameValid => _nameController.text.trim().isNotEmpty;
+  bool get _emailValid =>
+      Validators.email(_emailController.text.trim()) == null;
+  bool get _passwordValid => Validators.password(_passwordController.text) == null;
+  bool get _fieldsValid => _nameValid && _emailValid && _passwordValid;
+  bool get _canSubmit => _fieldsValid && _isAgreed;
+
+  String? get _nameError => _nameTouched
+      ? Validators.required(_nameController.text.trim(), 'Name')
+      : null;
+  String? get _emailError =>
+      _emailTouched ? Validators.email(_emailController.text.trim()) : null;
+  String? get _passwordError =>
+      _passwordTouched ? Validators.password(_passwordController.text) : null;
+  bool get _termsError =>
+      !_isAgreed && (_termsTouched || _fieldsValid);
 
   @override
   void initState() {
@@ -72,24 +89,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   void _submit() {
-    final name = _nameController.text.trim();
-    final email = _emailController.text.trim();
-    final password = _passwordController.text;
-
-    setState(() {
-      _nameError = Validators.required(name, 'Name');
-      _emailError = Validators.email(email);
-      _passwordError = Validators.password(password);
-      _showTermsError = !_isAgreed;
-    });
-
-    final hasFieldErrors =
-        _nameError != null || _emailError != null || _passwordError != null;
-    if (hasFieldErrors || !_isAgreed) return;
-
+    if (!_canSubmit) return;
     setState(() => _submitting = true);
     _bloc.add(
-      AuthRegisterRequested(email: email, password: password, fullName: name),
+      AuthRegisterRequested(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+        fullName: _nameController.text.trim(),
+      ),
     );
   }
 
@@ -122,7 +129,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: context.dsH(48)),
+            SizedBox(height: context.dsH(64)),
             // Brand logo
             Center(
               child: Image.asset(
@@ -132,19 +139,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             SizedBox(height: context.dsH(36)),
             // Title & subtitle
-            Text(
-              'Sign Up',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                fontSize: context.dsSp(32),
+            Center(
+              child: Text(
+                'Sign Up',
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  fontSize: context.dsSp(32),
+                ),
               ),
             ),
             SizedBox(height: context.dsH(8)),
-            Text(
-              "Let's Create your account",
-              style: TextStyle(
-                color: Colors.white60,
-                fontSize: context.dsSp(15),
+            Center(
+              child: Text(
+                "Let's Create your account",
+                style: TextStyle(
+                  color: Colors.white60,
+                  fontSize: context.dsSp(15),
+                ),
               ),
             ),
             SizedBox(height: context.dsH(36)),
@@ -155,11 +166,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               errorText: _nameError,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.name],
-              onChanged: (_) {
-                if (_nameError != null) {
-                  setState(() => _nameError = null);
-                }
-              },
+              onChanged: (_) => setState(() => _nameTouched = true),
             ),
             SizedBox(height: context.dsH(16)),
             // Email
@@ -169,11 +176,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               errorText: _emailError,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
-              onChanged: (_) {
-                if (_emailError != null) {
-                  setState(() => _emailError = null);
-                }
-              },
+              onChanged: (_) => setState(() => _emailTouched = true),
             ),
             SizedBox(height: context.dsH(16)),
             // Password
@@ -183,11 +186,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               errorText: _passwordError,
               onSubmitted: (_) => _submit(),
               autofillHints: const [AutofillHints.newPassword],
-              onChanged: (_) {
-                if (_passwordError != null) {
-                  setState(() => _passwordError = null);
-                }
-              },
+              onChanged: (_) => setState(() => _passwordTouched = true),
             ),
             SizedBox(height: context.dsH(20)),
             // Terms & privacy
@@ -202,7 +201,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     activeColor: Brand.primary,
                     checkColor: Colors.white,
                     side: BorderSide(
-                      color: _showTermsError ? Brand.error : Brand.primary,
+                      color: _termsError ? Brand.error : Brand.primary,
                       width: 1.5,
                     ),
                     shape: RoundedRectangleBorder(
@@ -211,7 +210,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     onChanged: (value) {
                       setState(() {
                         _isAgreed = value ?? false;
-                        _showTermsError = false;
+                        _termsTouched = true;
                       });
                     },
                   ),
@@ -248,7 +247,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
               ],
             ),
-            if (_showTermsError)
+            if (_termsError)
               Padding(
                 padding: EdgeInsets.only(top: context.dsH(6), left: context.dsW(36)),
                 child: Text(
@@ -258,7 +257,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
             SizedBox(height: context.dsH(28)),
             BondeButton.primary(
-              onPressed: _submitting ? null : _submit,
+              onPressed: (_submitting || !_canSubmit) ? null : _submit,
               label: 'Sign Up',
               isLoading: _submitting,
             ),
