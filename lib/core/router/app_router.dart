@@ -7,6 +7,7 @@ import '../../features/auth/presentation/forgot_password_otp_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/session_cubit.dart';
+import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
@@ -83,8 +84,10 @@ final List<RouteBase> _routes = [
     ),
   ),
   GoRoute(
-    path: AppRoutes.resetPassword,
-    builder: (_, _) => const _ResetPasswordScreen(),
+    path: '${AppRoutes.resetPassword}/:resetToken',
+    builder: (_, state) => SetNewPasswordScreen(
+      resetToken: Uri.decodeComponent(state.pathParameters['resetToken']!),
+    ),
   ),
   GoRoute(
     path: AppRoutes.onboarding,
@@ -153,13 +156,6 @@ class _VerifyEmailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const _Placeholder(title: 'Verify Email');
-}
-
-class _ResetPasswordScreen extends StatelessWidget {
-  const _ResetPasswordScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Reset Password');
 }
 
 class _OnboardingScreen extends StatelessWidget {

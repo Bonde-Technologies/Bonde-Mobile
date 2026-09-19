@@ -143,7 +143,7 @@ class _Harness {
           ),
         ),
         GoRoute(
-          path: AppRoutes.resetPassword,
+          path: '${AppRoutes.resetPassword}/:resetToken',
           builder: (_, _) =>
               const Scaffold(body: Center(child: Text('Reset Password'))),
         ),

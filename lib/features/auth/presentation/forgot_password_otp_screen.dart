@@ -23,10 +23,10 @@ import 'session_cubit.dart';
 /// [AuthVerifyResetOtpRequested] through [AuthBloc].
 ///
 /// On success the bloc emits [AuthResetTokenReady] and the user is routed to
-/// `/reset-password`. While the countdown runs, "Resend code" is disabled; once
-/// it reaches zero, tapping it re-sends a fresh code (via
-/// [AuthForgotPasswordRequested], which the backend treats as the reset resend)
-/// and restarts the countdown.
+/// `/reset-password/:resetToken` with the one-time ticket. While the countdown
+/// runs, "Resend code" is disabled; once it reaches zero, tapping it re-sends
+/// a fresh code (via [AuthForgotPasswordRequested], which the backend treats
+/// as the reset resend) and restarts the countdown.
 class ForgotPasswordOtpScreen extends StatefulWidget {
   const ForgotPasswordOtpScreen({super.key, required this.email, this.bloc});
 
@@ -229,7 +229,16 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
         case AuthResetTokenReady():
           if (!mounted) return;
           setState(() => _submitting = false);
-          context.go(AppRoutes.resetPassword);
+          if (state.resetToken.isEmpty) {
+            getIt<UiFeedbackService>().showSnackBar(
+              'Could not verify the code. Please try again.',
+              type: FeedbackType.error,
+            );
+            return;
+          }
+          context.go(
+            '${AppRoutes.resetPassword}/${Uri.encodeComponent(state.resetToken)}',
+          );
         default:
           break;
       }
