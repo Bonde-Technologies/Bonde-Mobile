@@ -160,8 +160,9 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
             disabledBorder: InputBorder.none,
             contentPadding: EdgeInsets.zero,
           ),
-          textInputAction:
-              index == 3 ? TextInputAction.done : TextInputAction.next,
+          textInputAction: index == 3
+              ? TextInputAction.done
+              : TextInputAction.next,
           onChanged: (value) {
             setState(() {});
             if (value.isNotEmpty && index < 3) {
@@ -198,8 +199,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
               children: [
                 const TextSpan(text: 'Resend code in '),
                 TextSpan(
-                  text:
-                      '0:${_secondsRemaining.toString().padLeft(2, '0')}',
+                  text: '0:${_secondsRemaining.toString().padLeft(2, '0')}',
                   style: const TextStyle(
                     color: Brand.primary,
                     fontWeight: FontWeight.bold,
@@ -209,10 +209,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
             ),
           );
 
-    return GestureDetector(
-      onTap: canResend ? _resend : null,
-      child: child,
-    );
+    return GestureDetector(onTap: canResend ? _resend : null, child: child);
   }
 
   @override
