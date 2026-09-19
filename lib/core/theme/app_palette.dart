@@ -151,6 +151,9 @@ abstract final class Brand {
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFF3A1A05);
   static const Color onPrimaryContainer = Color(0xFFFFD8C7);
+
+  /// Darker shade of [primary] used for disabled primary buttons/actions.
+  static const Color primaryDarker = Color(0xFFB23400);
   static const Color secondary = Color(0xFFFF7A45);
 
   static const Color background = Color(0xFF141313);

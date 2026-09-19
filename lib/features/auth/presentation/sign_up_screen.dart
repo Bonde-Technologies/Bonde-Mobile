@@ -125,7 +125,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       showBack: false,
       background: const BondeBlurBackground(),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(24)),
+        padding: EdgeInsets.symmetric(horizontal: context.dsW(24), vertical: context.dsH(36)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

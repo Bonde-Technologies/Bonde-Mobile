@@ -84,6 +84,8 @@ abstract final class BondeTheme {
         style: FilledButton.styleFrom(
           backgroundColor: Brand.primary,
           foregroundColor: Brand.onPrimary,
+          disabledBackgroundColor: Brand.primaryDarker,
+          disabledForegroundColor: Brand.onPrimary.withValues(alpha: 0.7),
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),

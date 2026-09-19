@@ -1,6 +1,9 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import 'grain_painter.dart';
 
 /// Full-bleed solid screen background.
 ///
@@ -24,15 +27,18 @@ class BondeSolidBackground extends StatelessWidget {
 /// solid base.
 ///
 /// Layers [BondeSolidBackground] under `assets/images/background/
-/// background-blur.png`, which is a transparent, full-screen glare that ships
-/// baked into the asset (no runtime [BackdropFilter] needed). The glare is
-/// concentrated toward the top-left of the image, so [alignment] anchors it
-/// there by default.
+/// background-blur.png`, a transparent, full-screen glare that ships baked
+/// into the asset. At runtime the glare is re-blurred via [ui.ImageFilter.blur]
+/// so its glows spread softer, and a subtle [GrainPainter] film-grain topper is
+/// added for texture. The glare is concentrated toward the top-left of the
+/// image, so [alignment] anchors it there by default.
 class BondeBlurBackground extends StatelessWidget {
   const BondeBlurBackground({
     super.key,
     this.color = Brand.background,
     this.overlayOpacity = 1.0,
+    this.blurSigma = 3.0,
+    this.showGrain = true,
     this.alignment = Alignment.topLeft,
   });
 
@@ -41,6 +47,12 @@ class BondeBlurBackground extends StatelessWidget {
 
   /// Multiplier for the glare overlay's strength (0 disables it entirely).
   final double overlayOpacity;
+
+  /// Gaussian blur radius applied to the glare overlay; 0 disables it.
+  final double blurSigma;
+
+  /// Whether to paint the subtle film-grain texture on top of the glare.
+  final bool showGrain;
 
   /// Where the opacity-wrapped glare image is anchored on screen.
   final AlignmentGeometry alignment;
@@ -57,12 +69,24 @@ class BondeBlurBackground extends StatelessWidget {
         Positioned.fill(
           child: Opacity(
             opacity: overlayOpacity.clamp(0.0, 1.0).toDouble(),
-            child: Image.asset(
-              blurAsset,
-              fit: BoxFit.cover,
-              alignment: alignment,
-              filterQuality: FilterQuality.medium,
+            child: ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(
+                sigmaX: blurSigma.clamp(0.0, 24.0),
+                sigmaY: blurSigma.clamp(0.0, 24.0),
+              ),
+              child: Image.asset(
+                blurAsset,
+                fit: BoxFit.cover,
+                alignment: alignment,
+                filterQuality: FilterQuality.medium,
+              ),
             ),
+          ),
+        ),
+      if (showGrain)
+        const Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(painter: GrainPainter()),
           ),
         ),
     ],
