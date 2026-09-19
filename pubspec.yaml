@@ -101,6 +101,7 @@ flutter:
     - assets/icons/chat/
     - assets/images/card/
     - assets/images/transaction/
+    - assets/images/background/
     - assets/logo/
 
   fonts:

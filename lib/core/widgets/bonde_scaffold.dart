@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../utils/responsive.dart';
 import 'bonde_app_bar.dart';
+import 'bonde_screen_background.dart';
 
 /// Bonde page skeleton: brand scaffold with optional app bar and safe area.
 ///
@@ -16,6 +17,7 @@ class BondeScaffold extends StatelessWidget {
     this.leading,
     this.centerTitle = false,
     this.showBack = true,
+    this.background,
     this.bottomNavigationBar,
     this.floatingActionButton,
     this.resizeToAvoidBottomInset = true,
@@ -30,6 +32,10 @@ class BondeScaffold extends StatelessWidget {
   final Widget? bottomNavigationBar;
   final Widget? floatingActionButton;
   final bool resizeToAvoidBottomInset;
+
+  /// Full-bleed backdrop painted behind [body]. Defaults to a solid app
+  /// background; pass a [BondeBlurBackground] to layer the blurred glare.
+  final Widget? background;
 
   bool get _hasAppBar =>
       title != null || actions.isNotEmpty || leading != null || showBack;
@@ -63,7 +69,13 @@ class BondeScaffold extends StatelessWidget {
               showBack: showBack,
             )
           : null,
-      body: content,
+      body: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          background ?? const BondeSolidBackground(),
+          content,
+        ],
+      ),
       bottomNavigationBar: bottomNavigationBar,
       floatingActionButton: floatingActionButton,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,

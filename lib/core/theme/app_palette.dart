@@ -153,7 +153,7 @@ abstract final class Brand {
   static const Color onPrimaryContainer = Color(0xFFFFD8C7);
   static const Color secondary = Color(0xFFFF7A45);
 
-  static const Color background = Color(0xFF0D0D0D);
+  static const Color background = Color(0xFF141313);
   static const Color splashBackground = Color(0xFF23030A);
   static const Color splashMuted = Color(0xFFC3A3AA);
   static const Color surface = Color(0xFF121212);
