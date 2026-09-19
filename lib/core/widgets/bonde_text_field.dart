@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
 
 /// Bonde text field with label, optional password visibility toggle, inline
@@ -25,6 +26,7 @@ class BondeTextField extends StatefulWidget {
     this.enabled = true,
     this.onSubmitted,
     this.prefixIcon,
+    this.prefixIconAsset,
     this.suffixIcon,
     this.maxLines = 1,
     this.minLines,
@@ -48,7 +50,8 @@ class BondeTextField extends StatefulWidget {
   }) : isPassword = false,
        obscureText = false,
        keyboardType = TextInputType.emailAddress,
-       prefixIcon = Icons.mail_outline_rounded,
+       prefixIcon = null,
+       prefixIconAsset = 'assets/icons/input/email.png',
        suffixIcon = null,
        maxLines = 1,
        minLines = null;
@@ -68,7 +71,8 @@ class BondeTextField extends StatefulWidget {
   }) : isPassword = true,
        obscureText = false,
        keyboardType = null,
-       prefixIcon = Icons.lock_outline_rounded,
+       prefixIcon = null,
+       prefixIconAsset = 'assets/icons/input/padlock.png',
        suffixIcon = null,
        maxLines = 1,
        minLines = null;
@@ -88,7 +92,8 @@ class BondeTextField extends StatefulWidget {
   }) : isPassword = false,
        obscureText = false,
        keyboardType = TextInputType.name,
-       prefixIcon = Icons.person_outline_rounded,
+       prefixIcon = null,
+       prefixIconAsset = 'assets/icons/input/user.png',
        suffixIcon = null,
        maxLines = 1,
        minLines = null;
@@ -110,6 +115,7 @@ class BondeTextField extends StatefulWidget {
        keyboardType = TextInputType.multiline,
        textInputAction = TextInputAction.newline,
        prefixIcon = null,
+       prefixIconAsset = null,
        suffixIcon = null,
        autofillHints = null;
 
@@ -124,6 +130,10 @@ class BondeTextField extends StatefulWidget {
   final bool enabled;
   final ValueChanged<String>? onSubmitted;
   final IconData? prefixIcon;
+
+  /// Image asset rendered as the leading icon; takes precedence over
+  /// [prefixIcon].
+  final String? prefixIconAsset;
   final Widget? suffixIcon;
   final int maxLines;
   final int? minLines;
@@ -168,7 +178,22 @@ class _BondeTextFieldState extends State<BondeTextField> {
         decoration: InputDecoration(
           hintText: widget.hint,
           errorText: widget.errorText,
-          prefixIcon: widget.prefixIcon != null
+          prefixIcon: widget.prefixIconAsset != null
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: ColorFiltered(
+                    colorFilter: const ColorFilter.mode(
+                      Brand.fieldIcon,
+                      BlendMode.srcIn,
+                    ),
+                    child: Image.asset(
+                      widget.prefixIconAsset!,
+                      width: context.dsW(22),
+                      height: context.dsW(22),
+                    ),
+                  ),
+                )
+              : widget.prefixIcon != null
               ? Icon(widget.prefixIcon, size: context.dsW(22))
               : null,
           suffixIcon: widget.isPassword

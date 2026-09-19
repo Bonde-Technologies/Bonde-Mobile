@@ -110,31 +110,31 @@ abstract final class BondeTheme {
         prefixIconColor: Brand.fieldIcon,
         suffixIconColor: Brand.fieldIcon,
         prefixIconConstraints: const BoxConstraints(
-          minWidth: 34,
-          minHeight: 40,
+          minWidth: 48,
+          minHeight: 44,
         ),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 14,
+          horizontal: 16,
+          vertical: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(28),
           borderSide: const BorderSide(color: Brand.fieldBorder, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(28),
           borderSide: const BorderSide(color: Brand.fieldBorder, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(28),
           borderSide: const BorderSide(color: Brand.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(28),
           borderSide: const BorderSide(color: Brand.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(28),
           borderSide: const BorderSide(color: Brand.error, width: 1.5),
         ),
       ),

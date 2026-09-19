@@ -3,15 +3,22 @@ import 'package:bonde/core/widgets/bonde_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/asset_mock.dart';
+
 void main() {
   Widget wrap(Widget child) => MaterialApp(
     theme: BondeTheme.dark(),
     home: Scaffold(body: Center(child: child)),
   );
 
+  Finder assetIcon(String asset) => find.byWidgetPredicate(
+    (w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName == asset,
+  );
+
   testWidgets('multiline constructor creates an auto-height textarea', (
     tester,
   ) async {
+    mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(BondeTextField.multiline(controller: TextEditingController())),
     );
@@ -24,6 +31,7 @@ void main() {
   });
 
   testWidgets('emailOrPhone sets hint, keyboard and mail icon', (tester) async {
+    mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(BondeTextField.emailOrPhone(controller: TextEditingController())),
     );
@@ -31,10 +39,11 @@ void main() {
     final field = tester.widget<TextField>(find.byType(TextField));
     expect(field.keyboardType, TextInputType.emailAddress);
     expect(find.text('Email or Phone Number'), findsOneWidget);
-    expect(find.byIcon(Icons.mail_outline_rounded), findsOneWidget);
+    expect(assetIcon('assets/icons/input/email.png'), findsOneWidget);
   });
 
   testWidgets('name sets hint, keyboard and person icon', (tester) async {
+    mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(BondeTextField.name(controller: TextEditingController())),
     );
@@ -42,12 +51,13 @@ void main() {
     final field = tester.widget<TextField>(find.byType(TextField));
     expect(field.keyboardType, TextInputType.name);
     expect(find.text('Name'), findsOneWidget);
-    expect(find.byIcon(Icons.person_outline_rounded), findsOneWidget);
+    expect(assetIcon('assets/icons/input/user.png'), findsOneWidget);
   });
 
   testWidgets('password constructor obscures and toggles visibility', (
     tester,
   ) async {
+    mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(
         BondeTextField.password(
@@ -58,7 +68,7 @@ void main() {
 
     var field = tester.widget<TextField>(find.byType(TextField));
     expect(field.obscureText, isTrue);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
+    expect(assetIcon('assets/icons/input/padlock.png'), findsOneWidget);
     expect(find.byIcon(Icons.visibility_off_outlined), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.visibility_off_outlined));

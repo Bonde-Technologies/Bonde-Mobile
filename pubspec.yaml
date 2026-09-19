@@ -99,6 +99,7 @@ flutter:
     - assets/icons/
     - assets/icons/navbar/
     - assets/icons/chat/
+    - assets/icons/input/
     - assets/images/card/
     - assets/images/transaction/
     - assets/images/background/
