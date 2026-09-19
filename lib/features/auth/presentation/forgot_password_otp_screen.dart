@@ -144,17 +144,21 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
           keyboardType: TextInputType.number,
           inputFormatters: <TextInputFormatter>[
             FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(1),
           ],
-          maxLength: 1,
           style: TextStyle(
             color: Colors.white,
             fontSize: context.dsSp(26),
             fontWeight: FontWeight.bold,
           ),
           decoration: const InputDecoration(
-            counterText: '',
-            border: InputBorder.none,
+            isCollapsed: true,
             filled: false,
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            disabledBorder: InputBorder.none,
+            contentPadding: EdgeInsets.zero,
           ),
           textInputAction:
               index == 3 ? TextInputAction.done : TextInputAction.next,
