@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Reusable chat composer: a pill-shaped input with an add/plus action, a
 /// mic button (`assets/icons/chat/mic.png`), and an orange send button
@@ -54,10 +55,13 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
     final canSend = _controller.text.trim().isNotEmpty;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.dsW(8),
+        vertical: context.dsH(8),
+      ),
       decoration: BoxDecoration(
         color: Brand.chatInputFill,
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(context.dsR(32)),
       ),
       child: Row(
         children: [
@@ -67,33 +71,33 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: widget.enabled ? widget.onAddPressed : null,
-              child: const SizedBox(
-                width: 44,
-                height: 44,
-                child: Icon(Icons.add, color: Colors.white, size: 24),
+              child: SizedBox(
+                width: context.dsR(44),
+                height: context.dsR(44),
+                child: Icon(Icons.add, color: Colors.white, size: context.dsW(24)),
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: context.dsW(12)),
           Expanded(
             child: TextField(
               controller: _controller,
               focusNode: widget.focusNode,
               enabled: widget.enabled,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              style: TextStyle(color: Colors.white, fontSize: context.dsSp(16)),
               cursorColor: Brand.primary,
               decoration: InputDecoration(
                 hintText: widget.hintText,
-                hintStyle: const TextStyle(
+                hintStyle: TextStyle(
                   color: Brand.chatHint,
-                  fontSize: 16,
+                  fontSize: context.dsSp(16),
                   fontWeight: FontWeight.w400,
                 ),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                contentPadding: EdgeInsets.symmetric(vertical: context.dsH(8)),
               ),
               onChanged: (_) => setState(() {}),
               onSubmitted: (_) => _handleSend(),
@@ -101,8 +105,8 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
           ),
           IconButton(
             onPressed: widget.enabled ? widget.onMicPressed : null,
-            splashRadius: 20,
-            padding: const EdgeInsets.all(8),
+            splashRadius: context.dsR(20),
+            padding: EdgeInsets.all(context.dsW(8)),
             icon: ColorFiltered(
               colorFilter: const ColorFilter.mode(
                 Colors.white,
@@ -110,17 +114,17 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
               ),
               child: Image.asset(
                 'assets/icons/chat/mic.png',
-                width: 24,
-                height: 24,
+                width: context.dsR(24),
+                height: context.dsR(24),
               ),
             ),
           ),
-          const SizedBox(width: 4),
+          SizedBox(width: context.dsW(4)),
           GestureDetector(
             onTap: canSend && widget.enabled ? _handleSend : null,
             child: Container(
-              width: 44,
-              height: 44,
+              width: context.dsR(44),
+              height: context.dsR(44),
               decoration: const BoxDecoration(
                 color: Brand.primary,
                 shape: BoxShape.circle,
@@ -132,8 +136,8 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
                 ),
                 child: Image.asset(
                   'assets/icons/chat/send.png',
-                  width: 24,
-                  height: 24,
+                  width: context.dsR(24),
+                  height: context.dsR(24),
                 ),
               ),
             ),

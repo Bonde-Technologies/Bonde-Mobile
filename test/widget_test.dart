@@ -8,6 +8,7 @@ import 'package:get_it/get_it.dart';
 
 import 'helpers/asset_mock.dart';
 import 'helpers/fake_push_service.dart';
+import 'helpers/set_design_size.dart';
 
 /// In-memory [TokenStorage] so the smoke test never touches the platform
 /// plugins (secure storage / shared prefs).
@@ -43,6 +44,7 @@ void main() {
   });
 
   testWidgets('Bonde renders', (tester) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(const BondeApp());
     await tester.pump();

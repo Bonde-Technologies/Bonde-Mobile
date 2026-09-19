@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Bonde dropdown field matching the input-field design (translucent fill,
 /// subtle border, prefix icon + chevron). Tapping opens a bottom sheet of
@@ -60,27 +61,34 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: context.dsH(8)), // label→field gap
         ],
         Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: muted ? null : () => _openSheet(context),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(context.dsR(12)),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 50),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              constraints: BoxConstraints(minHeight: context.dsH(50)),
+              padding: EdgeInsets.symmetric(
+                horizontal: context.dsW(12),
+                vertical: context.dsH(4),
+              ),
               decoration: BoxDecoration(
                 color: Brand.fieldFill,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(context.dsR(12)),
                 border: Border.all(color: Brand.fieldBorder, width: 1),
               ),
               child: Row(
                 children: [
                   if (widget.prefixIcon case final icon?) ...[
                     Padding(
-                      padding: const EdgeInsets.only(right: 12),
-                      child: Icon(icon, color: Brand.fieldIcon, size: 22),
+                      padding: EdgeInsets.only(right: context.dsW(12)),
+                      child: Icon(
+                        icon,
+                        color: Brand.fieldIcon,
+                        size: context.dsW(22),
+                      ),
                     ),
                   ],
                   Expanded(
@@ -88,9 +96,9 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
                       alignment: Alignment.centerLeft,
                       child: selected != null
                           ? DefaultTextStyle(
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 16,
+                                fontSize: context.dsSp(16),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -100,18 +108,18 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
                               widget.hint,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Brand.fieldHint,
-                                fontSize: 16,
+                                fontSize: context.dsSp(16),
                               ),
                             ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  const Icon(
+                  SizedBox(width: context.dsW(8)),
+                  Icon(
                     Icons.keyboard_arrow_down_rounded,
                     color: Brand.fieldIcon,
-                    size: 24,
+                    size: context.dsW(24),
                   ),
                 ],
               ),
@@ -119,7 +127,7 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
           ),
         ),
         if (widget.errorText != null) ...[
-          const SizedBox(height: 6),
+          SizedBox(height: context.dsH(6)),
           Text(
             widget.errorText!,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -150,19 +158,19 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(height: 12),
+        SizedBox(height: context.dsH(12)),
         Container(
-          width: 36,
-          height: 4,
+          width: context.dsW(36),
+          height: context.dsH(4),
           decoration: BoxDecoration(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(context.dsR(2)),
           ),
         ),
         Flexible(
           child: ListView.builder(
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: EdgeInsets.symmetric(vertical: context.dsH(8)),
             itemCount: widget.items.length,
             itemBuilder: (context, index) {
               final item = widget.items[index];
@@ -185,7 +193,7 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
                     ? Icon(
                         Icons.check_rounded,
                         color: theme.colorScheme.primary,
-                        size: 22,
+                        size: context.dsW(22),
                       )
                     : null,
                 onTap: (item.value == current)

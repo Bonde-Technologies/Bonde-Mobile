@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/set_design_size.dart';
 
 double blurSigmaOf(WidgetTester tester, Finder target) {
   final widget = tester.widget<ImageFiltered>(
@@ -136,6 +137,7 @@ void main() {
   });
 
   testWidgets('starts blurred when initiallyBlurred is true', (tester) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(

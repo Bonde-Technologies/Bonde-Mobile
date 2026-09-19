@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/set_design_size.dart';
 
 void main() {
   Widget wrap({
@@ -31,6 +32,7 @@ void main() {
   }
 
   testWidgets('renders all four tab labels', (tester) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(currentIndex: 0, onDestinationSelected: (_) {}),
@@ -46,6 +48,7 @@ void main() {
   testWidgets('tints active tab with brand color and inactive with white', (
     tester,
   ) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(currentIndex: 0, onDestinationSelected: (_) {}),
@@ -72,6 +75,7 @@ void main() {
   });
 
   testWidgets('notifies parent when a tab is tapped', (tester) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     int? selected;
     await tester.pumpWidget(
@@ -87,6 +91,7 @@ void main() {
   });
 
   testWidgets('does not overflow on a narrow screen', (tester) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1.0;
@@ -105,6 +110,7 @@ void main() {
   testWidgets('fires onActionTap when the center action is tapped', (
     tester,
   ) async {
+    setDesignSize(tester);
     mockImageAssets(tester);
     var tapped = false;
     await tester.pumpWidget(

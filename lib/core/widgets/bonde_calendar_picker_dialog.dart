@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Which calendar grid is currently shown.
 enum _PickerView { days, months, years }
@@ -146,23 +147,23 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
     backgroundColor: Colors.transparent,
     insetPadding: const EdgeInsets.symmetric(horizontal: 20),
     child: Container(
-      width: 340,
-      padding: const EdgeInsets.all(20),
+      width: context.dsW(340),
+      padding: EdgeInsets.all(context.dsW(20)),
       decoration: BoxDecoration(
         color: Brand.calendarSurface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(context.dsR(20)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildHeader(),
-          const SizedBox(height: 16),
+          SizedBox(height: context.dsH(16)),
           switch (_currentView) {
             _PickerView.days => _buildDaysGrid(),
             _PickerView.months => _buildMonthsGrid(),
             _PickerView.years => _buildYearsGrid(),
           },
-          const SizedBox(height: 20),
+          SizedBox(height: context.dsH(20)),
           _buildFooter(),
         ],
       ),
@@ -175,7 +176,7 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
       IconButton(
         icon: const Icon(Icons.chevron_left, color: Colors.white70),
         onPressed: _currentView == _PickerView.months ? null : _previous,
-        splashRadius: 20,
+        splashRadius: context.dsR(20),
       ),
       Expanded(
         child: GestureDetector(
@@ -189,14 +190,14 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
                     _headerLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: context.dsSp(18),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
-                const SizedBox(width: 4),
+                SizedBox(width: context.dsW(4)),
                 Icon(
                   _currentView == _PickerView.days
                       ? Icons.arrow_drop_down
@@ -211,7 +212,7 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
       IconButton(
         icon: const Icon(Icons.chevron_right, color: Colors.white70),
         onPressed: _currentView == _PickerView.months ? null : _next,
-        splashRadius: 20,
+        splashRadius: context.dsR(20),
       ),
     ],
   );
@@ -220,45 +221,45 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
     children: [
       Expanded(
         child: SizedBox(
-          height: 48,
+          height: context.dsH(48),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Brand.calendarCellMuted,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(context.dsR(12)),
               ),
             ),
             onPressed: () => Navigator.pop(context, null),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(
                 color: Colors.white70,
-                fontSize: 16,
+                fontSize: context.dsSp(16),
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
         ),
       ),
-      const SizedBox(width: 12),
+      SizedBox(width: context.dsW(12)),
       Expanded(
         child: SizedBox(
-          height: 48,
+          height: context.dsH(48),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Brand.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(context.dsR(12)),
               ),
             ),
             onPressed: () => Navigator.pop(context, _selectedDate),
-            child: const Text(
+            child: Text(
               'Save',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 16,
+                fontSize: context.dsSp(16),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -274,24 +275,24 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 49,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 7,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
+        mainAxisSpacing: context.dsH(8),
+        crossAxisSpacing: context.dsW(8),
       ),
       itemBuilder: (context, index) {
         if (index < 7) {
           return Container(
             decoration: BoxDecoration(
               color: Brand.calendarCellMuted,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(context.dsR(10)),
             ),
             alignment: Alignment.center,
             child: Text(
               _weekdays[index],
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.white,
-                fontSize: 14,
+                fontSize: context.dsSp(14),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -325,11 +326,11 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
 
         return InkWell(
           onTap: () => setState(() => _selectedDate = date),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(context.dsR(10)),
           child: Container(
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(context.dsR(10)),
               border: borderColor == null
                   ? null
                   : Border.all(color: borderColor, width: 2),
@@ -341,7 +342,7 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
                   '${date.day}',
                   style: TextStyle(
                     color: textColor,
-                    fontSize: 15,
+                    fontSize: context.dsSp(15),
                     fontWeight: isSelected || isStartOfCurrentMonth
                         ? FontWeight.bold
                         : FontWeight.normal,
@@ -349,10 +350,10 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
                 ),
                 if (hasEvent)
                   Positioned(
-                    bottom: 4,
+                    bottom: context.dsH(4),
                     child: Container(
-                      width: 4,
-                      height: 4,
+                      width: context.dsR(4),
+                      height: context.dsR(4),
                       decoration: const BoxDecoration(
                         color: Brand.primary,
                         shape: BoxShape.circle,
@@ -369,7 +370,7 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
 
   BoxDecoration _gridCellDecoration(bool isCurrent) => BoxDecoration(
     color: isCurrent ? Brand.primary : Brand.calendarCell,
-    borderRadius: BorderRadius.circular(10),
+    borderRadius: BorderRadius.circular(context.dsR(10)),
   );
 
   Widget _buildMonthsGrid() => Column(
@@ -378,10 +379,10 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: 12,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 3,
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
+          mainAxisSpacing: context.dsW(10),
+          crossAxisSpacing: context.dsW(10),
           childAspectRatio: 2.2,
         ),
         itemBuilder: (context, index) {
@@ -393,7 +394,7 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
                 _currentView = _PickerView.days;
               });
             },
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(context.dsR(10)),
             child: Container(
               decoration: _gridCellDecoration(isCurrent),
               alignment: Alignment.center,
@@ -408,12 +409,12 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
           );
         },
       ),
-      const SizedBox(height: 12),
+      SizedBox(height: context.dsH(12)),
       TextButton(
         onPressed: () => setState(() => _currentView = _PickerView.years),
-        child: const Text(
+        child: Text(
           'Select Year',
-          style: TextStyle(color: Brand.primary, fontSize: 15),
+          style: TextStyle(color: Brand.primary, fontSize: context.dsSp(15)),
         ),
       ),
     ],
@@ -425,10 +426,10 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 12,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
+        mainAxisSpacing: context.dsW(10),
+        crossAxisSpacing: context.dsW(10),
         childAspectRatio: 2.2,
       ),
       itemBuilder: (context, index) {
@@ -441,7 +442,7 @@ class _BondeCalendarPickerDialogState extends State<BondeCalendarPickerDialog> {
               _currentView = _PickerView.months;
             });
           },
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(context.dsR(10)),
           child: Container(
             decoration: _gridCellDecoration(isCurrent),
             alignment: Alignment.center,

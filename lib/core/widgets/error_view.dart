@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Error state with a retry action — used as the standard failure view.
 class ErrorView extends StatelessWidget {
@@ -25,19 +26,23 @@ class ErrorView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: EdgeInsets.all(context.dsW(32)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(Icons.cloud_off_rounded, size: 56, color: Brand.error),
-            const SizedBox(height: 16),
+            Icon(
+              Icons.cloud_off_rounded,
+              size: context.dsW(56),
+              color: Brand.error,
+            ),
+            SizedBox(height: context.dsH(16)),
             Text(
               message,
               style: theme.textTheme.bodyLarge,
               textAlign: TextAlign.center,
             ),
             if (onRetry != null) ...<Widget>[
-              const SizedBox(height: 20),
+              SizedBox(height: context.dsH(20)),
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded),
@@ -59,11 +64,11 @@ class _InlineError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(16),
+    padding: EdgeInsets.all(context.dsW(16)),
     child: Row(
       children: <Widget>[
         const Icon(Icons.error_outline_rounded, color: Brand.error),
-        const SizedBox(width: 10),
+        SizedBox(width: context.dsW(10)),
         Expanded(
           child: Text(message, style: Theme.of(context).textTheme.bodyMedium),
         ),

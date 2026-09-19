@@ -3,6 +3,7 @@ import 'package:bonde/core/widgets/bonde_balance_card.dart';
 import 'package:bonde/core/widgets/grain_painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/set_design_size.dart';
 
 double blurSigmaOf(WidgetTester tester, Finder target) {
   final widget = tester.widget<ImageFiltered>(
@@ -24,6 +25,7 @@ void main() {
   );
 
   testWidgets('renders label, balance, gain and tag', (tester) async {
+    setDesignSize(tester);
     await tester.pumpWidget(wrap());
 
     expect(find.text('Total Balance'), findsOneWidget);
@@ -78,6 +80,7 @@ void main() {
   });
 
   testWidgets('starts blurred when initiallyBlurred is true', (tester) async {
+    setDesignSize(tester);
     await tester.pumpWidget(wrap(initiallyBlurred: true));
 
     expect(find.byIcon(Icons.visibility_off_outlined), findsOneWidget);
@@ -85,6 +88,7 @@ void main() {
   });
 
   testWidgets('card uses the primary fill and a grain painter', (tester) async {
+    setDesignSize(tester);
     await tester.pumpWidget(wrap());
 
     final container = tester.widget<Container>(find.byType(Container).first);

@@ -3,9 +3,11 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_insight_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/set_design_size.dart';
 
 void main() {
   testWidgets('renders primary title and insight body text', (tester) async {
+    setDesignSize(tester);
     await tester.pumpWidget(
       MaterialApp(
         theme: BondeTheme.dark(),

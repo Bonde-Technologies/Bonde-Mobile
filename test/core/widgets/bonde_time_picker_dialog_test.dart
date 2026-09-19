@@ -1,6 +1,7 @@
 import 'package:bonde/core/widgets/bonde_time_picker_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/set_design_size.dart';
 
 void main() {
   Future<void> pumpPicker(
@@ -51,6 +52,7 @@ void main() {
   });
 
   testWidgets('renders title and the initial wheel values', (tester) async {
+    setDesignSize(tester);
     await pumpPicker(tester);
 
     expect(find.text('Set time'), findsOneWidget);
@@ -62,6 +64,7 @@ void main() {
   });
 
   testWidgets('Save returns the initial selection', (tester) async {
+    setDesignSize(tester);
     BondeTimePickerResult? result;
     await pumpPicker(tester, onResult: (r) => result = r);
 
@@ -75,6 +78,7 @@ void main() {
   });
 
   testWidgets('Cancel pops null', (tester) async {
+    setDesignSize(tester);
     BondeTimePickerResult? result = const BondeTimePickerResult(
       hour: 1,
       minute: 1,
@@ -92,6 +96,7 @@ void main() {
   testWidgets('scrolling the minute wheel changes the saved value', (
     tester,
   ) async {
+    setDesignSize(tester);
     BondeTimePickerResult? result;
     await pumpPicker(tester, onResult: (r) => result = r);
 
@@ -107,6 +112,7 @@ void main() {
   });
 
   testWidgets('scrolling the AM/PM wheel flips the period', (tester) async {
+    setDesignSize(tester);
     BondeTimePickerResult? result;
     await pumpPicker(tester, onResult: (r) => result = r);
 

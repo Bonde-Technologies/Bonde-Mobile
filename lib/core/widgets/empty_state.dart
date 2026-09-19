@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Empty-state placeholder with icon, title and optional subtitle/action.
 class EmptyState extends StatelessWidget {
@@ -24,27 +25,31 @@ class EmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: EdgeInsets.all(context.dsW(32)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 84,
-              height: 84,
+              width: context.dsR(84),
+              height: context.dsR(84),
               decoration: const BoxDecoration(
                 color: Brand.surfaceContainer,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 40, color: Brand.onSurfaceVariant),
+              child: Icon(
+                icon,
+                size: context.dsW(40),
+                color: Brand.onSurfaceVariant,
+              ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: context.dsH(20)),
             Text(
               title,
               style: theme.textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             if (subtitle != null) ...<Widget>[
-              const SizedBox(height: 8),
+              SizedBox(height: context.dsH(8)),
               Text(
                 subtitle!,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -54,7 +59,7 @@ class EmptyState extends StatelessWidget {
               ),
             ],
             if (actionLabel != null && onAction != null) ...<Widget>[
-              const SizedBox(height: 20),
+              SizedBox(height: context.dsH(20)),
               FilledButton.tonal(
                 onPressed: onAction,
                 child: Text(actionLabel!),

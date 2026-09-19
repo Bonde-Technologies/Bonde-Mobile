@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 import 'grain_painter.dart';
 
 /// Orange balance card with a subtle grain texture, a visibility toggle that
@@ -55,39 +56,48 @@ class _BondeBalanceCardState extends State<BondeBalanceCard> {
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
       color: Brand.primary,
-      borderRadius: BorderRadius.circular(28.0),
+      borderRadius: BorderRadius.circular(context.dsR(28.0)),
     ),
     child: CustomPaint(
       painter: const GrainPainter(opacity: 0.025, density: 0.15),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(24.0),
+          vertical: context.dsH(20.0),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               widget.label,
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.white,
-                fontSize: 18.0,
+                fontSize: context.dsSp(18.0),
                 fontWeight: FontWeight.w500,
                 letterSpacing: 0.2,
               ),
             ),
-            const SizedBox(height: 8.0),
+            SizedBox(height: context.dsH(8.0)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                ImageFiltered(
-                  imageFilter: _blur(),
-                  child: Text(
-                    widget.balance,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 38.0,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: -0.5,
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: ImageFiltered(
+                      imageFilter: _blur(),
+                      child: Text(
+                        widget.balance,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: context.dsSp(38.0),
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -100,40 +110,44 @@ class _BondeBalanceCardState extends State<BondeBalanceCard> {
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
                     color: Colors.white,
-                    size: 28.0,
+                    size: context.dsW(28.0),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 16.0),
+            SizedBox(height: context.dsH(16.0)),
             ImageFiltered(
               imageFilter: _blur(),
               child: Row(
                 children: [
-                  Text(
-                    widget.gain,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15.0,
-                      fontWeight: FontWeight.w500,
+                  Expanded(
+                    child: Text(
+                      widget.gain,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: context.dsSp(15.0),
+                        fontWeight: FontWeight.w500,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   if (widget.tag != null) ...[
-                    const SizedBox(width: 12.0),
+                    SizedBox(width: context.dsW(12.0)),
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10.0,
-                        vertical: 4.0,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: context.dsW(10.0),
+                        vertical: context.dsH(4.0),
                       ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(8.0),
+                        borderRadius: BorderRadius.circular(context.dsR(8.0)),
                       ),
                       child: Text(
                         widget.tag!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
-                          fontSize: 12.0,
+                          fontSize: context.dsSp(12.0),
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0.8,
                         ),

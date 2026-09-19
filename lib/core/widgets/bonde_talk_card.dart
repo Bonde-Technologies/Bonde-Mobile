@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Card that introduces Bonde with a title, subtitle, and an arbitrary
 /// input box (such as a chat composer) anchored at the bottom.
@@ -19,10 +20,10 @@ class BondeTalkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(20.0),
+    padding: EdgeInsets.all(context.dsW(20.0)),
     decoration: BoxDecoration(
       color: Brand.talkCardFill,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(context.dsR(24)),
       boxShadow: [
         BoxShadow(
           color: Colors.black.withValues(alpha: 0.6),
@@ -38,23 +39,23 @@ class BondeTalkCard extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.left,
-          style: const TextStyle(
+          style: TextStyle(
             color: Colors.white,
-            fontSize: 22,
+            fontSize: context.dsSp(22),
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: context.dsH(6)),
         Text(
           subtitle,
           textAlign: TextAlign.left,
-          style: const TextStyle(
+          style: TextStyle(
             color: Brand.chatHint,
-            fontSize: 14,
+            fontSize: context.dsSp(14),
             height: 1.35,
           ),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: context.dsH(20)),
         inputBox,
       ],
     ),

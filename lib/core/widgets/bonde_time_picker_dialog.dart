@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Result of a `showDialog` on [BondeTimePickerDialog]'s Save button.
 class BondeTimePickerResult {
@@ -117,32 +118,37 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
     backgroundColor: Colors.transparent,
     insetPadding: const EdgeInsets.symmetric(horizontal: 20),
     child: Container(
-      width: 340,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+      width: context.dsW(340),
+      padding: EdgeInsets.fromLTRB(
+        context.dsW(20),
+        context.dsH(24),
+        context.dsW(20),
+        context.dsH(20),
+      ),
       decoration: BoxDecoration(
         color: Brand.calendarSurface,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(context.dsR(24)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             widget.title,
-            style: const TextStyle(
+            style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: context.dsSp(18),
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: context.dsH(24)),
           SizedBox(
-            height: 180,
+            height: context.dsH(180),
             child: Stack(
               alignment: Alignment.center,
               children: [_buildFrame(), _buildWheels()],
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: context.dsH(24)),
           _buildFooter(),
         ],
       ),
@@ -151,9 +157,9 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
 
   Widget _buildFrame() {
     Widget box() => Container(
-      height: 56,
+      height: context.dsH(56),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(context.dsR(16)),
         border: Border.all(color: Brand.timeFrameBorder, width: 1),
       ),
     );
@@ -161,7 +167,7 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
     return Row(
       children: [
         Expanded(flex: 3, child: box()),
-        const SizedBox(width: 8),
+        SizedBox(width: context.dsW(8)),
         Expanded(flex: 1, child: box()),
       ],
     );
@@ -180,11 +186,11 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
           builder: (index) => _formatNumber(index + 1),
         ),
       ),
-      const Text(
+      Text(
         ':',
         style: TextStyle(
           color: Colors.white,
-          fontSize: 22,
+          fontSize: context.dsSp(22),
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -199,11 +205,11 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
           builder: (index) => _formatNumber(index),
         ),
       ),
-      const Text(
+      Text(
         ':',
         style: TextStyle(
           color: Colors.white,
-          fontSize: 22,
+          fontSize: context.dsSp(22),
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -218,7 +224,7 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
           builder: (index) => _formatNumber(index),
         ),
       ),
-      const SizedBox(width: 8),
+      SizedBox(width: context.dsW(8)),
       Expanded(
         child: _buildWheel(
           controller: _periodController,
@@ -241,7 +247,7 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
     required int selectedValue,
   }) => ListWheelScrollView.useDelegate(
     controller: controller,
-    itemExtent: 52,
+    itemExtent: context.dsH(52),
     perspective: 0.003,
     diameterRatio: 1.2,
     physics: const FixedExtentScrollPhysics(),
@@ -257,8 +263,8 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
               color: isSelected
                   ? Colors.white
                   : Colors.white.withValues(alpha: 0.25),
-              fontSize: 22,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+              fontSize: context.dsSp(22),
             ),
           ),
         );
@@ -270,37 +276,37 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
     children: [
       Expanded(
         child: SizedBox(
-          height: 48,
+          height: context.dsH(48),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Brand.timeCancelFill,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(context.dsR(14)),
               ),
             ),
             onPressed: () => Navigator.pop(context, null),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(
                 color: Colors.white70,
-                fontSize: 16,
+                fontSize: context.dsSp(16),
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
         ),
       ),
-      const SizedBox(width: 12),
+      SizedBox(width: context.dsW(12)),
       Expanded(
         child: SizedBox(
-          height: 48,
+          height: context.dsH(48),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Brand.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(context.dsR(14)),
               ),
             ),
             onPressed: () {
@@ -314,11 +320,11 @@ class _BondeTimePickerDialogState extends State<BondeTimePickerDialog> {
                 ),
               );
             },
-            child: const Text(
+            child: Text(
               'Save',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 16,
+                fontSize: context.dsSp(16),
                 fontWeight: FontWeight.w600,
               ),
             ),

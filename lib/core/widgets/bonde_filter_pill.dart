@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Reusable, animated filter pill with selected/unselected visuals driven by
 /// palette tokens:
@@ -62,8 +63,8 @@ class BondeFilterPill extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, color: textColor, size: 16),
-                const SizedBox(width: 6),
+                Icon(icon, color: textColor, size: context.dsW(16)),
+                SizedBox(width: context.dsW(6)),
               ],
               Flexible(
                 child: Text(
@@ -72,7 +73,7 @@ class BondeFilterPill extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: textColor,
-                    fontSize: 14,
+                    fontSize: context.dsSp(14),
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),
@@ -80,9 +81,9 @@ class BondeFilterPill extends StatelessWidget {
               if (count != null) ...[
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.dsW(8),
+                    vertical: context.dsH(2),
                   ),
                   decoration: BoxDecoration(
                     color: textColor.withValues(alpha: 0.14),
@@ -92,7 +93,7 @@ class BondeFilterPill extends StatelessWidget {
                     '$count',
                     style: TextStyle(
                       color: textColor,
-                      fontSize: 12,
+                      fontSize: context.dsSp(12),
                       fontWeight: FontWeight.w600,
                     ),
                   ),

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/config/app_globals.dart';
@@ -57,20 +56,21 @@ class BondeApp extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final router = createRouter(sessionCubit);
-            return ScreenUtilInit(
-              designSize: const Size(390, 844),
-              minTextAdapt: true,
-              splitScreenMode: true,
-              builder: (context, child) => BlocBuilder<ThemeCubit, ThemeMode>(
-                builder: (context, themeMode) => MaterialApp.router(
-                  title: 'Bonde',
-                  scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-                  debugShowCheckedModeBanner: false,
-                  theme: BondeTheme.dark(),
-                  darkTheme: BondeTheme.dark(),
-                  themeMode: themeMode,
-                  routerConfig: router,
-                  builder: (context, child) => Stack(
+            return BlocBuilder<ThemeCubit, ThemeMode>(
+              builder: (context, themeMode) => MaterialApp.router(
+                title: 'Bonde',
+                scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+                debugShowCheckedModeBanner: false,
+                theme: BondeTheme.dark(),
+                darkTheme: BondeTheme.dark(),
+                themeMode: themeMode,
+                routerConfig: router,
+                builder: (context, child) => MediaQuery.withClampedTextScaling(
+                  // Accessibility: honor system text scaling but cap it so
+                  // layouts can't break from extreme fonts.
+                  minScaleFactor: 1.0,
+                  maxScaleFactor: 1.3,
+                  child: Stack(
                     children: [
                       ?child,
                       const PushMessageListener(),

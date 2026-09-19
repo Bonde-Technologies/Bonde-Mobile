@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Reusable Bonde virtual card: a colored card with a translucent white
 /// pattern (from `assets/images/card/card_pattern.png`), brand label, lock
@@ -78,7 +79,7 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
     height: widget.height,
     decoration: BoxDecoration(
       color: _cardColor,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(context.dsR(20)),
       boxShadow: [
         BoxShadow(
           color: _cardColor.withValues(alpha: 0.3),
@@ -88,7 +89,7 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
       ],
     ),
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(context.dsR(20)),
       child: Stack(
         children: [
           Positioned.fill(
@@ -106,7 +107,7 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: EdgeInsets.all(context.dsW(20.0)),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,9 +122,9 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
                         child: Text(
                           widget.brandLabel,
                           maxLines: 1,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.white,
-                            fontSize: 28,
+                            fontSize: context.dsSp(28),
                             fontWeight: FontWeight.w900,
                             fontStyle: FontStyle.italic,
                             letterSpacing: 1.5,
@@ -137,30 +138,30 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerRight,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: context.dsW(12),
+                            vertical: context.dsH(6),
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(context.dsR(20)),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.bolt_outlined,
                                 color: Colors.white,
-                                size: 16,
+                                size: context.dsW(16),
                               ),
-                              const SizedBox(width: 4),
+                              SizedBox(width: context.dsW(4)),
                               Text(
                                 widget.lockType,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: context.dsSp(13),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -171,42 +172,44 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
                     ),
                   ],
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: ImageFiltered(
-                        imageFilter: _blur(),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            widget.cardNumber,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 21,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 1.2,
-                              fontFamily: 'monospace',
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: ImageFiltered(
+                          imageFilter: _blur(),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              widget.cardNumber,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: context.dsSp(21),
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 1.2,
+                                fontFamily: 'monospace',
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    IconButton(
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                      onPressed: _toggleBlur,
-                      icon: Icon(
-                        _isBlurred
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
-                        color: Colors.white,
-                        size: 26,
+                      IconButton(
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                        onPressed: _toggleBlur,
+                        icon: Icon(
+                          _isBlurred
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: Colors.white,
+                          size: context.dsW(26),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 ImageFiltered(
                   imageFilter: _blur(),
@@ -214,57 +217,65 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            widget.cardName,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.cardName,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: context.dsSp(15),
+                                fontWeight: FontWeight.w600,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                          const SizedBox(height: 4),
-                          Row(
-                            children: [
-                              const Text(
-                                'Exp ',
-                                style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
+                            SizedBox(height: context.dsH(4)),
+                            Row(
+                              children: [
+                                Text(
+                                  'Exp ',
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: context.dsSp(14),
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                widget.expiryDate,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
+                                Flexible(
+                                  child: Text(
+                                    widget.expiryDate,
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: context.dsSp(14),
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Text(
+                          Text(
                             'CVV',
                             style: TextStyle(
                               color: Colors.white70,
-                              fontSize: 13,
+                              fontSize: context.dsSp(13),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          SizedBox(height: context.dsH(2)),
                           Text(
                             widget.cvv,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.white,
-                              fontSize: 16,
+                              fontSize: context.dsSp(16),
                               fontWeight: FontWeight.bold,
                             ),
                           ),

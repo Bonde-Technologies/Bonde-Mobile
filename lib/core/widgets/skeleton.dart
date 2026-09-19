@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Shimmering placeholder used while real content loads.
 ///
@@ -72,22 +73,26 @@ class SkeletonListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: padding,
-    child: const Row(
-      children: [
-        SkeletonBox(width: 44, height: 44, radius: 12),
-        SizedBox(width: 12),
+    child: Row(
+      children: <Widget>[
+        SkeletonBox(
+          width: context.dsR(44),
+          height: context.dsR(44),
+          radius: context.dsR(12),
+        ),
+        SizedBox(width: context.dsW(12)),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SkeletonBox(width: double.infinity, height: 14),
-              SizedBox(height: 8),
-              SkeletonBox(width: 120, height: 12),
+            children: <Widget>[
+              SkeletonBox(width: double.infinity, height: context.dsH(14)),
+              SizedBox(height: context.dsH(8)),
+              SkeletonBox(width: context.dsW(120), height: context.dsH(12)),
             ],
           ),
         ),
-        SizedBox(width: 12),
-        SkeletonBox(width: 56, height: 12),
+        SizedBox(width: context.dsW(12)),
+        SkeletonBox(width: context.dsW(56), height: context.dsH(12)),
       ],
     ),
   );

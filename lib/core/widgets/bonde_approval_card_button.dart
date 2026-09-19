@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Approval-card action button used on cards/sheets to confirm, decline or
 /// neutralize an action. Three tonal variants backed by an enum:
@@ -55,15 +56,15 @@ class BondeApprovalCardButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (isLoading) ...[
-          const SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2.4),
+          SizedBox(
+            width: context.dsW(20),
+            height: context.dsH(20),
+            child: const CircularProgressIndicator(strokeWidth: 2.4),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: context.dsW(10)),
         ] else if (icon != null) ...[
-          Icon(icon, size: 20),
-          const SizedBox(width: 8),
+          Icon(icon, size: context.dsW(20)),
+          SizedBox(width: context.dsW(8)),
         ],
         Flexible(
           child: Text(
@@ -71,9 +72,9 @@ class BondeApprovalCardButton extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: Colors.white,
-              fontSize: 16,
+              fontSize: context.dsSp(16),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -81,23 +82,23 @@ class BondeApprovalCardButton extends StatelessWidget {
       ],
     );
 
-    const double radius = 16;
-    const minSize = Size(0, 52);
+    final radius = context.dsR(16);
+    final minSize = Size(0, context.dsH(52));
     final style = ButtonStyle(
       minimumSize: WidgetStateProperty.all(
-        expanded ? const Size(double.infinity, 52) : minSize,
+        expanded ? Size(double.infinity, context.dsH(52)) : minSize,
       ),
       shape: WidgetStateProperty.all(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
       ),
       textStyle: WidgetStateProperty.all(
-        const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        TextStyle(fontSize: context.dsSp(16), fontWeight: FontWeight.w600),
       ),
       foregroundColor: WidgetStateProperty.all(Colors.white),
     );
 
     return SizedBox(
-      height: 52,
+      height: context.dsH(52),
       width: expanded ? double.infinity : null,
       child: switch (_variant) {
         _BondeApprovalVariant.solid => FilledButton(

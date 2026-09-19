@@ -2,6 +2,7 @@ import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/widgets/bonde_calendar_picker_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/set_design_size.dart';
 
 void main() {
   final initialDate = DateTime(2023, 1, 18);
@@ -40,6 +41,7 @@ void main() {
   }
 
   testWidgets('renders month header, weekdays and day cells', (tester) async {
+    setDesignSize(tester);
     await pumpPicker(tester);
 
     expect(find.text('January 2023'), findsOneWidget);
@@ -51,6 +53,7 @@ void main() {
   });
 
   testWidgets('tapping a day and Save returns that date', (tester) async {
+    setDesignSize(tester);
     DateTime? result;
     await pumpPicker(tester, onResult: (r) => result = r);
 
@@ -63,6 +66,7 @@ void main() {
   });
 
   testWidgets('renders one event dot per event date', (tester) async {
+    setDesignSize(tester);
     await pumpPicker(tester);
 
     final dots = find.byWidgetPredicate(
@@ -116,6 +120,7 @@ void main() {
   });
 
   testWidgets('selecting a month returns to the day grid', (tester) async {
+    setDesignSize(tester);
     await pumpPicker(tester);
 
     await tester.tap(find.text('January 2023'));
@@ -128,6 +133,7 @@ void main() {
   });
 
   testWidgets('Cancel pops null', (tester) async {
+    setDesignSize(tester);
     DateTime? result = DateTime(2000);
     await pumpPicker(tester, onResult: (r) => result = r);
 
@@ -138,6 +144,7 @@ void main() {
   });
 
   testWidgets('initial date is visually selected', (tester) async {
+    setDesignSize(tester);
     await pumpPicker(tester);
 
     final selectedCell = tester.widget<Container>(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../utils/responsive.dart';
 import 'bonde_app_bar.dart';
 
 /// Bonde page skeleton: brand scaffold with optional app bar and safe area.
@@ -35,7 +36,22 @@ class BondeScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget padded = SafeArea(top: _hasAppBar, bottom: true, child: body);
+    // On wide screens keep page content in an intentional, readable column
+    // instead of stretching edge-to-edge. The nav bar below stays full-width.
+    final Widget content = SafeArea(
+      top: _hasAppBar,
+      bottom: true,
+      child: BondeMetrics.isTablet(context)
+          ? Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: BondeMetrics.maxContentWidth,
+                ),
+                child: body,
+              ),
+            )
+          : body,
+    );
 
     return Scaffold(
       appBar: _hasAppBar
@@ -47,7 +63,7 @@ class BondeScaffold extends StatelessWidget {
               showBack: showBack,
             )
           : null,
-      body: padded,
+      body: content,
       bottomNavigationBar: bottomNavigationBar,
       floatingActionButton: floatingActionButton,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,

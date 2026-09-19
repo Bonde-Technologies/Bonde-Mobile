@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 import 'bonde_chat_input_box.dart';
 import 'bonde_insight_header.dart';
 import 'bonde_talk_card.dart';
@@ -46,15 +47,20 @@ class BondeInsightOverlay extends StatelessWidget {
       DashedBorder(
         color: Brand.primary,
         strokeWidth: 2.0,
-        dashWidth: 6,
-        dashSpace: 4,
-        borderRadius: 24,
+        dashWidth: context.dsW(6),
+        dashSpace: context.dsW(4),
+        borderRadius: context.dsR(24),
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 28.0),
+          padding: EdgeInsets.fromLTRB(
+            context.dsW(20.0),
+            context.dsW(20.0),
+            context.dsW(20.0),
+            context.dsH(28.0),
+          ),
           decoration: BoxDecoration(
             color: Brand.insightFill,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(context.dsR(24)),
           ),
           child: BondeInsightHeader(title: insightTitle, body: insightBody),
         ),

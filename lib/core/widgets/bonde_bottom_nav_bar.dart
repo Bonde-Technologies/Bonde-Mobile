@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// A single destination in a [BondeBottomNavBar].
 class BondeNavItem {
@@ -58,10 +59,10 @@ class BondeBottomNavBar extends StatelessWidget {
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     // Fixed ~30px empty row at the bottom of the bar; grows to cover the
     // system home-indicator / gesture-bar inset where one is present.
-    final double bottomSpacer = math.max(30, bottomInset);
+    final double bottomSpacer = math.max(context.dsH(30), bottomInset);
 
     return Container(
-      height: 110,
+      height: context.dsH(110),
       color: Colors.transparent,
       child: Stack(
         clipBehavior: Clip.none,
@@ -72,7 +73,7 @@ class BondeBottomNavBar extends StatelessWidget {
             left: 0,
             right: 0,
             child: Container(
-              height: 85,
+              height: context.dsH(85),
               decoration: BoxDecoration(color: backgroundColor),
               child: Column(
                 children: <Widget>[
@@ -104,13 +105,13 @@ class BondeBottomNavBar extends StatelessWidget {
             ),
           ),
           Positioned(
-            top: 20,
+            top: context.dsH(20),
             child: GestureDetector(
               key: const Key('bonde-nav-action'),
               onTap: onActionTap,
               child: Container(
-                width: 70,
-                height: 70,
+                width: context.dsR(70),
+                height: context.dsR(70),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: activeBackgroundColor,
@@ -119,8 +120,8 @@ class BondeBottomNavBar extends StatelessWidget {
                 child: Center(
                   child: Image.asset(
                     'assets/icons/navbar/logomark.png',
-                    width: 32,
-                    height: 32,
+                    width: context.dsR(32),
+                    height: context.dsR(32),
                   ),
                 ),
               ),
@@ -158,29 +159,36 @@ class _NavItem extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       child: Padding(
-        padding: const EdgeInsets.only(top: 8.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            ColorFiltered(
-              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-              child: Image.asset(item.iconAsset, width: 24, height: 24),
+        padding: EdgeInsets.only(top: context.dsH(8.0)),
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.center,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ColorFiltered(
+                  colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+                  child: Image.asset(
+                    item.iconAsset,
+                    width: context.dsR(24),
+                    height: context.dsR(24),
+                  ),
+                ),
+                SizedBox(height: context.dsH(4)),
+                Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: context.dsSp(12),
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              item.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textScaler: MediaQuery.textScalerOf(
-                context,
-              ).clamp(minScaleFactor: 1, maxScaleFactor: 1.15),
-              style: TextStyle(
-                color: color,
-                fontSize: 12,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

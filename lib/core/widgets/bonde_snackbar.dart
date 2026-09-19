@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Semantic severity for app feedback.
 enum FeedbackType { success, error, warning, info }
@@ -31,10 +32,13 @@ class BondeSnackBar extends StatelessWidget {
     };
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.dsW(14),
+        vertical: context.dsH(12),
+      ),
       decoration: BoxDecoration(
         color: colors.surfacePopup,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(context.dsR(14)),
         border: Border.all(color: iconColor.withValues(alpha: 0.4)),
         boxShadow: const <BoxShadow>[
           BoxShadow(
@@ -46,13 +50,13 @@ class BondeSnackBar extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(icon, color: iconColor, size: 20),
-          const SizedBox(width: 10),
+          Icon(icon, color: iconColor, size: context.dsW(20)),
+          SizedBox(width: context.dsW(10)),
           Expanded(
             child: Text(message, style: Theme.of(context).textTheme.bodyMedium),
           ),
           if (actionLabel != null && onAction != null) ...<Widget>[
-            const SizedBox(width: 8),
+            SizedBox(width: context.dsW(8)),
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
           ],
         ],

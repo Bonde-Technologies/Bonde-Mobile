@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/responsive.dart';
+
 /// Bonde text field with label, optional password visibility toggle, inline
 /// error message, prefix/suffix icons and multiline support.
 ///
@@ -148,7 +150,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
             context,
           ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: context.dsH(8)),
       ],
       TextField(
         controller: widget.controller,
@@ -167,7 +169,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
           hintText: widget.hint,
           errorText: widget.errorText,
           prefixIcon: widget.prefixIcon != null
-              ? Icon(widget.prefixIcon, size: 22)
+              ? Icon(widget.prefixIcon, size: context.dsW(22))
               : null,
           suffixIcon: widget.isPassword
               ? IconButton(
@@ -178,7 +180,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
                     _obscured
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
-                    size: 22,
+                    size: context.dsW(22),
                   ),
                   tooltip: _obscured ? 'Show' : 'Hide',
                 )

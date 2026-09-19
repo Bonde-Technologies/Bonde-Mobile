@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Branded full-bleed loading state: the app icon with a gentle looping
 /// pulse, an optional label, and optional centering.
@@ -26,7 +27,7 @@ class BondeLoadingIndicator extends StatelessWidget {
       children: <Widget>[
         _PulsingIcon(size: size),
         if (label != null) ...<Widget>[
-          const SizedBox(height: 14),
+          SizedBox(height: context.dsH(14)),
           Text(
             label!,
             style: Theme.of(
@@ -39,7 +40,7 @@ class BondeLoadingIndicator extends StatelessWidget {
 
     return centered
         ? Center(child: content)
-        : Padding(padding: const EdgeInsets.all(24), child: content);
+        : Padding(padding: EdgeInsets.all(context.dsW(24)), child: content);
   }
 }
 

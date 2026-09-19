@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Top callout of the Bonde insight overlay: a primary-colored title, the
 /// insight body copy, and trailing spacing that reserves the zone where the
@@ -27,19 +28,19 @@ class BondeInsightHeader extends StatelessWidget {
       Text(
         title,
         textAlign: TextAlign.left,
-        style: const TextStyle(
+        style: TextStyle(
           color: Brand.primary,
-          fontSize: 18,
+          fontSize: context.dsSp(18),
           fontWeight: FontWeight.bold,
         ),
       ),
-      const SizedBox(height: 8),
+      SizedBox(height: context.dsH(8)),
       Text(
         body,
         textAlign: TextAlign.left,
-        style: const TextStyle(
+        style: TextStyle(
           color: Brand.insightBodyText,
-          fontSize: 14,
+          fontSize: context.dsSp(14),
           height: 1.35,
         ),
       ),

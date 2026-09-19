@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
+import '../utils/responsive.dart';
 
 /// Primary action button for Bonde.
 ///
@@ -50,15 +51,15 @@ class BondeButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (isLoading) ...[
-          const SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2.4),
+          SizedBox(
+            width: context.dsW(20),
+            height: context.dsH(20),
+            child: const CircularProgressIndicator(strokeWidth: 2.4),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: context.dsW(10)),
         ] else if (icon != null) ...[
-          Icon(icon, size: 20),
-          const SizedBox(width: 8),
+          Icon(icon, size: context.dsW(20)),
+          SizedBox(width: context.dsW(8)),
         ],
         Flexible(
           child: Text(
@@ -84,7 +85,7 @@ class BondeButton extends StatelessWidget {
         onPressed: enabled ? onPressed : null,
         style: TextButton.styleFrom(
           foregroundColor: Brand.primary,
-          minimumSize: const Size(48, 40),
+          minimumSize: Size(context.dsW(48), context.dsH(40)),
         ),
         child: child,
       ),

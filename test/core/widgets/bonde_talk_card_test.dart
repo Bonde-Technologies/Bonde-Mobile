@@ -2,9 +2,11 @@ import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/widgets/bonde_talk_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/set_design_size.dart';
 
 void main() {
   testWidgets('renders title, subtitle and input box', (tester) async {
+    setDesignSize(tester);
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
