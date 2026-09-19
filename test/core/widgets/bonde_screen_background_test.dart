@@ -5,8 +5,6 @@ import 'package:bonde/core/widgets/bonde_screen_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/asset_mock.dart';
-
 void main() {
   Widget wrap(Widget child) => MaterialApp(
     theme: BondeTheme.dark(),
@@ -32,10 +30,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('blur background layers the glare image over the base', (
+  testWidgets('blur background paints the radial glow over the base', (
     tester,
   ) async {
-    mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(const Stack(fit: StackFit.expand, children: [
         BondeBlurBackground(),
@@ -43,24 +40,21 @@ void main() {
       ])),
     );
 
-    final baseBox = tester.widget<ColoredBox>(
+    final decor = tester.widget<DecoratedBox>(
       find.descendant(
-        of: find.byType(BondeSolidBackground),
-        matching: find.byType(ColoredBox),
+        of: find.byType(BondeBlurBackground),
+        matching: find.byType(DecoratedBox),
       ),
     );
-    expect(baseBox.color, Brand.background);
-
-    final image = tester.widget<Image>(
-      find.byWidgetPredicate(
-        (w) => w is Image && w.image is AssetImage,
-      ),
-    );
-    expect((image.image as AssetImage).assetName, BondeBlurBackground.blurAsset);
+    final decoration = decor.decoration as BoxDecoration;
+    final gradient = decoration.gradient as RadialGradient;
+    expect(gradient.center, BondeBlurBackground.glowCenter);
+    expect(gradient.radius, BondeBlurBackground.glowRadius);
+    expect(gradient.colors, <Color>[
+      BondeBlurBackground.glowColor,
+      Brand.background,
+    ]);
     expect(find.text('content'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.pump(); // let the image frame decode.
     expect(tester.takeException(), isNull);
   });
 
@@ -71,14 +65,23 @@ void main() {
       wrap(const BondeBlurBackground(overlayOpacity: 0)),
     );
 
-    expect(find.byType(Opacity), findsNothing);
+    final decor = tester.widget<DecoratedBox>(
+      find.descendant(
+        of: find.byType(BondeBlurBackground),
+        matching: find.byType(DecoratedBox),
+      ),
+    );
+    final decoration = decor.decoration as BoxDecoration;
+    final gradient = decoration.gradient as RadialGradient;
+    // Flat fill: glow tint lerps all the way to the base color.
+    expect(gradient.colors.first, Brand.background);
+    expect(gradient.colors.last, Brand.background);
     expect(find.byType(Image), findsNothing);
   });
 
   testWidgets('scaffold defaults to solid and honors a custom background', (
     tester,
   ) async {
-    mockImageAssets(tester);
     await tester.pumpWidget(
       wrap(const BondeScaffold(body: Text('page'))),
     );
