@@ -3,8 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../features/auth/presentation/session_cubit.dart';
-import '../../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/auth/presentation/session_cubit.dart';
+import '../../features/auth/presentation/sign_up_screen.dart';
+import '../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
@@ -59,11 +60,11 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.splash,
     builder: (context, _) => SplashScreen(
-      onFinished: () => context.go(AppRoutes.home),
+      onFinished: () => context.go(AppRoutes.register),
     ),
   ),
   GoRoute(path: AppRoutes.login, builder: (_, _) => const _LoginScreen()),
-  GoRoute(path: AppRoutes.register, builder: (_, _) => const _RegisterScreen()),
+  GoRoute(path: AppRoutes.register, builder: (_, _) => const SignUpScreen()),
   GoRoute(
     path: AppRoutes.verifyEmail,
     builder: (_, _) => const _VerifyEmailScreen(),
@@ -142,12 +143,6 @@ class _LoginScreen extends StatelessWidget {
   const _LoginScreen();
   @override
   Widget build(BuildContext context) => const _Placeholder(title: 'Login');
-}
-
-class _RegisterScreen extends StatelessWidget {
-  const _RegisterScreen();
-  @override
-  Widget build(BuildContext context) => const _Placeholder(title: 'Register');
 }
 
 class _VerifyEmailScreen extends StatelessWidget {
