@@ -3,6 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/forgot_password_otp_screen.dart';
+import '../../features/auth/presentation/forgot_password_screen.dart';
+import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/session_cubit.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
@@ -60,10 +63,10 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.splash,
     builder: (context, _) => SplashScreen(
-      onFinished: () => context.go(AppRoutes.register),
+      onFinished: () => context.go(AppRoutes.login),
     ),
   ),
-  GoRoute(path: AppRoutes.login, builder: (_, _) => const _LoginScreen()),
+  GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
   GoRoute(path: AppRoutes.register, builder: (_, _) => const SignUpScreen()),
   GoRoute(
     path: AppRoutes.verifyEmail,
@@ -71,7 +74,13 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,
-    builder: (_, _) => const _ForgotPasswordScreen(),
+    builder: (_, _) => const ForgotPasswordScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.verifyResetOtp}/:email',
+    builder: (_, state) => ForgotPasswordOtpScreen(
+      email: state.pathParameters['email']!,
+    ),
   ),
   GoRoute(
     path: AppRoutes.resetPassword,
@@ -139,24 +148,11 @@ final List<RouteBase> _routes = [
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
 
-class _LoginScreen extends StatelessWidget {
-  const _LoginScreen();
-  @override
-  Widget build(BuildContext context) => const _Placeholder(title: 'Login');
-}
-
 class _VerifyEmailScreen extends StatelessWidget {
   const _VerifyEmailScreen();
   @override
   Widget build(BuildContext context) =>
       const _Placeholder(title: 'Verify Email');
-}
-
-class _ForgotPasswordScreen extends StatelessWidget {
-  const _ForgotPasswordScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Forgot Password');
 }
 
 class _ResetPasswordScreen extends StatelessWidget {

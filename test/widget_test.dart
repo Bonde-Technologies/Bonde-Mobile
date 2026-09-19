@@ -49,13 +49,14 @@ void main() {
     await tester.pumpWidget(const BondeApp());
     await tester.pump();
 
-    // Splash plays first, then auto-advances into the register flow.
+    // Splash plays first, then auto-advances into the login flow.
     expect(find.text('AI-POWERED WALLET'), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
     expect(find.byType(BondeApp), findsOneWidget);
-    expect(find.text('Sign Up'), findsWidgets);
-    expect(find.text('Already an account? '), findsOneWidget);
+    expect(find.text('Welcome Back'), findsOneWidget);
+    expect(find.text('Login'), findsWidgets);
+    expect(find.text("Don't have an account? "), findsOneWidget);
   });
 }
