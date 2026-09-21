@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_globals.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
@@ -105,8 +106,14 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         case AuthEmailVerificationRequired():
           if (!mounted) return;
-          // 403 — email not yet verified. The verify screen re-requests the
-          // OTP (and a fresh token) on arrival.
+          // 403 — email not yet verified. Hold the credentials in memory
+          // (never persisted) so once the email OTP is entered the user is
+          // auto-logged-in and continues to phone verification — no second
+          // login step.
+          AppGlobals.pendingAutoLogin = (
+            email: state.email,
+            password: _passwordController.text,
+          );
           setState(() => _submitting = false);
           context.go(
             '${AppRoutes.verifyEmail}'

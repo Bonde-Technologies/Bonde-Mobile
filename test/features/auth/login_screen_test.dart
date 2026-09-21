@@ -64,9 +64,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// returns the canned 200 `{ accessToken, refreshToken, expiresIn }` response.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
@@ -85,14 +83,16 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{
-        'id': 'u-1',
-        'email': 'amina@bonde.app',
-        'phone': '0800111222',
-        'emailVerified': true,
-        'phoneVerified': phoneVerified,
-        'role': 'USER',
-      } as T,
+      data:
+          <String, dynamic>{
+                'id': 'u-1',
+                'email': 'amina@bonde.app',
+                'phone': '0800111222',
+                'emailVerified': true,
+                'phoneVerified': phoneVerified,
+                'role': 'USER',
+              }
+              as T,
     );
     await null;
     return result;
@@ -111,11 +111,13 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{
-        'accessToken': 'access-token-123',
-        'refreshToken': 'refresh-token-123',
-        'expiresIn': 900,
-      } as T,
+      data:
+          <String, dynamic>{
+                'accessToken': 'access-token-123',
+                'refreshToken': 'refresh-token-123',
+                'expiresIn': 900,
+              }
+              as T,
     );
     await null;
     return result;
@@ -147,7 +149,8 @@ class _Harness {
         ),
         GoRoute(
           path: AppRoutes.register,
-          builder: (_, _) => const Scaffold(body: Center(child: Text('Sign Up'))),
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Sign Up'))),
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
@@ -210,7 +213,10 @@ void main() {
 
     expect(find.byType(Image), findsWidgets);
     expect(find.text('Welcome Back'), findsOneWidget);
-    expect(find.text('Sign in to manage your AI finance agents'), findsOneWidget);
+    expect(
+      find.text('Sign in to manage your AI finance agents'),
+      findsOneWidget,
+    );
     expect(find.byType(TextField), findsNWidgets(2));
     expect(find.text('Forgot Password?'), findsOneWidget);
     expect(find.text('Login'), findsOneWidget);
@@ -287,6 +293,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.text('Email Verification'), findsOneWidget);
+    // Credentials are stashed so verify-email auto-logins (no second login).
+    expect(AppGlobals.pendingAutoLogin?.email, 'amina@bonde.app');
+    expect(AppGlobals.pendingAutoLogin?.password, 'hunter2.secure');
+    addTearDown(() => AppGlobals.pendingAutoLogin = null);
   });
 
   testWidgets('invalid fields show inline errors and never posts', (
