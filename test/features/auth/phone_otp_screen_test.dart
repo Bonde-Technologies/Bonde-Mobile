@@ -65,9 +65,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// canned `{ status }` responses for otp/send and otp/verify.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
@@ -83,14 +81,16 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{
-        'id': 'u-1',
-        'email': 'amina@bonde.app',
-        'phone': '+2348012345678',
-        'emailVerified': true,
-        'phoneVerified': true,
-        'role': 'USER',
-      } as T,
+      data:
+          <String, dynamic>{
+                'id': 'u-1',
+                'email': 'amina@bonde.app',
+                'phone': '+2348012345678',
+                'emailVerified': true,
+                'phoneVerified': true,
+                'role': 'USER',
+              }
+              as T,
     );
     await null;
     return result;
@@ -186,27 +186,28 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('renders title, subtitle with phone, fields, button and countdown', (
-    tester,
-  ) async {
-    await pumpScreen(tester);
+  testWidgets(
+    'renders title, subtitle with phone, fields, button and countdown',
+    (tester) async {
+      await pumpScreen(tester);
 
-    expect(find.byType(Image), findsWidgets);
-    expect(find.text('Enter Code'), findsOneWidget);
-    expect(
-      find.textContaining('+2348012345678', findRichText: true),
-      findsOneWidget,
-    );
-    expect(find.byType(TextField), findsNWidgets(4));
-    expect(find.text('Verify'), findsOneWidget);
-    expect(
-      find.textContaining('Resend code in 0:59', findRichText: true),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
+      expect(find.byType(Image), findsWidgets);
+      expect(find.text('Enter Code'), findsOneWidget);
+      expect(
+        find.textContaining('+2348•••••••78', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.byType(TextField), findsNWidgets(4));
+      expect(find.text('Verify'), findsOneWidget);
+      expect(
+        find.textContaining('Resend code in 0:59', findRichText: true),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
 
-    await tester.pumpWidget(const SizedBox());
-  });
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('Verify stays disabled until all digits are entered', (
     tester,

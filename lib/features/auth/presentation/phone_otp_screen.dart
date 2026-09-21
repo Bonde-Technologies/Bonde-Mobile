@@ -54,6 +54,16 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
 
   bool get _canSubmit => _controllers.every((c) => c.text.isNotEmpty);
 
+  String get _maskedPhone {
+    final String digits = widget.phone.replaceAll(RegExp(r'\D'), '');
+    if (digits.length <= 6) return widget.phone;
+
+    final String prefix = widget.phone.startsWith('+') ? '+' : '';
+    final int hiddenLength = digits.length - 6;
+    final String hiddenDigits = List.filled(hiddenLength, '•').join();
+    return '$prefix${digits.substring(0, 4)}$hiddenDigits${digits.substring(digits.length - 2)}';
+  }
+
   @override
   void initState() {
     super.initState();
@@ -229,7 +239,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                         text: 'Enter the 4-digit code we sent to\n',
                       ),
                       TextSpan(
-                        text: widget.phone,
+                        text: _maskedPhone,
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
