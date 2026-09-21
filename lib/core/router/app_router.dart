@@ -12,6 +12,7 @@ import '../../features/auth/presentation/session_cubit.dart';
 import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/auth/presentation/verify_email_screen.dart';
+import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
@@ -57,6 +58,20 @@ GoRouter createRouter(SessionCubit sessionCubit) {
             location != AppRoutes.login &&
             location != AppRoutes.register) {
           return AppRoutes.phoneVerification;
+        }
+
+        // Biometrics gate — runs after the phone gate: users who haven't
+        // enrolled (or skipped) a biometric are shown the enrollment screen
+        // before reaching the shell.
+        final biometricEnabled = user?.isBiometricEnabled ?? true;
+        if (phoneVerified &&
+            !biometricEnabled &&
+            !AppGlobals.biometricsSkipped &&
+            location != AppRoutes.biometrics &&
+            location != AppRoutes.splash &&
+            location != AppRoutes.login &&
+            location != AppRoutes.register) {
+          return AppRoutes.biometrics;
         }
       }
 
@@ -105,6 +120,10 @@ final List<RouteBase> _routes = [
     path: AppRoutes.phoneOtp,
     builder: (_, state) =>
         PhoneOtpScreen(phone: state.uri.queryParameters['phone'] ?? ''),
+  ),
+  GoRoute(
+    path: AppRoutes.biometrics,
+    builder: (_, _) => const EnableBiometricsScreen(),
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,

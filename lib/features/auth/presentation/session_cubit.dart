@@ -4,8 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/config/app_globals.dart';
 import '../../../core/constants/endpoints.dart';
+import '../../../core/di/di.dart';
 import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/services/biometric_service.dart';
 import '../../../core/storage/token_storage.dart';
 
 /// Bootstraps and manages the global authentication session.
@@ -45,6 +47,7 @@ class SessionCubit extends Cubit<SessionState> {
   Future<void> logout() async {
     await _tokenStorage.clearAll();
     AppGlobals.phoneVerificationSkipped = false;
+    AppGlobals.biometricsSkipped = false;
     emit(const SessionState.loggedOut());
   }
 
@@ -52,6 +55,7 @@ class SessionCubit extends Cubit<SessionState> {
   Future<void> onSessionExpired() async {
     await _tokenStorage.clearAll();
     AppGlobals.phoneVerificationSkipped = false;
+    AppGlobals.biometricsSkipped = false;
     emit(const SessionState.sessionExpired());
   }
 
@@ -121,6 +125,15 @@ class SessionCubit extends Cubit<SessionState> {
 
       final userMetadata = principal?['userMetadata'];
       final meta = userMetadata is Map<String, dynamic> ? userMetadata : null;
+      bool biometricEnabled = seed?.isBiometricEnabled ?? false;
+      if (getIt.isRegistered<BiometricService>()) {
+        try {
+          biometricEnabled = await getIt<BiometricService>()
+              .isBiometricEnabled();
+        } on Exception {
+          biometricEnabled = false;
+        }
+      }
       final user = AuthUserData(
         id: (profile?['id'] as String?) ?? seed?.id ?? '',
         email:
@@ -145,6 +158,7 @@ class SessionCubit extends Cubit<SessionState> {
             profile?['phoneVerified'] as bool? ??
             seed?.isPhoneVerified ??
             false,
+        isBiometricEnabled: biometricEnabled,
         role: principal?['role'] as String? ?? seed?.role ?? 'USER',
       );
 

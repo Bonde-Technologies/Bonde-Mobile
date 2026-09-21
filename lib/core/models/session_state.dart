@@ -47,6 +47,7 @@ class AuthUserData {
     this.avatarUrl,
     this.isEmailVerified = false,
     this.isPhoneVerified = false,
+    this.isBiometricEnabled = false,
     this.role = 'USER',
   });
 
@@ -57,5 +58,10 @@ class AuthUserData {
   final String? avatarUrl;
   final bool isEmailVerified;
   final bool isPhoneVerified;
+
+  /// Whether the user has enabled biometric enrollment on this device. Read
+  /// from local secure storage during session fetch; drives the biometrics
+  /// onboarding gate.
+  final bool isBiometricEnabled;
   final String role;
 }

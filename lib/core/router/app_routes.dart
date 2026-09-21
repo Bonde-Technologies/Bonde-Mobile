@@ -13,6 +13,9 @@ abstract final class AppRoutes {
   static const phoneVerification = '/phone-verification';
   static const phoneOtp = '/phone-otp';
 
+  // Session-required onboarding (biometrics enrollment)
+  static const biometrics = '/biometrics';
+
   static const onboarding = '/onboarding';
 
   // Authenticated shell

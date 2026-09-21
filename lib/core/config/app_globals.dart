@@ -19,4 +19,9 @@ abstract final class AppGlobals {
   /// true the phone gate lets the user reach the shell without a verified
   /// phone. In-memory only: cleared on logout/expiry and reset on restart.
   static bool phoneVerificationSkipped = false;
+
+  /// Set when the user taps "Not Right Now" on the biometrics enrollment
+  /// screen. While true the biometrics gate is skipped for the current
+  /// session. In-memory only: cleared on logout/expiry and reset on restart.
+  static bool biometricsSkipped = false;
 }
