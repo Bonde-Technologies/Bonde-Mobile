@@ -17,6 +17,26 @@ final class AuthSuccess extends AuthState {
   const AuthSuccess();
 }
 
+/// Email OTP confirmed (`/auth/verify-email` succeeded). The account is fully
+/// usable; a session may not exist yet (register flow) so callers continue the
+/// onboarding gate from here.
+final class AuthEmailVerified extends AuthState {
+  const AuthEmailVerified({required this.email});
+  final String email;
+}
+
+/// Login failed with 403 — the account's email has not been verified yet.
+final class AuthEmailVerificationRequired extends AuthState {
+  const AuthEmailVerificationRequired({required this.email});
+  final String email;
+}
+
+/// The caller must complete phone verification before entering the app.
+final class AuthNeedsPhoneVerification extends AuthState {
+  const AuthNeedsPhoneVerification({required this.phone});
+  final String phone;
+}
+
 final class AuthFailure extends AuthState {
   const AuthFailure(this.message);
   final String message;

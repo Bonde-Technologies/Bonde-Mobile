@@ -85,37 +85,67 @@ class SessionCubit extends Cubit<SessionState> {
     }
   }
 
+  /// Re-reads the current user/profile from the API and re-emits the session.
+  Future<void> refreshProfileNow() async {
+    final current = state;
+    if (current is SessionAuthenticated) {
+      await _fetchAndEmitUser(accessToken: current.session.accessToken);
+    }
+  }
+
   Future<void> _fetchAndEmitUser({
     required String accessToken,
     AuthUserData? seed,
   }) async {
     try {
-      final response = await _apiClient.get<dynamic>(Endpoints.authMe);
-      final data = response.data;
-      // `/auth/me` returns AuthPrincipalDto: { userId, email, phone, role, ... }.
-      if (data is Map<String, dynamic>) {
-        final userMetadata = data['userMetadata'];
-        final principal = AuthUserData(
-          id: (data['userId'] ?? data['id'] ?? '') as String,
-          email: (data['email'] ?? '') as String,
-          phone: data['phone'] as String?,
-          fullName: (userMetadata is Map<String, dynamic>
-              ? userMetadata['fullName'] as String?
-              : null) ??
-              seed?.fullName,
-          avatarUrl: (userMetadata is Map<String, dynamic>
-              ? userMetadata['avatarUrl'] as String?
-              : null) ??
-              seed?.avatarUrl,
-          role: (data['role'] as String?) ?? seed?.role ?? 'USER',
-        );
-        final currentSession = state;
-        if (currentSession is SessionAuthenticated) {
-          emit(SessionState.authenticated(
-            session: currentSession.session,
-            user: principal,
-          ));
-        }
+      Map<String, dynamic>? principal;
+      try {
+        final response = await _apiClient.get<dynamic>(Endpoints.authMe);
+        final data = response.data;
+        if (data is Map<String, dynamic>) principal = data;
+      } on Exception {
+        principal = null;
+      }
+
+      // `/profile` carries the verification flags the session needs to gate
+      // onboarding; `/auth/me` supplies the role.
+      Map<String, dynamic>? profile;
+      try {
+        final response = await _apiClient.get<dynamic>(Endpoints.profile);
+        final data = response.data;
+        if (data is Map<String, dynamic>) profile = data;
+      } on Exception {
+        profile = null;
+      }
+
+      final userMetadata = principal?['userMetadata'];
+      final meta = userMetadata is Map<String, dynamic> ? userMetadata : null;
+      final user = AuthUserData(
+        id: (profile?['id'] as String?) ?? seed?.id ?? '',
+        email: (profile?['email'] as String?) ??
+            principal?['email'] as String? ??
+            seed?.email ??
+            '',
+        fullName: (profile?['fullName'] as String?) ??
+            meta?['fullName'] as String? ??
+            seed?.fullName,
+        phone: (profile?['phone'] as String?) ?? principal?['phone'] as String?,
+        avatarUrl: (profile?['avatarUrl'] as String?) ??
+            meta?['avatarUrl'] as String? ??
+            seed?.avatarUrl,
+        isEmailVerified:
+            profile?['emailVerified'] as bool? ?? seed?.isEmailVerified ?? false,
+        isPhoneVerified:
+            profile?['phoneVerified'] as bool? ?? seed?.isPhoneVerified ?? false,
+        role: principal?['role'] as String? ?? seed?.role ?? 'USER',
+      );
+
+      final currentSession = state;
+      if (currentSession is SessionAuthenticated) {
+        emit(SessionState.authenticated(
+          session: currentSession.session,
+          user: user,
+        ));
       }
     } on Exception catch (_) {
       // Non-critical — session stays valid without user details.

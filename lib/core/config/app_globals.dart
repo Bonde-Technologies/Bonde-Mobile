@@ -9,4 +9,9 @@ abstract final class AppGlobals {
       GlobalKey<NavigatorState>();
   static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
       GlobalKey<ScaffoldMessengerState>();
+
+  /// Ephemeral credentials held only for the register → verify-email → auto-login
+  /// transition. Written by the sign-up screen and consumed (then cleared) by
+  /// the email-verification screen; never persisted.
+  static ({String email, String password})? pendingAutoLogin;
 }

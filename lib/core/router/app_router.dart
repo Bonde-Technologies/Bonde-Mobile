@@ -6,9 +6,12 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/forgot_password_otp_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/phone_otp_screen.dart';
+import '../../features/auth/presentation/phone_verification_screen.dart';
 import '../../features/auth/presentation/session_cubit.dart';
 import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
+import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
@@ -36,9 +39,26 @@ GoRouter createRouter(SessionCubit sessionCubit) {
     refreshListenable: adapter,
     routes: _routes,
     redirect: (context, state) {
-      if (!_authGateEnabled) return null;
+      // Onboarding gate — applies to every authentication (fresh login and
+      // cold-start restore): users whose phone is not verified are kept on the
+      // phone-verification flow until it completes. Runs independently of the
+      // auth gate below.
       final sessionState = sessionCubit.state;
       final location = state.matchedLocation;
+      if (sessionState is SessionAuthenticated) {
+        final user = sessionState.user;
+        final phoneVerified = user?.isPhoneVerified ?? true;
+        if (!phoneVerified &&
+            location != AppRoutes.phoneVerification &&
+            location != AppRoutes.phoneOtp &&
+            location != AppRoutes.splash &&
+            location != AppRoutes.login &&
+            location != AppRoutes.register) {
+          return AppRoutes.phoneVerification;
+        }
+      }
+
+      if (!_authGateEnabled) return null;
       final isAuthRoute = AppRoutes.isAuthRoute(location);
 
       switch (sessionState) {
@@ -63,15 +83,26 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.splash,
-    builder: (context, _) => SplashScreen(
-      onFinished: () => context.go(AppRoutes.login),
-    ),
+    builder: (context, _) =>
+        SplashScreen(onFinished: () => context.go(AppRoutes.login)),
   ),
   GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
   GoRoute(path: AppRoutes.register, builder: (_, _) => const SignUpScreen()),
   GoRoute(
     path: AppRoutes.verifyEmail,
-    builder: (_, _) => const _VerifyEmailScreen(),
+    builder: (_, state) => VerifyEmailScreen(
+      email: state.uri.queryParameters['email'] ?? '',
+      registrationToken: state.uri.queryParameters['token'],
+    ),
+  ),
+  GoRoute(
+    path: AppRoutes.phoneVerification,
+    builder: (_, _) => const PhoneVerificationScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.phoneOtp,
+    builder: (_, state) =>
+        PhoneOtpScreen(phone: state.uri.queryParameters['phone'] ?? ''),
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,
@@ -79,9 +110,8 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: '${AppRoutes.verifyResetOtp}/:email',
-    builder: (_, state) => ForgotPasswordOtpScreen(
-      email: state.pathParameters['email']!,
-    ),
+    builder: (_, state) =>
+        ForgotPasswordOtpScreen(email: state.pathParameters['email']!),
   ),
   GoRoute(
     path: '${AppRoutes.resetPassword}/:resetToken',
@@ -150,13 +180,6 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _VerifyEmailScreen extends StatelessWidget {
-  const _VerifyEmailScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Verify Email');
-}
 
 class _OnboardingScreen extends StatelessWidget {
   const _OnboardingScreen();

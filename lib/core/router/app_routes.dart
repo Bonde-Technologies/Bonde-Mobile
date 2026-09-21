@@ -8,6 +8,11 @@ abstract final class AppRoutes {
   static const forgotPassword = '/forgot-password';
   static const verifyResetOtp = '/verify-reset-otp';
   static const resetPassword = '/reset-password';
+
+  // Session-required onboarding (phone verification)
+  static const phoneVerification = '/phone-verification';
+  static const phoneOtp = '/phone-otp';
+
   static const onboarding = '/onboarding';
 
   // Authenticated shell

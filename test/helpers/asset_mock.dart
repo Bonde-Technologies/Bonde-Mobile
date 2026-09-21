@@ -29,6 +29,8 @@ const List<String> defaultImageAssets = <String>[
   'assets/icons/input/email.png',
   'assets/icons/input/padlock.png',
   'assets/icons/input/user.png',
+  'assets/icons/verification/email.png',
+  'assets/icons/verification/phone.png',
   'assets/images/background/background-blur.png',
   'assets/images/card/card_pattern.png',
   'assets/logo/logo.png',

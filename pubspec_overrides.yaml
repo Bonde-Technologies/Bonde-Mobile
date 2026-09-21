@@ -1,0 +1,6 @@
+# Temporary pin: cupertino_ui 1.1.0 / material_ui 1.3.0 use @awaitNotRequired,
+# which does not exist in Dart 3.12.1 (this SDK). The previously-resolved
+# 1.0.2 / 1.2.0 builds compile cleanly.
+dependency_overrides:
+  cupertino_ui: 1.0.2
+  material_ui: 1.2.0

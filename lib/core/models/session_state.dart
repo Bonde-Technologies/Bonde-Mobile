@@ -46,6 +46,7 @@ class AuthUserData {
     this.phone,
     this.avatarUrl,
     this.isEmailVerified = false,
+    this.isPhoneVerified = false,
     this.role = 'USER',
   });
 
@@ -55,5 +56,6 @@ class AuthUserData {
   final String? phone;
   final String? avatarUrl;
   final bool isEmailVerified;
+  final bool isPhoneVerified;
   final String role;
 }

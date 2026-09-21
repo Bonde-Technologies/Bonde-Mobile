@@ -24,6 +24,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthRegisterRequested>(_onRegister);
     on<AuthVerifyEmailRequested>(_onVerifyEmail);
     on<AuthResendVerificationOtp>(_onResendOtp);
+    on<AuthUpdatePhoneRequested>(_onUpdatePhone);
+    on<AuthResendPhoneOtp>(_onResendPhoneOtp);
+    on<AuthVerifyPhoneOtpRequested>(_onVerifyPhoneOtp);
     on<AuthForgotPasswordRequested>(_onForgotPassword);
     on<AuthVerifyResetOtpRequested>(_onVerifyResetOtp);
     on<AuthResetPasswordRequested>(_onResetPassword);
@@ -66,8 +69,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         refreshToken: refreshToken ?? '',
         expiry: expiry,
       );
-      emit(const AuthSuccess());
+      emit(await _phoneVerified() ? const AuthSuccess() : const AuthNeedsPhoneVerification(phone: ''));
     } on Exception catch (e) {
+      if (e is ApiFailure && e.statusCode == 403) {
+        emit(AuthEmailVerificationRequired(email: event.email));
+        return;
+      }
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));
     }
@@ -121,7 +128,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         },
       );
       _feedback?.showToast('Email verified', type: FeedbackType.success);
-      emit(const AuthSuccess());
+      emit(AuthEmailVerified(email: event.email));
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));
@@ -135,12 +142,87 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     try {
-      await _api.post<dynamic>(
+      final response = await _api.post<dynamic>(
         Endpoints.authResendVerificationOtp,
         data: <String, dynamic>{'email': event.email},
       );
       _feedback?.showToast('OTP resent', type: FeedbackType.info);
-    } on Exception catch (_) {}
+      final data = response.data;
+      final registrationToken = data is Map<String, dynamic>
+          ? data['registrationToken'] as String?
+          : null;
+      emit(AuthNeedsVerification(
+        email: event.email,
+        registrationToken: registrationToken,
+      ));
+    } on Exception catch (_) {
+      // Resend is best-effort; the user can retry from the button.
+    }
+  }
+
+  // ---- phone verification ----
+
+  /// Saves the phone on the profile, then dispatches an SMS code to it.
+  Future<void> _onUpdatePhone(
+    AuthUpdatePhoneRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      await _api.patch<dynamic>(
+        Endpoints.profile,
+        data: <String, dynamic>{'phone': event.phone},
+      );
+      await _api.post<dynamic>(
+        Endpoints.otpSend,
+        data: <String, dynamic>{'channel': 'PHONE', 'target': event.phone},
+      );
+      emit(AuthNeedsPhoneVerification(phone: event.phone));
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  /// Re-sends an SMS code to the saved phone number.
+  Future<void> _onResendPhoneOtp(
+    AuthResendPhoneOtp event,
+    Emitter<AuthState> emit,
+  ) async {
+    try {
+      await _api.post<dynamic>(
+        Endpoints.otpSend,
+        data: <String, dynamic>{'channel': 'PHONE', 'target': event.phone},
+      );
+      _feedback?.showToast('OTP resent', type: FeedbackType.info);
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
+  }
+
+  /// Confirms the phone code, then refreshes the session's profile so the
+  /// onboarding gate releases the user into the app.
+  Future<void> _onVerifyPhoneOtp(
+    AuthVerifyPhoneOtpRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      await _api.post<dynamic>(
+        Endpoints.otpVerify,
+        data: <String, dynamic>{
+          'channel': 'PHONE',
+          'target': event.phone,
+          'code': event.otp,
+        },
+      );
+      await _session.refreshProfileNow();
+      emit(const AuthSuccess());
+    } on Exception catch (e) {
+      final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
+      emit(AuthFailure(failure.message));
+    }
   }
 
   // ---- forgot password ----
@@ -226,5 +308,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     await _session.logout();
     emit(const AuthLoggedOut());
+  }
+
+  /// Post-login onboarding gate. A failed profile read degrades to "verified"
+  /// so a network blip can never strand an otherwise-good sign-in.
+  Future<bool> _phoneVerified() async {
+    try {
+      final response = await _api.get<dynamic>(Endpoints.profile);
+      final data = response.data;
+      if (data is Map<String, dynamic>) {
+        return data['phoneVerified'] as bool? ?? false;
+      }
+    } on Exception {
+      // fall through to verified
+    }
+    return true;
   }
 }

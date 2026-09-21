@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_globals.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
@@ -52,7 +53,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool get _nameValid => _nameController.text.trim().isNotEmpty;
   bool get _emailValid =>
       Validators.email(_emailController.text.trim()) == null;
-  bool get _passwordValid => Validators.password(_passwordController.text) == null;
+  bool get _passwordValid =>
+      Validators.password(_passwordController.text) == null;
   bool get _fieldsValid => _nameValid && _emailValid && _passwordValid;
   bool get _canSubmit => _fieldsValid && _isAgreed;
 
@@ -63,8 +65,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       _emailTouched ? Validators.email(_emailController.text.trim()) : null;
   String? get _passwordError =>
       _passwordTouched ? Validators.password(_passwordController.text) : null;
-  bool get _termsError =>
-      !_isAgreed && (_termsTouched || _fieldsValid);
+  bool get _termsError => !_isAgreed && (_termsTouched || _fieldsValid);
 
   @override
   void initState() {
@@ -103,7 +104,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
     bloc: _bloc,
-    listenWhen: (previous, current) => previous.runtimeType != current.runtimeType,
+    listenWhen: (previous, current) =>
+        previous.runtimeType != current.runtimeType,
     listener: (context, state) {
       switch (state) {
         case AuthFailure():
@@ -115,8 +117,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
           );
         case AuthNeedsVerification():
           if (!mounted) return;
+          final token = state.registrationToken;
+          if (token == null || token.isEmpty) {
+            getIt<UiFeedbackService>().showSnackBar(
+              'We could not start verification. Please try again.',
+              type: FeedbackType.error,
+            );
+            return;
+          }
           setState(() => _submitting = false);
-          context.go(AppRoutes.verifyEmail);
+          // Hold the credentials in memory (never persisted) so the verified
+          // user is auto-logged-in without an extra login step.
+          AppGlobals.pendingAutoLogin = (
+            email: state.email,
+            password: _passwordController.text,
+          );
+          context.go(
+            '${AppRoutes.verifyEmail}'
+            '?email=${Uri.encodeQueryComponent(state.email)}'
+            '&token=${Uri.encodeQueryComponent(token)}',
+          );
         default:
           break;
       }
@@ -125,7 +145,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       showBack: false,
       background: const BondeBlurBackground(),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(24), vertical: context.dsH(36)),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(24),
+          vertical: context.dsH(36),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -249,10 +272,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             if (_termsError)
               Padding(
-                padding: EdgeInsets.only(top: context.dsH(6), left: context.dsW(36)),
+                padding: EdgeInsets.only(
+                  top: context.dsH(6),
+                  left: context.dsW(36),
+                ),
                 child: Text(
                   'Please accept the terms to continue',
-                  style: TextStyle(color: Brand.error, fontSize: context.dsSp(12)),
+                  style: TextStyle(
+                    color: Brand.error,
+                    fontSize: context.dsSp(12),
+                  ),
                 ),
               ),
             SizedBox(height: context.dsH(28)),

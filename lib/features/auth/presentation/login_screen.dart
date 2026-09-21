@@ -45,7 +45,8 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _emailTouched = false;
   bool _passwordTouched = false;
 
-  bool get _emailValid => Validators.email(_emailController.text.trim()) == null;
+  bool get _emailValid =>
+      Validators.email(_emailController.text.trim()) == null;
   bool get _passwordValid =>
       Validators.required(_passwordController.text, 'Password') == null;
   bool get _canSubmit => _emailValid && _passwordValid;
@@ -91,7 +92,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
     bloc: _bloc,
-    listenWhen: (previous, current) => previous.runtimeType != current.runtimeType,
+    listenWhen: (previous, current) =>
+        previous.runtimeType != current.runtimeType,
     listener: (context, state) {
       switch (state) {
         case AuthFailure():
@@ -101,6 +103,19 @@ class _LoginScreenState extends State<LoginScreen> {
             state.message,
             type: FeedbackType.error,
           );
+        case AuthEmailVerificationRequired():
+          if (!mounted) return;
+          // 403 — email not yet verified. The verify screen re-requests the
+          // OTP (and a fresh token) on arrival.
+          setState(() => _submitting = false);
+          context.go(
+            '${AppRoutes.verifyEmail}'
+            '?email=${Uri.encodeQueryComponent(state.email)}',
+          );
+        case AuthNeedsPhoneVerification():
+          if (!mounted) return;
+          setState(() => _submitting = false);
+          context.go(AppRoutes.phoneVerification);
         case AuthSuccess():
           if (!mounted) return;
           setState(() => _submitting = false);
@@ -113,7 +128,10 @@ class _LoginScreenState extends State<LoginScreen> {
       showBack: false,
       background: const BondeBlurBackground(),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(24), vertical: context.dsH(36)),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(24),
+          vertical: context.dsH(36),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -141,10 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Text(
                 'Sign in to manage your AI finance agents',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white60,
-                  fontSize: 15,
-                ),
+                style: TextStyle(color: Colors.white60, fontSize: 15),
               ),
             ),
             SizedBox(height: context.dsH(36)),

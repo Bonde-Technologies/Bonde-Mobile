@@ -23,9 +23,17 @@ final class AuthRegisterRequested extends AuthEvent {
 }
 
 final class AuthVerifyEmailRequested extends AuthEvent {
-  const AuthVerifyEmailRequested({required this.token, required this.otp});
+  const AuthVerifyEmailRequested({
+    required this.email,
+    required this.token,
+    required this.otp,
+  });
 
-  /// One-time `registrationToken` returned by `/auth/register`.
+  /// Email the code belongs to (used to continue the auto-login gate).
+  final String email;
+
+  /// One-time `registrationToken` returned by `/auth/register` or
+  /// `/auth/resend-verification-otp`.
   final String token;
   final String otp;
 }
@@ -33,6 +41,25 @@ final class AuthVerifyEmailRequested extends AuthEvent {
 final class AuthResendVerificationOtp extends AuthEvent {
   const AuthResendVerificationOtp({required this.email});
   final String email;
+}
+
+/// Saves the phone on the profile and dispatches a fresh phone OTP to it.
+final class AuthUpdatePhoneRequested extends AuthEvent {
+  const AuthUpdatePhoneRequested({required this.phone});
+  final String phone;
+}
+
+/// Re-sends a phone OTP to the caller's saved phone number.
+final class AuthResendPhoneOtp extends AuthEvent {
+  const AuthResendPhoneOtp({required this.phone});
+  final String phone;
+}
+
+/// Confirms the phone with the 4-digit code delivered by SMS.
+final class AuthVerifyPhoneOtpRequested extends AuthEvent {
+  const AuthVerifyPhoneOtpRequested({required this.phone, required this.otp});
+  final String phone;
+  final String otp;
 }
 
 final class AuthForgotPasswordRequested extends AuthEvent {

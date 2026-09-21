@@ -72,6 +72,10 @@ class _RecordingApiClient extends ApiClient {
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   Object? nextError;
 
+  /// When false (default) the canned `/profile` reports an unverified phone,
+  /// which should route a successful login into phone verification.
+  bool phoneVerified = false;
+
   @override
   Future<Response<T>> get<T>(
     String path, {
@@ -82,8 +86,11 @@ class _RecordingApiClient extends ApiClient {
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
       data: <String, dynamic>{
-        'userId': 'u-1',
+        'id': 'u-1',
         'email': 'amina@bonde.app',
+        'phone': '0800111222',
+        'emailVerified': true,
+        'phoneVerified': phoneVerified,
         'role': 'USER',
       } as T,
     );
@@ -146,6 +153,16 @@ class _Harness {
           path: AppRoutes.forgotPassword,
           builder: (_, _) =>
               const Scaffold(body: Center(child: Text('Forgot Password'))),
+        ),
+        GoRoute(
+          path: AppRoutes.verifyEmail,
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Email Verification'))),
+        ),
+        GoRoute(
+          path: AppRoutes.phoneVerification,
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Phone Verification'))),
         ),
         GoRoute(
           path: AppRoutes.home,
@@ -215,7 +232,9 @@ void main() {
     expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
   });
 
-  testWidgets('valid submit posts login and routes to home', (tester) async {
+  testWidgets('valid submit posts login and routes to phone verification', (
+    tester,
+  ) async {
     final harness = await pumpLogin(tester);
     await fillValidForm(tester);
 
@@ -229,7 +248,45 @@ void main() {
       'email': 'amina@bonde.app',
       'password': 'hunter2.secure',
     });
+    // Phone not verified on the profile → onboarding gate sends the user to
+    // the phone-verification screen instead of home.
+    expect(find.text('Phone Verification'), findsOneWidget);
+    expect(find.text('Home'), findsNothing);
+  });
+
+  testWidgets('valid login with a verified phone routes straight to home', (
+    tester,
+  ) async {
+    final harness = await pumpLogin(tester);
+    harness.apiClient.phoneVerified = true;
+    await fillValidForm(tester);
+
+    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 600));
+
+    expect(harness.apiClient.postedBodies, hasLength(1));
     expect(find.text('Home'), findsOneWidget);
+  });
+
+  testWidgets('unverified email (403) routes to email verification', (
+    tester,
+  ) async {
+    final harness = await pumpLogin(tester);
+    harness.apiClient.nextError = const ApiFailure(
+      kind: FailureKind.unauthorized,
+      statusCode: 403,
+      message: 'Email not verified',
+    );
+    await fillValidForm(tester);
+
+    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 600));
+
+    expect(find.text('Email Verification'), findsOneWidget);
   });
 
   testWidgets('invalid fields show inline errors and never posts', (
