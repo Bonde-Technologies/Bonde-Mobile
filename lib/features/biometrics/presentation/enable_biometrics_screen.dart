@@ -1,143 +1,45 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_globals.dart';
-import '../../../core/constants/endpoints.dart';
-import '../../../core/di/di.dart';
-import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
-import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
-import 'widgets/biometric_result_bottom_sheet.dart';
 
 /// The biometric option the user wants to enroll.
 enum BiometricType { face, fingerprint }
 
-/// Post-login onboarding screen: choose a biometric method, trigger the OS
-/// enrollment prompt, then register the device before reaching the shell.
+/// Post-login onboarding screen: choose a biometric method, then the chosen
+/// scan screen runs the OS enrollment prompt and registers the device before
+/// reaching the shell.
 ///
 /// Reached via the biometrics onboarding gate in the router when the session
 /// profile reports no enrolled biometric. "Not Right Now" defers enrollment to
 /// the next fresh login (in-memory skip, see [AppGlobals.biometricsSkipped]).
 class EnableBiometricsScreen extends StatefulWidget {
-  const EnableBiometricsScreen({
-    super.key,
-    this.biometricService,
-    this.apiClient,
-  });
-
-  /// Optional pre-built services; defaults to the service locator. Injected in
-  /// tests.
-  final BiometricService? biometricService;
-  final ApiClient? apiClient;
+  const EnableBiometricsScreen({super.key});
 
   @override
   State<EnableBiometricsScreen> createState() => _EnableBiometricsScreenState();
 }
 
 class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
-  late final BiometricService _biometricService;
-  late final ApiClient _apiClient;
-
   BiometricType _selected = BiometricType.face;
-
-  /// True while the OS biometric dialog is on screen (disables taps).
-  bool _prompting = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _biometricService = widget.biometricService ?? getIt<BiometricService>();
-    _apiClient = widget.apiClient ?? getIt<ApiClient>();
-  }
 
   bool get _isFace => _selected == BiometricType.face;
 
-  String get _methodName => _isFace ? 'Face Recognition' : 'Fingerprint Scan';
-
-  String get _reason =>
-      'Authenticate with $_methodName to enable biometric sign-in on Bonde.';
-
-  String get _enrollmentType => _isFace ? 'FACE' : 'FINGERPRINT';
-
   void _select(BiometricType type) {
-    if (_prompting) return;
     setState(() => _selected = type);
   }
 
-  /// Continue: face recognition opens the scan screen (which runs the OS
-  /// prompt after the scan animation); fingerprint enrolls directly here.
+  /// Continue opens the scan screen for the selected method, which runs the OS
+  /// prompt after the scan animation.
   void _onContinue() {
-    if (_prompting) return;
-    if (_isFace) {
-      context.push(AppRoutes.faceRecognition);
-      return;
-    }
-    unawaited(_enroll());
-  }
-
-  /// Runs the OS acceptance prompt for the selected method, then persists the
-  /// enrollment locally, reports the device to the server and presents the
-  /// result sheet.
-  Future<void> _enroll() async {
-    if (_prompting) return;
-
-    final bool available = await _biometricService.isBiometricAvailable();
-    if (!mounted) return;
-    if (!available) {
-      await BiometricResultBottomSheet.show(
-        context,
-        isSuccess: false,
-        onPrimaryAction: () => unawaited(_enroll()),
-      );
-      return;
-    }
-
-    setState(() => _prompting = true);
-    final bool granted = await _biometricService.authenticate(reason: _reason);
-    if (!mounted) return;
-    setState(() => _prompting = false);
-
-    if (!granted) {
-      await BiometricResultBottomSheet.show(
-        context,
-        isSuccess: false,
-        onPrimaryAction: () => unawaited(_enroll()),
-      );
-      return;
-    }
-
-    await _biometricService.setBiometricEnabled(true);
-    unawaited(_registerDevice());
-    if (!mounted) return;
-
-    await BiometricResultBottomSheet.show(
-      context,
-      isSuccess: true,
-      onPrimaryAction: () {},
+    context.push(
+      _isFace ? AppRoutes.faceRecognition : AppRoutes.fingerprintScan,
     );
-    // However the sheet is closed, a successful enrollment proceeds to the
-    // shell.
-    if (!mounted) return;
-    context.go(AppRoutes.home);
-  }
-
-  /// Best-effort server-side device enrolment. Failures are non-fatal: the
-  /// local enrollment already succeeded.
-  Future<void> _registerDevice() async {
-    try {
-      await _apiClient.post<dynamic>(
-        Endpoints.biometricDevices,
-        data: <String, dynamic>{'biometricType': _enrollmentType},
-      );
-    } on Exception {
-      // Ignored — local enrollment stands.
-    }
   }
 
   void _skip() {
@@ -338,7 +240,7 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
     width: double.infinity,
     height: context.dsH(54),
     child: FilledButton(
-      onPressed: _prompting ? null : _onContinue,
+      onPressed: _onContinue,
       style: FilledButton.styleFrom(
         backgroundColor: Brand.primary,
         foregroundColor: Brand.onPrimary,
@@ -359,7 +261,7 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
 
   Widget _buildNotRightNow(BuildContext context) => Center(
     child: TextButton(
-      onPressed: _prompting ? null : _skip,
+      onPressed: _skip,
       style: TextButton.styleFrom(
         padding: EdgeInsets.symmetric(vertical: context.dsH(8)),
       ),

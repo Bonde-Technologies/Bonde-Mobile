@@ -8,7 +8,6 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/features/biometrics/presentation/enable_biometrics_screen.dart';
-import 'package:bonde/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -138,6 +137,12 @@ class _Harness {
               const Scaffold(body: Center(child: Text('Face Scan'))),
         ),
         GoRoute(
+          path: AppRoutes.fingerprintScan,
+          builder: (_, _) => const Scaffold(
+            body: Center(child: Text('Fingerprint Scan Stub')),
+          ),
+        ),
+        GoRoute(
           path: AppRoutes.home,
           builder: (_, _) => const Scaffold(body: Center(child: Text('Home'))),
         ),
@@ -214,83 +219,20 @@ void main() {
     expect(find.text('Home'), findsNothing);
   });
 
-  testWidgets(
-    'tapping a card then Continue prompts the OS and on acceptance shows the success sheet then routes home',
-    (tester) async {
-      final harness = await pumpScreen(tester);
-
-      await tester.tap(find.text('Fingerprint Scan'));
-      await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
-      await tester.pumpAndSettle();
-
-      expect(harness.binding.authCalls, 1);
-      expect(harness.binding.lastReason, contains('Fingerprint Scan'));
-      expect(harness.binding.enabled, isTrue);
-      expect(harness.apiClient.postedPaths, contains('/biometric-devices'));
-      expect(harness.apiClient.postedBodies.single, <String, dynamic>{
-        'biometricType': 'FINGERPRINT',
-      });
-      expect(find.text('Biometrics Enabled'), findsOneWidget);
-      expect(find.text('Home'), findsNothing);
-
-      await tester.tap(
-        find.descendant(
-          of: find.byType(BiometricResultBottomSheet),
-          matching: find.text('Continue'),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Home'), findsOneWidget);
-    },
-  );
-
-  testWidgets('denied prompt shows the failure sheet and Retry re-prompts', (
+  testWidgets('Continue with Fingerprint selected opens the scan screen', (
     tester,
   ) async {
     final harness = await pumpScreen(tester);
-    harness.binding.allowAuth = false;
 
     await tester.tap(find.text('Fingerprint Scan'));
     await tester.pump();
     await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
     await tester.pumpAndSettle();
 
-    expect(harness.binding.authCalls, 1);
-    expect(harness.binding.enabled, isFalse);
-    expect(harness.apiClient.postedPaths, isEmpty);
-    expect(find.text('Biometrics Failed'), findsOneWidget);
-    expect(find.text('Home'), findsNothing);
-
-    await tester.tap(
-      find.descendant(
-        of: find.byType(BiometricResultBottomSheet),
-        matching: find.text('Retry'),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(harness.binding.authCalls, 2);
-    expect(find.text('Biometrics Failed'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('unavailable device shows the failure sheet', (tester) async {
-    final harness = await pumpScreen(tester);
-    harness.binding.available = false;
-
-    await tester.tap(find.text('Fingerprint Scan'));
-    await tester.pump();
-    await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
-    await tester.pumpAndSettle();
-
+    // Fingerprint delegates to the scan screen; no OS prompt here.
     expect(harness.binding.authCalls, 0);
-    expect(find.text('Biometrics Failed'), findsOneWidget);
-    expect(find.text('Home'), findsNothing);
-
-    await tester.pumpWidget(const SizedBox());
+    expect(harness.binding.enabled, isFalse);
+    expect(find.text('Fingerprint Scan Stub'), findsOneWidget);
   });
 
   testWidgets('Continue with Face selected opens the Face Recognition screen', (

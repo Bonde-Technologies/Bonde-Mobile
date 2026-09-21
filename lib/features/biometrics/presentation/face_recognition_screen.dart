@@ -265,7 +265,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen>
                                 painter: CircularProgressArcPainter(
                                   progress: progress,
                                   arcColor: ringColor,
-                                  trackColor: ringColor,
+                                  trackColor: _showResultRing
+                                      ? _resultColor
+                                      : const Color(0xFF2B1A16),
                                   strokeWidth: context.dsR(4.5),
                                 ),
                               );
