@@ -59,26 +59,31 @@ class BondeScaffold extends StatelessWidget {
           : body,
     );
 
-    return Scaffold(
-      appBar: _hasAppBar
-          ? BondeAppBar(
-              title: title,
-              leading: leading,
-              actions: actions,
-              centerTitle: centerTitle,
-              showBack: showBack,
-            )
-          : null,
-      body: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          background ?? const BondeSolidBackground(),
-          content,
-        ],
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      // Tapping anywhere outside an input field dismisses the keyboard.
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: Scaffold(
+        appBar: _hasAppBar
+            ? BondeAppBar(
+                title: title,
+                leading: leading,
+                actions: actions,
+                centerTitle: centerTitle,
+                showBack: showBack,
+              )
+            : null,
+        body: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            background ?? const BondeSolidBackground(),
+            content,
+          ],
+        ),
+        bottomNavigationBar: bottomNavigationBar,
+        floatingActionButton: floatingActionButton,
+        resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       ),
-      bottomNavigationBar: bottomNavigationBar,
-      floatingActionButton: floatingActionButton,
-      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
     );
   }
 }
