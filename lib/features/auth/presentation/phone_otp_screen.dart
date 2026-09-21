@@ -192,14 +192,10 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                 child: Center(
                   child: Container(
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white, width: 2),
-                      borderRadius: BorderRadius.circular(context.dsR(16)),
-                    ),
                     child: Image.asset(
                       'assets/icons/verification/phone.png',
-                      width: context.dsW(36),
-                      height: context.dsW(36),
+                      width: context.dsW(48),
+                      height: context.dsW(48),
                     ),
                   ),
                 ),
