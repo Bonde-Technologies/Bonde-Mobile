@@ -9,12 +9,11 @@ import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/biometric_service.dart';
-import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
-import '../../../core/widgets/bonde_snackbar.dart';
+import 'widgets/biometric_result_bottom_sheet.dart';
 
 /// The biometric option the user wants to enroll.
 enum BiometricType { face, fingerprint }
@@ -30,14 +29,12 @@ class EnableBiometricsScreen extends StatefulWidget {
     super.key,
     this.biometricService,
     this.apiClient,
-    this.feedback,
   });
 
   /// Optional pre-built services; defaults to the service locator. Injected in
   /// tests.
   final BiometricService? biometricService;
   final ApiClient? apiClient;
-  final UiFeedbackService? feedback;
 
   @override
   State<EnableBiometricsScreen> createState() => _EnableBiometricsScreenState();
@@ -46,7 +43,6 @@ class EnableBiometricsScreen extends StatefulWidget {
 class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
   late final BiometricService _biometricService;
   late final ApiClient _apiClient;
-  late final UiFeedbackService _feedback;
 
   BiometricType _selected = BiometricType.face;
 
@@ -58,7 +54,6 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
     super.initState();
     _biometricService = widget.biometricService ?? getIt<BiometricService>();
     _apiClient = widget.apiClient ?? getIt<ApiClient>();
-    _feedback = widget.feedback ?? getIt<UiFeedbackService>();
   }
 
   bool get _isFace => _selected == BiometricType.face;
@@ -75,17 +70,30 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
     setState(() => _selected = type);
   }
 
+  /// Continue: face recognition opens the scan screen (which runs the OS
+  /// prompt after the scan animation); fingerprint enrolls directly here.
+  void _onContinue() {
+    if (_prompting) return;
+    if (_isFace) {
+      context.push(AppRoutes.faceRecognition);
+      return;
+    }
+    unawaited(_enroll());
+  }
+
   /// Runs the OS acceptance prompt for the selected method, then persists the
-  /// enrollment locally and reports the device to the server.
+  /// enrollment locally, reports the device to the server and presents the
+  /// result sheet.
   Future<void> _enroll() async {
     if (_prompting) return;
 
     final bool available = await _biometricService.isBiometricAvailable();
+    if (!mounted) return;
     if (!available) {
-      if (!mounted) return;
-      _feedback.showSnackBar(
-        'Biometrics are not available on this device',
-        type: FeedbackType.error,
+      await BiometricResultBottomSheet.show(
+        context,
+        isSuccess: false,
+        onPrimaryAction: () => unawaited(_enroll()),
       );
       return;
     }
@@ -96,15 +104,25 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
     setState(() => _prompting = false);
 
     if (!granted) {
-      _feedback.showSnackBar(
-        'Biometric authentication was not completed',
-        type: FeedbackType.error,
+      await BiometricResultBottomSheet.show(
+        context,
+        isSuccess: false,
+        onPrimaryAction: () => unawaited(_enroll()),
       );
       return;
     }
 
     await _biometricService.setBiometricEnabled(true);
     unawaited(_registerDevice());
+    if (!mounted) return;
+
+    await BiometricResultBottomSheet.show(
+      context,
+      isSuccess: true,
+      onPrimaryAction: () {},
+    );
+    // However the sheet is closed, a successful enrollment proceeds to the
+    // shell.
     if (!mounted) return;
     context.go(AppRoutes.home);
   }
@@ -320,7 +338,7 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
     width: double.infinity,
     height: context.dsH(54),
     child: FilledButton(
-      onPressed: _prompting ? null : _enroll,
+      onPressed: _prompting ? null : _onContinue,
       style: FilledButton.styleFrom(
         backgroundColor: Brand.primary,
         foregroundColor: Brand.onPrimary,

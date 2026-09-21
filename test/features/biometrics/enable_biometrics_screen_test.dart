@@ -8,6 +8,7 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/features/biometrics/presentation/enable_biometrics_screen.dart';
+import 'package:bonde/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -132,6 +133,11 @@ class _Harness {
           builder: (_, _) => const EnableBiometricsScreen(),
         ),
         GoRoute(
+          path: AppRoutes.faceRecognition,
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Face Scan'))),
+        ),
+        GoRoute(
           path: AppRoutes.home,
           builder: (_, _) => const Scaffold(body: Center(child: Text('Home'))),
         ),
@@ -209,7 +215,7 @@ void main() {
   });
 
   testWidgets(
-    'tapping a card then Continue prompts the OS and on acceptance enables + registers + routes home',
+    'tapping a card then Continue prompts the OS and on acceptance shows the success sheet then routes home',
     (tester) async {
       final harness = await pumpScreen(tester);
 
@@ -225,52 +231,69 @@ void main() {
       expect(harness.apiClient.postedBodies.single, <String, dynamic>{
         'biometricType': 'FINGERPRINT',
       });
+      expect(find.text('Biometrics Enabled'), findsOneWidget);
+      expect(find.text('Home'), findsNothing);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(BiometricResultBottomSheet),
+          matching: find.text('Continue'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
       expect(find.text('Home'), findsOneWidget);
     },
   );
 
-  testWidgets('denied prompt surfaces a message and stays on screen', (
+  testWidgets('denied prompt shows the failure sheet and Retry re-prompts', (
     tester,
   ) async {
     final harness = await pumpScreen(tester);
     harness.binding.allowAuth = false;
 
+    await tester.tap(find.text('Fingerprint Scan'));
+    await tester.pump();
     await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
     await tester.pumpAndSettle();
 
     expect(harness.binding.authCalls, 1);
     expect(harness.binding.enabled, isFalse);
     expect(harness.apiClient.postedPaths, isEmpty);
-    expect(
-      find.text('Biometric authentication was not completed'),
-      findsOneWidget,
-    );
-    expect(find.text('Enable Biometrics'), findsOneWidget);
+    expect(find.text('Biometrics Failed'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(BiometricResultBottomSheet),
+        matching: find.text('Retry'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(harness.binding.authCalls, 2);
+    expect(find.text('Biometrics Failed'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('unavailable device shows a message and skips the prompt', (
-    tester,
-  ) async {
+  testWidgets('unavailable device shows the failure sheet', (tester) async {
     final harness = await pumpScreen(tester);
     harness.binding.available = false;
 
+    await tester.tap(find.text('Fingerprint Scan'));
+    await tester.pump();
     await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
     await tester.pumpAndSettle();
 
     expect(harness.binding.authCalls, 0);
-    expect(
-      find.text('Biometrics are not available on this device'),
-      findsOneWidget,
-    );
+    expect(find.text('Biometrics Failed'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Continue prompts the OS for the selected (face) method', (
+  testWidgets('Continue with Face selected opens the Face Recognition screen', (
     tester,
   ) async {
     final harness = await pumpScreen(tester);
@@ -278,10 +301,10 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
     await tester.pumpAndSettle();
 
-    expect(harness.binding.authCalls, 1);
-    expect(harness.binding.lastReason, contains('Face Recognition'));
-    expect(harness.binding.enabled, isTrue);
-    expect(find.text('Home'), findsOneWidget);
+    // Face delegates to the scan screen; no OS prompt here.
+    expect(harness.binding.authCalls, 0);
+    expect(harness.binding.enabled, isFalse);
+    expect(find.text('Face Scan'), findsOneWidget);
   });
 
   testWidgets('Not Right Now defers enrollment and routes home', (

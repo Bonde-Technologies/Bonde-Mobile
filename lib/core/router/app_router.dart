@@ -13,6 +13,7 @@ import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
+import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
@@ -68,6 +69,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
             !biometricEnabled &&
             !AppGlobals.biometricsSkipped &&
             location != AppRoutes.biometrics &&
+            location != AppRoutes.faceRecognition &&
             location != AppRoutes.splash &&
             location != AppRoutes.login &&
             location != AppRoutes.register) {
@@ -124,6 +126,10 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.biometrics,
     builder: (_, _) => const EnableBiometricsScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.faceRecognition,
+    builder: (_, _) => const FaceRecognitionScreen(),
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,
