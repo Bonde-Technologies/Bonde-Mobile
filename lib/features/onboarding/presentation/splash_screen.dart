@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/responsive.dart';
 
 /// Branded splash screen shown while the app boots.
 ///
@@ -88,19 +89,22 @@ class _SplashScreenState extends State<SplashScreen>
                   opacity: _logoFade,
                   child: ScaleTransition(
                     scale: _logoScale,
-                    child: Image.asset('assets/logo/logo.png', width: 200),
+                    child: Image.asset(
+                      'assets/logo/logo.png',
+                      width: context.dsW(200),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: context.dsH(20)),
                 FadeTransition(
                   opacity: _subtitleFade,
                   child: SlideTransition(
                     position: _subtitleSlide,
-                    child: const Text(
+                    child: Text(
                       'AI-POWERED WALLET',
                       style: TextStyle(
                         color: Brand.splashMuted,
-                        fontSize: 14,
+                        fontSize: context.dsSp(14),
                         fontWeight: FontWeight.w500,
                         letterSpacing: 3.0,
                       ),
@@ -114,9 +118,9 @@ class _SplashScreenState extends State<SplashScreen>
           FadeTransition(
             opacity: _handleFade,
             child: Container(
-              width: 140,
-              height: 5,
-              margin: const EdgeInsets.only(bottom: 8),
+              width: context.dsW(140),
+              height: context.dsH(5),
+              margin: EdgeInsets.only(bottom: context.dsH(8)),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.8),
                 borderRadius: BorderRadius.circular(10),

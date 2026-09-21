@@ -12,6 +12,7 @@ import '../../features/auth/presentation/session_cubit.dart';
 import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/auth/presentation/verify_email_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
@@ -84,7 +85,7 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.splash,
     builder: (context, _) =>
-        SplashScreen(onFinished: () => context.go(AppRoutes.login)),
+        SplashScreen(onFinished: () => context.go(AppRoutes.onboarding)),
   ),
   GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
   GoRoute(path: AppRoutes.register, builder: (_, _) => const SignUpScreen()),
@@ -121,7 +122,7 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.onboarding,
-    builder: (_, _) => const _OnboardingScreen(),
+    builder: (_, _) => const OnboardingScreen(),
   ),
   StatefulShellRoute.indexedStack(
     builder: (_, _, navigationShell) =>
@@ -180,12 +181,6 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _OnboardingScreen extends StatelessWidget {
-  const _OnboardingScreen();
-  @override
-  Widget build(BuildContext context) => const _Placeholder(title: 'Onboarding');
-}
 
 class _HomeScreen extends StatelessWidget {
   const _HomeScreen();

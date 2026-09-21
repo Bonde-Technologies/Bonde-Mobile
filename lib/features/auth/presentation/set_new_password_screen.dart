@@ -52,13 +52,17 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
 
   bool get _passwordValid =>
       Validators.password(_passwordController.text) == null;
-  bool get _passwordsMatch => _confirmController.text == _passwordController.text;
+  bool get _passwordsMatch =>
+      _confirmController.text == _passwordController.text;
   bool get _canSubmit => _passwordValid && _passwordsMatch;
 
   String? get _passwordError =>
       _passwordTouched ? Validators.password(_passwordController.text) : null;
   String? get _confirmError => _confirmTouched
-      ? Validators.confirmPassword(_confirmController.text, _passwordController.text)
+      ? Validators.confirmPassword(
+          _confirmController.text,
+          _passwordController.text,
+        )
       : null;
 
   @override
@@ -146,15 +150,15 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
               ),
             ),
             SizedBox(height: context.dsH(12)),
-            const Center(
+            Center(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                 child: Text(
                   'Choose a password with at least 8 characters.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white60,
-                    fontSize: 14,
+                    fontSize: context.dsSp(14),
                     height: 1.4,
                   ),
                 ),

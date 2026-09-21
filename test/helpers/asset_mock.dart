@@ -33,6 +33,9 @@ const List<String> defaultImageAssets = <String>[
   'assets/icons/verification/phone.png',
   'assets/images/background/background-blur.png',
   'assets/images/card/card_pattern.png',
+  'assets/images/onboarding/onboarding1.png',
+  'assets/images/onboarding/onboarding2.png',
+  'assets/images/onboarding/onboarding3.png',
   'assets/logo/logo.png',
 ];
 

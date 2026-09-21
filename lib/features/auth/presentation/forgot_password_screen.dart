@@ -43,7 +43,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   bool _submitting = false;
   bool _emailTouched = false;
 
-  bool get _emailValid => Validators.email(_emailController.text.trim()) == null;
+  bool get _emailValid =>
+      Validators.email(_emailController.text.trim()) == null;
   bool get _canSubmit => _emailValid;
 
   String? get _emailError =>
@@ -72,15 +73,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   void _submit() {
     if (!_canSubmit) return;
     setState(() => _submitting = true);
-    _bloc.add(
-      AuthForgotPasswordRequested(email: _emailController.text.trim()),
-    );
+    _bloc.add(AuthForgotPasswordRequested(email: _emailController.text.trim()));
   }
 
   @override
   Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
     bloc: _bloc,
-    listenWhen: (previous, current) => previous.runtimeType != current.runtimeType,
+    listenWhen: (previous, current) =>
+        previous.runtimeType != current.runtimeType,
     listener: (context, state) {
       switch (state) {
         case AuthFailure():
@@ -104,7 +104,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       showBack: false,
       background: const BondeBlurBackground(),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(24), vertical: context.dsH(36)),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(24),
+          vertical: context.dsH(36),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -128,15 +131,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
             ),
             SizedBox(height: context.dsH(12)),
-            const Center(
+            Center(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                 child: Text(
                   'Enter your registered email. We will send you a code to reset your password.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white60,
-                    fontSize: 14,
+                    fontSize: context.dsSp(14),
                     height: 1.4,
                   ),
                 ),

@@ -155,11 +155,14 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             SizedBox(height: context.dsH(8)),
-            const Center(
+            Center(
               child: Text(
                 'Sign in to manage your AI finance agents',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white60, fontSize: 15),
+                style: TextStyle(
+                  color: Colors.white60,
+                  fontSize: context.dsSp(15),
+                ),
               ),
             ),
             SizedBox(height: context.dsH(36)),

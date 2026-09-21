@@ -140,15 +140,15 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
               ),
             ),
             SizedBox(height: context.dsH(12)),
-            const Center(
+            Center(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                 child: Text(
                   'We will send you a 4-digit confirmation code\nvia sms',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white60,
-                    fontSize: 14,
+                    fontSize: context.dsSp(14),
                     height: 1.4,
                   ),
                 ),
