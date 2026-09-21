@@ -67,9 +67,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// token bundle for login.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
@@ -85,14 +83,16 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{
-        'id': 'u-1',
-        'email': 'amina@bonde.app',
-        'phone': '+2348012345678',
-        'emailVerified': true,
-        'phoneVerified': false,
-        'role': 'USER',
-      } as T,
+      data:
+          <String, dynamic>{
+                'id': 'u-1',
+                'email': 'amina@bonde.app',
+                'phone': '+2348012345678',
+                'emailVerified': true,
+                'phoneVerified': false,
+                'role': 'USER',
+              }
+              as T,
     );
     await null;
     return result;
@@ -113,14 +113,14 @@ class _RecordingApiClient extends ApiClient {
     if (error != null) throw error;
     final Map<String, dynamic> body = switch (path) {
       Endpoints.authResendVerificationOtp => <String, dynamic>{
-          'status': 'sent',
-          'registrationToken': 'reg-token-123',
-        },
+        'status': 'sent',
+        'registrationToken': 'reg-token-123',
+      },
       Endpoints.authLogin => <String, dynamic>{
-          'accessToken': 'access-token-123',
-          'refreshToken': 'refresh-token-123',
-          'expiresIn': 900,
-        },
+        'accessToken': 'access-token-123',
+        'refreshToken': 'refresh-token-123',
+        'expiresIn': 900,
+      },
       _ => <String, dynamic>{'status': 'verified'},
     };
     final result = Response<T>(
@@ -183,7 +183,10 @@ class _Harness {
 }
 
 void main() {
-  Future<_Harness> pumpScreen(WidgetTester tester, {String? registrationToken}) async {
+  Future<_Harness> pumpScreen(
+    WidgetTester tester, {
+    String? registrationToken,
+  }) async {
     setDesignSize(tester);
     mockImageAssets(tester);
     if (!getIt.isRegistered<UiFeedbackService>()) {
@@ -214,28 +217,29 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('renders title, subtitle with email, fields, button and countdown', (
-    tester,
-  ) async {
-    await pumpScreen(tester, registrationToken: 'reg-token');
-    await tester.pump(const Duration(milliseconds: 400));
+  testWidgets(
+    'renders title, subtitle with email, fields, button and countdown',
+    (tester) async {
+      await pumpScreen(tester, registrationToken: 'reg-token');
+      await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.byType(Image), findsWidgets);
-    expect(find.text('Verify Your Email'), findsOneWidget);
-    expect(
-      find.textContaining('amina@bonde.app', findRichText: true),
-      findsOneWidget,
-    );
-    expect(find.byType(TextField), findsNWidgets(4));
-    expect(find.text('Verify'), findsOneWidget);
-    expect(
-      find.textContaining('Resend code in 0:59', findRichText: true),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
+      expect(find.byType(Image), findsWidgets);
+      expect(find.text('Verify Your Email'), findsOneWidget);
+      expect(
+        find.textContaining('amina@bonde.app', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.byType(TextField), findsNWidgets(4));
+      expect(find.text('Verify'), findsOneWidget);
+      expect(
+        find.textContaining('Resend code in 0:59', findRichText: true),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
 
-    await tester.pumpWidget(const SizedBox());
-  });
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('no registration token auto-requests the OTP on arrival', (
     tester,
@@ -244,7 +248,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
 
-    expect(harness.apiClient.postedPaths, contains(Endpoints.authResendVerificationOtp));
+    expect(
+      harness.apiClient.postedPaths,
+      contains(Endpoints.authResendVerificationOtp),
+    );
     expect(harness.apiClient.postedBodies.first, <String, dynamic>{
       'email': 'amina@bonde.app',
     });
@@ -276,27 +283,28 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('valid submit posts token and code then routes to login without creds', (
-    tester,
-  ) async {
-    final harness = await pumpScreen(tester, registrationToken: 'reg-token');
-    await fillDigits(tester, '8201');
+  testWidgets(
+    'valid submit posts token and code then routes to login without creds',
+    (tester) async {
+      final harness = await pumpScreen(tester, registrationToken: 'reg-token');
+      await fillDigits(tester, '8201');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 600));
 
-    expect(harness.apiClient.postedPaths, hasLength(1));
-    expect(harness.apiClient.postedPaths.single, Endpoints.authVerifyEmail);
-    expect(harness.apiClient.postedBodies.single, <String, dynamic>{
-      'token': 'reg-token',
-      'code': '8201',
-    });
-    // No stashed register credentials → land on login to sign back in.
-    expect(find.text('Login'), findsOneWidget);
-    expect(find.text('Home'), findsNothing);
-  });
+      expect(harness.apiClient.postedPaths, hasLength(1));
+      expect(harness.apiClient.postedPaths.single, Endpoints.authVerifyEmail);
+      expect(harness.apiClient.postedBodies.single, <String, dynamic>{
+        'token': 'reg-token',
+        'code': '8201',
+      });
+      // No stashed register credentials → land on login to sign back in.
+      expect(find.text('Login'), findsOneWidget);
+      expect(find.text('Home'), findsNothing);
+    },
+  );
 
   testWidgets('with stashed creds auto-logs-in and continues the phone gate', (
     tester,
@@ -314,10 +322,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     // Email verified, then auto-login is issued with the stashed credentials.
-    expect(
-      harness.apiClient.postedPaths,
-      [Endpoints.authVerifyEmail, Endpoints.authLogin],
-    );
+    expect(harness.apiClient.postedPaths, [
+      Endpoints.authVerifyEmail,
+      Endpoints.authLogin,
+    ]);
     expect(harness.apiClient.postedBodies.last, <String, dynamic>{
       'email': 'amina@bonde.app',
       'password': 'hunter2.secure',
@@ -348,30 +356,34 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('resend after countdown requests a fresh OTP and restarts countdown', (
-    tester,
-  ) async {
-    final harness = await pumpScreen(tester, registrationToken: 'reg-token');
+  testWidgets(
+    'resend after countdown requests a fresh OTP and restarts countdown',
+    (tester) async {
+      final harness = await pumpScreen(tester, registrationToken: 'reg-token');
 
-    await tester.pump(const Duration(seconds: 61));
-    await tester.pump();
+      await tester.pump(const Duration(seconds: 61));
+      await tester.pump();
 
-    expect(find.text('Resend code'), findsOneWidget);
+      expect(find.text('Resend code'), findsOneWidget);
 
-    await tester.tap(find.text('Resend code'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.text('Resend code'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 200));
 
-    expect(harness.apiClient.postedPaths.last, Endpoints.authResendVerificationOtp);
-    expect(harness.apiClient.postedBodies.last, <String, dynamic>{
-      'email': 'amina@bonde.app',
-    });
-    expect(
-      find.textContaining('Resend code in 0:59', findRichText: true),
-      findsOneWidget,
-    );
+      expect(
+        harness.apiClient.postedPaths.last,
+        Endpoints.authResendVerificationOtp,
+      );
+      expect(harness.apiClient.postedBodies.last, <String, dynamic>{
+        'email': 'amina@bonde.app',
+      });
+      expect(
+        find.textContaining('Resend code in 0:59', findRichText: true),
+        findsOneWidget,
+      );
 
-    await tester.pumpWidget(const SizedBox());
-  });
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

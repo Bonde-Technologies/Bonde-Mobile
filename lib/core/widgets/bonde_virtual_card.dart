@@ -144,7 +144,9 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(context.dsR(20)),
+                            borderRadius: BorderRadius.circular(
+                              context.dsR(20),
+                            ),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,

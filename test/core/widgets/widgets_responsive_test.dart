@@ -18,7 +18,9 @@ void main() {
     addTearDown(tester.view.reset);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: Center(child: child))),
+      MaterialApp(
+        home: Scaffold(body: Center(child: child)),
+      ),
     );
     await tester.pump();
   }
@@ -64,12 +66,20 @@ void main() {
   );
 
   testWidgets('no overflow at 320x568', (tester) async {
-    await pumpAt(tester, const Size(320, 568), SingleChildScrollView(child: stack()));
+    await pumpAt(
+      tester,
+      const Size(320, 568),
+      SingleChildScrollView(child: stack()),
+    );
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('no overflow at 768x1024 (tablet)', (tester) async {
-    await pumpAt(tester, const Size(768, 1024), SingleChildScrollView(child: stack()));
+    await pumpAt(
+      tester,
+      const Size(768, 1024),
+      SingleChildScrollView(child: stack()),
+    );
     expect(tester.takeException(), isNull);
   });
 }

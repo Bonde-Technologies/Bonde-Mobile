@@ -37,8 +37,9 @@ class NotificationsRepository {
   }
 
   Future<NotificationItem> markRead(String id) async {
-    final response =
-        await _api.patch<Map<String, dynamic>>('/notifications/$id/read');
+    final response = await _api.patch<Map<String, dynamic>>(
+      '/notifications/$id/read',
+    );
     return NotificationItem.fromJson(response.data!);
   }
 
@@ -51,18 +52,15 @@ class NotificationsRepository {
 
   /// Registers (or upserts) this install's FCM token for push routing.
   Future<void> registerDevice(String token) => _api.post<void>(
-        '/notifications/devices',
-        data: <String, dynamic>{
-          'token': token,
-          'platform': _platformName,
-        },
-      );
+    '/notifications/devices',
+    data: <String, dynamic>{'token': token, 'platform': _platformName},
+  );
 
   /// Removes this token so the server stops pushing to it (e.g. on logout).
   Future<void> unregisterDevice(String token) => _api.delete<void>(
-        '/notifications/devices',
-        data: <String, dynamic>{'token': token},
-      );
+    '/notifications/devices',
+    data: <String, dynamic>{'token': token},
+  );
 }
 
 String get _platformName {

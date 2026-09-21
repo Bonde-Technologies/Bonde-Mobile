@@ -64,9 +64,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// the canned 200 `{ status: 'sent' }` response for forgot-password.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];

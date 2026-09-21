@@ -62,7 +62,11 @@ class PushSessionSync {
         await _repository.unregisterDevice(token);
         _log.debug('[push] token unregistered');
       } on ApiFailure catch (failure, stackTrace) {
-        _log.warning('[push] unregister failed: ${failure.message}', null, stackTrace);
+        _log.warning(
+          '[push] unregister failed: ${failure.message}',
+          null,
+          stackTrace,
+        );
       }
     }
   }
@@ -75,7 +79,11 @@ class PushSessionSync {
     } on ApiFailure catch (failure, stackTrace) {
       // Backend push support may be unavailable (e.g. older server) — never
       // let token sync surface as an app error.
-      _log.warning('[push] registration skipped: ${failure.message}', null, stackTrace);
+      _log.warning(
+        '[push] registration skipped: ${failure.message}',
+        null,
+        stackTrace,
+      );
     }
   }
 }

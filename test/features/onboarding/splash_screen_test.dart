@@ -11,9 +11,7 @@ void main() {
     mockImageAssets(tester);
     var finished = false;
     await tester.pumpWidget(
-      MaterialApp(
-        home: SplashScreen(onFinished: () => finished = true),
-      ),
+      MaterialApp(home: SplashScreen(onFinished: () => finished = true)),
     );
 
     expect(finished, isFalse);

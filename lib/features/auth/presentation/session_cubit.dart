@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/config/app_globals.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
@@ -13,10 +14,8 @@ import '../../../core/storage/token_storage.dart';
 /// `authenticated` or `loggedOut`. Listens for token expiry events
 /// pushed by the refresh interceptor.
 class SessionCubit extends Cubit<SessionState> {
-  SessionCubit({
-    required this._tokenStorage,
-    required this._apiClient,
-  }) : super(const SessionState.unknown()) {
+  SessionCubit({required this._tokenStorage, required this._apiClient})
+    : super(const SessionState.unknown()) {
     _restoreSession();
   }
 
@@ -45,12 +44,14 @@ class SessionCubit extends Cubit<SessionState> {
   /// Clears storage and emits `loggedOut`.
   Future<void> logout() async {
     await _tokenStorage.clearAll();
+    AppGlobals.phoneVerificationSkipped = false;
     emit(const SessionState.loggedOut());
   }
 
   /// Invoked by the refresh interceptor when refresh fails.
   Future<void> onSessionExpired() async {
     await _tokenStorage.clearAll();
+    AppGlobals.phoneVerificationSkipped = false;
     emit(const SessionState.sessionExpired());
   }
 
@@ -122,30 +123,39 @@ class SessionCubit extends Cubit<SessionState> {
       final meta = userMetadata is Map<String, dynamic> ? userMetadata : null;
       final user = AuthUserData(
         id: (profile?['id'] as String?) ?? seed?.id ?? '',
-        email: (profile?['email'] as String?) ??
+        email:
+            (profile?['email'] as String?) ??
             principal?['email'] as String? ??
             seed?.email ??
             '',
-        fullName: (profile?['fullName'] as String?) ??
+        fullName:
+            (profile?['fullName'] as String?) ??
             meta?['fullName'] as String? ??
             seed?.fullName,
         phone: (profile?['phone'] as String?) ?? principal?['phone'] as String?,
-        avatarUrl: (profile?['avatarUrl'] as String?) ??
+        avatarUrl:
+            (profile?['avatarUrl'] as String?) ??
             meta?['avatarUrl'] as String? ??
             seed?.avatarUrl,
         isEmailVerified:
-            profile?['emailVerified'] as bool? ?? seed?.isEmailVerified ?? false,
+            profile?['emailVerified'] as bool? ??
+            seed?.isEmailVerified ??
+            false,
         isPhoneVerified:
-            profile?['phoneVerified'] as bool? ?? seed?.isPhoneVerified ?? false,
+            profile?['phoneVerified'] as bool? ??
+            seed?.isPhoneVerified ??
+            false,
         role: principal?['role'] as String? ?? seed?.role ?? 'USER',
       );
 
       final currentSession = state;
       if (currentSession is SessionAuthenticated) {
-        emit(SessionState.authenticated(
-          session: currentSession.session,
-          user: user,
-        ));
+        emit(
+          SessionState.authenticated(
+            session: currentSession.session,
+            user: user,
+          ),
+        );
       }
     } on Exception catch (_) {
       // Non-critical — session stays valid without user details.

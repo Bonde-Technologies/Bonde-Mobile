@@ -32,10 +32,7 @@ class SocketMessage {
 /// so features can opt into live updates without tying the UI to a specific
 /// implementation (websocket today, SSE or native push later).
 abstract interface class SocketService {
-  Future<void> connect(
-    String url, {
-    Map<String, String>? headers,
-  });
+  Future<void> connect(String url, {Map<String, String>? headers});
 
   Stream<SocketMessage> get messages;
 

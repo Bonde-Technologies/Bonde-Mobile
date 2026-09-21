@@ -75,7 +75,10 @@ class SharedPrefsStorage implements PrefsStorage {
   @override
   Future<void> setLastLoggedInAt(DateTime value) async {
     final prefs = await _prefs;
-    await prefs.setInt(StorageKeys.lastLoggedInAt, value.millisecondsSinceEpoch);
+    await prefs.setInt(
+      StorageKeys.lastLoggedInAt,
+      value.millisecondsSinceEpoch,
+    );
   }
 
   @override

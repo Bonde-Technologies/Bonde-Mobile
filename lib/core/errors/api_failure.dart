@@ -36,8 +36,10 @@ class ApiFailure implements Exception {
     this.cause,
   });
 
-  factory ApiFailure.unknown(Object? cause, [String message = 'Something went wrong']) =>
-      ApiFailure(kind: FailureKind.unknown, message: message, cause: cause);
+  factory ApiFailure.unknown(
+    Object? cause, [
+    String message = 'Something went wrong',
+  ]) => ApiFailure(kind: FailureKind.unknown, message: message, cause: cause);
 
   final FailureKind kind;
   final int? statusCode;
@@ -54,13 +56,13 @@ class ApiFailure implements Exception {
 extension FailureKindX on FailureKind {
   /// Human-friendly default message for a failure kind.
   String get defaultMessage => switch (this) {
-        FailureKind.network => 'No internet connection. Please try again.',
-        FailureKind.timeout => 'Request timed out. Please try again.',
-        FailureKind.server => 'Server error. Please try again later.',
-        FailureKind.unauthorized => 'Session expired. Please sign in again.',
-        FailureKind.validation => 'Please check your details and retry.',
-        FailureKind.business => 'Request could not be completed.',
-        FailureKind.cancelled => 'Request cancelled.',
-        FailureKind.unknown => 'Something went wrong.',
-      };
+    FailureKind.network => 'No internet connection. Please try again.',
+    FailureKind.timeout => 'Request timed out. Please try again.',
+    FailureKind.server => 'Server error. Please try again later.',
+    FailureKind.unauthorized => 'Session expired. Please sign in again.',
+    FailureKind.validation => 'Please check your details and retry.',
+    FailureKind.business => 'Request could not be completed.',
+    FailureKind.cancelled => 'Request cancelled.',
+    FailureKind.unknown => 'Something went wrong.',
+  };
 }

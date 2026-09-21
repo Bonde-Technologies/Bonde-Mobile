@@ -12,10 +12,7 @@ import 'token_refresh_interceptor.dart';
 /// * `apiDio` — authenticated client (auth + refresh + error + log).
 /// * `refreshDio` — bare client used for token refresh (never intercepted).
 class DioProvider {
-  DioProvider({
-    required this._config,
-    required this._tokenStorage,
-  });
+  DioProvider({required this._config, required this._tokenStorage});
 
   final AppConfig _config;
   final TokenStorage _tokenStorage;
@@ -33,15 +30,15 @@ class DioProvider {
   AppConfig get config => _config;
 
   Dio _baseDio() => Dio(
-      BaseOptions(
-        baseUrl: _config.apiBaseUrl,
-        connectTimeout: const Duration(seconds: 15),
-        receiveTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 15),
-        headers: const <String, dynamic>{'Accept': 'application/json'},
-        responseType: ResponseType.json,
-      ),
-    );
+    BaseOptions(
+      baseUrl: _config.apiBaseUrl,
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 30),
+      sendTimeout: const Duration(seconds: 15),
+      headers: const <String, dynamic>{'Accept': 'application/json'},
+      responseType: ResponseType.json,
+    ),
+  );
 
   Dio _buildRefreshDio() => _baseDio();
 
@@ -63,7 +60,6 @@ class DioProvider {
   }
 
   /// Normalises any thrown error into a typed [ApiFailure].
-  ApiFailure toApiFailure(Object error) => error is ApiFailure
-      ? error
-      : ApiFailure.unknown(error);
+  ApiFailure toApiFailure(Object error) =>
+      error is ApiFailure ? error : ApiFailure.unknown(error);
 }

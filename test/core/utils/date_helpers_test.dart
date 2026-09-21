@@ -20,10 +20,7 @@ void main() {
 
   group('DateHelpers.short', () {
     test('renders dd MMM yyyy', () {
-      expect(
-        DateHelpers.short(DateTime(2026, 9, 12)),
-        '12 Sep 2026',
-      );
+      expect(DateHelpers.short(DateTime(2026, 9, 12)), '12 Sep 2026');
     });
   });
 }

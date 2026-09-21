@@ -33,7 +33,8 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final isUnauthorized = err.response?.statusCode == 401;
-    final isRefreshCall = err.requestOptions.path == '${_config.apiBaseUrl}/auth/refresh' ||
+    final isRefreshCall =
+        err.requestOptions.path == '${_config.apiBaseUrl}/auth/refresh' ||
         err.requestOptions.path.endsWith('/auth/refresh');
 
     // Never attempt recovery on the refresh call itself or non-401 errors.
@@ -75,8 +76,11 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
       );
 
       final data = response.data ?? const <String, dynamic>{};
-      final access = (data['accessToken'] ?? data['access_token'] ?? data['token']) as String?;
-      final refresh = (data['refreshToken'] ?? data['refresh_token']) as String?;
+      final access =
+          (data['accessToken'] ?? data['access_token'] ?? data['token'])
+              as String?;
+      final refresh =
+          (data['refreshToken'] ?? data['refresh_token']) as String?;
       if (access == null || access.isEmpty) {
         throw DioException(
           requestOptions: response.requestOptions,

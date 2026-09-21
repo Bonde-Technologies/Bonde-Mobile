@@ -43,7 +43,7 @@ class NotificationsFailure extends NotificationsState {
 @LazySingleton()
 class NotificationCubit extends Cubit<NotificationsState> {
   NotificationCubit(this._repository, this._log)
-      : super(const NotificationsInitial());
+    : super(const NotificationsInitial());
 
   final NotificationsRepository _repository;
   final LoggingService _log;
@@ -67,12 +67,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
     try {
       final page = await _repository.list(page: 1, pageSize: _pageSize);
       _hasMore = page.hasNextPage;
-      emit(
-        NotificationsLoaded(
-          items: page.items,
-          hasMore: _hasMore,
-        ),
-      );
+      emit(NotificationsLoaded(items: page.items, hasMore: _hasMore));
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[notifications] load failed', failure, stackTrace);
       if (_current == null) {
@@ -165,9 +160,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
     emit(
       NotificationsLoaded(
         items: current.items
-            .map(
-              (item) => item.copyWith(status: NotificationStatus.read),
-            )
+            .map((item) => item.copyWith(status: NotificationStatus.read))
             .toList(),
         hasMore: current.hasMore,
       ),
@@ -192,6 +185,5 @@ class NotificationCubit extends Cubit<NotificationsState> {
   static List<NotificationItem> _replace(
     List<NotificationItem> items,
     NotificationItem updated,
-  ) =>
-      items.map((item) => item.id == updated.id ? updated : item).toList();
+  ) => items.map((item) => item.id == updated.id ? updated : item).toList();
 }

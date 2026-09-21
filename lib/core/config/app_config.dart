@@ -12,9 +12,9 @@ enum AppFlavor {
   final String name;
 
   static AppFlavor fromName(String? name) => AppFlavor.values.firstWhere(
-        (f) => f.name == name,
-        orElse: () => AppFlavor.prod,
-      );
+    (f) => f.name == name,
+    orElse: () => AppFlavor.prod,
+  );
 }
 
 /// Application-wide configuration.
@@ -36,9 +36,7 @@ class AppConfig {
     const apiUrl = String.fromEnvironment('API_URL');
     const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
     const socketUrl = String.fromEnvironment('SOCKET_URL');
-    final flavor = AppFlavor.fromName(
-      flavorOverride ?? EnvKeys.flavor,
-    );
+    final flavor = AppFlavor.fromName(flavorOverride ?? EnvKeys.flavor);
 
     return AppConfig(
       apiBaseUrl: apiUrl.isNotEmpty

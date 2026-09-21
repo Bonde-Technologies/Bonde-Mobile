@@ -64,9 +64,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// payload and returns the canned 200 `{ status: 'success' }` response.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> patchBodies = <Map<String, dynamic>>[];
@@ -146,7 +144,9 @@ class _Harness {
         GoRoute(
           path: '${AppRoutes.resetPassword}/:resetToken',
           builder: (_, state) => SetNewPasswordScreen(
-            resetToken: Uri.decodeComponent(state.pathParameters['resetToken']!),
+            resetToken: Uri.decodeComponent(
+              state.pathParameters['resetToken']!,
+            ),
             bloc: bloc,
           ),
         ),
@@ -238,7 +238,9 @@ void main() {
     expect(confirmField().obscureText, isFalse);
   });
 
-  testWidgets('mismatched passwords show error and never patch', (tester) async {
+  testWidgets('mismatched passwords show error and never patch', (
+    tester,
+  ) async {
     final harness = await pumpSetNewPassword(tester);
     await fillPasswords(tester, password: 'newpass123', confirm: 'different99');
     expect(changePasswordButton(tester).enabled, isFalse);
@@ -262,25 +264,30 @@ void main() {
     expect(harness.apiClient.patchBodies, isEmpty);
   });
 
-  testWidgets('valid matching passwords patch reset-password and route to login', (
-    tester,
-  ) async {
-    final harness = await pumpSetNewPassword(tester);
-    await fillPasswords(tester, password: 'newpass123', confirm: 'newpass123');
-    expect(changePasswordButton(tester).enabled, isTrue);
+  testWidgets(
+    'valid matching passwords patch reset-password and route to login',
+    (tester) async {
+      final harness = await pumpSetNewPassword(tester);
+      await fillPasswords(
+        tester,
+        password: 'newpass123',
+        confirm: 'newpass123',
+      );
+      expect(changePasswordButton(tester).enabled, isTrue);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Change Password'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.widgetWithText(BondeButton, 'Change Password'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 600));
 
-    expect(harness.apiClient.patchBodies, hasLength(1));
-    expect(harness.apiClient.patchBodies.single, <String, dynamic>{
-      'token': 'reset-token-123',
-      'newPassword': 'newpass123',
-    });
-    expect(find.text('Login'), findsOneWidget);
-  });
+      expect(harness.apiClient.patchBodies, hasLength(1));
+      expect(harness.apiClient.patchBodies.single, <String, dynamic>{
+        'token': 'reset-token-123',
+        'newPassword': 'newpass123',
+      });
+      expect(find.text('Login'), findsOneWidget);
+    },
+  );
 
   testWidgets('server failure surfaces the message', (tester) async {
     final harness = await pumpSetNewPassword(tester);

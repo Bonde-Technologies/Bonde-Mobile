@@ -64,9 +64,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// returns the canned 201 `{ status, registrationToken }` response.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
@@ -85,10 +83,12 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 201,
-      data: <String, dynamic>{
-        'status': 'pending',
-        'registrationToken': 'reg-token-123',
-      } as T,
+      data:
+          <String, dynamic>{
+                'status': 'pending',
+                'registrationToken': 'reg-token-123',
+              }
+              as T,
     );
     await null;
     return result;
@@ -120,7 +120,8 @@ class _Harness {
         ),
         GoRoute(
           path: AppRoutes.verifyEmail,
-          builder: (_, _) => const Scaffold(body: Center(child: Text('Verify Email'))),
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Verify Email'))),
         ),
         GoRoute(
           path: AppRoutes.login,
@@ -190,25 +191,26 @@ void main() {
     expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
   });
 
-  testWidgets('valid + agreed submit posts register and routes to verify-email', (
-    tester,
-  ) async {
-    final harness = await pumpSignUp(tester);
-    await fillValidForm(tester);
+  testWidgets(
+    'valid + agreed submit posts register and routes to verify-email',
+    (tester) async {
+      final harness = await pumpSignUp(tester);
+      await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Sign Up'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.widgetWithText(BondeButton, 'Sign Up'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 600));
 
-    expect(harness.apiClient.postedBodies, hasLength(1));
-    expect(harness.apiClient.postedBodies.single, <String, dynamic>{
-      'fullName': 'Amina Sule',
-      'email': 'amina@bonde.app',
-      'password': 'hunter2.secure',
-    });
-    expect(find.text('Verify Email'), findsOneWidget);
-  });
+      expect(harness.apiClient.postedBodies, hasLength(1));
+      expect(harness.apiClient.postedBodies.single, <String, dynamic>{
+        'fullName': 'Amina Sule',
+        'email': 'amina@bonde.app',
+        'password': 'hunter2.secure',
+      });
+      expect(find.text('Verify Email'), findsOneWidget);
+    },
+  );
 
   testWidgets('invalid fields show inline errors and never posts', (
     tester,
@@ -221,10 +223,7 @@ void main() {
 
     expect(find.text('Name is required'), findsOneWidget);
     expect(find.text('Enter a valid email'), findsOneWidget);
-    expect(
-      find.text('Password must be at least 8 characters'),
-      findsOneWidget,
-    );
+    expect(find.text('Password must be at least 8 characters'), findsOneWidget);
     expect(harness.apiClient.postedBodies, isEmpty);
   });
 

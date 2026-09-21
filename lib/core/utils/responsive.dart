@@ -56,8 +56,7 @@ abstract final class BondeMetrics {
       math.min(_scaleWidth(context), _scaleHeight(context));
 
   /// Scales a horizontal dimension authored in design dp.
-  static double w(BuildContext context, double dp) =>
-      dp * _scaleWidth(context);
+  static double w(BuildContext context, double dp) => dp * _scaleWidth(context);
 
   /// Scales a vertical dimension authored in design dp.
   static double h(BuildContext context, double dp) =>

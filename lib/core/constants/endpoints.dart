@@ -6,7 +6,8 @@ abstract final class Endpoints {
   // Auth
   static const authRegister = '$_base/auth/register';
   static const authVerifyEmail = '$_base/auth/verify-email';
-  static const authResendVerificationOtp = '$_base/auth/resend-verification-otp';
+  static const authResendVerificationOtp =
+      '$_base/auth/resend-verification-otp';
   static const authLogin = '$_base/auth/login';
   static const authRefresh = '$_base/auth/refresh';
   static const authForgotPassword = '$_base/auth/forgot-password';

@@ -7,15 +7,16 @@ import 'package:logger/logger.dart';
 /// Crashlytics) hooks in during Phase 12 via error handlers in `main()`.
 @LazySingleton()
 class LoggingService {
-  LoggingService() : _logger = Logger(
-          printer: PrettyPrinter(
-            methodCount: 1,
-            errorMethodCount: 6,
-            lineLength: 100,
-            colors: false,
-          ),
-          level: Level.debug,
-        );
+  LoggingService()
+    : _logger = Logger(
+        printer: PrettyPrinter(
+          methodCount: 1,
+          errorMethodCount: 6,
+          lineLength: 100,
+          colors: false,
+        ),
+        level: Level.debug,
+      );
 
   final Logger _logger;
 

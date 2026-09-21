@@ -50,6 +50,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
         final user = sessionState.user;
         final phoneVerified = user?.isPhoneVerified ?? true;
         if (!phoneVerified &&
+            !AppGlobals.phoneVerificationSkipped &&
             location != AppRoutes.phoneVerification &&
             location != AppRoutes.phoneOtp &&
             location != AppRoutes.splash &&

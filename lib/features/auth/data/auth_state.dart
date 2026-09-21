@@ -57,10 +57,7 @@ final class AuthNeedsVerification extends AuthState {
 }
 
 final class AuthResetTokenReady extends AuthState {
-  const AuthResetTokenReady({
-    required this.email,
-    required this.resetToken,
-  });
+  const AuthResetTokenReady({required this.email, required this.resetToken});
   final String email;
   final String resetToken;
 }

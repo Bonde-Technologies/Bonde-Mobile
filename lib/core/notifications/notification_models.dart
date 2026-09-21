@@ -17,7 +17,10 @@ class NotificationMessage {
 
 /// A route target derived from a push `{ entityType, entityId }` payload.
 class NotificationDeepLink {
-  const NotificationDeepLink({required this.entityType, required this.entityId});
+  const NotificationDeepLink({
+    required this.entityType,
+    required this.entityId,
+  });
 
   factory NotificationDeepLink.fromData(Map<String, String> data) {
     final entityType = data['entityType'] ?? 'notification';

@@ -36,7 +36,9 @@ class BondeApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
         BlocProvider<SessionCubit>.value(value: sessionCubit),
-        BlocProvider<ConnectivityCubit>(create: (_) => getIt<ConnectivityCubit>()),
+        BlocProvider<ConnectivityCubit>(
+          create: (_) => getIt<ConnectivityCubit>(),
+        ),
         BlocProvider<ThemeCubit>(create: (_) => getIt<ThemeCubit>()),
       ],
       child: BlocListener<SessionCubit, SessionState>(
@@ -70,12 +72,7 @@ class BondeApp extends StatelessWidget {
                   // layouts can't break from extreme fonts.
                   minScaleFactor: 1.0,
                   maxScaleFactor: 1.3,
-                  child: Stack(
-                    children: [
-                      ?child,
-                      const PushMessageListener(),
-                    ],
-                  ),
+                  child: Stack(children: [?child, const PushMessageListener()]),
                 ),
               ),
             );

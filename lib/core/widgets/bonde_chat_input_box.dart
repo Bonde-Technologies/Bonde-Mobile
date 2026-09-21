@@ -74,7 +74,11 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
               child: SizedBox(
                 width: context.dsR(44),
                 height: context.dsR(44),
-                child: Icon(Icons.add, color: Colors.white, size: context.dsW(24)),
+                child: Icon(
+                  Icons.add,
+                  color: Colors.white,
+                  size: context.dsW(24),
+                ),
               ),
             ),
           ),

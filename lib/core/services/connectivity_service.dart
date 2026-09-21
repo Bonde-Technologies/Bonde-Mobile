@@ -29,7 +29,8 @@ class ConnectivityService {
   bool _online = true;
 
   /// Latest raw connectivity results.
-  List<ConnectivityResult> get rawResult => List<ConnectivityResult>.unmodifiable(_rawResult);
+  List<ConnectivityResult> get rawResult =>
+      List<ConnectivityResult>.unmodifiable(_rawResult);
 
   /// A broadcast stream of `true`/`false` changes for network availability.
   Stream<bool> get onlineChanges {

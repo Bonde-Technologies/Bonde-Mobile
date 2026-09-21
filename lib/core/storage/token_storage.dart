@@ -30,11 +30,7 @@ class SecureTokenStorage implements TokenStorage {
   final FlutterSecureStorage _storage;
 
   Future<void> _write(String key, String value) async {
-    await _storage.write(
-      key: key,
-      value: value,
-      aOptions: _secureOptions,
-    );
+    await _storage.write(key: key, value: value, aOptions: _secureOptions);
   }
 
   Future<String?> _read(String key) =>

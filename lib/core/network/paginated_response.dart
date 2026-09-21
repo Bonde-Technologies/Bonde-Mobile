@@ -15,16 +15,15 @@ class PaginatedResponse<T> {
   factory PaginatedResponse.fromJson(
     Map<String, dynamic> json,
     T Function(Object? json) itemDecoder,
-  ) =>
-      PaginatedResponse<T>(
-        items: (json['items'] as List<dynamic>? ?? const <dynamic>[])
-            .map(itemDecoder)
-            .toList(),
-        total: json['total'] as int? ?? 0,
-        page: json['page'] as int? ?? 1,
-        pageSize: json['pageSize'] as int? ?? 20,
-        totalPages: json['totalPages'] as int? ?? 0,
-      );
+  ) => PaginatedResponse<T>(
+    items: (json['items'] as List<dynamic>? ?? const <dynamic>[])
+        .map(itemDecoder)
+        .toList(),
+    total: json['total'] as int? ?? 0,
+    page: json['page'] as int? ?? 1,
+    pageSize: json['pageSize'] as int? ?? 20,
+    totalPages: json['totalPages'] as int? ?? 0,
+  );
 
   final List<T> items;
   final int total;
@@ -41,14 +40,13 @@ class PaginatedResponse<T> {
     int? page,
     int? pageSize,
     int? totalPages,
-  }) =>
-      PaginatedResponse<T>(
-        items: items ?? this.items,
-        total: total ?? this.total,
-        page: page ?? this.page,
-        pageSize: pageSize ?? this.pageSize,
-        totalPages: totalPages ?? this.totalPages,
-      );
+  }) => PaginatedResponse<T>(
+    items: items ?? this.items,
+    total: total ?? this.total,
+    page: page ?? this.page,
+    pageSize: pageSize ?? this.pageSize,
+    totalPages: totalPages ?? this.totalPages,
+  );
 
   @override
   bool operator ==(Object other) {

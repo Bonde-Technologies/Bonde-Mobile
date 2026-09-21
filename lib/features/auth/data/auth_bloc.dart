@@ -15,11 +15,8 @@ part 'auth_state.dart';
 /// On a successful login/register, delegates session persistence to
 /// [SessionCubit]. The bloc itself is request-scoped per flow.
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc({
-    required this._api,
-    required this._session,
-    this._feedback,
-  }) : super(const AuthInitial()) {
+  AuthBloc({required this._api, required this._session, this._feedback})
+    : super(const AuthInitial()) {
     on<AuthLoginRequested>(_onLogin);
     on<AuthRegisterRequested>(_onRegister);
     on<AuthVerifyEmailRequested>(_onVerifyEmail);
@@ -54,8 +51,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         },
       );
       final data = (response.data as Map<String, dynamic>?) ?? {};
-      final accessToken = (data['accessToken'] ?? data['access_token'] ?? data['token']) as String?;
-      final refreshToken = (data['refreshToken'] ?? data['refresh_token']) as String?;
+      final accessToken =
+          (data['accessToken'] ?? data['access_token'] ?? data['token'])
+              as String?;
+      final refreshToken =
+          (data['refreshToken'] ?? data['refresh_token']) as String?;
       final expiresIn = (data['expiresIn'] as num?)?.toInt() ?? 900;
       final expiry = DateTime.now().add(Duration(seconds: expiresIn));
 
@@ -69,7 +69,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         refreshToken: refreshToken ?? '',
         expiry: expiry,
       );
-      emit(await _phoneVerified() ? const AuthSuccess() : const AuthNeedsPhoneVerification(phone: ''));
+      emit(
+        await _phoneVerified()
+            ? const AuthSuccess()
+            : const AuthNeedsPhoneVerification(phone: ''),
+      );
     } on Exception catch (e) {
       if (e is ApiFailure && e.statusCode == 403) {
         emit(AuthEmailVerificationRequired(email: event.email));
@@ -102,10 +106,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         'Verification OTP sent to your email',
         type: FeedbackType.info,
       );
-      emit(AuthNeedsVerification(
-        email: event.email,
-        registrationToken: registrationToken,
-      ));
+      emit(
+        AuthNeedsVerification(
+          email: event.email,
+          registrationToken: registrationToken,
+        ),
+      );
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));
@@ -122,10 +128,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       await _api.post<dynamic>(
         Endpoints.authVerifyEmail,
-        data: <String, dynamic>{
-          'token': event.token,
-          'code': event.otp,
-        },
+        data: <String, dynamic>{'token': event.token, 'code': event.otp},
       );
       _feedback?.showToast('Email verified', type: FeedbackType.success);
       emit(AuthEmailVerified(email: event.email));
@@ -151,10 +154,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final registrationToken = data is Map<String, dynamic>
           ? data['registrationToken'] as String?
           : null;
-      emit(AuthNeedsVerification(
-        email: event.email,
-        registrationToken: registrationToken,
-      ));
+      emit(
+        AuthNeedsVerification(
+          email: event.email,
+          registrationToken: registrationToken,
+        ),
+      );
     } on Exception catch (_) {
       // Resend is best-effort; the user can retry from the button.
     }
@@ -238,10 +243,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         data: <String, dynamic>{'email': event.email},
       );
       _feedback?.showToast('Reset OTP sent', type: FeedbackType.info);
-      emit(AuthNeedsVerification(
-        email: event.email,
-        isResetFlow: true,
-      ));
+      emit(AuthNeedsVerification(email: event.email, isResetFlow: true));
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));
@@ -258,16 +260,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       final response = await _api.post<dynamic>(
         Endpoints.authVerifyResetOtp,
-        data: <String, dynamic>{
-          'email': event.email,
-          'code': event.otp,
-        },
+        data: <String, dynamic>{'email': event.email, 'code': event.otp},
       );
-      final resetToken = (response.data as Map<String, dynamic>?)?['resetToken'] as String?;
-      emit(AuthResetTokenReady(
-        email: event.email,
-        resetToken: resetToken ?? '',
-      ));
+      final resetToken =
+          (response.data as Map<String, dynamic>?)?['resetToken'] as String?;
+      emit(
+        AuthResetTokenReady(email: event.email, resetToken: resetToken ?? ''),
+      );
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));
@@ -302,10 +301,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   // ---- logout ----
 
-  Future<void> _onLogout(
-    AuthLogoutRequested _,
-    Emitter<AuthState> emit,
-  ) async {
+  Future<void> _onLogout(AuthLogoutRequested _, Emitter<AuthState> emit) async {
     await _session.logout();
     emit(const AuthLoggedOut());
   }

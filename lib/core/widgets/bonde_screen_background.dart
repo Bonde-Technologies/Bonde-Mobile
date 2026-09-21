@@ -14,10 +14,8 @@ class BondeSolidBackground extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: color,
-    child: const SizedBox.expand(),
-  );
+  Widget build(BuildContext context) =>
+      ColoredBox(color: color, child: const SizedBox.expand());
 }
 
 /// Full-bleed screen background with the soft radial glow used by the auth

@@ -21,8 +21,9 @@ void main() {
     expect(find.byIcon(Icons.arrow_back_ios_new), findsNothing);
   });
 
-  testWidgets('Next advances through pages and the button becomes Sign Up',
-      (tester) async {
+  testWidgets('Next advances through pages and the button becomes Sign Up', (
+    tester,
+  ) async {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(const MaterialApp(home: OnboardingScreen()));
@@ -42,18 +43,26 @@ void main() {
   testWidgets('Skip jumps straight to the sign up route', (tester) async {
     setDesignSize(tester);
     mockImageAssets(tester);
-    final router = GoRouter(initialLocation: '/', routes: [
-      GoRoute(path: '/', builder: (_, _) => const OnboardingScreen()),
-      GoRoute(path: AppRoutes.register, builder: (_, _) => const Placeholder()),
-    ]);
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const OnboardingScreen()),
+        GoRoute(
+          path: AppRoutes.register,
+          builder: (_, _) => const Placeholder(),
+        ),
+      ],
+    );
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    expect(router.routerDelegate.currentConfiguration.uri.path,
-        AppRoutes.register);
+    expect(
+      router.routerDelegate.currentConfiguration.uri.path,
+      AppRoutes.register,
+    );
   });
 }
 

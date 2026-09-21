@@ -66,9 +66,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// otherwise (forgot-password resend).
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
@@ -183,27 +181,28 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('renders title, subtitle with email, fields, button and countdown', (
-    tester,
-  ) async {
-    await pumpOtpScreen(tester);
+  testWidgets(
+    'renders title, subtitle with email, fields, button and countdown',
+    (tester) async {
+      await pumpOtpScreen(tester);
 
-    expect(find.byType(Image), findsWidgets);
-    expect(find.text('Enter Code'), findsOneWidget);
-    expect(
-      find.textContaining('amina@bonde.app', findRichText: true),
-      findsOneWidget,
-    );
-    expect(find.byType(TextField), findsNWidgets(4));
-    expect(find.text('Verify'), findsOneWidget);
-    expect(
-      find.textContaining('Resend code in 0:59', findRichText: true),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
+      expect(find.byType(Image), findsWidgets);
+      expect(find.text('Enter Code'), findsOneWidget);
+      expect(
+        find.textContaining('amina@bonde.app', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.byType(TextField), findsNWidgets(4));
+      expect(find.text('Verify'), findsOneWidget);
+      expect(
+        find.textContaining('Resend code in 0:59', findRichText: true),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
 
-    await tester.pumpWidget(const SizedBox());
-  });
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('Verify stays disabled until all digits are entered', (
     tester,
@@ -232,49 +231,59 @@ void main() {
     await tester.enterText(find.byType(TextField).at(0), '8');
     await tester.pump();
     expect(
-      tester.widget<TextField>(find.byType(TextField).at(1)).focusNode?.hasFocus,
+      tester
+          .widget<TextField>(find.byType(TextField).at(1))
+          .focusNode
+          ?.hasFocus,
       isTrue,
     );
 
     await tester.enterText(find.byType(TextField).at(1), '2');
     await tester.pump();
     expect(
-      tester.widget<TextField>(find.byType(TextField).at(2)).focusNode?.hasFocus,
+      tester
+          .widget<TextField>(find.byType(TextField).at(2))
+          .focusNode
+          ?.hasFocus,
       isTrue,
     );
 
     await tester.enterText(find.byType(TextField).at(1), '');
     await tester.pump();
     expect(
-      tester.widget<TextField>(find.byType(TextField).at(0)).focusNode?.hasFocus,
+      tester
+          .widget<TextField>(find.byType(TextField).at(0))
+          .focusNode
+          ?.hasFocus,
       isTrue,
     );
 
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('valid submit posts email and code then routes to reset-password', (
-    tester,
-  ) async {
-    final harness = await pumpOtpScreen(tester);
-    await fillDigits(tester, '8201');
+  testWidgets(
+    'valid submit posts email and code then routes to reset-password',
+    (tester) async {
+      final harness = await pumpOtpScreen(tester);
+      await fillDigits(tester, '8201');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 600));
 
-    expect(harness.apiClient.postedPaths, hasLength(1));
-    expect(
-      harness.apiClient.postedPaths.single,
-      Endpoints.authVerifyResetOtp,
-    );
-    expect(harness.apiClient.postedBodies.single, <String, dynamic>{
-      'email': 'amina@bonde.app',
-      'code': '8201',
-    });
-    expect(find.text('Reset Password'), findsOneWidget);
-  });
+      expect(harness.apiClient.postedPaths, hasLength(1));
+      expect(
+        harness.apiClient.postedPaths.single,
+        Endpoints.authVerifyResetOtp,
+      );
+      expect(harness.apiClient.postedBodies.single, <String, dynamic>{
+        'email': 'amina@bonde.app',
+        'code': '8201',
+      });
+      expect(find.text('Reset Password'), findsOneWidget);
+    },
+  );
 
   testWidgets('invalid code surfaces the server message', (tester) async {
     final harness = await pumpOtpScreen(tester);
@@ -296,30 +305,31 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('resend after countdown posts forgot-password and restarts countdown', (
-    tester,
-  ) async {
-    final harness = await pumpOtpScreen(tester);
+  testWidgets(
+    'resend after countdown posts forgot-password and restarts countdown',
+    (tester) async {
+      final harness = await pumpOtpScreen(tester);
 
-    await tester.pump(const Duration(seconds: 61));
-    await tester.pump();
+      await tester.pump(const Duration(seconds: 61));
+      await tester.pump();
 
-    expect(find.text('Resend code'), findsOneWidget);
+      expect(find.text('Resend code'), findsOneWidget);
 
-    await tester.tap(find.text('Resend code'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.text('Resend code'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 200));
 
-    expect(harness.apiClient.postedPaths.last, Endpoints.authForgotPassword);
-    expect(harness.apiClient.postedBodies.last, <String, dynamic>{
-      'email': 'amina@bonde.app',
-    });
-    expect(
-      find.textContaining('Resend code in 0:59', findRichText: true),
-      findsOneWidget,
-    );
+      expect(harness.apiClient.postedPaths.last, Endpoints.authForgotPassword);
+      expect(harness.apiClient.postedBodies.last, <String, dynamic>{
+        'email': 'amina@bonde.app',
+      });
+      expect(
+        find.textContaining('Resend code in 0:59', findRichText: true),
+        findsOneWidget,
+      );
 
-    await tester.pumpWidget(const SizedBox());
-  });
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

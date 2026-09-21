@@ -13,10 +13,15 @@ void main() {
 
   testWidgets('solid background paints the app base color', (tester) async {
     await tester.pumpWidget(
-      wrap(const Stack(fit: StackFit.expand, children: [
-        BondeSolidBackground(),
-        Center(child: Text('content')),
-      ])),
+      wrap(
+        const Stack(
+          fit: StackFit.expand,
+          children: [
+            BondeSolidBackground(),
+            Center(child: Text('content')),
+          ],
+        ),
+      ),
     );
 
     final box = tester.widget<ColoredBox>(
@@ -34,10 +39,15 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      wrap(const Stack(fit: StackFit.expand, children: [
-        BondeBlurBackground(),
-        Center(child: Text('content')),
-      ])),
+      wrap(
+        const Stack(
+          fit: StackFit.expand,
+          children: [
+            BondeBlurBackground(),
+            Center(child: Text('content')),
+          ],
+        ),
+      ),
     );
 
     final decor = tester.widget<DecoratedBox>(
@@ -61,9 +71,7 @@ void main() {
   testWidgets('blur background can be disabled with zero opacity', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      wrap(const BondeBlurBackground(overlayOpacity: 0)),
-    );
+    await tester.pumpWidget(wrap(const BondeBlurBackground(overlayOpacity: 0)));
 
     final decor = tester.widget<DecoratedBox>(
       find.descendant(
@@ -82,9 +90,7 @@ void main() {
   testWidgets('scaffold defaults to solid and honors a custom background', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      wrap(const BondeScaffold(body: Text('page'))),
-    );
+    await tester.pumpWidget(wrap(const BondeScaffold(body: Text('page'))));
 
     expect(find.byType(BondeSolidBackground), findsOneWidget);
     expect(find.byType(BondeBlurBackground), findsNothing);

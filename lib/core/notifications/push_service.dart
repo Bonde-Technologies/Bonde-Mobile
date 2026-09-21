@@ -70,19 +70,25 @@ class FirebasePushService implements PushService {
 
     final android = _local
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     await android?.createNotificationChannel(channel);
 
     // iOS presentation while foregrounded.
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
       try {
-        await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-          alert: true,
-          badge: true,
-          sound: true,
-        );
+        await FirebaseMessaging.instance
+            .setForegroundNotificationPresentationOptions(
+              alert: true,
+              badge: true,
+              sound: true,
+            );
       } catch (error, stackTrace) {
-        _log.warning('setForegroundNotificationPresentationOptions failed', error, stackTrace);
+        _log.warning(
+          'setForegroundNotificationPresentationOptions failed',
+          error,
+          stackTrace,
+        );
       }
     }
 
@@ -109,7 +115,10 @@ class FirebasePushService implements PushService {
     final entityType = data['entityType'];
     if (entityType == null) return;
     _opened.add(
-      NotificationDeepLink(entityType: entityType, entityId: data['entityId'] ?? ''),
+      NotificationDeepLink(
+        entityType: entityType,
+        entityId: data['entityId'] ?? '',
+      ),
     );
     _log.debug('push opened: $entityType ${data['entityId']}');
   }
@@ -121,22 +130,29 @@ class FirebasePushService implements PushService {
         data: _stringData(message.data),
       );
 
-  static Map<String, String> _stringData(Map<String, dynamic> data) => data.map(
-        (key, value) => MapEntry(key, value.toString()),
-      );
+  static Map<String, String> _stringData(Map<String, dynamic> data) =>
+      data.map((key, value) => MapEntry(key, value.toString()));
 
   @override
   Future<bool> requestPermission() async {
     if (kIsWeb) return false;
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        final android = _local.resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
+        final android = _local
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
         return (await android?.requestNotificationsPermission()) ?? false;
       case TargetPlatform.iOS:
-        final ios = _local.resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>();
-        return (await ios?.requestPermissions(alert: true, badge: true, sound: true)) ??
+        final ios = _local
+            .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin
+            >();
+        return (await ios?.requestPermissions(
+              alert: true,
+              badge: true,
+              sound: true,
+            )) ??
             false;
       default:
         return false;
@@ -147,7 +163,9 @@ class FirebasePushService implements PushService {
   Future<String?> getToken() async {
     try {
       final token = await FirebaseMessaging.instance.getToken();
-      _log.debug('FCM token: ${token?.substring(0, token.length > 8 ? 8 : token.length)}…');
+      _log.debug(
+        'FCM token: ${token?.substring(0, token.length > 8 ? 8 : token.length)}…',
+      );
       return token;
     } catch (error, stackTrace) {
       _log.warning('getToken failed', error, stackTrace);

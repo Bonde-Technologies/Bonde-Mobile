@@ -21,68 +21,61 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
-  }) =>
-      _safe(
-        () => _dio.get<T>(
-          path,
-          queryParameters: queryParameters,
-          cancelToken: cancelToken,
-        ),
-      );
+  }) => _safe(
+    () => _dio.get<T>(
+      path,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+    ),
+  );
 
   Future<Response<T>> post<T>(
     String path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
-  }) =>
-      _safe(
-        () => _dio.post<T>(
-          path,
-          data: data,
-          queryParameters: queryParameters,
-          cancelToken: cancelToken,
-        ),
-      );
+  }) => _safe(
+    () => _dio.post<T>(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+    ),
+  );
 
   Future<Response<T>> patch<T>(
     String path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
-  }) =>
-      _safe(
-        () => _dio.patch<T>(
-        path,
-        data: data,
-        queryParameters: queryParameters,
-        cancelToken: cancelToken,
-      ),
-    );
+  }) => _safe(
+    () => _dio.patch<T>(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+    ),
+  );
 
   Future<Response<T>> put<T>(
     String path, {
     Object? data,
     CancelToken? cancelToken,
-  }) =>
-      _safe(
-        () => _dio.put<T>(path, data: data, cancelToken: cancelToken),
-      );
+  }) => _safe(() => _dio.put<T>(path, data: data, cancelToken: cancelToken));
 
   Future<Response<T>> delete<T>(
     String path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
-  }) =>
-      _safe(
-        () => _dio.delete<T>(
-          path,
-          data: data,
-          queryParameters: queryParameters,
-          cancelToken: cancelToken,
-        ),
-      );
+  }) => _safe(
+    () => _dio.delete<T>(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+    ),
+  );
 
   Future<Response<T>> _safe<T>(Future<Response<T>> Function() run) async {
     try {

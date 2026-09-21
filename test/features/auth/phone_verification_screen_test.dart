@@ -66,9 +66,7 @@ class _InMemoryTokenStorage implements TokenStorage {
 /// returns canned `{ status: 'sent' }` responses.
 class _RecordingApiClient extends ApiClient {
   _RecordingApiClient(this.tokenStorage)
-      : super(
-          DioProvider(config: _kConfig, tokenStorage: tokenStorage),
-        );
+    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
 
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> patchedBodies = <Map<String, dynamic>>[];
@@ -130,14 +128,16 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{
-        'id': 'u-1',
-        'email': 'amina@bonde.app',
-        'phone': '+2348012345678',
-        'emailVerified': true,
-        'phoneVerified': false,
-        'role': 'USER',
-      } as T,
+      data:
+          <String, dynamic>{
+                'id': 'u-1',
+                'email': 'amina@bonde.app',
+                'phone': '+2348012345678',
+                'emailVerified': true,
+                'phoneVerified': false,
+                'role': 'USER',
+              }
+              as T,
     );
     await null;
     return result;
@@ -169,7 +169,12 @@ class _Harness {
         ),
         GoRoute(
           path: AppRoutes.phoneOtp,
-          builder: (_, _) => const Scaffold(body: Center(child: Text('Phone OTP'))),
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Phone OTP'))),
+        ),
+        GoRoute(
+          path: AppRoutes.home,
+          builder: (_, _) => const Scaffold(body: Center(child: Text('Home'))),
         ),
       ],
     );
@@ -214,54 +219,77 @@ void main() {
     expect(find.text('Verify Your Phone Number'), findsOneWidget);
     expect(find.byType(BondeTextField), findsOneWidget);
     expect(find.text('Send Code'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Send stays disabled for an invalid phone and shows an inline error', (
+  testWidgets(
+    'Send stays disabled for an invalid phone and shows an inline error',
+    (tester) async {
+      final harness = await pumpScreen(tester);
+
+      FilledButton sendButton() =>
+          tester.widget<FilledButton>(find.byType(FilledButton));
+      expect(sendButton().enabled, isFalse);
+
+      await enterPhone(tester, '0800111222');
+      expect(
+        find.text(
+          'Enter a valid international phone number, e.g. +2348012345678',
+        ),
+        findsOneWidget,
+      );
+      expect(sendButton().enabled, isFalse);
+
+      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.pump();
+      expect(harness.apiClient.patchedBodies, isEmpty);
+
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'valid submit saves phone, dispatches SMS and routes to phone OTP',
+    (tester) async {
+      final harness = await pumpScreen(tester);
+      await enterPhone(tester, '+2348012345678');
+
+      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(harness.apiClient.patchedPaths, hasLength(1));
+      expect(harness.apiClient.patchedPaths.single, Endpoints.profile);
+      expect(harness.apiClient.patchedBodies.single, <String, dynamic>{
+        'phone': '+2348012345678',
+      });
+      expect(harness.apiClient.postedPaths, hasLength(1));
+      expect(harness.apiClient.postedPaths.single, Endpoints.otpSend);
+      expect(harness.apiClient.postedBodies.single, <String, dynamic>{
+        'channel': 'PHONE',
+        'target': '+2348012345678',
+      });
+      expect(find.text('Phone OTP'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Skip defers phone verification and routes to home', (
     tester,
   ) async {
-    final harness = await pumpScreen(tester);
+    AppGlobals.phoneVerificationSkipped = false;
+    addTearDown(() => AppGlobals.phoneVerificationSkipped = false);
+    await pumpScreen(tester);
 
-    FilledButton sendButton() =>
-        tester.widget<FilledButton>(find.byType(FilledButton));
-    expect(sendButton().enabled, isFalse);
-
-    await enterPhone(tester, '0800111222');
-    expect(find.text('Enter a valid international phone number, e.g. +2348012345678'), findsOneWidget);
-    expect(sendButton().enabled, isFalse);
-
-    await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+    await tester.tap(find.text('Skip'));
     await tester.pump();
-    expect(harness.apiClient.patchedBodies, isEmpty);
+    await tester.pump(const Duration(milliseconds: 300));
 
-    await tester.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('valid submit saves phone, dispatches SMS and routes to phone OTP', (
-    tester,
-  ) async {
-    final harness = await pumpScreen(tester);
-    await enterPhone(tester, '+2348012345678');
-
-    await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 600));
-
-    expect(harness.apiClient.patchedPaths, hasLength(1));
-    expect(harness.apiClient.patchedPaths.single, Endpoints.profile);
-    expect(harness.apiClient.patchedBodies.single, <String, dynamic>{
-      'phone': '+2348012345678',
-    });
-    expect(harness.apiClient.postedPaths, hasLength(1));
-    expect(harness.apiClient.postedPaths.single, Endpoints.otpSend);
-    expect(harness.apiClient.postedBodies.single, <String, dynamic>{
-      'channel': 'PHONE',
-      'target': '+2348012345678',
-    });
-    expect(find.text('Phone OTP'), findsOneWidget);
+    expect(AppGlobals.phoneVerificationSkipped, isTrue);
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('failure surfaces the server message', (tester) async {

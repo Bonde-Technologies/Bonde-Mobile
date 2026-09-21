@@ -12,7 +12,10 @@ void main() {
   );
 
   Finder assetIcon(String asset) => find.byWidgetPredicate(
-    (w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName == asset,
+    (w) =>
+        w is Image &&
+        w.image is AssetImage &&
+        (w.image as AssetImage).assetName == asset,
   );
 
   testWidgets('multiline constructor creates an auto-height textarea', (
