@@ -15,9 +15,10 @@ import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
-import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/passcode/presentation/enter_passcode_screen.dart';
+import '../../features/passcode/presentation/passcode_setup_screen.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
@@ -63,20 +64,35 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           return AppRoutes.phoneVerification;
         }
 
-        // Biometrics gate — runs after the phone gate: users who haven't
+// Biometrics gate — runs after the phone gate: users who haven't
         // enrolled (or skipped) a biometric are shown the enrollment screen
         // before reaching the shell.
         final biometricEnabled = user?.isBiometricEnabled ?? true;
         if (phoneVerified &&
             !biometricEnabled &&
             !AppGlobals.biometricsSkipped &&
-location != AppRoutes.biometrics &&
+            location != AppRoutes.biometrics &&
             location != AppRoutes.faceRecognition &&
             location != AppRoutes.fingerprintScan &&
             location != AppRoutes.splash &&
             location != AppRoutes.login &&
             location != AppRoutes.register) {
           return AppRoutes.biometrics;
+        }
+
+        // Passcode gate — runs after the biometrics gate: the shell is
+        // unreachable until a passcode is set (mandatory, no skip). Setup
+        // refreshes the session so this redirect releases, then confirms via
+        // a success sheet before routing home.
+        final passcodeSet = user?.isPasscodeSet ?? true;
+        if (phoneVerified &&
+            biometricEnabled &&
+            !passcodeSet &&
+            location != AppRoutes.passcodeSetup &&
+            location != AppRoutes.splash &&
+            location != AppRoutes.login &&
+            location != AppRoutes.register) {
+          return AppRoutes.passcodeSetup;
         }
       }
 
@@ -139,8 +155,12 @@ final List<RouteBase> _routes = [
     builder: (_, _) => const FingerprintScanScreen(),
   ),
   GoRoute(
-    path: AppRoutes.fingerprintScan,
-    builder: (_, _) => const FingerprintScanScreen(),
+    path: AppRoutes.passcodeSetup,
+    builder: (_, _) => const PasscodeSetupScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.enterPasscode,
+    builder: (_, _) => const EnterPasscodeScreen(),
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,

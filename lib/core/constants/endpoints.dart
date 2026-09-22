@@ -59,6 +59,10 @@ abstract final class Endpoints {
   // Biometrics
   static const biometricDevices = '$_base/biometric-devices';
 
+  // Passcode
+  static const passcode = '$_base/passcode';
+  static const passcodeValidate = '$_base/passcode/validate';
+
   // Audit
   static const auditLogs = '$_base/audit-logs';
 

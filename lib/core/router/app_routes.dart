@@ -18,6 +18,10 @@ abstract final class AppRoutes {
   static const faceRecognition = '/face-recognition';
   static const fingerprintScan = '/fingerprint-scan';
 
+  // Session-required onboarding (passcode)
+  static const passcodeSetup = '/passcode-setup';
+  static const enterPasscode = '/enter-passcode';
+
   static const onboarding = '/onboarding';
 
   // Authenticated shell

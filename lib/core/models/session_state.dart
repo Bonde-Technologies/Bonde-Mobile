@@ -48,6 +48,7 @@ class AuthUserData {
     this.isEmailVerified = false,
     this.isPhoneVerified = false,
     this.isBiometricEnabled = false,
+    this.isPasscodeSet = false,
     this.role = 'USER',
   });
 
@@ -63,5 +64,9 @@ class AuthUserData {
   /// from local secure storage during session fetch; drives the biometrics
   /// onboarding gate.
   final bool isBiometricEnabled;
+
+  /// Whether the user has set their transaction passcode (backend source of
+  /// truth). Drives the passcode onboarding gate.
+  final bool isPasscodeSet;
   final String role;
 }

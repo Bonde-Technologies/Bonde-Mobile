@@ -17,6 +17,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import '../../features/notifications/data/notifications_repository.dart'
     as _i50;
 import '../../features/notifications/notification_cubit.dart' as _i175;
+import '../../features/passcode/data/passcode_repository.dart' as _i637;
 import '../bloc/bonde_bloc_observer.dart' as _i539;
 import '../network/api_client.dart' as _i557;
 import '../network/dio_provider.dart' as _i651;
@@ -72,6 +73,9 @@ _i174.GetIt $initGetIt(
   );
   gh.lazySingleton<_i50.NotificationsRepository>(
     () => _i50.NotificationsRepository(gh<_i557.ApiClient>()),
+  );
+  gh.lazySingleton<_i637.PasscodeRepository>(
+    () => _i637.PasscodeRepository(gh<_i557.ApiClient>()),
   );
   gh.lazySingleton<_i1050.PushSessionSync>(
     () => _i1050.PushSessionSync(

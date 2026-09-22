@@ -81,7 +81,9 @@ class ApiClient {
     try {
       return await run();
     } on DioException catch (e) {
-      throw _dioProvider.toApiFailure(e);
+      // Preserve the server's message (e.g. passcode lockout copy) and the
+      // precise failure kind instead of falling back to a generic error.
+      throw mapDioError(e);
     }
   }
 }

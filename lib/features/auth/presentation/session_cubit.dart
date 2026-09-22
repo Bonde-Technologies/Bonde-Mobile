@@ -9,6 +9,7 @@ import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/storage/token_storage.dart';
+import '../../passcode/data/passcode_repository.dart';
 
 /// Bootstraps and manages the global authentication session.
 ///
@@ -134,6 +135,18 @@ class SessionCubit extends Cubit<SessionState> {
           biometricEnabled = false;
         }
       }
+
+      // The backend owns passcode state, so it is read from `GET /passcode`;
+      // a transient failure just defers the onboarding gate to the next fetch.
+      bool passcodeSet = seed?.isPasscodeSet ?? false;
+      if (getIt.isRegistered<PasscodeRepository>()) {
+        try {
+          passcodeSet = await getIt<PasscodeRepository>().hasPasscode();
+        } on Exception {
+          passcodeSet = false;
+        }
+      }
+
       final user = AuthUserData(
         id: (profile?['id'] as String?) ?? seed?.id ?? '',
         email:
@@ -159,6 +172,7 @@ class SessionCubit extends Cubit<SessionState> {
             seed?.isPhoneVerified ??
             false,
         isBiometricEnabled: biometricEnabled,
+        isPasscodeSet: passcodeSet,
         role: principal?['role'] as String? ?? seed?.role ?? 'USER',
       );
 
