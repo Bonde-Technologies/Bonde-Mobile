@@ -45,7 +45,7 @@ class BondeScaffold extends StatelessWidget {
     // On wide screens keep page content in an intentional, readable column
     // instead of stretching edge-to-edge. The nav bar below stays full-width.
     final Widget content = SafeArea(
-      top: _hasAppBar,
+      top: true,
       bottom: true,
       child: BondeMetrics.isTablet(context)
           ? Center(

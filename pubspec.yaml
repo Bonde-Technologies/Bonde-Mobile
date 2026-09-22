@@ -97,6 +97,7 @@ flutter:
   assets:
     - .env
     - assets/icons/
+    - assets/icons/biometrics/
     - assets/icons/navbar/
     - assets/icons/chat/
     - assets/icons/input/
