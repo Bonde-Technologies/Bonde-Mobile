@@ -149,7 +149,10 @@ flutter_launcher_icons:
 
 # Native splash screen generation (`dart run flutter_native_splash:create`)
 flutter_native_splash:
-  color: "#181614"
+  color: "#23030A"
   image: assets/logo/logo.png
   android: true
   ios: true
+  android_12:
+    image: assets/logo/logo.png
+    color: "#23030A"
