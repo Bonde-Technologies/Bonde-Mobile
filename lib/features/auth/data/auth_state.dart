@@ -31,6 +31,24 @@ final class AuthEmailVerificationRequired extends AuthState {
   final String email;
 }
 
+/// The password was accepted but the account has a second factor enabled, which
+/// this app cannot yet satisfy.
+///
+/// `POST /auth/login` answers **200** with `{mfaRequired, challengeId,
+/// expiresIn}` instead of tokens, so without this state the missing token read
+/// as `AuthFailure('Login failed. Please try again.')` — indistinguishable from
+/// a wrong password. The challenge is single-use and expires in five minutes,
+/// and the backend consumes it before checking the code, so there is nothing
+/// to resume: signing in again with the password is the only way forward.
+///
+/// Surfaced rather than implemented on purpose. Completing the challenge needs
+/// a 6-digit code screen and a call to `POST /auth/login/mfa`, which is a
+/// separate piece of work.
+final class AuthTwoFactorRequired extends AuthState {
+  const AuthTwoFactorRequired({required this.email});
+  final String email;
+}
+
 /// The caller must complete phone verification before entering the app.
 final class AuthNeedsPhoneVerification extends AuthState {
   const AuthNeedsPhoneVerification({required this.phone});

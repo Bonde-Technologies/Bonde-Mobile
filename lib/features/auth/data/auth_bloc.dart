@@ -51,6 +51,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         },
       );
       final data = (response.data as Map<String, dynamic>?) ?? {};
+
+      // A second factor turns the same 200 into a challenge response with no
+      // tokens. Detect it explicitly, otherwise the missing accessToken below
+      // reports it as a generic failure and the user retries a password that
+      // was in fact correct.
+      if (data['mfaRequired'] == true) {
+        emit(AuthTwoFactorRequired(email: event.email));
+        return;
+      }
+
       final accessToken =
           (data['accessToken'] ?? data['access_token'] ?? data['token'])
               as String?;

@@ -74,6 +74,10 @@ class _RecordingApiClient extends ApiClient {
   /// which should route a successful login into phone verification.
   bool phoneVerified = false;
 
+  /// When true, `/auth/login` answers 200 with an MFA challenge and no tokens,
+  /// exactly as the backend does for a second-factor account.
+  bool mfaRequired = false;
+
   @override
   Future<Response<T>> get<T>(
     String path, {
@@ -108,16 +112,21 @@ class _RecordingApiClient extends ApiClient {
     if (data is Map<String, dynamic>) postedBodies.add(data);
     final error = nextError;
     if (error != null) throw error;
+    final body = mfaRequired
+        ? <String, dynamic>{
+            'mfaRequired': true,
+            'challengeId': 'challenge-1',
+            'expiresIn': 300,
+          }
+        : <String, dynamic>{
+            'accessToken': 'access-token-123',
+            'refreshToken': 'refresh-token-123',
+            'expiresIn': 900,
+          };
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data:
-          <String, dynamic>{
-                'accessToken': 'access-token-123',
-                'refreshToken': 'refresh-token-123',
-                'expiresIn': 900,
-              }
-              as T,
+      data: body as T,
     );
     await null;
     return result;
@@ -334,6 +343,34 @@ void main() {
 
     expect(find.text('Invalid credentials'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
+  });
+
+  testWidgets('2FA challenge is reported as unsupported, not a bad password', (
+    tester,
+  ) async {
+    final harness = await pumpLogin(tester);
+    harness.apiClient.mfaRequired = true;
+    await fillValidForm(tester);
+
+    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 600));
+
+    // The password was accepted — the app must not imply it was wrong.
+    expect(find.textContaining('two-factor'), findsOneWidget);
+    expect(find.text('Invalid credentials'), findsNothing);
+
+    // No tokens were issued, so nothing may be treated as a session...
+    expect(harness.tokenStorage.accessToken, isNull);
+    expect(harness.tokenStorage.refreshToken, isNull);
+    // ...and no route change or stashed credentials for a flow that will
+    // never complete.
+    expect(find.text('Home'), findsNothing);
+    expect(find.text('Email Verification'), findsNothing);
+    expect(AppGlobals.pendingAutoLogin, isNull);
+
+    expect(harness.bloc.state, isA<AuthTwoFactorRequired>());
   });
 
   testWidgets('forgot password links to forgot-password route', (tester) async {

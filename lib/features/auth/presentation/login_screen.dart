@@ -104,6 +104,18 @@ class _LoginScreenState extends State<LoginScreen> {
             state.message,
             type: FeedbackType.error,
           );
+        case AuthTwoFactorRequired():
+          if (!mounted) return;
+          // Password was correct; the account just needs a second factor this
+          // app cannot present. Say so instead of implying a bad password —
+          // otherwise the user keeps retyping credentials that are fine.
+          setState(() => _submitting = false);
+          getIt<UiFeedbackService>().showSnackBar(
+            'This account has two-factor authentication enabled, which this '
+            'app does not support yet. Sign in on the web console, or remove '
+            '2FA there first.',
+            type: FeedbackType.error,
+          );
         case AuthEmailVerificationRequired():
           if (!mounted) return;
           // 403 — email not yet verified. Hold the credentials in memory
