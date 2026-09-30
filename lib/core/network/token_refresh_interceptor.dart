@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import '../config/app_config.dart';
+import '../constants/endpoints.dart';
 import '../storage/token_storage.dart';
 
 /// Single-flight access-token refresh.
@@ -13,14 +13,12 @@ import '../storage/token_storage.dart';
 class TokenRefreshInterceptor extends QueuedInterceptor {
   TokenRefreshInterceptor({
     required this._refreshDio,
-    required this._config,
     required this._tokenStorage,
     this.onSessionExpired,
     this.onTokensRefreshed,
   });
 
   final Dio _refreshDio;
-  final AppConfig _config;
   final TokenStorage _tokenStorage;
 
   /// Invoked when refresh is impossible (e.g. force logout).
@@ -38,9 +36,14 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final isUnauthorized = err.response?.statusCode == 401;
-    final isRefreshCall =
-        err.requestOptions.path == '${_config.apiBaseUrl}/auth/refresh' ||
-        err.requestOptions.path.endsWith('/auth/refresh');
+    // Backstop only. The real loop protection is that the refresh Dio has no
+    // interceptors, so a 401 from /auth/refresh cannot reach this method at
+    // all — this branch is unreachable today. It stays as a guard against
+    // someone later registering this interceptor on the refresh Dio, where it
+    // would turn a rejected refresh into an infinite loop.
+    final isRefreshCall = err.requestOptions.path.endsWith(
+      Endpoints.authRefresh,
+    );
 
     // Never attempt recovery on the refresh call itself or non-401 errors.
     if (!isUnauthorized || isRefreshCall) {
@@ -76,7 +79,7 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
       }
 
       final response = await _refreshDio.post<Map<String, dynamic>>(
-        '/auth/refresh',
+        Endpoints.authRefresh,
         data: <String, dynamic>{'refreshToken': refreshToken},
       );
 

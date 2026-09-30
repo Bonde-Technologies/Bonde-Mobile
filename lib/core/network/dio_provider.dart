@@ -52,7 +52,6 @@ class DioProvider {
     dio.interceptors.add(
       TokenRefreshInterceptor(
         refreshDio: _refreshDio,
-        config: _config,
         tokenStorage: _tokenStorage,
         onSessionExpired: () async => onSessionExpired?.call(),
         onTokensRefreshed: () async => onTokensRefreshed?.call(),

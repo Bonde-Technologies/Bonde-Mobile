@@ -1,0 +1,277 @@
+import 'package:bonde/core/config/app_config.dart';
+import 'package:bonde/core/network/token_refresh_interceptor.dart';
+import 'package:bonde/core/storage/token_storage.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_adapter.dart';
+
+const AppConfig _config = AppConfig(
+  apiBaseUrl: 'http://localhost:3001/api',
+  supabaseUrl: '',
+  socketUrl: '',
+  flavor: AppFlavor.dev,
+  appName: 'Bonde',
+);
+
+const Map<String, dynamic> _refreshBody = {
+  'accessToken': 'new-access',
+  'refreshToken': 'new-refresh',
+  'expiresIn': 900,
+};
+
+class _FakeTokenStorage implements TokenStorage {
+  _FakeTokenStorage({this.accessToken, this.refreshToken});
+
+  String? accessToken;
+  String? refreshToken;
+  DateTime? expiry;
+  int clearCount = 0;
+
+  @override
+  Future<String?> readAccessToken() async => accessToken;
+
+  @override
+  Future<String?> readRefreshToken() async => refreshToken;
+
+  @override
+  Future<DateTime?> readExpiry() async => expiry;
+
+  @override
+  Future<void> saveTokens({
+    required String accessToken,
+    required String refreshToken,
+    required DateTime expiry,
+  }) async {
+    this.accessToken = accessToken;
+    this.refreshToken = refreshToken;
+    this.expiry = expiry;
+  }
+
+  @override
+  Future<void> clearAll() async {
+    clearCount++;
+    accessToken = null;
+    refreshToken = null;
+    expiry = null;
+  }
+}
+
+/// Wires an intercepted [Dio] in front of a second, unintercepted [Dio] that
+/// serves the refresh endpoint — the same split the app uses.
+class _Harness {
+  _Harness({required this.refreshStatus, required this.firstStatus});
+
+  final int refreshStatus;
+  final int firstStatus;
+
+  int apiCalls = 0;
+  int refreshCalls = 0;
+
+  late final _FakeTokenStorage storage;
+  late final MockAdapter apiAdapter;
+  late final MockAdapter refreshAdapter;
+  late final Dio api;
+
+  /// Builds the harness. [storage] is seeded with a live session unless
+  /// [withRefreshToken] is false.
+  static _Harness build({
+    int refreshStatus = 200,
+    int firstStatus = 401,
+    bool withRefreshToken = true,
+    Future<void> Function()? onSessionExpired,
+    Future<void> Function()? onTokensRefreshed,
+  }) {
+    final h = _Harness(refreshStatus: refreshStatus, firstStatus: firstStatus);
+    h.storage = _FakeTokenStorage(
+      accessToken: 'old-access',
+      refreshToken: withRefreshToken ? 'old-refresh' : null,
+    );
+
+    h.apiAdapter = MockAdapter((options) {
+      h.apiCalls++;
+      return h.apiCalls == 1 && h.firstStatus != 200
+          ? jsonResponse({'message': 'Unauthorized'}, statusCode: h.firstStatus)
+          : jsonResponse({'path': options.path});
+    });
+
+    // The replay of the original request also goes through this Dio, so the
+    // adapter must answer by path rather than returning tokens for everything.
+    h.refreshAdapter = MockAdapter((options) {
+      if (!options.path.endsWith('/auth/refresh')) {
+        return jsonResponse({'path': options.path});
+      }
+      h.refreshCalls++;
+      return refreshStatus == 200
+          ? jsonResponse(_refreshBody)
+          : jsonResponse({
+              'message': 'Invalid refresh token',
+            }, statusCode: refreshStatus);
+    });
+
+    // Deliberately has no interceptors, so a refresh can never recurse.
+    final refreshDio = Dio(BaseOptions(baseUrl: _config.apiBaseUrl))
+      ..httpClientAdapter = h.refreshAdapter;
+
+    h.api = Dio(BaseOptions(baseUrl: _config.apiBaseUrl))
+      ..httpClientAdapter = h.apiAdapter
+      ..interceptors.add(
+        TokenRefreshInterceptor(
+          refreshDio: refreshDio,
+          tokenStorage: h.storage,
+          onSessionExpired: onSessionExpired,
+          onTokensRefreshed: onTokensRefreshed,
+        ),
+      );
+
+    return h;
+  }
+}
+
+void main() {
+  test('a 401 refreshes once, then replays the request successfully', () async {
+    final h = _Harness.build();
+    addTearDown(() => h.api.close(force: true));
+
+    final response = await h.api.get<dynamic>('/profile');
+
+    // The caller gets the replayed /profile body, not the refresh payload.
+    expect(response.data, containsPair('path', '/profile'));
+    expect(h.refreshCalls, 1, reason: 'exactly one refresh');
+    expect(h.apiCalls, 1, reason: 'only the original attempt hits this Dio');
+    expect(h.storage.accessToken, 'new-access');
+    expect(h.storage.refreshToken, 'new-refresh');
+  });
+
+  test(
+    'the replay is issued on the refresh Dio with the new Bearer token',
+    () async {
+      // The replay deliberately bypasses the intercepted Dio — reusing it would
+      // re-run this interceptor and, on a second 401, recurse. The cost is that
+      // the replay skips AuthInterceptor, so _retry must re-attach the header
+      // itself. This test pins both halves of that trade-off.
+      final h = _Harness.build();
+      addTearDown(() => h.api.close(force: true));
+
+      await h.api.get<dynamic>('/profile');
+
+      final replay = h.refreshAdapter.requests.last;
+      expect(replay.path, endsWith('/profile'));
+      expect(replay.headers['Authorization'], 'Bearer new-access');
+      expect(
+        replay.headers['Authorization'],
+        isNot(contains('old-access')),
+        reason: 'replaying with the stale token would 401 again',
+      );
+    },
+  );
+
+  test('a rejected refresh wipes storage and reports session expiry', () async {
+    var expired = 0;
+    var refreshed = 0;
+    final h = _Harness.build(
+      refreshStatus: 401,
+      onSessionExpired: () async => expired++,
+      onTokensRefreshed: () async => refreshed++,
+    );
+    addTearDown(() => h.api.close(force: true));
+
+    await expectLater(
+      h.api.get<dynamic>('/profile'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(expired, 1, reason: 'the session must be reported dead');
+    expect(refreshed, 0, reason: 'no tokens were rotated');
+    expect(h.storage.clearCount, 1, reason: 'storage must be wiped');
+    expect(h.storage.accessToken, isNull);
+    expect(h.storage.refreshToken, isNull);
+  });
+
+  test('a missing refresh token fails without calling the endpoint', () async {
+    var expired = 0;
+    final h = _Harness.build(
+      withRefreshToken: false,
+      onSessionExpired: () async => expired++,
+    );
+    addTearDown(() => h.api.close(force: true));
+
+    await expectLater(
+      h.api.get<dynamic>('/profile'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(h.refreshCalls, 0, reason: 'there is nothing to refresh with');
+    expect(expired, 1);
+    expect(h.storage.clearCount, 1);
+  });
+
+  test('a 500 is passed through and never spends the refresh token', () async {
+    final h = _Harness.build(firstStatus: 500);
+    addTearDown(() => h.api.close(force: true));
+
+    await expectLater(
+      h.api.get<dynamic>('/profile'),
+      throwsA(
+        isA<DioException>().having(
+          (e) => e.response?.statusCode,
+          'status',
+          500,
+        ),
+      ),
+    );
+
+    expect(
+      h.refreshCalls,
+      0,
+      reason: 'a server error must not invalidate the session',
+    );
+    expect(h.storage.clearCount, 0);
+  });
+
+  test('a 401 from the refresh endpoint is not retried, so no loop', () async {
+    // The loop protection is structural: the refresh Dio carries no
+    // interceptors, so a failing refresh can never re-enter this interceptor.
+    // Verified by deleting the `isRefreshCall` backstop in the interceptor —
+    // this test still passes, because that guard is unreachable. Do not read it
+    // as covering that branch; it covers the wiring.
+    final h = _Harness.build(refreshStatus: 401);
+    addTearDown(() => h.api.close(force: true));
+
+    await expectLater(
+      h.api.get<dynamic>('/profile'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(
+      h.refreshCalls,
+      1,
+      reason: 'a failing refresh must not trigger another refresh',
+    );
+    expect(h.apiCalls, 1, reason: 'and must not re-issue the original call');
+  });
+
+  test('onTokensRefreshed fires after the new tokens are persisted', () async {
+    var refreshed = 0;
+    final h = _Harness.build(onTokensRefreshed: () async => refreshed++);
+    addTearDown(() => h.api.close(force: true));
+
+    await h.api.get<dynamic>('/profile');
+
+    expect(refreshed, 1);
+    expect(h.storage.accessToken, 'new-access');
+  });
+
+  test('expiry is computed from expiresIn', () async {
+    final h = _Harness.build();
+    addTearDown(() => h.api.close(force: true));
+
+    final before = DateTime.now();
+    await h.api.get<dynamic>('/profile');
+
+    final expiry = h.storage.expiry!;
+    // Wide bounds to survive clock jitter, but tight enough to catch a
+    // wrong unit (e.g. milliseconds) or a missing offset.
+    expect(expiry.difference(before).inSeconds, inInclusiveRange(880, 920));
+  });
+}
