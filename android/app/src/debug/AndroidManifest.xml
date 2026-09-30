@@ -4,4 +4,9 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Permit cleartext HTTP to the local dev API host only. Debug source set,
+         so release builds keep the default HTTPS-only policy. -->
+    <application
+        android:networkSecurityConfig="@xml/network_security_config" />
 </manifest>

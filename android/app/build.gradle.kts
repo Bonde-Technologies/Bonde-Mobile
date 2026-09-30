@@ -27,6 +27,12 @@ android {
         versionName = flutter.versionName
     }
 
+    // Required for BuildConfig to be generated, so per-flavor values can be
+    // exposed to Dart through a MethodChannel.
+    buildFeatures {
+        buildConfig = true
+    }
+
     flavorDimensions += "environment"
 
     productFlavors {
@@ -34,15 +40,24 @@ android {
             dimension = "environment"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+            // 10.0.2.2 is the host machine as seen from the Android emulator.
+            // `localhost` there is the emulator's own loopback, which is why
+            // the app could never reach the API on Android.
+            buildConfigField("String", "API_URL", "\"http://10.0.2.2:3001/api\"")
+            buildConfigField("String", "APP_FLAVOR_NAME", "\"dev\"")
         }
         create("stage") {
             dimension = "environment"
             applicationIdSuffix = ".stage"
             versionNameSuffix = "-stage"
+            buildConfigField("String", "API_URL", "\"https://api.stage.bonde.app/api\"")
+            buildConfigField("String", "APP_FLAVOR_NAME", "\"stage\"")
         }
         create("prod") {
             dimension = "environment"
             // No suffix — production uses the base applicationId.
+            buildConfigField("String", "API_URL", "\"https://api.bonde.app/api\"")
+            buildConfigField("String", "APP_FLAVOR_NAME", "\"prod\"")
         }
     }
 

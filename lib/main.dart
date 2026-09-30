@@ -7,6 +7,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'app.dart';
 import 'core/bloc/bonde_bloc_observer.dart';
+import 'core/config/app_config.dart';
 import 'core/di/di.dart';
 import 'core/services/logging_service.dart';
 import 'core/storage/offline_cache.dart';
@@ -17,6 +18,11 @@ Future<void> main() async {
 
   // Load `.env` before DI so AppConfig can read values at registration time.
   await dotenv.load(fileName: '.env');
+
+  // Per-flavor values baked into the binary by the host (Android reads
+  // `BuildConfig` through a MethodChannel). Must resolve before
+  // configureDependencies, which builds AppConfig synchronously.
+  final flavorConfig = await FlavorConfig.load();
 
   // FlutterFire — crash reporting hooks installed before any app code runs.
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -32,7 +38,7 @@ Future<void> main() async {
     return true;
   };
 
-  configureDependencies();
+  configureDependencies(platformConfig: flavorConfig);
 
   // Top-level bloc lifecycle logging.
   Bloc.observer = BondeBlocObserver(getIt<LoggingService>());

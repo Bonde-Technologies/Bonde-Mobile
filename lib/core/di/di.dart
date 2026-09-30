@@ -15,12 +15,18 @@ final GetIt getIt = GetIt.instance;
   preferRelativeImports: true,
   asExtension: false,
 )
-void configureDependencies({String? flavorOverride}) {
+void configureDependencies({
+  String? flavorOverride,
+  FlavorConfig platformConfig = const FlavorConfig(),
+}) {
   $initGetIt(getIt);
 
   // Runtime configuration is environment-driven, so it must be manual.
   getIt.registerLazySingleton<AppConfig>(
-    () => AppConfig.fromEnvironment(flavorOverride: flavorOverride),
+    () => AppConfig.fromEnvironment(
+      flavorOverride: flavorOverride,
+      platformConfig: platformConfig,
+    ),
   );
 
   // Networking depends on config + token storage resolved above.

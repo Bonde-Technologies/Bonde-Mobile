@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// Build flavors for the app.
@@ -19,7 +20,8 @@ enum AppFlavor {
 
 /// Application-wide configuration.
 ///
-/// Merge priority: `--dart-define` › `.env` › defaults.
+/// Merge priority: Gradle per-flavor `BuildConfig` › `--dart-define` ›
+/// `.env` › defaults.
 /// Never store secrets here — this map is baked into the binary.
 @immutable
 class AppConfig {
@@ -31,23 +33,36 @@ class AppConfig {
     required this.appName,
   });
 
-  /// See [EnvKeys] for supported overrides.
-  factory AppConfig.fromEnvironment({String? flavorOverride}) {
+  /// See [EnvKeys] for supported overrides, and [FlavorConfig] for the
+  /// per-flavor values the host platform bakes in.
+  factory AppConfig.fromEnvironment({
+    String? flavorOverride,
+    FlavorConfig platformConfig = const FlavorConfig(),
+  }) {
     const apiUrl = String.fromEnvironment('API_URL');
     const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
     const socketUrl = String.fromEnvironment('SOCKET_URL');
-    final flavor = AppFlavor.fromName(flavorOverride ?? EnvKeys.flavor);
+
+    final flavor = AppFlavor.fromName(
+      flavorOverride ?? platformConfig.flavor ?? EnvKeys.flavor,
+    );
 
     return AppConfig(
-      apiBaseUrl: apiUrl.isNotEmpty
-          ? apiUrl
-          : _fromDotEnv(EnvKeys.apiUrl, defaultApiUrl),
-      supabaseUrl: supabaseUrl.isNotEmpty
-          ? supabaseUrl
-          : _fromDotEnv(EnvKeys.supabaseUrl, ''),
-      socketUrl: socketUrl.isNotEmpty
-          ? socketUrl
-          : _fromDotEnv(EnvKeys.socketUrl, ''),
+      apiBaseUrl: _firstNonEmpty([
+        platformConfig.apiUrl,
+        apiUrl,
+        _fromDotEnv(EnvKeys.apiUrl, ''),
+      ], defaultApiUrl),
+      supabaseUrl: _firstNonEmpty([
+        platformConfig.supabaseUrl,
+        supabaseUrl,
+        _fromDotEnv(EnvKeys.supabaseUrl, ''),
+      ], ''),
+      socketUrl: _firstNonEmpty([
+        platformConfig.socketUrl,
+        socketUrl,
+        _fromDotEnv(EnvKeys.socketUrl, ''),
+      ], ''),
       flavor: flavor,
       appName: 'Bonde',
     );
@@ -68,9 +83,62 @@ class AppConfig {
     return (value == null || value.isEmpty) ? fallback : value;
   }
 
+  static String _firstNonEmpty(List<String?> candidates, String fallback) {
+    for (final candidate in candidates) {
+      if (candidate != null && candidate.isNotEmpty) return candidate;
+    }
+    return fallback;
+  }
+
   @override
   String toString() =>
       'AppConfig(flavor: $flavor, api: $apiBaseUrl, socket: $socketUrl)';
+}
+
+/// Values baked in by the host platform at build time.
+///
+/// Android supplies these from `BuildConfig` fields declared per flavor in
+/// `android/app/build.gradle.kts`, read through a [MethodChannel] implemented
+/// in `MainActivity.kt`. `String.fromEnvironment` only observes
+/// `--dart-define`, which cannot vary per Gradle flavor on its own, and the
+/// API host is exactly the value that must differ between dev, stage and prod.
+///
+/// [load] must complete before the DI graph is configured, so platforms that
+/// do not implement the channel simply return the empty default and
+/// [AppConfig] falls through to `--dart-define` / `.env`.
+@immutable
+class FlavorConfig {
+  const FlavorConfig({this.apiUrl, this.supabaseUrl, this.socketUrl, this.flavor});
+
+  final String? apiUrl;
+  final String? supabaseUrl;
+  final String? socketUrl;
+  final String? flavor;
+
+  static const MethodChannel _channel = MethodChannel('bonde/flavor_config');
+
+  /// Reads the host's build configuration, returning the empty default on any
+  /// platform or failure. Never throws: a missing config must degrade to the
+  /// documented fallbacks rather than prevent the app from starting.
+  static Future<FlavorConfig> load() async {
+    try {
+      final raw = await _channel.invokeMapMethod<String, String>(
+        'getFlavorConfig',
+      );
+      if (raw == null) return const FlavorConfig();
+      return FlavorConfig(
+        apiUrl: raw['apiUrl'],
+        supabaseUrl: raw['supabaseUrl'],
+        socketUrl: raw['socketUrl'],
+        flavor: raw['flavor'],
+      );
+    } on MissingPluginException {
+      // Platform has no handler registered (iOS, tests, desktop).
+      return const FlavorConfig();
+    } on Exception {
+      return const FlavorConfig();
+    }
+  }
 }
 
 /// Keys used by [AppConfig] + `.env`.
