@@ -5,7 +5,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 /// Build flavors for the app.
 enum AppFlavor {
   dev('dev'),
-  stage('stage'),
   prod('prod');
 
   const AppFlavor(this.name);
@@ -101,7 +100,7 @@ class AppConfig {
 /// `android/app/build.gradle.kts`, read through a [MethodChannel] implemented
 /// in `MainActivity.kt`. `String.fromEnvironment` only observes
 /// `--dart-define`, which cannot vary per Gradle flavor on its own, and the
-/// API host is exactly the value that must differ between dev, stage and prod.
+/// API host is exactly the value that must differ between dev and prod.
 ///
 /// [load] must complete before the DI graph is configured, so platforms that
 /// do not implement the channel simply return the empty default and

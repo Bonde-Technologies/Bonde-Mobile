@@ -27,7 +27,7 @@
 | Dart package name | `bonde` |
 | Android applicationId | `com.bonde` |
 | iOS Bundle ID | `com.bonde` |
-| Dev/stage flavor suffix | `.dev`, `.stage` (e.g. `com.bonde.dev`) |
+| Dev flavor suffix | `.dev` (e.g. `com.bonde.dev`) |
 | Play/App Store listing | Bonde |
 
 **Backend integration contract that drives the mobile app:**
@@ -137,10 +137,11 @@ Each feature = `presentation/` (bloc, screens, widgets) · `domain/` (entities, 
 |---------|---------|
 | `flutter_dotenv` ^6.0.x | `.env` asset (non-secret config only) |
 | `String.fromEnvironment` / `--dart-define` | build-time overrides |
-| Android `productFlavors` + iOS Schemes | `dev`, `stage`, `prod` |
+| Android `productFlavors` + iOS Schemes | `dev`, `prod` |
 
 **Config contract (`core/config/app_config.dart`):** `apiBaseUrl`, `supabaseUrl`, `socketUrl`, `buildFlavor`, `appName`, `appId`.
-Merge priority: `--dart-define` → `.env` → defaults.
+Merge priority: Android per-flavor `BuildConfig` (via the `bonde/flavor_config` MethodChannel) → `--dart-define` → `.env` → defaults.
+`socketUrl` is currently unread by any feature — the backend exposes no WebSocket gateway, so it stays empty.
 
 **Runbook:**
 ```
@@ -148,12 +149,14 @@ flutter run --flavor dev --dart-define=API_URL=http://localhost:3001/api
 flutter run --flavor prod --dart-define=API_URL=https://api.bonde.app/api
 ```
 
-**Android (done):** `productFlavors` `dev`/`stage`/`prod` in `android/app/build.gradle.kts`. Suffixes: `.dev` / `.stage` / none (`com.bonde`). Release build minified + shrunk (proguard-rules.pro). Flavor build: `flutter build apk --debug --flavor dev`.
+**Android (done):** `productFlavors` `dev`/`prod` in `android/app/build.gradle.kts`. Suffixes: `.dev` / none (`com.bonde`). Release build minified + shrunk (proguard-rules.pro). Flavor build: `flutter build apk --debug --flavor dev`.
+
+There is no staging server, so no `stage` flavor exists. The flavor was removed along with its `bonde.sh` menu entry and its `com.bonde.stage` entry in `google-services.json` rather than left pointing at a host that does not exist.
 
 **iOS schemes (macOS-only step ⬜):** Xcode is required to add build configurations + schemes; cannot be done from Linux without corrupting the pbxproj. Steps when a Mac is available:
-1. In Xcode `Runner` target → Info → Configurations: add `Dev`, `Stage`, `Prod` (duplicate Debug/Release/Profile).
-2. Create schemes `Runner-Dev`, `Runner-Stage`, `Runner-Prod` assigned to those configs.
-3. Resource row → URL Types / Info.plist vars can use `$(BUNDLE_ID_SUFFIX)`; set `PRODUCT_BUNDLE_IDENTIFIER` per config to `com.bonde` / `.stage` / `.dev`.
+1. In Xcode `Runner` target → Info → Configurations: add `Dev`, `Prod` (duplicate Debug/Release/Profile).
+2. Create schemes `Runner-Dev`, `Runner-Prod` assigned to those configs.
+3. Resource row → URL Types / Info.plist vars can use `$(BUNDLE_ID_SUFFIX)`; set `PRODUCT_BUNDLE_IDENTIFIER` per config to `com.bonde` / `.dev`.
 4. Run: `flutter run --flavor dev` picks the matching Xcode scheme.
 
 **Security note:** `.env` never holds secrets (APK-extractable). Firebase creds live in `google-services.json` / `GoogleService-Info.plist`. `.env` gitignored.
@@ -518,7 +521,7 @@ Legend: ⬜ Pending · 🔄 In progress · ✅ Done
 **Phase 3 Env**
 - [x] Create `.env` + `.gitignore`
 - [x] `lib/core/config/app_config.dart`
-- [x] Android productFlavors (dev/stage/prod) + proguard-rules.pro
+- [x] Android productFlavors (dev/prod) + proguard-rules.pro
 - [ ] iOS schemes (needs macOS/Xcode)
 
 **Phase 4 Theme**

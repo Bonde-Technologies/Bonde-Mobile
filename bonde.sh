@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Bonde Mobile — interactive build / run helper (Flutter, flavors dev/stage/prod).
+# Bonde Mobile — interactive build / run helper (Flutter, flavors dev/prod).
 #   Usage:  ./bonde.sh          (run from anywhere in this repo)
 # =============================================================================
 set -uo pipefail
@@ -45,21 +45,19 @@ run_cmd() {
 }
 
 # --- pickers -----------------------------------------------------------------
-# Sets the caller's variable ($1) to dev|stage|prod. Returns 1 on Back.
+# Sets the caller's variable ($1) to dev|prod. Returns 1 on Back.
 pick_flavor() {
   local __var="$1"
   while true; do
     title "Bonde Mobile — flavor"
-    printf '  %b  Dev     (com.bonde.dev)\n'    "$BOLD[1]$RESET"
-    printf '  %b  Stage   (com.bonde.stage)\n'  "$BOLD[2]$RESET"
-    printf '  %b  Prod    (com.bonde)\n\n'      "$BOLD[3]$RESET"
+    printf '  %b  Dev     (com.bonde.dev)\n'  "$BOLD[1]$RESET"
+    printf '  %b  Prod    (com.bonde)\n\n'    "$BOLD[2]$RESET"
     printf '  %b  Back\n\n' "$BOLD[b]$RESET"
     printf '%b> %b' "$GREEN" "$RESET"
     read -r choice
     case "$choice" in
-      1) printf -v "$__var" "dev";   return 0 ;;
-      2) printf -v "$__var" "stage"; return 0 ;;
-      3) printf -v "$__var" "prod";  return 0 ;;
+      1) printf -v "$__var" "dev";  return 0 ;;
+      2) printf -v "$__var" "prod"; return 0 ;;
       b|B) return 1 ;;
       *) warn "Invalid choice: $choice" ;;
     esac
@@ -130,7 +128,7 @@ main() {
 
   while true; do
     title "Bonde Mobile — build / run helper"
-    printf '  %b  Run on a device        %b\n' "$BOLD[1]$RESET" "$DIM flutter run --flavor <dev|stage|prod>$RESET"
+    printf '  %b  Run on a device        %b\n' "$BOLD[1]$RESET" "$DIM flutter run --flavor <dev|prod>$RESET"
     printf '  %b  Build APK              %b\n' "$BOLD[2]$RESET" "$DIM flutter build apk [--debug|--release] --flavor ...$RESET"
     printf '  %b  Build AppBundle (prod)  %b\n' "$BOLD[3]$RESET" "$DIM flutter build appbundle --flavor ...$RESET"
     printf '  %b  Quit\n\n' "$BOLD[q]$RESET"

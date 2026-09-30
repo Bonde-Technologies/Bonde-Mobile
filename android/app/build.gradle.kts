@@ -46,17 +46,13 @@ android {
             buildConfigField("String", "API_URL", "\"http://10.0.2.2:3001/api\"")
             buildConfigField("String", "APP_FLAVOR_NAME", "\"dev\"")
         }
-        create("stage") {
-            dimension = "environment"
-            applicationIdSuffix = ".stage"
-            versionNameSuffix = "-stage"
-            buildConfigField("String", "API_URL", "\"https://api.stage.bonde.app/api\"")
-            buildConfigField("String", "APP_FLAVOR_NAME", "\"stage\"")
-        }
         create("prod") {
             dimension = "environment"
             // No suffix — production uses the base applicationId.
-            buildConfigField("String", "API_URL", "\"https://api.bonde.app/api\"")
+            // Verified live: /api/health returns 200 and /api/auth/me returns
+            // 401 (correctly rejecting an unauthenticated request), so the
+            // global `/api` prefix is required here.
+            buildConfigField("String", "API_URL", "\"https://api.usebonde.com/api\"")
             buildConfigField("String", "APP_FLAVOR_NAME", "\"prod\"")
         }
     }
