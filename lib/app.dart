@@ -8,6 +8,7 @@ import 'core/config/app_globals.dart';
 import 'core/di/di.dart';
 import 'core/models/session_state.dart';
 import 'core/network/api_client.dart';
+import 'core/network/dio_provider.dart';
 import 'core/notifications/push_message_listener.dart';
 import 'core/notifications/push_session_sync.dart';
 import 'core/router/app_router.dart';
@@ -23,62 +24,92 @@ import 'features/auth/presentation/session_cubit.dart';
 /// the tree and delegates routing to [GoRouter]. The router reads session
 /// state via `BlocProvider.of<SessionCubit>`. Push token registration tracks
 /// the session lifecycle; foreground pushes surface as banners.
-class BondeApp extends StatelessWidget {
+///
+/// Stateful rather than stateless on purpose: the session cubit and the router
+/// are built once in `initState` and torn down in `dispose`. Constructing them
+/// inside `build()` meant every rebuild allocated a second [SessionCubit] (each
+/// one re-running the storage restore in its constructor) and leaked the
+/// previous instance, which was never closed.
+class BondeApp extends StatefulWidget {
   const BondeApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final sessionCubit = SessionCubit(
+  State<BondeApp> createState() => _BondeAppState();
+}
+
+class _BondeAppState extends State<BondeApp> {
+  late final SessionCubit _sessionCubit;
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    _sessionCubit = SessionCubit(
       tokenStorage: getIt<TokenStorage>(),
       apiClient: getIt<ApiClient>(),
     );
 
-    return MultiBlocProvider(
-      providers: <BlocProvider<dynamic>>[
-        BlocProvider<SessionCubit>.value(value: sessionCubit),
-        BlocProvider<ConnectivityCubit>(
-          create: (_) => getIt<ConnectivityCubit>(),
-        ),
-        BlocProvider<ThemeCubit>(create: (_) => getIt<ThemeCubit>()),
-      ],
-      child: BlocListener<SessionCubit, SessionState>(
-        listenWhen: (prev, curr) => prev.runtimeType != curr.runtimeType,
-        listener: (context, state) {
-          final sync = getIt<PushSessionSync>();
-          switch (state) {
-            case SessionAuthenticated():
-              unawaited(sync.start());
-            case SessionLoggedOut():
-            case SessionExpired():
-              unawaited(sync.stop());
-            default:
-              break;
-          }
-        },
-        child: Builder(
-          builder: (context) {
-            final router = createRouter(sessionCubit);
-            return BlocBuilder<ThemeCubit, ThemeMode>(
-              builder: (context, themeMode) => MaterialApp.router(
-                title: 'Bonde',
-                scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-                debugShowCheckedModeBanner: false,
-                theme: BondeTheme.dark(),
-                darkTheme: BondeTheme.dark(),
-                themeMode: themeMode,
-                routerConfig: router,
-                builder: (context, child) => MediaQuery.withClampedTextScaling(
-                  // Accessibility: honor system text scaling but cap it so
-                  // layouts can't break from extreme fonts.
-                  minScaleFactor: 1.0,
-                  maxScaleFactor: 1.3,
-                  child: Stack(children: [?child, const PushMessageListener()]),
-                ),
-              ),
-            );
-          },
+    // The refresh interceptor renews tokens but has no knowledge of the cubit.
+    // These two callbacks are the only bridge between the network layer and
+    // session state. Without the first, a failed refresh wiped secure storage
+    // while the UI went on rendering as authenticated with no usable token.
+    final dioProvider = getIt<DioProvider>();
+    dioProvider.onSessionExpired = _sessionCubit.onSessionExpired;
+    dioProvider.onTokensRefreshed = _sessionCubit.onTokensRefreshed;
+
+    // Built once. Recreating the router on every theme change discarded the
+    // navigation stack and re-ran the whole redirect from scratch.
+    _router = createRouter(_sessionCubit);
+  }
+
+  @override
+  void dispose() {
+    _sessionCubit.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: <BlocProvider<dynamic>>[
+      // `.value` deliberately does not close the cubit — this State owns it.
+      BlocProvider<SessionCubit>.value(value: _sessionCubit),
+      BlocProvider<ConnectivityCubit>(
+        create: (_) => getIt<ConnectivityCubit>(),
+      ),
+      BlocProvider<ThemeCubit>(create: (_) => getIt<ThemeCubit>()),
+    ],
+    child: BlocListener<SessionCubit, SessionState>(
+      listenWhen: (prev, curr) => prev.runtimeType != curr.runtimeType,
+      listener: (context, state) {
+        final sync = getIt<PushSessionSync>();
+        switch (state) {
+          case SessionAuthenticated():
+            unawaited(sync.start());
+          case SessionLoggedOut():
+          case SessionExpired():
+            unawaited(sync.stop());
+          default:
+            break;
+        }
+      },
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) => MaterialApp.router(
+          title: 'Bonde',
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          debugShowCheckedModeBanner: false,
+          theme: BondeTheme.dark(),
+          darkTheme: BondeTheme.dark(),
+          themeMode: themeMode,
+          routerConfig: _router,
+          builder: (context, child) => MediaQuery.withClampedTextScaling(
+            // Accessibility: honor system text scaling but cap it so
+            // layouts can't break from extreme fonts.
+            minScaleFactor: 1.0,
+            maxScaleFactor: 1.3,
+            child: Stack(children: [?child, const PushMessageListener()]),
+          ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

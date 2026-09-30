@@ -1,6 +1,7 @@
 // ignore_for_file: comment_references
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/forgot_password_otp_screen.dart';
@@ -22,6 +23,7 @@ import '../../features/passcode/presentation/passcode_setup_screen.dart';
 import '../config/app_globals.dart';
 import '../models/session_state.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
+import '../widgets/bonde_button.dart';
 import '../widgets/bonde_scaffold.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
@@ -32,10 +34,10 @@ import 'session_refresh_adapter.dart';
 /// Wired in [BondeApp] via `BlocProvider<SessionCubit>`. The router reads
 /// the session state at redirect-time to decide the initial route.
 ///
-/// TODO(auth): flip `_authGateEnabled` back on once login/onboarding is
-/// integrated. For now the app boots straight into the authenticated shell.
-const bool _authGateEnabled = false;
-
+/// The auth gate is unconditional. It used to sit behind an
+/// `_authGateEnabled = false` kill-switch, which short-circuited the whole
+/// switch and left login/register unreachable while still reading as
+/// "integrated" — nothing flagged it because no test covered the redirect.
 GoRouter createRouter(SessionCubit sessionCubit) {
   final adapter = SessionRefreshAdapter(sessionCubit);
 
@@ -64,7 +66,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           return AppRoutes.phoneVerification;
         }
 
-// Biometrics gate — runs after the phone gate: users who haven't
+        // Biometrics gate — runs after the phone gate: users who haven't
         // enrolled (or skipped) a biometric are shown the enrollment screen
         // before reaching the shell.
         final biometricEnabled = user?.isBiometricEnabled ?? true;
@@ -96,22 +98,30 @@ GoRouter createRouter(SessionCubit sessionCubit) {
         }
       }
 
-      if (!_authGateEnabled) return null;
+      // Auth gate — the session decides whether the shell or the sign-in flow
+      // is reachable. Runs after the onboarding gates above so a freshly
+      // authenticated user with an unverified phone lands on
+      // phone-verification rather than being bounced straight to home.
       final isAuthRoute = AppRoutes.isAuthRoute(location);
 
       switch (sessionState) {
         case SessionUnknown():
+          // Restoring from storage is still in flight; hold on splash so no
+          // protected screen flashes before we know who the user is.
           return location == AppRoutes.splash ? null : AppRoutes.splash;
         case SessionLoggedOut():
+        case SessionExpired():
           return isAuthRoute ? null : AppRoutes.login;
         case SessionAuthenticated():
+          // An authenticated user has no business on login, register or the
+          // password-reset flow — send them to the shell. `isAuthRoute` is
+          // prefix-matched, so this also covers /forgot-password/:email.
           if (location == AppRoutes.splash ||
-              location == AppRoutes.onboarding) {
+              location == AppRoutes.onboarding ||
+              isAuthRoute) {
             return AppRoutes.home;
           }
           return null;
-        case SessionExpired():
-          return isAuthRoute ? null : AppRoutes.login;
       }
     },
     errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),
@@ -292,10 +302,42 @@ class _NotificationsScreen extends StatelessWidget {
       const _Placeholder(title: 'Notifications');
 }
 
-class _SettingsScreen extends StatelessWidget {
+class _SettingsScreen extends StatefulWidget {
   const _SettingsScreen();
+
   @override
-  Widget build(BuildContext context) => const _Placeholder(title: 'Settings');
+  State<_SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<_SettingsScreen> {
+  bool _signingOut = false;
+
+  Future<void> _signOut() async {
+    setState(() => _signingOut = true);
+    // No navigation call here: clearing the session flips the auth gate, which
+    // redirects to /login on its own.
+    await context.read<SessionCubit>().logout();
+    if (mounted) setState(() => _signingOut = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => BondeScaffold(
+    title: 'Settings',
+    centerTitle: true,
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: BondeButton.outlined(
+          // The only reachable logout affordance until the settings feature
+          // lands. Without it `SessionCubit.logout()` had no dispatcher, so a
+          // signed-in user could never end their own session.
+          onPressed: _signingOut ? null : _signOut,
+          isLoading: _signingOut,
+          label: 'Sign out',
+        ),
+      ),
+    ),
+  );
 }
 
 class _ErrorScreen extends StatelessWidget {

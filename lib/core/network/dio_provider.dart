@@ -21,6 +21,10 @@ class DioProvider {
   /// Wired by `SessionCubit` during bootstrap.
   Future<void> Function()? onSessionExpired;
 
+  /// Invoked by the refresh interceptor once new tokens are persisted.
+  /// Wired by `SessionCubit` during bootstrap.
+  Future<void> Function()? onTokensRefreshed;
+
   late final Dio _refreshDio = _buildRefreshDio();
   late final Dio _apiDio = _buildApiDio();
 
@@ -51,6 +55,7 @@ class DioProvider {
         config: _config,
         tokenStorage: _tokenStorage,
         onSessionExpired: () async => onSessionExpired?.call(),
+        onTokensRefreshed: () async => onTokensRefreshed?.call(),
       ),
     );
     if (!_config.isProduction) {

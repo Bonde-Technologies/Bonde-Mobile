@@ -41,23 +41,78 @@ class SessionCubit extends Cubit<SessionState> {
       refreshToken: refreshToken,
       expiry: expiry,
     );
+    // Emit before the fetch. This used to rely on `_fetchAndEmitUser` finding
+    // an already-authenticated state to overwrite — which is never true on a
+    // cold login, so the cubit stayed `loggedOut` after a successful sign-in
+    // and the auth gate bounced the user straight back to /login. The user
+    // fetch then re-emits with the hydrated profile.
+    emit(
+      SessionState.authenticated(
+        session: AuthSessionData(
+          accessToken: accessToken,
+          refreshToken: refreshToken,
+          expiry: expiry,
+        ),
+        user: user,
+      ),
+    );
     await _fetchAndEmitUser(accessToken: accessToken, seed: user);
   }
 
   /// Clears storage and emits `loggedOut`.
+  ///
+  /// The server-side revoke is best-effort: the local session is torn down
+  /// even when the call fails, because stranding the user in a half
+  /// signed-out state is worse than a provider session lingering until it
+  /// expires on its own.
   Future<void> logout() async {
-    await _tokenStorage.clearAll();
-    AppGlobals.phoneVerificationSkipped = false;
-    AppGlobals.biometricsSkipped = false;
-    emit(const SessionState.loggedOut());
+    try {
+      await _apiClient.post<dynamic>(Endpoints.authLogout);
+    } on Exception {
+      // Best-effort — always fall through to the local teardown.
+    }
+    await _endSession(const SessionState.loggedOut());
   }
 
-  /// Invoked by the refresh interceptor when refresh fails.
-  Future<void> onSessionExpired() async {
+  /// Invoked by the refresh interceptor when the session is unrecoverable.
+  Future<void> onSessionExpired() async =>
+      _endSession(const SessionState.sessionExpired());
+
+  /// Invoked by the refresh interceptor after new tokens are persisted.
+  ///
+  /// Without this the in-memory [AuthSessionData] keeps the pre-refresh
+  /// tokens, so `expiry` never advances and `isExpired` latches true even
+  /// though every request is succeeding.
+  Future<void> onTokensRefreshed() async {
+    final current = state;
+    if (current is! SessionAuthenticated) return;
+
+    final accessToken = await _tokenStorage.readAccessToken();
+    final refreshToken = await _tokenStorage.readRefreshToken();
+    final expiry = await _tokenStorage.readExpiry();
+    if (accessToken == null || refreshToken == null || expiry == null) return;
+
+    emit(
+      SessionState.authenticated(
+        session: AuthSessionData(
+          accessToken: accessToken,
+          refreshToken: refreshToken,
+          expiry: expiry,
+        ),
+        user: current.user,
+      ),
+    );
+  }
+
+  /// Shared teardown for logout and expiry.
+  Future<void> _endSession(SessionState next) async {
     await _tokenStorage.clearAll();
+    // pendingAutoLogin holds a plaintext password across the register →
+    // verify-email → auto-login handoff. It must never outlive the session.
+    AppGlobals.pendingAutoLogin = null;
     AppGlobals.phoneVerificationSkipped = false;
     AppGlobals.biometricsSkipped = false;
-    emit(const SessionState.sessionExpired());
+    emit(next);
   }
 
   // ---- internals ----
@@ -79,13 +134,15 @@ class SessionCubit extends Cubit<SessionState> {
         expiry: expiry,
       );
 
-      if (session.isExpired) {
-        // Let the refresh interceptor handle silent refresh on next request.
-        emit(SessionState.authenticated(session: session));
-      } else {
-        emit(SessionState.authenticated(session: session));
-        unawaited(_fetchAndEmitUser(accessToken: accessToken));
-      }
+      // Emit first so the router can unblock, then hydrate the user. The
+      // previous version skipped the fetch when the stored token had already
+      // expired, which left `user == null` — and every onboarding gate reads
+      // `user?.x ?? true`, so an expired cold start skipped phone, biometric
+      // and passcode enrolment entirely. An expired access token is normal on
+      // a cold start: the refresh interceptor silently renews it on the first
+      // request, and `_fetchAndEmitUser` rides along on that request.
+      emit(SessionState.authenticated(session: session));
+      unawaited(_fetchAndEmitUser(accessToken: accessToken));
     } on Exception catch (_) {
       emit(const SessionState.loggedOut());
     }

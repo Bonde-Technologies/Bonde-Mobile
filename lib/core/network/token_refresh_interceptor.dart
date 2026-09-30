@@ -16,6 +16,7 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
     required this._config,
     required this._tokenStorage,
     this.onSessionExpired,
+    this.onTokensRefreshed,
   });
 
   final Dio _refreshDio;
@@ -24,6 +25,10 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
 
   /// Invoked when refresh is impossible (e.g. force logout).
   final Future<void> Function()? onSessionExpired;
+
+  /// Invoked after new tokens are persisted, so in-memory session state can be
+  /// kept in step with storage.
+  final Future<void> Function()? onTokensRefreshed;
 
   bool _isRefreshing = false;
 
@@ -98,6 +103,10 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
         refreshToken: refresh ?? refreshToken,
         expiry: expiry,
       );
+      // Storage is the source of truth; without this the cubit keeps serving
+      // the pre-refresh AuthSessionData, so `expiry` goes permanently stale
+      // and `isExpired` latches true.
+      await onTokensRefreshed?.call();
     } finally {
       _isRefreshing = false;
     }

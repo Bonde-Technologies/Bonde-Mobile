@@ -10,6 +10,7 @@ abstract final class Endpoints {
       '$_base/auth/resend-verification-otp';
   static const authLogin = '$_base/auth/login';
   static const authRefresh = '$_base/auth/refresh';
+  static const authLogout = '$_base/auth/logout';
   static const authForgotPassword = '$_base/auth/forgot-password';
   static const authVerifyResetOtp = '$_base/auth/verify-reset-otp';
   static const authResetPassword = '$_base/auth/reset-password';

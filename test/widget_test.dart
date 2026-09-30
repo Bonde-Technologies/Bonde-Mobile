@@ -43,20 +43,21 @@ void main() {
     di.registerLazySingleton<PushService>(FakePushService.new);
   });
 
-  testWidgets('Bonde renders', (tester) async {
+  testWidgets('Bonde boots a session-less user to the login screen', (
+    tester,
+  ) async {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(const BondeApp());
     await tester.pump();
 
-    // Splash plays first, then auto-advances into onboarding.
-    expect(find.text('AI-POWERED WALLET'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 2));
+    // No stored tokens, so the cubit resolves to loggedOut and the auth gate
+    // redirects away from splash. This assertion is the regression guard for
+    // the `_authGateEnabled` kill-switch that made the app boot straight into
+    // the authenticated shell with no session at all.
     await tester.pumpAndSettle();
 
     expect(find.byType(BondeApp), findsOneWidget);
-    expect(find.text('Your AI Wallet'), findsOneWidget);
-    expect(find.text('Skip'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.text('Welcome Back'), findsOneWidget);
   });
 }
