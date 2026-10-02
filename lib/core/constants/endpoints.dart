@@ -49,6 +49,10 @@ abstract final class Endpoints {
 
   // Transactions / approvals / thresholds
   static const transactions = '$_base/transactions';
+
+  /// Bounded, unpaginated feed used by the home screen activity list.
+  /// Returns a plain JSON array rather than the pagination envelope.
+  static const transactionsRecent = '$_base/transactions/recent';
   static String transaction(String id) => '$_base/transactions/$id';
   static const approvals = '$_base/approvals';
   static const thresholds = '$_base/thresholds';

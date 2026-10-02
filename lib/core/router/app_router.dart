@@ -16,6 +16,7 @@ import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
@@ -197,7 +198,7 @@ final List<RouteBase> _routes = [
     branches: [
       StatefulShellBranch(
         routes: [
-          GoRoute(path: AppRoutes.home, builder: (_, _) => const _HomeScreen()),
+          GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
         ],
       ),
       StatefulShellBranch(
@@ -242,18 +243,24 @@ final List<RouteBase> _routes = [
     path: AppRoutes.notifications,
     builder: (_, _) => const _NotificationsScreen(),
   ),
+  GoRoute(
+    path: AppRoutes.fundWallet,
+    builder: (_, _) => const _Placeholder(title: 'Fund Wallet'),
+  ),
+  GoRoute(
+    path: AppRoutes.createCard,
+    builder: (_, _) => const _Placeholder(title: 'Create Card'),
+  ),
+  GoRoute(
+    path: AppRoutes.approvals,
+    builder: (_, _) => const _Placeholder(title: 'Approvals'),
+  ),
   GoRoute(path: AppRoutes.settings, builder: (_, _) => const _SettingsScreen()),
 ];
 
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _HomeScreen extends StatelessWidget {
-  const _HomeScreen();
-  @override
-  Widget build(BuildContext context) => const _Placeholder(title: 'Home');
-}
 
 class _WalletScreen extends StatelessWidget {
   const _WalletScreen();

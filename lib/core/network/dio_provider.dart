@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../config/app_config.dart';
@@ -11,8 +12,19 @@ import 'token_refresh_interceptor.dart';
 ///
 /// * `apiDio` — authenticated client (auth + refresh + error + log).
 /// * `refreshDio` — bare client used for token refresh (never intercepted).
+///
+/// Registered by injectable so the whole `ApiClient` dependency chain resolves
+/// through codegen; the constructor takes public named parameters because
+/// injectable cannot inject private ones.
+@lazySingleton
 class DioProvider {
-  DioProvider({required this._config, required this._tokenStorage});
+  DioProvider({
+    required AppConfig config,
+    required TokenStorage tokenStorage,
+    // ignore: prefer_initializing_formals
+  }) : _config = config,
+       // ignore: prefer_initializing_formals
+       _tokenStorage = tokenStorage;
 
   final AppConfig _config;
   final TokenStorage _tokenStorage;

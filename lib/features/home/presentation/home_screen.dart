@@ -1,0 +1,317 @@
+import 'package:bonde/core/constants/endpoints.dart';
+import 'package:bonde/core/di/di.dart';
+import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/ui_feedback_service.dart';
+import 'package:bonde/core/theme/app_palette.dart';
+import 'package:bonde/core/utils/date_helpers.dart';
+import 'package:bonde/core/utils/money_formatter.dart';
+import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_balance_card.dart';
+import 'package:bonde/core/widgets/bonde_insight_overlay.dart';
+import 'package:bonde/core/widgets/bonde_scaffold.dart';
+import 'package:bonde/core/widgets/bonde_snackbar.dart';
+import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
+import 'package:bonde/core/widgets/empty_state.dart';
+import 'package:bonde/core/widgets/error_view.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
+import 'package:bonde/features/home/data/home_models.dart';
+import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
+import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
+import 'package:bonde/features/home/presentation/widgets/home_top_bar.dart';
+import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import 'home_cubit.dart';
+
+/// Bonde home: balance, verification nudge, quick actions, the Bonde Insight
+/// + chat card, and the most recent transactions.
+///
+/// The backend has no dashboard aggregate, so [HomeCubit] fans out over four
+/// endpoints and isolates each failure — a dead section degrades to a neutral
+/// card instead of blanking the screen.
+///
+/// Follows the `VerifyEmailScreen` pattern: pass [cubit] to supply one, or leave
+/// it null to have the screen resolve (and own) a `getIt` instance.
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key, this.cubit});
+
+  final HomeCubit? cubit;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late final HomeCubit _cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = widget.cubit ?? getIt<HomeCubit>();
+    _cubit.load();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocProvider<HomeCubit>.value(value: _cubit, child: const _HomeView());
+}
+
+class _HomeView extends StatelessWidget {
+  const _HomeView();
+
+  @override
+  Widget build(BuildContext context) => BondeScaffold(
+    showBack: false,
+    body: BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) => switch (state) {
+        HomeInitial() || HomeLoading() => const _HomeSkeleton(),
+        HomeFailure(:final failure) => ErrorView(
+          message: failure.message,
+          onRetry: () => context.read<HomeCubit>().load(),
+        ),
+        HomeLoaded() => _HomeContent(state: state),
+      },
+    ),
+  );
+}
+
+class _HomeContent extends StatefulWidget {
+  const _HomeContent({required this.state});
+
+  final HomeLoaded state;
+
+  @override
+  State<_HomeContent> createState() => _HomeContentState();
+}
+
+class _HomeContentState extends State<_HomeContent> {
+  bool _isVerifying = false;
+
+  /// `POST /auth/resend-verification-otp` always answers "sent" and is rate
+  /// limited, so the button is single-shot and disabled while in flight.
+  Future<void> _resendVerification(String email) async {
+    setState(() => _isVerifying = true);
+    try {
+      await getIt<ApiClient>().post<void>(
+        Endpoints.authResendVerificationOtp,
+        data: <String, dynamic>{'email': email},
+      );
+      if (!mounted) return;
+      getIt<UiFeedbackService>().showSnackBar(
+        'Verification link sent to $email',
+        type: FeedbackType.success,
+      );
+    } on ApiFailure catch (failure) {
+      if (!mounted) return;
+      getIt<UiFeedbackService>().showSnackBar(
+        failure.message,
+        type: FeedbackType.error,
+      );
+    } finally {
+      if (mounted) setState(() => _isVerifying = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final HomeLoaded state = widget.state;
+    final UserProfile? profile = state.profile;
+    final CardSpend? spend = state.cardSpend;
+
+    return RefreshIndicator(
+      color: Brand.primary,
+      backgroundColor: Brand.surfaceContainer,
+      onRefresh: () => context.read<HomeCubit>().refresh(),
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(20),
+          vertical: context.dsH(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            HomeTopBar(
+              firstName: profile?.firstName ?? 'there',
+              initials: profile?.initials ?? '?',
+              avatarUrl: profile?.avatarUrl,
+              onNotificationsTap: () => context.push(AppRoutes.notifications),
+            ),
+            SizedBox(height: context.dsH(24)),
+            BondeBalanceCard(
+              label: 'Total Balance',
+              balance: state.balance == null
+                  ? '—'
+                  : MoneyFormatter.format(
+                      state.balance!.balance,
+                      prefix: _symbolFor(state.balance!.currency),
+                    ),
+              // The API exposes no balance delta, so there is nothing honest to
+              // show here and the row is left blank.
+              gain: '',
+            ),
+            if (profile != null && !profile.emailVerified) ...<Widget>[
+              SizedBox(height: context.dsH(16)),
+              HomeVerifyBanner(
+                isLoading: _isVerifying,
+                onAction: () => _resendVerification(profile.email),
+              ),
+            ],
+            SizedBox(height: context.dsH(24)),
+            HomeQuickActions(
+              actions: <HomeQuickAction>[
+                HomeQuickAction(
+                  label: 'Fund Wallet',
+                  iconAsset: 'assets/icons/home/fund_wallet.png',
+                  onTap: () => context.push(AppRoutes.fundWallet),
+                ),
+                HomeQuickAction(
+                  label: 'Create Card',
+                  iconAsset: 'assets/icons/home/create_card.png',
+                  onTap: () => context.push(AppRoutes.createCard),
+                ),
+                HomeQuickAction(
+                  label: 'Approvals',
+                  iconAsset: 'assets/icons/home/approvals.png',
+                  onTap: () => context.push(AppRoutes.approvals),
+                ),
+                HomeQuickAction(
+                  label: 'Activity',
+                  iconAsset: 'assets/icons/home/activity.png',
+                  onTap: () => context.go(AppRoutes.transactions),
+                ),
+              ],
+            ),
+            SizedBox(height: context.dsH(24)),
+            BondeInsightOverlay(
+              insightTitle: 'Bonde Insight',
+              insightBody: _insightBody(spend),
+              talkTitle: 'Talk to Bonde',
+              talkSubtitle:
+                  'Ask about your finance, budget management, or subscriptions.',
+              onSendPressed: (String _) => getIt<UiFeedbackService>()
+                  .showSnackBar('The Bonde assistant is coming soon.'),
+            ),
+            SizedBox(height: context.dsH(28)),
+            HomeSectionHeader(
+              title: 'Recent transaction',
+              actionLabel: 'View all',
+              onAction: () => context.go(AppRoutes.transactions),
+            ),
+            SizedBox(height: context.dsH(16)),
+            if (state.hasTransactions)
+              for (final HomeTransaction transaction in state.transactions)
+                BondeTransactionTile(
+                  key: ValueKey<String>(transaction.id),
+                  title: transaction.title,
+                  subtitle:
+                      '${DateHelpers.relative(transaction.createdAt)}, '
+                      '${DateHelpers.time(transaction.createdAt)}',
+                  amount: MoneyFormatter.format(
+                    transaction.amount,
+                    prefix: _symbolFor(transaction.currency),
+                  ),
+                  leadingIcon: _iconFor(transaction.type),
+                  isPositive: transaction.isPositive,
+                  status: _badgeFor(transaction),
+                  showDivider: true,
+                  onTap: () => context.push(
+                    AppRoutes.transactionDetail.withArg(transaction.id),
+                  ),
+                )
+            else
+              _EmptyTransactions(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// `CardDto.totalSpent` is cumulative rather than period-scoped, so the copy
+  /// deliberately says "spent against" instead of claiming a monthly window.
+  String _insightBody(CardSpend? spend) {
+    if (spend == null || !spend.hasLimit) {
+      return 'Add a card to track your spending against a monthly limit.';
+    }
+    return '${MoneyFormatter.format(spend.spent)} of your '
+        '${MoneyFormatter.format(spend.limit)} monthly card limit spent.';
+  }
+
+  /// Naira is the only currency the backend can fund; anything else falls back
+  /// to the code so an unexpected currency is still legible.
+  static String _symbolFor(String currency) =>
+      currency.toUpperCase() == 'NGN' ? '₦' : '$currency ';
+
+  static IconData _iconFor(HomeTransactionType type) => switch (type) {
+    HomeTransactionType.deposit => Icons.south_west_rounded,
+    HomeTransactionType.withdrawal => Icons.north_east_rounded,
+    HomeTransactionType.payment => Icons.shopping_bag_outlined,
+    HomeTransactionType.transfer => Icons.swap_horiz_rounded,
+  };
+
+  static BondeTransactionStatus? _badgeFor(HomeTransaction transaction) {
+    if (transaction.status == HomeTransactionStatus.fail) {
+      return BondeTransactionStatus.failed;
+    }
+    if (transaction.approvalStatus == HomeApprovalStatus.declined) {
+      return BondeTransactionStatus.declined;
+    }
+    if (!transaction.isSettled) return BondeTransactionStatus.pending;
+    // A clean success needs no badge — the green amount already says it.
+    return null;
+  }
+}
+
+/// Shown when the feed is empty; deliberately distinct from an error state.
+class _EmptyTransactions extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: EdgeInsets.symmetric(vertical: context.dsH(24)),
+    decoration: BoxDecoration(
+      color: Brand.surfaceContainer,
+      borderRadius: BorderRadius.circular(context.dsR(16)),
+    ),
+    child: const EmptyState(
+      icon: Icons.receipt_long_outlined,
+      title: 'No transactions yet',
+      subtitle: 'Your recent activity will appear here.',
+    ),
+  );
+}
+
+/// Placeholder shown while the four home endpoints are in flight.
+class _HomeSkeleton extends StatelessWidget {
+  const _HomeSkeleton();
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: EdgeInsets.symmetric(
+      horizontal: context.dsW(20),
+      vertical: context.dsH(12),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const SkeletonBox(height: 42, radius: 21),
+        SizedBox(height: context.dsH(24)),
+        SkeletonBox(height: context.dsH(120), radius: context.dsR(28)),
+        SizedBox(height: context.dsH(24)),
+        const SkeletonBox(height: 60, radius: 16),
+        SizedBox(height: context.dsH(24)),
+        SkeletonBox(height: context.dsH(180), radius: context.dsR(24)),
+        SizedBox(height: context.dsH(28)),
+        const SkeletonBox(height: 20, radius: 8),
+        SizedBox(height: context.dsH(16)),
+        for (int i = 0; i < 3; i++) ...<Widget>[
+          const SkeletonListRow(),
+          SizedBox(height: context.dsH(8)),
+        ],
+      ],
+    ),
+  );
+}

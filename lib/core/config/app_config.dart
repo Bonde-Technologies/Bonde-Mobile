@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:injectable/injectable.dart';
 
 /// Build flavors for the app.
 enum AppFlavor {
@@ -107,7 +108,12 @@ class AppConfig {
 /// [AppConfig] falls through to `--dart-define` / `.env`.
 @immutable
 class FlavorConfig {
-  const FlavorConfig({this.apiUrl, this.supabaseUrl, this.socketUrl, this.flavor});
+  const FlavorConfig({
+    this.apiUrl,
+    this.supabaseUrl,
+    this.socketUrl,
+    this.flavor,
+  });
 
   final String? apiUrl;
   final String? supabaseUrl;
@@ -138,6 +144,34 @@ class FlavorConfig {
       return const FlavorConfig();
     }
   }
+}
+
+/// Bootstrap overrides handed to `configureDependencies` before the DI graph
+/// is built.
+///
+/// [AppConfig] depends on `.env` and on host-baked per-flavor values that
+/// injectable cannot see, so it is registered through a factory that reads this
+/// holder. Populate it before `$initGetIt`; the factory itself stays lazy, so
+/// `AppConfig.fromEnvironment` only runs on first resolution — after
+/// `dotenv.load()` has completed.
+abstract final class AppConfigBootstrap {
+  static String? flavorOverride;
+  static FlavorConfig platformConfig = const FlavorConfig();
+}
+
+/// Injectable factory for [AppConfig], registered under the `AppConfig` type.
+///
+/// Lives in a `@module` because `AppConfig`'s values come from `.env` and the
+/// host platform — neither of which injectable can read — so it has to be built
+/// in code. The getter is lazy, so [AppConfig.fromEnvironment] only runs on
+/// first resolution, after `dotenv.load()` has completed.
+@module
+abstract class AppConfigModule {
+  @lazySingleton
+  AppConfig get appConfig => AppConfig.fromEnvironment(
+    flavorOverride: AppConfigBootstrap.flavorOverride,
+    platformConfig: AppConfigBootstrap.platformConfig,
+  );
 }
 
 /// Keys used by [AppConfig] + `.env`.

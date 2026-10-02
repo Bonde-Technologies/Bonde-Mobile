@@ -1,0 +1,493 @@
+import 'package:bonde/core/config/app_config.dart';
+import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/core/network/dio_provider.dart';
+import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/logging_service.dart';
+import 'package:bonde/core/services/ui_feedback_service.dart';
+import 'package:bonde/core/storage/token_storage.dart';
+import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
+import 'package:bonde/features/home/data/home_models.dart';
+import 'package:bonde/features/home/data/home_repository.dart';
+import 'package:bonde/features/home/presentation/home_cubit.dart';
+import 'package:bonde/features/home/presentation/home_screen.dart';
+import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../../helpers/asset_mock.dart';
+
+final GetIt getIt = GetIt.instance;
+
+const AppConfig _kConfig = AppConfig(
+  apiBaseUrl: 'http://localhost:3001/api',
+  supabaseUrl: '',
+  socketUrl: '',
+  flavor: AppFlavor.dev,
+  appName: 'Bonde',
+);
+
+class _MockHomeRepository extends Mock implements HomeRepository {}
+
+class _MockLoggingService extends Mock implements LoggingService {}
+
+class _NullTokenStorage implements TokenStorage {
+  @override
+  Future<void> clearAll() async {}
+
+  @override
+  Future<DateTime?> readExpiry() async => null;
+
+  @override
+  Future<String?> readRefreshToken() async => null;
+
+  @override
+  Future<String?> readAccessToken() async => null;
+
+  @override
+  Future<void> saveTokens({
+    required String accessToken,
+    required String refreshToken,
+    required DateTime expiry,
+  }) async {}
+}
+
+/// Records verification resends so the rate-limit-sensitive flow can be
+/// asserted without a network.
+class _RecordingApiClient extends ApiClient {
+  _RecordingApiClient()
+    : super(DioProvider(config: _kConfig, tokenStorage: _NullTokenStorage()));
+
+  final List<String> postedPaths = <String>[];
+  final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
+  ApiFailure? nextError;
+
+  @override
+  Future<Response<T>> post<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) async {
+    postedPaths.add(path);
+    if (data is Map<String, dynamic>) postedBodies.add(data);
+    final error = nextError;
+    if (error != null) throw error;
+    return Response<T>(
+      requestOptions: RequestOptions(path: path),
+      statusCode: 200,
+      data: <String, dynamic>{'status': 'sent'} as T,
+    );
+  }
+}
+
+const UserProfile _verified = UserProfile(
+  fullName: 'Ada Lovelace',
+  email: 'ada@example.com',
+  emailVerified: true,
+  phoneVerified: true,
+);
+
+const UserProfile _unverified = UserProfile(
+  fullName: 'Ada Lovelace',
+  email: 'ada@example.com',
+  emailVerified: false,
+  phoneVerified: true,
+);
+
+const WalletBalance _balance = WalletBalance(
+  balance: '125000.50',
+  currency: 'NGN',
+);
+
+HomeTransaction _txn({
+  String id = 'txn_1',
+  HomeTransactionType type = HomeTransactionType.deposit,
+  HomeTransactionStatus status = HomeTransactionStatus.success,
+  HomeApprovalStatus approvalStatus = HomeApprovalStatus.approved,
+  String? description,
+  String amount = '5000.00',
+}) => HomeTransaction(
+  id: id,
+  type: type,
+  status: status,
+  approvalStatus: approvalStatus,
+  amount: amount,
+  currency: 'NGN',
+  createdAt: DateTime.utc(2026, 1, 5, 10),
+  description: description,
+);
+
+void main() {
+  late _MockHomeRepository repository;
+  late _MockLoggingService log;
+  late HomeCubit cubit;
+  late _RecordingApiClient apiClient;
+  late GoRouter router;
+
+  setUp(() {
+    repository = _MockHomeRepository();
+    log = _MockLoggingService();
+    apiClient = _RecordingApiClient();
+
+    when(() => log.error(any(), any(), any())).thenReturn(null);
+    when(repository.wallet).thenAnswer((_) async => _balance);
+    when(repository.profile).thenAnswer((_) async => _verified);
+    when(repository.recentTransactions).thenAnswer(
+      (_) async => <HomeTransaction>[_txn(description: 'Airtime purchase')],
+    );
+    when(repository.cardSpend).thenAnswer(
+      (_) async => const CardSpend(spent: '8000.00', limit: '50000.00'),
+    );
+
+    cubit = HomeCubit(repository, log);
+    getIt.registerSingleton<ApiClient>(apiClient);
+    getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
+    addTearDown(() async {
+      await cubit.close();
+      await getIt.reset();
+    });
+  });
+
+  /// Pumps the real [HomeScreen] (so its `BlocProvider` wiring is exercised)
+  /// inside a router whose destinations can be asserted on.
+  ///
+  /// Defaults to Bonde's design size; pass [size] for overflow checks.
+  Future<void> pumpHome(
+    WidgetTester tester, {
+    Size size = BondeMetrics.designSize,
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    mockImageAssets(tester);
+    router = GoRouter(
+      initialLocation: AppRoutes.home,
+      routes: <RouteBase>[
+        GoRoute(
+          path: AppRoutes.home,
+          builder: (_, _) => HomeScreen(cubit: cubit),
+        ),
+        GoRoute(
+          path: AppRoutes.wallet,
+          builder: (_, _) => const _Destination('Wallet'),
+        ),
+        GoRoute(
+          path: AppRoutes.cards,
+          builder: (_, _) => const _Destination('Cards'),
+        ),
+        GoRoute(
+          path: AppRoutes.transactions,
+          builder: (_, _) => const _Destination('Transactions'),
+        ),
+        GoRoute(
+          path: AppRoutes.notifications,
+          builder: (_, _) => const _Destination('Notifications'),
+        ),
+        GoRoute(
+          path: AppRoutes.fundWallet,
+          builder: (_, _) => const _Destination('Fund Wallet'),
+        ),
+        GoRoute(
+          path: AppRoutes.createCard,
+          builder: (_, _) => const _Destination('Create Card'),
+        ),
+        GoRoute(
+          path: AppRoutes.approvals,
+          builder: (_, _) => const _Destination('Approvals'),
+        ),
+        GoRoute(
+          path: AppRoutes.transactionDetail,
+          builder: (_, _) => const _Destination('Transaction detail'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp.router(
+        theme: BondeTheme.dark(),
+        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+        routerConfig: router,
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  testWidgets('greets the user and shows the balance and recent activity', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Total Balance'), findsOneWidget);
+    expect(find.textContaining('125,000'), findsOneWidget);
+    expect(find.text('Recent transaction'), findsOneWidget);
+    expect(find.text('Airtime purchase'), findsOneWidget);
+  });
+
+  testWidgets('renders every quick action', (tester) async {
+    await pumpHome(tester);
+
+    for (final label in <String>[
+      'Fund Wallet',
+      'Create Card',
+      'Approvals',
+      'Activity',
+    ]) {
+      expect(find.text(label), findsOneWidget, reason: 'missing $label');
+    }
+  });
+
+  testWidgets('a quick action navigates to its placeholder route', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.text('Fund Wallet'));
+    await tester.pumpAndSettle();
+
+    // The placeholder's own body proves the route resolved.
+    expect(find.byType(_Destination), findsOneWidget);
+  });
+
+  testWidgets('hides the verification banner once email is verified', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+
+    expect(find.byType(HomeVerifyBanner), findsNothing);
+  });
+
+  testWidgets('shows the verification banner when email is unverified', (
+    tester,
+  ) async {
+    when(repository.profile).thenAnswer((_) async => _unverified);
+
+    await pumpHome(tester);
+
+    expect(find.byType(HomeVerifyBanner), findsOneWidget);
+    expect(find.text('Complete your verification'), findsOneWidget);
+  });
+
+  testWidgets('Verify posts the profile email and shows success feedback', (
+    tester,
+  ) async {
+    when(repository.profile).thenAnswer((_) async => _unverified);
+
+    await pumpHome(tester);
+    await tester.tap(find.text('Verify'));
+    await tester.pumpAndSettle();
+
+    expect(apiClient.postedPaths, hasLength(1));
+    expect(apiClient.postedBodies.single['email'], 'ada@example.com');
+    expect(
+      find.textContaining('Verification link sent to ada@example.com'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('surfaces an API error when verification resend fails', (
+    tester,
+  ) async {
+    when(repository.profile).thenAnswer((_) async => _unverified);
+    apiClient.nextError = const ApiFailure(
+      kind: FailureKind.network,
+      message: 'Too many attempts. Try again later.',
+    );
+
+    await pumpHome(tester);
+    await tester.tap(find.text('Verify'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Too many attempts'), findsOneWidget);
+  });
+
+  testWidgets('the insight card states the card spend roll-up', (tester) async {
+    await pumpHome(tester);
+
+    expect(find.text('Bonde Insight'), findsOneWidget);
+    expect(find.textContaining('monthly card limit spent'), findsOneWidget);
+  });
+
+  testWidgets('falls back to honest copy when no card limit exists', (
+    tester,
+  ) async {
+    when(repository.cardSpend).thenAnswer((_) async => CardSpend.none);
+
+    await pumpHome(tester);
+
+    expect(
+      find.textContaining('Add a card to track your spending'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('transaction badges reflect status and approval', (tester) async {
+    when(repository.recentTransactions).thenAnswer(
+      (_) async => <HomeTransaction>[
+        _txn(
+          id: 'ok',
+          description: 'Salary',
+          type: HomeTransactionType.deposit,
+        ),
+        _txn(
+          id: 'pending',
+          description: 'Transfer out',
+          type: HomeTransactionType.transfer,
+          status: HomeTransactionStatus.pending,
+          approvalStatus: HomeApprovalStatus.pending,
+        ),
+        _txn(
+          id: 'failed',
+          description: 'Betting',
+          type: HomeTransactionType.payment,
+          status: HomeTransactionStatus.fail,
+        ),
+        _txn(
+          id: 'declined',
+          description: 'Card purchase',
+          type: HomeTransactionType.payment,
+          approvalStatus: HomeApprovalStatus.declined,
+        ),
+      ],
+    );
+
+    await pumpHome(tester);
+
+    expect(find.byType(BondeTransactionTile), findsNWidgets(4));
+    expect(find.text('Pending'), findsOneWidget);
+    expect(find.text('Failed'), findsOneWidget);
+    expect(find.text('Declined'), findsOneWidget);
+    // A clean success carries no badge.
+    expect(find.text('Successful'), findsNothing);
+  });
+
+  testWidgets('an empty feed renders the empty state, not an error', (
+    tester,
+  ) async {
+    when(
+      repository.recentTransactions,
+    ).thenAnswer((_) async => <HomeTransaction>[]);
+
+    await pumpHome(tester);
+
+    expect(find.text('No transactions yet'), findsOneWidget);
+    expect(find.text('Could not load your home feed.'), findsNothing);
+  });
+
+  testWidgets('a failing section degrades without blanking the screen', (
+    tester,
+  ) async {
+    when(repository.profile).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'offline'),
+    );
+
+    await pumpHome(tester);
+
+    // Balance and activity survive; the greeting falls back to a neutral word.
+    expect(find.text('there'), findsOneWidget);
+    expect(find.textContaining('125,000'), findsOneWidget);
+    expect(find.text('Airtime purchase'), findsOneWidget);
+  });
+
+  testWidgets('shows an error view with retry when everything fails', (
+    tester,
+  ) async {
+    const failure = ApiFailure(kind: FailureKind.server, message: 'down');
+    when(repository.wallet).thenThrow(failure);
+    when(repository.profile).thenThrow(failure);
+    when(repository.recentTransactions).thenThrow(failure);
+    when(repository.cardSpend).thenThrow(failure);
+
+    await pumpHome(tester);
+
+    expect(find.text('Could not load your home feed.'), findsOneWidget);
+
+    // Retry re-runs the load and the screen recovers.
+    when(repository.wallet).thenAnswer((_) async => _balance);
+    when(repository.profile).thenAnswer((_) async => _verified);
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ada'), findsOneWidget);
+  });
+
+  testWidgets('tapping a transaction opens its detail route', (tester) async {
+    await pumpHome(tester);
+
+    // The feed sits below the fold on the design-size surface.
+    await tester.ensureVisible(find.text('Airtime purchase'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Airtime purchase'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(_Destination), findsOneWidget);
+    expect(find.text('Transaction detail'), findsOneWidget);
+  });
+
+  testWidgets('pull to refresh reloads the feed', (tester) async {
+    await pumpHome(tester);
+
+    when(
+      repository.recentTransactions,
+    ).thenAnswer((_) async => <HomeTransaction>[_txn(description: 'Rent')]);
+
+    // Drive the indicator through its own callback: the gesture is a
+    // Scrollable behaviour, the wiring is what this screen owns.
+    final RefreshIndicator indicator = tester.widget<RefreshIndicator>(
+      find.byType(RefreshIndicator),
+    );
+    await indicator.onRefresh();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rent'), findsOneWidget);
+  });
+
+  testWidgets('the feed is wrapped in a RefreshIndicator', (tester) async {
+    await pumpHome(tester);
+
+    expect(find.byType(RefreshIndicator), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+  });
+  testWidgets('renders without overflow on a small phone', (tester) async {
+    when(repository.recentTransactions).thenAnswer(
+      (_) async => <HomeTransaction>[
+        _txn(
+          description: 'A very long merchant descriptor that would overflow',
+        ),
+      ],
+    );
+
+    await pumpHome(tester, size: const Size(320, 568));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Ada'), findsOneWidget);
+  });
+
+  testWidgets('renders without overflow on a tablet', (tester) async {
+    await pumpHome(tester, size: const Size(768, 1024));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Ada'), findsOneWidget);
+  });
+}
+
+class _Destination extends StatelessWidget {
+  const _Destination(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) =>
+      Scaffold(body: Center(child: Text(label)));
+}

@@ -39,6 +39,12 @@ abstract final class AppRoutes {
   static const notifications = '$appShell/notifications';
   static const settings = '$appShell/settings';
 
+  // Quick-action destinations from the home screen. These are placeholders
+  // until the wallet, card-creation and approvals features land.
+  static const fundWallet = '$appShell/fund-wallet';
+  static const createCard = '$appShell/create-card';
+  static const approvals = '$appShell/approvals';
+
   /// Routes reachable without a session.
   static const authRoutes = <String>[
     login,

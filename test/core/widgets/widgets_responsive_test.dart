@@ -2,6 +2,7 @@ import 'package:bonde/core/widgets/bonde_balance_card.dart';
 import 'package:bonde/core/widgets/bonde_bottom_nav_bar.dart';
 import 'package:bonde/core/widgets/bonde_chat_input_box.dart';
 import 'package:bonde/core/widgets/bonde_talk_card.dart';
+import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/bonde_virtual_card.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
@@ -58,6 +59,16 @@ void main() {
           BondeNavItem(label: 'Card', iconAsset: 'card.png'),
           BondeNavItem(label: 'Transaction', iconAsset: 'tx.png'),
         ],
+      ),
+      BondeTransactionTile(
+        title: 'Netflix.com',
+        amount: r'$500.00',
+        subtitle: 'Today, 10:12 AM',
+        leadingIcon: Icons.tv_rounded,
+        isPositive: true,
+        status: BondeTransactionStatus.successful,
+        showChevron: true,
+        showDivider: true,
       ),
       EmptyState(icon: Icons.inbox_outlined, title: 'Nothing here'),
       ErrorView(message: 'Something went wrong'),

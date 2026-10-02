@@ -100,6 +100,7 @@ flutter:
     - assets/icons/biometrics/
     - assets/icons/navbar/
     - assets/icons/chat/
+    - assets/icons/home/
     - assets/icons/input/
     - assets/icons/verification/
     - assets/icons/passcode/
