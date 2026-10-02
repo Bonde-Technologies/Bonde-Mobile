@@ -48,9 +48,9 @@ class DioProvider {
   Dio _baseDio() => Dio(
     BaseOptions(
       baseUrl: _config.apiBaseUrl,
-      connectTimeout: const Duration(seconds: 15),
+      connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
-      sendTimeout: const Duration(seconds: 15),
+      sendTimeout: const Duration(seconds: 30),
       headers: const <String, dynamic>{'Accept': 'application/json'},
       responseType: ResponseType.json,
     ),
