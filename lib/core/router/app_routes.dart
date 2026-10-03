@@ -24,6 +24,12 @@ abstract final class AppRoutes {
 
   static const onboarding = '/onboarding';
 
+  /// Shown when a live session's profile could not be hydrated after retries.
+  ///
+  /// Deliberately not a guest route: reaching it means tokens exist, so falling
+  /// back to the sign-in flow would be wrong.
+  static const sessionRecovery = '/session-recovery';
+
   // Authenticated shell
   static const appShell = '/app';
   static const home = '$appShell/home';
@@ -54,6 +60,22 @@ abstract final class AppRoutes {
     verifyResetOtp,
     resetPassword,
   ];
+
+  /// Routes a signed-out visitor may land on.
+  ///
+  /// [authRoutes] alone is not enough: the splash sequence finishes by routing
+  /// to [onboarding], and onboarding is deliberately not an auth route. Because
+  /// the logged-out redirect falls through to `/login` for anything outside
+  /// `authRoutes`, omitting it here made the carousel unreachable — splash went
+  /// straight to login and the screen never rendered.
+  static const guestRoutes = <String>[splash, onboarding, ...authRoutes];
+
+  /// Whether a signed-out visitor is allowed to stay on [location].
+  ///
+  /// Prefix-matched so the parameterized reset routes (`/reset-password/:token`,
+  /// `/forgot-password/:email`) keep working.
+  static bool isGuestRoute(String location) =>
+      guestRoutes.any((r) => location == r || location.startsWith('$r/'));
 
   static bool isAuthRoute(String location) =>
       authRoutes.any((r) => location == r || location.startsWith('$r/'));

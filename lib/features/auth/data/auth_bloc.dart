@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/constants/endpoints.dart';
 import '../../../core/errors/api_failure.dart';
+import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -34,6 +35,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final ApiClient _api;
   final SessionCubit _session;
   final UiFeedbackService? _feedback;
+
+  /// Whether a session is already live.
+  ///
+  /// The email gate routes an authenticated user onto the verification screen,
+  /// where there are no stashed register credentials to replay. They must stay
+  /// put and let the router advance once the profile refresh lands, rather than
+  /// being handed back to login.
+  bool get hasActiveSession => _session.state is SessionAuthenticated;
 
   // ---- login ----
 
@@ -141,6 +150,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         data: <String, dynamic>{'token': event.token, 'code': event.otp},
       );
       _feedback?.showToast('Email verified', type: FeedbackType.success);
+      // The email gate reads `isEmailVerified` off the session, and the verify
+      // endpoint does not mutate the in-memory user. Without this the flag
+      // stayed false and the router bounced the user straight back to
+      // /verify-email, looping a verification that had actually succeeded.
+      await _session.refreshProfileNow();
       emit(AuthEmailVerified(email: event.email));
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);

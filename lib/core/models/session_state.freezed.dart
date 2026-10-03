@@ -55,14 +55,15 @@ extension SessionStatePatterns on SessionState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionUnknown value)?  unknown,TResult Function( SessionLoggedOut value)?  loggedOut,TResult Function( SessionAuthenticated value)?  authenticated,TResult Function( SessionExpired value)?  sessionExpired,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionUnknown value)?  unknown,TResult Function( SessionLoggedOut value)?  loggedOut,TResult Function( SessionAuthenticated value)?  authenticated,TResult Function( SessionExpired value)?  sessionExpired,TResult Function( SessionHydrationFailed value)?  hydrationFailed,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown(_that);case SessionLoggedOut() when loggedOut != null:
 return loggedOut(_that);case SessionAuthenticated() when authenticated != null:
 return authenticated(_that);case SessionExpired() when sessionExpired != null:
-return sessionExpired(_that);case _:
+return sessionExpired(_that);case SessionHydrationFailed() when hydrationFailed != null:
+return hydrationFailed(_that);case _:
   return orElse();
 
 }
@@ -80,14 +81,15 @@ return sessionExpired(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionUnknown value)  unknown,required TResult Function( SessionLoggedOut value)  loggedOut,required TResult Function( SessionAuthenticated value)  authenticated,required TResult Function( SessionExpired value)  sessionExpired,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionUnknown value)  unknown,required TResult Function( SessionLoggedOut value)  loggedOut,required TResult Function( SessionAuthenticated value)  authenticated,required TResult Function( SessionExpired value)  sessionExpired,required TResult Function( SessionHydrationFailed value)  hydrationFailed,}){
 final _that = this;
 switch (_that) {
 case SessionUnknown():
 return unknown(_that);case SessionLoggedOut():
 return loggedOut(_that);case SessionAuthenticated():
 return authenticated(_that);case SessionExpired():
-return sessionExpired(_that);}
+return sessionExpired(_that);case SessionHydrationFailed():
+return hydrationFailed(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -101,14 +103,15 @@ return sessionExpired(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionUnknown value)?  unknown,TResult? Function( SessionLoggedOut value)?  loggedOut,TResult? Function( SessionAuthenticated value)?  authenticated,TResult? Function( SessionExpired value)?  sessionExpired,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionUnknown value)?  unknown,TResult? Function( SessionLoggedOut value)?  loggedOut,TResult? Function( SessionAuthenticated value)?  authenticated,TResult? Function( SessionExpired value)?  sessionExpired,TResult? Function( SessionHydrationFailed value)?  hydrationFailed,}){
 final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown(_that);case SessionLoggedOut() when loggedOut != null:
 return loggedOut(_that);case SessionAuthenticated() when authenticated != null:
 return authenticated(_that);case SessionExpired() when sessionExpired != null:
-return sessionExpired(_that);case _:
+return sessionExpired(_that);case SessionHydrationFailed() when hydrationFailed != null:
+return hydrationFailed(_that);case _:
   return null;
 
 }
@@ -125,13 +128,14 @@ return sessionExpired(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function()?  loggedOut,TResult Function( AuthSessionData session,  AuthUserData? user)?  authenticated,TResult Function()?  sessionExpired,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function()?  loggedOut,TResult Function( AuthSessionData session,  AuthUserData? user)?  authenticated,TResult Function()?  sessionExpired,TResult Function()?  hydrationFailed,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown();case SessionLoggedOut() when loggedOut != null:
 return loggedOut();case SessionAuthenticated() when authenticated != null:
 return authenticated(_that.session,_that.user);case SessionExpired() when sessionExpired != null:
-return sessionExpired();case _:
+return sessionExpired();case SessionHydrationFailed() when hydrationFailed != null:
+return hydrationFailed();case _:
   return orElse();
 
 }
@@ -149,13 +153,14 @@ return sessionExpired();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function()  loggedOut,required TResult Function( AuthSessionData session,  AuthUserData? user)  authenticated,required TResult Function()  sessionExpired,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function()  loggedOut,required TResult Function( AuthSessionData session,  AuthUserData? user)  authenticated,required TResult Function()  sessionExpired,required TResult Function()  hydrationFailed,}) {final _that = this;
 switch (_that) {
 case SessionUnknown():
 return unknown();case SessionLoggedOut():
 return loggedOut();case SessionAuthenticated():
 return authenticated(_that.session,_that.user);case SessionExpired():
-return sessionExpired();}
+return sessionExpired();case SessionHydrationFailed():
+return hydrationFailed();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -169,13 +174,14 @@ return sessionExpired();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function()?  loggedOut,TResult? Function( AuthSessionData session,  AuthUserData? user)?  authenticated,TResult? Function()?  sessionExpired,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function()?  loggedOut,TResult? Function( AuthSessionData session,  AuthUserData? user)?  authenticated,TResult? Function()?  sessionExpired,TResult? Function()?  hydrationFailed,}) {final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown();case SessionLoggedOut() when loggedOut != null:
 return loggedOut();case SessionAuthenticated() when authenticated != null:
 return authenticated(_that.session,_that.user);case SessionExpired() when sessionExpired != null:
-return sessionExpired();case _:
+return sessionExpired();case SessionHydrationFailed() when hydrationFailed != null:
+return hydrationFailed();case _:
   return null;
 
 }
@@ -339,6 +345,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'SessionState.sessionExpired()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SessionHydrationFailed implements SessionState {
+  const SessionHydrationFailed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionHydrationFailed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'SessionState.hydrationFailed()';
 }
 
 

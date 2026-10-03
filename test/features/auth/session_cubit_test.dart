@@ -252,4 +252,113 @@ void main() {
     expect(AppGlobals.pendingAutoLogin, isNull);
     await cubit.close();
   });
+
+  group('hydration fails closed', () {
+    setUp(() async {
+      await storage.saveTokens(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(minutes: 30)),
+      );
+      when(() => api.get<dynamic>(Endpoints.authMe)).thenAnswer(
+        (_) async => Response<dynamic>(
+          statusCode: 200,
+          requestOptions: RequestOptions(path: Endpoints.authMe),
+          data: <String, dynamic>{'email': 'a@b.co', 'role': 'USER'},
+        ),
+      );
+    });
+
+    test('retries a failing profile read and succeeds on a later attempt', () async {
+      var profileCalls = 0;
+      when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer((_) async {
+        profileCalls++;
+        if (profileCalls < 3) {
+          throw DioException(
+            requestOptions: RequestOptions(path: Endpoints.profile),
+          );
+        }
+        return Response<dynamic>(
+          statusCode: 200,
+          requestOptions: RequestOptions(path: Endpoints.profile),
+          data: <String, dynamic>{
+            'id': 'u1',
+            'email': 'a@b.co',
+            'emailVerified': true,
+            'phoneVerified': true,
+          },
+        );
+      });
+
+      final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
+      // Two retries at a 400ms backoff each.
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+
+      final state = cubit.state;
+      expect(profileCalls, 3);
+      expect(state, isA<SessionAuthenticated>());
+      expect((state as SessionAuthenticated).user?.email, 'a@b.co');
+      await cubit.close();
+    });
+
+    test('emits hydrationFailed once the retries are exhausted', () async {
+      when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
+        DioException(requestOptions: RequestOptions(path: Endpoints.profile)),
+      );
+
+      final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+
+      // Regression guard: this used to swallow the error and never re-emit,
+      // leaving `user == null`. Every onboarding gate read `user?.flag ?? true`,
+      // so a single unreadable profile handed the user the shell.
+      expect(cubit.state, const SessionState.hydrationFailed());
+      await cubit.close();
+    });
+
+    test('a failed hydration keeps the stored tokens intact', () async {
+      when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
+        DioException(requestOptions: RequestOptions(path: Endpoints.profile)),
+      );
+
+      final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+      expect(cubit.state, const SessionState.hydrationFailed());
+
+      // Failing closed must not sign the user out — the retry screen depends on
+      // the tokens still being there.
+      expect(await storage.readAccessToken(), 'access');
+      await cubit.close();
+    });
+
+    test('retrying after a failure can still hydrate', () async {
+      when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
+        DioException(requestOptions: RequestOptions(path: Endpoints.profile)),
+      );
+
+      final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+      expect(cubit.state, const SessionState.hydrationFailed());
+
+      when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer(
+        (_) async => Response<dynamic>(
+          statusCode: 200,
+          requestOptions: RequestOptions(path: Endpoints.profile),
+          data: <String, dynamic>{
+            'id': 'u1',
+            'email': 'a@b.co',
+            'emailVerified': true,
+            'phoneVerified': true,
+          },
+        ),
+      );
+      await cubit.restoreSession();
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+
+      final state = cubit.state;
+      expect(state, isA<SessionAuthenticated>());
+      expect((state as SessionAuthenticated).user?.email, 'a@b.co');
+      await cubit.close();
+    });
+  });
 }

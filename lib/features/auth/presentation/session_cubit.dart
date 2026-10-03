@@ -25,6 +25,14 @@ class SessionCubit extends Cubit<SessionState> {
   final TokenStorage _tokenStorage;
   final ApiClient _apiClient;
 
+  /// Profile hydration attempts before giving up and failing closed.
+  static const int _maxHydrationAttempts = 3;
+
+  /// Backoff between hydration attempts. An expired access token on a cold
+  /// start is normal — the refresh interceptor renews it on the first request —
+  /// so a transient 401 deserves a retry rather than a lockout screen.
+  static const Duration _hydrationRetryDelay = Duration(milliseconds: 400);
+
   // ---- commands from UI / interceptors ----
 
   Future<void> restoreSession() => _restoreSession();
@@ -156,7 +164,52 @@ class SessionCubit extends Cubit<SessionState> {
     }
   }
 
+  /// Hydrates the session user, retrying transient failures.
+  ///
+  /// The profile (verification flags) and the passcode status are both load
+  /// bearing for the onboarding gates, so a failure on either is retried rather
+  /// than papered over with a default: guessing `isPasscodeSet == false` walks a
+  /// fully-onboarded user into `/passcode-setup`, where `POST /passcode` answers
+  /// 409 and the flow dead-ends.
+  ///
+  /// After [_maxHydrationAttempts] the cubit fails closed via
+  /// [SessionState.hydrationFailed] rather than emitting a user built from
+  /// defaults.
   Future<void> _fetchAndEmitUser({
+    required String accessToken,
+    AuthUserData? seed,
+  }) async {
+    for (var attempt = 1; attempt <= _maxHydrationAttempts; attempt++) {
+      final user = await _hydrateUser(accessToken: accessToken, seed: seed);
+      if (user == null) {
+        if (attempt < _maxHydrationAttempts) {
+          await Future<void>.delayed(_hydrationRetryDelay);
+        }
+        continue;
+      }
+
+      final currentSession = state;
+      if (currentSession is SessionAuthenticated) {
+        emit(
+          SessionState.authenticated(
+            session: currentSession.session,
+            user: user,
+          ),
+        );
+      }
+      return;
+    }
+
+    // Only downgrade a session that is still live — a logout or expiry that
+    // landed mid-retry owns the state now.
+    if (state is SessionAuthenticated) {
+      emit(const SessionState.hydrationFailed());
+    }
+  }
+
+  /// One hydration attempt. Returns `null` when the data the onboarding gates
+  /// depend on could not be read.
+  Future<AuthUserData?> _hydrateUser({
     required String accessToken,
     AuthUserData? seed,
   }) async {
@@ -180,9 +233,12 @@ class SessionCubit extends Cubit<SessionState> {
       } on Exception {
         profile = null;
       }
+      // Required: every gate below reads a flag from it.
+      if (profile == null) return null;
 
       final userMetadata = principal?['userMetadata'];
       final meta = userMetadata is Map<String, dynamic> ? userMetadata : null;
+
       bool biometricEnabled = seed?.isBiometricEnabled ?? false;
       if (getIt.isRegistered<BiometricService>()) {
         try {
@@ -193,57 +249,51 @@ class SessionCubit extends Cubit<SessionState> {
         }
       }
 
-      // The backend owns passcode state, so it is read from `GET /passcode`;
-      // a transient failure just defers the onboarding gate to the next fetch.
-      bool passcodeSet = seed?.isPasscodeSet ?? false;
+      // The backend owns passcode state, so it is read from `GET /passcode`.
+      late final bool passcodeSet;
       if (getIt.isRegistered<PasscodeRepository>()) {
         try {
           passcodeSet = await getIt<PasscodeRepository>().hasPasscode();
         } on Exception {
-          passcodeSet = false;
+          // Required: a wrong answer here either strands the user in the shell
+          // with no passcode or dead-ends them on a 409 at `/passcode-setup`.
+          return null;
         }
+      } else {
+        // No repository wired (unit tests). Fall back to the seed rather than
+        // failing the whole hydration over an absent dependency.
+        passcodeSet = seed?.isPasscodeSet ?? false;
       }
 
-      final user = AuthUserData(
-        id: (profile?['id'] as String?) ?? seed?.id ?? '',
+      return AuthUserData(
+        id: profile['id'] as String? ?? seed?.id ?? '',
         email:
-            (profile?['email'] as String?) ??
+            (profile['email'] as String?) ??
             principal?['email'] as String? ??
             seed?.email ??
             '',
         fullName:
-            (profile?['fullName'] as String?) ??
+            (profile['fullName'] as String?) ??
             meta?['fullName'] as String? ??
             seed?.fullName,
-        phone: (profile?['phone'] as String?) ?? principal?['phone'] as String?,
+        phone: (profile['phone'] as String?) ?? principal?['phone'] as String?,
         avatarUrl:
-            (profile?['avatarUrl'] as String?) ??
+            (profile['avatarUrl'] as String?) ??
             meta?['avatarUrl'] as String? ??
             seed?.avatarUrl,
         isEmailVerified:
-            profile?['emailVerified'] as bool? ??
-            seed?.isEmailVerified ??
-            false,
+            profile['emailVerified'] as bool? ?? seed?.isEmailVerified ?? false,
         isPhoneVerified:
-            profile?['phoneVerified'] as bool? ??
-            seed?.isPhoneVerified ??
-            false,
+            profile['phoneVerified'] as bool? ?? seed?.isPhoneVerified ?? false,
         isBiometricEnabled: biometricEnabled,
         isPasscodeSet: passcodeSet,
         role: principal?['role'] as String? ?? seed?.role ?? 'USER',
       );
-
-      final currentSession = state;
-      if (currentSession is SessionAuthenticated) {
-        emit(
-          SessionState.authenticated(
-            session: currentSession.session,
-            user: user,
-          ),
-        );
-      }
-    } on Exception catch (_) {
-      // Non-critical — session stays valid without user details.
+    } catch (_) {
+      // A malformed payload throws rather than returning null; treat it the
+      // same as a failed request so it is retried instead of leaving the
+      // session permanently unhydrated.
+      return null;
     }
   }
 }

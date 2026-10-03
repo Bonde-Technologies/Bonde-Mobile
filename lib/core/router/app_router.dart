@@ -10,6 +10,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/phone_otp_screen.dart';
 import '../../features/auth/presentation/phone_verification_screen.dart';
 import '../../features/auth/presentation/session_cubit.dart';
+import '../../features/auth/presentation/session_recovery_screen.dart';
 import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/auth/presentation/verify_email_screen.dart';
@@ -28,6 +29,7 @@ import '../widgets/bonde_button.dart';
 import '../widgets/bonde_scaffold.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
+import 'onboarding_gate.dart';
 import 'session_refresh_adapter.dart';
 
 /// Creates the application [GoRouter].
@@ -48,59 +50,43 @@ GoRouter createRouter(SessionCubit sessionCubit) {
     refreshListenable: adapter,
     routes: _routes,
     redirect: (context, state) {
-      // Onboarding gate — applies to every authentication (fresh login and
-      // cold-start restore): users whose phone is not verified are kept on the
-      // phone-verification flow until it completes. Runs independently of the
-      // auth gate below.
       final sessionState = sessionCubit.state;
       final location = state.matchedLocation;
-      if (sessionState is SessionAuthenticated) {
-        final user = sessionState.user;
-        final phoneVerified = user?.isPhoneVerified ?? true;
-        if (!phoneVerified &&
-            !AppGlobals.phoneVerificationSkipped &&
-            location != AppRoutes.phoneVerification &&
-            location != AppRoutes.phoneOtp &&
-            location != AppRoutes.splash &&
-            location != AppRoutes.login &&
-            location != AppRoutes.register) {
-          return AppRoutes.phoneVerification;
-        }
 
-        // Biometrics gate — runs after the phone gate: users who haven't
-        // enrolled (or skipped) a biometric are shown the enrollment screen
-        // before reaching the shell.
-        final biometricEnabled = user?.isBiometricEnabled ?? true;
-        if (phoneVerified &&
-            !biometricEnabled &&
-            !AppGlobals.biometricsSkipped &&
-            location != AppRoutes.biometrics &&
-            location != AppRoutes.faceRecognition &&
-            location != AppRoutes.fingerprintScan &&
-            location != AppRoutes.splash &&
-            location != AppRoutes.login &&
-            location != AppRoutes.register) {
-          return AppRoutes.biometrics;
-        }
+      // Onboarding gate — applies to every authentication (fresh login and
+      // cold-start restore). The requirements are ordered and independent, so
+      // this is a single resolver rather than a chain of guards: declining one
+      // optional step must not switch off the ones after it.
+      final step = switch (sessionState) {
+        SessionAuthenticated(:final user?) => resolveOnboardingStepForUser(
+          user,
+          phoneVerificationSkipped: AppGlobals.phoneVerificationSkipped,
+          biometricsSkipped: AppGlobals.biometricsSkipped,
+        ),
+        // `user == null` means the profile has not hydrated yet, so no gate can
+        // be evaluated. Claim no step here — the auth gate below routes an
+        // unhydrated session to the recovery screen instead. Defaulting the
+        // flags to satisfied is what handed the shell to anyone whose
+        // `/profile` call was slow or failed.
+        SessionAuthenticated() => null,
+        _ => null,
+      };
 
-        // Passcode gate — runs after the biometrics gate: the shell is
-        // unreachable until a passcode is set (mandatory, no skip). Setup
-        // refreshes the session so this redirect releases, then confirms via
-        // a success sheet before routing home.
-        final passcodeSet = user?.isPasscodeSet ?? true;
-        if (phoneVerified &&
-            biometricEnabled &&
-            !passcodeSet &&
-            location != AppRoutes.passcodeSetup &&
-            location != AppRoutes.splash &&
-            location != AppRoutes.login &&
-            location != AppRoutes.register) {
-          return AppRoutes.passcodeSetup;
-        }
+      if (step != null &&
+          !step.owns(location) &&
+          location != AppRoutes.splash &&
+          // An authenticated user has no business on the sign-in screens. Left
+          // ungated they would sit there instead of completing onboarding; the
+          // auth gate below would only kick in once they moved.
+          location != AppRoutes.login &&
+          location != AppRoutes.register) {
+        return step.location(email: sessionState is SessionAuthenticated
+            ? sessionState.user?.email
+            : null);
       }
 
       // Auth gate — the session decides whether the shell or the sign-in flow
-      // is reachable. Runs after the onboarding gates above so a freshly
+      // is reachable. Runs after the onboarding gate above so a freshly
       // authenticated user with an unverified phone lands on
       // phone-verification rather than being bounced straight to home.
       final isAuthRoute = AppRoutes.isAuthRoute(location);
@@ -112,17 +98,37 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           return location == AppRoutes.splash ? null : AppRoutes.splash;
         case SessionLoggedOut():
         case SessionExpired():
-          return isAuthRoute ? null : AppRoutes.login;
+          // `isGuestRoute` covers splash, onboarding and the sign-in flow.
+          // Matching on `isAuthRoute` alone bounced `/onboarding` straight back
+          // to `/login`, so the carousel the splash sequence routes into could
+          // never render.
+          return AppRoutes.isGuestRoute(location) ? null : AppRoutes.login;
         case SessionAuthenticated():
+          // Tokens are live but the profile is unreadable after every retry.
+          // Stay put and let the user retry rather than guessing the gates.
+          if (sessionState.user == null) {
+            return location == AppRoutes.sessionRecovery
+                ? null
+                : AppRoutes.sessionRecovery;
+          }
           // An authenticated user has no business on login, register or the
           // password-reset flow — send them to the shell. `isAuthRoute` is
           // prefix-matched, so this also covers /forgot-password/:email.
+          //
+          // Email verification is the exception: it is both an auth route and
+          // an onboarding step. Bouncing it home would fight the step gate
+          // above and trap the user in a redirect loop between the two.
+          final ownsActiveStep = step != null && step.owns(location);
           if (location == AppRoutes.splash ||
               location == AppRoutes.onboarding ||
-              isAuthRoute) {
+              (isAuthRoute && !ownsActiveStep)) {
             return AppRoutes.home;
           }
           return null;
+        case SessionHydrationFailed():
+          return location == AppRoutes.sessionRecovery
+              ? null
+              : AppRoutes.sessionRecovery;
       }
     },
     errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),
@@ -191,6 +197,10 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.onboarding,
     builder: (_, _) => const OnboardingScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.sessionRecovery,
+    builder: (_, _) => const SessionRecoveryScreen(),
   ),
   StatefulShellRoute.indexedStack(
     builder: (_, _, navigationShell) =>

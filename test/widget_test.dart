@@ -43,7 +43,7 @@ void main() {
     di.registerLazySingleton<PushService>(FakePushService.new);
   });
 
-  testWidgets('Bonde boots a session-less user to the login screen', (
+  testWidgets('Bonde boots a session-less user to onboarding, not the shell', (
     tester,
   ) async {
     setDesignSize(tester);
@@ -52,12 +52,16 @@ void main() {
     await tester.pump();
 
     // No stored tokens, so the cubit resolves to loggedOut and the auth gate
-    // redirects away from splash. This assertion is the regression guard for
-    // the `_authGateEnabled` kill-switch that made the app boot straight into
-    // the authenticated shell with no session at all.
+    // sends splash to onboarding rather than into the authenticated shell. This
+    // assertion is the regression guard for the `_authGateEnabled` kill-switch
+    // that made the app boot straight into the shell with no session at all.
     await tester.pumpAndSettle();
 
     expect(find.byType(BondeApp), findsOneWidget);
-    expect(find.text('Welcome Back'), findsOneWidget);
+    // The splash sequence finishes on the carousel's first slide; sign-in is
+    // reachable from the last one.
+    expect(find.text('Your AI Wallet'), findsOneWidget);
+    // Nothing shell-shaped may be reachable without a session.
+    expect(find.text('Welcome Back'), findsNothing);
   });
 }

@@ -1,5 +1,6 @@
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
@@ -8,6 +9,7 @@ import 'package:bonde/core/router/app_router.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -38,8 +40,14 @@ class _FakeTokenStorage implements TokenStorage {
   Future<void> clearAll() async {}
 }
 
-class _StubApiClient extends ApiClient {
-  _StubApiClient()
+/// Canned [ApiClient] so no test touches the network.
+///
+/// A real Dio request leaves a pending timer behind in `fake_async`, which fails
+/// the test with "A Timer is still pending" even when the assertion passed.
+/// The email-verification screen fires an OTP resend from `initState`, so any
+/// test that lands on it needs this rather than the real client.
+class _FakeApiClient extends ApiClient {
+  _FakeApiClient()
     : super(
         DioProvider(
           config: const AppConfig(
@@ -52,6 +60,65 @@ class _StubApiClient extends ApiClient {
           tokenStorage: _FakeTokenStorage(),
         ),
       );
+
+  static final Map<String, dynamic> _payloads = <String, dynamic>{
+    Endpoints.profile: <String, dynamic>{
+      'id': 'u-1',
+      'fullName': 'Amina Yusuf',
+      'email': 'amina@bonde.app',
+      'emailVerified': true,
+      'phoneVerified': true,
+    },
+    Endpoints.authMe: <String, dynamic>{
+      'email': 'amina@bonde.app',
+      'role': 'USER',
+    },
+    Endpoints.passcode: <String, dynamic>{'hasPasscode': true},
+  };
+
+  Future<Response<T>> _respond<T>(String path) async =>
+      Response<T>(
+        requestOptions: RequestOptions(path: path),
+        data: _payloads[path] as T?,
+      );
+
+  @override
+  Future<Response<T>> get<T>(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) => _respond<T>(path);
+
+  @override
+  Future<Response<T>> post<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) => _respond<T>(path);
+
+  @override
+  Future<Response<T>> patch<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) => _respond<T>(path);
+
+  @override
+  Future<Response<T>> put<T>(
+    String path, {
+    Object? data,
+    CancelToken? cancelToken,
+  }) => _respond<T>(path);
+
+  @override
+  Future<Response<T>> delete<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
+  }) => _respond<T>(path);
 }
 
 /// Exposes `emit` so a test can place the cubit in a specific state without
@@ -59,12 +126,13 @@ class _StubApiClient extends ApiClient {
 /// redirect-time, so no network round trip is needed.
 class _ControllableSessionCubit extends SessionCubit {
   _ControllableSessionCubit()
-    : super(tokenStorage: _FakeTokenStorage(), apiClient: _StubApiClient());
+    : super(tokenStorage: _FakeTokenStorage(), apiClient: _FakeApiClient());
 
   void forceState(SessionState next) => emit(next);
 }
 
 SessionState _authenticated({
+  bool emailVerified = true,
   bool phoneVerified = true,
   bool biometricEnabled = true,
   bool passcodeSet = true,
@@ -77,9 +145,20 @@ SessionState _authenticated({
   user: AuthUserData(
     id: 'u-1',
     email: 'amina@bonde.app',
+    isEmailVerified: emailVerified,
     isPhoneVerified: phoneVerified,
     isBiometricEnabled: biometricEnabled,
     isPasscodeSet: passcodeSet,
+  ),
+);
+
+/// A live session whose profile has not hydrated yet — the window between
+/// `_restoreSession` emitting and the `/profile` + `/passcode` reads landing.
+SessionState _authenticatedUnhydrated() => SessionState.authenticated(
+  session: AuthSessionData(
+    accessToken: 'access',
+    refreshToken: 'refresh',
+    expiry: DateTime.now().add(const Duration(hours: 1)),
   ),
 );
 
@@ -90,6 +169,9 @@ void main() {
     final di = GetIt.instance;
     di.allowReassignment = true;
     di.registerLazySingleton<TokenStorage>(_FakeTokenStorage.new);
+    // Screens resolve ApiClient from the container, so the override has to
+    // happen here rather than on the cubit under test.
+    di.registerSingleton<ApiClient>(_FakeApiClient());
   });
 
   setUp(() {
@@ -132,7 +214,58 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    return router.routerDelegate.currentConfiguration.uri.toString();
+    final location = router.routerDelegate.currentConfiguration.uri.toString();
+
+    // Unmount before the test ends. Some onboarding screens own periodic timers
+    // (the email OTP resend countdown), and flutter_test fails any test that
+    // ends with one still pending; disposing the route cancels them.
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    return location;
+  }
+
+  /// Like [resolve] but never settles.
+  ///
+  /// `pumpAndSettle` waits for pending timers to drain, and the email
+  /// verification screen owns a one-second resend countdown that never does.
+  /// The redirect has already been applied by the time the single [pump]
+  /// returns, so the settled location is not needed to assert it.
+  Future<String> resolveWithoutSettling(
+    WidgetTester tester,
+    SessionState state,
+    String from,
+  ) async {
+    setDesignSize(tester);
+    mockImageAssets(tester);
+
+    final cubit = _ControllableSessionCubit();
+    addTearDown(cubit.close);
+    await tester.pump();
+    cubit.forceState(state);
+    expect(cubit.state, state, reason: 'the forced state did not stick');
+
+    final router = createRouter(cubit);
+    addTearDown(router.dispose);
+    router.go(from);
+    await tester.pumpWidget(
+      BlocProvider<SessionCubit>.value(
+        value: cubit,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    // The router only resolves the redirect once it is attached to a widget
+    // tree, which takes a frame or two. Pumping a bounded number of times
+    // applies it without waiting on the screen's resend countdown.
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
+
+    final location = router.routerDelegate.currentConfiguration.uri.toString();
+
+    // Unmount so the countdown timer is cancelled before the test ends.
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    return location;
   }
 
   group('AppRoutes.isAuthRoute', () {
@@ -152,6 +285,19 @@ void main() {
       expect(AppRoutes.isAuthRoute(AppRoutes.splash), isFalse);
       expect(AppRoutes.isAuthRoute(AppRoutes.onboarding), isFalse);
     });
+
+    test('guest routes cover splash, onboarding and the sign-in flow', () {
+      expect(AppRoutes.isGuestRoute(AppRoutes.splash), isTrue);
+      expect(AppRoutes.isGuestRoute(AppRoutes.onboarding), isTrue);
+      expect(AppRoutes.isGuestRoute(AppRoutes.login), isTrue);
+      expect(AppRoutes.isGuestRoute(AppRoutes.register), isTrue);
+      expect(
+        AppRoutes.isGuestRoute('${AppRoutes.resetPassword}/tok'),
+        isTrue,
+      );
+      expect(AppRoutes.isGuestRoute(AppRoutes.home), isFalse);
+      expect(AppRoutes.isGuestRoute(AppRoutes.wallet), isFalse);
+    });
   });
 
   group('logged out', () {
@@ -165,14 +311,33 @@ void main() {
       expect(location, AppRoutes.login);
     });
 
-    testWidgets('splash resolves to login rather than hanging', (tester) async {
+    testWidgets('splash advances to onboarding rather than hanging', (
+      tester,
+    ) async {
+      // Splash is a guest route, so the logged-out redirect leaves it alone and
+      // its 2.5s entrance hands over to the carousel.
       final location = await resolve(
         tester,
         const SessionState.loggedOut(),
         AppRoutes.splash,
       );
 
-      expect(location, AppRoutes.login);
+      expect(location, AppRoutes.onboarding);
+    });
+
+    testWidgets('onboarding is reachable instead of bouncing to login', (
+      tester,
+    ) async {
+      // This is the step the splash sequence routes into. It was excluded from
+      // `authRoutes`, so the logged-out redirect treated it as protected and
+      // sent it straight to /login — the carousel could never render.
+      final location = await resolve(
+        tester,
+        const SessionState.loggedOut(),
+        AppRoutes.onboarding,
+      );
+
+      expect(location, AppRoutes.onboarding);
     });
 
     testWidgets('an expired session is treated as logged out', (tester) async {
@@ -315,5 +480,204 @@ void main() {
         expect(location, AppRoutes.passcodeSetup);
       },
     );
+
+    testWidgets('an unverified email is sent to email verification first', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticated(emailVerified: false),
+        AppRoutes.home,
+      );
+
+      expect(
+        location,
+        '${AppRoutes.verifyEmail}?email=amina%40bonde.app',
+      );
+    });
+
+    testWidgets('email verification outranks an unverified phone', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticated(emailVerified: false, phoneVerified: false),
+        AppRoutes.home,
+      );
+
+      expect(location, startsWith(AppRoutes.verifyEmail));
+    });
+
+    testWidgets(
+      'an authenticated user on email verification is not bounced to the shell',
+      (tester) async {
+        // The auth gate redirects every auth route home for a signed-in user.
+        // /verify-email is also an auth route, so the two gates used to fight:
+        // the step would send them to /verify-email and the auth gate would
+        // immediately send them back to /app/home.
+        final location = await resolveWithoutSettling(
+          tester,
+          _authenticated(emailVerified: false),
+          '${AppRoutes.verifyEmail}?email=amina%40bonde.app',
+        );
+
+        expect(location, startsWith(AppRoutes.verifyEmail));
+      },
+    );
+
+    testWidgets('email verification is not skipped by the optional skips', (
+      tester,
+    ) async {
+      AppGlobals.phoneVerificationSkipped = true;
+      AppGlobals.biometricsSkipped = true;
+
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticated(emailVerified: false),
+        AppRoutes.home,
+      );
+
+      expect(location, startsWith(AppRoutes.verifyEmail));
+    });
+
+    testWidgets('the active step is not bounced off its own screen', (
+      tester,
+    ) async {
+      // Each case makes exactly one requirement outstanding, so the screen under
+      // test *is* the active step. An earlier step always outranks a later one:
+      // reaching /biometrics with an unverified phone is a dead end, so the
+      // redirect deliberately pulls the user back to the step they owe.
+      final cases = <String, SessionState>{
+        AppRoutes.phoneVerification: _authenticated(
+          phoneVerified: false,
+          biometricEnabled: false,
+          passcodeSet: false,
+        ),
+        AppRoutes.biometrics: _authenticated(biometricEnabled: false),
+        AppRoutes.passcodeSetup: _authenticated(passcodeSet: false),
+        AppRoutes.verifyEmail: _authenticated(
+          emailVerified: false,
+          phoneVerified: false,
+        ),
+      };
+
+      for (final entry in cases.entries) {
+        final location = await resolveWithoutSettling(
+          tester,
+          entry.value,
+          entry.key,
+        );
+        expect(location, startsWith(entry.key), reason: 'bounced off ${entry.key}');
+      }
+    });
+
+    testWidgets('a later step is pulled back to the step actually owed', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        _authenticated(phoneVerified: false, biometricEnabled: false),
+        AppRoutes.biometrics,
+      );
+
+      expect(location, AppRoutes.phoneVerification);
+    });
+
+    // The gates used to be chained with `&&` against the previous flag, so
+    // declining one optional step switched off every gate after it.
+    testWidgets('skipping biometrics still forces the passcode', (tester) async {
+      AppGlobals.biometricsSkipped = true;
+
+      final location = await resolve(
+        tester,
+        _authenticated(biometricEnabled: false, passcodeSet: false),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.passcodeSetup);
+    });
+
+    testWidgets('skipping phone verification still forces biometrics', (
+      tester,
+    ) async {
+      AppGlobals.phoneVerificationSkipped = true;
+
+      final location = await resolve(
+        tester,
+        _authenticated(phoneVerified: false, biometricEnabled: false),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.biometrics);
+    });
+
+    testWidgets('skipping both optional steps still forces the passcode', (
+      tester,
+    ) async {
+      AppGlobals.phoneVerificationSkipped = true;
+      AppGlobals.biometricsSkipped = true;
+
+      final location = await resolve(
+        tester,
+        _authenticated(
+          phoneVerified: false,
+          biometricEnabled: false,
+          passcodeSet: false,
+        ),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.passcodeSetup);
+    });
+  });
+
+  group('unhydrated session', () {
+    // Every gate read `user?.flag ?? true`, so a session whose profile had not
+    // loaded — or could not be loaded — was treated as fully onboarded and
+    // dropped straight into the shell.
+    testWidgets('never grants the shell while the profile is unread', (
+      tester,
+    ) async {
+      for (final from in [
+        AppRoutes.home,
+        AppRoutes.profile,
+        AppRoutes.wallet,
+      ]) {
+        final location = await resolve(
+          tester,
+          _authenticatedUnhydrated(),
+          from,
+        );
+        expect(
+          location,
+          AppRoutes.sessionRecovery,
+          reason: 'granted access to $from before hydration',
+        );
+      }
+    });
+
+    testWidgets('an exhausted hydration lands on the recovery screen', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        const SessionState.hydrationFailed(),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.sessionRecovery);
+    });
+
+    testWidgets('the recovery screen does not redirect itself away', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        const SessionState.hydrationFailed(),
+        AppRoutes.sessionRecovery,
+      );
+
+      expect(location, AppRoutes.sessionRecovery);
+    });
   });
 }

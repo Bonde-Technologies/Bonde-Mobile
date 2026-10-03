@@ -136,9 +136,16 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     _bloc.add(AuthResendVerificationOtp(email: widget.email));
   }
 
-  /// Verified → if the register flow stashed credentials for this email,
-  /// auto-log the user in; otherwise (login-403 path) fall back to the login
-  /// screen so they can sign in and continue the gate.
+  /// Verified → resume whichever flow brought us here.
+  ///
+  /// 1. **Register** stashed credentials for this email: auto-log in.
+  /// 2. **Email gate** — the router drove an already-authenticated user here
+  ///    because `isEmailVerified` was false. [AuthBloc] has just refreshed the
+  ///    profile, so the flag is correct now and the router advances to the next
+  ///    outstanding step on its own. Navigating anywhere would re-enter this
+  ///    screen, and `context.go('/login')` would bounce straight back off the
+  ///    auth gate, so this branch deliberately stays put.
+  /// 3. **Login 403**: no credentials and no session, so hand back to login.
   void _continueAfterVerified() {
     final pending = AppGlobals.pendingAutoLogin;
     if (pending != null && pending.email == widget.email) {
@@ -146,9 +153,15 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
       _bloc.add(
         AuthLoginRequested(email: pending.email, password: pending.password),
       );
-    } else {
-      context.go(AppRoutes.login);
+      return;
     }
+
+    if (_bloc.hasActiveSession) {
+      if (mounted) setState(() => _submitting = false);
+      return;
+    }
+
+    context.go(AppRoutes.login);
   }
 
   Widget _buildResend(BuildContext context) {
