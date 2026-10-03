@@ -1,4 +1,7 @@
 import 'package:bonde/core/config/app_config.dart';
+import 'package:bonde/core/constants/endpoints.dart';
+import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/token_refresh_interceptor.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:dio/dio.dart';
@@ -125,6 +128,16 @@ class _Harness {
       );
 
     return h;
+  }
+}
+
+/// Captures the [DioException] a request is expected to throw.
+Future<DioException> captureDioError(Future<Response<dynamic>> request) async {
+  try {
+    await request;
+    fail('expected the request to throw a DioException');
+  } on DioException catch (e) {
+    return e;
   }
 }
 
@@ -273,5 +286,67 @@ void main() {
     // Wide bounds to survive clock jitter, but tight enough to catch a
     // wrong unit (e.g. milliseconds) or a missing offset.
     expect(expiry.difference(before).inSeconds, inInclusiveRange(880, 920));
+  });
+
+  group('the original failure survives a dead refresh', () {
+    // Regression: the interceptor used to propagate the *refresh* error instead
+    // of the request's own. With no refresh token nothing is ever sent, so what
+    // reached the caller was a locally-thrown DioException with a null response
+    // — which collapsed to FailureKind.unknown and threw away the server's
+    // status and message. A sign-in with a wrong password reported a bare
+    // "unknown" instead of "Invalid email or password".
+    test('a rejected sign-in keeps the server 401 and its message', () async {
+      final h = _Harness.build(withRefreshToken: false);
+      addTearDown(() => h.api.close(force: true));
+
+      final error = await captureDioError(
+        h.api.post<dynamic>(Endpoints.authLogin, data: const {}),
+      );
+
+      expect(error.response?.statusCode, 401);
+      expect(error.type, DioExceptionType.badResponse);
+      expect(
+        mapDioError(error).message,
+        'Unauthorized',
+        reason: "the server's message must reach the UI, not a generic default",
+      );
+      expect(mapDioError(error).kind, FailureKind.unauthorized);
+    });
+
+    test('a rejected refresh still reports the original 401, not the refresh 401', () async {
+      // Both endpoints answer 401 here, but they are different failures: the
+      // caller's request was rejected, and the refresh is an internal recovery
+      // attempt. The caller's request is the one worth reporting.
+      final h = _Harness.build(refreshStatus: 401);
+      addTearDown(() => h.api.close(force: true));
+
+      final error = await captureDioError(h.api.get<dynamic>('/profile'));
+
+      expect(error.response?.statusCode, 401);
+      expect(
+        mapDioError(error).message,
+        'Unauthorized',
+        reason: "must be the original request's body, not the refresh's",
+      );
+    });
+
+    test('the recovery side effects are unchanged', () async {
+      // The fix is only about which error propagates — a dead session must
+      // still be wiped and reported, otherwise the app would sit on a token
+      // that can never be refreshed.
+      var expired = 0;
+      final h = _Harness.build(
+        withRefreshToken: false,
+        onSessionExpired: () async => expired++,
+      );
+      addTearDown(() => h.api.close(force: true));
+
+      await captureDioError(h.api.get<dynamic>('/profile'));
+
+      expect(expired, 1);
+      expect(h.storage.clearCount, 1);
+      expect(h.storage.accessToken, isNull);
+      expect(h.storage.refreshToken, isNull);
+    });
   });
 }

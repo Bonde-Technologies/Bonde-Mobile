@@ -145,9 +145,34 @@ Merge priority: Android per-flavor `BuildConfig` (via the `bonde/flavor_config` 
 
 **Runbook:**
 ```
-flutter run --flavor dev --dart-define=API_URL=http://localhost:3001/api
-flutter run --flavor prod --dart-define=API_URL=https://api.bonde.app/api
+flutter run --flavor dev
+flutter run --flavor prod
 ```
+
+The API host is **not** a command-line argument. On Android the merge order puts the
+per-flavor `BuildConfig` first, so `--dart-define=API_URL=...` is silently ignored —
+passing it suggests an override that never happens. `dev` targets
+`http://10.0.2.2:3001/api` (QEMU's alias for the host loopback) and `prod` targets
+`https://api.usebonde.com/api`, both declared in `android/app/build.gradle.kts`.
+
+**Running on a physical device:** `10.0.2.2` only exists inside the emulator, so a dev
+build pointed at it fails with `Connection refused` on real hardware. Either use the
+zero-config tunnel (works over USB, re-run it after every reconnect/reboot):
+
+```
+adb reverse tcp:3001 tcp:3001
+```
+
+...or point the build at the host's LAN address, which Android's network security
+config cannot express as a subnet rule — hence the debug-only cleartext exemption in
+`android/app/src/debug/res/xml/network_security_config.xml`:
+
+```
+# android/local.properties (gitignored, machine-local — then rebuild)
+bonde.devApiUrl=http://192.168.18.12:3001/api
+```
+
+`BuildConfig` is compile-time, so either route needs a full rebuild, not a hot reload.
 
 **Android (done):** `productFlavors` `dev`/`prod` in `android/app/build.gradle.kts`. Suffixes: `.dev` / none (`com.bonde`). Release build minified + shrunk (proguard-rules.pro). Flavor build: `flutter build apk --debug --flavor dev`.
 

@@ -54,11 +54,20 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
       await _refreshTokens();
       final response = await _retry(err.requestOptions);
       return handler.resolve(response);
-    } on DioException catch (e) {
+    } on DioException {
       // Refresh failed — session is dead.
       await _tokenStorage.clearAll();
       await onSessionExpired?.call();
-      return handler.next(e);
+      // Propagate the ORIGINAL failure, not the refresh failure. The refresh
+      // error is an internal recovery detail: a locally-thrown "missing refresh
+      // token" carries no response at all, and a rejected refresh carries the
+      // *refresh* endpoint's 401. Either way it would replace the answer the
+      // server actually gave the caller, discarding `response.statusCode` and
+      // `response.data` — so `mapDioError` could read neither the status nor the
+      // server message, and a rejected sign-in collapsed to
+      // `DioExceptionType.unknown` / `FailureKind.unknown` instead of surfacing
+      // e.g. "Invalid email or password".
+      return handler.next(err);
     }
   }
 
