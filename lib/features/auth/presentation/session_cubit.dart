@@ -62,6 +62,7 @@ class SessionCubit extends Cubit<SessionState> {
           expiry: expiry,
         ),
         user: user,
+        passcodeUnlocked: false,
       ),
     );
     await _fetchAndEmitUser(accessToken: accessToken, seed: user);
@@ -108,6 +109,7 @@ class SessionCubit extends Cubit<SessionState> {
           expiry: expiry,
         ),
         user: current.user,
+        passcodeUnlocked: current.passcodeUnlocked,
       ),
     );
   }
@@ -156,6 +158,13 @@ class SessionCubit extends Cubit<SessionState> {
     }
   }
 
+  void unlockPasscode() {
+    final current = state;
+    if (current is SessionAuthenticated) {
+      emit(current.copyWith(passcodeUnlocked: true));
+    }
+  }
+
   /// Re-reads the current user/profile from the API and re-emits the session.
   Future<void> refreshProfileNow() async {
     final current = state;
@@ -194,6 +203,7 @@ class SessionCubit extends Cubit<SessionState> {
           SessionState.authenticated(
             session: currentSession.session,
             user: user,
+            passcodeUnlocked: false,
           ),
         );
       }
@@ -203,7 +213,7 @@ class SessionCubit extends Cubit<SessionState> {
     // Only downgrade a session that is still live — a logout or expiry that
     // landed mid-retry owns the state now.
     if (state is SessionAuthenticated) {
-      emit(const SessionState.hydrationFailed());
+      emit(const SessionState.loggedOut());
     }
   }
 

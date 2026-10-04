@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
@@ -11,15 +14,17 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
+import '../../auth/presentation/session_cubit.dart';
 import '../data/passcode_repository.dart';
 
 /// Re-enter the 4-digit passcode to authorise a sensitive action (e.g. before
 /// a transaction), or fall back to the saved biometric scan.
 ///
 /// Calls `POST /passcode/validate`; on success (or a passed biometric scan)
-/// shows a green confirmation flash before resetting — the screen deliberately
-/// does not navigate yet. Repeated failures surface the server's lockout
-/// message via [UiFeedbackService].
+/// shows a green confirmation flash before resetting. When used as a session
+/// unlock (no [onValidated] provided), the screen navigates to home after
+/// success. Repeated failures surface the server's lockout message via
+/// [UiFeedbackService].
 class EnterPasscodeScreen extends StatefulWidget {
   const EnterPasscodeScreen({
     super.key,
@@ -121,7 +126,20 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
       _isError = false;
     });
     _statusTimer?.cancel();
-    _statusTimer = Timer(const Duration(milliseconds: 600), _resetForRetry);
+    _statusTimer = Timer(const Duration(milliseconds: 600), () {
+      if (!mounted) return;
+      _resetForRetry();
+      if (widget.onValidated == null) {
+        try {
+          context.read<SessionCubit>().unlockPasscode();
+        } catch (_) {}
+        if (mounted) {
+          context.go(AppRoutes.home);
+        }
+        return;
+      }
+      widget.onValidated?.call(_entered);
+    });
   }
 
   void _handleFailure(String message) {

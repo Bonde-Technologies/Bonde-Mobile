@@ -119,16 +119,24 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // an onboarding step. Bouncing it home would fight the step gate
           // above and trap the user in a redirect loop between the two.
           final ownsActiveStep = step != null && step.owns(location);
+          final isEnterPasscode = location == AppRoutes.enterPasscode;
+          final needsPasscodeUnlock = sessionState.user?.isPasscodeSet == true &&
+              !sessionState.passcodeUnlocked &&
+              !isEnterPasscode &&
+              !ownsActiveStep;
+          if (needsPasscodeUnlock) {
+            return AppRoutes.enterPasscode;
+          }
           if (location == AppRoutes.splash ||
               location == AppRoutes.onboarding ||
-              (isAuthRoute && !ownsActiveStep)) {
+              (isAuthRoute && !ownsActiveStep && !isEnterPasscode)) {
             return AppRoutes.home;
           }
           return null;
         case SessionHydrationFailed():
-          return location == AppRoutes.sessionRecovery
-              ? null
-              : AppRoutes.sessionRecovery;
+          // Hydration could not recover the profile; treat as logged out per
+          // updated requirements.
+          return AppRoutes.isGuestRoute(location) ? null : AppRoutes.login;
       }
     },
     errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),

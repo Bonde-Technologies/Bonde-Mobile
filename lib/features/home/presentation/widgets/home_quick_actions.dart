@@ -27,19 +27,23 @@ class HomeQuickActions extends StatelessWidget {
 
   final List<HomeQuickAction> actions;
 
-  static const double _tileSize = 60;
-  static const double _tileRadius = 16;
-  static const double _iconSize = 24;
+  static const double _tileSize = 40;
+  static const double _tileRadius = 10;
+  static const double _iconSize = 20;
+  static const double _labelGap = 6;
+  static const double _tilePadH = 2;
+  static const double _tilePadV = 4;
 
   @override
   Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    // `Expanded` already hands each tile an equal share of the row, so
+    // `spaceBetween` had nothing left to distribute.
     children: <Widget>[
       for (final HomeQuickAction action in actions)
         Expanded(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.dsW(4)),
-            child: _ActionTile(
+            padding: EdgeInsets.symmetric(horizontal: context.dsW(_tilePadH)),
+            child: _ActionItem(
               action: action,
               tileSize: context.dsR(_tileSize),
               tileRadius: context.dsR(_tileRadius),
@@ -51,8 +55,8 @@ class HomeQuickActions extends StatelessWidget {
   );
 }
 
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({
+class _ActionItem extends StatelessWidget {
+  const _ActionItem({
     required this.action,
     required this.tileSize,
     required this.tileRadius,
@@ -68,49 +72,56 @@ class _ActionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(tileRadius);
 
-    return Material(
-      color: Brand.surfaceContainer,
-      borderRadius: borderRadius,
-      child: InkWell(
-        onTap: action.onTap,
-        borderRadius: borderRadius,
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: context.dsH(10)),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              SizedBox(
-                width: tileSize * 0.7,
-                height: tileSize * 0.7,
-                child: ColorFiltered(
-                  colorFilter: const ColorFilter.mode(
-                    Brand.onSurface,
-                    BlendMode.srcIn,
-                  ),
-                  child: Image.asset(
-                    action.iconAsset,
-                    width: iconSize,
-                    height: iconSize,
+    return GestureDetector(
+      onTap: action.onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Material(
+            color: Brand.surfaceContainer,
+            borderRadius: borderRadius,
+            child: InkWell(
+              onTap: action.onTap,
+              borderRadius: borderRadius,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: context.dsH(HomeQuickActions._tilePadV),
+                  horizontal: context.dsW(2),
+                ),
+                child: Center(
+                  child: SizedBox(
+                    width: tileSize * 0.7,
+                    height: tileSize * 0.7,
+                    child: ColorFiltered(
+                      colorFilter: const ColorFilter.mode(
+                        Brand.onSurface,
+                        BlendMode.srcIn,
+                      ),
+                      child: Image.asset(
+                        action.iconAsset,
+                        width: iconSize,
+                        height: iconSize,
+                      ),
+                    ),
                   ),
                 ),
               ),
-              SizedBox(height: context.dsH(8)),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  action.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Brand.onSurfaceVariant,
-                    fontSize: context.dsSp(12),
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+          SizedBox(height: context.dsH(HomeQuickActions._labelGap)),
+          Text(
+            action.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(12),
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }

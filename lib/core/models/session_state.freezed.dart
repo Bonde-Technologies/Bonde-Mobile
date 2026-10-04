@@ -128,12 +128,12 @@ return hydrationFailed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function()?  loggedOut,TResult Function( AuthSessionData session,  AuthUserData? user)?  authenticated,TResult Function()?  sessionExpired,TResult Function()?  hydrationFailed,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function()?  loggedOut,TResult Function( AuthSessionData session,  AuthUserData? user,  bool passcodeUnlocked)?  authenticated,TResult Function()?  sessionExpired,TResult Function()?  hydrationFailed,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown();case SessionLoggedOut() when loggedOut != null:
 return loggedOut();case SessionAuthenticated() when authenticated != null:
-return authenticated(_that.session,_that.user);case SessionExpired() when sessionExpired != null:
+return authenticated(_that.session,_that.user,_that.passcodeUnlocked);case SessionExpired() when sessionExpired != null:
 return sessionExpired();case SessionHydrationFailed() when hydrationFailed != null:
 return hydrationFailed();case _:
   return orElse();
@@ -153,12 +153,12 @@ return hydrationFailed();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function()  loggedOut,required TResult Function( AuthSessionData session,  AuthUserData? user)  authenticated,required TResult Function()  sessionExpired,required TResult Function()  hydrationFailed,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function()  loggedOut,required TResult Function( AuthSessionData session,  AuthUserData? user,  bool passcodeUnlocked)  authenticated,required TResult Function()  sessionExpired,required TResult Function()  hydrationFailed,}) {final _that = this;
 switch (_that) {
 case SessionUnknown():
 return unknown();case SessionLoggedOut():
 return loggedOut();case SessionAuthenticated():
-return authenticated(_that.session,_that.user);case SessionExpired():
+return authenticated(_that.session,_that.user,_that.passcodeUnlocked);case SessionExpired():
 return sessionExpired();case SessionHydrationFailed():
 return hydrationFailed();}
 }
@@ -174,12 +174,12 @@ return hydrationFailed();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function()?  loggedOut,TResult? Function( AuthSessionData session,  AuthUserData? user)?  authenticated,TResult? Function()?  sessionExpired,TResult? Function()?  hydrationFailed,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function()?  loggedOut,TResult? Function( AuthSessionData session,  AuthUserData? user,  bool passcodeUnlocked)?  authenticated,TResult? Function()?  sessionExpired,TResult? Function()?  hydrationFailed,}) {final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown();case SessionLoggedOut() when loggedOut != null:
 return loggedOut();case SessionAuthenticated() when authenticated != null:
-return authenticated(_that.session,_that.user);case SessionExpired() when sessionExpired != null:
+return authenticated(_that.session,_that.user,_that.passcodeUnlocked);case SessionExpired() when sessionExpired != null:
 return sessionExpired();case SessionHydrationFailed() when hydrationFailed != null:
 return hydrationFailed();case _:
   return null;
@@ -257,11 +257,12 @@ String toString() {
 
 
 class SessionAuthenticated implements SessionState {
-  const SessionAuthenticated({required this.session, this.user});
+  const SessionAuthenticated({required this.session, this.user, this.passcodeUnlocked = false});
   
 
  final  AuthSessionData session;
  final  AuthUserData? user;
+@JsonKey() final  bool passcodeUnlocked;
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -273,16 +274,16 @@ $SessionAuthenticatedCopyWith<SessionAuthenticated> get copyWith => _$SessionAut
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAuthenticated&&(identical(other.session, session) || other.session == session)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAuthenticated&&(identical(other.session, session) || other.session == session)&&(identical(other.user, user) || other.user == user)&&(identical(other.passcodeUnlocked, passcodeUnlocked) || other.passcodeUnlocked == passcodeUnlocked));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,session,user);
+int get hashCode => Object.hash(runtimeType,session,user,passcodeUnlocked);
 
 @override
 String toString() {
-  return 'SessionState.authenticated(session: $session, user: $user)';
+  return 'SessionState.authenticated(session: $session, user: $user, passcodeUnlocked: $passcodeUnlocked)';
 }
 
 
@@ -293,7 +294,7 @@ abstract mixin class $SessionAuthenticatedCopyWith<$Res> implements $SessionStat
   factory $SessionAuthenticatedCopyWith(SessionAuthenticated value, $Res Function(SessionAuthenticated) _then) = _$SessionAuthenticatedCopyWithImpl;
 @useResult
 $Res call({
- AuthSessionData session, AuthUserData? user
+ AuthSessionData session, AuthUserData? user, bool passcodeUnlocked
 });
 
 
@@ -310,11 +311,12 @@ class _$SessionAuthenticatedCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? session = null,Object? user = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? session = null,Object? user = freezed,Object? passcodeUnlocked = null,}) {
   return _then(SessionAuthenticated(
 session: null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
 as AuthSessionData,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as AuthUserData?,
+as AuthUserData?,passcodeUnlocked: null == passcodeUnlocked ? _self.passcodeUnlocked : passcodeUnlocked // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

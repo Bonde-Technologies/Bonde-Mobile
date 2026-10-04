@@ -16,6 +16,7 @@ sealed class SessionState with _$SessionState {
   const factory SessionState.authenticated({
     required AuthSessionData session,
     AuthUserData? user,
+    @Default(false) bool passcodeUnlocked,
   }) = SessionAuthenticated;
 
   /// Session was invalidated (401, refresh failure).
