@@ -17,6 +17,7 @@ sealed class SessionState with _$SessionState {
     required AuthSessionData session,
     AuthUserData? user,
     @Default(false) bool passcodeUnlocked,
+    @Default(true) bool isRestoredSession,
   }) = SessionAuthenticated;
 
   /// Session was invalidated (401, refresh failure).

@@ -62,7 +62,8 @@ class SessionCubit extends Cubit<SessionState> {
           expiry: expiry,
         ),
         user: user,
-        passcodeUnlocked: false,
+        passcodeUnlocked: true,
+        isRestoredSession: false,
       ),
     );
     await _fetchAndEmitUser(accessToken: accessToken, seed: user);
@@ -110,6 +111,7 @@ class SessionCubit extends Cubit<SessionState> {
         ),
         user: current.user,
         passcodeUnlocked: current.passcodeUnlocked,
+        isRestoredSession: current.isRestoredSession,
       ),
     );
   }
@@ -151,7 +153,13 @@ class SessionCubit extends Cubit<SessionState> {
       // and passcode enrolment entirely. An expired access token is normal on
       // a cold start: the refresh interceptor silently renews it on the first
       // request, and `_fetchAndEmitUser` rides along on that request.
-      emit(SessionState.authenticated(session: session));
+      emit(
+        SessionState.authenticated(
+          session: session,
+          isRestoredSession: true,
+          passcodeUnlocked: false,
+        ),
+      );
       unawaited(_fetchAndEmitUser(accessToken: accessToken));
     } on Exception catch (_) {
       emit(const SessionState.loggedOut());
@@ -203,7 +211,8 @@ class SessionCubit extends Cubit<SessionState> {
           SessionState.authenticated(
             session: currentSession.session,
             user: user,
-            passcodeUnlocked: false,
+            passcodeUnlocked: currentSession.passcodeUnlocked,
+            isRestoredSession: currentSession.isRestoredSession,
           ),
         );
       }

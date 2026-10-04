@@ -107,9 +107,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // Tokens are live but the profile is unreadable after every retry.
           // Stay put and let the user retry rather than guessing the gates.
           if (sessionState.user == null) {
-            return location == AppRoutes.sessionRecovery
-                ? null
-                : AppRoutes.sessionRecovery;
+            return location == AppRoutes.splash ? null : AppRoutes.splash;
           }
           // An authenticated user has no business on login, register or the
           // password-reset flow — send them to the shell. `isAuthRoute` is
@@ -123,7 +121,8 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           final needsPasscodeUnlock = sessionState.user?.isPasscodeSet == true &&
               !sessionState.passcodeUnlocked &&
               !isEnterPasscode &&
-              !ownsActiveStep;
+              !ownsActiveStep &&
+              sessionState.isRestoredSession;
           if (needsPasscodeUnlock) {
             return AppRoutes.enterPasscode;
           }

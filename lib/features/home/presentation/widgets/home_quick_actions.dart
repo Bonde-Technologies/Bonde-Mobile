@@ -69,49 +69,53 @@ class _ActionItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(tileRadius);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Material(
-          color: Brand.surfaceContainer,
-          borderRadius: borderRadius,
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: action.onTap,
+    return GestureDetector(
+      onTap: action.onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Material(
+            color: Brand.surfaceContainer,
             borderRadius: borderRadius,
-            child: SizedBox(
-              width: tileSize,
-              height: tileSize,
-              child: Center(
-                child: ColorFiltered(
-                  colorFilter: const ColorFilter.mode(
-                    Brand.onSurface,
-                    BlendMode.srcIn,
-                  ),
-                  child: Image.asset(
-                    action.iconAsset,
-                    width: iconSize,
-                    height: iconSize,
-                    fit: BoxFit.contain,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: action.onTap,
+              borderRadius: borderRadius,
+              child: SizedBox(
+                width: tileSize,
+                height: tileSize,
+                child: Center(
+                  child: ColorFiltered(
+                    colorFilter: const ColorFilter.mode(
+                      Brand.onSurface,
+                      BlendMode.srcIn,
+                    ),
+                    child: Image.asset(
+                      action.iconAsset,
+                      width: iconSize,
+                      height: iconSize,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-        SizedBox(height: context.dsH(HomeQuickActions._labelGap)),
-        Text(
-          action.label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(12),
-            fontWeight: FontWeight.w400,
+          SizedBox(height: context.dsH(HomeQuickActions._labelGap)),
+          Text(
+            action.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(12),
+              fontWeight: FontWeight.w400,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
