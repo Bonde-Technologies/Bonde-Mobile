@@ -56,14 +56,15 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(8),
-        vertical: context.dsH(8),
+        horizontal: context.dsW(6),
+        vertical: context.dsH(6),
       ),
       decoration: BoxDecoration(
         color: Brand.chatInputFill,
         borderRadius: BorderRadius.circular(context.dsR(32)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Material(
             color: Brand.chatActionFill,
@@ -72,12 +73,12 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
               customBorder: const CircleBorder(),
               onTap: widget.enabled ? widget.onAddPressed : null,
               child: SizedBox(
-                width: context.dsR(44),
-                height: context.dsR(44),
+                width: context.dsR(40),
+                height: context.dsR(40),
                 child: Icon(
                   Icons.add,
                   color: Colors.white,
-                  size: context.dsW(24),
+                  size: context.dsW(22),
                 ),
               ),
             ),
@@ -88,18 +89,21 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
               controller: _controller,
               focusNode: widget.focusNode,
               enabled: widget.enabled,
-              style: TextStyle(color: Colors.white, fontSize: context.dsSp(16)),
+              style: TextStyle(color: Colors.white, fontSize: context.dsSp(14)),
               cursorColor: Brand.primary,
               decoration: InputDecoration(
+                filled: false,
+                fillColor: Colors.transparent,
                 hintText: widget.hintText,
                 hintStyle: TextStyle(
                   color: Brand.chatHint,
-                  fontSize: context.dsSp(16),
+                  fontSize: context.dsSp(14),
                   fontWeight: FontWeight.w400,
                 ),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.symmetric(vertical: context.dsH(8)),
               ),
@@ -111,6 +115,7 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
             onPressed: widget.enabled ? widget.onMicPressed : null,
             splashRadius: context.dsR(20),
             padding: EdgeInsets.all(context.dsW(8)),
+            constraints: const BoxConstraints(),
             icon: ColorFiltered(
               colorFilter: const ColorFilter.mode(
                 Colors.white,
@@ -118,17 +123,18 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
               ),
               child: Image.asset(
                 'assets/icons/chat/mic.png',
-                width: context.dsR(24),
-                height: context.dsR(24),
+                width: context.dsR(20),
+                height: context.dsR(20),
               ),
             ),
           ),
-          SizedBox(width: context.dsW(4)),
+          SizedBox(width: context.dsW(6)),
           GestureDetector(
             onTap: canSend && widget.enabled ? _handleSend : null,
             child: Container(
-              width: context.dsR(44),
-              height: context.dsR(44),
+              width: context.dsR(40),
+              height: context.dsR(40),
+              alignment: Alignment.center,
               decoration: const BoxDecoration(
                 color: Brand.primary,
                 shape: BoxShape.circle,
@@ -140,8 +146,8 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
                 ),
                 child: Image.asset(
                   'assets/icons/chat/send.png',
-                  width: context.dsR(24),
-                  height: context.dsR(24),
+                  width: context.dsR(20),
+                  height: context.dsR(20),
                 ),
               ),
             ),

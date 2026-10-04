@@ -27,17 +27,14 @@ class HomeQuickActions extends StatelessWidget {
 
   final List<HomeQuickAction> actions;
 
-  static const double _tileSize = 40;
-  static const double _tileRadius = 10;
-  static const double _iconSize = 20;
-  static const double _labelGap = 6;
-  static const double _tilePadH = 2;
-  static const double _tilePadV = 4;
+  static const double _tileSize = 60;
+  static const double _tileRadius = 16;
+  static const double _iconSize = 24;
+  static const double _labelGap = 8;
+  static const double _tilePadH = 4;
 
   @override
   Widget build(BuildContext context) => Row(
-    // `Expanded` already hands each tile an equal share of the row, so
-    // `spaceBetween` had nothing left to distribute.
     children: <Widget>[
       for (final HomeQuickAction action in actions)
         Expanded(
@@ -72,57 +69,49 @@ class _ActionItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(tileRadius);
 
-    return GestureDetector(
-      onTap: action.onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Material(
-            color: Brand.surfaceContainer,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Material(
+          color: Brand.surfaceContainer,
+          borderRadius: borderRadius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: action.onTap,
             borderRadius: borderRadius,
-            child: InkWell(
-              onTap: action.onTap,
-              borderRadius: borderRadius,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: context.dsH(HomeQuickActions._tilePadV),
-                  horizontal: context.dsW(2),
-                ),
-                child: Center(
-                  child: SizedBox(
-                    width: tileSize * 0.7,
-                    height: tileSize * 0.7,
-                    child: ColorFiltered(
-                      colorFilter: const ColorFilter.mode(
-                        Brand.onSurface,
-                        BlendMode.srcIn,
-                      ),
-                      child: Image.asset(
-                        action.iconAsset,
-                        width: iconSize,
-                        height: iconSize,
-                      ),
-                    ),
+            child: SizedBox(
+              width: tileSize,
+              height: tileSize,
+              child: Center(
+                child: ColorFiltered(
+                  colorFilter: const ColorFilter.mode(
+                    Brand.onSurface,
+                    BlendMode.srcIn,
+                  ),
+                  child: Image.asset(
+                    action.iconAsset,
+                    width: iconSize,
+                    height: iconSize,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
             ),
           ),
-          SizedBox(height: context.dsH(HomeQuickActions._labelGap)),
-          Text(
-            action.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(12),
-              fontWeight: FontWeight.w400,
-            ),
+        ),
+        SizedBox(height: context.dsH(HomeQuickActions._labelGap)),
+        Text(
+          action.label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Brand.onSurfaceVariant,
+            fontSize: context.dsSp(12),
+            fontWeight: FontWeight.w400,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
