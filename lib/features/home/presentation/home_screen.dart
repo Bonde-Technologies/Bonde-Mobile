@@ -21,6 +21,7 @@ import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart
 import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
 import 'package:bonde/features/home/presentation/widgets/home_top_bar.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
+import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -159,6 +160,15 @@ class _HomeContentState extends State<_HomeContent> {
               HomeVerifyBanner(
                 isLoading: _isVerifying,
                 onAction: () => _resendVerification(profile.email),
+              ),
+            ],
+            if (profile != null && !profile.phoneVerified) ...<Widget>[
+              SizedBox(height: context.dsH(24)),
+              PhoneVerificationBanner(
+                isPhoneVerified: profile.phoneVerified,
+                onVerifyPressed: () => context.push(AppRoutes.phoneVerification),
+                onSkipPressed: () {},
+                onCancelPressed: () {},
               ),
             ],
             SizedBox(height: context.dsH(24)),
