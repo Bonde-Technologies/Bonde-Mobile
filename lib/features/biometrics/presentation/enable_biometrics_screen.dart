@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/config/app_globals.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
@@ -15,9 +14,14 @@ enum BiometricType { face, fingerprint }
 /// scan screen runs the OS enrollment prompt and registers the device before
 /// reaching the shell.
 ///
-/// Reached via the biometrics onboarding gate in the router when the session
-/// profile reports no enrolled biometric. "Not Right Now" defers enrollment to
-/// the next fresh login (in-memory skip, see [AppGlobals.biometricsSkipped]).
+/// Reached from the passcode setup screen, and only once per device: the caller
+/// checks `StorageKeys.biometricsPrompted` first and records it before routing
+/// here. "Not Right Now" is therefore final for this device — the flag is
+/// already set, so there is nothing left to write on the way out.
+///
+/// It is deliberately *not* a router gate. When it was one, the flag was
+/// in-memory and reset on logout, so the offer came back on every subsequent
+/// login regardless of the user's answer.
 class EnableBiometricsScreen extends StatefulWidget {
   const EnableBiometricsScreen({super.key});
 
@@ -43,7 +47,9 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
   }
 
   void _skip() {
-    AppGlobals.biometricsSkipped = true;
+    // No persistence needed here — the caller already marked this device as
+    // asked before routing. Writing it again would be redundant, and *not*
+    // writing it is what makes the skip final.
     context.go(AppRoutes.home);
   }
 

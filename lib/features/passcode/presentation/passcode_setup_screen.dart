@@ -7,7 +7,9 @@ import 'package:go_router/go_router.dart';
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/biometric_service.dart';
 import '../../../core/services/ui_feedback_service.dart';
+import '../../../core/storage/prefs_storage.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
@@ -23,8 +25,12 @@ import 'widgets/passcode_success_sheet.dart';
 enum PasscodeSetupStep { create, confirm }
 
 /// Post-login onboarding screen: collect a 4-digit passcode twice, then
-/// persist it to the backend. Reached via the passcode gate in the router once
-/// biometrics are done — the shell stays unreachable until a passcode exists.
+/// persist it to the backend. Reached via the passcode gate in the router — the
+/// shell stays unreachable until a passcode exists.
+///
+/// This screen is also where biometric enrollment is *offered*, once per device.
+/// The offer is a consequence of clearing this gate, not a redirect rule of its
+/// own: gating on it is what previously made it reappear on every cold start.
 class PasscodeSetupScreen extends StatefulWidget {
   const PasscodeSetupScreen({super.key});
 
@@ -118,26 +124,65 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
     }
   }
 
+  /// Where to go once the passcode exists.
+  ///
+  /// The biometric offer is gated on a persisted, per-device flag rather than on
+  /// session state, so "Not Right Now" genuinely means never again on this
+  /// device — including after a logout, which wipes secure storage but not prefs.
+  ///
+  /// The flag is written *before* navigating, not after. If it were written on
+  /// the way out of `/biometrics` then a crash or a kill between the two steps
+  /// would leave the offer unrecorded and it would return on the next launch.
+  Future<void> _continueAfterPasscode() async {
+    final prefs = getIt<PrefsStorage>();
+    if (await prefs.getBiometricsPrompted()) {
+      if (mounted) context.go(AppRoutes.home);
+      return;
+    }
+
+    await prefs.setBiometricsPrompted(true);
+    if (!mounted) return;
+
+    // A device with no biometrics (or none enrolled) must not be sent to a
+    // screen that can only tell them to give up. Record it as asked so the
+    // check is not repeated every launch.
+    final available = await getIt<BiometricService>().isBiometricAvailable();
+    if (!mounted) return;
+    context.go(available ? AppRoutes.biometrics : AppRoutes.home);
+  }
+
   Future<void> _submitPasscode(String passcode) async {
     setState(() => _submitting = true);
     try {
       await _repository.create(passcode);
       if (!mounted) return;
-      await context.read<SessionCubit>().refreshProfileNow();
+      // The server just told us the passcode exists, so record it directly
+      // rather than paying for another round trip to re-derive it. Without
+      // this the gate still reads "unknown" and the router would park on the
+      // loading screen the moment it resolves.
+      final session = context.read<SessionCubit>();
+      session.setPasscodeSet(true);
+      // Also releases the unlock gate: the user has just typed the passcode they
+      // would otherwise immediately be asked to enter again.
+      session.unlockPasscode();
+      await session.refreshProfileNow();
       if (!mounted) return;
-      // Celebrate, then land home — the sheet always resolves to the passcode
-      // gate having released, so any dismissal continues to the shell.
+      // Celebrate, then continue — the sheet always resolves to the passcode
+      // gate having released, so any dismissal continues onward.
       await PasscodeSuccessSheet.show(context);
       if (!mounted) return;
-      context.go(AppRoutes.home);
+      await _continueAfterPasscode();
     } on ApiFailure catch (failure) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      // 409 = already set (e.g. another device). Release the gate and land home.
+      // 409 = already set (e.g. another device). Release the gate and continue.
       if (failure.statusCode == 409) {
-        await context.read<SessionCubit>().refreshProfileNow();
+        final session = context.read<SessionCubit>();
+        session.setPasscodeSet(true);
+        session.unlockPasscode();
+        await session.refreshProfileNow();
         if (!mounted) return;
-        context.go(AppRoutes.home);
+        await _continueAfterPasscode();
         return;
       }
       getIt<UiFeedbackService>()

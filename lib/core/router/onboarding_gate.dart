@@ -40,33 +40,45 @@ extension OnboardingStepRoutes on OnboardingStep {
 }
 
 /// The first outstanding onboarding step, or `null` when the user may enter the
-/// shell.
+/// shell — **or when the data needed to decide has not arrived yet**.
 ///
-/// Steps are **independent and ordered**, not chained.
+/// Steps are **independent and ordered**, not chained: declining the phone step
+/// must not switch off anything after it.
 ///
-/// Biometrics used to sit between phone and passcode. It is not a gate any
-/// more: the passcode is the only local credential the flow collects, and a
-/// biometric enrollment prompt is something the user opts into from settings
-/// rather than being forced through on a cold start.
+/// Biometrics is deliberately not a step. It is a one-time prompt fired after a
+/// successful passcode setup, not a redirect rule — see `PasscodeSetupScreen`.
+/// Gating on it here is what previously made it reappear on every cold start.
+///
+/// [passcodeSet] and [user] are nullable because the boot hydrates in two
+/// stages. `null` means "not known yet", and claiming no step is the only safe
+/// reading: treating it as `false` would route a fully-onboarded user into
+/// `/passcode-setup` on every launch.
 OnboardingStep? resolveOnboardingStep({
-  required bool emailVerified,
-  required bool phoneVerified,
-  required bool passcodeSet,
+  required bool? passcodeSet,
+  required bool? emailVerified,
+  required bool? phoneVerified,
   bool phoneVerificationSkipped = false,
 }) {
-  if (!passcodeSet) return OnboardingStep.passcode;
+  if (passcodeSet == false) return OnboardingStep.passcode;
+  // Nothing below is trustworthy until the passcode question is answered.
+  if (passcodeSet != true) return null;
+  // The profile is still in flight. Claiming the email step here would route to
+  // `/verify-email` with no address to send a code to.
+  if (emailVerified == null || phoneVerified == null) return null;
+
   if (!emailVerified) return OnboardingStep.email;
   if (!phoneVerified && !phoneVerificationSkipped) return OnboardingStep.phone;
   return null;
 }
 
-/// [resolveOnboardingStep] for a hydrated session user.
-OnboardingStep? resolveOnboardingStepForUser(
-  AuthUserData user, {
+/// [resolveOnboardingStep] for the current shape of the session.
+OnboardingStep? resolveOnboardingStepForSession({
+  required bool? passcodeSet,
+  required AuthUserData? user,
   required bool phoneVerificationSkipped,
 }) => resolveOnboardingStep(
-  emailVerified: user.isEmailVerified,
-  phoneVerified: user.isPhoneVerified,
-  passcodeSet: user.isPasscodeSet,
+  passcodeSet: passcodeSet,
+  emailVerified: user?.isEmailVerified,
+  phoneVerified: user?.isPhoneVerified,
   phoneVerificationSkipped: phoneVerificationSkipped,
 );

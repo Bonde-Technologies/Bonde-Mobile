@@ -11,6 +11,7 @@ import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/auth/presentation/set_new_password_screen.dart';
+import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -125,7 +126,13 @@ class _Harness {
   _Harness() {
     tokenStorage = _InMemoryTokenStorage();
     apiClient = _RecordingApiClient(tokenStorage);
-    session = SessionCubit(tokenStorage: tokenStorage, apiClient: apiClient);
+    session = // A sign-in now settles the same two stages a cold start does, so the
+    // passcode answer has to be answerable.
+    session = SessionCubit(
+      tokenStorage: tokenStorage,
+      apiClient: apiClient,
+      passcodeRepository: PasscodeRepository(apiClient),
+    );
     bloc = AuthBloc(api: apiClient, session: session);
   }
 

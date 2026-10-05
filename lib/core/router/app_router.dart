@@ -53,27 +53,57 @@ GoRouter createRouter(SessionCubit sessionCubit) {
       final sessionState = sessionCubit.state;
       final location = state.matchedLocation;
 
+      // Passcode unlock gate — runs FIRST, before onboarding.
+      //
+      // The user asked for the passcode to be requested before verification, so
+      // this cannot sit below the step gate. It used to: the old gate was
+      // suppressed whenever a verification step was outstanding, which meant a
+      // restored half-onboarded user did email and phone verification first and
+      // only met the passcode afterwards — the exact inversion that was asked to
+      // be fixed.
+      //
+      // Only the session envelope is needed here, which is what makes this the
+      // cheap gate: `passcodeSet` lands in stage 1, so a restored user reaches
+      // `/enter-passcode` before the profile has even finished loading.
+      if (sessionState is SessionAuthenticated) {
+        final onEnterPasscode = location == AppRoutes.enterPasscode;
+        // `/passcode-setup` is the *other* half of this decision and must not be
+        // interrupted by the unlock prompt, or a user creating their passcode
+        // would be dragged to the unlock screen before ever having one.
+        final onPasscodeSetup = location == AppRoutes.passcodeSetup;
+        final needsUnlock = sessionState.passcodeSet == true &&
+            !sessionState.passcodeUnlocked &&
+            sessionState.isRestoredSession;
+
+        if (needsUnlock && !onEnterPasscode && !onPasscodeSetup) {
+          return AppRoutes.enterPasscode;
+        }
+      }
+
       // Onboarding gate — applies to every authentication (fresh login and
       // cold-start restore). The requirements are ordered and independent, so
       // this is a single resolver rather than a chain of guards: declining one
       // optional step must not switch off the ones after it.
+      //
+      // Returns `null` while either hydration field is still `null` — that is
+      // "not known yet", and claiming no step is the only safe reading. The auth
+      // gate below parks the user on the loading screen in that case.
       final step = switch (sessionState) {
-        SessionAuthenticated(:final user?) => resolveOnboardingStepForUser(
-          user,
+        SessionAuthenticated() => resolveOnboardingStepForSession(
+          passcodeSet: sessionState.passcodeSet,
+          user: sessionState.user,
           phoneVerificationSkipped: AppGlobals.phoneVerificationSkipped,
         ),
-        // `user == null` means the profile has not hydrated yet, so no gate can
-        // be evaluated. Claim no step here — the auth gate below parks an
-        // unhydrated session on the loading screen instead. Defaulting the
-        // flags to satisfied is what handed the shell to anyone whose
-        // `/profile` call was slow or failed.
-        SessionAuthenticated() => null,
         _ => null,
       };
 
       if (step != null &&
           !step.owns(location) &&
           location != AppRoutes.splash &&
+          // The passcode screens are not owed steps — they are how the user
+          // clears the first one. Gating them would loop.
+          location != AppRoutes.enterPasscode &&
+          location != AppRoutes.passcodeSetup &&
           // An authenticated user has no business on the sign-in screens. Left
           // ungated they would sit there instead of completing onboarding; the
           // auth gate below would only kick in once they moved.
@@ -102,8 +132,13 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // `/loading` is only ever a place to wait for a decision. Once the
           // decision is "no session" there is nothing left to wait for, and
           // `isGuestRoute` would happily leave the spinner up forever.
+          //
+          // Straight to login, not onboarding: reaching `/loading` means a
+          // session was expected, so this is a session that turned out to be
+          // dead rather than a first-time visitor. Replaying the carousel to
+          // someone whose account just failed to restore is the wrong send-off.
           if (location == AppRoutes.loading) {
-            return AppRoutes.onboarding;
+            return AppRoutes.login;
           }
           // `isGuestRoute` covers splash, onboarding and the sign-in flow.
           // Matching on `isAuthRoute` alone bounced `/onboarding` straight back
@@ -111,12 +146,31 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // never render.
           return AppRoutes.isGuestRoute(location) ? null : AppRoutes.login;
         case SessionAuthenticated():
-          // Tokens are live but the profile is unreadable after every retry.
-          // Stay put and let the user retry rather than guessing the gates.
-          if (sessionState.user == null) {
-            return location == AppRoutes.loading || location == AppRoutes.splash
-                ? null
-                : AppRoutes.loading;
+          // Stage 1 unanswered: nothing can be decided yet. Hold the loading
+          // screen, but never pull the user off a passcode screen to wait for
+          // it — the unlock gate above already has what it needs to place them,
+          // and `/enter-passcode` does not read the profile.
+          // Whichever stage is still outstanding, waiting is only acceptable
+          // somewhere the user can usefully be: the splash or the loading
+          // screen, or a passcode screen — which is where they are *going*, and
+          // which reads nothing from the session. Yanking someone off
+          // `/enter-passcode` mid-keystroke because a background profile read
+          // was slow would be indefensible, and the reverse was the original
+          // bug this whole staging exercise exists to fix.
+          if (sessionState.passcodeSet == null || sessionState.user == null) {
+            const waitInPlace = <String>{
+              AppRoutes.loading,
+              AppRoutes.splash,
+              AppRoutes.enterPasscode,
+              AppRoutes.passcodeSetup,
+              // The sign-in screens are where a fresh login waits out the same
+              // two stages. The user has just submitted credentials and is
+              // watching a button spinner; bouncing them to `/loading` would
+              // flash a second "please wait" for work they cannot see.
+              AppRoutes.login,
+              AppRoutes.register,
+            };
+            return waitInPlace.contains(location) ? null : AppRoutes.loading;
           }
           // An authenticated user has no business on login, register or the
           // password-reset flow — send them to the shell. `isAuthRoute` is
@@ -127,14 +181,6 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // above and trap the user in a redirect loop between the two.
           final ownsActiveStep = step != null && step.owns(location);
           final isEnterPasscode = location == AppRoutes.enterPasscode;
-          final needsPasscodeUnlock = sessionState.user?.isPasscodeSet == true &&
-              !sessionState.passcodeUnlocked &&
-              !isEnterPasscode &&
-              !ownsActiveStep &&
-              sessionState.isRestoredSession;
-          if (needsPasscodeUnlock) {
-            return AppRoutes.enterPasscode;
-          }
           if (location == AppRoutes.loading) {
             // Hydration finished, so the spinner is no longer waiting for
             // anything. Any owed onboarding step already returned above.

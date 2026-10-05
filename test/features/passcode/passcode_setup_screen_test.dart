@@ -1,9 +1,13 @@
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
 import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
+import 'package:bonde/core/storage/prefs_storage.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/theme/app_theme.dart';
@@ -17,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/fake_prefs_storage.dart';
 import '../../helpers/set_design_size.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -118,16 +123,43 @@ class _RecordingApiClient extends ApiClient {
   }
 }
 
+/// Records whether the device could enrol at all. The offer must not be sent
+/// to a device that cannot.
+class _StubBiometricService implements BiometricService {
+  /// Flipped directly by the tests that need a device that cannot enrol.
+  bool available = true;
+
+  @override
+  Future<bool> isBiometricAvailable() async => available;
+
+  @override
+  Future<bool> authenticate({required String reason}) async => true;
+
+  @override
+  Future<bool> isBiometricEnabled() async => false;
+
+  @override
+  Future<void> setBiometricEnabled(bool enabled) async {}
+}
+
 class _Harness {
   _Harness() {
     tokenStorage = _InMemoryTokenStorage();
     apiClient = _RecordingApiClient(tokenStorage);
-    session = SessionCubit(tokenStorage: tokenStorage, apiClient: apiClient);
+    session = SessionCubit(
+      tokenStorage: tokenStorage,
+      apiClient: apiClient,
+      passcodeRepository: PasscodeRepository(apiClient),
+    );
+    prefs = FakePrefsStorage();
+    biometrics = _StubBiometricService();
   }
 
   late _InMemoryTokenStorage tokenStorage;
   late _RecordingApiClient apiClient;
   late SessionCubit session;
+  late FakePrefsStorage prefs;
+  late _StubBiometricService biometrics;
 
   late final GoRouter router;
 
@@ -138,6 +170,11 @@ class _Harness {
         GoRoute(
           path: AppRoutes.passcodeSetup,
           builder: (_, _) => const PasscodeSetupScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.biometrics,
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: Text('Biometrics Offer'))),
         ),
         GoRoute(
           path: AppRoutes.home,
@@ -151,6 +188,7 @@ class _Harness {
 void main() {
   Future<_Harness> pumpScreen(WidgetTester tester) async {
     setDesignSize(tester);
+
     if (!getIt.isRegistered<UiFeedbackService>()) {
       getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
     }
@@ -159,10 +197,14 @@ void main() {
     getIt.registerLazySingleton<PasscodeRepository>(
       () => PasscodeRepository(harness.apiClient),
     );
+    getIt.registerLazySingleton<PrefsStorage>(() => harness.prefs);
+    getIt.registerLazySingleton<BiometricService>(() => harness.biometrics);
     harness.build();
     addTearDown(() {
       getIt.unregister<ApiClient>();
       getIt.unregister<PasscodeRepository>();
+      getIt.unregister<PrefsStorage>();
+      getIt.unregister<BiometricService>();
       harness.session.close();
     });
 
@@ -264,13 +306,14 @@ void main() {
     expect(find.text("You're All Set"), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
 
-    // Continue routes to the homepage.
+    // On a device that has never been offered biometrics, Continue leads to the
+    // offer rather than the shell — see the group below.
     await tester.tap(find.text('Continue'));
     await settleSheet(tester);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Biometrics Offer'), findsOneWidget);
   });
 
-  testWidgets('dismissing the success sheet via the close X also lands home', (
+  testWidgets('dismissing the success sheet via the close X continues the same way', (
     tester,
   ) async {
     await pumpScreen(tester);
@@ -282,7 +325,128 @@ void main() {
     expect(find.text("You're All Set"), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('passcode-sheet-close')));
     await settleSheet(tester);
+    expect(find.text('Biometrics Offer'), findsOneWidget);
+  });
+
+  testWidgets('a device already offered biometrics lands home', (
+    tester,
+  ) async {
+    final harness = await pumpScreen(tester);
+    harness.prefs.biometricsPrompted = true;
+
+    await fillDigits(tester, '1234'); // create
+    await fillDigits(tester, '1234'); // confirm (match)
+    await settleSheet(tester);
+    await tester.tap(find.text('Continue'));
+    await settleSheet(tester);
+
     expect(find.text('Home'), findsOneWidget);
+  });
+
+  // The offer is the whole reason this screen changed. It fires once per device,
+  // not once per session, so it lives in prefs rather than in the session or an
+  // in-memory flag that logout wipes.
+  group('the biometric offer', () {
+    testWidgets('is shown on the first passcode', (tester) async {
+      final harness = await pumpScreen(tester);
+
+      await fillDigits(tester, '1234');
+      await fillDigits(tester, '1234');
+      await settleSheet(tester);
+      await tester.tap(find.text('Continue'));
+      await settleSheet(tester);
+
+      expect(find.text('Biometrics Offer'), findsOneWidget);
+      expect(harness.prefs.biometricsPrompted, isTrue);
+    });
+
+    testWidgets('is recorded before navigating, so a crash cannot replay it', (
+      tester,
+    ) async {
+      final harness = await pumpScreen(tester);
+
+      await fillDigits(tester, '1234');
+      await fillDigits(tester, '1234');
+      await settleSheet(tester);
+      await tester.tap(find.text('Continue'));
+      await settleSheet(tester);
+
+      // Writing on the way *out* of the offer screen instead would leave this
+      // false if the process died between the two steps, and it would return
+      // on the next launch.
+      expect(harness.prefs.biometricsPrompted, isTrue);
+    });
+
+    testWidgets('is skipped on a later passcode for the same device', (
+      tester,
+    ) async {
+      final harness = await pumpScreen(tester);
+      harness.prefs.biometricsPrompted = true;
+
+      await fillDigits(tester, '1234');
+      await fillDigits(tester, '1234');
+      await settleSheet(tester);
+      await tester.tap(find.text('Continue'));
+      await settleSheet(tester);
+
+      expect(find.text('Biometrics Offer'), findsNothing);
+      expect(find.text('Home'), findsOneWidget);
+      // Already true, so nothing needed writing.
+      expect(harness.prefs.writes, isNot(contains('biometricsPrompted')));
+    });
+
+    testWidgets('is skipped on a device that cannot enrol', (tester) async {
+      final harness = await pumpScreen(tester);
+      harness.biometrics.available = false;
+
+      await fillDigits(tester, '1234');
+      await fillDigits(tester, '1234');
+      await settleSheet(tester);
+      await tester.tap(find.text('Continue'));
+      await settleSheet(tester);
+
+      // Sending a device with no biometrics to a screen that can only tell it
+      // to give up is worse than not offering at all.
+      expect(find.text('Biometrics Offer'), findsNothing);
+      expect(find.text('Home'), findsOneWidget);
+      expect(harness.prefs.biometricsPrompted, isTrue);
+    });
+  });
+
+  group('the passcode gate state', () {
+    testWidgets('is released on success without re-asking the server', (
+      tester,
+    ) async {
+      final harness = await pumpScreen(tester);
+
+      await fillDigits(tester, '1234');
+      await fillDigits(tester, '1234');
+      await settleSheet(tester);
+
+      final state = harness.session.state as SessionAuthenticated;
+      // Left unanswered, the router parks on the loading screen the moment it
+      // re-evaluates, and the user is asked to type a passcode they just typed.
+      expect(state.passcodeSet, isTrue);
+      // Same reason: they have just proved they know it.
+      expect(state.passcodeUnlocked, isTrue);
+    });
+
+    testWidgets('is released on the 409 already-set path', (tester) async {
+      final harness = await pumpScreen(tester);
+      harness.apiClient.nextError = const ApiFailure(
+        kind: FailureKind.business,
+        message: 'Passcode already set',
+        statusCode: 409,
+      );
+
+      await fillDigits(tester, '1234');
+      await fillDigits(tester, '1234');
+      await settleSheet(tester);
+
+      final state = harness.session.state as SessionAuthenticated;
+      expect(state.passcodeSet, isTrue);
+      expect(state.passcodeUnlocked, isTrue);
+    });
   });
 }
 

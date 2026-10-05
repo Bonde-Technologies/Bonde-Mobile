@@ -14,4 +14,16 @@ abstract final class StorageKeys {
 
   // Biometric hint (secure)
   static const biometricEnabled = 'biometric.enabled';
+
+  /// Whether this device has been *offered* biometric enrollment.
+  ///
+  /// Deliberately separate from [biometricEnabled], which records that the user
+  /// actually enrolled. Collapsing them would make declining look identical to
+  /// enrolling, and "Not Right Now" would permanently mark the device as
+  /// having a biometric the app cannot then use.
+  ///
+  /// Lives in PrefsStorage rather than TokenStorage on purpose: secure storage
+  /// is wiped by `clearAll()` on logout, which would re-ask and break the rule
+  /// that the prompt never returns for this device.
+  static const biometricsPrompted = 'prefs.biometrics_prompted';
 }

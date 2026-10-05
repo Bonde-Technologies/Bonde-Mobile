@@ -138,8 +138,7 @@ class _ControllableSessionCubit extends SessionCubit {
 SessionState _authenticated({
   bool emailVerified = true,
   bool phoneVerified = true,
-  bool biometricEnabled = true,
-  bool passcodeSet = true,
+  bool? passcodeSet = true,
   bool passcodeUnlocked = true,
   bool isRestoredSession = false,
 }) => SessionState.authenticated(
@@ -148,26 +147,44 @@ SessionState _authenticated({
     refreshToken: 'refresh',
     expiry: DateTime.now().add(const Duration(hours: 1)),
   ),
+  passcodeSet: passcodeSet,
   user: AuthUserData(
     id: 'u-1',
     email: 'amina@bonde.app',
     isEmailVerified: emailVerified,
     isPhoneVerified: phoneVerified,
-    isBiometricEnabled: biometricEnabled,
-    isPasscodeSet: passcodeSet,
   ),
   passcodeUnlocked: passcodeUnlocked,
   isRestoredSession: isRestoredSession,
 );
 
-/// A live session whose profile has not hydrated yet — the window between
-/// `_restoreSession` emitting and the `/profile` + `/passcode` reads landing.
-SessionState _authenticatedUnhydrated() => SessionState.authenticated(
+/// A live session still waiting on stage 1 — the window between the token read
+/// and `GET /passcode` landing. Nothing is knowable yet, not even whether a
+/// passcode exists.
+SessionState _authenticatedUnhydrated({bool? passcodeSet}) =>
+    SessionState.authenticated(
+      session: AuthSessionData(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      ),
+      passcodeSet: passcodeSet,
+    );
+
+/// Stage 2 outstanding: the passcode question is answered but the profile is
+/// not. This is the state a user sits in while typing their passcode, and the
+/// reason the router must tolerate a null `user` for longer than it did.
+SessionState _authenticatedProfilePending({
+  bool passcodeSet = true,
+  bool passcodeUnlocked = true,
+}) => SessionState.authenticated(
   session: AuthSessionData(
     accessToken: 'access',
     refreshToken: 'refresh',
     expiry: DateTime.now().add(const Duration(hours: 1)),
   ),
+  passcodeSet: passcodeSet,
+  passcodeUnlocked: passcodeUnlocked,
 );
 
 void main() {
@@ -183,10 +200,9 @@ void main() {
   });
 
   setUp(() {
-    // The redirect consults these skip flags; the onboarding-gate tests depend
-    // on them starting clear.
+    // The redirect consults this skip flag; the onboarding-gate tests depend on
+    // it starting clear.
     AppGlobals.phoneVerificationSkipped = false;
-    AppGlobals.biometricsSkipped = false;
   });
 
   /// Pumps the real router from [from] with the cubit pre-loaded to [state],
@@ -487,7 +503,7 @@ void main() {
       // user without biometrics enrolled is not sent to an enrollment screen.
       final location = await resolve(
         tester,
-        _authenticated(phoneVerified: true, biometricEnabled: false),
+        _authenticated(phoneVerified: true),
         AppRoutes.home,
       );
 
@@ -507,7 +523,6 @@ void main() {
           tester,
           _authenticated(
             phoneVerified: true,
-            biometricEnabled: true,
             passcodeSet: false,
           ),
           AppRoutes.home,
@@ -565,7 +580,6 @@ void main() {
       tester,
     ) async {
       AppGlobals.phoneVerificationSkipped = true;
-      AppGlobals.biometricsSkipped = true;
 
       final location = await resolveWithoutSettling(
         tester,
@@ -613,16 +627,27 @@ void main() {
 
     // The gates used to be chained with `&&` against the previous flag, so
     // declining one optional step switched off every gate after it.
-    testWidgets('skipping biometrics still forces the passcode', (tester) async {
-      AppGlobals.biometricsSkipped = true;
-
+    testWidgets('a device without biometrics is still sent for a passcode', (
+      tester,
+    ) async {
+      // Biometrics is not a gate at all any more. There is no skip flag to set:
+      // the offer is a one-time prompt from the passcode screen, recorded in
+      // prefs, and the session carries no biometric flag to suppress.
       final location = await resolve(
         tester,
-        _authenticated(biometricEnabled: false, passcodeSet: false),
+        _authenticated(passcodeSet: false),
         AppRoutes.home,
       );
 
       expect(location, AppRoutes.passcodeSetup);
+    });
+
+    testWidgets('a user with a passcode is not sent back to set one up', (
+      tester,
+    ) async {
+      final location = await resolve(tester, _authenticated(), AppRoutes.home);
+
+      expect(location, AppRoutes.home);
     });
 
     testWidgets('skipping phone verification lets a verified user through', (
@@ -632,7 +657,7 @@ void main() {
 
       final location = await resolve(
         tester,
-        _authenticated(phoneVerified: false, biometricEnabled: false),
+        _authenticated(phoneVerified: false),
         AppRoutes.home,
       );
 
@@ -643,13 +668,11 @@ void main() {
       tester,
     ) async {
       AppGlobals.phoneVerificationSkipped = true;
-      AppGlobals.biometricsSkipped = true;
 
       final location = await resolve(
         tester,
         _authenticated(
           phoneVerified: false,
-          biometricEnabled: false,
           passcodeSet: false,
         ),
         AppRoutes.home,
@@ -731,10 +754,59 @@ void main() {
     ) async {
       // `/loading` only exists to await a decision. Leaving the spinner up here
       // would strand the user on a screen that can never resolve.
+      //
+      // Login, not onboarding: reaching `/loading` means a session was
+      // *expected*, so a dead session is a returning user whose restore failed —
+      // not a first-time visitor who has never seen the carousel. Replaying the
+      // onboarding to someone whose account just failed to come back is the
+      // wrong send-off, and it also contradicted the CTA change that already
+      // sends carousel users to /login.
       final location = await resolveWithoutSettling(
         tester,
         const SessionState.loggedOut(),
         AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.login);
+    });
+
+    testWidgets('an expired session on the loading screen also lands on login', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        const SessionState.sessionExpired(),
+        AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.login);
+    });
+
+    testWidgets('a first-time visitor still sees the carousel from splash', (
+      tester,
+    ) async {
+      // The splash → onboarding hop must survive the change above. This is the
+      // no-session path that never touches `/loading`, so it must not be caught
+      // by the login fallback.
+      expect(AppRoutes.isGuestRoute(AppRoutes.splash), isTrue);
+      expect(AppRoutes.isGuestRoute(AppRoutes.onboarding), isTrue);
+
+      final location = await resolveWithoutSettling(
+        tester,
+        const SessionState.loggedOut(),
+        AppRoutes.splash,
+      );
+
+      expect(location, isNot(AppRoutes.login));
+    });
+
+    testWidgets('onboarding stays reachable for a logged-out visitor', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        const SessionState.loggedOut(),
+        AppRoutes.onboarding,
       );
 
       expect(location, AppRoutes.onboarding);
@@ -750,6 +822,109 @@ void main() {
       );
 
       expect(location, AppRoutes.home);
+    });
+
+    // The unlock gate is first so a restored user meets the passcode before
+    // anything else. That only works if the profile can still be in flight at
+    // that moment, because stage 1 answers "is there a passcode" before stage 2
+    // fetches the user at all.
+    testWidgets('a locked restore is sent to the passcode before the profile', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        SessionState.authenticated(
+          session: AuthSessionData(
+            accessToken: 'access',
+            refreshToken: 'refresh',
+            expiry: DateTime.now().add(const Duration(hours: 1)),
+          ),
+          passcodeSet: true,
+        ),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.enterPasscode);
+    });
+
+    testWidgets('a locked restore awaiting its passcode state holds the splash', (
+      tester,
+    ) async {
+      // Stage 1 not yet answered: nothing can be decided, so hold. Sending the
+      // user to /enter-passcode here would ask for a passcode we do not know
+      // they have.
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticatedUnhydrated(),
+        AppRoutes.splash,
+      );
+
+      expect(location, isNot(AppRoutes.enterPasscode));
+    });
+
+    testWidgets('a locked restore is not left waiting on the loading screen', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticated(passcodeUnlocked: false, isRestoredSession: true),
+        AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.enterPasscode);
+    });
+
+    // Stage 2 is background work. Yanking the user to a spinner because a
+    // profile read was slow — mid-keystroke, on a screen that reads nothing
+    // from the session — is the single worst outcome of this refactor.
+    testWidgets('a slow profile does not interrupt the passcode prompt', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticatedProfilePending(passcodeUnlocked: false),
+        AppRoutes.enterPasscode,
+      );
+
+      expect(location, AppRoutes.enterPasscode);
+    });
+
+    testWidgets('a slow profile does not interrupt passcode setup', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticatedProfilePending(passcodeSet: false),
+        AppRoutes.passcodeSetup,
+      );
+
+      expect(location, AppRoutes.passcodeSetup);
+    });
+
+    testWidgets('a slow profile still guards the shell', (tester) async {
+      // The tolerance is for the passcode screens only. The dashboard is still
+      // unreachable until the profile answers.
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticatedProfilePending(passcodeUnlocked: true),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.loading);
+    });
+
+    testWidgets('an unknown passcode state does not send the user to setup', (
+      tester,
+    ) async {
+      // Resolving `null` as `false` here would put every launching user into
+      // passcode setup on every launch.
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticatedUnhydrated(passcodeSet: null),
+        AppRoutes.home,
+      );
+
+      expect(location, isNot(AppRoutes.passcodeSetup));
     });
 
     testWidgets('a locked restore off the loading screen asks for the passcode', (

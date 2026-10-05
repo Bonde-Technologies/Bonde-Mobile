@@ -5,10 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Resolves with every requirement already satisfied. Individual tests override
 /// exactly the flag they are about so an unrelated change cannot mask it.
+///
+/// `passcodeSet` is nullable on purpose — see the pending-hydration group below.
 OnboardingStep? resolve({
   bool emailVerified = true,
   bool phoneVerified = true,
-  bool passcodeSet = true,
+  bool? passcodeSet = true,
   bool phoneVerificationSkipped = false,
 }) => resolveOnboardingStep(
   emailVerified: emailVerified,
@@ -98,17 +100,91 @@ void main() {
       // Enrollment is an opt-in from settings, so a device without a
       // registered biometric must still resolve a fully-onboarded user to the
       // shell rather than demanding an enrollment screen on a cold start.
+      // The offer is driven by the persisted per-device flag in
+      // PasscodeSetupScreen, not by anything in the session.
       const user = AuthUserData(
         id: 'u1',
         email: 'a@b.co',
         isEmailVerified: true,
         isPhoneVerified: true,
-        isBiometricEnabled: false,
-        isPasscodeSet: true,
       );
 
       expect(
-        resolveOnboardingStepForUser(user, phoneVerificationSkipped: false),
+        resolveOnboardingStepForSession(
+          passcodeSet: true,
+          user: user,
+          phoneVerificationSkipped: false,
+        ),
+        isNull,
+      );
+    });
+  });
+
+  // `null` is not `false`, and it is emphatically not `true` either. These
+  // windows open on every single cold start, between the token read and
+  // whichever network call is still in flight.
+  //
+  // The resolver must claim no step while a question is unanswered, because the
+  // router's parking behaviour is what holds the user: returning
+  // `OnboardingStep.passcode` would push every launching user into
+  // `/passcode-setup` for a passcode they already have, and returning `null`
+  // *after* defaulting the unknown to `true` is how an unhydrated user used to
+  // get waved straight into the shell.
+  group('pending hydration is not a satisfied requirement', () {
+    test('an unknown passcode state claims no step', () {
+      expect(resolve(passcodeSet: null), isNull);
+    });
+
+    test('an unknown passcode state does not fall through to email', () {
+      expect(resolve(passcodeSet: null, emailVerified: false), isNull);
+    });
+
+    test('an unknown passcode state is not repaired by skipping the phone', () {
+      expect(
+        resolve(passcodeSet: null, phoneVerificationSkipped: true),
+        isNull,
+      );
+    });
+
+    test('an unknown passcode state outranks a known unmet email step', () {
+      // Ordering must not leak: while the passcode question is open, nothing
+      // below it may be decided.
+      expect(
+        resolve(passcodeSet: null, emailVerified: false, phoneVerified: false),
+        isNull,
+      );
+    });
+
+    test('a known-unset passcode is still reported without a profile', () {
+      // The profile may still be loading, but this answer is already in hand.
+      expect(
+        resolveOnboardingStepForSession(
+          passcodeSet: false,
+          user: null,
+          phoneVerificationSkipped: false,
+        ),
+        OnboardingStep.passcode,
+      );
+    });
+
+    test('the session resolver waits when the passcode state is unknown', () {
+      expect(
+        resolveOnboardingStepForSession(
+          passcodeSet: null,
+          user: null,
+          phoneVerificationSkipped: false,
+        ),
+        isNull,
+      );
+    });
+
+    test('the session resolver waits when only the profile is missing', () {
+      expect(
+        resolveOnboardingStepForSession(
+          passcodeSet: true,
+          user: null,
+          phoneVerificationSkipped: false,
+        ),
         isNull,
       );
     });

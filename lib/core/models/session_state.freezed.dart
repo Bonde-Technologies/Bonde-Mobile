@@ -125,12 +125,12 @@ return sessionExpired(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function()?  loggedOut,TResult Function( AuthSessionData session,  AuthUserData? user,  bool passcodeUnlocked,  bool isRestoredSession)?  authenticated,TResult Function()?  sessionExpired,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function()?  loggedOut,TResult Function( AuthSessionData session,  bool? passcodeSet,  AuthUserData? user,  bool passcodeUnlocked,  bool isRestoredSession)?  authenticated,TResult Function()?  sessionExpired,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown();case SessionLoggedOut() when loggedOut != null:
 return loggedOut();case SessionAuthenticated() when authenticated != null:
-return authenticated(_that.session,_that.user,_that.passcodeUnlocked,_that.isRestoredSession);case SessionExpired() when sessionExpired != null:
+return authenticated(_that.session,_that.passcodeSet,_that.user,_that.passcodeUnlocked,_that.isRestoredSession);case SessionExpired() when sessionExpired != null:
 return sessionExpired();case _:
   return orElse();
 
@@ -149,12 +149,12 @@ return sessionExpired();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function()  loggedOut,required TResult Function( AuthSessionData session,  AuthUserData? user,  bool passcodeUnlocked,  bool isRestoredSession)  authenticated,required TResult Function()  sessionExpired,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function()  loggedOut,required TResult Function( AuthSessionData session,  bool? passcodeSet,  AuthUserData? user,  bool passcodeUnlocked,  bool isRestoredSession)  authenticated,required TResult Function()  sessionExpired,}) {final _that = this;
 switch (_that) {
 case SessionUnknown():
 return unknown();case SessionLoggedOut():
 return loggedOut();case SessionAuthenticated():
-return authenticated(_that.session,_that.user,_that.passcodeUnlocked,_that.isRestoredSession);case SessionExpired():
+return authenticated(_that.session,_that.passcodeSet,_that.user,_that.passcodeUnlocked,_that.isRestoredSession);case SessionExpired():
 return sessionExpired();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -169,12 +169,12 @@ return sessionExpired();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function()?  loggedOut,TResult? Function( AuthSessionData session,  AuthUserData? user,  bool passcodeUnlocked,  bool isRestoredSession)?  authenticated,TResult? Function()?  sessionExpired,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function()?  loggedOut,TResult? Function( AuthSessionData session,  bool? passcodeSet,  AuthUserData? user,  bool passcodeUnlocked,  bool isRestoredSession)?  authenticated,TResult? Function()?  sessionExpired,}) {final _that = this;
 switch (_that) {
 case SessionUnknown() when unknown != null:
 return unknown();case SessionLoggedOut() when loggedOut != null:
 return loggedOut();case SessionAuthenticated() when authenticated != null:
-return authenticated(_that.session,_that.user,_that.passcodeUnlocked,_that.isRestoredSession);case SessionExpired() when sessionExpired != null:
+return authenticated(_that.session,_that.passcodeSet,_that.user,_that.passcodeUnlocked,_that.isRestoredSession);case SessionExpired() when sessionExpired != null:
 return sessionExpired();case _:
   return null;
 
@@ -251,10 +251,11 @@ String toString() {
 
 
 class SessionAuthenticated implements SessionState {
-  const SessionAuthenticated({required this.session, this.user, this.passcodeUnlocked = false, this.isRestoredSession = true});
+  const SessionAuthenticated({required this.session, this.passcodeSet, this.user, this.passcodeUnlocked = false, this.isRestoredSession = true});
   
 
  final  AuthSessionData session;
+ final  bool? passcodeSet;
  final  AuthUserData? user;
 @JsonKey() final  bool passcodeUnlocked;
 @JsonKey() final  bool isRestoredSession;
@@ -269,16 +270,16 @@ $SessionAuthenticatedCopyWith<SessionAuthenticated> get copyWith => _$SessionAut
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAuthenticated&&(identical(other.session, session) || other.session == session)&&(identical(other.user, user) || other.user == user)&&(identical(other.passcodeUnlocked, passcodeUnlocked) || other.passcodeUnlocked == passcodeUnlocked)&&(identical(other.isRestoredSession, isRestoredSession) || other.isRestoredSession == isRestoredSession));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAuthenticated&&(identical(other.session, session) || other.session == session)&&(identical(other.passcodeSet, passcodeSet) || other.passcodeSet == passcodeSet)&&(identical(other.user, user) || other.user == user)&&(identical(other.passcodeUnlocked, passcodeUnlocked) || other.passcodeUnlocked == passcodeUnlocked)&&(identical(other.isRestoredSession, isRestoredSession) || other.isRestoredSession == isRestoredSession));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,session,user,passcodeUnlocked,isRestoredSession);
+int get hashCode => Object.hash(runtimeType,session,passcodeSet,user,passcodeUnlocked,isRestoredSession);
 
 @override
 String toString() {
-  return 'SessionState.authenticated(session: $session, user: $user, passcodeUnlocked: $passcodeUnlocked, isRestoredSession: $isRestoredSession)';
+  return 'SessionState.authenticated(session: $session, passcodeSet: $passcodeSet, user: $user, passcodeUnlocked: $passcodeUnlocked, isRestoredSession: $isRestoredSession)';
 }
 
 
@@ -289,7 +290,7 @@ abstract mixin class $SessionAuthenticatedCopyWith<$Res> implements $SessionStat
   factory $SessionAuthenticatedCopyWith(SessionAuthenticated value, $Res Function(SessionAuthenticated) _then) = _$SessionAuthenticatedCopyWithImpl;
 @useResult
 $Res call({
- AuthSessionData session, AuthUserData? user, bool passcodeUnlocked, bool isRestoredSession
+ AuthSessionData session, bool? passcodeSet, AuthUserData? user, bool passcodeUnlocked, bool isRestoredSession
 });
 
 
@@ -306,10 +307,11 @@ class _$SessionAuthenticatedCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? session = null,Object? user = freezed,Object? passcodeUnlocked = null,Object? isRestoredSession = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? session = null,Object? passcodeSet = freezed,Object? user = freezed,Object? passcodeUnlocked = null,Object? isRestoredSession = null,}) {
   return _then(SessionAuthenticated(
 session: null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
-as AuthSessionData,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as AuthSessionData,passcodeSet: freezed == passcodeSet ? _self.passcodeSet : passcodeSet // ignore: cast_nullable_to_non_nullable
+as bool?,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as AuthUserData?,passcodeUnlocked: null == passcodeUnlocked ? _self.passcodeUnlocked : passcodeUnlocked // ignore: cast_nullable_to_non_nullable
 as bool,isRestoredSession: null == isRestoredSession ? _self.isRestoredSession : isRestoredSession // ignore: cast_nullable_to_non_nullable
 as bool,

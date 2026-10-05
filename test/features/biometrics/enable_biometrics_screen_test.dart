@@ -5,6 +5,7 @@ import 'package:bonde/core/network/dio_provider.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
+import 'package:bonde/core/storage/prefs_storage.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/features/biometrics/presentation/enable_biometrics_screen.dart';
@@ -15,6 +16,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/fake_prefs_storage.dart';
 import '../../helpers/set_design_size.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -116,10 +118,12 @@ class _Harness {
   _Harness() {
     binding = getIt<BiometricService>() as _FakeBiometricService;
     apiClient = getIt<ApiClient>() as _RecordingApiClient;
+    prefs = getIt<PrefsStorage>() as FakePrefsStorage;
   }
 
   late final _FakeBiometricService binding;
   late final _RecordingApiClient apiClient;
+  late final FakePrefsStorage prefs;
 
   late final GoRouter router;
 
@@ -161,6 +165,7 @@ void main() {
     getIt.registerLazySingleton<ApiClient>(
       () => _RecordingApiClient(_InMemoryTokenStorage()),
     );
+    getIt.registerLazySingleton<PrefsStorage>(FakePrefsStorage.new);
     if (!getIt.isRegistered<UiFeedbackService>()) {
       getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
     }
@@ -170,7 +175,7 @@ void main() {
     addTearDown(() {
       getIt.unregister<BiometricService>();
       getIt.unregister<ApiClient>();
-      AppGlobals.biometricsSkipped = false;
+      getIt.unregister<PrefsStorage>();
     });
 
     await tester.pumpWidget(
@@ -249,16 +254,30 @@ void main() {
     expect(find.text('Face Scan'), findsOneWidget);
   });
 
-  testWidgets('Not Right Now defers enrollment and routes home', (
-    tester,
-  ) async {
+  testWidgets('Not Right Now routes home without enrolling', (tester) async {
     final harness = await pumpScreen(tester);
 
     await tester.tap(find.text('Not Right Now'));
     await tester.pumpAndSettle();
 
-    expect(AppGlobals.biometricsSkipped, isTrue);
     expect(harness.binding.authCalls, 0);
+    expect(harness.binding.enabled, isFalse);
     expect(find.text('Home'), findsOneWidget);
+  });
+
+  // The screen writes nothing on the way out, and that is the whole point.
+  //
+  // "Offered" is recorded by the passcode screen before it navigates here, in
+  // prefs. When the skip was an in-memory flag cleared on logout, declining
+  // meant nothing and the offer returned on the next login. Asserting the
+  // screen performs no persistence keeps that split honest: if someone later
+  // adds a write here it will not quietly become the source of truth again.
+  testWidgets('skipping writes no persistence of its own', (tester) async {
+    final harness = await pumpScreen(tester);
+
+    await tester.tap(find.text('Not Right Now'));
+    await tester.pumpAndSettle();
+
+    expect(harness.prefs.writes, isEmpty);
   });
 }

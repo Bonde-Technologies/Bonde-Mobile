@@ -21,6 +21,11 @@ abstract interface class PrefsStorage {
 
   Future<void> setLastLoggedInAt(DateTime value);
 
+  /// Whether this device has already been offered biometric enrollment.
+  Future<bool> getBiometricsPrompted();
+
+  Future<void> setBiometricsPrompted(bool value);
+
   Future<void> clearAll();
 }
 
@@ -79,6 +84,18 @@ class SharedPrefsStorage implements PrefsStorage {
       StorageKeys.lastLoggedInAt,
       value.millisecondsSinceEpoch,
     );
+  }
+
+  @override
+  Future<bool> getBiometricsPrompted() async {
+    final prefs = await _prefs;
+    return prefs.getBool(StorageKeys.biometricsPrompted) ?? false;
+  }
+
+  @override
+  Future<void> setBiometricsPrompted(bool value) async {
+    final prefs = await _prefs;
+    await prefs.setBool(StorageKeys.biometricsPrompted, value);
   }
 
   @override

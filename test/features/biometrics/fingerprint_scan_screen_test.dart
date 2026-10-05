@@ -169,7 +169,6 @@ void main() {
     addTearDown(() {
       getIt.unregister<BiometricService>();
       getIt.unregister<ApiClient>();
-      AppGlobals.biometricsSkipped = false;
     });
 
     await tester.pumpWidget(
