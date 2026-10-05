@@ -189,9 +189,11 @@ class SessionCubit extends Cubit<SessionState> {
   /// fully-onboarded user into `/passcode-setup`, where `POST /passcode` answers
   /// 409 and the flow dead-ends.
   ///
-  /// After [_maxHydrationAttempts] the cubit fails closed via
-  /// [SessionState.hydrationFailed] rather than emitting a user built from
-  /// defaults.
+  /// After [_maxHydrationAttempts] the session is treated as dead: the stored
+  /// tokens are cleared and the user is sent back through the guest flow. The
+  /// gates are derived from that profile, so guessing the flags would either
+  /// hand a real user the shell with no passcode or walk an onboarded user back
+  /// through setup — and a cold start would just retry the same dead tokens.
   Future<void> _fetchAndEmitUser({
     required String accessToken,
     AuthUserData? seed,
@@ -219,10 +221,10 @@ class SessionCubit extends Cubit<SessionState> {
       return;
     }
 
-    // Only downgrade a session that is still live — a logout or expiry that
+    // Only tear down a session that is still live — a logout or expiry that
     // landed mid-retry owns the state now.
     if (state is SessionAuthenticated) {
-      emit(const SessionState.loggedOut());
+      await _endSession(const SessionState.loggedOut());
     }
   }
 

@@ -301,7 +301,7 @@ void main() {
       await cubit.close();
     });
 
-    test('emits hydrationFailed once the retries are exhausted', () async {
+    test('signs the user out once the retries are exhausted', () async {
       when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
         DioException(requestOptions: RequestOptions(path: Endpoints.profile)),
       );
@@ -309,36 +309,36 @@ void main() {
       final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
       await Future<void>.delayed(const Duration(milliseconds: 1200));
 
-      // Regression guard: this used to swallow the error and never re-emit,
-      // leaving `user == null`. Every onboarding gate read `user?.flag ?? true`,
-      // so a single unreadable profile handed the user the shell.
-      expect(cubit.state, const SessionState.hydrationFailed());
+      // Two guards in one. The gates are derived from the profile, so guessing
+      // the flags would either drop the user into the shell with no passcode or
+      // push a fully-onboarded user back through setup — and an unreadable
+      // profile is a dead session, not a recoverable one.
+      expect(cubit.state, const SessionState.loggedOut());
       await cubit.close();
     });
 
-    test('a failed hydration keeps the stored tokens intact', () async {
+    test('a failed hydration clears the stored tokens', () async {
       when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
         DioException(requestOptions: RequestOptions(path: Endpoints.profile)),
       );
 
       final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
       await Future<void>.delayed(const Duration(milliseconds: 1200));
-      expect(cubit.state, const SessionState.hydrationFailed());
+      expect(cubit.state, const SessionState.loggedOut());
 
-      // Failing closed must not sign the user out — the retry screen depends on
-      // the tokens still being there.
-      expect(await storage.readAccessToken(), 'access');
+      // Dead session: the next cold start must not pick these up and try again.
+      expect(await storage.readAccessToken(), isNull);
       await cubit.close();
     });
 
-    test('retrying after a failure can still hydrate', () async {
+    test('signing in again after a failure hydrates normally', () async {
       when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
         DioException(requestOptions: RequestOptions(path: Endpoints.profile)),
       );
 
       final cubit = SessionCubit(tokenStorage: storage, apiClient: api);
       await Future<void>.delayed(const Duration(milliseconds: 1200));
-      expect(cubit.state, const SessionState.hydrationFailed());
+      expect(cubit.state, const SessionState.loggedOut());
 
       when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer(
         (_) async => Response<dynamic>(
@@ -352,13 +352,98 @@ void main() {
           },
         ),
       );
-      await cubit.restoreSession();
+      await cubit.onAuthSuccess(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
       await Future<void>.delayed(const Duration(milliseconds: 200));
 
       final state = cubit.state;
       expect(state, isA<SessionAuthenticated>());
       expect((state as SessionAuthenticated).user?.email, 'a@b.co');
       await cubit.close();
+    });
+
+    test('a restored session starts locked and a fresh login does not', () async {
+      when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer(
+        (_) async => Response<dynamic>(
+          statusCode: 200,
+          requestOptions: RequestOptions(path: Endpoints.profile),
+          data: <String, dynamic>{
+            'id': 'u1',
+            'email': 'a@b.co',
+            'emailVerified': true,
+            'phoneVerified': true,
+          },
+        ),
+      );
+
+      // Coming back to the app with tokens still on disk: the passcode is what
+      // confirms it is really the user, so the session starts locked.
+      final restored = SessionCubit(tokenStorage: storage, apiClient: api);
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+
+      final restoredState = restored.state as SessionAuthenticated;
+      expect(restoredState.isRestoredSession, isTrue);
+      expect(restoredState.passcodeUnlocked, isFalse);
+      await restored.close();
+
+      // Signing in just proved identity, so that flow must not ask again.
+      final login = SessionCubit(tokenStorage: storage, apiClient: api);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await login.onAuthSuccess(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+
+      final loginState = login.state as SessionAuthenticated;
+      expect(loginState.isRestoredSession, isFalse);
+      expect(loginState.passcodeUnlocked, isTrue);
+      await login.close();
+    });
+
+    test('unlockPasscode only touches a live authenticated session', () async {
+      when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer(
+        (_) async => Response<dynamic>(
+          statusCode: 200,
+          requestOptions: RequestOptions(path: Endpoints.profile),
+          data: <String, dynamic>{
+            'id': 'u1',
+            'email': 'a@b.co',
+            'emailVerified': true,
+            'phoneVerified': true,
+          },
+        ),
+      );
+
+      // A signed-out cubit has nothing to unlock, so this is a no-op rather
+      // than a way to conjure an authenticated state. Empty storage, because
+      // a cubit seeded with tokens would restore into an authenticated session.
+      final emptyStorage = _MemoryTokenStorage();
+      final loggedOut = SessionCubit(
+        tokenStorage: emptyStorage,
+        apiClient: api,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      loggedOut.unlockPasscode();
+      expect(loggedOut.state, const SessionState.loggedOut());
+      await loggedOut.close();
+
+      final live = SessionCubit(tokenStorage: storage, apiClient: api);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await live.onAuthSuccess(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+
+      live.unlockPasscode();
+      expect((live.state as SessionAuthenticated).passcodeUnlocked, isTrue);
+      await live.close();
     });
   });
 }

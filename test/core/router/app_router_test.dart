@@ -131,11 +131,17 @@ class _ControllableSessionCubit extends SessionCubit {
   void forceState(SessionState next) => emit(next);
 }
 
+/// A hydrated, already-unlocked session — i.e. the state after a fresh login or
+/// after the passcode unlock gate released the user. Passcode unlock only ever
+/// applies to a restored session, so the default here keeps these cases about
+/// the onboarding gates rather than the lock.
 SessionState _authenticated({
   bool emailVerified = true,
   bool phoneVerified = true,
   bool biometricEnabled = true,
   bool passcodeSet = true,
+  bool passcodeUnlocked = true,
+  bool isRestoredSession = false,
 }) => SessionState.authenticated(
   session: AuthSessionData(
     accessToken: 'access',
@@ -150,6 +156,8 @@ SessionState _authenticated({
     isBiometricEnabled: biometricEnabled,
     isPasscodeSet: passcodeSet,
   ),
+  passcodeUnlocked: passcodeUnlocked,
+  isRestoredSession: isRestoredSession,
 );
 
 /// A live session whose profile has not hydrated yet — the window between
@@ -363,24 +371,52 @@ void main() {
 
   group('session still restoring', () {
     testWidgets(
-      'any protected route holds on splash until the state is known',
+      'any protected route holds on the loading screen until the state is known',
       (tester) async {
         // The important property: a protected screen must not flash before we
-        // know whether there is a session.
+        // know whether there is a session. Splash plays its animation first and
+        // hands over to /loading once the restore is still outstanding.
         for (final from in [
           AppRoutes.home,
           AppRoutes.profile,
           AppRoutes.wallet,
         ]) {
-          final location = await resolve(
+          // `resolve` settles, which the loading screen's progress indicator
+          // never lets it do — it animates forever.
+          final location = await resolveWithoutSettling(
             tester,
             const SessionState.unknown(),
             from,
           );
-          expect(location, AppRoutes.splash, reason: 'deep link to $from');
+          expect(location, AppRoutes.loading, reason: 'deep link to $from');
         }
       },
     );
+
+    testWidgets('splash itself is left alone while restoring', (tester) async {
+      // Not settled: the splash animation hands over to /loading once it ends,
+      // and that spinner never settles either.
+      final location = await resolveWithoutSettling(
+        tester,
+        const SessionState.unknown(),
+        AppRoutes.splash,
+      );
+
+      expect(location, AppRoutes.splash);
+    });
+
+
+    testWidgets('the loading screen does not redirect itself away', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        const SessionState.unknown(),
+        AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.loading);
+    });
   });
 
   group('authenticated', () {
@@ -446,16 +482,16 @@ void main() {
       expect(location, AppRoutes.phoneVerification);
     });
 
-    testWidgets('a verified phone without biometrics goes to enrollment', (
-      tester,
-    ) async {
+    testWidgets('biometrics are no longer an onboarding gate', (tester) async {
+      // The passcode is the only local credential the flow collects now; a
+      // user without biometrics enrolled is not sent to an enrollment screen.
       final location = await resolve(
         tester,
         _authenticated(phoneVerified: true, biometricEnabled: false),
         AppRoutes.home,
       );
 
-      expect(location, AppRoutes.biometrics);
+      expect(location, AppRoutes.home);
     });
 
     testWidgets('a fully onboarded user reaches the shell', (tester) async {
@@ -545,20 +581,12 @@ void main() {
     ) async {
       // Each case makes exactly one requirement outstanding, so the screen under
       // test *is* the active step. An earlier step always outranks a later one:
-      // reaching /biometrics with an unverified phone is a dead end, so the
+      // reaching /phone-otp with an unverified email is a dead end, so the
       // redirect deliberately pulls the user back to the step they owe.
       final cases = <String, SessionState>{
-        AppRoutes.phoneVerification: _authenticated(
-          phoneVerified: false,
-          biometricEnabled: false,
-          passcodeSet: false,
-        ),
-        AppRoutes.biometrics: _authenticated(biometricEnabled: false),
         AppRoutes.passcodeSetup: _authenticated(passcodeSet: false),
-        AppRoutes.verifyEmail: _authenticated(
-          emailVerified: false,
-          phoneVerified: false,
-        ),
+        AppRoutes.verifyEmail: _authenticated(emailVerified: false),
+        AppRoutes.phoneVerification: _authenticated(phoneVerified: false),
       };
 
       for (final entry in cases.entries) {
@@ -576,11 +604,11 @@ void main() {
     ) async {
       final location = await resolve(
         tester,
-        _authenticated(phoneVerified: false, biometricEnabled: false),
-        AppRoutes.biometrics,
+        _authenticated(emailVerified: false, phoneVerified: false),
+        AppRoutes.phoneVerification,
       );
 
-      expect(location, AppRoutes.phoneVerification);
+      expect(location, startsWith(AppRoutes.verifyEmail));
     });
 
     // The gates used to be chained with `&&` against the previous flag, so
@@ -597,7 +625,7 @@ void main() {
       expect(location, AppRoutes.passcodeSetup);
     });
 
-    testWidgets('skipping phone verification still forces biometrics', (
+    testWidgets('skipping phone verification lets a verified user through', (
       tester,
     ) async {
       AppGlobals.phoneVerificationSkipped = true;
@@ -608,7 +636,7 @@ void main() {
         AppRoutes.home,
       );
 
-      expect(location, AppRoutes.biometrics);
+      expect(location, AppRoutes.home);
     });
 
     testWidgets('skipping both optional steps still forces the passcode', (
@@ -634,7 +662,8 @@ void main() {
   group('unhydrated session', () {
     // Every gate read `user?.flag ?? true`, so a session whose profile had not
     // loaded — or could not be loaded — was treated as fully onboarded and
-    // dropped straight into the shell.
+    // dropped straight into the shell. Hydration is a loading window now, so
+    // it parks on /loading rather than on an error screen.
     testWidgets('never grants the shell while the profile is unread', (
       tester,
     ) async {
@@ -643,41 +672,161 @@ void main() {
         AppRoutes.profile,
         AppRoutes.wallet,
       ]) {
-        final location = await resolve(
+        // Not settled: the loading spinner animates indefinitely.
+        final location = await resolveWithoutSettling(
           tester,
           _authenticatedUnhydrated(),
           from,
         );
         expect(
           location,
-          AppRoutes.sessionRecovery,
+          AppRoutes.loading,
           reason: 'granted access to $from before hydration',
         );
       }
     });
 
-    testWidgets('an exhausted hydration lands on the recovery screen', (
+    testWidgets('the loading screen shows no error while hydrating', (
       tester,
     ) async {
-      final location = await resolve(
+      final location = await resolveWithoutSettling(
         tester,
-        const SessionState.hydrationFailed(),
+        _authenticatedUnhydrated(),
         AppRoutes.home,
       );
 
-      expect(location, AppRoutes.sessionRecovery);
+      expect(location, AppRoutes.loading);
+      expect(find.textContaining("couldn't load your account"), findsNothing);
     });
+  });
 
-    testWidgets('the recovery screen does not redirect itself away', (
+  group('an unrecoverable session', () {
+    // A session whose profile never hydrates is treated as dead: the cubit
+    // clears storage and the user is sent back through the guest flow instead
+    // of being parked on a recovery screen with tokens nobody will vouch for.
+    testWidgets('falls back to login rather than a recovery screen', (
       tester,
     ) async {
       final location = await resolve(
         tester,
-        const SessionState.hydrationFailed(),
-        AppRoutes.sessionRecovery,
+        const SessionState.loggedOut(),
+        AppRoutes.home,
       );
 
-      expect(location, AppRoutes.sessionRecovery);
+      expect(location, AppRoutes.login);
+    });
+
+    testWidgets('a guest route is left alone', (tester) async {
+      final location = await resolve(
+        tester,
+        const SessionState.loggedOut(),
+        AppRoutes.onboarding,
+      );
+
+      expect(location, AppRoutes.onboarding);
+    });
+
+    testWidgets('loading is not a place to wait once there is no session', (
+      tester,
+    ) async {
+      // `/loading` only exists to await a decision. Leaving the spinner up here
+      // would strand the user on a screen that can never resolve.
+      final location = await resolveWithoutSettling(
+        tester,
+        const SessionState.loggedOut(),
+        AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.onboarding);
+    });
+
+    testWidgets('hydration completing releases the shell', (tester) async {
+      // The counterpart to the loading screen: once the profile is readable the
+      // user has to actually leave the spinner.
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticated(),
+        AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.home);
+    });
+
+    testWidgets('a locked restore off the loading screen asks for the passcode', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticated(passcodeUnlocked: false, isRestoredSession: true),
+        AppRoutes.loading,
+      );
+
+      expect(location, AppRoutes.enterPasscode);
+    });
+  });
+
+  group('the passcode unlock gate', () {
+    // Restoring a live session must not hand the user the dashboard outright:
+    // the passcode is what confirms it is really them.
+    testWidgets('a restored, locked session is sent to enter-passcode', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        _authenticated(
+          passcodeUnlocked: false,
+          isRestoredSession: true,
+        ),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.enterPasscode);
+    });
+
+    testWidgets('unlocking releases the shell', (tester) async {
+      final location = await resolve(
+        tester,
+        _authenticated(
+          passcodeUnlocked: true,
+          isRestoredSession: true,
+        ),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.home);
+    });
+
+    testWidgets('a fresh login never asks for the passcode again', (
+      tester,
+    ) async {
+      // Signing in just proved identity, so the unlock gate must not run.
+      final location = await resolve(
+        tester,
+        _authenticated(
+          passcodeUnlocked: false,
+          isRestoredSession: false,
+        ),
+        AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.home);
+    });
+
+    testWidgets('a restored session with no passcode set skips the unlock', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        _authenticated(
+          passcodeSet: false,
+          passcodeUnlocked: false,
+          isRestoredSession: true,
+        ),
+        AppRoutes.home,
+      );
+
+      // Onboarding is owed a passcode, not an unlock.
+      expect(location, AppRoutes.passcodeSetup);
     });
   });
 }

@@ -27,11 +27,13 @@ class HomeQuickActions extends StatelessWidget {
 
   final List<HomeQuickAction> actions;
 
-  static const double _tileSize = 60;
-  static const double _tileRadius = 16;
-  static const double _iconSize = 24;
-  static const double _labelGap = 8;
-  static const double _tilePadH = 4;
+  // Matched to the notification tile in `HomeTopBar` so the two read as one
+  // family of tappable icons rather than two different scales.
+  static const double _tileSize = 42;
+  static const double _tileRadius = 12;
+  static const double _iconSize = 20;
+  static const double _labelGap = 6;
+  static const double _tilePadH = 2;
 
   @override
   Widget build(BuildContext context) => Row(

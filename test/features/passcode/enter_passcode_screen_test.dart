@@ -259,6 +259,9 @@ void main() {
         expect(dotDecoration(tester, i).color, Colors.transparent);
       }
       expect(find.text('Enter Passcode'), findsOneWidget);
+      // Still the passcode that was just verified. Resetting before invoking
+      // the callback used to hand the transaction flow an empty string.
+      expect(harness.validated, '1234');
     },
   );
 

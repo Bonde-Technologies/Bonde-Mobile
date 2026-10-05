@@ -248,6 +248,39 @@ void main() {
     }
   });
 
+  testWidgets('the label sits outside the icon tile', (tester) async {
+    await pumpHome(tester);
+
+    final label = tester.getRect(find.text('Fund Wallet'));
+    final tile = tester.getRect(
+      find.ancestor(
+        of: find.byType(Image).first,
+        matching: find.byType(Material),
+      ).first,
+    );
+
+    // The tile is only ever the icon's background; a label rendered inside it
+    // was what produced the wide, ragged row.
+    expect(label.top, greaterThanOrEqualTo(tile.bottom));
+  });
+
+  testWidgets('tiles match the notification tile scale', (tester) async {
+    await pumpHome(tester);
+
+    final tile = tester.getRect(
+      find.ancestor(
+        of: find.byType(Image).first,
+        matching: find.byType(Material),
+      ).first,
+    );
+
+    // `HomeTopBar` sizes its notification tile at 42 with a 12 radius; a
+    // mismatch is what made the quick actions read as a different control.
+    expect(tile.size.width, closeTo(42, 0.5));
+    expect(tile.size.height, closeTo(42, 0.5));
+    expect(tile.width, tile.height, reason: 'tile should stay square');
+  });
+
   testWidgets('a quick action navigates to its placeholder route', (
     tester,
   ) async {

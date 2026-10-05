@@ -24,11 +24,8 @@ abstract final class AppRoutes {
 
   static const onboarding = '/onboarding';
 
-  /// Shown when a live session's profile could not be hydrated after retries.
-  ///
-  /// Deliberately not a guest route: reaching it means tokens exist, so falling
-  /// back to the sign-in flow would be wrong.
-  static const sessionRecovery = '/session-recovery';
+  /// Full-screen loading state while bootstrapping the session.
+  static const loading = '/loading';
 
   // Authenticated shell
   static const appShell = '/app';
@@ -68,7 +65,7 @@ abstract final class AppRoutes {
   /// the logged-out redirect falls through to `/login` for anything outside
   /// `authRoutes`, omitting it here made the carousel unreachable — splash went
   /// straight to login and the screen never rendered.
-  static const guestRoutes = <String>[splash, onboarding, ...authRoutes];
+  static const guestRoutes = <String>[splash, onboarding, loading, ...authRoutes];
 
   /// Whether a signed-out visitor is allowed to stay on [location].
   ///

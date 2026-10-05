@@ -118,8 +118,9 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     }
   }
 
-  /// Green confirmation flash (passcode or scan passed), then reset. No
-  /// navigation from here — the transaction flow wires `widget.onValidated`.
+  /// Green confirmation flash (passcode or scan passed), then either releases
+  /// the session and lands in the shell, or hands the passcode to the
+  /// transaction flow through [EnterPasscodeScreen.onValidated].
   void _handleValidateSuccess() {
     setState(() {
       _isSuccess = true;
@@ -128,17 +129,23 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     _statusTimer?.cancel();
     _statusTimer = Timer(const Duration(milliseconds: 600), () {
       if (!mounted) return;
+      // Read before the reset: the transaction flow needs the passcode it just
+      // verified, and resetting first handed it an empty string.
+      final passcode = _entered;
+      final onValidated = widget.onValidated;
       _resetForRetry();
-      if (widget.onValidated == null) {
-        try {
-          context.read<SessionCubit>().unlockPasscode();
-        } catch (_) {}
-        if (mounted) {
-          context.go(AppRoutes.home);
-        }
+
+      if (onValidated != null) {
+        onValidated(passcode);
         return;
       }
-      widget.onValidated?.call(_entered);
+
+      // No transaction attached, so this is the session unlock gate: unlocking
+      // is what a restored session is waiting on before the shell opens.
+      context.read<SessionCubit>().unlockPasscode();
+      if (mounted) {
+        context.go(AppRoutes.home);
+      }
     });
   }
 

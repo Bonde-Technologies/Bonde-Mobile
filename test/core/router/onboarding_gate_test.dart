@@ -1,3 +1,4 @@
+import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/router/onboarding_gate.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,17 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 OnboardingStep? resolve({
   bool emailVerified = true,
   bool phoneVerified = true,
-  bool biometricEnabled = true,
   bool passcodeSet = true,
   bool phoneVerificationSkipped = false,
-  bool biometricsSkipped = false,
 }) => resolveOnboardingStep(
   emailVerified: emailVerified,
   phoneVerified: phoneVerified,
-  biometricEnabled: biometricEnabled,
   passcodeSet: passcodeSet,
   phoneVerificationSkipped: phoneVerificationSkipped,
-  biometricsSkipped: biometricsSkipped,
 );
 
 void main() {
@@ -27,10 +24,9 @@ void main() {
     });
 
     test('reports each outstanding requirement in canonical order', () {
+      expect(resolve(passcodeSet: false), OnboardingStep.passcode);
       expect(resolve(emailVerified: false), OnboardingStep.email);
       expect(resolve(phoneVerified: false), OnboardingStep.phone);
-      expect(resolve(biometricEnabled: false), OnboardingStep.biometrics);
-      expect(resolve(passcodeSet: false), OnboardingStep.passcode);
     });
 
     test('email verification outranks every later step', () {
@@ -38,28 +34,20 @@ void main() {
         resolve(
           emailVerified: false,
           phoneVerified: false,
-          biometricEnabled: false,
-          passcodeSet: false,
+          passcodeSet: true,
         ),
         OnboardingStep.email,
       );
     });
 
-    test('phone verification outranks biometrics and passcode', () {
+    test('phone verification comes after earlier steps', () {
       expect(
         resolve(
           phoneVerified: false,
-          biometricEnabled: false,
-          passcodeSet: false,
+          passcodeSet: true,
+          emailVerified: true,
         ),
         OnboardingStep.phone,
-      );
-    });
-
-    test('biometrics outrank the passcode', () {
-      expect(
-        resolve(biometricEnabled: false, passcodeSet: false),
-        OnboardingStep.biometrics,
       );
     });
   });
@@ -68,52 +56,30 @@ void main() {
   // flag. Declining one optional step therefore switched off every gate after
   // it, which is what let a user reach the dashboard with no passcode at all.
   group('skipping a step does not disable the ones after it', () {
-    test('skipping biometrics still forces the passcode', () {
-      expect(
-        resolve(
-          biometricEnabled: false,
-          passcodeSet: false,
-          biometricsSkipped: true,
-        ),
-        OnboardingStep.passcode,
-      );
+    test('a user with no passcode is sent to setup, not past it', () {
+      expect(resolve(passcodeSet: false), OnboardingStep.passcode);
     });
 
-    test('skipping phone verification still forces biometrics', () {
+    test('skipping phone verification skips the phone step', () {
       expect(
         resolve(
           phoneVerified: false,
-          biometricEnabled: false,
-          passcodeSet: false,
+          passcodeSet: true,
+          emailVerified: true,
           phoneVerificationSkipped: true,
         ),
-        OnboardingStep.biometrics,
+        isNull,
       );
     });
 
-    test('skipping both optional steps still forces the passcode', () {
+    test('skipping the phone step still forces earlier requirements', () {
       expect(
         resolve(
           phoneVerified: false,
-          biometricEnabled: false,
           passcodeSet: false,
           phoneVerificationSkipped: true,
-          biometricsSkipped: true,
         ),
         OnboardingStep.passcode,
-      );
-    });
-
-    test('a skip only ever suppresses its own step', () {
-      // Phone skipped, everything else already done.
-      expect(
-        resolve(phoneVerified: false, phoneVerificationSkipped: true),
-        isNull,
-      );
-      // Biometrics skipped, everything else already done.
-      expect(
-        resolve(biometricEnabled: false, biometricsSkipped: true),
-        isNull,
       );
     });
 
@@ -123,9 +89,27 @@ void main() {
           emailVerified: false,
           phoneVerified: false,
           phoneVerificationSkipped: true,
-          biometricsSkipped: true,
         ),
         OnboardingStep.email,
+      );
+    });
+
+    test('biometrics are no longer a gate at all', () {
+      // Enrollment is an opt-in from settings, so a device without a
+      // registered biometric must still resolve a fully-onboarded user to the
+      // shell rather than demanding an enrollment screen on a cold start.
+      const user = AuthUserData(
+        id: 'u1',
+        email: 'a@b.co',
+        isEmailVerified: true,
+        isPhoneVerified: true,
+        isBiometricEnabled: false,
+        isPasscodeSet: true,
+      );
+
+      expect(
+        resolveOnboardingStepForUser(user, phoneVerificationSkipped: false),
+        isNull,
       );
     });
   });
@@ -135,21 +119,13 @@ void main() {
       expect(OnboardingStep.email.owns(AppRoutes.verifyEmail), isTrue);
       expect(OnboardingStep.phone.owns(AppRoutes.phoneVerification), isTrue);
       expect(OnboardingStep.phone.owns(AppRoutes.phoneOtp), isTrue);
-      expect(OnboardingStep.biometrics.owns(AppRoutes.biometrics), isTrue);
-      expect(
-        OnboardingStep.biometrics.owns(AppRoutes.faceRecognition),
-        isTrue,
-      );
-      expect(
-        OnboardingStep.biometrics.owns(AppRoutes.fingerprintScan),
-        isTrue,
-      );
+
       expect(OnboardingStep.passcode.owns(AppRoutes.passcodeSetup), isTrue);
     });
 
     test('a step does not claim another step\'s screens', () {
       expect(OnboardingStep.email.owns(AppRoutes.phoneOtp), isFalse);
-      expect(OnboardingStep.phone.owns(AppRoutes.biometrics), isFalse);
+
       expect(OnboardingStep.passcode.owns(AppRoutes.home), isFalse);
     });
 
@@ -182,7 +158,6 @@ void main() {
 
     test('the remaining steps are parameterless', () {
       expect(OnboardingStep.phone.location(), AppRoutes.phoneVerification);
-      expect(OnboardingStep.biometrics.location(), AppRoutes.biometrics);
       expect(OnboardingStep.passcode.location(), AppRoutes.passcodeSetup);
     });
   });

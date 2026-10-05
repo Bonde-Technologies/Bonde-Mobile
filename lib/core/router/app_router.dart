@@ -10,13 +10,13 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/phone_otp_screen.dart';
 import '../../features/auth/presentation/phone_verification_screen.dart';
 import '../../features/auth/presentation/session_cubit.dart';
-import '../../features/auth/presentation/session_recovery_screen.dart';
 import '../../features/auth/presentation/set_new_password_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
+import '../../features/common/presentation/loading_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
@@ -61,11 +61,10 @@ GoRouter createRouter(SessionCubit sessionCubit) {
         SessionAuthenticated(:final user?) => resolveOnboardingStepForUser(
           user,
           phoneVerificationSkipped: AppGlobals.phoneVerificationSkipped,
-          biometricsSkipped: AppGlobals.biometricsSkipped,
         ),
         // `user == null` means the profile has not hydrated yet, so no gate can
-        // be evaluated. Claim no step here — the auth gate below routes an
-        // unhydrated session to the recovery screen instead. Defaulting the
+        // be evaluated. Claim no step here — the auth gate below parks an
+        // unhydrated session on the loading screen instead. Defaulting the
         // flags to satisfied is what handed the shell to anyone whose
         // `/profile` call was slow or failed.
         SessionAuthenticated() => null,
@@ -95,9 +94,17 @@ GoRouter createRouter(SessionCubit sessionCubit) {
         case SessionUnknown():
           // Restoring from storage is still in flight; hold on splash so no
           // protected screen flashes before we know who the user is.
-          return location == AppRoutes.splash ? null : AppRoutes.splash;
+          return location == AppRoutes.splash || location == AppRoutes.loading
+              ? null
+              : AppRoutes.loading;
         case SessionLoggedOut():
         case SessionExpired():
+          // `/loading` is only ever a place to wait for a decision. Once the
+          // decision is "no session" there is nothing left to wait for, and
+          // `isGuestRoute` would happily leave the spinner up forever.
+          if (location == AppRoutes.loading) {
+            return AppRoutes.onboarding;
+          }
           // `isGuestRoute` covers splash, onboarding and the sign-in flow.
           // Matching on `isAuthRoute` alone bounced `/onboarding` straight back
           // to `/login`, so the carousel the splash sequence routes into could
@@ -107,7 +114,9 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // Tokens are live but the profile is unreadable after every retry.
           // Stay put and let the user retry rather than guessing the gates.
           if (sessionState.user == null) {
-            return location == AppRoutes.splash ? null : AppRoutes.splash;
+            return location == AppRoutes.loading || location == AppRoutes.splash
+                ? null
+                : AppRoutes.loading;
           }
           // An authenticated user has no business on login, register or the
           // password-reset flow — send them to the shell. `isAuthRoute` is
@@ -126,16 +135,17 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           if (needsPasscodeUnlock) {
             return AppRoutes.enterPasscode;
           }
+          if (location == AppRoutes.loading) {
+            // Hydration finished, so the spinner is no longer waiting for
+            // anything. Any owed onboarding step already returned above.
+            return AppRoutes.home;
+          }
           if (location == AppRoutes.splash ||
               location == AppRoutes.onboarding ||
               (isAuthRoute && !ownsActiveStep && !isEnterPasscode)) {
             return AppRoutes.home;
           }
           return null;
-        case SessionHydrationFailed():
-          // Hydration could not recover the profile; treat as logged out per
-          // updated requirements.
-          return AppRoutes.isGuestRoute(location) ? null : AppRoutes.login;
       }
     },
     errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),
@@ -206,8 +216,8 @@ final List<RouteBase> _routes = [
     builder: (_, _) => const OnboardingScreen(),
   ),
   GoRoute(
-    path: AppRoutes.sessionRecovery,
-    builder: (_, _) => const SessionRecoveryScreen(),
+    path: AppRoutes.loading,
+    builder: (_, _) => const LoadingScreen(),
   ),
   StatefulShellRoute.indexedStack(
     builder: (_, _, navigationShell) =>

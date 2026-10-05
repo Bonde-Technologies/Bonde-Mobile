@@ -22,17 +22,6 @@ sealed class SessionState with _$SessionState {
 
   /// Session was invalidated (401, refresh failure).
   const factory SessionState.sessionExpired() = SessionExpired;
-
-  /// Tokens are still valid, but the profile fetch exhausted its retries.
-  ///
-  /// The onboarding gates are derived from that profile, so this state fails
-  /// **closed**. Previously `_fetchAndEmitUser` swallowed the error and never
-  /// re-emitted, leaving `user == null` — and every gate read `user?.flag ?? true`,
-  /// so a single failed `/profile` or `/passcode` request on a cold start let
-  /// the user bypass email, phone, biometrics and passcode entirely and land in
-  /// the shell. Retrying here rather than guessing the flags keeps an
-  /// already-onboarded user from being pushed back through setup.
-  const factory SessionState.hydrationFailed() = SessionHydrationFailed;
 }
 
 /// Minimal data subset of [AuthSession] held in-memory by the cubit.

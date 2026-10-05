@@ -40,7 +40,7 @@ void main() {
     expect(find.text('Already have an account? '), findsOneWidget);
   });
 
-  testWidgets('Skip jumps straight to the sign up route', (tester) async {
+  testWidgets('Skip jumps straight to the login route', (tester) async {
     setDesignSize(tester);
     mockImageAssets(tester);
     final router = GoRouter(
@@ -48,7 +48,7 @@ void main() {
       routes: [
         GoRoute(path: '/', builder: (_, _) => const OnboardingScreen()),
         GoRoute(
-          path: AppRoutes.register,
+          path: AppRoutes.login,
           builder: (_, _) => const Placeholder(),
         ),
       ],
@@ -59,9 +59,8 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    expect(
-      router.routerDelegate.currentConfiguration.uri.path,
-      AppRoutes.register,
+    expect(router.routerDelegate.currentConfiguration.uri.path,
+      AppRoutes.login,
     );
   });
 }

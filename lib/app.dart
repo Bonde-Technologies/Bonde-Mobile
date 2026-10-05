@@ -85,10 +85,6 @@ class _BondeAppState extends State<BondeApp> {
         switch (state) {
           case SessionAuthenticated():
             unawaited(sync.start());
-          case SessionHydrationFailed():
-            // Tokens are live but the profile is unreadable, so there is no
-            // principal to open a push socket with.
-            unawaited(sync.stop());
           case SessionLoggedOut():
           case SessionExpired():
             unawaited(sync.stop());
