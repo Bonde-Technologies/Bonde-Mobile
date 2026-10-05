@@ -146,7 +146,7 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/icons/app_icon.png"
+  image_path: "assets/icons/favicon.png"
 
 # Native splash screen generation (`dart run flutter_native_splash:create`)
 flutter_native_splash:
