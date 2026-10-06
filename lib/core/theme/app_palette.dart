@@ -191,6 +191,10 @@ abstract final class Brand {
   /// Subtle red border for destructive buttons.
   static const Color rejectBorder = Color(0x66BC1111);
 
+  // --- In-app notification banner tokens --------------------------------------
+  /// Translucent card fill of the system-style notification banner.
+  static const Color bannerSurface = Color(0xDE212328);
+
   // --- Filter / selection tokens ---------------------------------------------
   /// Fill for unselected filter pills.
   static const Color pillInactive = Color(0xFF232225);

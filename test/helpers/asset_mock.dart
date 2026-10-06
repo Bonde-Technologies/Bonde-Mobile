@@ -19,6 +19,7 @@ const List<int> transparentPng = <int>[
 /// PNG assets resolved by the default [mockImageAssets] manifest.
 const List<String> defaultImageAssets = <String>[
   'assets/icons/app_icon.png',
+  'assets/icons/favicon.png',
   'assets/icons/navbar/home.png',
   'assets/icons/navbar/wallet.png',
   'assets/icons/navbar/card.png',
