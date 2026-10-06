@@ -88,20 +88,28 @@ void main() {
     repo = _MockRepo();
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
-    when(() => repo.list(
-      page: any(named: 'page'),
-      pageSize: any(named: 'pageSize'),
-      filter: any(named: 'filter'),
-      q: any(named: 'q'),
-    )).thenAnswer((_) async => _pageOf(<NotificationItem>[]));
+    when(
+      () => repo.list(
+        page: any(named: 'page'),
+        pageSize: any(named: 'pageSize'),
+        filter: any(named: 'filter'),
+        q: any(named: 'q'),
+      ),
+    ).thenAnswer((_) async => _pageOf(<NotificationItem>[]));
     when(() => repo.markRead(any())).thenAnswer((invocation) async {
       final id = invocation.positionalArguments.first as String;
-      return _item(id: id, title: 'Notification $id', status: NotificationStatus.read);
+      return _item(
+        id: id,
+        title: 'Notification $id',
+        status: NotificationStatus.read,
+      );
     });
-    when(() => repo.decideApproval(
-      approvalId: any(named: 'approvalId'),
-      approve: any(named: 'approve'),
-    )).thenAnswer((_) async {});
+    when(
+      () => repo.decideApproval(
+        approvalId: any(named: 'approvalId'),
+        approve: any(named: 'approve'),
+      ),
+    ).thenAnswer((_) async {});
 
     getIt.registerSingleton<NotificationsRepository>(repo);
     getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
@@ -127,14 +135,15 @@ void main() {
   }
 
   testWidgets('renders the notification cards from the feed', (tester) async {
-    when(() => repo.list(
-      page: 1,
-      pageSize: 20,
-      filter: null,
-      q: null,
-    )).thenAnswer(
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer(
       (_) async => _pageOf(<NotificationItem>[
-        _item(id: 'n1', title: 'Deposit received', content: '₦10,000.00 credited'),
+        _item(
+          id: 'n1',
+          title: 'Deposit received',
+          content: '₦10,000.00 credited',
+        ),
         _item(id: 'n2', title: 'Card funded', status: NotificationStatus.read),
       ]),
     );
@@ -149,42 +158,46 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the unread tab refetches with status:UNREAD and hides read items', (
-    tester,
-  ) async {
-    when(() => repo.list(
-      page: 1,
-      pageSize: 20,
-      filter: null,
-      q: null,
-    )).thenAnswer(
-      (_) async => _pageOf(<NotificationItem>[
-        _item(id: 'n1', title: 'Unread note'),
-        _item(id: 'n2', title: 'Read note', status: NotificationStatus.read),
-      ]),
-    );
-    when(() => repo.list(
-      page: 1,
-      pageSize: 20,
-      filter: 'status:UNREAD',
-      q: null,
-    )).thenAnswer((_) async => _pageOf(<NotificationItem>[_item(id: 'n1', title: 'Unread note')]));
+  testWidgets(
+    'the unread tab refetches with status:UNREAD and hides read items',
+    (tester) async {
+      when(
+        () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+      ).thenAnswer(
+        (_) async => _pageOf(<NotificationItem>[
+          _item(id: 'n1', title: 'Unread note'),
+          _item(id: 'n2', title: 'Read note', status: NotificationStatus.read),
+        ]),
+      );
+      when(
+        () =>
+            repo.list(page: 1, pageSize: 20, filter: 'status:UNREAD', q: null),
+      ).thenAnswer(
+        (_) async =>
+            _pageOf(<NotificationItem>[_item(id: 'n1', title: 'Unread note')]),
+      );
 
-    await pumpScreen(tester);
-    expect(find.text('Read note'), findsOneWidget);
+      await pumpScreen(tester);
+      expect(find.text('Read note'), findsOneWidget);
 
-    await tester.tap(find.text('Unread'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('Unread'));
+      await tester.pumpAndSettle();
 
-    verify(() => repo.list(page: 1, pageSize: 20, filter: 'status:UNREAD', q: null))
-        .called(1);
-    expect(find.text('Unread note'), findsOneWidget);
-    expect(find.text('Read note'), findsNothing);
-  });
+      verify(
+        () =>
+            repo.list(page: 1, pageSize: 20, filter: 'status:UNREAD', q: null),
+      ).called(1);
+      expect(find.text('Unread note'), findsOneWidget);
+      expect(find.text('Read note'), findsNothing);
+    },
+  );
 
   testWidgets('tapping a card marks it read', (tester) async {
-    when(() => repo.list(page: 1, pageSize: 20, filter: null, q: null)).thenAnswer(
-      (_) async => _pageOf(<NotificationItem>[_item(id: 'n1', title: 'Unread note')]),
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer(
+      (_) async =>
+          _pageOf(<NotificationItem>[_item(id: 'n1', title: 'Unread note')]),
     );
 
     await pumpScreen(tester);
@@ -195,7 +208,9 @@ void main() {
   });
 
   testWidgets('shows the unread badge count in the tab', (tester) async {
-    when(() => repo.list(page: 1, pageSize: 20, filter: null, q: null)).thenAnswer(
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer(
       (_) async => _pageOf(<NotificationItem>[
         _item(id: 'n1', title: 'One'),
         _item(id: 'n2', title: 'Two'),
@@ -211,39 +226,47 @@ void main() {
   testWidgets('approving an approval decision calls the approvals API', (
     tester,
   ) async {
-    when(() => repo.list(page: 1, pageSize: 20, filter: null, q: null)).thenAnswer(
-      (_) async => _pageOf(<NotificationItem>[_pendingApproval]),
-    );
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer((_) async => _pageOf(<NotificationItem>[_pendingApproval]));
 
     await pumpScreen(tester);
     await tester.tap(find.text('Approve'));
     await tester.pumpAndSettle();
 
-    verify(() => repo.decideApproval(approvalId: 'approval_1', approve: true))
-        .called(1);
+    verify(
+      () => repo.decideApproval(approvalId: 'approval_1', approve: true),
+    ).called(1);
   });
 
   testWidgets('declining an approval decision calls the approvals API', (
     tester,
   ) async {
-    when(() => repo.list(page: 1, pageSize: 20, filter: null, q: null)).thenAnswer(
-      (_) async => _pageOf(<NotificationItem>[_pendingApproval]),
-    );
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer((_) async => _pageOf(<NotificationItem>[_pendingApproval]));
 
     await pumpScreen(tester);
     await tester.tap(find.text('Decline'));
     await tester.pumpAndSettle();
 
-    verify(() => repo.decideApproval(approvalId: 'approval_1', approve: false))
-        .called(1);
+    verify(
+      () => repo.decideApproval(approvalId: 'approval_1', approve: false),
+    ).called(1);
   });
 
   testWidgets('informational notifications render no action buttons', (
     tester,
   ) async {
-    when(() => repo.list(page: 1, pageSize: 20, filter: null, q: null)).thenAnswer(
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer(
       (_) async => _pageOf(<NotificationItem>[
-        _item(id: 'n1', title: 'Deposit received', type: NotificationType.transaction),
+        _item(
+          id: 'n1',
+          title: 'Deposit received',
+          type: NotificationType.transaction,
+        ),
       ]),
     );
 
@@ -255,7 +278,9 @@ void main() {
   });
 
   testWidgets('uses the notification icon matching the item', (tester) async {
-    when(() => repo.list(page: 1, pageSize: 20, filter: null, q: null)).thenAnswer(
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer(
       (_) async => _pageOf(<NotificationItem>[
         _item(id: 'n1', title: 'Card funded', type: NotificationType.card),
       ]),
@@ -269,7 +294,10 @@ void main() {
         matching: find.byType(Image),
       ),
     );
-    expect((image.image as AssetImage).assetName, 'assets/icons/notification/security.png');
+    expect(
+      (image.image as AssetImage).assetName,
+      'assets/icons/notification/security.png',
+    );
   });
 
   testWidgets('shows the empty state for an empty feed', (tester) async {
@@ -280,12 +308,9 @@ void main() {
 
   testWidgets('shows a skeleton while the feed is loading', (tester) async {
     final completer = Completer<PaginatedResponse<NotificationItem>>();
-    when(() => repo.list(
-      page: 1,
-      pageSize: 20,
-      filter: null,
-      q: null,
-    )).thenAnswer((_) => completer.future);
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenAnswer((_) => completer.future);
 
     setDesignSize(tester);
     mockImageAssets(tester, assets: _iconAssets);
@@ -308,13 +333,13 @@ void main() {
   });
 
   testWidgets('a failed load shows the error view and retries', (tester) async {
-    when(() => repo.list(
-      page: 1,
-      pageSize: 20,
-      filter: null,
-      q: null,
-    )).thenThrow(
-      const ApiFailure(kind: FailureKind.network, message: 'No internet connection.'),
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+    ).thenThrow(
+      const ApiFailure(
+        kind: FailureKind.network,
+        message: 'No internet connection.',
+      ),
     );
 
     await pumpScreen(tester);

@@ -185,8 +185,10 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
         await _continueAfterPasscode();
         return;
       }
-      getIt<UiFeedbackService>()
-          .showSnackBar(failure.message, type: FeedbackType.error);
+      getIt<UiFeedbackService>().showSnackBar(
+        failure.message,
+        type: FeedbackType.error,
+      );
       setState(() {
         _step = PasscodeSetupStep.create;
         _createdPasscode = '';
@@ -218,9 +220,9 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
     background: const BondeBlurBackground(),
     leading: IconButton(
       onPressed: _handleBack,
-      icon: const Icon(
+      icon: Icon(
         Icons.arrow_back_ios_new,
-        size: 16,
+        size: context.dsW(16),
         color: Colors.white,
       ),
     ),
@@ -241,13 +243,11 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFF221E1F).withValues(alpha: 0.8),
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.06),
-                ),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.lock_outline_rounded,
-                size: 28,
+                size: context.dsW(28),
                 color: Brand.primary,
               ),
             ),
@@ -266,7 +266,7 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
           SizedBox(height: context.dsH(12)),
           Center(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
               child: Text(
                 _isConfirmStep
                     ? 'Re-enter your 4-digit passcode'
@@ -293,7 +293,9 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
           SizedBox(height: context.dsH(36)),
           // Manual continue (enabled once all 4 digits are entered)
           BondeButton.primary(
-            onPressed: (_submitting || _entered.length < 4) ? null : _handleEntry,
+            onPressed: (_submitting || _entered.length < 4)
+                ? null
+                : _handleEntry,
             label: _isConfirmStep ? 'Confirm Passcode' : 'Continue',
             isLoading: _submitting,
           ),

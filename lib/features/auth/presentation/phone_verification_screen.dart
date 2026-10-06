@@ -123,58 +123,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SizedBox(height: context.dsH(64)),
-                  // Phone badge header
-                  Center(
-                    child: Container(
-                      width: context.dsW(72),
-                      height: context.dsW(72),
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(context.dsR(20)),
-                      ),
-                      child: Center(
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          child: Image.asset(
-                            'assets/icons/verification/phone.png',
-                            width: context.dsW(48),
-                            height: context.dsW(48),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: context.dsH(32)),
-                  // Title & subtitle
-                  Center(
-                    child: Text(
-                      'Verify Your Phone Number',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: context.dsSp(32),
-                          ),
-                    ),
-                  ),
-                  SizedBox(height: context.dsH(12)),
-                  Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.dsW(16),
-                      ),
-                      child: Text(
-                        'We will send you a 4-digit confirmation code\nvia sms',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white60,
-                          fontSize: context.dsSp(14),
-                          height: 1.4,
-                        ),
-                      ),
-                    ),
-                  ),
+                  const _PhoneVerificationHeader(),
                   SizedBox(height: context.dsH(36)),
                   BondeTextField(
                     controller: _phoneController,
@@ -198,30 +147,99 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
               ),
             ),
             // Skip the onboarding phone gate for now — top-right corner.
-            Positioned(
-              top: 0,
-              right: context.dsW(4),
-              child: TextButton(
-                onPressed: _skip,
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: context.dsW(16),
-                    vertical: context.dsH(8),
-                  ),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                child: Text(
-                  'Skip',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: context.dsSp(16),
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+            _SkipButton(onPressed: _skip),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// Badge, title and subtitle block used at the top of the phone-verification
+/// screen.
+class _PhoneVerificationHeader extends StatelessWidget {
+  const _PhoneVerificationHeader();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      SizedBox(height: context.dsH(64)),
+      Center(
+        child: Container(
+          width: context.dsW(72),
+          height: context.dsW(72),
+          decoration: BoxDecoration(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(context.dsR(20)),
+          ),
+          child: Center(
+            child: Container(
+              padding: EdgeInsets.all(context.dsW(12)),
+              child: Image.asset(
+                'assets/icons/verification/phone.png',
+                width: context.dsW(48),
+                height: context.dsW(48),
               ),
             ),
-          ],
+          ),
+        ),
+      ),
+      SizedBox(height: context.dsH(32)),
+      Center(
+        child: Text(
+          'Verify Your Phone Number',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+            fontSize: context.dsSp(32),
+          ),
+        ),
+      ),
+      SizedBox(height: context.dsH(12)),
+      Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
+          child: Text(
+            'We will send you a 4-digit confirmation code\nvia sms',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white60,
+              fontSize: context.dsSp(14),
+              height: 1.4,
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// Top-right "Skip" text button used on the phone-verification screen.
+class _SkipButton extends StatelessWidget {
+  const _SkipButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+    top: 0,
+    right: context.dsW(4),
+    child: TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(16),
+          vertical: context.dsH(8),
+        ),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      child: Text(
+        'Skip',
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: context.dsSp(16),
+          fontWeight: FontWeight.w500,
         ),
       ),
     ),

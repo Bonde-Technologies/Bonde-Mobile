@@ -22,7 +22,8 @@ class _Stub extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Scaffold(body: Center(child: Text(label)));
+  Widget build(BuildContext context) =>
+      Scaffold(body: Center(child: Text(label)));
 }
 
 /// Builds a router that mirrors the app shell: home and notifications are
@@ -34,13 +35,15 @@ GoRouter buildRouter(FakePushService pushService) => GoRouter(
       builder: (_, _) => const NotificationPermissionScreen(),
     ),
     StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) => Scaffold(
-        body: navigationShell,
-      ),
+      builder: (context, state, navigationShell) =>
+          Scaffold(body: navigationShell),
       branches: <StatefulShellBranch>[
         StatefulShellBranch(
           routes: <RouteBase>[
-            GoRoute(path: AppRoutes.home, builder: (_, _) => const _Stub('Home')),
+            GoRoute(
+              path: AppRoutes.home,
+              builder: (_, _) => const _Stub('Home'),
+            ),
           ],
         ),
         StatefulShellBranch(

@@ -47,10 +47,7 @@ void main() {
     test('a failure title wins over the type', () {
       expect(
         notificationIconAsset(
-          _item(
-            title: 'Withdrawal failed',
-            type: NotificationType.transaction,
-          ),
+          _item(title: 'Withdrawal failed', type: NotificationType.transaction),
         ),
         'assets/icons/notification/failure.png',
       );
@@ -76,9 +73,7 @@ void main() {
 
     test('subscription titles use the subscription icon', () {
       expect(
-        notificationIconAsset(
-          _item(title: 'New subscription detected'),
-        ),
+        notificationIconAsset(_item(title: 'New subscription detected')),
         'assets/icons/notification/subscription.png',
       );
     });

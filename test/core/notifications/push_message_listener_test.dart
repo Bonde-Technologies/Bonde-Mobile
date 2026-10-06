@@ -95,7 +95,10 @@ void main() {
 
     expect(find.byType(BondeNotificationBanner), findsOneWidget);
     expect(find.text('Purchase approved'), findsOneWidget);
-    expect(find.text('You spent \$12.50 at Blue Bottle Coffee.'), findsOneWidget);
+    expect(
+      find.text('You spent \$12.50 at Blue Bottle Coffee.'),
+      findsOneWidget,
+    );
     expect(find.text('Just now'), findsOneWidget);
 
     // Let it auto-dismiss so no timer is left pending.
@@ -158,10 +161,11 @@ void main() {
     await pumpListener(tester);
 
     fake.messages.add(
-      const NotificationMessage(title: '', body: null, data: <String, String>{
-        'entityType': 'card',
-        'entityId': '1',
-      }),
+      const NotificationMessage(
+        title: '',
+        body: null,
+        data: <String, String>{'entityType': 'card', 'entityId': '1'},
+      ),
     );
     await tester.pumpAndSettle();
 

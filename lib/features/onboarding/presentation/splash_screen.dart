@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
 
 /// Branded splash screen shown while the app boots.
 ///
@@ -75,60 +77,59 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: Brand.splashBackground,
-    body: SafeArea(
-      child: Column(
-        children: [
-          const Spacer(),
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FadeTransition(
-                  opacity: _logoFade,
-                  child: ScaleTransition(
-                    scale: _logoScale,
-                    child: Image.asset(
-                      'assets/logo/logo.png',
-                      width: context.dsW(200),
-                    ),
+  Widget build(BuildContext context) => BondeScaffold(
+    showBack: false,
+    background: const BondeSolidBackground(color: Brand.splashBackground),
+    body: Column(
+      children: [
+        const Spacer(),
+        Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FadeTransition(
+                opacity: _logoFade,
+                child: ScaleTransition(
+                  scale: _logoScale,
+                  child: Image.asset(
+                    'assets/logo/logo.png',
+                    width: context.dsW(200),
                   ),
                 ),
-                SizedBox(height: context.dsH(20)),
-                FadeTransition(
-                  opacity: _subtitleFade,
-                  child: SlideTransition(
-                    position: _subtitleSlide,
-                    child: Text(
-                      'AI-POWERED WALLET',
-                      style: TextStyle(
-                        color: Brand.splashMuted,
-                        fontSize: context.dsSp(14),
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 3.0,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Spacer(),
-          FadeTransition(
-            opacity: _handleFade,
-            child: Container(
-              width: context.dsW(140),
-              height: context.dsH(5),
-              margin: EdgeInsets.only(bottom: context.dsH(8)),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.8),
-                borderRadius: BorderRadius.circular(10),
               ),
+              SizedBox(height: context.dsH(20)),
+              FadeTransition(
+                opacity: _subtitleFade,
+                child: SlideTransition(
+                  position: _subtitleSlide,
+                  child: Text(
+                    'AI-POWERED WALLET',
+                    style: TextStyle(
+                      color: Brand.splashMuted,
+                      fontSize: context.dsSp(14),
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: context.dsSp(3),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const Spacer(),
+        FadeTransition(
+          opacity: _handleFade,
+          child: Container(
+            width: context.dsW(140),
+            height: context.dsH(5),
+            margin: EdgeInsets.only(bottom: context.dsH(8)),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.8),
+              borderRadius: BorderRadius.circular(context.dsR(10)),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     ),
   );
 }

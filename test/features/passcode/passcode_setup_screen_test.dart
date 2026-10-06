@@ -286,7 +286,13 @@ void main() {
     expect(subtitle.style?.color, Brand.error);
 
     await tester.pump(const Duration(milliseconds: 700));
-    expect(tester.widget<Text>(find.text('Re-enter your 4-digit passcode')).style?.color, isNot(Brand.error));
+    expect(
+      tester
+          .widget<Text>(find.text('Re-enter your 4-digit passcode'))
+          .style
+          ?.color,
+      isNot(Brand.error),
+    );
     expect(harnessApiPosts(tester), isEmpty);
   });
 
@@ -313,24 +319,23 @@ void main() {
     expect(find.text('Biometrics Offer'), findsOneWidget);
   });
 
-  testWidgets('dismissing the success sheet via the close X continues the same way', (
-    tester,
-  ) async {
-    await pumpScreen(tester);
+  testWidgets(
+    'dismissing the success sheet via the close X continues the same way',
+    (tester) async {
+      await pumpScreen(tester);
 
-    await fillDigits(tester, '1234'); // create
-    await fillDigits(tester, '1234'); // confirm (match)
-    await settleSheet(tester);
+      await fillDigits(tester, '1234'); // create
+      await fillDigits(tester, '1234'); // confirm (match)
+      await settleSheet(tester);
 
-    expect(find.text("You're All Set"), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('passcode-sheet-close')));
-    await settleSheet(tester);
-    expect(find.text('Biometrics Offer'), findsOneWidget);
-  });
+      expect(find.text("You're All Set"), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('passcode-sheet-close')));
+      await settleSheet(tester);
+      expect(find.text('Biometrics Offer'), findsOneWidget);
+    },
+  );
 
-  testWidgets('a device already offered biometrics lands home', (
-    tester,
-  ) async {
+  testWidgets('a device already offered biometrics lands home', (tester) async {
     final harness = await pumpScreen(tester);
     harness.prefs.biometricsPrompted = true;
 

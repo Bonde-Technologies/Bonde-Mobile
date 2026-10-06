@@ -5,6 +5,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_load_more_indicator.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_screen_background.dart';
@@ -74,7 +75,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
-    if (_scrollController.position.extentAfter < _pageLead) {
+    if (_scrollController.position.extentAfter < context.dsH(_pageLead)) {
       _cubit.loadMore();
     }
   }
@@ -179,7 +180,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   Widget _buildBody(NotificationsState state) => switch (state) {
-    NotificationsInitial() || NotificationsLoading() => const _NotificationsSkeleton(),
+    NotificationsInitial() ||
+    NotificationsLoading() => const _NotificationsSkeleton(),
     NotificationsFailure(:final failure) => ErrorView(
       message: failure.message,
       onRetry: () => _cubit.load(filter: _filter),
@@ -221,13 +223,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 if (state.hasMore)
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: context.dsH(8)),
-                    child: const Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2.4),
-                      ),
-                    ),
+                    child: const BondeLoadMoreIndicator(),
                   ),
               ],
             ),
@@ -278,7 +274,10 @@ class _NotificationsSkeleton extends StatelessWidget {
                       SizedBox(height: context.dsH(8)),
                       SkeletonBox(height: context.dsH(12)),
                       SizedBox(height: context.dsH(8)),
-                      SkeletonBox(width: context.dsW(120), height: context.dsH(12)),
+                      SkeletonBox(
+                        width: context.dsW(120),
+                        height: context.dsH(12),
+                      ),
                     ],
                   ),
                 ),

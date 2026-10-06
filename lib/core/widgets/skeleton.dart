@@ -12,13 +12,13 @@ class SkeletonBox extends StatefulWidget {
   const SkeletonBox({
     super.key,
     this.width = double.infinity,
-    this.height = 16,
-    this.radius = 8,
+    this.height,
+    this.radius,
   });
 
   final double width;
-  final double height;
-  final double radius;
+  final double? height;
+  final double? radius;
 
   @override
   State<SkeletonBox> createState() => _SkeletonBoxState();
@@ -54,9 +54,11 @@ class _SkeletonBoxState extends State<SkeletonBox>
       );
       return Container(
         width: widget.width,
-        height: widget.height,
+        // Defaults are authored in design dp and scaled here so bare
+        // `SkeletonBox()` calls stay compliant on every device.
+        height: widget.height ?? context.dsH(16),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(widget.radius),
+          borderRadius: BorderRadius.circular(widget.radius ?? context.dsR(8)),
           gradient: gradient,
         ),
       );
@@ -66,13 +68,13 @@ class _SkeletonBoxState extends State<SkeletonBox>
 
 /// Convenience: [SkeletonBox] shaped like a list row (avatar + two lines).
 class SkeletonListRow extends StatelessWidget {
-  const SkeletonListRow({super.key, this.padding = const EdgeInsets.all(16)});
+  const SkeletonListRow({super.key, this.padding});
 
-  final EdgeInsets padding;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: padding,
+    padding: padding ?? EdgeInsets.all(context.dsW(16)),
     child: Row(
       children: <Widget>[
         SkeletonBox(

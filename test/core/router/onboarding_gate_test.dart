@@ -83,23 +83,26 @@ void main() {
       );
     });
 
-    test('a verified-email user with an unverified phone reaches the shell', () {
-      // The whole point: no redirect, no trap. The banner is the only prompt.
-      const unverifiedPhone = AuthUserData(
-        id: 'u1',
-        email: 'a@b.co',
-        isEmailVerified: true,
-        isPhoneVerified: false,
-      );
+    test(
+      'a verified-email user with an unverified phone reaches the shell',
+      () {
+        // The whole point: no redirect, no trap. The banner is the only prompt.
+        const unverifiedPhone = AuthUserData(
+          id: 'u1',
+          email: 'a@b.co',
+          isEmailVerified: true,
+          isPhoneVerified: false,
+        );
 
-      expect(
-        resolveOnboardingStepForSession(
-          passcodeSet: true,
-          user: unverifiedPhone,
-        ),
-        isNull,
-      );
-    });
+        expect(
+          resolveOnboardingStepForSession(
+            passcodeSet: true,
+            user: unverifiedPhone,
+          ),
+          isNull,
+        );
+      },
+    );
 
     test('biometrics are no longer a gate at all', () {
       // Enrollment is an opt-in from settings, so a device without a

@@ -52,16 +52,14 @@ class _PushMessageListenerState extends State<PushMessageListener>
       duration: _enter,
       reverseDuration: _exit,
     );
-    _slide = Tween<Offset>(
-      begin: const Offset(0, -1.1),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(
-        parent: _slideController,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      ),
-    );
+    _slide = Tween<Offset>(begin: const Offset(0, -1.1), end: Offset.zero)
+        .animate(
+          CurvedAnimation(
+            parent: _slideController,
+            curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
+          ),
+        );
 
     final push = getIt<PushService>();
     _foregroundSub = push.onForegroundMessage.listen(_enqueue);

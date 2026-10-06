@@ -24,9 +24,8 @@ void main() {
     ),
   );
 
-  Finder favicon() => find.byWidgetPredicate(
-    (w) => w is Image && w.image is AssetImage,
-  );
+  Finder favicon() =>
+      find.byWidgetPredicate((w) => w is Image && w.image is AssetImage);
 
   testWidgets('renders title, body, app icon and timestamp', (tester) async {
     setDesignSize(tester);
@@ -40,7 +39,10 @@ void main() {
     );
 
     expect(find.text('Purchase approved'), findsOneWidget);
-    expect(find.text('You spent \$12.50 at Blue Bottle Coffee.'), findsOneWidget);
+    expect(
+      find.text('You spent \$12.50 at Blue Bottle Coffee.'),
+      findsOneWidget,
+    );
     expect(find.text('34m ago'), findsOneWidget);
     expect(favicon(), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -67,9 +69,7 @@ void main() {
     setDesignSize(tester);
     mockImageAssets(tester);
     var tapped = false;
-    await tester.pumpWidget(
-      wrap(title: 'Tap me', onTap: () => tapped = true),
-    );
+    await tester.pumpWidget(wrap(title: 'Tap me', onTap: () => tapped = true));
 
     await tester.tap(find.byType(BondeNotificationBanner));
     await tester.pump();

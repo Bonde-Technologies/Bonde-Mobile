@@ -22,6 +22,7 @@ import 'notification_models.dart';
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Intentionally empty — see doc comment above.
 }
+
 abstract interface class PushService {
   /// Triggers the OS permission dialog if the platform will still show one,
   /// and returns whether notifications ended up enabled.

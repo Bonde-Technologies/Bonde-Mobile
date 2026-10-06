@@ -195,7 +195,11 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     background: const BondeBlurBackground(),
     leading: IconButton(
       onPressed: () => Navigator.of(context).maybePop(),
-      icon: const Icon(Icons.arrow_back_ios_new, size: 16, color: Colors.white),
+      icon: Icon(
+        Icons.arrow_back_ios_new,
+        size: context.dsW(16),
+        color: Colors.white,
+      ),
     ),
     // The keypad is the whole point of this screen, so it is pinned and never
     // scrolls away: [Flexible] lets the header absorb a shortfall and the
@@ -232,7 +236,9 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
                   SizedBox(height: context.dsH(8)),
                   Center(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: context.dsW(16),
+                      ),
                       child: Text(
                         widget.reason,
                         textAlign: TextAlign.center,
@@ -299,50 +305,49 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     children: digits.map(_buildKeypadButton).toList(),
   );
 
-  Widget _buildKeypadButton(String digit) => InkWell(
+  Widget _buildKeypadButton(String digit) => _KeypadKey(
     onTap: () => _onKeyPress(digit),
-    borderRadius: BorderRadius.circular(context.dsR(38)),
-    child: Container(
-      width: context.dsW(76),
-      height: context.dsW(76),
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: Color(0xFF232122),
-        shape: BoxShape.circle,
-      ),
-      child: Text(
-        digit,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: context.dsSp(28),
-          fontWeight: FontWeight.w600,
-        ),
+    child: Text(
+      digit,
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: context.dsSp(28),
+        fontWeight: FontWeight.w600,
       ),
     ),
   );
 
-  Widget _buildScanButton() => InkWell(
+  Widget _buildScanButton() => _KeypadKey(
     key: const ValueKey('passcode-scan-button'),
     onTap: _onScanTap,
-    borderRadius: BorderRadius.circular(context.dsR(38)),
-    child: Container(
-      width: context.dsW(76),
-      height: context.dsW(76),
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: Color(0xFF232122),
-        shape: BoxShape.circle,
-      ),
-      child: Image.asset(
-        'assets/icons/passcode/scan.png',
-        width: context.dsW(30),
-        height: context.dsW(30),
-      ),
+    child: Image.asset(
+      'assets/icons/passcode/scan.png',
+      width: context.dsW(30),
+      height: context.dsW(30),
     ),
   );
 
-  Widget _buildDeleteButton() => InkWell(
+  Widget _buildDeleteButton() => _KeypadKey(
     onTap: _onDelete,
+    child: Icon(
+      Icons.backspace_outlined,
+      color: Colors.white,
+      size: context.dsW(22),
+    ),
+  );
+}
+
+/// Circular key on the passcode keypad. Shared by the digit, scan and delete
+/// keys so the geometry and fill live in one place.
+class _KeypadKey extends StatelessWidget {
+  const _KeypadKey({super.key, required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
     borderRadius: BorderRadius.circular(context.dsR(38)),
     child: Container(
       width: context.dsW(76),
@@ -352,11 +357,7 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
         color: Color(0xFF232122),
         shape: BoxShape.circle,
       ),
-      child: Icon(
-        Icons.backspace_outlined,
-        color: Colors.white,
-        size: context.dsSp(22),
-      ),
+      child: child,
     ),
   );
 }

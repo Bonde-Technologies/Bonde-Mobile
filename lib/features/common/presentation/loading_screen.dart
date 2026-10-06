@@ -10,12 +10,8 @@ class LoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const BondeScaffold(
-      showBack: false,
-      background: BondeBlurBackground(),
-      body: Center(
-        child: CircularProgressIndicator(
-          color: Brand.primary,
-        ),
-      ),
-    );
+    showBack: false,
+    background: BondeBlurBackground(),
+    body: Center(child: CircularProgressIndicator(color: Brand.primary)),
+  );
 }

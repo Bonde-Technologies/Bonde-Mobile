@@ -15,6 +15,7 @@ import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/auth_page_header.dart';
 
 /// Set-new-password screen (final step of the reset flow): collects a new
 /// password plus a confirmation and submits an [AuthResetPasswordRequested]
@@ -130,28 +131,9 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: context.dsH(64)),
-            // Brand logo
-            Center(
-              child: Image.asset(
-                'assets/logo/logo.png',
-                width: context.dsW(120),
-              ),
-            ),
-            SizedBox(height: context.dsH(36)),
-            // Title & subtitle
-            Center(
-              child: Text(
-                'Set New Password',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: context.dsSp(32),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(12)),
-            Center(
-              child: Padding(
+            AuthPageHeader(
+              title: 'Set New Password',
+              subtitleWidget: Padding(
                 padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                 child: Text(
                   'Choose a password with at least 8 characters.',
@@ -164,7 +146,6 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
                 ),
               ),
             ),
-            SizedBox(height: context.dsH(36)),
             BondeTextField.password(
               controller: _passwordController,
               hint: 'New Password',

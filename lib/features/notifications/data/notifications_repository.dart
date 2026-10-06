@@ -61,9 +61,7 @@ class NotificationsRepository {
     required bool approve,
   }) => _api.patch<void>(
     Endpoints.approval(approvalId),
-    data: <String, dynamic>{
-      'status': approve ? 'APPROVED' : 'DECLINED',
-    },
+    data: <String, dynamic>{'status': approve ? 'APPROVED' : 'DECLINED'},
   );
 
   /// Registers (or upserts) this install's FCM token for push routing.

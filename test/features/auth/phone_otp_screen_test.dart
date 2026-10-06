@@ -125,12 +125,12 @@ class _Harness {
     tokenStorage = _InMemoryTokenStorage();
     apiClient = _RecordingApiClient(tokenStorage);
     session = // A sign-in now settles the same two stages a cold start does, so the
-    // passcode answer has to be answerable.
-    session = SessionCubit(
-      tokenStorage: tokenStorage,
-      apiClient: apiClient,
-      passcodeRepository: PasscodeRepository(apiClient),
-    );
+        // passcode answer has to be answerable.
+        session = SessionCubit(
+          tokenStorage: tokenStorage,
+          apiClient: apiClient,
+          passcodeRepository: PasscodeRepository(apiClient),
+        );
     bloc = AuthBloc(api: apiClient, session: session);
   }
 

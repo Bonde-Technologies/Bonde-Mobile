@@ -313,22 +313,25 @@ void main() {
       expect(mapDioError(error).kind, FailureKind.unauthorized);
     });
 
-    test('a rejected refresh still reports the original 401, not the refresh 401', () async {
-      // Both endpoints answer 401 here, but they are different failures: the
-      // caller's request was rejected, and the refresh is an internal recovery
-      // attempt. The caller's request is the one worth reporting.
-      final h = _Harness.build(refreshStatus: 401);
-      addTearDown(() => h.api.close(force: true));
+    test(
+      'a rejected refresh still reports the original 401, not the refresh 401',
+      () async {
+        // Both endpoints answer 401 here, but they are different failures: the
+        // caller's request was rejected, and the refresh is an internal recovery
+        // attempt. The caller's request is the one worth reporting.
+        final h = _Harness.build(refreshStatus: 401);
+        addTearDown(() => h.api.close(force: true));
 
-      final error = await captureDioError(h.api.get<dynamic>('/profile'));
+        final error = await captureDioError(h.api.get<dynamic>('/profile'));
 
-      expect(error.response?.statusCode, 401);
-      expect(
-        mapDioError(error).message,
-        'Unauthorized',
-        reason: "must be the original request's body, not the refresh's",
-      );
-    });
+        expect(error.response?.statusCode, 401);
+        expect(
+          mapDioError(error).message,
+          'Unauthorized',
+          reason: "must be the original request's body, not the refresh's",
+        );
+      },
+    );
 
     test('the recovery side effects are unchanged', () async {
       // The fix is only about which error propagates — a dead session must

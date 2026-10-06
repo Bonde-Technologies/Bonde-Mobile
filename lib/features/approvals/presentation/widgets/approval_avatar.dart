@@ -10,21 +10,22 @@ class ApprovalAvatar extends StatelessWidget {
     super.key,
     required this.letter,
     required this.seed,
-    this.size = 44,
+    this.size,
   });
 
   final String letter;
   final int seed;
-  final double size;
+  final double? size;
 
   @override
   Widget build(BuildContext context) {
     final accent =
         Brand.virtualCardColors[seed % Brand.virtualCardColors.length];
+    final resolvedSize = size ?? context.dsR(44);
 
     return Container(
-      width: size,
-      height: size,
+      width: resolvedSize,
+      height: resolvedSize,
       decoration: BoxDecoration(
         color: Brand.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(context.dsR(14)),

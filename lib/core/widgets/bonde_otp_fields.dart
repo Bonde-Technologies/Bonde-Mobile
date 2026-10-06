@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -43,8 +45,13 @@ class BondeOtpFields extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: context.dsW(gap)),
         child: Container(
+          // The box must hold the digits at the current platform font scale:
+          // a fixed height clips once the OS font grows past the design size.
           width: context.dsW(boxWidth),
-          height: context.dsH(boxHeight),
+          height: math.max(
+            context.dsH(boxHeight),
+            context.fitTextHeight(26, verticalPadding: 4),
+          ),
           decoration: BoxDecoration(
             color: const Color(0xFF221E1F).withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(context.dsR(20)),

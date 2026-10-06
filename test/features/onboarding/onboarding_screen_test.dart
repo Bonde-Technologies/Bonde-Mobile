@@ -47,10 +47,7 @@ void main() {
       initialLocation: '/',
       routes: [
         GoRoute(path: '/', builder: (_, _) => const OnboardingScreen()),
-        GoRoute(
-          path: AppRoutes.login,
-          builder: (_, _) => const Placeholder(),
-        ),
+        GoRoute(path: AppRoutes.login, builder: (_, _) => const Placeholder()),
       ],
     );
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
@@ -59,7 +56,8 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    expect(router.routerDelegate.currentConfiguration.uri.path,
+    expect(
+      router.routerDelegate.currentConfiguration.uri.path,
       AppRoutes.login,
     );
   });

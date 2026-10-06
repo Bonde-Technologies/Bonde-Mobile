@@ -85,9 +85,9 @@ void main() {
     // Passcode-free is the default: it is the case routing is most sensitive
     // to, and a test that wants the other branch says so explicitly.
     when(() => passcodes.hasPasscode()).thenAnswer((_) async => false);
-    when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer(
-      (_) async => _profileResponse(_profile()),
-    );
+    when(
+      () => api.get<dynamic>(Endpoints.profile),
+    ).thenAnswer((_) async => _profileResponse(_profile()));
   });
 
   SessionCubit build() => SessionCubit(
@@ -278,23 +278,26 @@ void main() {
       await cubit.close();
     });
 
-    test('resolves the passcode question from the account, not a guess', () async {
-      // Signing in proves nothing about the passcode: a new account has none,
-      // a returning one usually does, and the auth response does not say.
-      when(() => passcodes.hasPasscode()).thenAnswer((_) async => true);
+    test(
+      'resolves the passcode question from the account, not a guess',
+      () async {
+        // Signing in proves nothing about the passcode: a new account has none,
+        // a returning one usually does, and the auth response does not say.
+        when(() => passcodes.hasPasscode()).thenAnswer((_) async => true);
 
-      final cubit = build();
-      await pumpEventQueue();
-      await cubit.onAuthSuccess(
-        accessToken: 'access',
-        refreshToken: 'refresh',
-        expiry: DateTime.now().add(const Duration(hours: 1)),
-      );
-      await Future<void>.delayed(settle);
+        final cubit = build();
+        await pumpEventQueue();
+        await cubit.onAuthSuccess(
+          accessToken: 'access',
+          refreshToken: 'refresh',
+          expiry: DateTime.now().add(const Duration(hours: 1)),
+        );
+        await Future<void>.delayed(settle);
 
-      expect((cubit.state as SessionAuthenticated).passcodeSet, isTrue);
-      await cubit.close();
-    });
+        expect((cubit.state as SessionAuthenticated).passcodeSet, isTrue);
+        await cubit.close();
+      },
+    );
   });
 
   group('hydration fails closed', () {
@@ -334,24 +337,27 @@ void main() {
       await cubit.close();
     });
 
-    test('signs the user out once the passcode retries are exhausted', () async {
-      // An unreadable passcode answer is the worst possible guess: `false`
-      // pushes a user with a passcode into setup, `true` drops a user without
-      // one into the shell. Neither is defensible, so the session goes.
-      when(() => passcodes.hasPasscode()).thenThrow(_networkFailure());
+    test(
+      'signs the user out once the passcode retries are exhausted',
+      () async {
+        // An unreadable passcode answer is the worst possible guess: `false`
+        // pushes a user with a passcode into setup, `true` drops a user without
+        // one into the shell. Neither is defensible, so the session goes.
+        when(() => passcodes.hasPasscode()).thenThrow(_networkFailure());
 
-      final cubit = build();
-      await Future<void>.delayed(settle);
+        final cubit = build();
+        await Future<void>.delayed(settle);
 
-      expect(cubit.state, const SessionState.loggedOut());
-      await cubit.close();
-    });
+        expect(cubit.state, const SessionState.loggedOut());
+        await cubit.close();
+      },
+    );
 
     test('a failed profile hydration clears the stored tokens', () async {
       // Dead session: the next cold start must not pick these up and retry.
-      when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
-        _networkFailure(),
-      );
+      when(
+        () => api.get<dynamic>(Endpoints.profile),
+      ).thenThrow(_networkFailure());
 
       final cubit = build();
       await Future<void>.delayed(settle);
@@ -365,9 +371,9 @@ void main() {
       // Stage 1 answers, so the user is on the passcode screen with nothing
       // else in flight. If stage 2 gave up quietly there is no pending work to
       // release the router and `/loading` becomes permanent.
-      when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
-        _networkFailure(),
-      );
+      when(
+        () => api.get<dynamic>(Endpoints.profile),
+      ).thenThrow(_networkFailure());
 
       final cubit = build();
       await Future<void>.delayed(settle);
@@ -378,17 +384,17 @@ void main() {
     });
 
     test('signing in again after a failure hydrates normally', () async {
-      when(() => api.get<dynamic>(Endpoints.profile)).thenThrow(
-        _networkFailure(),
-      );
+      when(
+        () => api.get<dynamic>(Endpoints.profile),
+      ).thenThrow(_networkFailure());
 
       final cubit = build();
       await Future<void>.delayed(settle);
       expect(cubit.state, const SessionState.loggedOut());
 
-      when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer(
-        (_) async => _profileResponse(_profile()),
-      );
+      when(
+        () => api.get<dynamic>(Endpoints.profile),
+      ).thenAnswer((_) async => _profileResponse(_profile()));
       await cubit.onAuthSuccess(
         accessToken: 'access',
         refreshToken: 'refresh',
@@ -482,21 +488,24 @@ void main() {
       await cubit.close();
     });
 
-    test('logout still clears the session when the revoke call fails', () async {
-      // A failing revoke must never strand the user half signed out.
-      await storeLiveSession();
-      when(
-        () => api.post<dynamic>(Endpoints.authLogout),
-      ).thenThrow(_networkFailure(Endpoints.authLogout));
+    test(
+      'logout still clears the session when the revoke call fails',
+      () async {
+        // A failing revoke must never strand the user half signed out.
+        await storeLiveSession();
+        when(
+          () => api.post<dynamic>(Endpoints.authLogout),
+        ).thenThrow(_networkFailure(Endpoints.authLogout));
 
-      final cubit = build();
-      await Future<void>.delayed(settle);
-      await cubit.logout();
+        final cubit = build();
+        await Future<void>.delayed(settle);
+        await cubit.logout();
 
-      expect(cubit.state, const SessionState.loggedOut());
-      expect(await storage.readAccessToken(), isNull);
-      await cubit.close();
-    });
+        expect(cubit.state, const SessionState.loggedOut());
+        expect(await storage.readAccessToken(), isNull);
+        await cubit.close();
+      },
+    );
 
     test('onSessionExpired clears storage and emits sessionExpired', () async {
       final cubit = build();

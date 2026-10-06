@@ -223,34 +223,13 @@ class _HomeContentState extends State<_HomeContent> {
                 .showSnackBar('The Bonde assistant is coming soon.'),
           ),
           SizedBox(height: context.dsH(28)),
-          HomeSectionHeader(
-            title: 'Recent transaction',
-            actionLabel: 'View all',
-            onAction: () => context.go(AppRoutes.transactions),
+          _RecentTransactions(
+            transactions: state.transactions,
+            onViewAll: () => context.go(AppRoutes.transactions),
+            onTransactionTap: (transaction) => context.push(
+              AppRoutes.transactionDetail.withArg(transaction.id),
+            ),
           ),
-          SizedBox(height: context.dsH(16)),
-          if (state.hasTransactions)
-            for (final HomeTransaction transaction in state.transactions)
-              BondeTransactionTile(
-                key: ValueKey<String>(transaction.id),
-                title: transaction.title,
-                subtitle:
-                    '${DateHelpers.relative(transaction.createdAt)}, '
-                    '${DateHelpers.time(transaction.createdAt)}',
-                amount: MoneyFormatter.format(
-                  transaction.amount,
-                  prefix: _symbolFor(transaction.currency),
-                ),
-                leadingIcon: _iconFor(transaction.type),
-                isPositive: transaction.isPositive,
-                status: _badgeFor(transaction),
-                showDivider: true,
-                onTap: () => context.push(
-                  AppRoutes.transactionDetail.withArg(transaction.id),
-                ),
-              )
-          else
-            _EmptyTransactions(),
         ],
       ),
     );
@@ -265,30 +244,76 @@ class _HomeContentState extends State<_HomeContent> {
     return '${MoneyFormatter.format(spend.spent)} of your '
         '${MoneyFormatter.format(spend.limit)} monthly card limit spent.';
   }
+}
 
-  /// Naira is the only currency the backend can fund; anything else falls back
-  /// to the code so an unexpected currency is still legible.
-  static String _symbolFor(String currency) =>
-      currency.toUpperCase() == 'NGN' ? '₦' : '$currency ';
+/// Naira is the only currency the backend can fund; anything else falls back
+/// to the code so an unexpected currency is still legible.
+String _symbolFor(String currency) =>
+    currency.toUpperCase() == 'NGN' ? '₦' : '$currency ';
 
-  static IconData _iconFor(HomeTransactionType type) => switch (type) {
-    HomeTransactionType.deposit => Icons.south_west_rounded,
-    HomeTransactionType.withdrawal => Icons.north_east_rounded,
-    HomeTransactionType.payment => Icons.shopping_bag_outlined,
-    HomeTransactionType.transfer => Icons.swap_horiz_rounded,
-  };
+IconData _iconFor(HomeTransactionType type) => switch (type) {
+  HomeTransactionType.deposit => Icons.south_west_rounded,
+  HomeTransactionType.withdrawal => Icons.north_east_rounded,
+  HomeTransactionType.payment => Icons.shopping_bag_outlined,
+  HomeTransactionType.transfer => Icons.swap_horiz_rounded,
+};
 
-  static BondeTransactionStatus? _badgeFor(HomeTransaction transaction) {
-    if (transaction.status == HomeTransactionStatus.fail) {
-      return BondeTransactionStatus.failed;
-    }
-    if (transaction.approvalStatus == HomeApprovalStatus.declined) {
-      return BondeTransactionStatus.declined;
-    }
-    if (!transaction.isSettled) return BondeTransactionStatus.pending;
-    // A clean success needs no badge — the green amount already says it.
-    return null;
+BondeTransactionStatus? _badgeFor(HomeTransaction transaction) {
+  if (transaction.status == HomeTransactionStatus.fail) {
+    return BondeTransactionStatus.failed;
   }
+  if (transaction.approvalStatus == HomeApprovalStatus.declined) {
+    return BondeTransactionStatus.declined;
+  }
+  if (!transaction.isSettled) return BondeTransactionStatus.pending;
+  // A clean success needs no badge — the green amount already says it.
+  return null;
+}
+
+/// Recent transactions list on the home screen.
+class _RecentTransactions extends StatelessWidget {
+  const _RecentTransactions({
+    required this.transactions,
+    required this.onViewAll,
+    required this.onTransactionTap,
+  });
+
+  final List<HomeTransaction> transactions;
+  final VoidCallback onViewAll;
+  final ValueChanged<HomeTransaction> onTransactionTap;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: <Widget>[
+      HomeSectionHeader(
+        title: 'Recent transaction',
+        actionLabel: 'View all',
+        onAction: onViewAll,
+      ),
+      SizedBox(height: context.dsH(16)),
+      if (transactions.isNotEmpty)
+        for (final HomeTransaction transaction in transactions)
+          BondeTransactionTile(
+            key: ValueKey<String>(transaction.id),
+            title: transaction.title,
+            subtitle:
+                '${DateHelpers.relative(transaction.createdAt)}, '
+                '${DateHelpers.time(transaction.createdAt)}',
+            amount: MoneyFormatter.format(
+              transaction.amount,
+              prefix: _symbolFor(transaction.currency),
+            ),
+            leadingIcon: _iconFor(transaction.type),
+            isPositive: transaction.isPositive,
+            status: _badgeFor(transaction),
+            showDivider: true,
+            onTap: () => onTransactionTap(transaction),
+          )
+      else
+        _EmptyTransactions(),
+    ],
+  );
 }
 
 /// Shown when the feed is empty; deliberately distinct from an error state.
@@ -322,15 +347,15 @@ class _HomeSkeleton extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        const SkeletonBox(height: 42, radius: 21),
+        SkeletonBox(height: context.dsH(42), radius: context.dsR(21)),
         SizedBox(height: context.dsH(24)),
         SkeletonBox(height: context.dsH(120), radius: context.dsR(28)),
         SizedBox(height: context.dsH(24)),
-        const SkeletonBox(height: 60, radius: 16),
+        SkeletonBox(height: context.dsH(60), radius: context.dsR(16)),
         SizedBox(height: context.dsH(24)),
         SkeletonBox(height: context.dsH(180), radius: context.dsR(24)),
         SizedBox(height: context.dsH(28)),
-        const SkeletonBox(height: 20, radius: 8),
+        SkeletonBox(height: context.dsH(20), radius: context.dsR(8)),
         SizedBox(height: context.dsH(16)),
         for (int i = 0; i < 3; i++) ...<Widget>[
           const SkeletonListRow(),

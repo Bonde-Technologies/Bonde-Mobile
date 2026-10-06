@@ -124,7 +124,8 @@ void main() {
     );
     await tester.pump();
 
-    final sized = tester.widget<SizedBox>(find.byType(SizedBox).first);
-    expect(sized.width, isNull);
+    final button = tester.widget<FilledButton>(find.byType(FilledButton));
+    final minSize = button.style?.minimumSize?.resolve(<WidgetState>{});
+    expect(minSize?.width, 0);
   });
 }

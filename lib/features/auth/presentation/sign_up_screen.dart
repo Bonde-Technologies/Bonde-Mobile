@@ -17,6 +17,7 @@ import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/auth_page_header.dart';
 
 /// Sign-up screen: collects name/email/password + terms acceptance and
 /// submits an [AuthRegisterRequested] through [AuthBloc].
@@ -152,36 +153,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: context.dsH(64)),
-            // Brand logo
-            Center(
-              child: Image.asset(
-                'assets/logo/logo.png',
-                width: context.dsW(120),
-              ),
+            const AuthPageHeader(
+              title: 'Sign Up',
+              subtitle: "Let's Create your account",
             ),
-            SizedBox(height: context.dsH(36)),
-            // Title & subtitle
-            Center(
-              child: Text(
-                'Sign Up',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: context.dsSp(32),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(8)),
-            Center(
-              child: Text(
-                "Let's Create your account",
-                style: TextStyle(
-                  color: Colors.white60,
-                  fontSize: context.dsSp(15),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(36)),
             // Name
             BondeTextField.name(
               controller: _nameController,
@@ -212,63 +187,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
               onChanged: (_) => setState(() => _passwordTouched = true),
             ),
             SizedBox(height: context.dsH(20)),
-            // Terms & privacy
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: context.dsW(24),
-                  height: context.dsH(24),
-                  child: Checkbox(
-                    value: _isAgreed,
-                    activeColor: Brand.primary,
-                    checkColor: Colors.white,
-                    side: BorderSide(
-                      color: _termsError ? Brand.error : Brand.primary,
-                      width: 1.5,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    onChanged: (value) {
-                      setState(() {
-                        _isAgreed = value ?? false;
-                        _termsTouched = true;
-                      });
-                    },
-                  ),
-                ),
-                SizedBox(width: context.dsW(12)),
-                Expanded(
-                  child: RichText(
-                    text: TextSpan(
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: context.dsSp(13),
-                        height: 1.4,
-                      ),
-                      children: const [
-                        TextSpan(text: 'By tapping here you agree to our '),
-                        TextSpan(
-                          text: 'Terms and Conditions',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        TextSpan(text: ' & '),
-                        TextSpan(
-                          text: 'Privacy Policy',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+            AuthTermsRow(
+              isAgreed: _isAgreed,
+              hasError: _termsError,
+              onChanged: (value) {
+                setState(() {
+                  _isAgreed = value;
+                  _termsTouched = true;
+                });
+              },
             ),
             if (_termsError)
               Padding(
@@ -291,34 +218,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
               isLoading: _submitting,
             ),
             SizedBox(height: context.dsH(24)),
-            // Already have an account
-            Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Already an account? ',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: context.dsSp(14),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => context.go(AppRoutes.login),
-                      child: Text(
-                        'Sign In',
-                        style: TextStyle(
-                          color: Brand.primary,
-                          fontSize: context.dsSp(14),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            AuthFooterLink(
+              prompt: 'Already an account? ',
+              action: 'Sign In',
+              onTap: () => context.go(AppRoutes.login),
             ),
             SizedBox(height: context.dsH(24)),
           ],

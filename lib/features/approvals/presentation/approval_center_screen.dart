@@ -6,6 +6,7 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/date_helpers.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_load_more_indicator.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_screen_background.dart';
@@ -65,7 +66,7 @@ class _ApprovalCenterScreenState extends State<ApprovalCenterScreen> {
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
-    if (_scrollController.position.extentAfter < _pageLead) {
+    if (_scrollController.position.extentAfter < context.dsH(_pageLead)) {
       _cubit.loadMore();
     }
   }
@@ -190,13 +191,7 @@ class _ApprovalCenterScreenState extends State<ApprovalCenterScreen> {
               if (state.hasMore)
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: context.dsH(8)),
-                  child: const Center(
-                    child: SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2.4),
-                    ),
-                  ),
+                  child: const BondeLoadMoreIndicator(),
                 ),
             ],
           ),

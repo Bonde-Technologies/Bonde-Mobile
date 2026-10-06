@@ -278,10 +278,12 @@ void main() {
 
     final label = tester.getRect(find.text('Fund Wallet'));
     final tile = tester.getRect(
-      find.ancestor(
-        of: find.byType(Image).first,
-        matching: find.byType(Material),
-      ).first,
+      find
+          .ancestor(
+            of: find.byType(Image).first,
+            matching: find.byType(Material),
+          )
+          .first,
     );
 
     // The tile is only ever the icon's background; a label rendered inside it
@@ -293,10 +295,12 @@ void main() {
     await pumpHome(tester);
 
     final tile = tester.getRect(
-      find.ancestor(
-        of: find.byType(Image).first,
-        matching: find.byType(Material),
-      ).first,
+      find
+          .ancestor(
+            of: find.byType(Image).first,
+            matching: find.byType(Material),
+          )
+          .first,
     );
 
     // `HomeTopBar` sizes its notification tile at 42 with a 12 radius; a
@@ -458,9 +462,7 @@ void main() {
 
     // Skipping or cancelling leaves the phone unverified, so the banner is
     // rebuilt on the next visit. There is no dismissal to remember.
-    testWidgets('comes back after the user skips verification', (
-      tester,
-    ) async {
+    testWidgets('comes back after the user skips verification', (tester) async {
       when(repository.profile).thenAnswer((_) async => _phoneUnverified);
 
       await pumpHome(tester);

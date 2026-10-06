@@ -10,6 +10,7 @@ import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_screen_background.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
+import 'package:bonde/core/widgets/bonde_status_chip.dart';
 import 'package:bonde/core/widgets/bonde_text_field.dart';
 import 'package:bonde/core/widgets/error_view.dart';
 import 'package:flutter/material.dart';
@@ -138,126 +139,52 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       context.dsW(20),
       context.dsH(24),
     ),
-    child: SingleChildScrollView(
-      physics: const NeverScrollableScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          if (item.kind == ApprovalKind.renewal)
-            ApprovalStatusBanner(
-              variant: ApprovalBannerVariant.renewal,
-              title: 'Upcoming Renewal',
-              subtitle:
-                  item.renewalText ?? 'Your subscription renews automatically.',
-            ),
-          if (item.kind == ApprovalKind.securityReview)
-            const ApprovalStatusBanner(
-              variant: ApprovalBannerVariant.security,
-              title: 'Unusual Activity Detected',
-              subtitle: 'Verification required for approval.',
-            ),
-          if (item.kind == ApprovalKind.renewal ||
-              item.kind == ApprovalKind.securityReview)
-            SizedBox(height: context.dsH(12)),
-          _header(context, item),
-          SizedBox(height: context.dsH(20)),
-          if (item.recurringEstimate case final estimate?) ...<Widget>[
-            _RecurringEstimateCard(estimate),
-            SizedBox(height: context.dsH(12)),
-          ],
-          if (item.riskFactors.isNotEmpty) ...<Widget>[
-            _RiskFactorsCard(item.riskFactors),
-            SizedBox(height: context.dsH(12)),
-          ],
-          ApprovalAiRecommendationCard(recommendation: item.aiRecommendation),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        if (item.kind == ApprovalKind.renewal)
+          ApprovalStatusBanner(
+            variant: ApprovalBannerVariant.renewal,
+            title: 'Upcoming Renewal',
+            subtitle:
+                item.renewalText ?? 'Your subscription renews automatically.',
+          ),
+        if (item.kind == ApprovalKind.securityReview)
+          const ApprovalStatusBanner(
+            variant: ApprovalBannerVariant.security,
+            title: 'Unusual Activity Detected',
+            subtitle: 'Verification required for approval.',
+          ),
+        if (item.kind == ApprovalKind.renewal ||
+            item.kind == ApprovalKind.securityReview)
           SizedBox(height: context.dsH(12)),
-          ApprovalPaymentDetailsCard(rows: _paymentRows(item)),
-          SizedBox(height: context.dsH(20)),
-          if (item.status == ApprovalStatus.pending)
-            ApprovalActionButtons(
-              item: item,
-              isApproving: _isApproving,
-              isDeclining: _isDeclining,
-              onApprove: () => _handleDecision(approve: true),
-              onDecline: () => _handleDecision(approve: false),
-              onModify: () => _openModifySheet(context, item),
-            )
-          else
-            _DecisionChip(item.status),
+        _ApprovalDetailHeader(item),
+        SizedBox(height: context.dsH(20)),
+        if (item.recurringEstimate case final estimate?) ...<Widget>[
+          _RecurringEstimateCard(estimate),
+          SizedBox(height: context.dsH(12)),
         ],
-      ),
+        if (item.riskFactors.isNotEmpty) ...<Widget>[
+          _RiskFactorsCard(item.riskFactors),
+          SizedBox(height: context.dsH(12)),
+        ],
+        ApprovalAiRecommendationCard(recommendation: item.aiRecommendation),
+        SizedBox(height: context.dsH(12)),
+        ApprovalPaymentDetailsCard(rows: _paymentRows(item)),
+        SizedBox(height: context.dsH(20)),
+        if (item.status == ApprovalStatus.pending)
+          ApprovalActionButtons(
+            item: item,
+            isApproving: _isApproving,
+            isDeclining: _isDeclining,
+            onApprove: () => _handleDecision(approve: true),
+            onDecline: () => _handleDecision(approve: false),
+            onModify: () => _openModifySheet(context, item),
+          )
+        else
+          _DecisionChip(item.status),
+      ],
     ),
-  );
-
-  Widget _header(BuildContext context, ApprovalItem item) => Column(
-    children: <Widget>[
-      ApprovalAvatar(
-        letter: item.avatarLetter,
-        seed: item.avatarSeed,
-        size: context.dsR(56),
-      ),
-      SizedBox(height: context.dsH(14)),
-      Text(
-        item.title,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Brand.onSurface,
-          fontSize: context.dsSp(20),
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      SizedBox(height: context.dsH(4)),
-      Text(
-        item.subtitleText,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Brand.onSurfaceVariant,
-          fontSize: context.dsSp(14),
-        ),
-      ),
-      SizedBox(height: context.dsH(10)),
-      Text.rich(
-        TextSpan(
-          text: item.amountDisplay,
-          style: TextStyle(
-            color: Brand.onSurface,
-            fontSize: context.dsSp(30),
-            fontWeight: FontWeight.w800,
-          ),
-          children: <InlineSpan>[
-            if (item.billingPeriod.isNotEmpty)
-              TextSpan(
-                text: item.billingPeriod,
-                style: TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(16),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-          ],
-        ),
-      ),
-      SizedBox(height: context.dsH(10)),
-      Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(10),
-          vertical: context.dsH(3),
-        ),
-        decoration: BoxDecoration(
-          color: Brand.secondary.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(context.dsR(6)),
-          border: Border.all(color: Brand.secondary.withValues(alpha: 0.4)),
-        ),
-        child: Text(
-          item.billingTag,
-          style: TextStyle(
-            color: Brand.secondary,
-            fontSize: context.dsSp(11),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    ],
   );
 
   List<ApprovalDetailRow> _paymentRows(ApprovalItem item) {
@@ -484,6 +411,86 @@ class _RiskFactorsCard extends StatelessWidget {
   );
 }
 
+/// Header of the approval detail screen: avatar, title, subtitle, amount and
+/// billing tag.
+class _ApprovalDetailHeader extends StatelessWidget {
+  const _ApprovalDetailHeader(this.item);
+
+  final ApprovalItem item;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: <Widget>[
+      ApprovalAvatar(
+        letter: item.avatarLetter,
+        seed: item.avatarSeed,
+        size: context.dsR(56),
+      ),
+      SizedBox(height: context.dsH(14)),
+      Text(
+        item.title,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Brand.onSurface,
+          fontSize: context.dsSp(20),
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      SizedBox(height: context.dsH(4)),
+      Text(
+        item.subtitleText,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Brand.onSurfaceVariant,
+          fontSize: context.dsSp(14),
+        ),
+      ),
+      SizedBox(height: context.dsH(10)),
+      Text.rich(
+        TextSpan(
+          text: item.amountDisplay,
+          style: TextStyle(
+            color: Brand.onSurface,
+            fontSize: context.dsSp(30),
+            fontWeight: FontWeight.w800,
+          ),
+          children: <InlineSpan>[
+            if (item.billingPeriod.isNotEmpty)
+              TextSpan(
+                text: item.billingPeriod,
+                style: TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: context.dsSp(16),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+          ],
+        ),
+      ),
+      SizedBox(height: context.dsH(10)),
+      Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(10),
+          vertical: context.dsH(3),
+        ),
+        decoration: BoxDecoration(
+          color: Brand.secondary.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(context.dsR(6)),
+          border: Border.all(color: Brand.secondary.withValues(alpha: 0.4)),
+        ),
+        child: Text(
+          item.billingTag,
+          style: TextStyle(
+            color: Brand.secondary,
+            fontSize: context.dsSp(11),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 /// Read-only status chip shown once a decision has been recorded.
 class _DecisionChip extends StatelessWidget {
   const _DecisionChip(this.status);
@@ -499,25 +506,7 @@ class _DecisionChip extends StatelessWidget {
     };
 
     return Center(
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(12),
-          vertical: context.dsH(6),
-        ),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(context.dsR(8)),
-          border: Border.all(color: color.withValues(alpha: 0.4)),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: color,
-            fontSize: context.dsSp(13),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
+      child: BondeStatusChip(label: label, color: color),
     );
   }
 }

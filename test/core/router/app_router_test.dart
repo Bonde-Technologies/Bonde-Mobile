@@ -75,11 +75,10 @@ class _FakeApiClient extends ApiClient {
     Endpoints.passcode: <String, dynamic>{'hasPasscode': true},
   };
 
-  Future<Response<T>> _respond<T>(String path) async =>
-      Response<T>(
-        requestOptions: RequestOptions(path: path),
-        data: _payloads[path] as T?,
-      );
+  Future<Response<T>> _respond<T>(String path) async => Response<T>(
+    requestOptions: RequestOptions(path: path),
+    data: _payloads[path] as T?,
+  );
 
   @override
   Future<Response<T>> get<T>(
@@ -308,10 +307,7 @@ void main() {
       expect(AppRoutes.isGuestRoute(AppRoutes.onboarding), isTrue);
       expect(AppRoutes.isGuestRoute(AppRoutes.login), isTrue);
       expect(AppRoutes.isGuestRoute(AppRoutes.register), isTrue);
-      expect(
-        AppRoutes.isGuestRoute('${AppRoutes.resetPassword}/tok'),
-        isTrue,
-      );
+      expect(AppRoutes.isGuestRoute('${AppRoutes.resetPassword}/tok'), isTrue);
       expect(AppRoutes.isGuestRoute(AppRoutes.home), isFalse);
       expect(AppRoutes.isGuestRoute(AppRoutes.wallet), isFalse);
     });
@@ -328,17 +324,18 @@ void main() {
       expect(location, AppRoutes.login);
     });
 
-    testWidgets('the permission pre-prompt redirects to login when logged out', (
-      tester,
-    ) async {
-      final location = await resolve(
-        tester,
-        const SessionState.loggedOut(),
-        AppRoutes.notificationPermission,
-      );
+    testWidgets(
+      'the permission pre-prompt redirects to login when logged out',
+      (tester) async {
+        final location = await resolve(
+          tester,
+          const SessionState.loggedOut(),
+          AppRoutes.notificationPermission,
+        );
 
-      expect(location, AppRoutes.login);
-    });
+        expect(location, AppRoutes.login);
+      },
+    );
 
     testWidgets('splash advances to onboarding rather than hanging', (
       tester,
@@ -425,7 +422,6 @@ void main() {
 
       expect(location, AppRoutes.splash);
     });
-
 
     testWidgets('the loading screen does not redirect itself away', (
       tester,
@@ -579,10 +575,7 @@ void main() {
       (tester) async {
         final location = await resolve(
           tester,
-          _authenticated(
-            phoneVerified: true,
-            passcodeSet: false,
-          ),
+          _authenticated(phoneVerified: true, passcodeSet: false),
           AppRoutes.home,
         );
 
@@ -599,10 +592,7 @@ void main() {
         AppRoutes.home,
       );
 
-      expect(
-        location,
-        '${AppRoutes.verifyEmail}?email=amina%40bonde.app',
-      );
+      expect(location, '${AppRoutes.verifyEmail}?email=amina%40bonde.app');
     });
 
     testWidgets('email verification outranks an unverified phone', (
@@ -664,7 +654,11 @@ void main() {
           entry.value,
           entry.key,
         );
-        expect(location, startsWith(entry.key), reason: 'bounced off ${entry.key}');
+        expect(
+          location,
+          startsWith(entry.key),
+          reason: 'bounced off ${entry.key}',
+        );
       }
     });
 
@@ -674,10 +668,7 @@ void main() {
       // The phone screens are excluded from the step gate. Without that, a user
       // verifying their phone from the banner mid-flow would be yanked to
       // /verify-email and lose the OTP they just requested.
-      for (final from in [
-        AppRoutes.phoneVerification,
-        AppRoutes.phoneOtp,
-      ]) {
+      for (final from in [AppRoutes.phoneVerification, AppRoutes.phoneOtp]) {
         final location = await resolve(
           tester,
           _authenticated(emailVerified: false),
@@ -718,10 +709,7 @@ void main() {
     ) async {
       final location = await resolve(
         tester,
-        _authenticated(
-          phoneVerified: false,
-          passcodeSet: false,
-        ),
+        _authenticated(phoneVerified: false, passcodeSet: false),
         AppRoutes.home,
       );
 
@@ -817,17 +805,18 @@ void main() {
       expect(location, AppRoutes.login);
     });
 
-    testWidgets('an expired session on the loading screen also lands on login', (
-      tester,
-    ) async {
-      final location = await resolveWithoutSettling(
-        tester,
-        const SessionState.sessionExpired(),
-        AppRoutes.loading,
-      );
+    testWidgets(
+      'an expired session on the loading screen also lands on login',
+      (tester) async {
+        final location = await resolveWithoutSettling(
+          tester,
+          const SessionState.sessionExpired(),
+          AppRoutes.loading,
+        );
 
-      expect(location, AppRoutes.login);
-    });
+        expect(location, AppRoutes.login);
+      },
+    );
 
     testWidgets('a first-time visitor still sees the carousel from splash', (
       tester,
@@ -894,20 +883,21 @@ void main() {
       expect(location, AppRoutes.enterPasscode);
     });
 
-    testWidgets('a locked restore awaiting its passcode state holds the splash', (
-      tester,
-    ) async {
-      // Stage 1 not yet answered: nothing can be decided, so hold. Sending the
-      // user to /enter-passcode here would ask for a passcode we do not know
-      // they have.
-      final location = await resolveWithoutSettling(
-        tester,
-        _authenticatedUnhydrated(),
-        AppRoutes.splash,
-      );
+    testWidgets(
+      'a locked restore awaiting its passcode state holds the splash',
+      (tester) async {
+        // Stage 1 not yet answered: nothing can be decided, so hold. Sending the
+        // user to /enter-passcode here would ask for a passcode we do not know
+        // they have.
+        final location = await resolveWithoutSettling(
+          tester,
+          _authenticatedUnhydrated(),
+          AppRoutes.splash,
+        );
 
-      expect(location, isNot(AppRoutes.enterPasscode));
-    });
+        expect(location, isNot(AppRoutes.enterPasscode));
+      },
+    );
 
     testWidgets('a locked restore is not left waiting on the loading screen', (
       tester,
@@ -974,17 +964,18 @@ void main() {
       expect(location, isNot(AppRoutes.passcodeSetup));
     });
 
-    testWidgets('a locked restore off the loading screen asks for the passcode', (
-      tester,
-    ) async {
-      final location = await resolveWithoutSettling(
-        tester,
-        _authenticated(passcodeUnlocked: false, isRestoredSession: true),
-        AppRoutes.loading,
-      );
+    testWidgets(
+      'a locked restore off the loading screen asks for the passcode',
+      (tester) async {
+        final location = await resolveWithoutSettling(
+          tester,
+          _authenticated(passcodeUnlocked: false, isRestoredSession: true),
+          AppRoutes.loading,
+        );
 
-      expect(location, AppRoutes.enterPasscode);
-    });
+        expect(location, AppRoutes.enterPasscode);
+      },
+    );
   });
 
   group('the passcode unlock gate', () {
@@ -995,10 +986,7 @@ void main() {
     ) async {
       final location = await resolve(
         tester,
-        _authenticated(
-          passcodeUnlocked: false,
-          isRestoredSession: true,
-        ),
+        _authenticated(passcodeUnlocked: false, isRestoredSession: true),
         AppRoutes.home,
       );
 
@@ -1008,10 +996,7 @@ void main() {
     testWidgets('unlocking releases the shell', (tester) async {
       final location = await resolve(
         tester,
-        _authenticated(
-          passcodeUnlocked: true,
-          isRestoredSession: true,
-        ),
+        _authenticated(passcodeUnlocked: true, isRestoredSession: true),
         AppRoutes.home,
       );
 
@@ -1024,10 +1009,7 @@ void main() {
       // Signing in just proved identity, so the unlock gate must not run.
       final location = await resolve(
         tester,
-        _authenticated(
-          passcodeUnlocked: false,
-          isRestoredSession: false,
-        ),
+        _authenticated(passcodeUnlocked: false, isRestoredSession: false),
         AppRoutes.home,
       );
 

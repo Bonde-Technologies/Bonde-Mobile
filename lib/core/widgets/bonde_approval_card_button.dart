@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
@@ -52,7 +54,7 @@ class BondeApprovalCardButton extends StatelessWidget {
     final enabled = onPressed != null && !isLoading;
 
     final child = Row(
-      mainAxisSize: mainAxisSize(expanded),
+      mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (isLoading) ...[
@@ -83,11 +85,15 @@ class BondeApprovalCardButton extends StatelessWidget {
     );
 
     final radius = context.dsR(16);
-    final minSize = Size(0, context.dsH(52));
+    // The minimum grows with the platform font so the label never clips, while
+    // the common case keeps the compact 52dp height (mirrors `BondeButton`).
+    final double height = math.max(
+      context.dsH(52),
+      context.fitTextHeight(16, verticalPadding: 8),
+    );
+    final Size minimumSize = Size(expanded ? double.infinity : 0, height);
     final style = ButtonStyle(
-      minimumSize: WidgetStateProperty.all(
-        expanded ? Size(double.infinity, context.dsH(52)) : minSize,
-      ),
+      minimumSize: WidgetStateProperty.all(minimumSize),
       shape: WidgetStateProperty.all(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
       ),
@@ -97,40 +103,33 @@ class BondeApprovalCardButton extends StatelessWidget {
       foregroundColor: WidgetStateProperty.all(Colors.white),
     );
 
-    return SizedBox(
-      height: context.dsH(52),
-      width: expanded ? double.infinity : null,
-      child: switch (_variant) {
-        _BondeApprovalVariant.solid => FilledButton(
-          onPressed: enabled ? onPressed : null,
-          style: FilledButton.styleFrom(
-            backgroundColor: Brand.primary,
-            elevation: 0,
-          ).merge(style),
-          child: child,
-        ),
-        _BondeApprovalVariant.subtle => OutlinedButton(
-          onPressed: enabled ? onPressed : null,
-          style: OutlinedButton.styleFrom(
-            backgroundColor: Brand.fieldFill,
-            side: const BorderSide(color: Brand.fieldBorder, width: 1),
-          ).merge(style),
-          child: child,
-        ),
-        _BondeApprovalVariant.destructive => OutlinedButton(
-          onPressed: enabled ? onPressed : null,
-          style: OutlinedButton.styleFrom(
-            backgroundColor: Brand.rejectFill,
-            side: const BorderSide(color: Brand.rejectBorder, width: 1),
-          ).merge(style),
-          child: child,
-        ),
-      },
-    );
+    return switch (_variant) {
+      _BondeApprovalVariant.solid => FilledButton(
+        onPressed: enabled ? onPressed : null,
+        style: FilledButton.styleFrom(
+          backgroundColor: Brand.primary,
+          elevation: 0,
+        ).merge(style),
+        child: child,
+      ),
+      _BondeApprovalVariant.subtle => OutlinedButton(
+        onPressed: enabled ? onPressed : null,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Brand.fieldFill,
+          side: const BorderSide(color: Brand.fieldBorder, width: 1),
+        ).merge(style),
+        child: child,
+      ),
+      _BondeApprovalVariant.destructive => OutlinedButton(
+        onPressed: enabled ? onPressed : null,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Brand.rejectFill,
+          side: const BorderSide(color: Brand.rejectBorder, width: 1),
+        ).merge(style),
+        child: child,
+      ),
+    };
   }
-
-  MainAxisSize mainAxisSize(bool expanded) =>
-      expanded ? MainAxisSize.max : MainAxisSize.min;
 }
 
 enum _BondeApprovalVariant { solid, subtle, destructive }

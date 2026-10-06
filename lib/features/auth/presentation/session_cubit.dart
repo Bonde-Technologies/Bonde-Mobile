@@ -131,7 +131,8 @@ class SessionCubit extends Cubit<SessionState> {
         session: AuthSessionData(
           accessToken: accessToken,
           refreshToken: await _tokenStorage.readRefreshToken() ?? '',
-          expiry: await _tokenStorage.readExpiry() ??
+          expiry:
+              await _tokenStorage.readExpiry() ??
               DateTime.now().add(const Duration(minutes: 15)),
         ),
         passcodeSet: passcodeSet,
@@ -304,18 +305,18 @@ class SessionCubit extends Cubit<SessionState> {
       // typing on the passcode screen. The verification gates are downstream of
       // the passcode regardless, so nothing is waiting on this yet.
       unawaited(
-      _hydrateProfile(accessToken: accessToken).then((user) {
-        if (user != null) return;
-        // Stage 1 already answered, so the user is on the passcode screen and
-        // the profile is the only thing standing between them and the rest of
-        // onboarding. If it never lands there is nothing in flight to release
-        // the router, so fail closed rather than park on `/loading` forever.
-        final current = state;
-        if (current is SessionAuthenticated && current.user == null) {
-          unawaited(_endSession(const SessionState.loggedOut()));
-        }
-      }),
-    );
+        _hydrateProfile(accessToken: accessToken).then((user) {
+          if (user != null) return;
+          // Stage 1 already answered, so the user is on the passcode screen and
+          // the profile is the only thing standing between them and the rest of
+          // onboarding. If it never lands there is nothing in flight to release
+          // the router, so fail closed rather than park on `/loading` forever.
+          final current = state;
+          if (current is SessionAuthenticated && current.user == null) {
+            unawaited(_endSession(const SessionState.loggedOut()));
+          }
+        }),
+      );
     } on TimeoutException {
       await _failBoot();
     } on Exception catch (_) {

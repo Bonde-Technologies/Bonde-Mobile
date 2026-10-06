@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -8,10 +6,10 @@ import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_otp_fields.dart';
+import '../../../core/widgets/bonde_resend_countdown.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -32,8 +30,6 @@ class PhoneOtpScreen extends StatefulWidget {
   /// service locator + [SessionCubit]. Injected in tests.
   final AuthBloc? bloc;
 
-  static const int _secondsPerResend = 59;
-
   @override
   State<PhoneOtpScreen> createState() => _PhoneOtpScreenState();
 }
@@ -49,8 +45,6 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
   late final bool _ownsBloc;
 
   bool _submitting = false;
-  int _secondsRemaining = PhoneOtpScreen._secondsPerResend;
-  Timer? _timer;
 
   bool get _canSubmit => _controllers.every((c) => c.text.isNotEmpty);
 
@@ -75,12 +69,10 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
           session: context.read<SessionCubit>(),
           feedback: getIt<UiFeedbackService>(),
         );
-    _startTimer();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
     for (final controller in _controllers) {
       controller.dispose();
     }
@@ -89,20 +81,6 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
     }
     if (_ownsBloc) _bloc.close();
     super.dispose();
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-    setState(() {
-      _secondsRemaining = PhoneOtpScreen._secondsPerResend;
-    });
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (_secondsRemaining > 0) {
-        setState(() => _secondsRemaining--);
-      } else {
-        timer.cancel();
-      }
-    });
   }
 
   void _submit() {
@@ -117,43 +95,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
   }
 
   void _resend() {
-    _startTimer();
     _bloc.add(AuthResendPhoneOtp(phone: widget.phone));
-  }
-
-  Widget _buildResend(BuildContext context) {
-    final bool canResend = _secondsRemaining == 0;
-
-    final Widget child = canResend
-        ? Text(
-            'Resend code',
-            style: TextStyle(
-              color: Brand.primary,
-              fontSize: context.dsSp(14),
-              fontWeight: FontWeight.bold,
-            ),
-          )
-        : RichText(
-            textAlign: TextAlign.center,
-            text: TextSpan(
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: context.dsSp(14),
-              ),
-              children: [
-                const TextSpan(text: 'Resend code in '),
-                TextSpan(
-                  text: '0:${_secondsRemaining.toString().padLeft(2, '0')}',
-                  style: const TextStyle(
-                    color: Brand.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          );
-
-    return GestureDetector(onTap: canResend ? _resend : null, child: child);
   }
 
   @override
@@ -201,7 +143,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                 ),
                 child: Center(
                   child: Container(
-                    padding: const EdgeInsets.all(12),
+                    padding: EdgeInsets.all(context.dsW(12)),
                     child: Image.asset(
                       'assets/icons/verification/phone.png',
                       width: context.dsW(48),
@@ -225,7 +167,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
             SizedBox(height: context.dsH(12)),
             Center(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                 child: RichText(
                   textAlign: TextAlign.center,
                   text: TextSpan(
@@ -264,7 +206,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
               isLoading: _submitting,
             ),
             SizedBox(height: context.dsH(24)),
-            Center(child: _buildResend(context)),
+            Center(child: BondeResendCountdown(onResend: _resend)),
             SizedBox(height: context.dsH(24)),
           ],
         ),

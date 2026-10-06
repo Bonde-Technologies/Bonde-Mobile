@@ -6,7 +6,6 @@ import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/bonde_button.dart';
@@ -16,6 +15,7 @@ import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/auth_page_header.dart';
 
 /// Forgot-password screen (first step of the reset flow): collects the user's
 /// email and submits an [AuthForgotPasswordRequested] through [AuthBloc].
@@ -111,28 +111,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: context.dsH(64)),
-            // Brand logo
-            Center(
-              child: Image.asset(
-                'assets/logo/logo.png',
-                width: context.dsW(120),
-              ),
-            ),
-            SizedBox(height: context.dsH(36)),
-            // Title & subtitle
-            Center(
-              child: Text(
-                'Reset Password',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: context.dsSp(32),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(12)),
-            Center(
-              child: Padding(
+            AuthPageHeader(
+              title: 'Reset Password',
+              subtitleWidget: Padding(
                 padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                 child: Text(
                   'Enter your registered email. We will send you a code to reset your password.',
@@ -145,7 +126,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
               ),
             ),
-            SizedBox(height: context.dsH(36)),
             // Email
             BondeTextField.emailOrPhone(
               controller: _emailController,
@@ -163,34 +143,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               isLoading: _submitting,
             ),
             SizedBox(height: context.dsH(24)),
-            // Back to login
-            Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Back to ',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: context.dsSp(14),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => context.go(AppRoutes.login),
-                      child: Text(
-                        'Login',
-                        style: TextStyle(
-                          color: Brand.primary,
-                          fontSize: context.dsSp(14),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            AuthFooterLink(
+              prompt: 'Back to ',
+              action: 'Login',
+              onTap: () => context.go(AppRoutes.login),
             ),
             SizedBox(height: context.dsH(24)),
           ],

@@ -50,7 +50,8 @@ void main() {
       expect(
         StorageKeys.biometricsPrompted.split('.').first,
         StorageKeys.onboardingSeen.split('.').first,
-        reason: 'must share the namespace cleared only by PrefsStorage.clearAll',
+        reason:
+            'must share the namespace cleared only by PrefsStorage.clearAll',
       );
       expect(prefsKeys, isNot(contains(StorageKeys.biometricsPrompted)));
     });

@@ -4,6 +4,7 @@ import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/date_helpers.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_approval_card_button.dart';
+import '../../../../core/widgets/bonde_status_chip.dart';
 import '../../data/approval_item.dart';
 import 'approval_avatar.dart';
 
@@ -160,25 +161,7 @@ class ApprovalCard extends StatelessWidget {
       ApprovalStatus.declined => ('DECLINED', Brand.error),
     };
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(8),
-        vertical: context.dsH(3),
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(context.dsR(6)),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontSize: context.dsSp(10),
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
+    return BondeStatusChip(label: label, color: color, compact: true);
   }
 
   Widget _noteRow(BuildContext context) {

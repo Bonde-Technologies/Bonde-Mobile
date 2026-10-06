@@ -22,17 +22,17 @@ class BondeSegmentedTabs extends StatelessWidget {
     required this.options,
     required this.selectedIndex,
     required this.onChanged,
-    this.padding = const EdgeInsets.all(4),
+    this.padding,
   });
 
   final List<BondeSegmentOption> options;
   final int selectedIndex;
   final ValueChanged<int> onChanged;
-  final EdgeInsets padding;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: padding,
+    padding: padding ?? EdgeInsets.all(context.dsW(4)),
     decoration: BoxDecoration(
       color: Brand.surfaceContainerHigh,
       borderRadius: BorderRadius.circular(context.dsR(22)),
@@ -108,9 +108,11 @@ class _Segment extends StatelessWidget {
                 horizontal: context.dsW(6),
                 vertical: context.dsH(2),
               ),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: Brand.primary,
-                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderRadius: BorderRadius.all(
+                  Radius.circular(context.dsR(12)),
+                ),
               ),
               child: Text(
                 '$badge',

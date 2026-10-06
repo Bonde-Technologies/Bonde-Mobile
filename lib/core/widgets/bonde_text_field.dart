@@ -180,7 +180,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
           errorText: widget.errorText,
           prefixIcon: widget.prefixIconAsset != null
               ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: EdgeInsets.symmetric(horizontal: context.dsW(12)),
                   child: ColorFiltered(
                     colorFilter: const ColorFilter.mode(
                       Brand.fieldIcon,

@@ -26,7 +26,10 @@ void main() {
     setViewport(tester, size);
     setTextScale(tester, textScale);
     await tester.pumpWidget(
-      MaterialApp(theme: BondeTheme.dark(), home: Scaffold(body: Center(child: child))),
+      MaterialApp(
+        theme: BondeTheme.dark(),
+        home: Scaffold(body: Center(child: child)),
+      ),
     );
     await tester.pump();
   }
@@ -65,14 +68,15 @@ void main() {
   }
 
   group('label containment', () {
-    final variants = <String, Widget Function({required VoidCallback onPressed})>{
-      'primary': ({required onPressed}) =>
-          BondeButton.primary(onPressed: onPressed, label: 'Verify'),
-      'outlined': ({required onPressed}) =>
-          BondeButton.outlined(onPressed: onPressed, label: 'Verify'),
-      'text': ({required onPressed}) =>
-          BondeButton.text(onPressed: onPressed, label: 'Verify'),
-    };
+    final variants =
+        <String, Widget Function({required VoidCallback onPressed})>{
+          'primary': ({required onPressed}) =>
+              BondeButton.primary(onPressed: onPressed, label: 'Verify'),
+          'outlined': ({required onPressed}) =>
+              BondeButton.outlined(onPressed: onPressed, label: 'Verify'),
+          'text': ({required onPressed}) =>
+              BondeButton.text(onPressed: onPressed, label: 'Verify'),
+        };
 
     variants.forEach((name, build) {
       testWidgets('$name contains its label at the default scale', (
@@ -86,11 +90,7 @@ void main() {
         testWidgets('$name contains its label at ${scale.label} text scale', (
           tester,
         ) async {
-          await pump(
-            tester,
-            build(onPressed: () {}),
-            textScale: scale.scale,
-          );
+          await pump(tester, build(onPressed: () {}), textScale: scale.scale);
           expectLabelContained(tester);
         });
       }
@@ -98,22 +98,23 @@ void main() {
   });
 
   group('long labels', () {
-    testWidgets('a primary button scales the label down instead of truncating', (
-      tester,
-    ) async {
-      await pump(
-        tester,
-        BondeButton.primary(onPressed: () {}, label: longLabel),
-      );
+    testWidgets(
+      'a primary button scales the label down instead of truncating',
+      (tester) async {
+        await pump(
+          tester,
+          BondeButton.primary(onPressed: () {}, label: longLabel),
+        );
 
-      final Text text = tester.widget<Text>(find.byType(Text).first);
-      expect(
-        text.overflow,
-        isNot(TextOverflow.ellipsis),
-        reason: 'truncating a label misrepresents the action',
-      );
-      expectLabelContained(tester);
-    });
+        final Text text = tester.widget<Text>(find.byType(Text).first);
+        expect(
+          text.overflow,
+          isNot(TextOverflow.ellipsis),
+          reason: 'truncating a label misrepresents the action',
+        );
+        expectLabelContained(tester);
+      },
+    );
 
     testWidgets('a long label stays contained at the smallest viewport', (
       tester,
@@ -142,17 +143,13 @@ void main() {
     testWidgets('a taller font makes the button taller', (tester) async {
       await pump(tester, BondeButton.primary(onPressed: () {}, label: 'Login'));
 
-      final double base = tester
-          .getSize(find.byType(FilledButton))
-          .height;
+      final double base = tester.getSize(find.byType(FilledButton)).height;
 
       setTextScale(tester, 2.0);
       await tester.pump();
       await tester.pump();
 
-      final double scaled = tester
-          .getSize(find.byType(FilledButton))
-          .height;
+      final double scaled = tester.getSize(find.byType(FilledButton)).height;
 
       expect(
         scaled,
@@ -202,7 +199,10 @@ void main() {
     });
 
     testWidgets('a null callback is disabled', (tester) async {
-      await pump(tester, const BondeButton.primary(onPressed: null, label: 'Login'));
+      await pump(
+        tester,
+        const BondeButton.primary(onPressed: null, label: 'Login'),
+      );
 
       final FilledButton button = tester.widget<FilledButton>(
         find.byType(FilledButton),
@@ -210,27 +210,28 @@ void main() {
       expect(button.onPressed, isNull);
     });
 
-    testWidgets('the loading state shows a spinner, keeps the label, blocks taps', (
-      tester,
-    ) async {
-      var taps = 0;
-      await pump(
-        tester,
-        BondeButton.primary(
-          onPressed: () => taps++,
-          label: 'Login',
-          isLoading: true,
-        ),
-      );
+    testWidgets(
+      'the loading state shows a spinner, keeps the label, blocks taps',
+      (tester) async {
+        var taps = 0;
+        await pump(
+          tester,
+          BondeButton.primary(
+            onPressed: () => taps++,
+            label: 'Login',
+            isLoading: true,
+          ),
+        );
 
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      // The label stays so the user still knows *what* is loading, and so the
-      // button does not change width mid-request.
-      expect(find.text('Login'), findsOneWidget);
-      expectLabelContained(tester);
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        // The label stays so the user still knows *what* is loading, and so the
+        // button does not change width mid-request.
+        expect(find.text('Login'), findsOneWidget);
+        expectLabelContained(tester);
 
-      await tester.tap(find.text('Login'), warnIfMissed: false);
-      expect(taps, 0);
-    });
+        await tester.tap(find.text('Login'), warnIfMissed: false);
+        expect(taps, 0);
+      },
+    );
   });
 }

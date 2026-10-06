@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_palette.dart';
@@ -68,7 +70,12 @@ class ApprovalActionButtons extends StatelessWidget {
 
   Widget _securityApproveButton(BuildContext context) => SizedBox(
     width: double.infinity,
-    height: context.dsH(60),
+    // Two stacked lines (16 + 11) must stay inside the CTA as the platform
+    // font grows, so the height tracks the scaled text rather than a fixed 60.
+    height: math.max(
+      context.dsH(60),
+      context.fitTextHeight(27, verticalPadding: 10),
+    ),
     child: FilledButton(
       onPressed: isApproving ? null : onApprove,
       style: FilledButton.styleFrom(
@@ -79,31 +86,31 @@ class ApprovalActionButtons extends StatelessWidget {
         ),
       ),
       child: isApproving
-          ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2.4),
+          ? SizedBox(
+              width: context.dsW(20),
+              height: context.dsH(20),
+              child: const CircularProgressIndicator(strokeWidth: 2.4),
             )
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                const Icon(Icons.fingerprint_rounded, size: 22),
+                Icon(Icons.fingerprint_rounded, size: context.dsW(22)),
                 SizedBox(width: context.dsW(10)),
-                const Column(
+                Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
                       'Verify & Approve',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: context.dsSp(16),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       'Use Face ID or fingerprint',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: context.dsSp(11),
                         color: Brand.primaryContainer,
                       ),
                     ),

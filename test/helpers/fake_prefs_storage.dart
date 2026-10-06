@@ -78,4 +78,3 @@ class FakePrefsStorage implements PrefsStorage {
     lastLoggedInAt = null;
   }
 }
-

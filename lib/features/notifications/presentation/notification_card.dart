@@ -151,7 +151,9 @@ class _IconTile extends StatelessWidget {
     width: context.dsW(44),
     height: context.dsW(44),
     decoration: BoxDecoration(
-      color: unread ? Brand.primary.withValues(alpha: 0.18) : Brand.surfaceContainerHigh,
+      color: unread
+          ? Brand.primary.withValues(alpha: 0.18)
+          : Brand.surfaceContainerHigh,
       borderRadius: BorderRadius.circular(context.dsR(14)),
     ),
     padding: EdgeInsets.all(context.dsW(10)),

@@ -44,10 +44,7 @@ class PhoneVerificationBanner extends StatelessWidget {
     final dsSp = context.dsSp;
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: dsW(12),
-        vertical: dsH(12),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: dsW(12), vertical: dsH(12)),
       decoration: BoxDecoration(
         color: const Color(0xFF1B191A),
         borderRadius: BorderRadius.circular(dsR(16)),

@@ -22,8 +22,10 @@ class PasscodeRepository {
   }
 
   /// One-time setup (`POST /passcode`). 409 when already set.
-  Future<void> create(String passcode) =>
-      _api.post<void>(Endpoints.passcode, data: <String, dynamic>{'passcode': passcode});
+  Future<void> create(String passcode) => _api.post<void>(
+    Endpoints.passcode,
+    data: <String, dynamic>{'passcode': passcode},
+  );
 
   /// Change the passcode (`PATCH /passcode`); requires the current one.
   Future<void> update({

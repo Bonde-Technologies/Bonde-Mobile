@@ -17,6 +17,7 @@ import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/auth_page_header.dart';
 
 /// Login screen: collects email/password and submits an
 /// [AuthLoginRequested] through [AuthBloc].
@@ -150,37 +151,10 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: context.dsH(64)),
-            // Brand logo
-            Center(
-              child: Image.asset(
-                'assets/logo/logo.png',
-                width: context.dsW(120),
-              ),
+            const AuthPageHeader(
+              title: 'Welcome Back',
+              subtitle: 'Sign in to manage your AI finance agents',
             ),
-            SizedBox(height: context.dsH(36)),
-            // Title & subtitle
-            Center(
-              child: Text(
-                'Welcome Back',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: context.dsSp(32),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(8)),
-            Center(
-              child: Text(
-                'Sign in to manage your AI finance agents',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white60,
-                  fontSize: context.dsSp(15),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(36)),
             // Email
             BondeTextField.emailOrPhone(
               controller: _emailController,
@@ -223,34 +197,10 @@ class _LoginScreenState extends State<LoginScreen> {
               isLoading: _submitting,
             ),
             SizedBox(height: context.dsH(24)),
-            // Don't have an account
-            Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      "Don't have an account? ",
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: context.dsSp(14),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => context.go(AppRoutes.register),
-                      child: Text(
-                        'Sign Up',
-                        style: TextStyle(
-                          color: Brand.primary,
-                          fontSize: context.dsSp(14),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            AuthFooterLink(
+              prompt: "Don't have an account? ",
+              action: 'Sign Up',
+              onTap: () => context.go(AppRoutes.register),
             ),
             SizedBox(height: context.dsH(24)),
           ],

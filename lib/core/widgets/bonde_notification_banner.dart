@@ -37,8 +37,7 @@ class BondeNotificationBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final String? title = this.title;
     final String? body = this.body;
-    if ((title == null || title.isEmpty) &&
-        (body == null || body.isEmpty)) {
+    if ((title == null || title.isEmpty) && (body == null || body.isEmpty)) {
       return const SizedBox.shrink();
     }
 
@@ -68,9 +67,7 @@ class BondeNotificationBanner extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Brand.bannerSurface,
                 borderRadius: BorderRadius.circular(context.dsR(22)),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.08),
-                ),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
