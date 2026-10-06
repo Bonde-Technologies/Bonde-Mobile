@@ -88,11 +88,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         refreshToken: refreshToken ?? '',
         expiry: expiry,
       );
-      emit(
-        await _phoneVerified()
-            ? const AuthSuccess()
-            : const AuthNeedsPhoneVerification(phone: ''),
-      );
+      // Signing in never requests phone verification. Only registration does
+      // (via the email-verification handoff); afterwards an unverified phone is
+      // nudged by the dashboard banner, not gated at the router.
+      emit(const AuthSuccess());
     } on Exception catch (e) {
       if (e is ApiFailure && e.statusCode == 403) {
         emit(AuthEmailVerificationRequired(email: event.email));
@@ -328,20 +327,5 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _onLogout(AuthLogoutRequested _, Emitter<AuthState> emit) async {
     await _session.logout();
     emit(const AuthLoggedOut());
-  }
-
-  /// Post-login onboarding gate. A failed profile read degrades to "verified"
-  /// so a network blip can never strand an otherwise-good sign-in.
-  Future<bool> _phoneVerified() async {
-    try {
-      final response = await _api.get<dynamic>(Endpoints.profile);
-      final data = response.data;
-      if (data is Map<String, dynamic>) {
-        return data['phoneVerified'] as bool? ?? false;
-      }
-    } on Exception {
-      // fall through to verified
-    }
-    return true;
   }
 }

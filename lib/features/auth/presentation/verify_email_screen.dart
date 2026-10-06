@@ -68,6 +68,10 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
 
   String? _registrationToken;
   bool _submitting = false;
+
+  /// True while the auto-login that follows a registration is still in flight.
+  /// Only that path is obliged to continue into phone verification.
+  bool _registrationHandoff = false;
   int _secondsRemaining = VerifyEmailScreen._secondsPerResend;
   Timer? _timer;
 
@@ -150,6 +154,10 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     final pending = AppGlobals.pendingAutoLogin;
     if (pending != null && pending.email == widget.email) {
       AppGlobals.pendingAutoLogin = null;
+      // This sign-in is the tail of a *registration*, so it still owes phone
+      // verification. A plain login does not — see [AuthBloc._onLogin] — so the
+      // handoff has to be what carries that intent across the auto-login.
+      _registrationHandoff = true;
       _bloc.add(
         AuthLoginRequested(email: pending.email, password: pending.password),
       );
@@ -227,7 +235,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
         case AuthSuccess():
           if (!mounted) return;
           setState(() => _submitting = false);
-          context.go(AppRoutes.home);
+          // Registration still asks for a phone; a normal sign-in goes home and
+          // is nudged by the dashboard banner instead.
+          context.go(
+            _registrationHandoff ? AppRoutes.phoneVerification : AppRoutes.home,
+          );
         default:
           break;
       }

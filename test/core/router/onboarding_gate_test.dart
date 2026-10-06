@@ -9,14 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// `passcodeSet` is nullable on purpose — see the pending-hydration group below.
 OnboardingStep? resolve({
   bool emailVerified = true,
-  bool phoneVerified = true,
   bool? passcodeSet = true,
-  bool phoneVerificationSkipped = false,
 }) => resolveOnboardingStep(
   emailVerified: emailVerified,
-  phoneVerified: phoneVerified,
   passcodeSet: passcodeSet,
-  phoneVerificationSkipped: phoneVerificationSkipped,
 );
 
 void main() {
@@ -28,29 +24,13 @@ void main() {
     test('reports each outstanding requirement in canonical order', () {
       expect(resolve(passcodeSet: false), OnboardingStep.passcode);
       expect(resolve(emailVerified: false), OnboardingStep.email);
-      expect(resolve(phoneVerified: false), OnboardingStep.phone);
     });
 
-    test('email verification outranks every later step', () {
-      expect(
-        resolve(
-          emailVerified: false,
-          phoneVerified: false,
-          passcodeSet: true,
-        ),
-        OnboardingStep.email,
-      );
-    });
-
-    test('phone verification comes after earlier steps', () {
-      expect(
-        resolve(
-          phoneVerified: false,
-          passcodeSet: true,
-          emailVerified: true,
-        ),
-        OnboardingStep.phone,
-      );
+    // Phone verification is not a gate. A returning user whose phone is
+    // unverified reaches the shell and is nudged by the dashboard banner; the
+    // router must never redirect them back into verification.
+    test('an unverified phone never claims a step', () {
+      expect(resolve(), isNull);
     });
   });
 
@@ -62,37 +42,62 @@ void main() {
       expect(resolve(passcodeSet: false), OnboardingStep.passcode);
     });
 
-    test('skipping phone verification skips the phone step', () {
+    test('there is no phone step left to skip', () {
+      // There is deliberately no skip flag any more. The phone is either
+      // verified or it is not, and in the latter case the dashboard banner
+      // keeps asking on every visit.
+      expect(resolve(passcodeSet: true, emailVerified: true), isNull);
+    });
+
+    test('an unverified phone does not suppress the email step', () {
+      const unverifiedPhone = AuthUserData(
+        id: 'u1',
+        email: 'a@b.co',
+        isEmailVerified: false,
+        isPhoneVerified: false,
+      );
+
       expect(
-        resolve(
-          phoneVerified: false,
+        resolveOnboardingStepForSession(
           passcodeSet: true,
-          emailVerified: true,
-          phoneVerificationSkipped: true,
+          user: unverifiedPhone,
         ),
-        isNull,
+        OnboardingStep.email,
       );
     });
 
-    test('skipping the phone step still forces earlier requirements', () {
+    test('an unverified phone does not suppress the passcode step', () {
+      const unverifiedPhone = AuthUserData(
+        id: 'u1',
+        email: 'a@b.co',
+        isEmailVerified: true,
+        isPhoneVerified: false,
+      );
+
       expect(
-        resolve(
-          phoneVerified: false,
+        resolveOnboardingStepForSession(
           passcodeSet: false,
-          phoneVerificationSkipped: true,
+          user: unverifiedPhone,
         ),
         OnboardingStep.passcode,
       );
     });
 
-    test('a skip cannot suppress the email step', () {
+    test('a verified-email user with an unverified phone reaches the shell', () {
+      // The whole point: no redirect, no trap. The banner is the only prompt.
+      const unverifiedPhone = AuthUserData(
+        id: 'u1',
+        email: 'a@b.co',
+        isEmailVerified: true,
+        isPhoneVerified: false,
+      );
+
       expect(
-        resolve(
-          emailVerified: false,
-          phoneVerified: false,
-          phoneVerificationSkipped: true,
+        resolveOnboardingStepForSession(
+          passcodeSet: true,
+          user: unverifiedPhone,
         ),
-        OnboardingStep.email,
+        isNull,
       );
     });
 
@@ -110,11 +115,7 @@ void main() {
       );
 
       expect(
-        resolveOnboardingStepForSession(
-          passcodeSet: true,
-          user: user,
-          phoneVerificationSkipped: false,
-        ),
+        resolveOnboardingStepForSession(passcodeSet: true, user: user),
         isNull,
       );
     });
@@ -139,52 +140,30 @@ void main() {
       expect(resolve(passcodeSet: null, emailVerified: false), isNull);
     });
 
-    test('an unknown passcode state is not repaired by skipping the phone', () {
-      expect(
-        resolve(passcodeSet: null, phoneVerificationSkipped: true),
-        isNull,
-      );
-    });
-
     test('an unknown passcode state outranks a known unmet email step', () {
       // Ordering must not leak: while the passcode question is open, nothing
       // below it may be decided.
-      expect(
-        resolve(passcodeSet: null, emailVerified: false, phoneVerified: false),
-        isNull,
-      );
+      expect(resolve(passcodeSet: null, emailVerified: false), isNull);
     });
 
     test('a known-unset passcode is still reported without a profile', () {
       // The profile may still be loading, but this answer is already in hand.
       expect(
-        resolveOnboardingStepForSession(
-          passcodeSet: false,
-          user: null,
-          phoneVerificationSkipped: false,
-        ),
+        resolveOnboardingStepForSession(passcodeSet: false, user: null),
         OnboardingStep.passcode,
       );
     });
 
     test('the session resolver waits when the passcode state is unknown', () {
       expect(
-        resolveOnboardingStepForSession(
-          passcodeSet: null,
-          user: null,
-          phoneVerificationSkipped: false,
-        ),
+        resolveOnboardingStepForSession(passcodeSet: null, user: null),
         isNull,
       );
     });
 
     test('the session resolver waits when only the profile is missing', () {
       expect(
-        resolveOnboardingStepForSession(
-          passcodeSet: true,
-          user: null,
-          phoneVerificationSkipped: false,
-        ),
+        resolveOnboardingStepForSession(passcodeSet: true, user: null),
         isNull,
       );
     });
@@ -193,25 +172,26 @@ void main() {
   group('OnboardingStep.owns', () {
     test('each step owns its own screens', () {
       expect(OnboardingStep.email.owns(AppRoutes.verifyEmail), isTrue);
-      expect(OnboardingStep.phone.owns(AppRoutes.phoneVerification), isTrue);
-      expect(OnboardingStep.phone.owns(AppRoutes.phoneOtp), isTrue);
-
       expect(OnboardingStep.passcode.owns(AppRoutes.passcodeSetup), isTrue);
     });
 
     test('a step does not claim another step\'s screens', () {
-      expect(OnboardingStep.email.owns(AppRoutes.phoneOtp), isFalse);
-
+      expect(OnboardingStep.email.owns(AppRoutes.home), isFalse);
       expect(OnboardingStep.passcode.owns(AppRoutes.home), isFalse);
+    });
+
+    test('no step claims the phone verification screens', () {
+      // They are not steps any more, so they must not be mistaken for one.
+      // `app_router` excludes them from the gate explicitly instead.
+      for (final step in OnboardingStep.values) {
+        expect(step.owns(AppRoutes.phoneVerification), isFalse);
+        expect(step.owns(AppRoutes.phoneOtp), isFalse);
+      }
     });
 
     test('ignores query parameters and fragments', () {
       // The router compares `matchedLocation` (no query) while assertions read
       // the full URI, so both forms have to resolve to the same step.
-      expect(
-        OnboardingStep.phone.owns('${AppRoutes.phoneOtp}?phone=%2B234801'),
-        isTrue,
-      );
       expect(
         OnboardingStep.email.owns('${AppRoutes.verifyEmail}?email=a@b.com'),
         isTrue,
@@ -232,8 +212,7 @@ void main() {
       expect(OnboardingStep.email.location(email: ''), AppRoutes.verifyEmail);
     });
 
-    test('the remaining steps are parameterless', () {
-      expect(OnboardingStep.phone.location(), AppRoutes.phoneVerification);
+    test('the remaining step is parameterless', () {
       expect(OnboardingStep.passcode.location(), AppRoutes.passcodeSetup);
     });
   });

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/config/app_globals.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
@@ -71,12 +70,10 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
     _bloc.add(AuthUpdatePhoneRequested(phone: _phoneController.text.trim()));
   }
 
-  /// Defer onboarding phone verification and head to the shell. The phone gate
-  /// consults [AppGlobals.phoneVerificationSkipped] so the redirect lets us
-  /// past instead of looping back to this screen.
+  /// Leave verification without verifying. Nothing is remembered: the phone is
+  /// still unverified, so the dashboard banner simply reappears next time.
   void _skip() {
     if (_submitting) return;
-    AppGlobals.phoneVerificationSkipped = true;
     context.go(AppRoutes.home);
   }
 
@@ -104,115 +101,128 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
           break;
       }
     },
-    child: BondeScaffold(
-      showBack: false,
-      background: const BondeBlurBackground(),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.dsW(24),
-              vertical: context.dsH(36),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(height: context.dsH(64)),
-                // Phone badge header
-                Center(
-                  child: Container(
-                    width: context.dsW(72),
-                    height: context.dsW(72),
-                    decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(context.dsR(20)),
-                    ),
-                    child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        child: Image.asset(
-                          'assets/icons/verification/phone.png',
-                          width: context.dsW(48),
-                          height: context.dsW(48),
+    child: PopScope(
+      // Cancelling out of verification always lands on the dashboard, whether
+      // the user arrived from the banner (`push`) or from registration (`go`).
+      // The phone stays unverified, so the banner reappears.
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _skip();
+      },
+      child: BondeScaffold(
+        showBack: false,
+        background: const BondeBlurBackground(),
+        body: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.dsW(24),
+                vertical: context.dsH(36),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: context.dsH(64)),
+                  // Phone badge header
+                  Center(
+                    child: Container(
+                      width: context.dsW(72),
+                      height: context.dsW(72),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(context.dsR(20)),
+                      ),
+                      child: Center(
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          child: Image.asset(
+                            'assets/icons/verification/phone.png',
+                            width: context.dsW(48),
+                            height: context.dsW(48),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                SizedBox(height: context.dsH(32)),
-                // Title & subtitle
-                Center(
-                  child: Text(
-                    'Verify Your Phone Number',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      fontSize: context.dsSp(32),
+                  SizedBox(height: context.dsH(32)),
+                  // Title & subtitle
+                  Center(
+                    child: Text(
+                      'Verify Your Phone Number',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            fontSize: context.dsSp(32),
+                          ),
                     ),
                   ),
-                ),
-                SizedBox(height: context.dsH(12)),
-                Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
-                    child: Text(
-                      'We will send you a 4-digit confirmation code\nvia sms',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white60,
-                        fontSize: context.dsSp(14),
-                        height: 1.4,
+                  SizedBox(height: context.dsH(12)),
+                  Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: context.dsW(16),
+                      ),
+                      child: Text(
+                        'We will send you a 4-digit confirmation code\nvia sms',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white60,
+                          fontSize: context.dsSp(14),
+                          height: 1.4,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                SizedBox(height: context.dsH(36)),
-                BondeTextField(
-                  controller: _phoneController,
-                  hint: 'Phone number',
-                  prefixIconAsset: 'assets/icons/verification/phone.png',
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.done,
-                  errorText: _phoneError,
-                  autofillHints: const [AutofillHints.telephoneNumber],
-                  onSubmitted: (_) => _submit(),
-                  onChanged: (_) => setState(() => _touched = true),
-                ),
-                SizedBox(height: context.dsH(28)),
-                BondeButton.primary(
-                  onPressed: (_submitting || !_canSubmit) ? null : _submit,
-                  label: 'Send Code',
-                  isLoading: _submitting,
-                ),
-                SizedBox(height: context.dsH(24)),
-              ],
-            ),
-          ),
-          // Skip the onboarding phone gate for now — top-right corner.
-          Positioned(
-            top: 0,
-            right: context.dsW(4),
-            child: TextButton(
-              onPressed: _skip,
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.symmetric(
-                  horizontal: context.dsW(16),
-                  vertical: context.dsH(8),
-                ),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: Text(
-                'Skip',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: context.dsSp(16),
-                  fontWeight: FontWeight.w500,
-                ),
+                  SizedBox(height: context.dsH(36)),
+                  BondeTextField(
+                    controller: _phoneController,
+                    hint: 'Phone number',
+                    prefixIconAsset: 'assets/icons/verification/phone.png',
+                    keyboardType: TextInputType.phone,
+                    textInputAction: TextInputAction.done,
+                    errorText: _phoneError,
+                    autofillHints: const [AutofillHints.telephoneNumber],
+                    onSubmitted: (_) => _submit(),
+                    onChanged: (_) => setState(() => _touched = true),
+                  ),
+                  SizedBox(height: context.dsH(28)),
+                  BondeButton.primary(
+                    onPressed: (_submitting || !_canSubmit) ? null : _submit,
+                    label: 'Send Code',
+                    isLoading: _submitting,
+                  ),
+                  SizedBox(height: context.dsH(24)),
+                ],
               ),
             ),
-          ),
-        ],
+            // Skip the onboarding phone gate for now — top-right corner.
+            Positioned(
+              top: 0,
+              right: context.dsW(4),
+              child: TextButton(
+                onPressed: _skip,
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.dsW(16),
+                    vertical: context.dsH(8),
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  'Skip',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: context.dsSp(16),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );

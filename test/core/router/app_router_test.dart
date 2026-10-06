@@ -1,5 +1,4 @@
 import 'package:bonde/core/config/app_config.dart';
-import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/models/session_state.dart';
@@ -197,12 +196,6 @@ void main() {
     // Screens resolve ApiClient from the container, so the override has to
     // happen here rather than on the cubit under test.
     di.registerSingleton<ApiClient>(_FakeApiClient());
-  });
-
-  setUp(() {
-    // The redirect consults this skip flag; the onboarding-gate tests depend on
-    // it starting clear.
-    AppGlobals.phoneVerificationSkipped = false;
   });
 
   /// Pumps the real router from [from] with the cubit pre-loaded to [state],
@@ -486,13 +479,52 @@ void main() {
   });
 
   group('onboarding gates', () {
-    testWidgets('an unverified phone keeps the user on phone verification', (
+    testWidgets('an unverified phone does not trap the user in verification', (
       tester,
     ) async {
+      // Phone verification is not a redirect. The user reaches the dashboard
+      // and the banner asks them there — there is no gate to bounce off and no
+      // skip flag that could keep them stuck.
       final location = await resolve(
         tester,
         _authenticated(phoneVerified: false),
         AppRoutes.home,
+      );
+
+      expect(location, AppRoutes.home);
+    });
+
+    testWidgets('an unverified phone is never redirected into verification', (
+      tester,
+    ) async {
+      for (final from in [
+        AppRoutes.home,
+        AppRoutes.profile,
+        AppRoutes.wallet,
+      ]) {
+        final location = await resolve(
+          tester,
+          _authenticated(phoneVerified: false),
+          from,
+        );
+
+        expect(
+          location,
+          isNot(AppRoutes.phoneVerification),
+          reason: 'redirected to phone verification from $from',
+        );
+      }
+    });
+
+    testWidgets('the phone flow is reachable on demand from the shell', (
+      tester,
+    ) async {
+      // The banner's only job: make sure the route is not blocked once the
+      // user deliberately walks into it.
+      final location = await resolve(
+        tester,
+        _authenticated(phoneVerified: false),
+        AppRoutes.phoneVerification,
       );
 
       expect(location, AppRoutes.phoneVerification);
@@ -576,14 +608,12 @@ void main() {
       },
     );
 
-    testWidgets('email verification is not skipped by the optional skips', (
+    testWidgets('email verification is not skipped by an unverified phone', (
       tester,
     ) async {
-      AppGlobals.phoneVerificationSkipped = true;
-
       final location = await resolveWithoutSettling(
         tester,
-        _authenticated(emailVerified: false),
+        _authenticated(emailVerified: false, phoneVerified: false),
         AppRoutes.home,
       );
 
@@ -600,7 +630,6 @@ void main() {
       final cases = <String, SessionState>{
         AppRoutes.passcodeSetup: _authenticated(passcodeSet: false),
         AppRoutes.verifyEmail: _authenticated(emailVerified: false),
-        AppRoutes.phoneVerification: _authenticated(phoneVerified: false),
       };
 
       for (final entry in cases.entries) {
@@ -613,16 +642,24 @@ void main() {
       }
     });
 
-    testWidgets('a later step is pulled back to the step actually owed', (
+    testWidgets('an outstanding email step does not bounce the phone flow', (
       tester,
     ) async {
-      final location = await resolve(
-        tester,
-        _authenticated(emailVerified: false, phoneVerified: false),
+      // The phone screens are excluded from the step gate. Without that, a user
+      // verifying their phone from the banner mid-flow would be yanked to
+      // /verify-email and lose the OTP they just requested.
+      for (final from in [
         AppRoutes.phoneVerification,
-      );
+        AppRoutes.phoneOtp,
+      ]) {
+        final location = await resolve(
+          tester,
+          _authenticated(emailVerified: false),
+          from,
+        );
 
-      expect(location, startsWith(AppRoutes.verifyEmail));
+        expect(location, startsWith(from), reason: 'bounced off $from');
+      }
     });
 
     // The gates used to be chained with `&&` against the previous flag, so
@@ -650,25 +687,9 @@ void main() {
       expect(location, AppRoutes.home);
     });
 
-    testWidgets('skipping phone verification lets a verified user through', (
+    testWidgets('an unverified phone does not suppress the passcode step', (
       tester,
     ) async {
-      AppGlobals.phoneVerificationSkipped = true;
-
-      final location = await resolve(
-        tester,
-        _authenticated(phoneVerified: false),
-        AppRoutes.home,
-      );
-
-      expect(location, AppRoutes.home);
-    });
-
-    testWidgets('skipping both optional steps still forces the passcode', (
-      tester,
-    ) async {
-      AppGlobals.phoneVerificationSkipped = true;
-
       final location = await resolve(
         tester,
         _authenticated(

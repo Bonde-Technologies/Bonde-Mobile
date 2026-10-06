@@ -284,18 +284,29 @@ void main() {
     },
   );
 
-  testWidgets('Skip defers phone verification and routes to home', (
-    tester,
-  ) async {
-    AppGlobals.phoneVerificationSkipped = false;
-    addTearDown(() => AppGlobals.phoneVerificationSkipped = false);
+  testWidgets('Skip routes home without recording anything', (tester) async {
     await pumpScreen(tester);
 
     await tester.tap(find.text('Skip'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(AppGlobals.phoneVerificationSkipped, isTrue);
+    // There is no skip flag to set any more. The phone is simply still
+    // unverified, so the dashboard banner keeps asking — which is the point:
+    // skipping must not buy a permanent exemption, and it must not strand the
+    // user in a redirect loop either.
+    expect(find.text('Home'), findsOneWidget);
+  });
+
+  testWidgets('cancelling with the system back button also lands on home', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
     expect(find.text('Home'), findsOneWidget);
   });
 

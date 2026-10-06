@@ -14,7 +14,9 @@ import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/home/data/home_repository.dart';
 import 'package:bonde/features/home/presentation/home_cubit.dart';
 import 'package:bonde/features/home/presentation/home_screen.dart';
+import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
+import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -100,6 +102,15 @@ const UserProfile _unverified = UserProfile(
   email: 'ada@example.com',
   emailVerified: false,
   phoneVerified: true,
+);
+
+/// Email is fine; only the phone is outstanding. This is the state a returning
+/// user lands in after logging in with an unverified number.
+const UserProfile _phoneUnverified = UserProfile(
+  fullName: 'Ada Lovelace',
+  email: 'ada@example.com',
+  emailVerified: true,
+  phoneVerified: false,
 );
 
 const WalletBalance _balance = WalletBalance(
@@ -206,6 +217,10 @@ void main() {
         GoRoute(
           path: AppRoutes.transactionDetail,
           builder: (_, _) => const _Destination('Transaction detail'),
+        ),
+        GoRoute(
+          path: AppRoutes.phoneVerification,
+          builder: (_, _) => const _Destination('Phone Verification'),
         ),
       ],
     );
@@ -343,6 +358,104 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Too many attempts'), findsOneWidget);
+  });
+
+  group('phone verification banner', () {
+    testWidgets('is absent once the phone is verified', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _verified);
+
+      await pumpHome(tester);
+
+      expect(find.byType(PhoneVerificationBanner), findsNothing);
+    });
+
+    testWidgets('shows when the phone is unverified', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _phoneUnverified);
+
+      await pumpHome(tester);
+
+      expect(find.byType(PhoneVerificationBanner), findsOneWidget);
+      expect(find.text('Complete phone verification'), findsOneWidget);
+    });
+
+    testWidgets('sits above the quick actions', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _phoneUnverified);
+
+      await pumpHome(tester);
+
+      final banner = tester.getTopLeft(find.byType(PhoneVerificationBanner));
+      final actions = tester.getTopLeft(find.byType(HomeQuickActions));
+      expect(
+        banner.dy,
+        lessThan(actions.dy),
+        reason: 'banner should be rendered above the quick-action tiles',
+      );
+    });
+
+    testWidgets('uses the biometrics security asset for its icon', (
+      tester,
+    ) async {
+      when(repository.profile).thenAnswer((_) async => _phoneUnverified);
+
+      await pumpHome(tester);
+
+      final image = tester.widget<Image>(find.byType(Image).first);
+      expect(
+        (image.image as AssetImage).assetName,
+        'assets/icons/biometrics/security.png',
+      );
+    });
+
+    testWidgets('Verify opens the phone verification flow', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _phoneUnverified);
+
+      await pumpHome(tester);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(PhoneVerificationBanner),
+          matching: find.text('Verify'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Phone Verification'), findsOneWidget);
+    });
+
+    // Skipping or cancelling leaves the phone unverified, so the banner is
+    // rebuilt on the next visit. There is no dismissal to remember.
+    testWidgets('comes back after the user skips verification', (
+      tester,
+    ) async {
+      when(repository.profile).thenAnswer((_) async => _phoneUnverified);
+
+      await pumpHome(tester);
+      expect(find.byType(PhoneVerificationBanner), findsOneWidget);
+
+      // Leave home entirely and rebuild it, as a fresh visit would.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pumpHome(tester);
+
+      expect(find.byType(PhoneVerificationBanner), findsOneWidget);
+    });
+
+    testWidgets('is not shown alongside the email banner twice over', (
+      tester,
+    ) async {
+      // Both outstanding: the two nudges are independent and both shown.
+      when(repository.profile).thenAnswer(
+        (_) async => const UserProfile(
+          fullName: 'Ada Lovelace',
+          email: 'ada@example.com',
+          emailVerified: false,
+          phoneVerified: false,
+        ),
+      );
+
+      await pumpHome(tester);
+
+      expect(find.byType(HomeVerifyBanner), findsOneWidget);
+      expect(find.byType(PhoneVerificationBanner), findsOneWidget);
+    });
   });
 
   testWidgets('the insight card states the card spend roll-up', (tester) async {

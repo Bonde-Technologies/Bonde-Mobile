@@ -71,7 +71,7 @@ class PhoneVerificationBanner extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Complete your verification',
+                  'Complete phone verification',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: dsSp(14),

@@ -227,7 +227,6 @@ class SessionCubit extends Cubit<SessionState> {
     // pendingAutoLogin holds a plaintext password across the register →
     // verify-email → auto-login handoff. It must never outlive the session.
     AppGlobals.pendingAutoLogin = null;
-    AppGlobals.phoneVerificationSkipped = false;
     emit(next);
   }
 

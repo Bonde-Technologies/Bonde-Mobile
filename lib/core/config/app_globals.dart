@@ -14,9 +14,4 @@ abstract final class AppGlobals {
   /// transition. Written by the sign-up screen and consumed (then cleared) by
   /// the email-verification screen; never persisted.
   static ({String email, String password})? pendingAutoLogin;
-
-  /// Set when the user skips phone verification on the onboarding gate. While
-  /// true the phone gate lets the user reach the shell without a verified
-  /// phone. In-memory only: cleared on logout/expiry and reset on restart.
-  static bool phoneVerificationSkipped = false;
 }

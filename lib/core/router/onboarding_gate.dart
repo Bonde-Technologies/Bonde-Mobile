@@ -3,9 +3,20 @@
 import '../models/session_state.dart';
 import 'app_routes.dart';
 
+/// Routes that belong to the phone verification flow.
+///
+/// Phone verification is **not** an onboarding step: it is only ever requested
+/// by registration, and afterwards is surfaced by the home dashboard banner
+/// rather than a redirect. These routes are still excluded from the step gate so
+/// an outstanding *email* step cannot bounce the user off mid-verification.
+const Set<String> kPhoneVerificationRoutes = {
+  AppRoutes.phoneVerification,
+  AppRoutes.phoneOtp,
+};
+
 /// The ordered onboarding requirements that stand between an authenticated
-/// user and the shell: passcode → email → phone.
-enum OnboardingStep { passcode, email, phone }
+/// user and the shell: passcode → email.
+enum OnboardingStep { passcode, email }
 
 extension OnboardingStepRoutes on OnboardingStep {
   /// Routes the user may legally occupy while this step is outstanding.
@@ -15,17 +26,14 @@ extension OnboardingStepRoutes on OnboardingStep {
   Set<String> get ownedRoutes => switch (this) {
     OnboardingStep.passcode => const {AppRoutes.passcodeSetup},
     OnboardingStep.email => const {AppRoutes.verifyEmail},
-    OnboardingStep.phone => const {
-      AppRoutes.phoneVerification,
-      AppRoutes.phoneOtp,
-    },
   };
 
   /// Destination for this step. Only the email step needs a parameter.
   String location({String? email}) => switch (this) {
-    OnboardingStep.email => email == null || email.isEmpty
-        ? AppRoutes.verifyEmail
-        : '${AppRoutes.verifyEmail}?email=${Uri.encodeQueryComponent(email)}',
+    OnboardingStep.email =>
+      email == null || email.isEmpty
+          ? AppRoutes.verifyEmail
+          : '${AppRoutes.verifyEmail}?email=${Uri.encodeQueryComponent(email)}',
     _ => ownedRoutes.first,
   };
 
@@ -42,8 +50,12 @@ extension OnboardingStepRoutes on OnboardingStep {
 /// The first outstanding onboarding step, or `null` when the user may enter the
 /// shell — **or when the data needed to decide has not arrived yet**.
 ///
-/// Steps are **independent and ordered**, not chained: declining the phone step
+/// Steps are **independent and ordered**, not chained: declining the email step
 /// must not switch off anything after it.
+///
+/// Phone verification is deliberately absent from this list. It is requested by
+/// registration only; a returning user who has not verified their phone is
+/// routed to the shell and nudged by the dashboard banner instead.
 ///
 /// Biometrics is deliberately not a step. It is a one-time prompt fired after a
 /// successful passcode setup, not a redirect rule — see `PasscodeSetupScreen`.
@@ -56,18 +68,15 @@ extension OnboardingStepRoutes on OnboardingStep {
 OnboardingStep? resolveOnboardingStep({
   required bool? passcodeSet,
   required bool? emailVerified,
-  required bool? phoneVerified,
-  bool phoneVerificationSkipped = false,
 }) {
   if (passcodeSet == false) return OnboardingStep.passcode;
   // Nothing below is trustworthy until the passcode question is answered.
   if (passcodeSet != true) return null;
   // The profile is still in flight. Claiming the email step here would route to
   // `/verify-email` with no address to send a code to.
-  if (emailVerified == null || phoneVerified == null) return null;
+  if (emailVerified == null) return null;
 
   if (!emailVerified) return OnboardingStep.email;
-  if (!phoneVerified && !phoneVerificationSkipped) return OnboardingStep.phone;
   return null;
 }
 
@@ -75,10 +84,7 @@ OnboardingStep? resolveOnboardingStep({
 OnboardingStep? resolveOnboardingStepForSession({
   required bool? passcodeSet,
   required AuthUserData? user,
-  required bool phoneVerificationSkipped,
 }) => resolveOnboardingStep(
   passcodeSet: passcodeSet,
   emailVerified: user?.isEmailVerified,
-  phoneVerified: user?.isPhoneVerified,
-  phoneVerificationSkipped: phoneVerificationSkipped,
 );

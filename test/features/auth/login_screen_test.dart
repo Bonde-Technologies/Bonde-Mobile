@@ -71,8 +71,8 @@ class _RecordingApiClient extends ApiClient {
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   Object? nextError;
 
-  /// When false (default) the canned `/profile` reports an unverified phone,
-  /// which should route a successful login into phone verification.
+  /// When false (default) the canned `/profile` reports an unverified phone.
+  /// A login must reach home regardless; the dashboard banner is what asks.
   bool phoneVerified = false;
 
   /// When true, `/auth/login` answers 200 with an MFA challenge and no tokens,
@@ -254,10 +254,15 @@ void main() {
     expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
   });
 
-  testWidgets('valid submit posts login and routes to phone verification', (
+  testWidgets('an unverified phone does not redirect the login away from home', (
     tester,
   ) async {
     final harness = await pumpLogin(tester);
+    // The profile reports an unverified phone. Signing in must still land on
+    // the dashboard: only registration asks for a phone, and from there on the
+    // banner is the trigger.
+    expect(harness.apiClient.phoneVerified, isFalse);
+
     await fillValidForm(tester);
 
     await tester.tap(find.widgetWithText(BondeButton, 'Login'));
@@ -270,10 +275,8 @@ void main() {
       'email': 'amina@bonde.app',
       'password': 'hunter2.secure',
     });
-    // Phone not verified on the profile → onboarding gate sends the user to
-    // the phone-verification screen instead of home.
-    expect(find.text('Phone Verification'), findsOneWidget);
-    expect(find.text('Home'), findsNothing);
+    expect(find.text('Phone Verification'), findsNothing);
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('valid login with a verified phone routes straight to home', (

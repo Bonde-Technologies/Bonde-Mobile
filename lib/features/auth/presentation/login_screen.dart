@@ -131,10 +131,6 @@ class _LoginScreenState extends State<LoginScreen> {
             '${AppRoutes.verifyEmail}'
             '?email=${Uri.encodeQueryComponent(state.email)}',
           );
-        case AuthNeedsPhoneVerification():
-          if (!mounted) return;
-          setState(() => _submitting = false);
-          context.go(AppRoutes.phoneVerification);
         case AuthSuccess():
           if (!mounted) return;
           setState(() => _submitting = false);

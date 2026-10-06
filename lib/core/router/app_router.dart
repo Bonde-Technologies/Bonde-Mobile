@@ -71,7 +71,8 @@ GoRouter createRouter(SessionCubit sessionCubit) {
         // interrupted by the unlock prompt, or a user creating their passcode
         // would be dragged to the unlock screen before ever having one.
         final onPasscodeSetup = location == AppRoutes.passcodeSetup;
-        final needsUnlock = sessionState.passcodeSet == true &&
+        final needsUnlock =
+            sessionState.passcodeSet == true &&
             !sessionState.passcodeUnlocked &&
             sessionState.isRestoredSession;
 
@@ -92,7 +93,6 @@ GoRouter createRouter(SessionCubit sessionCubit) {
         SessionAuthenticated() => resolveOnboardingStepForSession(
           passcodeSet: sessionState.passcodeSet,
           user: sessionState.user,
-          phoneVerificationSkipped: AppGlobals.phoneVerificationSkipped,
         ),
         _ => null,
       };
@@ -104,20 +104,26 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // clears the first one. Gating them would loop.
           location != AppRoutes.enterPasscode &&
           location != AppRoutes.passcodeSetup &&
+          // Phone verification is reached from the dashboard banner, not from a
+          // redirect. An outstanding email step must not bounce the user off
+          // the verification screens mid-flow.
+          !kPhoneVerificationRoutes.any(
+            (route) => location == route || location.startsWith('$route/'),
+          ) &&
           // An authenticated user has no business on the sign-in screens. Left
           // ungated they would sit there instead of completing onboarding; the
           // auth gate below would only kick in once they moved.
           location != AppRoutes.login &&
           location != AppRoutes.register) {
-        return step.location(email: sessionState is SessionAuthenticated
-            ? sessionState.user?.email
-            : null);
+        return step.location(
+          email: sessionState is SessionAuthenticated
+              ? sessionState.user?.email
+              : null,
+        );
       }
 
       // Auth gate — the session decides whether the shell or the sign-in flow
-      // is reachable. Runs after the onboarding gate above so a freshly
-      // authenticated user with an unverified phone lands on
-      // phone-verification rather than being bounced straight to home.
+      // is reachable. Runs after the onboarding gate above.
       final isAuthRoute = AppRoutes.isAuthRoute(location);
 
       switch (sessionState) {
@@ -261,10 +267,7 @@ final List<RouteBase> _routes = [
     path: AppRoutes.onboarding,
     builder: (_, _) => const OnboardingScreen(),
   ),
-  GoRoute(
-    path: AppRoutes.loading,
-    builder: (_, _) => const LoadingScreen(),
-  ),
+  GoRoute(path: AppRoutes.loading, builder: (_, _) => const LoadingScreen()),
   StatefulShellRoute.indexedStack(
     builder: (_, _, navigationShell) =>
         _AppShell(navigationShell: navigationShell),
