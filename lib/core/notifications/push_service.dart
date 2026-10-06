@@ -13,6 +13,15 @@ import 'notification_models.dart';
 /// Owns token lifecycle, permission, foreground presentation via
 /// `flutter_local_notifications`, and deep-link extraction. Feature code
 /// depends on this interface so tests can swap a fake.
+///
+/// Runs in a dedicated background isolate for data messages that arrive while
+/// the app is backgrounded or terminated. Notification-payload messages are
+/// rendered in the tray by the OS itself, so there is nothing to schedule here
+/// today; the handler keeps the isolate warm for future data-only work.
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // Intentionally empty — see doc comment above.
+}
 abstract interface class PushService {
   /// Triggers the OS permission dialog if the platform will still show one,
   /// and returns whether notifications ended up enabled.
@@ -78,6 +87,7 @@ class FirebasePushService implements PushService {
     await _local.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings(_icon),
+        iOS: DarwinInitializationSettings(),
       ),
     );
 
@@ -107,6 +117,8 @@ class FirebasePushService implements PushService {
 
     FirebaseMessaging.onMessage.listen(_onForegroundMessage);
 
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
     FirebaseMessaging.onMessageOpenedApp.listen(
       (message) => _emitDeepLink(message),
     );
@@ -120,7 +132,13 @@ class FirebasePushService implements PushService {
   void _onForegroundMessage(RemoteMessage message) {
     final safe = _toNotificationMessage(message);
     _foreground.add(safe);
-    unawaited(showLocalNotification(safe));
+    // On iOS the system presents the banner itself via the
+    // `setForegroundNotificationPresentationOptions` call in `initialize`;
+    // showing a local notification as well would duplicate it. Android has no
+    // native foreground presentation, so it still needs the local notification.
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) {
+      unawaited(showLocalNotification(safe));
+    }
   }
 
   void _emitDeepLink(RemoteMessage message) {
