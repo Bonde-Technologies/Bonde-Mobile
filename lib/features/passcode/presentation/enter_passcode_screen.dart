@@ -244,7 +244,7 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
                       ),
                     ),
                   ),
-                  const Spacer(),
+                  SizedBox(height: context.dsH(36)),
                   // 4-digit indicator dots
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -268,7 +268,7 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: context.dsH(16)),
+                  SizedBox(height: context.dsH(36)),
                 ],
               ),
             ),
