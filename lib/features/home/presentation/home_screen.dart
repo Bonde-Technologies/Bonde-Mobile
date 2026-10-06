@@ -2,6 +2,7 @@ import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
@@ -118,6 +119,24 @@ class _HomeContentState extends State<_HomeContent> {
     }
   }
 
+  /// Bell tap. Notifications off → the permission pre-prompt first; the login
+  /// auto-request already ran (see `PushSessionSync.start`), so a granted user
+  /// goes straight to the list and only a denied/disabled one meets the prompt.
+  Future<void> _openNotifications() async {
+    bool enabled = true;
+    try {
+      enabled = await getIt<PushService>().checkPermission();
+    } catch (_) {
+      // Unknown state reads as "not enabled": the pre-prompt is the safe place
+      // to land, it still reaches the list on either answer.
+      enabled = false;
+    }
+    if (!mounted) return;
+    await context.push(
+      enabled ? AppRoutes.notifications : AppRoutes.notificationPermission,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final HomeLoaded state = widget.state;
@@ -137,7 +156,7 @@ class _HomeContentState extends State<_HomeContent> {
             firstName: profile?.firstName ?? 'there',
             initials: profile?.initials ?? '?',
             avatarUrl: profile?.avatarUrl,
-            onNotificationsTap: () => context.push(AppRoutes.notifications),
+            onNotificationsTap: _openNotifications,
           ),
           SizedBox(height: context.dsH(24)),
           BondeBalanceCard(

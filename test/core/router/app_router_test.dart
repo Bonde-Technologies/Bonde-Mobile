@@ -328,6 +328,18 @@ void main() {
       expect(location, AppRoutes.login);
     });
 
+    testWidgets('the permission pre-prompt redirects to login when logged out', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        const SessionState.loggedOut(),
+        AppRoutes.notificationPermission,
+      );
+
+      expect(location, AppRoutes.login);
+    });
+
     testWidgets('splash advances to onboarding rather than hanging', (
       tester,
     ) async {
@@ -475,6 +487,20 @@ void main() {
       );
 
       expect(location, AppRoutes.profile);
+    });
+
+    testWidgets('the notification permission pre-prompt is reachable', (
+      tester,
+    ) async {
+      final location = await resolve(
+        tester,
+        _authenticated(),
+        AppRoutes.notificationPermission,
+      );
+
+      // No gate owns it and it is neither an auth nor a guest route, so an
+      // authenticated user should land on it, not be bounced to the shell.
+      expect(location, AppRoutes.notificationPermission);
     });
   });
 

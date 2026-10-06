@@ -3,6 +3,7 @@ import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
+import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
@@ -17,6 +18,7 @@ import 'package:bonde/features/home/presentation/home_screen.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
+import 'package:bonde/features/notifications/presentation/notification_permission_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +27,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/fake_push_service.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -141,12 +144,14 @@ void main() {
   late _MockLoggingService log;
   late HomeCubit cubit;
   late _RecordingApiClient apiClient;
+  late FakePushService pushService;
   late GoRouter router;
 
   setUp(() {
     repository = _MockHomeRepository();
     log = _MockLoggingService();
     apiClient = _RecordingApiClient();
+    pushService = FakePushService();
 
     when(() => log.error(any(), any(), any())).thenReturn(null);
     when(repository.wallet).thenAnswer((_) async => _balance);
@@ -161,6 +166,7 @@ void main() {
     cubit = HomeCubit(repository, log);
     getIt.registerSingleton<ApiClient>(apiClient);
     getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
+    getIt.registerLazySingleton<PushService>(() => pushService);
     addTearDown(() async {
       await cubit.close();
       await getIt.reset();
@@ -201,6 +207,10 @@ void main() {
         GoRoute(
           path: AppRoutes.notifications,
           builder: (_, _) => const _Destination('Notifications'),
+        ),
+        GoRoute(
+          path: AppRoutes.notificationPermission,
+          builder: (_, _) => const NotificationPermissionScreen(),
         ),
         GoRoute(
           path: AppRoutes.fundWallet,
@@ -306,6 +316,31 @@ void main() {
 
     // The placeholder's own body proves the route resolved.
     expect(find.byType(_Destination), findsOneWidget);
+  });
+
+  testWidgets('the bell goes straight to notifications when permitted', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.byIcon(Icons.notifications_none_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Notifications'), findsOneWidget);
+    expect(find.byType(NotificationPermissionScreen), findsNothing);
+  });
+
+  testWidgets('the bell opens the pre-prompt when notifications are off', (
+    tester,
+  ) async {
+    pushService.notificationsEnabled = false;
+
+    await pumpHome(tester);
+    await tester.tap(find.byIcon(Icons.notifications_none_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NotificationPermissionScreen), findsOneWidget);
+    expect(find.text('Stay in the loop'), findsOneWidget);
   });
 
   testWidgets('hides the verification banner once email is verified', (

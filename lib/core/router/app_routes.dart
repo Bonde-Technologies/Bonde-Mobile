@@ -42,6 +42,12 @@ abstract final class AppRoutes {
   static const notifications = '$appShell/notifications';
   static const settings = '$appShell/settings';
 
+  /// Pre-prompt shown when the bell is tapped and notifications are off.
+  ///
+  /// Deliberately *not* under [appShell]: it is a full-screen decision with no
+  /// bottom nav bar, and both of its answers leave via `go(AppRoutes.notifications)`.
+  static const notificationPermission = '/notification-permission';
+
   // Quick-action destinations from the home screen. These are placeholders
   // until the wallet, card-creation and approvals features land.
   static const fundWallet = '$appShell/fund-wallet';

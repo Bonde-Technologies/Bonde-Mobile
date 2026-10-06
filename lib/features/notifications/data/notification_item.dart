@@ -43,6 +43,19 @@ sealed class NotificationItem with _$NotificationItem {
       _$NotificationItemFromJson(json);
 
   bool get isUnread => status == NotificationStatus.unread;
+
+  /// Whether this notification carries a decisionable approval request.
+  ///
+  /// Backend activity notifications always carry `{action, entityType,
+  /// entityId}`. Only approval records (`entityType == 'transaction_approval'`
+  /// with an `approval.*` action) map to a live `PATCH /approvals/:id` decision;
+  /// every other emitters (cards, withdrawals, deposits) is informational.
+  bool get isApprovalDecision {
+    final String? action = metadata?['action'] as String?;
+    return metadata?['entityType'] == 'transaction_approval' &&
+        (action?.startsWith('approval.') ?? false) &&
+        ((metadata?['entityId'] as String?) ?? '').isNotEmpty;
+  }
 }
 
 /// Response DTO for `PATCH /api/notifications/read-all`.

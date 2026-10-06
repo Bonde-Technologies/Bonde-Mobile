@@ -26,6 +26,9 @@ abstract final class Endpoints {
   static String notificationRead(String id) => '$_base/notifications/$id/read';
   static const notificationsReadAll = '$_base/notifications/read-all';
 
+  /// Records a decision on a single approval (`PATCH /approvals/:id`).
+  static String approval(String id) => '$_base/approvals/$id';
+
   // Wallet / account / funding
   static const account = '$_base/account';
   static const wallet = '$_base/wallet';

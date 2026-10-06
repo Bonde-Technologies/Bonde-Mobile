@@ -54,18 +54,27 @@ class NotificationCubit extends Cubit<NotificationsState> {
   bool _hasMore = true;
   bool _loadingMore = false;
 
+  /// Sticky backend query filter (e.g. `status:UNREAD`), set by [load] and
+  /// reused by [loadMore] so a filter-tab refetch keeps paging the same feed.
+  String? _filter;
+
   NotificationsLoaded? get _current {
     final state = this.state;
     return state is NotificationsLoaded ? state : null;
   }
 
-  Future<void> load({bool refresh = true}) async {
+  Future<void> load({bool refresh = true, String? filter}) async {
+    _filter = filter;
     _page = 1;
     _hasMore = true;
     if (_current == null) emit(const NotificationsLoading());
 
     try {
-      final page = await _repository.list(page: 1, pageSize: _pageSize);
+      final page = await _repository.list(
+        page: 1,
+        pageSize: _pageSize,
+        filter: _filter,
+      );
       _hasMore = page.hasNextPage;
       emit(NotificationsLoaded(items: page.items, hasMore: _hasMore));
     } on ApiFailure catch (failure, stackTrace) {
@@ -91,7 +100,11 @@ class NotificationCubit extends Cubit<NotificationsState> {
 
     _loadingMore = true;
     try {
-      final next = await _repository.list(page: _page + 1, pageSize: _pageSize);
+      final next = await _repository.list(
+        page: _page + 1,
+        pageSize: _pageSize,
+        filter: _filter,
+      );
       _page += 1;
       _hasMore = next.hasNextPage;
       emit(

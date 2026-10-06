@@ -14,7 +14,20 @@ import 'notification_models.dart';
 /// `flutter_local_notifications`, and deep-link extraction. Feature code
 /// depends on this interface so tests can swap a fake.
 abstract interface class PushService {
+  /// Triggers the OS permission dialog if the platform will still show one,
+  /// and returns whether notifications ended up enabled.
+  ///
+  /// A user who already denied for the second time gets no dialog — the call
+  /// resolves immediately with `false`. There is no way to distinguish that
+  /// case from an ordinary denial without an extra permission package, so
+  /// callers treat `false` uniformly.
   Future<bool> requestPermission();
+
+  /// Whether notifications are enabled *right now*, without prompting.
+  ///
+  /// `false` also covers "never asked", which is the state that should route
+  /// the user to the pre-prompt before [requestPermission] is ever called.
+  Future<bool> checkPermission();
 
   Future<String?> getToken();
 
@@ -154,6 +167,30 @@ class FirebasePushService implements PushService {
               sound: true,
             )) ??
             false;
+      default:
+        return false;
+    }
+  }
+
+  @override
+  Future<bool> checkPermission() async {
+    if (kIsWeb) return false;
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        final android = _local
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
+        return (await android?.areNotificationsEnabled()) ?? false;
+      case TargetPlatform.iOS:
+        final ios = _local
+            .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin
+            >();
+        // `null` means nothing has been asked yet, which reads as "not
+        // enabled" so the user meets the pre-prompt first.
+        final settings = await ios?.checkPermissions();
+        return settings?.isEnabled ?? false;
       default:
         return false;
     }

@@ -18,6 +18,8 @@ import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/notifications/presentation/notification_permission_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
@@ -268,6 +270,10 @@ final List<RouteBase> _routes = [
     builder: (_, _) => const OnboardingScreen(),
   ),
   GoRoute(path: AppRoutes.loading, builder: (_, _) => const LoadingScreen()),
+  GoRoute(
+    path: AppRoutes.notificationPermission,
+    builder: (_, _) => const NotificationPermissionScreen(),
+  ),
   StatefulShellRoute.indexedStack(
     builder: (_, _, navigationShell) =>
         _AppShell(navigationShell: navigationShell),
@@ -317,7 +323,7 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.notifications,
-    builder: (_, _) => const _NotificationsScreen(),
+    builder: (_, _) => const NotificationsScreen(),
   ),
   GoRoute(
     path: AppRoutes.fundWallet,
@@ -376,13 +382,6 @@ class _TransactionDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const _Placeholder(title: 'Transaction Detail');
-}
-
-class _NotificationsScreen extends StatelessWidget {
-  const _NotificationsScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Notifications');
 }
 
 class _SettingsScreen extends StatefulWidget {
