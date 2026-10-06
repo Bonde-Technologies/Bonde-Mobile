@@ -70,6 +70,29 @@ abstract final class BondeMetrics {
   static double sp(BuildContext context, double dp) =>
       dp * _scaleWidth(context);
 
+  /// The platform font scale as a plain multiplier (1.0 at the system default).
+  ///
+  /// Flutter applies this to text automatically; nothing in the `ds*` layout
+  /// helpers accounts for it, so any fixed height that has to contain text
+  /// must be multiplied by it or the text outgrows its box.
+  static double textScale(BuildContext context) =>
+      MediaQuery.maybeTextScalerOf(context)?.scale(1.0) ?? 1.0;
+
+  /// A height large enough to contain one line of [fontSize] at the current
+  /// platform font scale, plus [verticalPadding].
+  ///
+  /// [fontSize] is authored in design dp and is scaled by width like any other
+  /// font size here. The line box is approximated at 1.25em, which covers the
+  /// default text themes in this app without measuring a laid-out string.
+  static double fitTextHeight(
+    BuildContext context,
+    double fontSize, {
+    double verticalPadding = 16,
+  }) {
+    final double effective = sp(context, fontSize) * textScale(context);
+    return effective * 1.25 + h(context, verticalPadding);
+  }
+
   /// True on wide screens (tablets / big foldables) where content should be
   /// centered and constrained to [maxContentWidth].
   static bool isTablet(BuildContext context) =>
@@ -83,4 +106,25 @@ extension BondeResponsive on BuildContext {
   double dsH(double dp) => BondeMetrics.h(this, dp);
   double dsR(double dp) => BondeMetrics.r(this, dp);
   double dsSp(double dp) => BondeMetrics.sp(this, dp);
+
+  /// The platform font scale as a plain multiplier (1.0 at the default).
+  ///
+  /// Text is scaled by `MediaQuery` automatically, but the boxes around it are
+  /// sized with the `ds*` helpers, which only follow the viewport. This is the
+  /// factor that reconciles the two: multiply any fixed height that has to
+  /// accommodate text by it, or the text outgrows its box.
+  double get textScale => BondeMetrics.textScale(this);
+
+  /// A height that is guaranteed to fit one line of [fontSize] at the current
+  /// platform font scale, plus [verticalPadding].
+  ///
+  /// Use for anything that must contain text at an exact height — buttons,
+  /// badges, chips. A fixed `Size.fromHeight(...)` cannot do this: it is
+  /// authored against the default font and clips as soon as the OS font grows.
+  double fitTextHeight(double fontSize, {double verticalPadding = 16}) =>
+      BondeMetrics.fitTextHeight(
+        this,
+        fontSize,
+        verticalPadding: verticalPadding,
+      );
 }

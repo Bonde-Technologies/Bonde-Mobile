@@ -9,6 +9,7 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:bonde/features/passcode/presentation/enter_passcode_screen.dart';
 import 'package:dio/dio.dart';
@@ -18,7 +19,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/asset_mock.dart';
-import '../../helpers/set_design_size.dart';
+import '../../helpers/viewport.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -145,8 +146,19 @@ class _Harness {
 }
 
 void main() {
-  Future<_Harness> pumpScreen(WidgetTester tester) async {
-    setDesignSize(tester);
+  /// Pumps the screen, optionally at a constrained viewport and platform font
+  /// scale. Both default to the design size / scale 1.0 happy path.
+  ///
+  /// Flutter turns a `RenderFlex` overflow into a caught test-framework error,
+  /// so simply laying the screen out at these sizes *is* the overflow
+  /// assertion — there is nothing extra to assert about the pixels.
+  Future<_Harness> pumpScreen(
+    WidgetTester tester, {
+    Size? size,
+    double textScale = 1.0,
+  }) async {
+    setViewport(tester, size ?? BondeMetrics.designSize);
+    if (textScale != 1.0) setTextScale(tester, textScale);
     mockImageAssets(tester);
     if (!getIt.isRegistered<UiFeedbackService>()) {
       getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
@@ -327,5 +339,71 @@ void main() {
     }
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pump(const Duration(seconds: 4));
+  });
+
+  // This is the cold-start gate: every returning user sees it before anything
+  // else. Its keypad is a fixed 4x3 grid, which makes it the most likely place
+  // in the app to overflow — on a short viewport, in landscape, or at a large
+  // system font size.
+  group('overflow', () {
+    for (final viewport in kConstrainedViewports) {
+      testWidgets('lays out on a ${viewport.label}', (tester) async {
+        await pumpScreen(tester, size: viewport.size);
+        expect(find.text('Enter Passcode'), findsOneWidget);
+      });
+
+      for (final scale in kTextScales) {
+        testWidgets('lays out on a ${viewport.label} at ${scale.label} text', (
+          tester,
+        ) async {
+          await pumpScreen(tester, size: viewport.size, textScale: scale.scale);
+          expect(find.text('Enter Passcode'), findsOneWidget);
+        });
+      }
+    }
+
+    // The reason the keypad is pinned rather than left to scroll: on a merely
+    // short portrait screen the digits should already be on screen, so the user
+    // never has to scroll to type a passcode.
+    testWidgets(
+      'keeps the keypad on screen without scrolling on a small phone',
+      (tester) async {
+        await pumpScreen(tester, size: const Size(360, 640));
+
+        for (final digit in const ['1', '5', '9']) {
+          expect(find.text(digit), findsOneWidget);
+        }
+
+        final viewportHeight =
+            tester.view.physicalSize.height / tester.view.devicePixelRatio;
+        final lowest = tester.getBottomLeft(find.text('9')).dy + 38;
+        expect(
+          lowest,
+          lessThanOrEqualTo(viewportHeight),
+          reason: 'the keypad should not require scrolling on a short phone',
+        );
+      },
+    );
+
+    // Landscape is the genuinely hopeless case: the keypad alone is taller than
+    // the body. The screen must scroll rather than clip.
+    testWidgets('scrolls instead of clipping in landscape', (tester) async {
+      await pumpScreen(tester, size: const Size(640, 360));
+
+      expect(find.text('Enter Passcode'), findsOneWidget);
+
+      final scrollable = find.byType(Scrollable).first;
+      final state = tester.state<ScrollableState>(scrollable);
+      expect(
+        state.position.maxScrollExtent,
+        greaterThan(0),
+        reason: 'landscape content should overflow into a scroll view',
+      );
+
+      // And the digits are reachable by scrolling to the bottom.
+      await tester.drag(scrollable, const Offset(0, -600));
+      await tester.pumpAndSettle();
+      expect(find.text('9'), findsOneWidget);
+    });
   });
 }

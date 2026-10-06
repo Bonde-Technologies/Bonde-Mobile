@@ -74,7 +74,7 @@ class PhoneVerificationBanner extends StatelessWidget {
                   'Complete phone verification',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: dsSp(14),
+                    fontSize: dsSp(12),
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 1,
@@ -95,7 +95,7 @@ class PhoneVerificationBanner extends StatelessWidget {
 
           // Action button
           SizedBox(
-            width: dsR(92),
+            width: dsR(76),
             child: BondeButton.primary(
               label: 'Verify',
               expanded: true,

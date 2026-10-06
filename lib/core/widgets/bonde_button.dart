@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
@@ -7,6 +9,19 @@ import '../utils/responsive.dart';
 ///
 /// Variants: `primary` (brand orange), `outlined`, `text`. Shows an inline
 /// spinner while [isLoading] and blocks taps while loading or disabled.
+///
+/// ## Text containment
+///
+/// The label is guaranteed to stay inside the button at any platform font
+/// scale and on any viewport:
+///
+///  * the button's minimum height is derived from the *scaled* font size
+///    ([BondeMetrics.fitTextHeight]) rather than a fixed pixel height, so the
+///    label can never be clipped vertically;
+///  * the label is wrapped in a [FittedBox] that scales it down when it is too
+///    wide, instead of truncating it with an ellipsis. A truncated label reads
+///    as a different, shorter action, which is worse than slightly smaller
+///    text — and a button that clips its own label is worse still.
 class BondeButton extends StatelessWidget {
   const BondeButton.primary({
     super.key,
@@ -42,50 +57,89 @@ class BondeButton extends StatelessWidget {
   final bool expanded;
   final _BondeButtonVariant _variant;
 
+  /// Font size the label is authored at. Matches the button themes in
+  /// `app_theme.dart` so inheriting the theme colour still applies.
+  static const double _labelSize = 16;
+
+  /// Vertical breathing room around the label, in design dp.
+  static const double _verticalPadding = 12;
+
   @override
   Widget build(BuildContext context) {
-    final enabled = onPressed != null && !isLoading;
+    final bool enabled = onPressed != null && !isLoading;
 
-    final child = Row(
+    final double height = context.fitTextHeight(
+      _labelSize,
+      verticalPadding: _verticalPadding,
+    );
+
+    // The spinner is square, so it must scale with width, not height.
+    final double indicatorSize = context.dsW(20);
+
+    final Widget child = Row(
       mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
-      children: [
+      children: <Widget>[
         if (isLoading) ...[
           SizedBox(
-            width: context.dsW(20),
-            height: context.dsH(20),
+            width: indicatorSize,
+            height: indicatorSize,
             child: const CircularProgressIndicator(strokeWidth: 2.4),
           ),
           SizedBox(width: context.dsW(10)),
         ] else if (icon != null) ...[
-          Icon(icon, size: context.dsW(20)),
+          Icon(icon, size: indicatorSize),
           SizedBox(width: context.dsW(8)),
         ],
         Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
+          child: FittedBox(
+            // Scale down rather than truncate. `scaleDown` never enlarges, so
+            // a short label keeps its intended size.
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              softWrap: false,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: context.dsSp(_labelSize)),
+            ),
           ),
         ),
       ],
     );
 
+    // Only the *minimum* grows with the font: a label that fits keeps the
+    // compact height it has at the default scale, so this changes nothing for
+    // the common case.
+    final Size minimumSize = Size(0, math.max(context.dsH(52), height));
+    final EdgeInsets padding = EdgeInsets.symmetric(
+      horizontal: context.dsW(expanded ? 20 : 12),
+      vertical: context.dsH(_verticalPadding),
+    );
+
     return switch (_variant) {
       _BondeButtonVariant.primary => FilledButton(
         onPressed: enabled ? onPressed : null,
+        style: FilledButton.styleFrom(
+          minimumSize: minimumSize,
+          padding: padding,
+        ),
         child: child,
       ),
       _BondeButtonVariant.outlined => OutlinedButton(
         onPressed: enabled ? onPressed : null,
+        style: OutlinedButton.styleFrom(
+          minimumSize: minimumSize,
+          padding: padding,
+        ),
         child: child,
       ),
       _BondeButtonVariant.text => TextButton(
         onPressed: enabled ? onPressed : null,
         style: TextButton.styleFrom(
           foregroundColor: Brand.primary,
-          minimumSize: Size(context.dsW(48), context.dsH(40)),
+          minimumSize: minimumSize,
+          padding: padding,
         ),
         child: child,
       ),

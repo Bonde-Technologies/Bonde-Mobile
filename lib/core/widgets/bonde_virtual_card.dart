@@ -73,224 +73,241 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
     sigmaY: _isBlurred ? widget.blurRadius : 0,
   );
 
+  /// The card is authored at [BondeVirtualCard.width] x
+  /// [BondeVirtualCard.height], but that is a *maximum*: it is
+  /// clamped to the width actually available and the height follows from it, so
+  /// the card scales down on a narrow screen instead of painting past the edge.
+  /// A fixed size would simply be clipped there — and unlike a `RenderFlex`
+  /// overflow, clipping raises no error, so nothing would catch it.
   @override
-  Widget build(BuildContext context) => Container(
-    width: widget.width,
-    height: widget.height,
-    decoration: BoxDecoration(
-      color: _cardColor,
-      borderRadius: BorderRadius.circular(context.dsR(20)),
-      boxShadow: [
-        BoxShadow(
-          color: _cardColor.withValues(alpha: 0.3),
-          blurRadius: 20,
-          offset: const Offset(0, 10),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (BuildContext context, BoxConstraints constraints) {
+      final double available = constraints.maxWidth;
+      final bool bounded = available.isFinite && available > 0;
+      final double width = bounded
+          ? math.min(widget.width, available)
+          : widget.width;
+      final double height = widget.height * (width / widget.width);
+
+      return Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: _cardColor,
+          borderRadius: BorderRadius.circular(context.dsR(20)),
+          boxShadow: [
+            BoxShadow(
+              color: _cardColor.withValues(alpha: 0.3),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            ),
+          ],
         ),
-      ],
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(context.dsR(20)),
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: IgnorePointer(
-              child: ColorFiltered(
-                colorFilter: ColorFilter.mode(
-                  Colors.white.withValues(alpha: widget.patternOpacity),
-                  BlendMode.srcIn,
-                ),
-                child: Image.asset(
-                  'assets/images/card/card_pattern.png',
-                  fit: BoxFit.cover,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(context.dsR(20)),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ColorFiltered(
+                    colorFilter: ColorFilter.mode(
+                      Colors.white.withValues(alpha: widget.patternOpacity),
+                      BlendMode.srcIn,
+                    ),
+                    child: Image.asset(
+                      'assets/images/card/card_pattern.png',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.all(context.dsW(20.0)),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+              Padding(
+                padding: EdgeInsets.all(context.dsW(20.0)),
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          widget.brandLabel,
-                          maxLines: 1,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: context.dsSp(28),
-                            fontWeight: FontWeight.w900,
-                            fontStyle: FontStyle.italic,
-                            letterSpacing: 1.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: context.dsW(12),
-                            vertical: context.dsH(6),
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(
-                              context.dsR(20),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.bolt_outlined,
-                                color: Colors.white,
-                                size: context.dsW(16),
-                              ),
-                              SizedBox(width: context.dsW(4)),
-                              Text(
-                                widget.lockType,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: context.dsSp(13),
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: ImageFiltered(
-                          imageFilter: _blur(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              widget.cardNumber,
+                              widget.brandLabel,
+                              maxLines: 1,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: context.dsSp(21),
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1.2,
-                                fontFamily: 'monospace',
+                                fontSize: context.dsSp(28),
+                                fontWeight: FontWeight.w900,
+                                fontStyle: FontStyle.italic,
+                                letterSpacing: 1.5,
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      IconButton(
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                        onPressed: _toggleBlur,
-                        icon: Icon(
-                          _isBlurred
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          color: Colors.white,
-                          size: context.dsW(26),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                ImageFiltered(
-                  imageFilter: _blur(),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.cardName,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: context.dsSp(15),
-                                fontWeight: FontWeight.w600,
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: context.dsW(12),
+                                vertical: context.dsH(6),
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(height: context.dsH(4)),
-                            Row(
-                              children: [
-                                Text(
-                                  'Exp ',
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: context.dsSp(14),
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(
+                                  context.dsR(20),
                                 ),
-                                Flexible(
-                                  child: Text(
-                                    widget.expiryDate,
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: context.dsSp(14),
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.bolt_outlined,
+                                    color: Colors.white,
+                                    size: context.dsW(16),
+                                  ),
+                                  SizedBox(width: context.dsW(4)),
+                                  Text(
+                                    widget.lockType,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: context.dsSp(13),
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            'CVV',
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: context.dsSp(13),
-                              fontWeight: FontWeight.w500,
+                                ],
+                              ),
                             ),
                           ),
-                          SizedBox(height: context.dsH(2)),
-                          Text(
-                            widget.cvv,
-                            style: TextStyle(
+                        ),
+                      ],
+                    ),
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: ImageFiltered(
+                              imageFilter: _blur(),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  widget.cardNumber,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: context.dsSp(21),
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 1.2,
+                                    fontFamily: 'monospace',
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            onPressed: _toggleBlur,
+                            icon: Icon(
+                              _isBlurred
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
                               color: Colors.white,
-                              fontSize: context.dsSp(16),
-                              fontWeight: FontWeight.bold,
+                              size: context.dsW(26),
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  ),
+                    ),
+                    ImageFiltered(
+                      imageFilter: _blur(),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.cardName,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: context.dsSp(15),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                SizedBox(height: context.dsH(4)),
+                                Row(
+                                  children: [
+                                    Text(
+                                      'Exp ',
+                                      style: TextStyle(
+                                        color: Colors.white70,
+                                        fontSize: context.dsSp(14),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        widget.expiryDate,
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: context.dsSp(14),
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                'CVV',
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: context.dsSp(13),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              SizedBox(height: context.dsH(2)),
+                              Text(
+                                widget.cvv,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: context.dsSp(16),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
 }

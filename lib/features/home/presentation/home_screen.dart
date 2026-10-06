@@ -10,6 +10,7 @@ import 'package:bonde/core/utils/money_formatter.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_balance_card.dart';
 import 'package:bonde/core/widgets/bonde_insight_overlay.dart';
+import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
@@ -123,120 +124,115 @@ class _HomeContentState extends State<_HomeContent> {
     final UserProfile? profile = state.profile;
     final CardSpend? spend = state.cardSpend;
 
-    return RefreshIndicator(
-      color: Brand.primary,
-      backgroundColor: Brand.surfaceContainer,
+    return BondeRefreshable(
       onRefresh: () => context.read<HomeCubit>().refresh(),
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(20),
-          vertical: context.dsH(12),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            HomeTopBar(
-              firstName: profile?.firstName ?? 'there',
-              initials: profile?.initials ?? '?',
-              avatarUrl: profile?.avatarUrl,
-              onNotificationsTap: () => context.push(AppRoutes.notifications),
-            ),
-            SizedBox(height: context.dsH(24)),
-            BondeBalanceCard(
-              label: 'Total Balance',
-              balance: state.balance == null
-                  ? '—'
-                  : MoneyFormatter.format(
-                      state.balance!.balance,
-                      prefix: _symbolFor(state.balance!.currency),
-                    ),
-              // The API exposes no balance delta, so there is nothing honest to
-              // show here and the row is left blank.
-              gain: '',
-            ),
-            if (profile != null && !profile.emailVerified) ...<Widget>[
-              SizedBox(height: context.dsH(16)),
-              HomeVerifyBanner(
-                isLoading: _isVerifying,
-                onAction: () => _resendVerification(profile.email),
-              ),
-            ],
-            if (profile != null && !profile.phoneVerified) ...<Widget>[
-              SizedBox(height: context.dsH(24)),
-              PhoneVerificationBanner(
-                isPhoneVerified: profile.phoneVerified,
-                onVerifyPressed: () => context.push(AppRoutes.phoneVerification),
-                onSkipPressed: () {},
-                onCancelPressed: () {},
-              ),
-            ],
-            SizedBox(height: context.dsH(24)),
-            HomeQuickActions(
-              actions: <HomeQuickAction>[
-                HomeQuickAction(
-                  label: 'Fund Wallet',
-                  iconAsset: 'assets/icons/home/fund_wallet.png',
-                  onTap: () => context.push(AppRoutes.fundWallet),
-                ),
-                HomeQuickAction(
-                  label: 'Create Card',
-                  iconAsset: 'assets/icons/home/create_card.png',
-                  onTap: () => context.push(AppRoutes.createCard),
-                ),
-                HomeQuickAction(
-                  label: 'Approvals',
-                  iconAsset: 'assets/icons/home/approvals.png',
-                  onTap: () => context.push(AppRoutes.approvals),
-                ),
-                HomeQuickAction(
-                  label: 'Activity',
-                  iconAsset: 'assets/icons/home/activity.png',
-                  onTap: () => context.go(AppRoutes.transactions),
-                ),
-              ],
-            ),
-            SizedBox(height: context.dsH(24)),
-            BondeInsightOverlay(
-              insightTitle: 'Bonde Insight',
-              insightBody: _insightBody(spend),
-              talkTitle: 'Talk to Bonde',
-              talkSubtitle:
-                  'Ask about your finance, budget management, or subscriptions.',
-              onSendPressed: (String _) => getIt<UiFeedbackService>()
-                  .showSnackBar('The Bonde assistant is coming soon.'),
-            ),
-            SizedBox(height: context.dsH(28)),
-            HomeSectionHeader(
-              title: 'Recent transaction',
-              actionLabel: 'View all',
-              onAction: () => context.go(AppRoutes.transactions),
-            ),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.dsW(20),
+        vertical: context.dsH(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          HomeTopBar(
+            firstName: profile?.firstName ?? 'there',
+            initials: profile?.initials ?? '?',
+            avatarUrl: profile?.avatarUrl,
+            onNotificationsTap: () => context.push(AppRoutes.notifications),
+          ),
+          SizedBox(height: context.dsH(24)),
+          BondeBalanceCard(
+            label: 'Total Balance',
+            balance: state.balance == null
+                ? '—'
+                : MoneyFormatter.format(
+                    state.balance!.balance,
+                    prefix: _symbolFor(state.balance!.currency),
+                  ),
+            // The API exposes no balance delta, so there is nothing honest to
+            // show here and the row is left blank.
+            gain: '',
+          ),
+          if (profile != null && !profile.emailVerified) ...<Widget>[
             SizedBox(height: context.dsH(16)),
-            if (state.hasTransactions)
-              for (final HomeTransaction transaction in state.transactions)
-                BondeTransactionTile(
-                  key: ValueKey<String>(transaction.id),
-                  title: transaction.title,
-                  subtitle:
-                      '${DateHelpers.relative(transaction.createdAt)}, '
-                      '${DateHelpers.time(transaction.createdAt)}',
-                  amount: MoneyFormatter.format(
-                    transaction.amount,
-                    prefix: _symbolFor(transaction.currency),
-                  ),
-                  leadingIcon: _iconFor(transaction.type),
-                  isPositive: transaction.isPositive,
-                  status: _badgeFor(transaction),
-                  showDivider: true,
-                  onTap: () => context.push(
-                    AppRoutes.transactionDetail.withArg(transaction.id),
-                  ),
-                )
-            else
-              _EmptyTransactions(),
+            HomeVerifyBanner(
+              isLoading: _isVerifying,
+              onAction: () => _resendVerification(profile.email),
+            ),
           ],
-        ),
+          if (profile != null && !profile.phoneVerified) ...<Widget>[
+            SizedBox(height: context.dsH(24)),
+            PhoneVerificationBanner(
+              isPhoneVerified: profile.phoneVerified,
+              onVerifyPressed: () => context.push(AppRoutes.phoneVerification),
+              onSkipPressed: () {},
+              onCancelPressed: () {},
+            ),
+          ],
+          SizedBox(height: context.dsH(24)),
+          HomeQuickActions(
+            actions: <HomeQuickAction>[
+              HomeQuickAction(
+                label: 'Fund Wallet',
+                iconAsset: 'assets/icons/home/fund_wallet.png',
+                onTap: () => context.push(AppRoutes.fundWallet),
+              ),
+              HomeQuickAction(
+                label: 'Create Card',
+                iconAsset: 'assets/icons/home/create_card.png',
+                onTap: () => context.push(AppRoutes.createCard),
+              ),
+              HomeQuickAction(
+                label: 'Approvals',
+                iconAsset: 'assets/icons/home/approvals.png',
+                onTap: () => context.push(AppRoutes.approvals),
+              ),
+              HomeQuickAction(
+                label: 'Activity',
+                iconAsset: 'assets/icons/home/activity.png',
+                onTap: () => context.go(AppRoutes.transactions),
+              ),
+            ],
+          ),
+          SizedBox(height: context.dsH(24)),
+          BondeInsightOverlay(
+            insightTitle: 'Bonde Insight',
+            insightBody: _insightBody(spend),
+            talkTitle: 'Talk to Bonde',
+            talkSubtitle:
+                'Ask about your finance, budget management, or subscriptions.',
+            onSendPressed: (String _) => getIt<UiFeedbackService>()
+                .showSnackBar('The Bonde assistant is coming soon.'),
+          ),
+          SizedBox(height: context.dsH(28)),
+          HomeSectionHeader(
+            title: 'Recent transaction',
+            actionLabel: 'View all',
+            onAction: () => context.go(AppRoutes.transactions),
+          ),
+          SizedBox(height: context.dsH(16)),
+          if (state.hasTransactions)
+            for (final HomeTransaction transaction in state.transactions)
+              BondeTransactionTile(
+                key: ValueKey<String>(transaction.id),
+                title: transaction.title,
+                subtitle:
+                    '${DateHelpers.relative(transaction.createdAt)}, '
+                    '${DateHelpers.time(transaction.createdAt)}',
+                amount: MoneyFormatter.format(
+                  transaction.amount,
+                  prefix: _symbolFor(transaction.currency),
+                ),
+                leadingIcon: _iconFor(transaction.type),
+                isPositive: transaction.isPositive,
+                status: _badgeFor(transaction),
+                showDivider: true,
+                onTap: () => context.push(
+                  AppRoutes.transactionDetail.withArg(transaction.id),
+                ),
+              )
+          else
+            _EmptyTransactions(),
+        ],
       ),
     );
   }

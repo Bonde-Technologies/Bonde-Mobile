@@ -86,18 +86,23 @@ abstract final class BondeTheme {
           foregroundColor: Brand.onPrimary,
           disabledBackgroundColor: Brand.primaryDarker,
           disabledForegroundColor: Brand.onPrimary.withValues(alpha: 0.7),
-          minimumSize: const Size.fromHeight(52),
+          // No `minimumSize` here on purpose: a fixed pixel height clips the
+          // label as soon as the platform font grows. `BondeButton` derives its
+          // own minimum from the scaled font size instead.
+          padding: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+          // Size is set per-instance by `BondeButton`, which scales it with the
+          // platform font; only the weight belongs here.
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: Brand.onSurface,
           side: const BorderSide(color: Brand.outline),
-          minimumSize: const Size.fromHeight(52),
+          padding: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),

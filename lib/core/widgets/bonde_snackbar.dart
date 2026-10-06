@@ -48,18 +48,42 @@ class BondeSnackBar extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        children: <Widget>[
-          Icon(icon, color: iconColor, size: context.dsW(20)),
-          SizedBox(width: context.dsW(10)),
-          Expanded(
-            child: Text(message, style: Theme.of(context).textTheme.bodyMedium),
-          ),
-          if (actionLabel != null && onAction != null) ...<Widget>[
-            SizedBox(width: context.dsW(8)),
-            TextButton(onPressed: onAction, child: Text(actionLabel!)),
+      // The action slot used to be unconstrained, so a long action label forced
+      // the whole row past the right edge. It is capped to a fraction of the
+      // available width instead: short labels are unaffected, long ones
+      // ellipsise rather than overflowing.
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) => Row(
+          children: <Widget>[
+            Icon(icon, color: iconColor, size: context.dsW(20)),
+            SizedBox(width: context.dsW(10)),
+            Expanded(
+              child: Text(
+                message,
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+            if (actionLabel != null && onAction != null) ...<Widget>[
+              SizedBox(width: context.dsW(8)),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * 0.4,
+                ),
+                child: TextButton(
+                  onPressed: onAction,
+                  child: Text(
+                    actionLabel!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
