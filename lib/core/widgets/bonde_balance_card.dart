@@ -55,7 +55,14 @@ class _BondeBalanceCardState extends State<BondeBalanceCard> {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: Brand.primary,
+      // Deliberate horizontal fade: brand orange on the left deepening toward
+      // the darker primary shade on the right, so the card reads as a soft
+      // dip rather than a flat plate.
+      gradient: const LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: <Color>[Brand.primary, Brand.primaryDarker],
+      ),
       borderRadius: BorderRadius.circular(context.dsR(28.0)),
     ),
     child: CustomPaint(

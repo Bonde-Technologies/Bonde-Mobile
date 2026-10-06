@@ -87,14 +87,24 @@ void main() {
     expect(blurSigmaOf(tester, find.text('\$24,589.50')), 8);
   });
 
-  testWidgets('card uses the primary fill and a grain painter', (tester) async {
+  testWidgets('card uses the primary-to-darker gradient and a grain painter', (
+    tester,
+  ) async {
     setDesignSize(tester);
     await tester.pumpWidget(wrap());
 
     final container = tester.widget<Container>(find.byType(Container).first);
-    expect((container.decoration! as BoxDecoration).color, Brand.primary);
+    final decoration = container.decoration! as BoxDecoration;
     expect(
-      (container.decoration! as BoxDecoration).borderRadius,
+      decoration.gradient,
+      const LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: <Color>[Brand.primary, Brand.primaryDarker],
+      ),
+    );
+    expect(
+      decoration.borderRadius,
       BorderRadius.circular(28.0),
     );
 
