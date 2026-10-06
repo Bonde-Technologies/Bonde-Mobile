@@ -27,4 +27,9 @@ class MoneyFormatter {
     final value = _compactFormat.format(parsed);
     return '$prefix${value.replaceAll(RegExp(r'[^\d.,KMB]'), '')}';
   }
+
+  /// Currency symbol for [currency] (₦ for NGN) so the raw code is only used
+  /// as a fallback for an unknown currency.
+  static String prefixFor(String currency) =>
+      currency.toUpperCase() == 'NGN' ? '₦' : '$currency ';
 }

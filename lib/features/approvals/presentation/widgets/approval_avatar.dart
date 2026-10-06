@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_palette.dart';
+import '../../../../core/utils/responsive.dart';
+
+/// Colored square avatar for an approval, derived from the transaction title.
+/// Mirrors the notification tiles: letter on a card fill with an accent ring.
+class ApprovalAvatar extends StatelessWidget {
+  const ApprovalAvatar({
+    super.key,
+    required this.letter,
+    required this.seed,
+    this.size = 44,
+  });
+
+  final String letter;
+  final int seed;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent =
+        Brand.virtualCardColors[seed % Brand.virtualCardColors.length];
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: Brand.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(context.dsR(14)),
+        border: Border.all(color: accent.withValues(alpha: 0.45)),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        letter,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: accent,
+          fontSize: context.dsSp(18),
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+}

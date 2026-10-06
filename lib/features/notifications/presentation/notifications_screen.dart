@@ -8,6 +8,7 @@ import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_screen_background.dart';
+import 'package:bonde/core/widgets/bonde_segmented_control.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
@@ -166,10 +167,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         context.dsW(20),
         context.dsH(8),
       ),
-      child: _NotificationTabs(
-        selectedUnread: _showUnread,
-        unreadCount: unreadCount,
-        onChanged: _switchTab,
+      child: BondeSegmentedTabs(
+        options: <BondeSegmentOption>[
+          const BondeSegmentOption('All Notifications'),
+          BondeSegmentOption('Unread', badge: unreadCount),
+        ],
+        selectedIndex: _showUnread ? 1 : 0,
+        onChanged: (index) => _switchTab(index == 1),
       ),
     );
   }
@@ -229,120 +233,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
     );
   }
-}
-
-/// All Notifications / Unread segmented control with an unread-count badge.
-class _NotificationTabs extends StatelessWidget {
-  const _NotificationTabs({
-    required this.selectedUnread,
-    required this.unreadCount,
-    required this.onChanged,
-  });
-
-  final bool selectedUnread;
-  final int unreadCount;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(4)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(context.dsR(22)),
-    ),
-    child: Row(
-      children: <Widget>[
-        _TabSegment(
-          label: 'All Notifications',
-          selected: !selectedUnread,
-          onTap: () => onChanged(false),
-        ),
-        SizedBox(width: context.dsW(4)),
-        _TabSegment(
-          label: 'Unread',
-          selected: selectedUnread,
-          badge: unreadCount,
-          onTap: () => onChanged(true),
-        ),
-      ],
-    ),
-  );
-}
-
-class _TabSegment extends StatelessWidget {
-  const _TabSegment({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.badge = 0,
-  });
-
-  final String label;
-  final bool selected;
-  final int badge;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-        padding: EdgeInsets.symmetric(
-          vertical: context.dsH(10),
-          horizontal: context.dsW(8),
-        ),
-        decoration: BoxDecoration(
-          color: selected ? Brand.primaryContainer : Colors.transparent,
-          borderRadius: BorderRadius.circular(context.dsR(18)),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: selected
-                      ? Brand.onPrimaryContainer
-                      : Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(14),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            if (badge > 0) ...<Widget>[
-              SizedBox(width: context.dsW(8)),
-              Container(
-                constraints: BoxConstraints(minWidth: context.dsW(22)),
-                padding: EdgeInsets.symmetric(
-                  horizontal: context.dsW(6),
-                  vertical: context.dsH(2),
-                ),
-                decoration: const BoxDecoration(
-                  color: Brand.primary,
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
-                ),
-                child: Text(
-                  '$badge',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Brand.onPrimary,
-                    fontSize: context.dsSp(12),
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    ),
-  );
 }
 
 /// Shimmering placeholder shown on the first load, mirroring the card rows of

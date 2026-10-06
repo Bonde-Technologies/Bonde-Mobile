@@ -195,6 +195,22 @@ abstract final class Brand {
   /// Translucent card fill of the system-style notification banner.
   static const Color bannerSurface = Color(0xDE212328);
 
+  // --- Approval tone banners (renewal / security-review) ----------------------
+  /// Deep orange fill of the renewal + AI-recommendation banners.
+  static const Color bannerOrangeFill = Color(0xFF2B1C1A);
+
+  /// Rust border around the orange tone banners.
+  static const Color bannerOrangeBorder = Color(0xFF4A2A24);
+
+  /// Dark amber fill of the security-review banner and risk-factor header.
+  static const Color bannerYellowFill = Color(0xFF262319);
+
+  /// Olive border around the security tone banners.
+  static const Color bannerYellowBorder = Color(0xFF4A4020);
+
+  /// Luminous yellow used for security-review icons and headings.
+  static const Color bannerYellowIcon = Color(0xFFFFD60A);
+
   // --- Filter / selection tokens ---------------------------------------------
   /// Fill for unselected filter pills.
   static const Color pillInactive = Color(0xFF232225);

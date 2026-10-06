@@ -21,6 +21,22 @@ class DateHelpers {
   /// `Sep 12`
   static String monthDay(DateTime dt) => _relativeShort.format(dt);
 
+  /// A terse relative timestamp for feed rows (`Just now`, `10m ago`,
+  /// `3h ago`, `Yesterday`, then `Sep 12`).
+  static String timeAgo(DateTime dt) {
+    final now = DateTime.now();
+    final diff = now.difference(dt);
+    if (diff.inMinutes < 1) return 'Just now';
+    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+    if (diff.inHours < 24) return '${diff.inHours}h ago';
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(dt.year, dt.month, dt.day);
+    final days = today.difference(target).inDays;
+    if (days == 0) return 'Just now';
+    if (days == 1) return 'Yesterday';
+    return monthDay(dt);
+  }
+
   /// A human-friendly relative timestamp (today, yesterday, or date).
   static String relative(DateTime dt) {
     final now = DateTime.now();

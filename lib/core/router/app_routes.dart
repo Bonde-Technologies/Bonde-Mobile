@@ -41,6 +41,7 @@ abstract final class AppRoutes {
   static const transactionDetail = '$appShell/transactions/:id';
   static const notifications = '$appShell/notifications';
   static const settings = '$appShell/settings';
+  static const approvalDetail = '$appShell/approvals/:id';
 
   /// Pre-prompt shown when the bell is tapped and notifications are off.
   ///
@@ -49,7 +50,7 @@ abstract final class AppRoutes {
   static const notificationPermission = '/notification-permission';
 
   // Quick-action destinations from the home screen. These are placeholders
-  // until the wallet, card-creation and approvals features land.
+  // until the wallet and card-creation features land.
   static const fundWallet = '$appShell/fund-wallet';
   static const createCard = '$appShell/create-card';
   static const approvals = '$appShell/approvals';
@@ -71,7 +72,12 @@ abstract final class AppRoutes {
   /// the logged-out redirect falls through to `/login` for anything outside
   /// `authRoutes`, omitting it here made the carousel unreachable — splash went
   /// straight to login and the screen never rendered.
-  static const guestRoutes = <String>[splash, onboarding, loading, ...authRoutes];
+  static const guestRoutes = <String>[
+    splash,
+    onboarding,
+    loading,
+    ...authRoutes,
+  ];
 
   /// Whether a signed-out visitor is allowed to stay on [location].
   ///

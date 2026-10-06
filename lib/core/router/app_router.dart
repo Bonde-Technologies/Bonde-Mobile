@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/approvals/presentation/approval_center_screen.dart';
+import '../../features/approvals/presentation/approval_detail_screen.dart';
 import '../../features/auth/presentation/forgot_password_otp_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
@@ -335,7 +337,12 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.approvals,
-    builder: (_, _) => const _Placeholder(title: 'Approvals'),
+    builder: (_, _) => const ApprovalCenterScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.approvalDetail,
+    builder: (_, state) =>
+        ApprovalDetailScreen(approvalId: state.pathParameters['id']!),
   ),
   GoRoute(path: AppRoutes.settings, builder: (_, _) => const _SettingsScreen()),
 ];
