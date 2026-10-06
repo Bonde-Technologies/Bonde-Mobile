@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/notifications/data/notification_item.dart';
 import 'package:bonde/features/notifications/data/notifications_repository.dart';
 import 'package:bonde/features/notifications/notification_cubit.dart';
@@ -271,6 +274,35 @@ void main() {
 
   testWidgets('shows the empty state for an empty feed', (tester) async {
     await pumpScreen(tester);
+
+    expect(find.text("You're all caught up"), findsOneWidget);
+  });
+
+  testWidgets('shows a skeleton while the feed is loading', (tester) async {
+    final completer = Completer<PaginatedResponse<NotificationItem>>();
+    when(() => repo.list(
+      page: 1,
+      pageSize: 20,
+      filter: null,
+      q: null,
+    )).thenAnswer((_) => completer.future);
+
+    setDesignSize(tester);
+    mockImageAssets(tester, assets: _iconAssets);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: BondeTheme.dark(),
+        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+        home: NotificationsScreen(cubit: cubit),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byType(SkeletonBox), findsWidgets);
+    expect(find.byType(NotificationCard), findsNothing);
+
+    completer.complete(_pageOf(<NotificationItem>[]));
+    await tester.pumpAndSettle();
 
     expect(find.text("You're all caught up"), findsOneWidget);
   });

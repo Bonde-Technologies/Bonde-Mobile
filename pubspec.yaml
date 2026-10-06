@@ -102,6 +102,7 @@ flutter:
     - assets/icons/chat/
     - assets/icons/home/
     - assets/icons/input/
+    - assets/icons/notification/
     - assets/icons/verification/
     - assets/icons/passcode/
     - assets/images/card/

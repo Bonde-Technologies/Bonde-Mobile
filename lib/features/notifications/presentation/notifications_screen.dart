@@ -5,13 +5,13 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_loading_indicator.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_screen_background.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -175,9 +175,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   Widget _buildBody(NotificationsState state) => switch (state) {
-    NotificationsInitial() || NotificationsLoading() => const Center(
-      child: BondeLoadingIndicator(label: 'Loading notifications…'),
-    ),
+    NotificationsInitial() || NotificationsLoading() => const _NotificationsSkeleton(),
     NotificationsFailure(:final failure) => ErrorView(
       message: failure.message,
       onRetry: () => _cubit.load(filter: _filter),
@@ -343,6 +341,63 @@ class _TabSegment extends StatelessWidget {
           ],
         ),
       ),
+    ),
+  );
+}
+
+/// Shimmering placeholder shown on the first load, mirroring the card rows of
+/// the feed (icon tile + title/content/time) so the screen does not pop.
+class _NotificationsSkeleton extends StatelessWidget {
+  const _NotificationsSkeleton();
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: EdgeInsets.symmetric(
+      horizontal: context.dsW(20),
+      vertical: context.dsH(12),
+    ),
+    child: Column(
+      children: <Widget>[
+        for (int i = 0; i < 5; i++) ...<Widget>[
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.fromLTRB(
+              context.dsW(16),
+              context.dsH(14),
+              context.dsW(16),
+              context.dsH(14),
+            ),
+            decoration: BoxDecoration(
+              color: Brand.surfaceContainer,
+              borderRadius: BorderRadius.circular(context.dsR(16)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                SkeletonBox(
+                  width: context.dsW(44),
+                  height: context.dsW(44),
+                  radius: context.dsR(14),
+                ),
+                SizedBox(width: context.dsW(12)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SkeletonBox(height: context.dsH(14)),
+                      SizedBox(height: context.dsH(8)),
+                      SkeletonBox(height: context.dsH(12)),
+                      SizedBox(height: context.dsH(8)),
+                      SkeletonBox(width: context.dsW(120), height: context.dsH(12)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: context.dsH(12)),
+        ],
+      ],
     ),
   );
 }
