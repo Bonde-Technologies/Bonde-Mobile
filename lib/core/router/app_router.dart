@@ -20,6 +20,7 @@ import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/kyc/presentation/kyc_verification_screen.dart';
 import '../../features/notifications/presentation/notification_permission_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -343,6 +344,10 @@ final List<RouteBase> _routes = [
     path: AppRoutes.approvalDetail,
     builder: (_, state) =>
         ApprovalDetailScreen(approvalId: state.pathParameters['id']!),
+  ),
+  GoRoute(
+    path: AppRoutes.kycVerification,
+    builder: (_, _) => const KycVerificationScreen(),
   ),
   GoRoute(path: AppRoutes.settings, builder: (_, _) => const _SettingsScreen()),
 ];

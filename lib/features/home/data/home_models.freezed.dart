@@ -555,7 +555,7 @@ as String,
 /// @nodoc
 mixin _$UserProfile {
 
- String get fullName; String get email; bool get emailVerified; bool get phoneVerified; String? get phone; String? get avatarUrl; DateTime? get onboardingCompletedAt;
+ String get fullName; String get email; bool get emailVerified; bool get phoneVerified; bool get bvnVerified; bool get ninVerified; bool get identityVerified; String? get phone; String? get avatarUrl; DateTime? get onboardingCompletedAt;
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -568,16 +568,16 @@ $UserProfileCopyWith<UserProfile> get copyWith => _$UserProfileCopyWithImpl<User
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.phoneVerified, phoneVerified) || other.phoneVerified == phoneVerified)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.onboardingCompletedAt, onboardingCompletedAt) || other.onboardingCompletedAt == onboardingCompletedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.phoneVerified, phoneVerified) || other.phoneVerified == phoneVerified)&&(identical(other.bvnVerified, bvnVerified) || other.bvnVerified == bvnVerified)&&(identical(other.ninVerified, ninVerified) || other.ninVerified == ninVerified)&&(identical(other.identityVerified, identityVerified) || other.identityVerified == identityVerified)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.onboardingCompletedAt, onboardingCompletedAt) || other.onboardingCompletedAt == onboardingCompletedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fullName,email,emailVerified,phoneVerified,phone,avatarUrl,onboardingCompletedAt);
+int get hashCode => Object.hash(runtimeType,fullName,email,emailVerified,phoneVerified,bvnVerified,ninVerified,identityVerified,phone,avatarUrl,onboardingCompletedAt);
 
 @override
 String toString() {
-  return 'UserProfile(fullName: $fullName, email: $email, emailVerified: $emailVerified, phoneVerified: $phoneVerified, phone: $phone, avatarUrl: $avatarUrl, onboardingCompletedAt: $onboardingCompletedAt)';
+  return 'UserProfile(fullName: $fullName, email: $email, emailVerified: $emailVerified, phoneVerified: $phoneVerified, bvnVerified: $bvnVerified, ninVerified: $ninVerified, identityVerified: $identityVerified, phone: $phone, avatarUrl: $avatarUrl, onboardingCompletedAt: $onboardingCompletedAt)';
 }
 
 
@@ -588,7 +588,7 @@ abstract mixin class $UserProfileCopyWith<$Res>  {
   factory $UserProfileCopyWith(UserProfile value, $Res Function(UserProfile) _then) = _$UserProfileCopyWithImpl;
 @useResult
 $Res call({
- String fullName, String email, bool emailVerified, bool phoneVerified, String? phone, String? avatarUrl, DateTime? onboardingCompletedAt
+ String fullName, String email, bool emailVerified, bool phoneVerified, bool bvnVerified, bool ninVerified, bool identityVerified, String? phone, String? avatarUrl, DateTime? onboardingCompletedAt
 });
 
 
@@ -605,12 +605,15 @@ class _$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? fullName = null,Object? email = null,Object? emailVerified = null,Object? phoneVerified = null,Object? phone = freezed,Object? avatarUrl = freezed,Object? onboardingCompletedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? fullName = null,Object? email = null,Object? emailVerified = null,Object? phoneVerified = null,Object? bvnVerified = null,Object? ninVerified = null,Object? identityVerified = null,Object? phone = freezed,Object? avatarUrl = freezed,Object? onboardingCompletedAt = freezed,}) {
   return _then(_self.copyWith(
 fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,emailVerified: null == emailVerified ? _self.emailVerified : emailVerified // ignore: cast_nullable_to_non_nullable
 as bool,phoneVerified: null == phoneVerified ? _self.phoneVerified : phoneVerified // ignore: cast_nullable_to_non_nullable
+as bool,bvnVerified: null == bvnVerified ? _self.bvnVerified : bvnVerified // ignore: cast_nullable_to_non_nullable
+as bool,ninVerified: null == ninVerified ? _self.ninVerified : ninVerified // ignore: cast_nullable_to_non_nullable
+as bool,identityVerified: null == identityVerified ? _self.identityVerified : identityVerified // ignore: cast_nullable_to_non_nullable
 as bool,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,onboardingCompletedAt: freezed == onboardingCompletedAt ? _self.onboardingCompletedAt : onboardingCompletedAt // ignore: cast_nullable_to_non_nullable
@@ -696,10 +699,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String fullName,  String email,  bool emailVerified,  bool phoneVerified,  String? phone,  String? avatarUrl,  DateTime? onboardingCompletedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String fullName,  String email,  bool emailVerified,  bool phoneVerified,  bool bvnVerified,  bool ninVerified,  bool identityVerified,  String? phone,  String? avatarUrl,  DateTime? onboardingCompletedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerified,_that.phone,_that.avatarUrl,_that.onboardingCompletedAt);case _:
+return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerified,_that.bvnVerified,_that.ninVerified,_that.identityVerified,_that.phone,_that.avatarUrl,_that.onboardingCompletedAt);case _:
   return orElse();
 
 }
@@ -717,10 +720,10 @@ return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerifi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String fullName,  String email,  bool emailVerified,  bool phoneVerified,  String? phone,  String? avatarUrl,  DateTime? onboardingCompletedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String fullName,  String email,  bool emailVerified,  bool phoneVerified,  bool bvnVerified,  bool ninVerified,  bool identityVerified,  String? phone,  String? avatarUrl,  DateTime? onboardingCompletedAt)  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile():
-return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerified,_that.phone,_that.avatarUrl,_that.onboardingCompletedAt);}
+return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerified,_that.bvnVerified,_that.ninVerified,_that.identityVerified,_that.phone,_that.avatarUrl,_that.onboardingCompletedAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -734,10 +737,10 @@ return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerifi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String fullName,  String email,  bool emailVerified,  bool phoneVerified,  String? phone,  String? avatarUrl,  DateTime? onboardingCompletedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String fullName,  String email,  bool emailVerified,  bool phoneVerified,  bool bvnVerified,  bool ninVerified,  bool identityVerified,  String? phone,  String? avatarUrl,  DateTime? onboardingCompletedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerified,_that.phone,_that.avatarUrl,_that.onboardingCompletedAt);case _:
+return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerified,_that.bvnVerified,_that.ninVerified,_that.identityVerified,_that.phone,_that.avatarUrl,_that.onboardingCompletedAt);case _:
   return null;
 
 }
@@ -749,13 +752,16 @@ return $default(_that.fullName,_that.email,_that.emailVerified,_that.phoneVerifi
 @JsonSerializable()
 
 class _UserProfile extends UserProfile {
-  const _UserProfile({required this.fullName, required this.email, required this.emailVerified, required this.phoneVerified, this.phone, this.avatarUrl, this.onboardingCompletedAt}): super._();
+  const _UserProfile({required this.fullName, required this.email, required this.emailVerified, required this.phoneVerified, this.bvnVerified = false, this.ninVerified = false, this.identityVerified = false, this.phone, this.avatarUrl, this.onboardingCompletedAt}): super._();
   factory _UserProfile.fromJson(Map<String, dynamic> json) => _$UserProfileFromJson(json);
 
 @override final  String fullName;
 @override final  String email;
 @override final  bool emailVerified;
 @override final  bool phoneVerified;
+@override@JsonKey() final  bool bvnVerified;
+@override@JsonKey() final  bool ninVerified;
+@override@JsonKey() final  bool identityVerified;
 @override final  String? phone;
 @override final  String? avatarUrl;
 @override final  DateTime? onboardingCompletedAt;
@@ -773,16 +779,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.phoneVerified, phoneVerified) || other.phoneVerified == phoneVerified)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.onboardingCompletedAt, onboardingCompletedAt) || other.onboardingCompletedAt == onboardingCompletedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.phoneVerified, phoneVerified) || other.phoneVerified == phoneVerified)&&(identical(other.bvnVerified, bvnVerified) || other.bvnVerified == bvnVerified)&&(identical(other.ninVerified, ninVerified) || other.ninVerified == ninVerified)&&(identical(other.identityVerified, identityVerified) || other.identityVerified == identityVerified)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.onboardingCompletedAt, onboardingCompletedAt) || other.onboardingCompletedAt == onboardingCompletedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fullName,email,emailVerified,phoneVerified,phone,avatarUrl,onboardingCompletedAt);
+int get hashCode => Object.hash(runtimeType,fullName,email,emailVerified,phoneVerified,bvnVerified,ninVerified,identityVerified,phone,avatarUrl,onboardingCompletedAt);
 
 @override
 String toString() {
-  return 'UserProfile(fullName: $fullName, email: $email, emailVerified: $emailVerified, phoneVerified: $phoneVerified, phone: $phone, avatarUrl: $avatarUrl, onboardingCompletedAt: $onboardingCompletedAt)';
+  return 'UserProfile(fullName: $fullName, email: $email, emailVerified: $emailVerified, phoneVerified: $phoneVerified, bvnVerified: $bvnVerified, ninVerified: $ninVerified, identityVerified: $identityVerified, phone: $phone, avatarUrl: $avatarUrl, onboardingCompletedAt: $onboardingCompletedAt)';
 }
 
 
@@ -793,7 +799,7 @@ abstract mixin class _$UserProfileCopyWith<$Res> implements $UserProfileCopyWith
   factory _$UserProfileCopyWith(_UserProfile value, $Res Function(_UserProfile) _then) = __$UserProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String fullName, String email, bool emailVerified, bool phoneVerified, String? phone, String? avatarUrl, DateTime? onboardingCompletedAt
+ String fullName, String email, bool emailVerified, bool phoneVerified, bool bvnVerified, bool ninVerified, bool identityVerified, String? phone, String? avatarUrl, DateTime? onboardingCompletedAt
 });
 
 
@@ -810,12 +816,15 @@ class __$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? fullName = null,Object? email = null,Object? emailVerified = null,Object? phoneVerified = null,Object? phone = freezed,Object? avatarUrl = freezed,Object? onboardingCompletedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fullName = null,Object? email = null,Object? emailVerified = null,Object? phoneVerified = null,Object? bvnVerified = null,Object? ninVerified = null,Object? identityVerified = null,Object? phone = freezed,Object? avatarUrl = freezed,Object? onboardingCompletedAt = freezed,}) {
   return _then(_UserProfile(
 fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,emailVerified: null == emailVerified ? _self.emailVerified : emailVerified // ignore: cast_nullable_to_non_nullable
 as bool,phoneVerified: null == phoneVerified ? _self.phoneVerified : phoneVerified // ignore: cast_nullable_to_non_nullable
+as bool,bvnVerified: null == bvnVerified ? _self.bvnVerified : bvnVerified // ignore: cast_nullable_to_non_nullable
+as bool,ninVerified: null == ninVerified ? _self.ninVerified : ninVerified // ignore: cast_nullable_to_non_nullable
+as bool,identityVerified: null == identityVerified ? _self.identityVerified : identityVerified // ignore: cast_nullable_to_non_nullable
 as bool,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,onboardingCompletedAt: freezed == onboardingCompletedAt ? _self.onboardingCompletedAt : onboardingCompletedAt // ignore: cast_nullable_to_non_nullable

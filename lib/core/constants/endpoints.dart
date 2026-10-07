@@ -67,6 +67,10 @@ abstract final class Endpoints {
   // Biometrics
   static const biometricDevices = '$_base/biometric-devices';
 
+  // Identity verification (BVN / NIN)
+  static const kyc = '$_base/kyc';
+  static const kycVerify = '$_base/kyc/verify';
+
   // Passcode
   static const passcode = '$_base/passcode';
   static const passcodeValidate = '$_base/passcode/validate';

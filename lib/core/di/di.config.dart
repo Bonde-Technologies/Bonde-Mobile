@@ -18,6 +18,7 @@ import '../../features/approvals/approval_center_cubit.dart' as _i474;
 import '../../features/approvals/data/approvals_repository.dart' as _i268;
 import '../../features/home/data/home_repository.dart' as _i65;
 import '../../features/home/presentation/home_cubit.dart' as _i982;
+import '../../features/kyc/data/kyc_repository.dart' as _i780;
 import '../../features/notifications/data/notifications_repository.dart'
     as _i50;
 import '../../features/notifications/notification_cubit.dart' as _i175;
@@ -89,6 +90,9 @@ _i174.GetIt $initGetIt(
   );
   gh.lazySingleton<_i65.HomeRepository>(
     () => _i65.HomeRepository(gh<_i557.ApiClient>()),
+  );
+  gh.lazySingleton<_i780.KycRepository>(
+    () => _i780.KycRepository(gh<_i557.ApiClient>()),
   );
   gh.lazySingleton<_i50.NotificationsRepository>(
     () => _i50.NotificationsRepository(gh<_i557.ApiClient>()),

@@ -23,6 +23,7 @@ import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart
 import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
 import 'package:bonde/features/home/presentation/widgets/home_top_bar.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
+import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -186,6 +187,10 @@ class _HomeContentState extends State<_HomeContent> {
               onSkipPressed: () {},
               onCancelPressed: () {},
             ),
+          ],
+          if (profile != null && !profile.identityVerified) ...<Widget>[
+            SizedBox(height: context.dsH(24)),
+            KycBanner(onAction: () => context.push(AppRoutes.kycVerification)),
           ],
           SizedBox(height: context.dsH(24)),
           HomeQuickActions(

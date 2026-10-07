@@ -105,6 +105,7 @@ flutter:
     - assets/icons/notification/
     - assets/icons/verification/
     - assets/icons/passcode/
+    - assets/icons/kyc/
     - assets/images/card/
     - assets/images/transaction/
     - assets/images/background/

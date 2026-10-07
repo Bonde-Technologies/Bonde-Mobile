@@ -17,6 +17,7 @@ import 'package:bonde/features/home/presentation/home_cubit.dart';
 import 'package:bonde/features/home/presentation/home_screen.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
+import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
 import 'package:bonde/features/notifications/presentation/notification_permission_screen.dart';
 import 'package:dio/dio.dart';
@@ -98,6 +99,7 @@ const UserProfile _verified = UserProfile(
   email: 'ada@example.com',
   emailVerified: true,
   phoneVerified: true,
+  identityVerified: true,
 );
 
 const UserProfile _unverified = UserProfile(
@@ -105,6 +107,7 @@ const UserProfile _unverified = UserProfile(
   email: 'ada@example.com',
   emailVerified: false,
   phoneVerified: true,
+  identityVerified: true,
 );
 
 /// Email is fine; only the phone is outstanding. This is the state a returning
@@ -114,6 +117,16 @@ const UserProfile _phoneUnverified = UserProfile(
   email: 'ada@example.com',
   emailVerified: true,
   phoneVerified: false,
+  identityVerified: true,
+);
+
+/// Email + phone are done; only identity verification is outstanding.
+const UserProfile _identityUnverified = UserProfile(
+  fullName: 'Ada Lovelace',
+  email: 'ada@example.com',
+  emailVerified: true,
+  phoneVerified: true,
+  identityVerified: false,
 );
 
 const WalletBalance _balance = WalletBalance(
@@ -231,6 +244,10 @@ void main() {
         GoRoute(
           path: AppRoutes.phoneVerification,
           builder: (_, _) => const _Destination('Phone Verification'),
+        ),
+        GoRoute(
+          path: AppRoutes.kycVerification,
+          builder: (_, _) => const _Destination('Identity verification'),
         ),
       ],
     );
@@ -492,6 +509,40 @@ void main() {
 
       expect(find.byType(HomeVerifyBanner), findsOneWidget);
       expect(find.byType(PhoneVerificationBanner), findsOneWidget);
+    });
+  });
+
+  group('identity verification banner', () {
+    testWidgets('is absent once the identity is verified', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _verified);
+
+      await pumpHome(tester);
+
+      expect(find.byType(KycBanner), findsNothing);
+    });
+
+    testWidgets('shows when the identity is unverified', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _identityUnverified);
+
+      await pumpHome(tester);
+
+      expect(find.byType(KycBanner), findsOneWidget);
+      expect(find.text('Verify your identity'), findsOneWidget);
+    });
+
+    testWidgets('Verify opens the identity verification flow', (tester) async {
+      when(repository.profile).thenAnswer((_) async => _identityUnverified);
+
+      await pumpHome(tester);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KycBanner),
+          matching: find.text('Verify'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Identity verification'), findsOneWidget);
     });
   });
 

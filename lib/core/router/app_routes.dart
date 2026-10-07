@@ -55,6 +55,10 @@ abstract final class AppRoutes {
   static const createCard = '$appShell/create-card';
   static const approvals = '$appShell/approvals';
 
+  /// Identity verification (BVN + NIN) reached from the home verification
+  /// banner.
+  static const kycVerification = '$appShell/kyc';
+
   /// Routes reachable without a session.
   static const authRoutes = <String>[
     login,
