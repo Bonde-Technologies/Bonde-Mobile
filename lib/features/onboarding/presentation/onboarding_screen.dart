@@ -51,7 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  void _goToSignUp() => context.go(AppRoutes.login);
+  void _goToSignUp() => context.go(AppRoutes.register);
 
   void _goToLogin() => context.go(AppRoutes.login);
 
