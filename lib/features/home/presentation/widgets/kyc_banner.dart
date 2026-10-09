@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 
@@ -12,34 +11,24 @@ class KycBanner extends StatelessWidget {
 
   final VoidCallback onAction;
 
-  /// Fixed slot for the action button so it never competes with the copy for
-  /// width on narrow screens.
-  static const double _actionWidth = 92;
-
   @override
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.symmetric(
-      horizontal: context.dsW(16),
-      vertical: context.dsH(14),
+      horizontal: context.dsW(12),
+      vertical: context.dsH(12),
     ),
     decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
+      color: const Color(0xFF1B191A),
       borderRadius: BorderRadius.circular(context.dsR(16)),
     ),
     child: Row(
       children: <Widget>[
-        Container(
-          padding: EdgeInsets.all(context.dsW(8)),
-          decoration: BoxDecoration(
-            color: Brand.primary.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(context.dsR(10)),
-          ),
-          child: Image.asset(
-            'assets/icons/kyc/identity.png',
-            width: context.dsW(20),
-            height: context.dsW(20),
-            color: Brand.primary,
-          ),
+        Image.asset(
+          'assets/icons/kyc/identity.png',
+          width: context.dsR(44),
+          height: context.dsR(44),
+          color: const Color(0xFFFF4500),
+          fit: BoxFit.contain,
         ),
         SizedBox(width: context.dsW(12)),
         Expanded(
@@ -52,8 +41,8 @@ class KycBanner extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(14),
+                  color: Colors.white,
+                  fontSize: context.dsSp(12),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -63,7 +52,7 @@ class KycBanner extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: Brand.onSurfaceVariant,
+                  color: Colors.white70,
                   fontSize: context.dsSp(12),
                   fontWeight: FontWeight.w400,
                 ),
@@ -73,7 +62,7 @@ class KycBanner extends StatelessWidget {
         ),
         SizedBox(width: context.dsW(12)),
         SizedBox(
-          width: context.dsW(_actionWidth),
+          width: context.dsR(76),
           child: BondeButton.primary(
             label: 'Verify',
             expanded: true,

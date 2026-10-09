@@ -25,6 +25,7 @@ import 'package:bonde/features/home/presentation/widgets/home_top_bar.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
+import 'package:bonde/features/home/presentation/widgets/verification_banner_carousel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -179,18 +180,25 @@ class _HomeContentState extends State<_HomeContent> {
               onAction: () => _resendVerification(profile.email),
             ),
           ],
-          if (profile != null && !profile.phoneVerified) ...<Widget>[
+          if (profile != null &&
+              (!profile.phoneVerified || !profile.identityVerified)) ...<Widget>[
             SizedBox(height: context.dsH(24)),
-            PhoneVerificationBanner(
-              isPhoneVerified: profile.phoneVerified,
-              onVerifyPressed: () => context.push(AppRoutes.phoneVerification),
-              onSkipPressed: () {},
-              onCancelPressed: () {},
+            VerificationBannerCarousel(
+              banners: <Widget>[
+                if (!profile.phoneVerified)
+                  PhoneVerificationBanner(
+                    isPhoneVerified: profile.phoneVerified,
+                    onVerifyPressed: () =>
+                        context.push(AppRoutes.phoneVerification),
+                    onSkipPressed: () {},
+                    onCancelPressed: () {},
+                  ),
+                if (!profile.identityVerified)
+                  KycBanner(
+                    onAction: () => context.push(AppRoutes.kycVerification),
+                  ),
+              ],
             ),
-          ],
-          if (profile != null && !profile.identityVerified) ...<Widget>[
-            SizedBox(height: context.dsH(24)),
-            KycBanner(onAction: () => context.push(AppRoutes.kycVerification)),
           ],
           SizedBox(height: context.dsH(24)),
           HomeQuickActions(

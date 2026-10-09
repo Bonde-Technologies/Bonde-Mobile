@@ -95,6 +95,7 @@ class PhoneVerificationBanner extends StatelessWidget {
             width: dsR(76),
             child: BondeButton.primary(
               label: 'Verify',
+              labelFontSize: 18,
               expanded: true,
               onPressed: onVerifyPressed,
             ),

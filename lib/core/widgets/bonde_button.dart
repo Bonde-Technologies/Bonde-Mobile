@@ -30,6 +30,7 @@ class BondeButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.expanded = true,
+    this.labelFontSize = _labelSize,
   }) : _variant = _BondeButtonVariant.primary;
 
   const BondeButton.outlined({
@@ -39,6 +40,7 @@ class BondeButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.expanded = true,
+    this.labelFontSize = _labelSize,
   }) : _variant = _BondeButtonVariant.outlined;
 
   const BondeButton.text({
@@ -48,6 +50,7 @@ class BondeButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.expanded = false,
+    this.labelFontSize = _labelSize,
   }) : _variant = _BondeButtonVariant.text;
 
   final VoidCallback? onPressed;
@@ -55,6 +58,7 @@ class BondeButton extends StatelessWidget {
   final bool isLoading;
   final IconData? icon;
   final bool expanded;
+  final double labelFontSize;
   final _BondeButtonVariant _variant;
 
   /// Font size the label is authored at. Matches the button themes in
@@ -69,7 +73,7 @@ class BondeButton extends StatelessWidget {
     final bool enabled = onPressed != null && !isLoading;
 
     final double height = context.fitTextHeight(
-      _labelSize,
+      labelFontSize,
       verticalPadding: _verticalPadding,
     );
 
@@ -101,7 +105,7 @@ class BondeButton extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.dsSp(_labelSize)),
+              style: TextStyle(fontSize: context.dsSp(labelFontSize)),
             ),
           ),
         ),
