@@ -5,9 +5,9 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
-import 'package:bonde/core/widgets/bonde_loading_indicator.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/error_view.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -93,7 +93,7 @@ class _KycVerificationScreenState extends State<KycVerificationScreen> {
       body: BlocBuilder<KycCubit, KycState>(
         builder: (context, state) => switch (state) {
           KycInitial() ||
-          KycLoading() => const Center(child: BondeLoadingIndicator()),
+          KycLoading() => const _KycSkeleton(),
           KycFailure(:final failure) => ErrorView(
             message: failure.message,
             onRetry: () => _cubit.load(),
@@ -114,6 +114,67 @@ class _KycVerificationScreenState extends State<KycVerificationScreen> {
                   ),
         },
       ),
+    ),
+  );
+}
+
+/// Keeps the destination page visible while the identity status is fetched.
+class _KycSkeleton extends StatelessWidget {
+  const _KycSkeleton();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.all(context.dsW(16)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                SkeletonBox(width: context.dsW(220), height: context.dsH(26)),
+                SizedBox(height: context.dsH(12)),
+                SkeletonBox(width: double.infinity, height: context.dsH(14)),
+                SizedBox(height: context.dsH(6)),
+                SkeletonBox(width: context.dsW(250), height: context.dsH(14)),
+                SizedBox(height: context.dsH(20)),
+                const _KycInputSkeleton(),
+                SizedBox(height: context.dsH(16)),
+                const _KycInputSkeleton(),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: context.dsH(16)),
+        SkeletonBox(height: context.dsH(52), radius: context.dsR(16)),
+      ],
+    ),
+  );
+}
+
+class _KycInputSkeleton extends StatelessWidget {
+  const _KycInputSkeleton();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: EdgeInsets.all(context.dsW(16)),
+    decoration: BoxDecoration(
+      color: Brand.surfaceContainer,
+      borderRadius: BorderRadius.circular(context.dsR(16)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        SkeletonBox(width: context.dsW(70), height: context.dsH(16)),
+        SizedBox(height: context.dsH(10)),
+        SkeletonBox(width: double.infinity, height: context.dsH(12)),
+        SizedBox(height: context.dsH(5)),
+        SkeletonBox(width: context.dsW(210), height: context.dsH(12)),
+        SizedBox(height: context.dsH(16)),
+        SkeletonBox(height: context.dsH(48), radius: context.dsR(12)),
+      ],
     ),
   );
 }
