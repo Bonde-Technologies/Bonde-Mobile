@@ -44,6 +44,8 @@ abstract final class Endpoints {
   static String cardTransactions(String id) => '$_base/cards/$id/transactions';
   static String cardHistory(String id) => '$_base/cards/$id/history';
   static String cardMerchants(String id) => '$_base/cards/$id/merchants';
+  static String cardLocks(String id) => '$_base/cards/$id/locks';
+  static String cardCategories(String id) => '$_base/cards/$id/categories';
   static String cardFund(String id) => '$_base/cards/$id/fund';
   static String cardWithdraw(String id) => '$_base/cards/$id/withdraw';
   static String cardCancel(String id) => '$_base/cards/$id/cancel';

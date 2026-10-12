@@ -1,0 +1,182 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'card_models.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
+  id: json['id'] as String,
+  cardNumberLast4: json['cardNumberLast4'] as String,
+  cardType: json['cardType'] as String,
+  status: $enumDecode(_$CardStatusEnumMap, json['status']),
+  nickname: json['nickname'] as String?,
+  maxSpendLimit: json['maxSpendLimit'] as String?,
+  monthlyLimit: json['monthlyLimit'] as String?,
+  totalSpent: json['totalSpent'] as String,
+  balance: json['balance'] as String,
+  expirationType: json['expirationType'] as String?,
+  expirationDate: json['expirationDate'] == null
+      ? null
+      : DateTime.parse(json['expirationDate'] as String),
+  externalReferenceId: json['externalReferenceId'] as String?,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
+  'id': instance.id,
+  'cardNumberLast4': instance.cardNumberLast4,
+  'cardType': instance.cardType,
+  'status': _$CardStatusEnumMap[instance.status]!,
+  'nickname': instance.nickname,
+  'maxSpendLimit': instance.maxSpendLimit,
+  'monthlyLimit': instance.monthlyLimit,
+  'totalSpent': instance.totalSpent,
+  'balance': instance.balance,
+  'expirationType': instance.expirationType,
+  'expirationDate': instance.expirationDate?.toIso8601String(),
+  'externalReferenceId': instance.externalReferenceId,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+};
+
+const _$CardStatusEnumMap = {
+  CardStatus.active: 'ACTIVE',
+  CardStatus.paused: 'PAUSED',
+  CardStatus.cancelled: 'CANCELLED',
+};
+
+_CardLockDto _$CardLockDtoFromJson(Map<String, dynamic> json) => _CardLockDto(
+  id: json['id'] as String,
+  cardId: json['cardId'] as String,
+  lockType: $enumDecode(_$CardLockTypeEnumMap, json['lockType']),
+  config: json['config'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  isActive: json['isActive'] as bool? ?? true,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+);
+
+Map<String, dynamic> _$CardLockDtoToJson(_CardLockDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'cardId': instance.cardId,
+      'lockType': _$CardLockTypeEnumMap[instance.lockType]!,
+      'config': instance.config,
+      'isActive': instance.isActive,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+const _$CardLockTypeEnumMap = {
+  CardLockType.selfDestruct: 'SELF_DESTRUCT',
+  CardLockType.merchant: 'MERCHANT',
+  CardLockType.time: 'TIME',
+  CardLockType.category: 'CATEGORY',
+  CardLockType.budget: 'BUDGET',
+};
+
+_CardMerchantDto _$CardMerchantDtoFromJson(Map<String, dynamic> json) =>
+    _CardMerchantDto(
+      id: json['id'] as String,
+      cardId: json['cardId'] as String,
+      merchantName: json['merchantName'] as String,
+      merchantCode: json['merchantCode'] as String?,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+
+Map<String, dynamic> _$CardMerchantDtoToJson(_CardMerchantDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'cardId': instance.cardId,
+      'merchantName': instance.merchantName,
+      'merchantCode': instance.merchantCode,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+_CardCategoryDto _$CardCategoryDtoFromJson(Map<String, dynamic> json) =>
+    _CardCategoryDto(
+      id: json['id'] as String,
+      cardId: json['cardId'] as String,
+      category: $enumDecode(_$CardRestrictedCategoryEnumMap, json['category']),
+      isAllowed: json['isAllowed'] as bool? ?? false,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+
+Map<String, dynamic> _$CardCategoryDtoToJson(_CardCategoryDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'cardId': instance.cardId,
+      'category': _$CardRestrictedCategoryEnumMap[instance.category]!,
+      'isAllowed': instance.isAllowed,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+const _$CardRestrictedCategoryEnumMap = {
+  CardRestrictedCategory.travelHotel: 'TRAVEL_HOTEL',
+  CardRestrictedCategory.foodRestaurant: 'FOOD_RESTAURANT',
+};
+
+_CardHistoryDto _$CardHistoryDtoFromJson(Map<String, dynamic> json) =>
+    _CardHistoryDto(
+      id: json['id'] as String,
+      cardId: json['cardId'] as String,
+      event: json['event'] as String,
+      changes:
+          json['changes'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+
+Map<String, dynamic> _$CardHistoryDtoToJson(_CardHistoryDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'cardId': instance.cardId,
+      'event': instance.event,
+      'changes': instance.changes,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+_CardTransaction _$CardTransactionFromJson(Map<String, dynamic> json) =>
+    _CardTransaction(
+      id: json['id'] as String,
+      type: $enumDecode(_$CardTransactionTypeEnumMap, json['type']),
+      status: $enumDecode(_$CardTransactionStatusEnumMap, json['status']),
+      approvalStatus: $enumDecode(
+        _$CardApprovalStatusEnumMap,
+        json['approvalStatus'],
+      ),
+      amount: json['amount'] as String,
+      currency: json['currency'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      description: json['description'] as String?,
+    );
+
+Map<String, dynamic> _$CardTransactionToJson(_CardTransaction instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': _$CardTransactionTypeEnumMap[instance.type]!,
+      'status': _$CardTransactionStatusEnumMap[instance.status]!,
+      'approvalStatus': _$CardApprovalStatusEnumMap[instance.approvalStatus]!,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'description': instance.description,
+    };
+
+const _$CardTransactionTypeEnumMap = {
+  CardTransactionType.deposit: 'DEPOSIT',
+  CardTransactionType.withdrawal: 'WITHDRAWAL',
+  CardTransactionType.payment: 'PAYMENT',
+  CardTransactionType.transfer: 'TRANSFER',
+};
+
+const _$CardTransactionStatusEnumMap = {
+  CardTransactionStatus.pending: 'PENDING',
+  CardTransactionStatus.success: 'SUCCESS',
+  CardTransactionStatus.fail: 'FAIL',
+};
+
+const _$CardApprovalStatusEnumMap = {
+  CardApprovalStatus.pending: 'PENDING',
+  CardApprovalStatus.approved: 'APPROVED',
+  CardApprovalStatus.declined: 'DECLINED',
+};
