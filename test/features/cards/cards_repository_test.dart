@@ -252,6 +252,10 @@ void main() {
           'nickname': 'Grocery run',
           'maxSpendLimit': '15000.00',
           'monthlyLimit': null,
+          'allowTopUp': null,
+          'notifyHalfSpent': null,
+          'notifyLowBalance': null,
+          'notifyBudgetReached': null,
         },
       ),
     ).called(1);

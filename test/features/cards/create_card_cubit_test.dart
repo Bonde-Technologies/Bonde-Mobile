@@ -65,9 +65,11 @@ void main() {
       expect(cubit.state.step, CreateCardStep.review);
     });
 
-    test('a blank nickname blocks step 1 with an inline error', () {
+    test('a blank nickname blocks the rules step with an inline error', () {
+      expect(cubit.next(), isTrue);
+      expect(cubit.state.step, CreateCardStep.rules);
       expect(cubit.next(), isFalse);
-      expect(cubit.state.step, CreateCardStep.details);
+      expect(cubit.state.step, CreateCardStep.rules);
       expect(cubit.state.error, 'Give your card a nickname.');
     });
 
@@ -78,17 +80,34 @@ void main() {
   });
 
   group('per-type rule validation', () {
-    test('self-destruct needs a positive usage count', () {
+    test('multi-use self-destruct needs at least two uses', () {
       cubit.setNickname('Weekend');
       expect(cubit.next(), isTrue);
 
-      cubit.setUsageLimit(0);
+      cubit.setUsageLimitType(UsageLimitType.multiUse);
+      cubit.setUsageLimit(1);
       expect(cubit.next(), isFalse);
-      expect(cubit.state.error, 'Set how many uses before the card self-destructs.');
+      expect(cubit.state.error, 'Set at least 2 uses for a multi-use card.');
 
       cubit.setUsageLimit(3);
       expect(cubit.next(), isTrue);
       expect(cubit.state.step, CreateCardStep.review);
+    });
+
+    test('single-use self-destruct collapses the count to one use', () {
+      cubit.setUsageLimitType(UsageLimitType.multiUse);
+      cubit.setUsageLimit(5);
+      expect(cubit.state.usageLimit, 5);
+
+      cubit.setUsageLimitType(UsageLimitType.singleUse);
+      expect(cubit.state.usageLimit, 1);
+    });
+
+    test('a nickname longer than 25 characters is rejected', () {
+      cubit.setNickname('x' * 26);
+      expect(cubit.next(), isTrue);
+      expect(cubit.next(), isFalse);
+      expect(cubit.state.error, 'Nickname must be 25 characters or fewer.');
     });
 
     test('time-locked needs a start, an end, and end after start', () {
@@ -217,11 +236,47 @@ void main() {
             nickname: 'Rent',
             maxSpendLimit: null,
             monthlyLimit: '7000.00',
+            allowTopUp: true,
+            notifyHalfSpent: true,
+            notifyLowBalance: true,
+            notifyBudgetReached: true,
           ),
         ),
       ).called(1);
       verify(() => repo.addLock('new_1', AddLockRequest.budget('7000.00')))
           .called(1);
+    });
+
+    test('budget toggles travel with the create request', () async {
+      cubit.selectVariant(CardVariant.budgetLocked);
+      cubit.setNickname('Rent');
+      expect(cubit.next(), isTrue);
+      cubit.setMonthlyLimit('7000');
+      cubit.setAllowTopUp(false);
+      cubit.setNotifyLowBalance(false);
+      expect(cubit.next(), isTrue);
+
+      when(
+        () => repo.createCard(any()),
+      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
+      when(() => repo.addLock('new_1', any())).thenAnswer(
+        (_) async => sampleLock(lockType: CardLockType.budget),
+      );
+
+      expect(await cubit.submit(), isTrue);
+
+      verify(
+        () => repo.createCard(
+          const CreateCardRequest(
+            nickname: 'Rent',
+            monthlyLimit: '7000.00',
+            allowTopUp: false,
+            notifyHalfSpent: true,
+            notifyLowBalance: false,
+            notifyBudgetReached: true,
+          ),
+        ),
+      ).called(1);
     });
 
     test('non-budget variants send the typed max spend cap', () async {

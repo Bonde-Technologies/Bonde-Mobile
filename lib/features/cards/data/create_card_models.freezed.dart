@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateCardRequest {
 
- String? get nickname; String? get maxSpendLimit; String? get monthlyLimit;
+ String? get nickname; String? get maxSpendLimit; String? get monthlyLimit; bool? get allowTopUp; bool? get notifyHalfSpent; bool? get notifyLowBalance; bool? get notifyBudgetReached;
 /// Create a copy of CreateCardRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CreateCardRequestCopyWith<CreateCardRequest> get copyWith => _$CreateCardReques
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateCardRequest&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateCardRequest&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit)&&(identical(other.allowTopUp, allowTopUp) || other.allowTopUp == allowTopUp)&&(identical(other.notifyHalfSpent, notifyHalfSpent) || other.notifyHalfSpent == notifyHalfSpent)&&(identical(other.notifyLowBalance, notifyLowBalance) || other.notifyLowBalance == notifyLowBalance)&&(identical(other.notifyBudgetReached, notifyBudgetReached) || other.notifyBudgetReached == notifyBudgetReached));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nickname,maxSpendLimit,monthlyLimit);
+int get hashCode => Object.hash(runtimeType,nickname,maxSpendLimit,monthlyLimit,allowTopUp,notifyHalfSpent,notifyLowBalance,notifyBudgetReached);
 
 @override
 String toString() {
-  return 'CreateCardRequest(nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit)';
+  return 'CreateCardRequest(nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit, allowTopUp: $allowTopUp, notifyHalfSpent: $notifyHalfSpent, notifyLowBalance: $notifyLowBalance, notifyBudgetReached: $notifyBudgetReached)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CreateCardRequestCopyWith<$Res>  {
   factory $CreateCardRequestCopyWith(CreateCardRequest value, $Res Function(CreateCardRequest) _then) = _$CreateCardRequestCopyWithImpl;
 @useResult
 $Res call({
- String? nickname, String? maxSpendLimit, String? monthlyLimit
+ String? nickname, String? maxSpendLimit, String? monthlyLimit, bool? allowTopUp, bool? notifyHalfSpent, bool? notifyLowBalance, bool? notifyBudgetReached
 });
 
 
@@ -65,12 +65,16 @@ class _$CreateCardRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateCardRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,Object? allowTopUp = freezed,Object? notifyHalfSpent = freezed,Object? notifyLowBalance = freezed,Object? notifyBudgetReached = freezed,}) {
   return _then(_self.copyWith(
 nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
 as String?,maxSpendLimit: freezed == maxSpendLimit ? _self.maxSpendLimit : maxSpendLimit // ignore: cast_nullable_to_non_nullable
 as String?,monthlyLimit: freezed == monthlyLimit ? _self.monthlyLimit : monthlyLimit // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,allowTopUp: freezed == allowTopUp ? _self.allowTopUp : allowTopUp // ignore: cast_nullable_to_non_nullable
+as bool?,notifyHalfSpent: freezed == notifyHalfSpent ? _self.notifyHalfSpent : notifyHalfSpent // ignore: cast_nullable_to_non_nullable
+as bool?,notifyLowBalance: freezed == notifyLowBalance ? _self.notifyLowBalance : notifyLowBalance // ignore: cast_nullable_to_non_nullable
+as bool?,notifyBudgetReached: freezed == notifyBudgetReached ? _self.notifyBudgetReached : notifyBudgetReached // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 
@@ -152,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? nickname,  String? maxSpendLimit,  String? monthlyLimit)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool? allowTopUp,  bool? notifyHalfSpent,  bool? notifyLowBalance,  bool? notifyBudgetReached)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateCardRequest() when $default != null:
-return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit);case _:
+return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached);case _:
   return orElse();
 
 }
@@ -173,10 +177,10 @@ return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? nickname,  String? maxSpendLimit,  String? monthlyLimit)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool? allowTopUp,  bool? notifyHalfSpent,  bool? notifyLowBalance,  bool? notifyBudgetReached)  $default,) {final _that = this;
 switch (_that) {
 case _CreateCardRequest():
-return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit);}
+return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -190,10 +194,10 @@ return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? nickname,  String? maxSpendLimit,  String? monthlyLimit)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool? allowTopUp,  bool? notifyHalfSpent,  bool? notifyLowBalance,  bool? notifyBudgetReached)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateCardRequest() when $default != null:
-return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit);case _:
+return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached);case _:
   return null;
 
 }
@@ -205,12 +209,16 @@ return $default(_that.nickname,_that.maxSpendLimit,_that.monthlyLimit);case _:
 @JsonSerializable()
 
 class _CreateCardRequest implements CreateCardRequest {
-  const _CreateCardRequest({this.nickname, this.maxSpendLimit, this.monthlyLimit});
+  const _CreateCardRequest({this.nickname, this.maxSpendLimit, this.monthlyLimit, this.allowTopUp, this.notifyHalfSpent, this.notifyLowBalance, this.notifyBudgetReached});
   factory _CreateCardRequest.fromJson(Map<String, dynamic> json) => _$CreateCardRequestFromJson(json);
 
 @override final  String? nickname;
 @override final  String? maxSpendLimit;
 @override final  String? monthlyLimit;
+@override final  bool? allowTopUp;
+@override final  bool? notifyHalfSpent;
+@override final  bool? notifyLowBalance;
+@override final  bool? notifyBudgetReached;
 
 /// Create a copy of CreateCardRequest
 /// with the given fields replaced by the non-null parameter values.
@@ -225,16 +233,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCardRequest&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCardRequest&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit)&&(identical(other.allowTopUp, allowTopUp) || other.allowTopUp == allowTopUp)&&(identical(other.notifyHalfSpent, notifyHalfSpent) || other.notifyHalfSpent == notifyHalfSpent)&&(identical(other.notifyLowBalance, notifyLowBalance) || other.notifyLowBalance == notifyLowBalance)&&(identical(other.notifyBudgetReached, notifyBudgetReached) || other.notifyBudgetReached == notifyBudgetReached));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nickname,maxSpendLimit,monthlyLimit);
+int get hashCode => Object.hash(runtimeType,nickname,maxSpendLimit,monthlyLimit,allowTopUp,notifyHalfSpent,notifyLowBalance,notifyBudgetReached);
 
 @override
 String toString() {
-  return 'CreateCardRequest(nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit)';
+  return 'CreateCardRequest(nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit, allowTopUp: $allowTopUp, notifyHalfSpent: $notifyHalfSpent, notifyLowBalance: $notifyLowBalance, notifyBudgetReached: $notifyBudgetReached)';
 }
 
 
@@ -245,7 +253,7 @@ abstract mixin class _$CreateCardRequestCopyWith<$Res> implements $CreateCardReq
   factory _$CreateCardRequestCopyWith(_CreateCardRequest value, $Res Function(_CreateCardRequest) _then) = __$CreateCardRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String? nickname, String? maxSpendLimit, String? monthlyLimit
+ String? nickname, String? maxSpendLimit, String? monthlyLimit, bool? allowTopUp, bool? notifyHalfSpent, bool? notifyLowBalance, bool? notifyBudgetReached
 });
 
 
@@ -262,12 +270,16 @@ class __$CreateCardRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateCardRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,Object? allowTopUp = freezed,Object? notifyHalfSpent = freezed,Object? notifyLowBalance = freezed,Object? notifyBudgetReached = freezed,}) {
   return _then(_CreateCardRequest(
 nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
 as String?,maxSpendLimit: freezed == maxSpendLimit ? _self.maxSpendLimit : maxSpendLimit // ignore: cast_nullable_to_non_nullable
 as String?,monthlyLimit: freezed == monthlyLimit ? _self.monthlyLimit : monthlyLimit // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,allowTopUp: freezed == allowTopUp ? _self.allowTopUp : allowTopUp // ignore: cast_nullable_to_non_nullable
+as bool?,notifyHalfSpent: freezed == notifyHalfSpent ? _self.notifyHalfSpent : notifyHalfSpent // ignore: cast_nullable_to_non_nullable
+as bool?,notifyLowBalance: freezed == notifyLowBalance ? _self.notifyLowBalance : notifyLowBalance // ignore: cast_nullable_to_non_nullable
+as bool?,notifyBudgetReached: freezed == notifyBudgetReached ? _self.notifyBudgetReached : notifyBudgetReached // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

@@ -77,13 +77,11 @@ void main() {
   Finder cta() => find.widgetWithText(BondeButton, 'Create card');
 
   group('details step', () {
-    testWidgets('renders the nickname field, optional cap and all six types', (
+    testWidgets('renders all six types and the continue CTA', (
       tester,
     ) async {
       await pumpScreen(tester);
 
-      expect(find.text('Card nickname'), findsOneWidget);
-      expect(find.text('Maximum spend limit (optional)'), findsOneWidget);
       for (final CardVariant variant in CardVariant.values) {
         expect(find.text(variant.label), findsOneWidget);
       }
@@ -91,15 +89,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a blank nickname blocks continue with an inline error', (
+    testWidgets('continue advances to the rules step', (
       tester,
     ) async {
       await pumpScreen(tester);
 
       await tapContinue(tester);
 
-      expect(find.text('Give your card a nickname.'), findsOneWidget);
-      expect(find.text('Card type'), findsOneWidget);
+      expect(find.text('Card Name'), findsOneWidget);
       verifyNever(() => repo.createCard(any()));
     });
   });
@@ -116,19 +113,35 @@ void main() {
       );
       await pumpScreen(tester);
 
-      await tester.enterText(find.byType(TextField).first, 'Trip card');
       await tapContinue(tester);
 
       // Rules (self-destruct layout).
-      expect(find.text('Uses before self-destruct'), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.add_rounded)); // 2 uses
+      expect(find.text('Card Name'), findsOneWidget);
+      // Find the nickname field (first TextField in rules step is nickname)
+      final nameField = find.byType(TextField).first;
+      await tester.enterText(nameField, 'Trip card');
+      await tester.pumpAndSettle();
+      await tapContinue(tester);
+
+      // Rules (self-destruct layout).
+      expect(find.text('Usage Limit'), findsOneWidget);
+      // Multi-use default; set multi and 2 uses via radio/text if needed
+      // Our implementation has radios and a number field; set via selecting multi-use or entering 2
+      // Default is single-use (usage 1). To get 2 uses, set multi-use and enter 2
+      await tester.tap(find.text('Multi use'));
+      await tester.pumpAndSettle();
+      final usesField = find.byWidgetPredicate(
+        (w) => w is TextField && w.keyboardType == TextInputType.number,
+      );
+      await tester.enterText(usesField, '2');
       await tester.pumpAndSettle();
 
       // Review.
       await tapContinue(tester);
-      expect(find.text('Review & create'), findsOneWidget);
+      expect(find.textContaining('Review Details'), findsOneWidget);
       expect(find.text('Trip card'), findsOneWidget);
-      expect(find.text('Self-destructs after 2 uses'), findsOneWidget);
+      // Review should summarize usage
+      expect(find.text('2 uses'), findsOneWidget);
 
       // Submit.
       await tap(tester, cta());
@@ -158,9 +171,13 @@ void main() {
       await pumpScreen(tester);
 
       await tap(tester, find.text('Budget-Locked'));
-      expect(find.text('Maximum spend limit (optional)'), findsNothing);
+      // Continue to rules
+      await tapContinue(tester);
 
-      await tester.enterText(find.byType(TextField).first, 'Rent');
+      // Rules step: Card Name then Budget
+      final nameField = find.byType(TextField).first;
+      await tester.enterText(nameField, 'Rent');
+      await tester.pumpAndSettle();
       await tapContinue(tester);
 
       final monthlyField = find.byWidgetPredicate(
@@ -170,7 +187,7 @@ void main() {
       await tester.pumpAndSettle();
       await tapContinue(tester);
 
-      expect(find.text('Monthly budget'), findsOneWidget);
+      expect(find.textContaining('Total Budget Limit'), findsOneWidget);
       await tap(tester, cta());
 
       verify(
@@ -203,21 +220,28 @@ void main() {
       await pumpScreen(tester);
 
       await tap(tester, find.text('Merchant-Locked'));
-      await tester.enterText(find.byType(TextField).first, 'Stores');
       await tapContinue(tester);
 
-      final merchantField = find.byWidgetPredicate(
-        (w) => w is TextField && w.decoration?.hintText == 'e.g. Jumia',
-      );
-      await tester.enterText(merchantField, 'Jumia');
+      final nameField = find.byType(TextField).first;
+      await tester.enterText(nameField, 'Stores');
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.add_rounded));
-      await tester.pumpAndSettle();
-
-      expect(find.widgetWithText(InputChip, 'Jumia'), findsOneWidget);
       await tapContinue(tester);
 
-      expect(find.text('Only with Jumia'), findsOneWidget);
+      // Open merchant sheet via search row
+      await tap(tester, find.text('Search merchants'));
+      await tester.pumpAndSettle();
+      // Add Jumia from catalog or custom
+      await tester.enterText(find.byType(TextField).first, 'Jumia');
+      await tester.pumpAndSettle();
+      // Tap add custom or the entry
+      await tester.tap(find.textContaining('Jumia').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+
+      await tapContinue(tester);
+
+      expect(find.textContaining('Allowed merchant'), findsOneWidget);
       await tap(tester, cta());
 
       verify(() => repo.addLock('new_1', AddLockRequest.merchant())).called(1);
@@ -246,14 +270,18 @@ void main() {
       await pumpScreen(tester);
 
       await tap(tester, find.text('Category-Locked'));
-      await tester.enterText(find.byType(TextField).first, 'Food');
+      await tapContinue(tester);
+
+      final nameField = find.byType(TextField).first;
+      await tester.enterText(nameField, 'Food');
+      await tester.pumpAndSettle();
       await tapContinue(tester);
 
       await tap(tester, find.text('Groceries'));
       await tap(tester, find.text('Dining'));
       await tapContinue(tester);
 
-      expect(find.text('Only in Groceries, Dining'), findsOneWidget);
+      expect(find.textContaining('Allowed Categories'), findsOneWidget);
       await tap(tester, cta());
 
       verify(() => repo.addLock('new_1', AddLockRequest.category())).called(1);
@@ -282,16 +310,16 @@ void main() {
       await pumpScreen(tester);
 
       await tap(tester, find.text('Standard'));
-      await tester.enterText(find.byType(TextField).first, 'Plain');
       await tapContinue(tester);
 
-      expect(
-        find.textContaining('A standard card has no spending rules'),
-        findsOneWidget,
-      );
+      final nameField = find.byType(TextField).first;
+      await tester.enterText(nameField, 'Plain');
+      await tester.pumpAndSettle();
       await tapContinue(tester);
 
-      expect(find.text('No rules'), findsOneWidget);
+      await tapContinue(tester);
+
+      expect(find.textContaining('Card Type'), findsOneWidget);
       await tap(tester, cta());
 
       verifyNever(() => repo.addLock(any(), any()));

@@ -35,13 +35,9 @@ class EmptyCardsState extends StatelessWidget {
               width: context.dsR(96),
               height: context.dsR(96),
               padding: EdgeInsets.all(context.dsW(22)),
-              decoration: const BoxDecoration(
-                color: Brand.surfaceContainer,
-                shape: BoxShape.circle,
-              ),
+              
               child: const CardPngIcon(
                 CardAssets.emptyCard,
-                color: Brand.onSurfaceVariant,
                 size: 52,
               ),
             ),

@@ -14,6 +14,10 @@ void main() {
           'nickname': 'Grocery run',
           'maxSpendLimit': '15000.00',
           'monthlyLimit': null,
+          'allowTopUp': null,
+          'notifyHalfSpent': null,
+          'notifyLowBalance': null,
+          'notifyBudgetReached': null,
         },
       );
     });
@@ -28,6 +32,10 @@ void main() {
           'nickname': 'Rent',
           'maxSpendLimit': null,
           'monthlyLimit': '7000.00',
+          'allowTopUp': null,
+          'notifyHalfSpent': null,
+          'notifyLowBalance': null,
+          'notifyBudgetReached': null,
         },
       );
     });

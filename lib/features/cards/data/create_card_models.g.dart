@@ -11,6 +11,10 @@ _CreateCardRequest _$CreateCardRequestFromJson(Map<String, dynamic> json) =>
       nickname: json['nickname'] as String?,
       maxSpendLimit: json['maxSpendLimit'] as String?,
       monthlyLimit: json['monthlyLimit'] as String?,
+      allowTopUp: json['allowTopUp'] as bool?,
+      notifyHalfSpent: json['notifyHalfSpent'] as bool?,
+      notifyLowBalance: json['notifyLowBalance'] as bool?,
+      notifyBudgetReached: json['notifyBudgetReached'] as bool?,
     );
 
 Map<String, dynamic> _$CreateCardRequestToJson(_CreateCardRequest instance) =>
@@ -18,6 +22,10 @@ Map<String, dynamic> _$CreateCardRequestToJson(_CreateCardRequest instance) =>
       'nickname': instance.nickname,
       'maxSpendLimit': instance.maxSpendLimit,
       'monthlyLimit': instance.monthlyLimit,
+      'allowTopUp': instance.allowTopUp,
+      'notifyHalfSpent': instance.notifyHalfSpent,
+      'notifyLowBalance': instance.notifyLowBalance,
+      'notifyBudgetReached': instance.notifyBudgetReached,
     };
 
 _AddLockRequest _$AddLockRequestFromJson(Map<String, dynamic> json) =>

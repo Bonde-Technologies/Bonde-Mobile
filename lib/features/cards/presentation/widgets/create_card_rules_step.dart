@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/date_helpers.dart';
@@ -11,13 +12,17 @@ import '../../create_card_cubit.dart';
 import '../../data/card_models.dart';
 import '../card_assets.dart';
 import 'card_png_icon.dart';
+import 'choose_category_sheet.dart';
+import 'choose_merchant_sheet.dart';
+import 'create_card_controls.dart';
 import 'create_card_inline_error.dart';
 import 'limit_amount_field.dart';
+import 'merchant_catalog.dart';
 
-/// Step 2: the per-type rules panel. Dispatches to the six distinct layouts —
+/// Step 2: the shared name / spend cards plus the six distinct rule layouts —
 /// one for every [CardVariant] — so each card type exposes exactly the fields
 /// its backend rule needs.
-class CreateCardRulesStep extends StatelessWidget {
+class CreateCardRulesStep extends StatefulWidget {
   const CreateCardRulesStep({
     super.key,
     required this.state,
@@ -28,71 +33,274 @@ class CreateCardRulesStep extends StatelessWidget {
   final CreateCardCubit cubit;
 
   @override
-  Widget build(BuildContext context) => BondeScrollableBody(
-    padding: EdgeInsets.fromLTRB(
-      context.dsW(20),
-      context.dsH(16),
-      context.dsW(20),
-      context.dsH(24),
-    ),
+  State<CreateCardRulesStep> createState() => _CreateCardRulesStepState();
+}
+
+class _CreateCardRulesStepState extends State<CreateCardRulesStep> {
+  late final TextEditingController _nickname = TextEditingController(
+    text: widget.state.nickname,
+  );
+  late final TextEditingController _maxSpend = TextEditingController(
+    text: widget.state.maxSpendLimit,
+  );
+
+  @override
+  void dispose() {
+    _nickname.dispose();
+    _maxSpend.dispose();
+    super.dispose();
+  }
+
+  bool get _showsMaxSpend =>
+      widget.state.variant != CardVariant.budgetLocked &&
+      widget.state.variant != CardVariant.standard;
+
+  @override
+  Widget build(BuildContext context) {
+    final CreateCardState state = widget.state;
+    return BondeScrollableBody(
+      padding: EdgeInsets.fromLTRB(
+        context.dsW(20),
+        context.dsH(8),
+        context.dsW(20),
+        context.dsH(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          _NameCard(
+            controller: _nickname,
+            onChanged: widget.cubit.setNickname,
+          ),
+          if (_showsMaxSpend) ...<Widget>[
+            SizedBox(height: context.dsH(16)),
+            _MaxSpendCard(
+              controller: _maxSpend,
+              onChanged: widget.cubit.setMaxSpendLimit,
+            ),
+          ],
+          switch (state.variant) {
+            CardVariant.selfDestruct => _SelfDestructRule(
+              state: state,
+              cubit: widget.cubit,
+            ),
+            CardVariant.timeLocked => _TimeRule(
+              state: state,
+              cubit: widget.cubit,
+            ),
+            CardVariant.budgetLocked => _BudgetRule(
+              state: state,
+              cubit: widget.cubit,
+            ),
+            CardVariant.merchantLocked => _MerchantRule(
+              state: state,
+              cubit: widget.cubit,
+            ),
+            CardVariant.categoryLocked => _CategoryRule(
+              state: state,
+              cubit: widget.cubit,
+            ),
+            CardVariant.standard => const SizedBox.shrink(),
+          },
+          if (state.error case final String error?) ...<Widget>[
+            SizedBox(height: context.dsH(12)),
+            CreateCardInlineError(error),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Shared cards
+// ---------------------------------------------------------------------------
+
+const int _nicknameMaxLength = 25;
+
+class _NameCard extends StatelessWidget {
+  const _NameCard({required this.controller, required this.onChanged});
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => _RuleCard(
+    title: 'Card Name',
+    subtitle: 'Give this card a name you will recognize.',
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(
-          'Set the rules',
-          style: TextStyle(
-            color: Brand.onSurface,
-            fontSize: context.dsSp(20),
-            fontWeight: FontWeight.w700,
+        BondeTextField(
+          controller: controller,
+          hint: 'e.g. Everyday spending',
+          textInputAction: TextInputAction.next,
+          inputFormatters: <TextInputFormatter>[
+            LengthLimitingTextInputFormatter(_nicknameMaxLength),
+          ],
+          onChanged: onChanged,
+        ),
+        SizedBox(height: context.dsH(6)),
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: controller,
+          builder: (_, TextEditingValue value, _) => CreateCardCounter(
+            current: value.text.length,
+            max: _nicknameMaxLength,
           ),
         ),
-        SizedBox(height: context.dsH(4)),
-        Text(
-          '${state.variant.label}: ${cardVariantDescriptions[state.variant]}',
-          style: TextStyle(
-            color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(14),
-          ),
-        ),
-        SizedBox(height: context.dsH(20)),
-        switch (state.variant) {
-          CardVariant.selfDestruct => _SelfDestructRule(
-            state: state,
-            cubit: cubit,
-          ),
-          CardVariant.timeLocked => _TimeRule(state: state, cubit: cubit),
-          CardVariant.budgetLocked => _BudgetRule(
-            state: state,
-            cubit: cubit,
-          ),
-          CardVariant.merchantLocked => _MerchantRule(
-            state: state,
-            cubit: cubit,
-          ),
-          CardVariant.categoryLocked => _CategoryRule(
-            state: state,
-            cubit: cubit,
-          ),
-          CardVariant.standard => const _StandardRule(),
-        },
-        if (state.error case final String error?) ...<Widget>[
-          SizedBox(height: context.dsH(6)),
-          CreateCardInlineError(error),
-        ],
       ],
     ),
   );
 }
 
-/// Panel chrome: the variant glyph, its name and a short "what happens" line.
-class _RuleHeader extends StatelessWidget {
-  const _RuleHeader({
-    required this.icon,
+class _MaxSpendCard extends StatelessWidget {
+  const _MaxSpendCard({required this.controller, required this.onChanged});
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => _RuleCard(
+    title: 'Maximum spending Limit',
+    subtitle: 'Cap a single transaction. Leave blank for no per-transaction cap.',
+    child: LimitAmountField(
+      controller: controller,
+      emphasized: true,
+      hint: 'e.g. 15000',
+      onChanged: onChanged,
+    ),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Self-destruct
+// ---------------------------------------------------------------------------
+
+class _SelfDestructRule extends StatefulWidget {
+  const _SelfDestructRule({required this.state, required this.cubit});
+
+  final CreateCardState state;
+  final CreateCardCubit cubit;
+
+  @override
+  State<_SelfDestructRule> createState() => _SelfDestructRuleState();
+}
+
+class _SelfDestructRuleState extends State<_SelfDestructRule> {
+  late final TextEditingController _uses = TextEditingController(
+    text: '${widget.state.usageLimit}',
+  );
+
+  @override
+  void didUpdateWidget(_SelfDestructRule oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.state.usageLimit != oldWidget.state.usageLimit) {
+      final String next = '${widget.state.usageLimit}';
+      if (_uses.text != next) _uses.text = next;
+    }
+  }
+
+  @override
+  void dispose() {
+    _uses.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool multi = widget.state.usageLimitType == UsageLimitType.multiUse;
+    return Padding(
+      padding: EdgeInsets.only(top: context.dsH(16)),
+      child: _RuleCard(
+        title: 'Usage Limit',
+        subtitle: 'Choose how many times this card can be used before it '
+            'automatically deactivates.',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            RadioGroup<UsageLimitType>(
+              groupValue: widget.state.usageLimitType,
+              onChanged: (UsageLimitType? value) {
+                if (value != null) widget.cubit.setUsageLimitType(value);
+              },
+              child: Column(
+                children: <Widget>[
+                  const _UsageOption(
+                    value: UsageLimitType.singleUse,
+                    title: 'Single use',
+                    subtitle: 'The card deactivates after one successful '
+                        'transaction.',
+                  ),
+                  SizedBox(height: context.dsH(12)),
+                  const _UsageOption(
+                    value: UsageLimitType.multiUse,
+                    title: 'Multi use',
+                    subtitle: 'Choose how many transactions the card can make '
+                        'before it self-destructs.',
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: context.dsH(16)),
+            Text(
+              'Number of uses',
+              style: TextStyle(
+                color: Brand.onSurfaceVariant,
+                fontSize: context.dsSp(13),
+              ),
+            ),
+            SizedBox(height: context.dsH(8)),
+            TextField(
+              controller: _uses,
+              enabled: multi,
+              keyboardType: TextInputType.number,
+              inputFormatters: <TextInputFormatter>[
+                FilteringTextInputFormatter.digitsOnly,
+              ],
+              style: TextStyle(
+                color: Brand.onSurface,
+                fontSize: context.dsSp(15),
+              ),
+              onChanged: (String value) {
+                final int? parsed = int.tryParse(value);
+                if (parsed != null) widget.cubit.setUsageLimit(parsed);
+              },
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Brand.surfaceContainerHigh,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: context.dsW(16),
+                  vertical: context.dsH(14),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(context.dsR(12)),
+                  borderSide: const BorderSide(color: Brand.outline),
+                ),
+                disabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(context.dsR(12)),
+                  borderSide: const BorderSide(color: Brand.outline),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(context.dsR(12)),
+                  borderSide: const BorderSide(color: Brand.primary, width: 1.5),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _UsageOption extends StatelessWidget {
+  const _UsageOption({
+    required this.value,
     required this.title,
     required this.subtitle,
   });
 
-  final String icon;
+  final UsageLimitType value;
   final String title;
   final String subtitle;
 
@@ -100,8 +308,7 @@ class _RuleHeader extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
-      CardPngIcon(icon, color: Brand.primary, size: 30),
-      SizedBox(width: context.dsW(12)),
+      Radio<UsageLimitType>(value: value, activeColor: Brand.primary),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,7 +317,7 @@ class _RuleHeader extends StatelessWidget {
               title,
               style: TextStyle(
                 color: Brand.onSurface,
-                fontSize: context.dsSp(16),
+                fontSize: context.dsSp(14),
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -119,7 +326,8 @@ class _RuleHeader extends StatelessWidget {
               subtitle,
               style: TextStyle(
                 color: Brand.onSurfaceVariant,
-                fontSize: context.dsSp(13),
+                fontSize: context.dsSp(12),
+                height: 1.3,
               ),
             ),
           ],
@@ -127,118 +335,6 @@ class _RuleHeader extends StatelessWidget {
       ),
     ],
   );
-}
-
-// ---------------------------------------------------------------------------
-// Self-destruct
-// ---------------------------------------------------------------------------
-
-class _SelfDestructRule extends StatelessWidget {
-  const _SelfDestructRule({required this.state, required this.cubit});
-
-  final CreateCardState state;
-  final CreateCardCubit cubit;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        const _RuleHeader(
-          icon: CardAssets.selfDestruct,
-          title: 'Uses before self-destruct',
-          subtitle: 'The card destroys itself after this many successful '
-              'transactions.',
-        ),
-        SizedBox(height: context.dsH(16)),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Text(
-              'Uses',
-              style: TextStyle(
-                color: Brand.onSurface,
-                fontSize: context.dsSp(14),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            _Counter(
-              value: state.usageLimit,
-              onChanged: cubit.setUsageLimit,
-            ),
-          ],
-        ),
-        SizedBox(height: context.dsH(4)),
-        Text(
-          state.usageLimit == 1
-              ? 'One use, then the card is destroyed.'
-              : '${state.usageLimit} uses, then the card is destroyed.',
-          style: TextStyle(
-            color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(13),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _Counter extends StatelessWidget {
-  const _Counter({required this.value, required this.onChanged});
-
-  final int value;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget button(IconData icon, {required bool enabled, required VoidCallback onTap}) =>
-        Material(
-          color: Brand.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(context.dsR(10)),
-          child: InkWell(
-            onTap: enabled ? onTap : null,
-            borderRadius: BorderRadius.circular(context.dsR(10)),
-            child: SizedBox(
-              width: context.dsW(40),
-              height: context.dsW(40),
-              child: Icon(
-                icon,
-                size: context.dsW(20),
-                color: enabled ? Brand.onSurface : Brand.outline,
-              ),
-            ),
-          ),
-        );
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        button(
-          Icons.remove_rounded,
-          enabled: value > 1,
-          onTap: () => onChanged(value - 1),
-        ),
-        SizedBox(
-          width: context.dsW(52),
-          child: Text(
-            '$value',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Brand.onSurface,
-              fontSize: context.dsSp(18),
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        button(Icons.add_rounded, enabled: true, onTap: () => onChanged(value + 1)),
-      ],
-    );
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -252,52 +348,56 @@ class _TimeRule extends StatelessWidget {
   final CreateCardCubit cubit;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        const _RuleHeader(
-          icon: CardAssets.activePeriod,
-          title: 'Active period',
-          subtitle: 'Pick when the card works. Outside this window it is '
-              'declined.',
-        ),
-        SizedBox(height: context.dsH(16)),
-        _DateTimeTile(
-          label: 'Starts',
-          value: state.start,
-          fallback: DateTime.now(),
-          onPick: (DateTime picked) => cubit.setStart(picked),
-        ),
-        SizedBox(height: context.dsH(10)),
-        _DateTimeTile(
-          label: 'Expires',
-          value: state.end,
-          fallback:
-              state.start == null
-                  ? DateTime.now().add(const Duration(days: 1))
-                  : state.start!.add(const Duration(days: 1)),
-          onPick: (DateTime picked) => cubit.setEnd(picked),
-        ),
-      ],
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: context.dsH(16)),
+    child: _RuleCard(
+      title: 'Active Period',
+      subtitle: 'Set the start and end date for this card.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            'Start date & time',
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(13),
+            ),
+          ),
+          SizedBox(height: context.dsH(8)),
+          _DateTimeTile(
+            value: state.start,
+            fallback: DateTime.now(),
+            onPick: cubit.setStart,
+          ),
+          SizedBox(height: context.dsH(16)),
+          Text(
+            'End date & time',
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(13),
+            ),
+          ),
+          SizedBox(height: context.dsH(8)),
+          _DateTimeTile(
+            value: state.end,
+            fallback: state.start == null
+                ? DateTime.now().add(const Duration(days: 1))
+                : state.start!.add(const Duration(days: 1)),
+            onPick: cubit.setEnd,
+          ),
+        ],
+      ),
     ),
   );
 }
 
 class _DateTimeTile extends StatelessWidget {
   const _DateTimeTile({
-    required this.label,
     required this.value,
     required this.fallback,
     required this.onPick,
   });
 
-  final String label;
   final DateTime? value;
   final DateTime fallback;
   final ValueChanged<DateTime> onPick;
@@ -322,48 +422,52 @@ class _DateTimeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: Brand.surfaceContainerHigh,
-    borderRadius: BorderRadius.circular(context.dsR(14)),
+    borderRadius: BorderRadius.circular(context.dsR(12)),
     child: InkWell(
       onTap: () => _pick(context),
-      borderRadius: BorderRadius.circular(context.dsR(14)),
+      borderRadius: BorderRadius.circular(context.dsR(12)),
       child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(14),
-          vertical: context.dsH(12),
-        ),
+        height: context.dsH(52),
+        padding: EdgeInsets.symmetric(horizontal: context.dsW(14)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(context.dsR(14)),
+          borderRadius: BorderRadius.circular(context.dsR(12)),
           border: Border.all(color: Brand.outline),
         ),
         child: Row(
           children: <Widget>[
-            const CardPngIcon(CardAssets.activePeriod, color: Brand.primary, size: 22),
-            SizedBox(width: context.dsW(12)),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    label,
-                    style: TextStyle(
-                      color: Brand.onSurfaceVariant,
-                      fontSize: context.dsSp(13),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: context.dsH(2)),
-                  Text(
-                    value == null ? 'Tap to set' : DateHelpers.full(value!),
-                    style: TextStyle(
-                      color: value == null ? Brand.onSurfaceVariant : Brand.onSurface,
-                      fontSize: context.dsSp(14),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
+            Container(
+              width: context.dsW(32),
+              height: context.dsW(32),
+              decoration: BoxDecoration(
+                color: Brand.surfaceContainer,
+                borderRadius: BorderRadius.circular(context.dsR(8)),
+              ),
+              child: Center(
+                child: CardPngIcon(
+                  CardAssets.activePeriod,
+                  color: Brand.onSurface,
+                  size: context.dsW(18),
+                ),
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: Brand.outline, size: context.dsW(22)),
+            SizedBox(width: context.dsW(12)),
+            Expanded(
+              child: Text(
+                value == null ? 'Tap to set' : DateHelpers.full(value!),
+                style: TextStyle(
+                  color: value == null
+                      ? Brand.onSurfaceVariant
+                      : Brand.onSurface,
+                  fontSize: context.dsSp(15),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.chevron_right,
+              color: Brand.onSurfaceVariant,
+              size: context.dsW(20),
+            ),
           ],
         ),
       ),
@@ -386,42 +490,135 @@ class _BudgetRule extends StatefulWidget {
 }
 
 class _BudgetRuleState extends State<_BudgetRule> {
-  late final TextEditingController _controller = TextEditingController(
+  late final TextEditingController _limit = TextEditingController(
     text: widget.state.monthlyLimit,
   );
 
   @override
   void dispose() {
-    _controller.dispose();
+    _limit.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        const _RuleHeader(
-          icon: CardAssets.maxLimit,
-          title: 'Monthly budget',
-          subtitle: 'The card stops approving once it hits this much in a '
-              'month.',
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: <Widget>[
+      Padding(
+        padding: EdgeInsets.only(top: context.dsH(16)),
+        child: _RuleCard(
+          title: 'Total Budget Limit',
+          subtitle: 'Set the maximum amount this card can spend.',
+          child: LimitAmountField(
+            controller: _limit,
+            label: 'Budget Amount',
+            emphasized: true,
+            hint: 'e.g. 7000',
+            onChanged: widget.cubit.setMonthlyLimit,
+          ),
         ),
-        SizedBox(height: context.dsH(16)),
-        LimitAmountField(
-          controller: _controller,
-          label: 'Monthly limit',
-          hint: 'e.g. 7000',
-          prefixIconAsset: CardAssets.maxLimit,
-          onChanged: widget.cubit.setMonthlyLimit,
+      ),
+      SizedBox(height: context.dsH(16)),
+      _RuleCard(
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: context.dsW(40),
+              height: context.dsW(40),
+              decoration: BoxDecoration(
+                color: Brand.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(context.dsR(12)),
+              ),
+              child: Center(
+                child: CardPngIcon(
+                  CardAssets.maxLimit,
+                  color: Brand.onSurface,
+                  size: context.dsW(20),
+                ),
+              ),
+            ),
+            SizedBox(width: context.dsW(12)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Allow top-up',
+                    style: TextStyle(
+                      color: Brand.onSurface,
+                      fontSize: context.dsSp(15),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(2)),
+                  Text(
+                    'Let you add more funds when the balance gets low.',
+                    style: TextStyle(
+                      color: Brand.onSurfaceVariant,
+                      fontSize: context.dsSp(12),
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Switch(
+              value: widget.state.allowTopUp,
+              activeThumbColor: Brand.primary,
+              onChanged: widget.cubit.setAllowTopUp,
+            ),
+          ],
         ),
-      ],
-    ),
+      ),
+      SizedBox(height: context.dsH(16)),
+      Text(
+        'Budget notification',
+        style: TextStyle(
+          color: Brand.onSurface,
+          fontSize: context.dsSp(15),
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      SizedBox(height: context.dsH(2)),
+      Text(
+        'Get notified when you reach certain limits.',
+        style: TextStyle(
+          color: Brand.onSurfaceVariant,
+          fontSize: context.dsSp(12),
+        ),
+      ),
+      SizedBox(height: context.dsH(12)),
+      _RuleCard(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(16),
+          vertical: context.dsH(8),
+        ),
+        child: Column(
+          children: <Widget>[
+            CreateCardSwitchRow(
+              title: '50% spent',
+              subtitle: 'Notify me when 50% of the budget is used',
+              value: widget.state.notifyHalfSpent,
+              onChanged: widget.cubit.setNotifyHalfSpent,
+            ),
+            const Divider(height: 1, color: Brand.outline),
+            CreateCardSwitchRow(
+              title: 'Low balance',
+              subtitle: 'Notify me when a set amount is remaining',
+              value: widget.state.notifyLowBalance,
+              onChanged: widget.cubit.setNotifyLowBalance,
+            ),
+            const Divider(height: 1, color: Brand.outline),
+            CreateCardSwitchRow(
+              title: 'Budget reached',
+              subtitle: 'Notify me when the budget is fully used',
+              value: widget.state.notifyBudgetReached,
+              onChanged: widget.cubit.setNotifyBudgetReached,
+            ),
+          ],
+        ),
+      ),
+    ],
   );
 }
 
@@ -429,81 +626,139 @@ class _BudgetRuleState extends State<_BudgetRule> {
 // Merchant allowlist
 // ---------------------------------------------------------------------------
 
-class _MerchantRule extends StatefulWidget {
+class _MerchantRule extends StatelessWidget {
   const _MerchantRule({required this.state, required this.cubit});
 
   final CreateCardState state;
   final CreateCardCubit cubit;
 
   @override
-  State<_MerchantRule> createState() => _MerchantRuleState();
-}
-
-class _MerchantRuleState extends State<_MerchantRule> {
-  final TextEditingController _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _add() {
-    if (_controller.text.trim().isEmpty) return;
-    widget.cubit.addMerchant(_controller.text);
-    _controller.clear();
-  }
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        const _RuleHeader(
-          icon: CardAssets.allowedMerchants,
-          title: 'Allowed merchants',
-          subtitle: 'The card is declined everywhere else. Add merchant names '
-              'freehand.',
-        ),
-        SizedBox(height: context.dsH(16)),
-        BondeTextField(
-          controller: _controller,
-          hint: 'e.g. Jumia',
-          textInputAction: TextInputAction.done,
-          prefixIconAsset: CardAssets.allowedMerchants,
-          onSubmitted: (_) => _add(),
-          suffixIcon: IconButton(
-            onPressed: _add,
-            tooltip: 'Add merchant',
-            icon: Icon(Icons.add_rounded, color: Brand.primary, size: context.dsW(24)),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: context.dsH(16)),
+    child: _RuleCard(
+      title: 'Allowed Merchant',
+      subtitle: 'Select the merchants that can use this card. Transactions at '
+          'other merchants will be declined.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          CreateCardSearchRow(
+            hint: 'Search merchants',
+            onTap: () => showChooseMerchantSheet(
+              context: context,
+              selected: state.merchants,
+              onToggle: (String name) {
+                if (state.merchants.contains(name)) {
+                  cubit.removeMerchant(name);
+                } else {
+                  cubit.addMerchant(name);
+                }
+              },
+            ),
           ),
-        ),
-        if (widget.state.merchants.isNotEmpty) ...<Widget>[
-          SizedBox(height: context.dsH(12)),
-          Wrap(
-            spacing: context.dsW(8),
-            runSpacing: context.dsH(8),
+          SizedBox(height: context.dsH(16)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              for (final String name in widget.state.merchants)
-                InputChip(
-                  label: Text(name),
-                  onDeleted: () => widget.cubit.removeMerchant(name),
-                  deleteIcon: Icon(Icons.close_rounded, size: context.dsW(16)),
-                  backgroundColor: Brand.surfaceContainerHigh,
-                  labelStyle: TextStyle(
-                    color: Brand.onSurface,
-                    fontSize: context.dsSp(13),
+              Text(
+                'Selected merchants (${state.merchants.length})',
+                style: TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: context.dsSp(12),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (state.merchants.isNotEmpty)
+                GestureDetector(
+                  onTap: cubit.clearMerchants,
+                  child: Text(
+                    'Clear all',
+                    style: TextStyle(
+                      color: Brand.primary,
+                      fontSize: context.dsSp(12),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  side: const BorderSide(color: Brand.outline),
                 ),
             ],
           ),
+          SizedBox(height: context.dsH(10)),
+          for (final String name in state.merchants)
+            Padding(
+              padding: EdgeInsets.only(bottom: context.dsH(8)),
+              child: _SelectedMerchantRow(
+                name: name,
+                onRemove: () => cubit.removeMerchant(name),
+              ),
+            ),
         ],
+      ),
+    ),
+  );
+}
+
+class _SelectedMerchantRow extends StatelessWidget {
+  const _SelectedMerchantRow({required this.name, required this.onRemove});
+
+  final String name;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(context.dsW(10)),
+    decoration: BoxDecoration(
+      color: Brand.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(context.dsR(12)),
+    ),
+    child: Row(
+      children: <Widget>[
+        Container(
+          width: context.dsW(36),
+          height: context.dsW(36),
+          decoration: BoxDecoration(
+            color: Brand.surfaceContainer,
+            borderRadius: BorderRadius.circular(context.dsR(8)),
+          ),
+          child: Center(
+            child: CardPngIcon(
+              CardAssets.allowedMerchants,
+              color: Brand.onSurface,
+              size: context.dsW(18),
+            ),
+          ),
+        ),
+        SizedBox(width: context.dsW(12)),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                name,
+                style: TextStyle(
+                  color: Brand.onSurface,
+                  fontSize: context.dsSp(14),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                merchantCategoryFor(name),
+                style: TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: context.dsSp(11),
+                ),
+              ),
+            ],
+          ),
+        ),
+        IconButton(
+          onPressed: onRemove,
+          tooltip: 'Remove $name',
+          icon: Icon(
+            Icons.close,
+            color: Brand.onSurfaceVariant,
+            size: context.dsW(18),
+          ),
+        ),
       ],
     ),
   );
@@ -519,134 +774,117 @@ class _CategoryRule extends StatelessWidget {
   final CreateCardState state;
   final CreateCardCubit cubit;
 
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        const _RuleHeader(
-          icon: CardAssets.allowedCategories,
-          title: 'Allowed categories',
-          subtitle: 'The card is declined in every other category. Pick at '
-              'least one.',
-        ),
-        SizedBox(height: context.dsH(16)),
-        GridView.count(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisCount: 2,
-          mainAxisSpacing: context.dsH(10),
-          crossAxisSpacing: context.dsW(10),
-          childAspectRatio: 2.2,
-          children: <Widget>[
-            for (final CardRestrictedCategory category
-                in CardRestrictedCategory.values)
-              _CategoryTile(
-                category: category,
-                selected: state.categories.contains(category),
-                onTap: () => cubit.toggleCategory(category),
-              ),
-          ],
-        ),
-      ],
-    ),
+  void _openSheet(BuildContext context) => showChooseCategorySheet(
+    context: context,
+    selected: state.categories,
+    onToggle: cubit.toggleCategory,
   );
-}
-
-class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
-    required this.category,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final CardRestrictedCategory category;
-  final bool selected;
-  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: selected
-        ? Brand.primary.withValues(alpha: 0.12)
-        : Brand.surfaceContainerHigh,
-    borderRadius: BorderRadius.circular(context.dsR(12)),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(context.dsR(12)),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(8)),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(context.dsR(12)),
-          border: Border.all(
-            color: selected ? Brand.primary : Brand.outline,
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: context.dsH(16)),
+    child: _RuleCard(
+      title: 'Allowed Categories',
+      subtitle: 'Choose which spending categories this card can be used for.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          CreateCardSearchRow(
+            hint: 'Search Categories',
+            onTap: () => _openSheet(context),
           ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            CardPngIcon(
-              CardAssets.categoryIcon(category),
-              color: selected ? Brand.primary : Brand.onSurfaceVariant,
-              size: 24,
-            ),
-            SizedBox(height: context.dsH(4)),
-            Text(
-              category.displayLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: selected ? Brand.primary : Brand.onSurface,
-                fontSize: context.dsSp(12),
-                fontWeight: FontWeight.w600,
+          SizedBox(height: context.dsH(12)),
+          Align(
+            alignment: Alignment.centerRight,
+            child: GestureDetector(
+              onTap: () => _openSheet(context),
+              child: Text(
+                'See more',
+                style: TextStyle(
+                  color: Brand.primary,
+                  fontSize: context.dsSp(12),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-          ],
-        ),
+          ),
+          SizedBox(height: context.dsH(12)),
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            mainAxisSpacing: context.dsH(10),
+            crossAxisSpacing: context.dsW(10),
+            childAspectRatio: 2.5,
+            children: <Widget>[
+              for (final CardRestrictedCategory category
+                  in CardRestrictedCategory.values)
+                CreateCardCategoryTile(
+                  category: category,
+                  selected: state.categories.contains(category),
+                  onTap: () => cubit.toggleCategory(category),
+                ),
+            ],
+          ),
+        ],
       ),
     ),
   );
 }
 
 // ---------------------------------------------------------------------------
-// Standard
+// Shared card chrome
 // ---------------------------------------------------------------------------
 
-class _StandardRule extends StatelessWidget {
-  const _StandardRule();
+class _RuleCard extends StatelessWidget {
+  const _RuleCard({
+    required this.child,
+    this.title,
+    this.subtitle,
+    this.padding,
+  });
+
+  final Widget child;
+  final String? title;
+  final String? subtitle;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
+    padding:
+        padding ??
+        EdgeInsets.all(context.dsW(16)),
     decoration: BoxDecoration(
       color: Brand.surfaceContainer,
       borderRadius: BorderRadius.circular(context.dsR(16)),
     ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        const CardPngIcon(
-          CardAssets.standard,
-          color: Brand.onSurfaceVariant,
-          size: 26,
-        ),
-        SizedBox(width: context.dsW(12)),
-        Expanded(
-          child: Text(
-            'A standard card has no spending rules. Continue to review and '
-            'create it.',
-            style: TextStyle(
-              color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(14),
-              height: 1.4,
-            ),
+    child: title == null
+        ? child
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                title!,
+                style: TextStyle(
+                  color: Brand.onSurface,
+                  fontSize: context.dsSp(15),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (subtitle != null) ...<Widget>[
+                SizedBox(height: context.dsH(4)),
+                Text(
+                  subtitle!,
+                  style: TextStyle(
+                    color: Brand.onSurfaceVariant,
+                    fontSize: context.dsSp(12),
+                    height: 1.3,
+                  ),
+                ),
+              ],
+              SizedBox(height: context.dsH(14)),
+              child,
+            ],
           ),
-        ),
-      ],
-    ),
   );
 }

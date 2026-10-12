@@ -127,6 +127,12 @@ sealed class CardDto with _$CardDto {
 
     /// Per-month cap, a fixed 2-decimal string.
     String? monthlyLimit,
+
+    /// Budget preferences carried on the card (top-up + notification toggles).
+    @Default(true) bool allowTopUp,
+    @Default(true) bool notifyHalfSpent,
+    @Default(true) bool notifyLowBalance,
+    @Default(true) bool notifyBudgetReached,
     required String totalSpent,
     required String balance,
     String? expirationType,

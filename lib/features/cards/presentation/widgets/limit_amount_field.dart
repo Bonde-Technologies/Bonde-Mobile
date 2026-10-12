@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../core/widgets/bonde_text_field.dart';
+import '../../../../core/theme/app_palette.dart';
+import '../../../../core/utils/responsive.dart';
+import 'card_png_icon.dart';
 
 /// Keeps a free-typed amount in a backend-friendly shape: digits only, at most
 /// one decimal separator and at most two decimal places. The value is left as
@@ -47,10 +49,11 @@ class AmountInputFormatter extends TextInputFormatter {
   }
 }
 
-/// A the amount-shaped text field for the create-card wizard: digits with an
-/// optional `.00` suffix, a `₦`-style prefix icon slot and the shared
-/// [BondeTextField] styling. The underlying value stays a plain string — see
-/// [AmountInputFormatter].
+/// Money field for the create-card wizard: digits with an optional `.00`
+/// suffix and a `₦`-style prefix icon slot.
+///
+/// When [emphasized] is true the border is brand-orange in every state — the
+/// mock uses that treatment for the budget / maximum-spend inputs.
 class LimitAmountField extends StatelessWidget {
   const LimitAmountField({
     super.key,
@@ -59,6 +62,7 @@ class LimitAmountField extends StatelessWidget {
     this.hint = '0.00',
     this.errorText,
     this.enabled = true,
+    this.emphasized = false,
     this.prefixIconAsset,
     this.onChanged,
   });
@@ -68,19 +72,73 @@ class LimitAmountField extends StatelessWidget {
   final String hint;
   final String? errorText;
   final bool enabled;
+  final bool emphasized;
   final String? prefixIconAsset;
   final ValueChanged<String>? onChanged;
 
   @override
-  Widget build(BuildContext context) => BondeTextField(
-    controller: controller,
-    label: label,
-    hint: hint,
-    errorText: errorText,
-    enabled: enabled,
-    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-    prefixIconAsset: prefixIconAsset,
-    onChanged: onChanged,
-    inputFormatters: const <TextInputFormatter>[AmountInputFormatter()],
-  );
+  Widget build(BuildContext context) {
+    final Color border = emphasized ? Brand.primary : Brand.outline;
+    final OutlineInputBorder enabledBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(context.dsR(12)),
+      borderSide: BorderSide(color: border, width: emphasized ? 1.5 : 1),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (label case final String label?) ...<Widget>[
+          Text(
+            label,
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(13),
+            ),
+          ),
+          SizedBox(height: context.dsH(8)),
+        ],
+        TextField(
+          controller: controller,
+          enabled: enabled,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: onChanged,
+          inputFormatters: const <TextInputFormatter>[AmountInputFormatter()],
+          style: TextStyle(
+            color: Brand.onSurface,
+            fontSize: context.dsSp(16),
+            fontWeight: FontWeight.w700,
+          ),
+          decoration: InputDecoration(
+            hintText: hint,
+            errorText: errorText,
+            filled: true,
+            fillColor: Brand.surfaceContainerHigh,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: context.dsW(16),
+              vertical: context.dsH(14),
+            ),
+            prefixIcon: prefixIconAsset == null
+                ? null
+                : Padding(
+                    padding: EdgeInsets.symmetric(horizontal: context.dsW(12)),
+                    child: CardPngIcon(
+                      prefixIconAsset!,
+                      color: Brand.fieldIcon,
+                      size: context.dsW(22),
+                    ),
+                  ),
+            enabledBorder: enabledBorder,
+            disabledBorder: enabledBorder,
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(context.dsR(12)),
+              borderSide: BorderSide(
+                color: Brand.primary,
+                width: emphasized ? 1.5 : 1.5,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -9,6 +9,10 @@ import 'data/create_card_models.dart';
 /// The wizard's position in its three-step flow.
 enum CreateCardStep { details, rules, review }
 
+/// Self-destruct usage choice: a single successful transaction, or a countable
+/// number of them before the card deactivates.
+enum UsageLimitType { singleUse, multiUse }
+
 /// Full create-card form state. Per-screen (like the detail cubit) because the
 /// step + form fields are screen-bound; tests inject their own instance.
 ///
@@ -22,11 +26,16 @@ class CreateCardState {
     this.nickname = '',
     this.maxSpendLimit = '',
     this.monthlyLimit = '',
+    this.usageLimitType = UsageLimitType.singleUse,
     this.usageLimit = 1,
     this.start,
     this.end,
     this.merchants = const <String>[],
     this.categories = const <CardRestrictedCategory>{},
+    this.allowTopUp = true,
+    this.notifyHalfSpent = true,
+    this.notifyLowBalance = true,
+    this.notifyBudgetReached = true,
     this.isSubmitting = false,
     this.error,
   });
@@ -47,6 +56,9 @@ class CreateCardState {
   /// (`monthlyLimit`) and in the BUDGET lock config.
   final String monthlyLimit;
 
+  /// SELF_DESTRUCT: single-use vs a countable multi-use limit.
+  final UsageLimitType usageLimitType;
+
   /// SELF_DESTRUCT: successful transactions before the card destroys itself.
   final int usageLimit;
 
@@ -60,6 +72,12 @@ class CreateCardState {
   /// CATEGORY: allowed restricted categories.
   final Set<CardRestrictedCategory> categories;
 
+  /// BUDGET: whether top-ups are allowed and which notifications fire.
+  final bool allowTopUp;
+  final bool notifyHalfSpent;
+  final bool notifyLowBalance;
+  final bool notifyBudgetReached;
+
   final bool isSubmitting;
 
   /// Step-local validation or submit error shown as an inline banner.
@@ -71,11 +89,16 @@ class CreateCardState {
     String? nickname,
     String? maxSpendLimit,
     String? monthlyLimit,
+    UsageLimitType? usageLimitType,
     int? usageLimit,
     DateTime? start,
     DateTime? end,
     List<String>? merchants,
     Set<CardRestrictedCategory>? categories,
+    bool? allowTopUp,
+    bool? notifyHalfSpent,
+    bool? notifyLowBalance,
+    bool? notifyBudgetReached,
     bool? isSubmitting,
     String? error,
     bool clearError = false,
@@ -85,11 +108,16 @@ class CreateCardState {
     nickname: nickname ?? this.nickname,
     maxSpendLimit: maxSpendLimit ?? this.maxSpendLimit,
     monthlyLimit: monthlyLimit ?? this.monthlyLimit,
+    usageLimitType: usageLimitType ?? this.usageLimitType,
     usageLimit: usageLimit ?? this.usageLimit,
     start: start ?? this.start,
     end: end ?? this.end,
     merchants: merchants ?? this.merchants,
     categories: categories ?? this.categories,
+    allowTopUp: allowTopUp ?? this.allowTopUp,
+    notifyHalfSpent: notifyHalfSpent ?? this.notifyHalfSpent,
+    notifyLowBalance: notifyLowBalance ?? this.notifyLowBalance,
+    notifyBudgetReached: notifyBudgetReached ?? this.notifyBudgetReached,
     isSubmitting: isSubmitting ?? this.isSubmitting,
     error: clearError ? null : error ?? this.error,
   );
@@ -123,6 +151,30 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   void setUsageLimit(int value) =>
       emit(_state.copyWith(usageLimit: value, clearError: true));
 
+  /// Picking single-use collapses the limit to 1; picking multi-use seeds a
+  /// countable value (at least 2) so the number field is never left at 1.
+  void setUsageLimitType(UsageLimitType type) => emit(
+    _state.copyWith(
+      usageLimitType: type,
+      usageLimit: type == UsageLimitType.singleUse
+          ? 1
+          : (_state.usageLimit < 2 ? 2 : _state.usageLimit),
+      clearError: true,
+    ),
+  );
+
+  void setAllowTopUp(bool value) =>
+      emit(_state.copyWith(allowTopUp: value, clearError: true));
+
+  void setNotifyHalfSpent(bool value) =>
+      emit(_state.copyWith(notifyHalfSpent: value, clearError: true));
+
+  void setNotifyLowBalance(bool value) =>
+      emit(_state.copyWith(notifyLowBalance: value, clearError: true));
+
+  void setNotifyBudgetReached(bool value) =>
+      emit(_state.copyWith(notifyBudgetReached: value, clearError: true));
+
   void setStart(DateTime? value) =>
       emit(_state.copyWith(start: value, clearError: true));
 
@@ -136,6 +188,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
     emit(
       _state.copyWith(
         variant: variant,
+        usageLimitType: UsageLimitType.singleUse,
         usageLimit: 1,
         start: null,
         end: null,
@@ -163,6 +216,9 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       merchants: _state.merchants.where((String m) => m != name).toList(),
     ),
   );
+
+  void clearMerchants() =>
+      emit(_state.copyWith(merchants: const <String>[]));
 
   void toggleCategory(CardRestrictedCategory category) {
     final Set<CardRestrictedCategory> next = Set<CardRestrictedCategory>.of(
@@ -209,6 +265,11 @@ class CreateCardCubit extends Cubit<CreateCardState> {
     );
   }
 
+  /// Jumps straight to a step (the review screen's edit affordances), clearing
+  /// any stale inline error.
+  void goTo(CreateCardStep step) =>
+      emit(_state.copyWith(step: step, clearError: true));
+
   // --- Submission -----------------------------------------------------------
 
   /// Orchestrates `create card → lock (per type) → merchants → categories`.
@@ -219,7 +280,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
 
     final String? validation = _validateStep(_state.step);
     final String? fullError =
-        validation ?? _validateDetails() ?? _validateRules();
+        validation ?? _validateBasics() ?? _validateRules();
     if (fullError != null) {
       emit(_state.copyWith(error: fullError));
       return false;
@@ -273,10 +334,15 @@ class CreateCardCubit extends Cubit<CreateCardState> {
         _state.variant == CardVariant.budgetLocked
             ? normalizeAmount(_state.monthlyLimit)
             : normalizeAmount(_state.maxSpendLimit);
+    final bool isBudget = _state.variant == CardVariant.budgetLocked;
     return CreateCardRequest(
       nickname: _state.nickname.trim(),
-      maxSpendLimit: _state.variant == CardVariant.budgetLocked ? null : money,
-      monthlyLimit: _state.variant == CardVariant.budgetLocked ? money : null,
+      maxSpendLimit: isBudget ? null : money,
+      monthlyLimit: isBudget ? money : null,
+      allowTopUp: isBudget ? _state.allowTopUp : null,
+      notifyHalfSpent: isBudget ? _state.notifyHalfSpent : null,
+      notifyLowBalance: isBudget ? _state.notifyLowBalance : null,
+      notifyBudgetReached: isBudget ? _state.notifyBudgetReached : null,
     );
   }
 
@@ -299,13 +365,17 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   // --- Validation --------------------------------------------------------------
 
   String? _validateStep(CreateCardStep step) => switch (step) {
-    CreateCardStep.details => _validateDetails(),
-    CreateCardStep.rules => _validateRules(),
+    CreateCardStep.details => null,
+    CreateCardStep.rules => _validateBasics() ?? _validateRules(),
     CreateCardStep.review => null,
   };
 
-  String? _validateDetails() {
-    if (_state.nickname.trim().isEmpty) return 'Give your card a nickname.';
+  /// Nickname + the optional per-transaction cap. Shown on the rules step now
+  /// that step 1 selects the card type only.
+  String? _validateBasics() {
+    final String nickname = _state.nickname.trim();
+    if (nickname.isEmpty) return 'Give your card a nickname.';
+    if (nickname.length > 25) return 'Nickname must be 25 characters or fewer.';
     if (_state.variant != CardVariant.budgetLocked) {
       final String raw = _state.maxSpendLimit.trim();
       if (raw.isNotEmpty && normalizeAmount(raw) == null) {
@@ -316,9 +386,10 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   }
 
   String? _validateRules() => switch (_state.variant) {
-    CardVariant.selfDestruct => _state.usageLimit < 1
-        ? 'Set how many uses before the card self-destructs.'
-        : null,
+    CardVariant.selfDestruct =>
+      _state.usageLimitType == UsageLimitType.multiUse && _state.usageLimit < 2
+          ? 'Set at least 2 uses for a multi-use card.'
+          : null,
     CardVariant.timeLocked => _validateTimeWindow(),
     CardVariant.budgetLocked =>
       normalizeAmount(_state.monthlyLimit) == null

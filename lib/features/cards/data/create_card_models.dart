@@ -12,6 +12,10 @@ sealed class CreateCardRequest with _$CreateCardRequest {
     String? nickname,
     String? maxSpendLimit,
     String? monthlyLimit,
+    bool? allowTopUp,
+    bool? notifyHalfSpent,
+    bool? notifyLowBalance,
+    bool? notifyBudgetReached,
   }) = _CreateCardRequest;
 
   factory CreateCardRequest.fromJson(Map<String, dynamic> json) =>

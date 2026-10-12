@@ -11,12 +11,19 @@ import '../card_assets.dart';
 import 'card_png_icon.dart';
 import 'create_card_inline_error.dart';
 
-/// Step 3: the full summary before creation. Everything here is derived from
-/// the form state; tapping the pinned CTA hands it to [CreateCardCubit.submit].
+/// Step 3: the full summary before creation. The layout follows the selected
+/// card type, matching the mock's Standard / Budget / generic review cards.
 class CreateCardReviewStep extends StatelessWidget {
-  const CreateCardReviewStep({super.key, required this.state});
+  const CreateCardReviewStep({
+    super.key,
+    required this.state,
+    this.onEdit,
+  });
 
   final CreateCardState state;
+
+  /// Invoked by the row edit icons to jump back to a step.
+  final ValueChanged<CreateCardStep>? onEdit;
 
   String _money(String raw) {
     final String? normalized = CreateCardCubit.normalizeAmount(raw);
@@ -31,30 +38,13 @@ class CreateCardReviewStep extends StatelessWidget {
   Widget build(BuildContext context) => BondeScrollableBody(
     padding: EdgeInsets.fromLTRB(
       context.dsW(20),
-      context.dsH(16),
+      context.dsH(8),
       context.dsW(20),
       context.dsH(24),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(
-          'Review & create',
-          style: TextStyle(
-            color: Brand.onSurface,
-            fontSize: context.dsSp(20),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        SizedBox(height: context.dsH(4)),
-        Text(
-          'Check everything looks right, then create your card.',
-          style: TextStyle(
-            color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(14),
-          ),
-        ),
-        SizedBox(height: context.dsH(20)),
         Container(
           padding: EdgeInsets.all(context.dsW(16)),
           decoration: BoxDecoration(
@@ -64,84 +54,113 @@ class CreateCardReviewStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  CardPngIcon(
-                    CardAssets.variantIcon(state.variant),
-                    color: Brand.primary,
-                    size: 28,
-                  ),
-                  SizedBox(width: context.dsW(12)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          state.variant.label,
-                          style: TextStyle(
-                            color: Brand.onSurface,
-                            fontSize: context.dsSp(16),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        Text(
-                          cardVariantDescriptions[state.variant]!,
-                          style: TextStyle(
-                            color: Brand.onSurfaceVariant,
-                            fontSize: context.dsSp(13),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              _ReviewRow(
+                icon: CardAssets.variantIcon(state.variant),
+                label: 'Card Type',
+                value: state.variant.label,
+                onEdit: onEdit == null
+                    ? null
+                    : () => onEdit!(CreateCardStep.details),
               ),
-              const Divider(height: 24, color: Brand.outline),
-              _SummaryRow(label: 'Nickname', value: state.nickname.trim()),
-              if (state.variant != CardVariant.budgetLocked &&
-                  CreateCardCubit.normalizeAmount(state.maxSpendLimit) != null) ...<Widget>[
-                SizedBox(height: context.dsH(12)),
-                _SummaryRow(
-                  label: 'Maximum spend limit',
-                  value: _money(state.maxSpendLimit),
-                ),
-              ],
-              if (state.variant == CardVariant.budgetLocked) ...<Widget>[
-                SizedBox(height: context.dsH(12)),
-                _SummaryRow(
-                  label: 'Monthly budget',
-                  value: _money(state.monthlyLimit),
-                ),
-              ],
-              SizedBox(height: context.dsH(12)),
-              _SummaryRow(label: 'Rules', value: _rulesSummary),
+              _divider(context),
+              _ReviewRow(
+                icon: CardAssets.standard,
+                label: 'Card Name',
+                value: state.nickname.trim().isEmpty
+                    ? '—'
+                    : state.nickname.trim(),
+                onEdit: onEdit == null
+                    ? null
+                    : () => onEdit!(CreateCardStep.rules),
+              ),
+              ..._typeRows(context),
             ],
           ),
         ),
+        SizedBox(height: context.dsH(20)),
+        _Banner(text: _bannerText),
         if (state.error case final String error?) ...<Widget>[
-          SizedBox(height: context.dsH(6)),
+          SizedBox(height: context.dsH(12)),
           CreateCardInlineError(error),
         ],
       ],
     ),
   );
+}
 
-  String get _rulesSummary => switch (state.variant) {
-    CardVariant.selfDestruct => state.usageLimit == 1
-        ? 'Single use — self-destructs after first purchase'
-        : 'Self-destructs after ${state.usageLimit} uses',
-    CardVariant.timeLocked => _timeRange,
-    CardVariant.budgetLocked => 'Capped at $_budget',
-    CardVariant.merchantLocked => state.merchants.isEmpty
-        ? '—'
-        : 'Only with ${state.merchants.join(', ')}',
-    CardVariant.categoryLocked => state.categories.isEmpty
-        ? '—'
-        : 'Only in ${state.categories.map((c) => c.displayLabel).join(', ')}',
-    CardVariant.standard => 'No rules',
+// ---------------------------------------------------------------------------
+// Type-specific rows
+// ---------------------------------------------------------------------------
+
+extension on CreateCardReviewStep {
+  List<Widget> _typeRows(BuildContext context) => switch (state.variant) {
+    CardVariant.standard => const <Widget>[],
+    CardVariant.budgetLocked => <Widget>[
+      _divider(context),
+      _ReviewRow(
+        icon: CardAssets.maxLimit,
+        label: 'Total Budget Limit',
+        value: _money(state.monthlyLimit),
+        onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
+      ),
+      _divider(context),
+      _SwitchSummaryRow(
+        icon: CardAssets.maxLimit,
+        label: 'Top-up',
+        value: state.allowTopUp,
+      ),
+      _divider(context),
+      _SwitchSummaryRow(
+        icon: CardAssets.allowedCategories,
+        label: 'Notification',
+        value: state.notifyHalfSpent ||
+            state.notifyLowBalance ||
+            state.notifyBudgetReached,
+      ),
+    ],
+    CardVariant.selfDestruct => <Widget>[
+      _divider(context),
+      _ReviewRow(
+        icon: CardAssets.usageLimit,
+        label: 'Usage Limit',
+        value: state.usageLimitType == UsageLimitType.singleUse
+            ? 'Single use'
+            : '${state.usageLimit} uses',
+        onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
+      ),
+    ],
+    CardVariant.timeLocked => <Widget>[
+      _divider(context),
+      _ReviewRow(
+        icon: CardAssets.activePeriod,
+        label: 'Active period',
+        value: _timeRange,
+        onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
+      ),
+    ],
+    CardVariant.merchantLocked => <Widget>[
+      _divider(context),
+      _ReviewRow(
+        icon: CardAssets.allowedMerchants,
+        label: 'Allowed merchant',
+        value: state.merchants.isEmpty ? '—' : state.merchants.join(', '),
+        onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
+      ),
+    ],
+    CardVariant.categoryLocked => <Widget>[
+      _divider(context),
+      _ReviewRow(
+        icon: CardAssets.allowedCategories,
+        label: 'Allowed Categories',
+        value: state.categories.isEmpty
+            ? '—'
+            : state.categories
+                  .map((CardRestrictedCategory c) => c.displayLabel)
+                  .join(' , '),
+        onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
+      ),
+    ],
   };
-
-  String get _budget => _money(state.monthlyLimit);
 
   String get _timeRange {
     final DateTime? start = state.start;
@@ -153,40 +172,171 @@ class CreateCardReviewStep extends StatelessWidget {
     if (start != null) return 'From ${DateHelpers.full(start)}';
     return 'Until ${DateHelpers.full(end!)}';
   }
+
+  String get _bannerText => switch (state.variant) {
+    CardVariant.standard =>
+      'This is a flexible card for everyday spending with no restrictions.',
+    CardVariant.budgetLocked =>
+      'This card will be deactivated once the budget is fully spent. '
+          'You can top up the budget if needed.',
+    CardVariant.selfDestruct =>
+      'This card will automatically deactivate and be destroyed after its '
+          'configured uses.',
+    CardVariant.timeLocked =>
+      'This card will only be active within the selected time frame.',
+    CardVariant.merchantLocked => 'Only selected merchants can use this card.',
+    CardVariant.categoryLocked =>
+      'This card can only be used for the selected categories. All other '
+          'categories will be blocked.',
+  };
 }
 
-class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({required this.label, required this.value});
+Widget _divider(BuildContext context) => Padding(
+  padding: EdgeInsets.symmetric(vertical: context.dsH(12)),
+  child: const Divider(height: 1, color: Brand.outline),
+);
 
+// ---------------------------------------------------------------------------
+// Row widgets
+// ---------------------------------------------------------------------------
+
+class _ReviewRow extends StatelessWidget {
+  const _ReviewRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.onEdit,
+  });
+
+  final String icon;
   final String label;
   final String value;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
-      SizedBox(
-        width: context.dsW(130),
+      _IconBox(icon: icon),
+      SizedBox(width: context.dsW(12)),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              label,
+              style: TextStyle(
+                color: Brand.onSurfaceVariant,
+                fontSize: context.dsSp(11),
+              ),
+            ),
+            SizedBox(height: context.dsH(2)),
+            Text(
+              value,
+              style: TextStyle(
+                color: Brand.onSurface,
+                fontSize: context.dsSp(15),
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+      if (onEdit != null)
+        GestureDetector(
+          onTap: onEdit,
+          child: Icon(
+            Icons.edit_outlined,
+            color: Brand.primary,
+            size: context.dsW(18),
+          ),
+        ),
+    ],
+  );
+}
+
+class _SwitchSummaryRow extends StatelessWidget {
+  const _SwitchSummaryRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final String icon;
+  final String label;
+  final bool value;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: <Widget>[
+      _IconBox(icon: icon),
+      SizedBox(width: context.dsW(12)),
+      Expanded(
         child: Text(
           label,
           style: TextStyle(
-            color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(13),
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ),
-      Expanded(
-        child: Text(
-          value,
-          style: TextStyle(
             color: Brand.onSurface,
-            fontSize: context.dsSp(14),
-            fontWeight: FontWeight.w600,
-            height: 1.35,
+            fontSize: context.dsSp(15),
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),
+      Switch(value: value, activeThumbColor: Brand.primary, onChanged: null),
     ],
+  );
+}
+
+class _IconBox extends StatelessWidget {
+  const _IconBox({required this.icon});
+
+  final String icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: context.dsW(36),
+    height: context.dsW(36),
+    decoration: BoxDecoration(
+      color: Brand.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(context.dsR(10)),
+    ),
+    child: Center(
+      child: CardPngIcon(icon, color: Brand.onSurface, size: context.dsW(18)),
+    ),
+  );
+}
+
+class _Banner extends StatelessWidget {
+  const _Banner({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(context.dsW(14)),
+    decoration: BoxDecoration(
+      color: Brand.bannerOrangeFill,
+      borderRadius: BorderRadius.circular(context.dsR(16)),
+      border: Border.all(color: Brand.bannerOrangeBorder),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Icon(
+          Icons.info_outline,
+          color: Brand.primary,
+          size: context.dsW(20),
+        ),
+        SizedBox(width: context.dsW(12)),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: Brand.primary,
+              fontSize: context.dsSp(13),
+              height: 1.35,
+            ),
+          ),
+        ),
+      ],
+    ),
   );
 }
