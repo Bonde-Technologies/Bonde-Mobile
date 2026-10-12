@@ -87,6 +87,14 @@ class _CardsScreenState extends State<CardsScreen> {
     await _cubit.load(filter: result);
   }
 
+  /// Opens the create-card wizard and refreshes on return so a freshly created
+  /// card (or a mid-flow back) is reflected immediately.
+  Future<void> _openCreateCard() async {
+    await context.push(AppRoutes.createCard);
+    if (!mounted) return;
+    await _cubit.refresh();
+  }
+
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Cards',
@@ -95,7 +103,7 @@ class _CardsScreenState extends State<CardsScreen> {
     background: const BondeBlurBackground(),
     actions: <Widget>[
       IconButton(
-        onPressed: () => context.push(AppRoutes.createCard),
+        onPressed: _openCreateCard,
         tooltip: 'Create a card',
         icon: const Icon(Icons.add_rounded, color: Brand.primary),
       ),
@@ -168,9 +176,7 @@ class _CardsScreenState extends State<CardsScreen> {
       ),
       child: visible.isEmpty
           ? state.items.isEmpty
-                ? EmptyCardsState(
-                    onCreate: () => context.push(AppRoutes.createCard),
-                  )
+                ? EmptyCardsState(onCreate: _openCreateCard)
                 : const EmptyCardsState(
                     title: 'No cards match',
                     subtitle: 'Try a different status or rules filter.',

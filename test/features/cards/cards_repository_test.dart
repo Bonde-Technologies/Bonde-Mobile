@@ -1,5 +1,7 @@
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
+import 'package:bonde/features/cards/data/create_card_models.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -222,5 +224,112 @@ void main() {
       ),
     ).called(1);
     expect(page.items.single.title, 'Spotify');
+  });
+
+  test('createCard POSTs the request body and decodes the returned card', () async {
+    when(
+      () => api.post<Map<String, dynamic>>(
+        '/cards',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer(
+      (_) async => _json<Map<String, dynamic>>(
+        cardJson(nickname: 'Grocery run', maxSpendLimit: '15000.00'),
+      ),
+    );
+
+    final card = await repo.createCard(
+      const CreateCardRequest(
+        nickname: 'Grocery run',
+        maxSpendLimit: '15000.00',
+      ),
+    );
+
+    verify(
+      () => api.post<Map<String, dynamic>>(
+        '/cards',
+        data: <String, dynamic>{
+          'nickname': 'Grocery run',
+          'maxSpendLimit': '15000.00',
+          'monthlyLimit': null,
+        },
+      ),
+    ).called(1);
+    expect(card.nickname, 'Grocery run');
+    expect(card.maxSpendLimit, '15000.00');
+  });
+
+  test('addLock POSTs the rendered config and decodes the lock', () async {
+    when(
+      () => api.post<Map<String, dynamic>>(
+        '/cards/card_1/locks',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer(
+      (_) async => _json<Map<String, dynamic>>(
+        lockJson(lockType: 'BUDGET', config: <String, dynamic>{'monthlyLimit': '7000.00'}),
+      ),
+    );
+
+    final lock = await repo.addLock(
+      'card_1',
+      AddLockRequest.budget('7000.00'),
+    );
+
+    verify(
+      () => api.post<Map<String, dynamic>>(
+        '/cards/card_1/locks',
+        data: <String, dynamic>{
+          'lockType': 'BUDGET',
+          'config': <String, dynamic>{'monthlyLimit': '7000.00'},
+          'isActive': true,
+        },
+      ),
+    ).called(1);
+    expect(lock.lockType, CardLockType.budget);
+  });
+
+  test('addMerchant and addCategory POST their allowlist entries', () async {
+    when(
+      () => api.post<Map<String, dynamic>>(
+        '/cards/card_1/merchants',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer(
+      (_) async => _json<Map<String, dynamic>>(merchantJson(merchantName: 'Jumia')),
+    );
+    when(
+      () => api.post<Map<String, dynamic>>(
+        '/cards/card_1/categories',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer(
+      (_) async =>
+          _json<Map<String, dynamic>>(categoryJson(category: 'GROCERIES')),
+    );
+
+    final merchant = await repo.addMerchant(
+      'card_1',
+      const AddMerchantRequest(merchantName: 'Jumia'),
+    );
+    final category = await repo.addCategory(
+      'card_1',
+      const AddCategoryRequest(category: CardRestrictedCategory.groceries),
+    );
+
+    verify(
+      () => api.post<Map<String, dynamic>>(
+        '/cards/card_1/merchants',
+        data: <String, dynamic>{'merchantName': 'Jumia', 'merchantCode': null},
+      ),
+    ).called(1);
+    verify(
+      () => api.post<Map<String, dynamic>>(
+        '/cards/card_1/categories',
+        data: <String, dynamic>{'category': 'GROCERIES', 'isAllowed': true},
+      ),
+    ).called(1);
+    expect(merchant.merchantName, 'Jumia');
+    expect(category.category, CardRestrictedCategory.groceries);
   });
 }

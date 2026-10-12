@@ -20,6 +20,7 @@ import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
 import '../../features/cards/presentation/card_details_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
+import '../../features/cards/presentation/create_card_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/kyc/presentation/kyc_verification_screen.dart';
@@ -337,7 +338,7 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.createCard,
-    builder: (_, _) => const _Placeholder(title: 'Create Card'),
+    builder: (_, _) => const CreateCardScreen(),
   ),
   GoRoute(
     path: AppRoutes.approvals,

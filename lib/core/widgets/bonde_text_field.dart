@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
@@ -33,6 +34,7 @@ class BondeTextField extends StatefulWidget {
     this.autofillHints,
     this.focusNode,
     this.onChanged,
+    this.inputFormatters,
   });
 
   const BondeTextField.emailOrPhone({
@@ -54,7 +56,8 @@ class BondeTextField extends StatefulWidget {
        prefixIconAsset = 'assets/icons/input/email.png',
        suffixIcon = null,
        maxLines = 1,
-       minLines = null;
+       minLines = null,
+       inputFormatters = null;
 
   const BondeTextField.password({
     super.key,
@@ -75,7 +78,8 @@ class BondeTextField extends StatefulWidget {
        prefixIconAsset = 'assets/icons/input/padlock.png',
        suffixIcon = null,
        maxLines = 1,
-       minLines = null;
+       minLines = null,
+       inputFormatters = null;
 
   const BondeTextField.name({
     super.key,
@@ -96,7 +100,8 @@ class BondeTextField extends StatefulWidget {
        prefixIconAsset = 'assets/icons/input/user.png',
        suffixIcon = null,
        maxLines = 1,
-       minLines = null;
+       minLines = null,
+       inputFormatters = null;
 
   const BondeTextField.multiline({
     super.key,
@@ -117,7 +122,8 @@ class BondeTextField extends StatefulWidget {
        prefixIcon = null,
        prefixIconAsset = null,
        suffixIcon = null,
-       autofillHints = null;
+       autofillHints = null,
+       inputFormatters = null;
 
   final TextEditingController controller;
   final String? label;
@@ -140,6 +146,9 @@ class BondeTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
+
+  /// Restricts what can be typed (e.g. a decimal-only amount formatter).
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<BondeTextField> createState() => _BondeTextFieldState();
@@ -175,6 +184,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
         onChanged: widget.onChanged,
         focusNode: widget.focusNode,
         autofillHints: widget.autofillHints,
+        inputFormatters: widget.inputFormatters,
         decoration: InputDecoration(
           hintText: widget.hint,
           errorText: widget.errorText,

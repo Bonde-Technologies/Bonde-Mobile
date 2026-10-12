@@ -89,7 +89,19 @@ enum CardRestrictedCategory {
   @JsonValue('TRAVEL_HOTEL')
   travelHotel('Travel & Hotels'),
   @JsonValue('FOOD_RESTAURANT')
-  foodRestaurant('Food & Restaurants');
+  foodRestaurant('Food & Restaurants'),
+  @JsonValue('GROCERIES')
+  groceries('Groceries'),
+  @JsonValue('ENTERTAINMENT')
+  entertainment('Entertainment'),
+  @JsonValue('SHOPPING')
+  shopping('Shopping'),
+  @JsonValue('ELECTRICITY')
+  electricity('Electricity'),
+  @JsonValue('DINING')
+  dining('Dining'),
+  @JsonValue('TRAVEL')
+  travel('Travel');
 
   const CardRestrictedCategory(this.displayLabel);
 

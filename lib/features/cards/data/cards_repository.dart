@@ -4,6 +4,7 @@ import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
 import 'card_models.dart';
+import 'create_card_models.dart';
 
 /// Read + lifecycle access to the user's virtual cards.
 ///
@@ -50,6 +51,44 @@ class CardsRepository {
   Future<CardDto> get(String id) async {
     final response = await _api.get<Map<String, dynamic>>(Endpoints.card(id));
     return CardDto.fromJson(response.data!);
+  }
+
+  /// `POST /cards` — create a new virtual card (no provider; PAN never
+  /// returned, so the UI immediately sees an ACTIVE card).
+  Future<CardDto> createCard(CreateCardRequest request) async {
+    final response = await _api.post<Map<String, dynamic>>(
+      Endpoints.cards,
+      data: request.toJson(),
+    );
+    return CardDto.fromJson(response.data!);
+  }
+
+  /// `POST /cards/:id/locks` — attach one lock (one per type per card).
+  Future<CardLockDto> addLock(String id, AddLockRequest request) async {
+    final response = await _api.post<Map<String, dynamic>>(
+      Endpoints.cardLocks(id),
+      data: request.toJson(),
+    );
+    return CardLockDto.fromJson(response.data!);
+  }
+
+  /// `POST /cards/:id/merchants` — add a merchant to the card's allowlist.
+  Future<CardMerchantDto> addMerchant(String id, AddMerchantRequest request) async {
+    final response = await _api.post<Map<String, dynamic>>(
+      Endpoints.cardMerchants(id),
+      data: request.toJson(),
+    );
+    return CardMerchantDto.fromJson(response.data!);
+  }
+
+  /// `POST /cards/:id/categories` — configure a restricted category (allowlist
+  /// entry; the API defaults to deny so we always send `isAllowed: true`).
+  Future<CardCategoryDto> addCategory(String id, AddCategoryRequest request) async {
+    final response = await _api.post<Map<String, dynamic>>(
+      Endpoints.cardCategories(id),
+      data: request.toJson(),
+    );
+    return CardCategoryDto.fromJson(response.data!);
   }
 
   /// `PATCH /cards/:id/pause` — returns the refreshed card.

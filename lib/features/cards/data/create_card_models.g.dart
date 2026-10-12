@@ -1,0 +1,79 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'create_card_models.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_CreateCardRequest _$CreateCardRequestFromJson(Map<String, dynamic> json) =>
+    _CreateCardRequest(
+      nickname: json['nickname'] as String?,
+      maxSpendLimit: json['maxSpendLimit'] as String?,
+      monthlyLimit: json['monthlyLimit'] as String?,
+    );
+
+Map<String, dynamic> _$CreateCardRequestToJson(_CreateCardRequest instance) =>
+    <String, dynamic>{
+      'nickname': instance.nickname,
+      'maxSpendLimit': instance.maxSpendLimit,
+      'monthlyLimit': instance.monthlyLimit,
+    };
+
+_AddLockRequest _$AddLockRequestFromJson(Map<String, dynamic> json) =>
+    _AddLockRequest(
+      lockType: $enumDecode(_$CardLockTypeEnumMap, json['lockType']),
+      config:
+          json['config'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+      isActive: json['isActive'] as bool? ?? true,
+    );
+
+Map<String, dynamic> _$AddLockRequestToJson(_AddLockRequest instance) =>
+    <String, dynamic>{
+      'lockType': _$CardLockTypeEnumMap[instance.lockType]!,
+      'config': instance.config,
+      'isActive': instance.isActive,
+    };
+
+const _$CardLockTypeEnumMap = {
+  CardLockType.selfDestruct: 'SELF_DESTRUCT',
+  CardLockType.merchant: 'MERCHANT',
+  CardLockType.time: 'TIME',
+  CardLockType.category: 'CATEGORY',
+  CardLockType.budget: 'BUDGET',
+};
+
+_AddMerchantRequest _$AddMerchantRequestFromJson(Map<String, dynamic> json) =>
+    _AddMerchantRequest(
+      merchantName: json['merchantName'] as String,
+      merchantCode: json['merchantCode'] as String?,
+    );
+
+Map<String, dynamic> _$AddMerchantRequestToJson(_AddMerchantRequest instance) =>
+    <String, dynamic>{
+      'merchantName': instance.merchantName,
+      'merchantCode': instance.merchantCode,
+    };
+
+_AddCategoryRequest _$AddCategoryRequestFromJson(Map<String, dynamic> json) =>
+    _AddCategoryRequest(
+      category: $enumDecode(_$CardRestrictedCategoryEnumMap, json['category']),
+      isAllowed: json['isAllowed'] as bool? ?? true,
+    );
+
+Map<String, dynamic> _$AddCategoryRequestToJson(_AddCategoryRequest instance) =>
+    <String, dynamic>{
+      'category': _$CardRestrictedCategoryEnumMap[instance.category]!,
+      'isAllowed': instance.isAllowed,
+    };
+
+const _$CardRestrictedCategoryEnumMap = {
+  CardRestrictedCategory.travelHotel: 'TRAVEL_HOTEL',
+  CardRestrictedCategory.foodRestaurant: 'FOOD_RESTAURANT',
+  CardRestrictedCategory.groceries: 'GROCERIES',
+  CardRestrictedCategory.entertainment: 'ENTERTAINMENT',
+  CardRestrictedCategory.shopping: 'SHOPPING',
+  CardRestrictedCategory.electricity: 'ELECTRICITY',
+  CardRestrictedCategory.dining: 'DINING',
+  CardRestrictedCategory.travel: 'TRAVEL',
+};

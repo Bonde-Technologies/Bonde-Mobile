@@ -270,4 +270,59 @@ void main() {
 
     expect(find.text('card detail stub'), findsOneWidget);
   });
+
+  testWidgets('returning from the create wizard refreshes the list', (
+    tester,
+  ) async {
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer((_) async => _page(<CardDto>[sampleCard(id: 'card_1')]));
+
+    final router = GoRouter(
+      initialLocation: AppRoutes.cards,
+      routes: <RouteBase>[
+        GoRoute(
+          path: AppRoutes.cards,
+          builder: (_, _) => CardsScreen(cubit: cubit),
+        ),
+        GoRoute(
+          path: AppRoutes.createCard,
+          builder: (context, _) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => context.pop(),
+                child: const Text('close create'),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+
+    setDesignSize(tester);
+    mockImageAssets(tester);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        theme: BondeTheme.dark(),
+        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+        routerConfig: router,
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.byTooltip('Create a card'));
+    await tester.pumpAndSettle();
+    expect(find.text('close create'), findsOneWidget);
+
+    await tester.tap(find.text('close create'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+
+    // One initial load, then a refresh when the wizard route pops.
+    verify(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).called(2);
+  });
 }

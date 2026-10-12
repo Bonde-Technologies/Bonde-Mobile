@@ -31,4 +31,29 @@ abstract final class CardAssets {
     CardVariant.budgetLocked => 'assets/icons/agent_card/budget_locked.png',
     CardVariant.standard => standard,
   };
+
+  /// Tile icon for a restricted spending category.
+  static String categoryIcon(CardRestrictedCategory category) => switch (category) {
+    CardRestrictedCategory.travelHotel => 'assets/icons/agent_card/travel.png',
+    CardRestrictedCategory.foodRestaurant => 'assets/icons/agent_card/dining.png',
+    CardRestrictedCategory.groceries => 'assets/icons/agent_card/groceries.png',
+    CardRestrictedCategory.entertainment =>
+      'assets/icons/agent_card/entertainment.png',
+    CardRestrictedCategory.shopping => 'assets/icons/agent_card/shopping.png',
+    CardRestrictedCategory.electricity => 'assets/icons/agent_card/electricity.png',
+    CardRestrictedCategory.dining => 'assets/icons/agent_card/dining.png',
+    CardRestrictedCategory.travel => 'assets/icons/agent_card/travel.png',
+  };
 }
+
+/// One-line pitch for each selectable card type, shared by the create wizard's
+/// type selector and step-2 rule headers.
+const Map<CardVariant, String> cardVariantDescriptions =
+    <CardVariant, String>{
+      CardVariant.selfDestruct: 'Destroys itself after a set number of uses',
+      CardVariant.merchantLocked: 'Works only with merchants you choose',
+      CardVariant.timeLocked: 'Active only inside a time window',
+      CardVariant.categoryLocked: 'Works only in categories you allow',
+      CardVariant.budgetLocked: 'Hard cap on spending every month',
+      CardVariant.standard: 'No rules — a plain, spend-free card',
+    };

@@ -114,6 +114,12 @@ Map<String, dynamic> _$CardCategoryDtoToJson(_CardCategoryDto instance) =>
 const _$CardRestrictedCategoryEnumMap = {
   CardRestrictedCategory.travelHotel: 'TRAVEL_HOTEL',
   CardRestrictedCategory.foodRestaurant: 'FOOD_RESTAURANT',
+  CardRestrictedCategory.groceries: 'GROCERIES',
+  CardRestrictedCategory.entertainment: 'ENTERTAINMENT',
+  CardRestrictedCategory.shopping: 'SHOPPING',
+  CardRestrictedCategory.electricity: 'ELECTRICITY',
+  CardRestrictedCategory.dining: 'DINING',
+  CardRestrictedCategory.travel: 'TRAVEL',
 };
 
 _CardHistoryDto _$CardHistoryDtoFromJson(Map<String, dynamic> json) =>
