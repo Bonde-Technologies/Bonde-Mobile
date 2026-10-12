@@ -180,7 +180,7 @@ class CreateCardMerchantTile extends StatelessWidget {
               ),
             ),
             Icon(
-              selected ? Icons.check_circle_rounded : Icons.add_circle_outline,
+              selected ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
               color: selected ? Brand.primary : Brand.onSurfaceVariant,
               size: context.dsW(20),
             ),

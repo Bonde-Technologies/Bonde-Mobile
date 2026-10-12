@@ -36,12 +36,12 @@ enum CardLockType {
 /// [cardVariantFromLocks]. Not a backend field — the API never returns it, so
 /// the variant is computed in the cubits and carried into the UI.
 enum CardVariant {
+  standard('Standard'),
   selfDestruct('Self-Destruct'),
   merchantLocked('Merchant-Locked'),
   timeLocked('Time-Locked'),
   categoryLocked('Category-Locked'),
-  budgetLocked('Budget-Locked'),
-  standard('Standard');
+  budgetLocked('Budget-Locked');
 
   const CardVariant(this.label);
 

@@ -6,7 +6,6 @@ import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
-import 'package:bonde/core/widgets/bonde_screen_background.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/core/widgets/error_view.dart';
 import 'package:flutter/material.dart';
@@ -114,7 +113,6 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
       builder: (context, state) => BondeScaffold(
         title: 'Card details',
         centerTitle: true,
-        background: const BondeBlurBackground(),
         body: switch (state) {
           CardDetailInitial() ||
           CardDetailLoading() => const CardDetailSkeleton(),

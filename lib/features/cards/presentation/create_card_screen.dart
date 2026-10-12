@@ -76,7 +76,15 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
   @override
   Widget build(BuildContext context) => BlocProvider<CreateCardCubit>.value(
     value: _cubit,
-    child: BlocBuilder<CreateCardCubit, CreateCardState>(
+    child: BlocConsumer<CreateCardCubit, CreateCardState>(
+      listener: (context, state) {
+        if (state.error case final String message?) {
+          getIt<UiFeedbackService>().showSnackBar(
+            message,
+            type: FeedbackType.error,
+          );
+        }
+      },
       builder: (context, state) => BondeScaffold(
         title: 'Create new card',
         leading: _BackButton(onPressed: () => _handleBack(state.step)),
@@ -95,9 +103,7 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
               CreateCardStep.review => 'Create Card',
             },
             isLoading: state.isSubmitting,
-            onPressed: state.isSubmitting
-                ? null
-                : () => _handleCta(state.step),
+            onPressed: state.isSubmitting ? null : () => _handleCta(state.step),
           ),
         ),
         body: Column(

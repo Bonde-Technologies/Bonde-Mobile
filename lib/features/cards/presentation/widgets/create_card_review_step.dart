@@ -9,16 +9,11 @@ import '../../create_card_cubit.dart';
 import '../../data/card_models.dart';
 import '../card_assets.dart';
 import 'card_png_icon.dart';
-import 'create_card_inline_error.dart';
 
 /// Step 3: the full summary before creation. The layout follows the selected
 /// card type, matching the mock's Standard / Budget / generic review cards.
 class CreateCardReviewStep extends StatelessWidget {
-  const CreateCardReviewStep({
-    super.key,
-    required this.state,
-    this.onEdit,
-  });
+  const CreateCardReviewStep({super.key, required this.state, this.onEdit});
 
   final CreateCardState state;
 
@@ -58,31 +53,33 @@ class CreateCardReviewStep extends StatelessWidget {
                 icon: CardAssets.variantIcon(state.variant),
                 label: 'Card Type',
                 value: state.variant.label,
-                onEdit: onEdit == null
-                    ? null
-                    : () => onEdit!(CreateCardStep.details),
               ),
               _divider(context),
               _ReviewRow(
-                icon: CardAssets.standard,
+                icon: CardAssets.cardName,
                 label: 'Card Name',
-                value: state.nickname.trim().isEmpty
-                    ? '—'
-                    : state.nickname.trim(),
+                value: state.resolvedNickname,
                 onEdit: onEdit == null
                     ? null
                     : () => onEdit!(CreateCardStep.rules),
               ),
+              if (state.requiresMaxSpendLimit) ...<Widget>[
+                _divider(context),
+                _ReviewRow(
+                  icon: CardAssets.maxLimit,
+                  label: 'Maximum spending limit',
+                  value: _money(state.maxSpendLimit),
+                  onEdit: onEdit == null
+                      ? null
+                      : () => onEdit!(CreateCardStep.rules),
+                ),
+              ],
               ..._typeRows(context),
             ],
           ),
         ),
         SizedBox(height: context.dsH(20)),
         _Banner(text: _bannerText),
-        if (state.error case final String error?) ...<Widget>[
-          SizedBox(height: context.dsH(12)),
-          CreateCardInlineError(error),
-        ],
       ],
     ),
   );
@@ -105,15 +102,16 @@ extension on CreateCardReviewStep {
       ),
       _divider(context),
       _SwitchSummaryRow(
-        icon: CardAssets.maxLimit,
+        icon: CardAssets.topUp,
         label: 'Top-up',
         value: state.allowTopUp,
       ),
       _divider(context),
       _SwitchSummaryRow(
-        icon: CardAssets.allowedCategories,
+        icon: CardAssets.notification,
         label: 'Notification',
-        value: state.notifyHalfSpent ||
+        value:
+            state.notifyHalfSpent ||
             state.notifyLowBalance ||
             state.notifyBudgetReached,
       ),
@@ -123,9 +121,7 @@ extension on CreateCardReviewStep {
       _ReviewRow(
         icon: CardAssets.usageLimit,
         label: 'Usage Limit',
-        value: state.usageLimitType == UsageLimitType.singleUse
-            ? 'Single use'
-            : '${state.usageLimit} uses',
+        value: '${state.usageLimit}',
         onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
       ),
     ],
@@ -320,11 +316,7 @@ class _Banner extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Icon(
-          Icons.info_outline,
-          color: Brand.primary,
-          size: context.dsW(20),
-        ),
+        const CardPngIcon(CardAssets.cardNotif, color: Brand.primary, size: 20),
         SizedBox(width: context.dsW(12)),
         Expanded(
           child: Text(

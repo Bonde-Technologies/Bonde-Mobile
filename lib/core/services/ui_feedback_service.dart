@@ -1,11 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:injectable/injectable.dart';
 
 import '../config/app_globals.dart';
-import '../theme/app_palette.dart';
 import '../widgets/bonde_loading_indicator.dart';
 import '../widgets/bonde_snackbar.dart';
 
@@ -14,17 +12,9 @@ import '../widgets/bonde_snackbar.dart';
 /// navigator/scaffold messenger keys.
 @lazySingleton
 class UiFeedbackService {
-  /// Lightweight transient toast (fires regardless of context).
-  void showToast(String message, {FeedbackType type = FeedbackType.info}) {
-    Fluttertoast.showToast(
-      msg: message,
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-      backgroundColor: Brand.surfaceContainerHigh,
-      textColor: Brand.onSurface,
-      fontSize: 14,
-    );
-  }
+  /// Toast callers share the globally configured snackbar UI and severity.
+  void showToast(String message, {FeedbackType type = FeedbackType.info}) =>
+      showSnackBar(message, type: type);
 
   /// Rich floating snackbar backed by [BondeSnackBar].
   void showSnackBar(

@@ -95,6 +95,16 @@ class _ChooseMerchantSheetState extends State<_ChooseMerchantSheet> {
               const CreateCardSheetCloseButton(),
             ],
           ),
+          SizedBox(height: context.dsH(4)),
+          Text(
+            'Select the merchants that can use this card. Transactions at '
+            'other merchants will be declined.',
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(12),
+              height: 1.3,
+            ),
+          ),
           SizedBox(height: context.dsH(16)),
           BondeTextField(
             controller: _query,

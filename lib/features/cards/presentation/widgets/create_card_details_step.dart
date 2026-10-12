@@ -7,7 +7,6 @@ import '../../create_card_cubit.dart';
 import '../../data/card_models.dart';
 import '../card_assets.dart';
 import 'card_png_icon.dart';
-import 'create_card_inline_error.dart';
 
 /// Step 1: pick the card type. The name + limits live on the rules step, so
 /// this screen is only the six selectable types.
@@ -41,10 +40,6 @@ class CreateCardDetailsStep extends StatelessWidget {
           ),
           SizedBox(height: context.dsH(12)),
         ],
-        if (state.error case final String error?) ...<Widget>[
-          SizedBox(height: context.dsH(6)),
-          CreateCardInlineError(error),
-        ],
       ],
     ),
   );
@@ -65,7 +60,9 @@ class _VariantTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: Brand.surfaceContainer,
+    color: selected
+        ? Brand.primary.withValues(alpha: 0.12)
+        : Brand.surfaceContainer,
     borderRadius: BorderRadius.circular(context.dsR(16)),
     child: InkWell(
       onTap: onTap,

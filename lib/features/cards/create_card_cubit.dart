@@ -48,8 +48,15 @@ class CreateCardState {
 
   final String nickname;
 
-  /// Optional per-transaction cap, raw text (`10000`, `1250.50`). Sent on the
-  /// card for every variant except budget-locked.
+  /// Name shared by the review and create request when the input is blank.
+  String get resolvedNickname =>
+      nickname.trim().isEmpty ? '${variant.label} Card' : nickname.trim();
+
+  bool get requiresMaxSpendLimit =>
+      variant != CardVariant.standard && variant != CardVariant.budgetLocked;
+
+  /// Per-transaction cap, raw text (`10000`, `1250.50`). Required wherever
+  /// the field is shown (all variants except Standard and Budget-Locked).
   final String maxSpendLimit;
 
   /// Monthly cap for the budget variant, raw text. Sent both on the card
@@ -80,7 +87,7 @@ class CreateCardState {
 
   final bool isSubmitting;
 
-  /// Step-local validation or submit error shown as an inline banner.
+  /// Validation or submit error shown as a toast by the screen.
   final String? error;
 
   CreateCardState copyWith({
@@ -129,8 +136,7 @@ class CreateCardState {
 /// Validation lives here, not in the widgets: every step is validated before
 /// advancing, and `submit` re-validates defensively before touching the API.
 class CreateCardCubit extends Cubit<CreateCardState> {
-  CreateCardCubit(this._repository, this._log)
-    : super(const CreateCardState());
+  CreateCardCubit(this._repository, this._log) : super(const CreateCardState());
 
   final CardsRepository _repository;
   final LoggingService _log;
@@ -217,8 +223,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
     ),
   );
 
-  void clearMerchants() =>
-      emit(_state.copyWith(merchants: const <String>[]));
+  void clearMerchants() => emit(_state.copyWith(merchants: const <String>[]));
 
   void toggleCategory(CardRestrictedCategory category) {
     final Set<CardRestrictedCategory> next = Set<CardRestrictedCategory>.of(
@@ -231,7 +236,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   // --- Step navigation ------------------------------------------------------
 
   /// Validates the current step and advances. Returns whether it moved on; on
-  /// failure the error is surfaced inline for the step to display.
+  /// failure the screen displays the error as a toast.
   bool next() {
     final String? stepError = _validateStep(_state.step);
     if (stepError != null) {
@@ -266,7 +271,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   }
 
   /// Jumps straight to a step (the review screen's edit affordances), clearing
-  /// any stale inline error.
+  /// any stale error.
   void goTo(CreateCardStep step) =>
       emit(_state.copyWith(step: step, clearError: true));
 
@@ -330,14 +335,13 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   // --- Request building ------------------------------------------------------
 
   CreateCardRequest _buildCreateRequest() {
-    final String? money =
-        _state.variant == CardVariant.budgetLocked
-            ? normalizeAmount(_state.monthlyLimit)
-            : normalizeAmount(_state.maxSpendLimit);
+    final String? money = _state.variant == CardVariant.budgetLocked
+        ? normalizeAmount(_state.monthlyLimit)
+        : normalizeAmount(_state.maxSpendLimit);
     final bool isBudget = _state.variant == CardVariant.budgetLocked;
     return CreateCardRequest(
-      nickname: _state.nickname.trim(),
-      maxSpendLimit: isBudget ? null : money,
+      nickname: _state.resolvedNickname,
+      maxSpendLimit: _state.requiresMaxSpendLimit ? money : null,
       monthlyLimit: isBudget ? money : null,
       allowTopUp: isBudget ? _state.allowTopUp : null,
       notifyHalfSpent: isBudget ? _state.notifyHalfSpent : null,
@@ -370,15 +374,16 @@ class CreateCardCubit extends Cubit<CreateCardState> {
     CreateCardStep.review => null,
   };
 
-  /// Nickname + the optional per-transaction cap. Shown on the rules step now
-  /// that step 1 selects the card type only.
+  /// Optional nickname and the required per-transaction cap where applicable.
   String? _validateBasics() {
     final String nickname = _state.nickname.trim();
-    if (nickname.isEmpty) return 'Give your card a nickname.';
     if (nickname.length > 25) return 'Nickname must be 25 characters or fewer.';
-    if (_state.variant != CardVariant.budgetLocked) {
+    if (_state.requiresMaxSpendLimit) {
       final String raw = _state.maxSpendLimit.trim();
-      if (raw.isNotEmpty && normalizeAmount(raw) == null) {
+      if (raw.isEmpty) {
+        return 'Enter a maximum spending limit for the card.';
+      }
+      if (normalizeAmount(raw) == null) {
         return 'Enter a valid maximum spend limit.';
       }
     }
@@ -395,12 +400,12 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       normalizeAmount(_state.monthlyLimit) == null
           ? 'Enter a monthly budget for the card.'
           : null,
-    CardVariant.merchantLocked => _state.merchants.isEmpty
-        ? 'Add at least one allowed merchant.'
-        : null,
-    CardVariant.categoryLocked => _state.categories.isEmpty
-        ? 'Select at least one allowed category.'
-        : null,
+    CardVariant.merchantLocked =>
+      _state.merchants.isEmpty ? 'Add at least one allowed merchant.' : null,
+    CardVariant.categoryLocked =>
+      _state.categories.isEmpty
+          ? 'Select at least one allowed category.'
+          : null,
     CardVariant.standard => null,
   };
 

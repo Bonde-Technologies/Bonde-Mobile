@@ -31,7 +31,9 @@ import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
 import '../config/app_globals.dart';
+import '../di/di.dart';
 import '../models/session_state.dart';
+import '../services/ui_feedback_service.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/bonde_button.dart';
 import '../widgets/bonde_scaffold.dart';
@@ -447,9 +449,8 @@ class _AppShell extends StatelessWidget {
     bottomNavigationBar: BondeBottomNavBar(
       currentIndex: navigationShell.currentIndex,
       onDestinationSelected: navigationShell.goBranch,
-      onActionTap: () => ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Feature hub coming soon'))),
+      onActionTap: () =>
+          getIt<UiFeedbackService>().showSnackBar('Feature hub coming soon'),
     ),
   );
 }

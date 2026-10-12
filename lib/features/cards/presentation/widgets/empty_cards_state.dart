@@ -31,15 +31,10 @@ class EmptyCardsState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Container(
-              width: context.dsR(96),
-              height: context.dsR(96),
-              padding: EdgeInsets.all(context.dsW(22)),
-              
-              child: const CardPngIcon(
-                CardAssets.emptyCard,
-                size: 52,
-              ),
+            const CardPngIcon(
+              CardAssets.emptyCard,
+              size: 96,
+              untinted: true,
             ),
             SizedBox(height: context.dsH(20)),
             Text(

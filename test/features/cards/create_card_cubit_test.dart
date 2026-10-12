@@ -37,27 +37,50 @@ void main() {
     addTearDown(cubit.close);
   });
 
+  void setValidRules() {
+    if (cubit.state.requiresMaxSpendLimit) cubit.setMaxSpendLimit('10000');
+    switch (cubit.state.variant) {
+      case CardVariant.timeLocked:
+        cubit.setStart(DateTime.utc(2026, 10, 1));
+        cubit.setEnd(DateTime.utc(2026, 10, 31));
+      case CardVariant.merchantLocked:
+        cubit.addMerchant('Jumia');
+      case CardVariant.categoryLocked:
+        cubit.toggleCategory(CardRestrictedCategory.groceries);
+      case CardVariant.budgetLocked:
+        cubit.setMonthlyLimit('7000');
+      case CardVariant.standard || CardVariant.selfDestruct:
+        break;
+    }
+  }
+
   /// Advances details → rules → review for a variant whose rules step needs no
   /// configuration, or the default (self-destruct).
   bool toReview({String nickname = 'Weekend'}) {
     cubit.setNickname(nickname);
+    if (cubit.state.requiresMaxSpendLimit &&
+        cubit.state.maxSpendLimit.isEmpty) {
+      cubit.setMaxSpendLimit('10000');
+    }
     if (!cubit.next()) return false;
     if (!cubit.next()) return false;
     return cubit.state.step == CreateCardStep.review;
   }
 
   group('step navigation', () {
-    test('a nickname lets the wizard advance details → rules → review and back',
-        () {
-      expect(cubit.state.step, CreateCardStep.details);
-      expect(toReview(), isTrue);
-      expect(cubit.state.step, CreateCardStep.review);
+    test(
+      'a nickname lets the wizard advance details → rules → review and back',
+      () {
+        expect(cubit.state.step, CreateCardStep.details);
+        expect(toReview(), isTrue);
+        expect(cubit.state.step, CreateCardStep.review);
 
-      cubit.previous();
-      expect(cubit.state.step, CreateCardStep.rules);
-      cubit.previous();
-      expect(cubit.state.step, CreateCardStep.details);
-    });
+        cubit.previous();
+        expect(cubit.state.step, CreateCardStep.rules);
+        cubit.previous();
+        expect(cubit.state.step, CreateCardStep.details);
+      },
+    );
 
     test('standard cards keep the three steps — rules is informational', () {
       cubit.selectVariant(CardVariant.standard);
@@ -65,12 +88,13 @@ void main() {
       expect(cubit.state.step, CreateCardStep.review);
     });
 
-    test('a blank nickname blocks the rules step with an inline error', () {
+    test('a blank nickname uses the selected card type name', () {
       expect(cubit.next(), isTrue);
       expect(cubit.state.step, CreateCardStep.rules);
-      expect(cubit.next(), isFalse);
-      expect(cubit.state.step, CreateCardStep.rules);
-      expect(cubit.state.error, 'Give your card a nickname.');
+      cubit.setMaxSpendLimit('10000');
+      expect(cubit.next(), isTrue);
+      expect(cubit.state.step, CreateCardStep.review);
+      expect(cubit.state.resolvedNickname, 'Self-Destruct Card');
     });
 
     test('previous() does nothing on the first step', () {
@@ -80,8 +104,41 @@ void main() {
   });
 
   group('per-type rule validation', () {
+    for (final variant in [
+      CardVariant.selfDestruct,
+      CardVariant.timeLocked,
+      CardVariant.merchantLocked,
+      CardVariant.categoryLocked,
+    ]) {
+      test(
+        '${variant.label} requires a positive maximum spending limit',
+        () async {
+          cubit.selectVariant(variant);
+          cubit.setNickname('Weekend');
+          expect(cubit.next(), isTrue);
+          expect(cubit.next(), isFalse);
+          expect(
+            cubit.state.error,
+            'Enter a maximum spending limit for the card.',
+          );
+          cubit.goTo(CreateCardStep.review);
+          expect(await cubit.submit(), isFalse);
+          verifyNever(() => repo.createCard(any()));
+          cubit.goTo(CreateCardStep.rules);
+          for (final amount in [' ', '0', '-1', 'invalid']) {
+            cubit.setMaxSpendLimit(amount);
+            expect(cubit.next(), isFalse);
+          }
+          setValidRules();
+          expect(cubit.next(), isTrue);
+          expect(cubit.state.error, isNull);
+        },
+      );
+    }
+
     test('multi-use self-destruct needs at least two uses', () {
       cubit.setNickname('Weekend');
+      cubit.setMaxSpendLimit('10000');
       expect(cubit.next(), isTrue);
 
       cubit.setUsageLimitType(UsageLimitType.multiUse);
@@ -112,6 +169,7 @@ void main() {
 
     test('time-locked needs a start, an end, and end after start', () {
       cubit.selectVariant(CardVariant.timeLocked);
+      cubit.setMaxSpendLimit('10000');
       cubit.setNickname('Weekend');
       expect(cubit.next(), isTrue);
 
@@ -146,6 +204,7 @@ void main() {
     test('merchant-locked needs at least one merchant', () {
       cubit.selectVariant(CardVariant.merchantLocked);
       cubit.setNickname('Stores');
+      cubit.setMaxSpendLimit('10000');
       expect(cubit.next(), isTrue);
 
       cubit.addMerchant('   ');
@@ -160,6 +219,7 @@ void main() {
     test('category-locked needs at least one category', () {
       cubit.selectVariant(CardVariant.categoryLocked);
       cubit.setNickname('Food');
+      cubit.setMaxSpendLimit('10000');
       expect(cubit.next(), isTrue);
 
       expect(cubit.next(), isFalse);
@@ -186,6 +246,39 @@ void main() {
   });
 
   group('submit orchestration', () {
+    for (final variant in CardVariant.values) {
+      test('${variant.label} submits its generated name when blank', () async {
+        cubit.selectVariant(variant);
+        cubit.setNickname('   ');
+        setValidRules();
+        expect(cubit.next(), isTrue);
+        expect(cubit.next(), isTrue);
+        when(
+          () => repo.createCard(any()),
+        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
+        when(
+          () => repo.addLock('new_1', any()),
+        ).thenAnswer((_) async => sampleLock());
+        when(
+          () => repo.addMerchant('new_1', any()),
+        ).thenAnswer((_) async => sampleMerchant());
+        when(
+          () => repo.addCategory('new_1', any()),
+        ).thenAnswer((_) async => sampleCategory());
+
+        expect(await cubit.submit(), isTrue);
+        final request =
+            verify(() => repo.createCard(captureAny())).captured.single
+                as CreateCardRequest;
+        expect(request.nickname, '${variant.label} Card');
+        expect(
+          request.maxSpendLimit,
+          cubit.state.requiresMaxSpendLimit ? '10000.00' : null,
+        );
+        expect(cubit.state.nickname, '   ');
+      });
+    }
+
     test('self-destruct creates the card and attaches the lock', () async {
       expect(toReview(), isTrue);
       when(
@@ -202,13 +295,14 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Weekend',
-            maxSpendLimit: null,
+            maxSpendLimit: '10000.00',
             monthlyLimit: null,
           ),
         ),
       ).called(1);
-      verify(() => repo.addLock('new_1', AddLockRequest.selfDestruct(1)))
-          .called(1);
+      verify(
+        () => repo.addLock('new_1', AddLockRequest.selfDestruct(1)),
+      ).called(1);
       verifyNever(() => repo.addMerchant(any(), any()));
       verifyNever(() => repo.addCategory(any(), any()));
       expect(cubit.state.isSubmitting, isFalse);
@@ -224,9 +318,9 @@ void main() {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.budget),
-      );
+      when(
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.budget));
 
       expect(await cubit.submit(), isTrue);
 
@@ -243,8 +337,9 @@ void main() {
           ),
         ),
       ).called(1);
-      verify(() => repo.addLock('new_1', AddLockRequest.budget('7000.00')))
-          .called(1);
+      verify(
+        () => repo.addLock('new_1', AddLockRequest.budget('7000.00')),
+      ).called(1);
     });
 
     test('budget toggles travel with the create request', () async {
@@ -259,9 +354,9 @@ void main() {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.budget),
-      );
+      when(
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.budget));
 
       expect(await cubit.submit(), isTrue);
 
@@ -305,6 +400,7 @@ void main() {
     test('merchant variant posts the allowlist entries one per call', () async {
       cubit.selectVariant(CardVariant.merchantLocked);
       cubit.setNickname('Stores');
+      cubit.setMaxSpendLimit('10000');
       expect(cubit.next(), isTrue);
       cubit.addMerchant('Jumia');
       cubit.addMerchant('Konga');
@@ -313,12 +409,12 @@ void main() {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.merchant),
-      );
-      when(() => repo.addMerchant('new_1', any())).thenAnswer(
-        (_) async => sampleMerchant(),
-      );
+      when(
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.merchant));
+      when(
+        () => repo.addMerchant('new_1', any()),
+      ).thenAnswer((_) async => sampleMerchant());
 
       expect(await cubit.submit(), isTrue);
 
@@ -340,6 +436,7 @@ void main() {
     test('category variant posts an allowlist entry per selection', () async {
       cubit.selectVariant(CardVariant.categoryLocked);
       cubit.setNickname('Food');
+      cubit.setMaxSpendLimit('10000');
       expect(cubit.next(), isTrue);
       cubit.toggleCategory(CardRestrictedCategory.groceries);
       cubit.toggleCategory(CardRestrictedCategory.dining);
@@ -348,12 +445,12 @@ void main() {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.category),
-      );
-      when(() => repo.addCategory('new_1', any())).thenAnswer(
-        (_) async => sampleCategory(),
-      );
+      when(
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.category));
+      when(
+        () => repo.addCategory('new_1', any()),
+      ).thenAnswer((_) async => sampleCategory());
 
       expect(await cubit.submit(), isTrue);
 
@@ -372,19 +469,22 @@ void main() {
       ).called(1);
     });
 
-    test('standard variants create without any lock or allowlist calls', () async {
-      cubit.selectVariant(CardVariant.standard);
-      expect(toReview(nickname: 'Plain'), isTrue);
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
+    test(
+      'standard variants create without any lock or allowlist calls',
+      () async {
+        cubit.selectVariant(CardVariant.standard);
+        expect(toReview(nickname: 'Plain'), isTrue);
+        when(
+          () => repo.createCard(any()),
+        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
 
-      expect(await cubit.submit(), isTrue);
+        expect(await cubit.submit(), isTrue);
 
-      verifyNever(() => repo.addLock(any(), any()));
-      verifyNever(() => repo.addMerchant(any(), any()));
-      verifyNever(() => repo.addCategory(any(), any()));
-    });
+        verifyNever(() => repo.addLock(any(), any()));
+        verifyNever(() => repo.addMerchant(any(), any()));
+        verifyNever(() => repo.addCategory(any(), any()));
+      },
+    );
 
     test('a failed create returns false and surfaces the failure', () async {
       expect(toReview(), isTrue);
@@ -410,7 +510,7 @@ void main() {
       final ok = await cubit.submit();
 
       expect(ok, isFalse);
-      expect(cubit.state.error, 'Give your card a nickname.');
+      expect(cubit.state.error, 'Enter a maximum spending limit for the card.');
       verifyNever(() => repo.createCard(any()));
     });
 

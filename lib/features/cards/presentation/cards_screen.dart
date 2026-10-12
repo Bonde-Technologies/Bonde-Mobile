@@ -8,7 +8,6 @@ import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_load_more_indicator.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
-import 'package:bonde/core/widgets/bonde_screen_background.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/core/widgets/bonde_text_field.dart';
 import 'package:bonde/core/widgets/error_view.dart';
@@ -100,7 +99,6 @@ class _CardsScreenState extends State<CardsScreen> {
     title: 'Cards',
     centerTitle: true,
     showBack: false,
-    background: const BondeBlurBackground(),
     actions: <Widget>[
       IconButton(
         onPressed: _openCreateCard,
@@ -139,20 +137,13 @@ class _CardsScreenState extends State<CardsScreen> {
       context.dsW(20),
       context.dsH(4),
     ),
-    child: Row(
-      children: <Widget>[
-        Expanded(
-          child: BondeTextField(
-            controller: _searchController,
-            hint: 'Search cards',
-            prefixIconAsset: CardAssets.search,
-            textInputAction: TextInputAction.search,
-            onChanged: _onSearchChanged,
-          ),
-        ),
-        SizedBox(width: context.dsW(10)),
-        _FilterButton(active: !_filter.isDefault, onTap: _openFilter),
-      ],
+    child: BondeTextField(
+      controller: _searchController,
+      hint: 'Search cards',
+      prefixIconAsset: CardAssets.search,
+      suffixIcon: _FilterButton(active: !_filter.isDefault, onTap: _openFilter),
+      textInputAction: TextInputAction.search,
+      onChanged: _onSearchChanged,
     ),
   );
 
@@ -222,28 +213,13 @@ class _FilterButton extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.transparent,
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(context.dsR(14)),
-      child: Container(
-        width: context.dsW(48),
-        height: context.dsW(48),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Brand.surfaceContainer,
-          borderRadius: BorderRadius.circular(context.dsR(14)),
-          border: active
-              ? Border.all(color: Brand.primary.withValues(alpha: 0.6))
-              : null,
-        ),
-        child: CardPngIcon(
-          CardAssets.filter,
-          color: active ? Brand.primary : Brand.onSurfaceVariant,
-          size: 22,
-        ),
-      ),
+  Widget build(BuildContext context) => IconButton(
+    onPressed: onTap,
+    tooltip: 'Filter cards',
+    icon: CardPngIcon(
+      CardAssets.filter,
+      color: active ? Brand.primary : Brand.onSurfaceVariant,
+      size: 22,
     ),
   );
 }

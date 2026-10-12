@@ -14,6 +14,10 @@ abstract final class CardAssets {
   static const destroyCard = 'assets/icons/agent_card/destroy_card.png';
   static const selfDestruct = 'assets/icons/agent_card/self_destruct.png';
   static const standard = 'assets/icons/agent_card/standard.png';
+  static const cardName = 'assets/icons/agent_card/card_name.png';
+  static const cardNotif = 'assets/icons/agent_card/card_notif.png';
+  static const topUp = 'assets/icons/agent_card/top_up.png';
+  static const notification = 'assets/icons/agent_card/notification.png';
   static const maxLimit = 'assets/icons/agent_card/max_limit.png';
   static const usageLimit = 'assets/icons/agent_card/usage_limit.png';
   static const allowedMerchants =
@@ -33,14 +37,18 @@ abstract final class CardAssets {
   };
 
   /// Tile icon for a restricted spending category.
-  static String categoryIcon(CardRestrictedCategory category) => switch (category) {
+  static String categoryIcon(
+    CardRestrictedCategory category,
+  ) => switch (category) {
     CardRestrictedCategory.travelHotel => 'assets/icons/agent_card/travel.png',
-    CardRestrictedCategory.foodRestaurant => 'assets/icons/agent_card/dining.png',
+    CardRestrictedCategory.foodRestaurant =>
+      'assets/icons/agent_card/dining.png',
     CardRestrictedCategory.groceries => 'assets/icons/agent_card/groceries.png',
     CardRestrictedCategory.entertainment =>
       'assets/icons/agent_card/entertainment.png',
     CardRestrictedCategory.shopping => 'assets/icons/agent_card/shopping.png',
-    CardRestrictedCategory.electricity => 'assets/icons/agent_card/electricity.png',
+    CardRestrictedCategory.electricity =>
+      'assets/icons/agent_card/electricity.png',
     CardRestrictedCategory.dining => 'assets/icons/agent_card/dining.png',
     CardRestrictedCategory.travel => 'assets/icons/agent_card/travel.png',
   };
@@ -48,12 +56,11 @@ abstract final class CardAssets {
 
 /// One-line pitch for each selectable card type, shared by the create wizard's
 /// type selector and step-2 rule headers.
-const Map<CardVariant, String> cardVariantDescriptions =
-    <CardVariant, String>{
-      CardVariant.selfDestruct: 'Destroys itself after a set number of uses',
-      CardVariant.merchantLocked: 'Works only with merchants you choose',
-      CardVariant.timeLocked: 'Active only inside a time window',
-      CardVariant.categoryLocked: 'Works only in categories you allow',
-      CardVariant.budgetLocked: 'Hard cap on spending every month',
-      CardVariant.standard: 'No rules — a plain, spend-free card',
-    };
+const Map<CardVariant, String> cardVariantDescriptions = <CardVariant, String>{
+  CardVariant.selfDestruct: 'Automatically deactivates after a set number of uses',
+  CardVariant.merchantLocked: 'Only works with selected merchants',
+  CardVariant.timeLocked: 'Works only during a specific time period',
+  CardVariant.categoryLocked: 'Restricts spending to selected categories',
+  CardVariant.budgetLocked: 'Limits total spending to a set amount',
+  CardVariant.standard: 'A flexible card for everyday spending with no restrictions',
+};

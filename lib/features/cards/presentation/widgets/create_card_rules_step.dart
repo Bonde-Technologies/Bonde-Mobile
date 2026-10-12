@@ -15,7 +15,6 @@ import 'card_png_icon.dart';
 import 'choose_category_sheet.dart';
 import 'choose_merchant_sheet.dart';
 import 'create_card_controls.dart';
-import 'create_card_inline_error.dart';
 import 'limit_amount_field.dart';
 import 'merchant_catalog.dart';
 
@@ -51,10 +50,6 @@ class _CreateCardRulesStepState extends State<CreateCardRulesStep> {
     super.dispose();
   }
 
-  bool get _showsMaxSpend =>
-      widget.state.variant != CardVariant.budgetLocked &&
-      widget.state.variant != CardVariant.standard;
-
   @override
   Widget build(BuildContext context) {
     final CreateCardState state = widget.state;
@@ -68,11 +63,8 @@ class _CreateCardRulesStepState extends State<CreateCardRulesStep> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _NameCard(
-            controller: _nickname,
-            onChanged: widget.cubit.setNickname,
-          ),
-          if (_showsMaxSpend) ...<Widget>[
+          _NameCard(controller: _nickname, onChanged: widget.cubit.setNickname),
+          if (state.requiresMaxSpendLimit) ...<Widget>[
             SizedBox(height: context.dsH(16)),
             _MaxSpendCard(
               controller: _maxSpend,
@@ -102,10 +94,6 @@ class _CreateCardRulesStepState extends State<CreateCardRulesStep> {
             ),
             CardVariant.standard => const SizedBox.shrink(),
           },
-          if (state.error case final String error?) ...<Widget>[
-            SizedBox(height: context.dsH(12)),
-            CreateCardInlineError(error),
-          ],
         ],
       ),
     );
@@ -126,8 +114,7 @@ class _NameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _RuleCard(
-    title: 'Card Name',
-    subtitle: 'Give this card a name you will recognize.',
+    subtitle: 'Card Name (Optional)',
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -161,8 +148,7 @@ class _MaxSpendCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _RuleCard(
-    title: 'Maximum spending Limit',
-    subtitle: 'Cap a single transaction. Leave blank for no per-transaction cap.',
+    subtitle: 'Maximum spending limit',
     child: LimitAmountField(
       controller: controller,
       emphasized: true,
@@ -211,83 +197,109 @@ class _SelfDestructRuleState extends State<_SelfDestructRule> {
     final bool multi = widget.state.usageLimitType == UsageLimitType.multiUse;
     return Padding(
       padding: EdgeInsets.only(top: context.dsH(16)),
-      child: _RuleCard(
-        title: 'Usage Limit',
-        subtitle: 'Choose how many times this card can be used before it '
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            'Usage Limit',
+            style: TextStyle(
+              color: Brand.onSurface,
+              fontSize: context.dsSp(15),
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(height: context.dsH(4)),
+          Text(
+            'Choose how many times this card can be used before it '
             'automatically deactivates.',
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            RadioGroup<UsageLimitType>(
-              groupValue: widget.state.usageLimitType,
-              onChanged: (UsageLimitType? value) {
-                if (value != null) widget.cubit.setUsageLimitType(value);
-              },
-              child: Column(
-                children: <Widget>[
-                  const _UsageOption(
-                    value: UsageLimitType.singleUse,
-                    title: 'Single use',
-                    subtitle: 'The card deactivates after one successful '
-                        'transaction.',
-                  ),
-                  SizedBox(height: context.dsH(12)),
-                  const _UsageOption(
-                    value: UsageLimitType.multiUse,
-                    title: 'Multi use',
-                    subtitle: 'Choose how many transactions the card can make '
-                        'before it self-destructs.',
-                  ),
-                ],
-              ),
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(12),
+              height: 1.3,
             ),
-            SizedBox(height: context.dsH(16)),
-            Text(
-              'Number of uses',
-              style: TextStyle(
-                color: Brand.onSurfaceVariant,
-                fontSize: context.dsSp(13),
-              ),
-            ),
-            SizedBox(height: context.dsH(8)),
-            TextField(
-              controller: _uses,
-              enabled: multi,
-              keyboardType: TextInputType.number,
-              inputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.digitsOnly,
+          ),
+          SizedBox(height: context.dsH(14)),
+          _RuleCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                RadioGroup<UsageLimitType>(
+                  groupValue: widget.state.usageLimitType,
+                  onChanged: (UsageLimitType? value) {
+                    if (value != null) widget.cubit.setUsageLimitType(value);
+                  },
+                  child: Column(
+                    children: <Widget>[
+                      const _UsageOption(
+                        value: UsageLimitType.singleUse,
+                        title: 'Single use',
+                        subtitle:
+                            'The card deactivates after one successful '
+                            'transaction.',
+                      ),
+                      SizedBox(height: context.dsH(12)),
+                      const _UsageOption(
+                        value: UsageLimitType.multiUse,
+                        title: 'Multi use',
+                        subtitle:
+                            'Choose how many transactions the card can make '
+                            'before it self-destructs.',
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: context.dsH(16)),
+                Text(
+                  'Number of uses',
+                  style: TextStyle(
+                    color: Brand.onSurfaceVariant,
+                    fontSize: context.dsSp(13),
+                  ),
+                ),
+                SizedBox(height: context.dsH(8)),
+                TextField(
+                  controller: _uses,
+                  enabled: multi,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
+                  style: TextStyle(
+                    color: Brand.onSurface,
+                    fontSize: context.dsSp(15),
+                  ),
+                  onChanged: (String value) {
+                    final int? parsed = int.tryParse(value);
+                    if (parsed != null) widget.cubit.setUsageLimit(parsed);
+                  },
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Brand.surfaceContainerHigh,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: context.dsW(16),
+                      vertical: context.dsH(14),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(context.dsR(12)),
+                      borderSide: const BorderSide(color: Brand.outline),
+                    ),
+                    disabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(context.dsR(12)),
+                      borderSide: const BorderSide(color: Brand.outline),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(context.dsR(12)),
+                      borderSide: const BorderSide(
+                        color: Brand.primary,
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
+                ),
               ],
-              style: TextStyle(
-                color: Brand.onSurface,
-                fontSize: context.dsSp(15),
-              ),
-              onChanged: (String value) {
-                final int? parsed = int.tryParse(value);
-                if (parsed != null) widget.cubit.setUsageLimit(parsed);
-              },
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: Brand.surfaceContainerHigh,
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: context.dsW(16),
-                  vertical: context.dsH(14),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(context.dsR(12)),
-                  borderSide: const BorderSide(color: Brand.outline),
-                ),
-                disabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(context.dsR(12)),
-                  borderSide: const BorderSide(color: Brand.outline),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(context.dsR(12)),
-                  borderSide: const BorderSide(color: Brand.primary, width: 1.5),
-                ),
-              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -415,7 +427,13 @@ class _DateTimeTile extends StatelessWidget {
     if (time == null) return;
     final TimeOfDay timeOfDay = time.toTimeOfDay();
     onPick(
-      DateTime(date.year, date.month, date.day, timeOfDay.hour, timeOfDay.minute),
+      DateTime(
+        date.year,
+        date.month,
+        date.day,
+        timeOfDay.hour,
+        timeOfDay.minute,
+      ),
     );
   }
 
@@ -531,7 +549,7 @@ class _BudgetRuleState extends State<_BudgetRule> {
               ),
               child: Center(
                 child: CardPngIcon(
-                  CardAssets.maxLimit,
+                  CardAssets.topUp,
                   color: Brand.onSurface,
                   size: context.dsW(20),
                 ),
@@ -637,7 +655,8 @@ class _MerchantRule extends StatelessWidget {
     padding: EdgeInsets.only(top: context.dsH(16)),
     child: _RuleCard(
       title: 'Allowed Merchant',
-      subtitle: 'Select the merchants that can use this card. Transactions at '
+      subtitle:
+          'Select the merchants that can use this card. Transactions at '
           'other merchants will be declined.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -660,12 +679,14 @@ class _MerchantRule extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              Text(
-                'Selected merchants (${state.merchants.length})',
-                style: TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(12),
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  'Selected merchants (${state.merchants.length})',
+                  style: TextStyle(
+                    color: Brand.onSurfaceVariant,
+                    fontSize: context.dsSp(12),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               if (state.merchants.isNotEmpty)
@@ -851,28 +872,27 @@ class _RuleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding:
-        padding ??
-        EdgeInsets.all(context.dsW(16)),
+    padding: padding ?? EdgeInsets.all(context.dsW(16)),
     decoration: BoxDecoration(
       color: Brand.surfaceContainer,
       borderRadius: BorderRadius.circular(context.dsR(16)),
     ),
-    child: title == null
+    child: title == null && subtitle == null
         ? child
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(
-                title!,
-                style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(15),
-                  fontWeight: FontWeight.w700,
+              if (title != null)
+                Text(
+                  title!,
+                  style: TextStyle(
+                    color: Brand.onSurface,
+                    fontSize: context.dsSp(15),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
               if (subtitle != null) ...<Widget>[
-                SizedBox(height: context.dsH(4)),
+                if (title != null) SizedBox(height: context.dsH(4)),
                 Text(
                   subtitle!,
                   style: TextStyle(

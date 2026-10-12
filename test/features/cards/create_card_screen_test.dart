@@ -1,8 +1,10 @@
 import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
+import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
@@ -23,10 +25,31 @@ class _MockRepo extends Mock implements CardsRepository {}
 
 class _MockLog extends Mock implements LoggingService {}
 
+class _RecordingFeedback extends UiFeedbackService {
+  final List<(String, FeedbackType)> toasts = [];
+
+  @override
+  void showSnackBar(
+    String message, {
+    FeedbackType type = FeedbackType.info,
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) {
+    toasts.add((message, type));
+    super.showSnackBar(
+      message,
+      type: type,
+      actionLabel: actionLabel,
+      onAction: onAction,
+    );
+  }
+}
+
 void main() {
   late _MockRepo repo;
   late _MockLog log;
   late CreateCardCubit cubit;
+  late _RecordingFeedback feedback;
 
   setUpAll(() {
     registerFallbackValue(const CreateCardRequest());
@@ -42,7 +65,8 @@ void main() {
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     cubit = CreateCardCubit(repo, log);
-    getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
+    feedback = _RecordingFeedback();
+    getIt.registerSingleton<UiFeedbackService>(feedback);
     addTearDown(() async {
       await cubit.close();
       await getIt.reset();
@@ -74,100 +98,197 @@ void main() {
   Future<void> tapContinue(WidgetTester tester) =>
       tap(tester, find.text('Continue'));
 
-  Finder cta() => find.widgetWithText(BondeButton, 'Create card');
+  Finder cta() => find.widgetWithText(BondeButton, 'Create Card');
 
-  group('details step', () {
-    testWidgets('renders all six types and the continue CTA', (
+  for (final variant in CardVariant.values) {
+    testWidgets('${variant.label} review shows its generated name and limits', (
       tester,
     ) async {
+      cubit.selectVariant(variant);
+      cubit.setMaxSpendLimit('10000');
+      cubit.setMonthlyLimit('7000');
+      cubit.goTo(CreateCardStep.review);
+      await pumpScreen(tester);
+
+      expect(find.text('${variant.label} Card'), findsOneWidget);
+      expect(
+        find.text('Maximum spending limit'),
+        cubit.state.requiresMaxSpendLimit ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text('₦10,000.00'),
+        cubit.state.requiresMaxSpendLimit ? findsOneWidget : findsNothing,
+      );
+      if (variant == CardVariant.budgetLocked) {
+        expect(find.text('₦7,000.00'), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('validation errors use the shared toast service and can repeat', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    await tapContinue(tester);
+    await tapContinue(tester);
+
+    expect(feedback.toasts, [
+      ('Enter a maximum spending limit for the card.', FeedbackType.error),
+    ]);
+    expect(
+      find.text('Enter a maximum spending limit for the card.'),
+      findsOneWidget,
+    );
+    expect(cubit.state.step, CreateCardStep.rules);
+
+    await tapContinue(tester);
+    expect(feedback.toasts, hasLength(2));
+    cubit.setNickname('Trip');
+    await tester.pumpAndSettle();
+    expect(feedback.toasts, hasLength(2));
+    cubit.setMaxSpendLimit('10000');
+    await tapContinue(tester);
+    expect(cubit.state.step, CreateCardStep.review);
+    expect(feedback.toasts, hasLength(2));
+  });
+
+  testWidgets('submit failures use the shared error toast', (tester) async {
+    when(() => repo.createCard(any())).thenThrow(
+      const ApiFailure(kind: FailureKind.server, message: 'Please try again.'),
+    );
+    cubit.selectVariant(CardVariant.standard);
+    cubit.setNickname('Everyday');
+    cubit.next();
+    cubit.next();
+    await pumpScreen(tester);
+    await tap(tester, cta());
+
+    expect(feedback.toasts, [('Please try again.', FeedbackType.error)]);
+    expect(find.text('Please try again.'), findsOneWidget);
+    expect(cubit.state.step, CreateCardStep.review);
+  });
+
+  group('details step', () {
+    testWidgets('renders all six types and the continue CTA', (tester) async {
       await pumpScreen(tester);
 
       for (final CardVariant variant in CardVariant.values) {
         expect(find.text(variant.label), findsOneWidget);
       }
+      expect(CardVariant.values.map((variant) => variant.label), <String>[
+        'Standard',
+        'Self-Destruct',
+        'Merchant-Locked',
+        'Time-Locked',
+        'Category-Locked',
+        'Budget-Locked',
+      ]);
       expect(find.text('Continue'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('continue advances to the rules step', (
-      tester,
-    ) async {
+    testWidgets('continue advances to the rules step', (tester) async {
       await pumpScreen(tester);
 
       await tapContinue(tester);
 
-      expect(find.text('Card Name'), findsOneWidget);
+      expect(find.byType(TextField), findsWidgets);
       verifyNever(() => repo.createCard(any()));
     });
   });
 
   group('self-destruct flow', () {
-    testWidgets('rules step counts uses, review summarises, submit wires the lock', (
+    testWidgets(
+      'rules step counts uses, review summarises, submit wires the lock',
+      (tester) async {
+        when(
+          () => repo.createCard(any()),
+        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
+        when(() => repo.addLock('new_1', any())).thenAnswer(
+          (_) async => sampleLock(lockType: CardLockType.selfDestruct),
+        );
+        await pumpScreen(tester);
+
+        await tapContinue(tester);
+
+        // Rules (self-destruct layout).
+        expect(find.byType(TextField), findsWidgets);
+        // Find the nickname field (first TextField in rules step is nickname)
+        final nameField = find.byType(TextField).first;
+        await tester.enterText(nameField, 'Trip card');
+        await tester.enterText(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is TextField &&
+                widget.decoration?.hintText == 'e.g. 15000',
+          ),
+          '10000',
+        );
+        await tester.pumpAndSettle();
+
+        // Rules (self-destruct layout).
+        expect(find.text('Usage Limit'), findsOneWidget);
+        // Multi-use default; set multi and 2 uses via radio/text if needed
+        // Our implementation has radios and a number field; set via selecting multi-use or entering 2
+        // Default is single-use (usage 1). To get 2 uses, set multi-use and enter 2
+        await tap(
+          tester,
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is Radio<UsageLimitType> &&
+                widget.value == UsageLimitType.multiUse,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final usesField = find.byWidgetPredicate(
+          (w) => w is TextField && w.keyboardType == TextInputType.number,
+        );
+        await tester.enterText(usesField, '2');
+        await tester.pumpAndSettle();
+
+        // Review.
+        await tapContinue(tester);
+        expect(find.textContaining('Review Details'), findsOneWidget);
+        expect(find.text('Trip card'), findsOneWidget);
+        // Review should summarize usage
+        expect(find.text('2'), findsOneWidget);
+        expect(find.text('2 uses'), findsNothing);
+        expect(find.text('₦10,000.00'), findsOneWidget);
+        expect(
+          tester.getTopLeft(find.text('Maximum spending limit')).dy,
+          lessThan(tester.getTopLeft(find.text('Usage Limit')).dy),
+        );
+
+        // Submit.
+        await tap(tester, cta());
+        verify(
+          () => repo.createCard(
+            const CreateCardRequest(
+              nickname: 'Trip card',
+              maxSpendLimit: '10000.00',
+              monthlyLimit: null,
+            ),
+          ),
+        ).called(1);
+        verify(
+          () => repo.addLock('new_1', AddLockRequest.selfDestruct(2)),
+        ).called(1);
+        expect(find.text('Card created.'), findsOneWidget);
+      },
+    );
+  });
+
+  group('budget flow', () {
+    testWidgets('sends monthlyLimit on the card and in the lock', (
       tester,
     ) async {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.selfDestruct),
-      );
-      await pumpScreen(tester);
-
-      await tapContinue(tester);
-
-      // Rules (self-destruct layout).
-      expect(find.text('Card Name'), findsOneWidget);
-      // Find the nickname field (first TextField in rules step is nickname)
-      final nameField = find.byType(TextField).first;
-      await tester.enterText(nameField, 'Trip card');
-      await tester.pumpAndSettle();
-      await tapContinue(tester);
-
-      // Rules (self-destruct layout).
-      expect(find.text('Usage Limit'), findsOneWidget);
-      // Multi-use default; set multi and 2 uses via radio/text if needed
-      // Our implementation has radios and a number field; set via selecting multi-use or entering 2
-      // Default is single-use (usage 1). To get 2 uses, set multi-use and enter 2
-      await tester.tap(find.text('Multi use'));
-      await tester.pumpAndSettle();
-      final usesField = find.byWidgetPredicate(
-        (w) => w is TextField && w.keyboardType == TextInputType.number,
-      );
-      await tester.enterText(usesField, '2');
-      await tester.pumpAndSettle();
-
-      // Review.
-      await tapContinue(tester);
-      expect(find.textContaining('Review Details'), findsOneWidget);
-      expect(find.text('Trip card'), findsOneWidget);
-      // Review should summarize usage
-      expect(find.text('2 uses'), findsOneWidget);
-
-      // Submit.
-      await tap(tester, cta());
-      verify(
-        () => repo.createCard(
-          const CreateCardRequest(
-            nickname: 'Trip card',
-            maxSpendLimit: null,
-            monthlyLimit: null,
-          ),
-        ),
-      ).called(1);
-      verify(() => repo.addLock('new_1', AddLockRequest.selfDestruct(2)))
-          .called(1);
-      expect(find.text('Card created.'), findsOneWidget);
-    });
-  });
-
-  group('budget flow', () {
-    testWidgets('sends monthlyLimit on the card and in the lock', (tester) async {
       when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.budget),
-      );
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.budget));
       await pumpScreen(tester);
 
       await tap(tester, find.text('Budget-Locked'));
@@ -178,7 +299,6 @@ void main() {
       final nameField = find.byType(TextField).first;
       await tester.enterText(nameField, 'Rent');
       await tester.pumpAndSettle();
-      await tapContinue(tester);
 
       final monthlyField = find.byWidgetPredicate(
         (w) => w is TextField && w.decoration?.hintText == 'e.g. 7000',
@@ -196,11 +316,16 @@ void main() {
             nickname: 'Rent',
             maxSpendLimit: null,
             monthlyLimit: '7000.00',
+            allowTopUp: true,
+            notifyHalfSpent: true,
+            notifyLowBalance: true,
+            notifyBudgetReached: true,
           ),
         ),
       ).called(1);
-      verify(() => repo.addLock('new_1', AddLockRequest.budget('7000.00')))
-          .called(1);
+      verify(
+        () => repo.addLock('new_1', AddLockRequest.budget('7000.00')),
+      ).called(1);
     });
   });
 
@@ -211,12 +336,12 @@ void main() {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.merchant),
-      );
-      when(() => repo.addMerchant('new_1', any())).thenAnswer(
-        (_) async => sampleMerchant(merchantName: 'Jumia'),
-      );
+      when(
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.merchant));
+      when(
+        () => repo.addMerchant('new_1', any()),
+      ).thenAnswer((_) async => sampleMerchant(merchantName: 'Jumia'));
       await pumpScreen(tester);
 
       await tap(tester, find.text('Merchant-Locked'));
@@ -224,17 +349,35 @@ void main() {
 
       final nameField = find.byType(TextField).first;
       await tester.enterText(nameField, 'Stores');
+      await tester.enterText(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is TextField &&
+              widget.decoration?.hintText == 'e.g. 15000',
+        ),
+        '10000',
+      );
       await tester.pumpAndSettle();
-      await tapContinue(tester);
 
       // Open merchant sheet via search row
       await tap(tester, find.text('Search merchants'));
       await tester.pumpAndSettle();
       // Add Jumia from catalog or custom
-      await tester.enterText(find.byType(TextField).first, 'Jumia');
+      await tester.enterText(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is TextField &&
+              widget.decoration?.hintText == 'Search merchants',
+        ),
+        'Jumia',
+      );
       await tester.pumpAndSettle();
       // Tap add custom or the entry
-      await tester.tap(find.textContaining('Jumia').first);
+      await tester.tap(
+        find.byWidgetPredicate(
+          (widget) => widget is Text && widget.data == 'Jumia',
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
@@ -261,12 +404,12 @@ void main() {
       when(
         () => repo.createCard(any()),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.category),
-      );
-      when(() => repo.addCategory('new_1', any())).thenAnswer(
-        (_) async => sampleCategory(),
-      );
+      when(
+        () => repo.addLock('new_1', any()),
+      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.category));
+      when(
+        () => repo.addCategory('new_1', any()),
+      ).thenAnswer((_) async => sampleCategory());
       await pumpScreen(tester);
 
       await tap(tester, find.text('Category-Locked'));
@@ -274,8 +417,15 @@ void main() {
 
       final nameField = find.byType(TextField).first;
       await tester.enterText(nameField, 'Food');
+      await tester.enterText(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is TextField &&
+              widget.decoration?.hintText == 'e.g. 15000',
+        ),
+        '10000',
+      );
       await tester.pumpAndSettle();
-      await tapContinue(tester);
 
       await tap(tester, find.text('Groceries'));
       await tap(tester, find.text('Dining'));
@@ -315,8 +465,6 @@ void main() {
       final nameField = find.byType(TextField).first;
       await tester.enterText(nameField, 'Plain');
       await tester.pumpAndSettle();
-      await tapContinue(tester);
-
       await tapContinue(tester);
 
       expect(find.textContaining('Card Type'), findsOneWidget);
