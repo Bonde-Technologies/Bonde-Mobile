@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/bonde_transaction_tile.dart';
 import '../../data/card_models.dart';
+import '../card_assets.dart';
 
 /// A [BondeTransactionTile] pre-configured from a [CardTransaction]: title,
 /// relative timestamp, currency-formatted amount and the settled/pending/
@@ -19,6 +20,9 @@ class TransactionItemTile extends StatelessWidget {
     amount: transaction.amountDisplay,
     isPositive: transaction.isPositive,
     status: _statusFor(transaction),
+    leadingAsset: transaction.type == CardTransactionType.payment
+        ? CardAssets.transaction
+        : null,
     leadingIcon: switch (transaction.type) {
       CardTransactionType.deposit => Icons.south_west_rounded,
       CardTransactionType.withdrawal => Icons.north_east_rounded,

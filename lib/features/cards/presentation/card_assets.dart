@@ -10,10 +10,14 @@ abstract final class CardAssets {
   static const pauseCard = 'assets/icons/agent_card/pause_card.png';
   static const pause = 'assets/icons/agent_card/pause.png';
   static const limitChanged = 'assets/icons/agent_card/limit_changed.png';
+  static const cardPaused = 'assets/icons/agent_card/card_paused.png';
+  static const cardResumed = 'assets/icons/agent_card/card_resumed.png';
+  static const cardCreated = 'assets/icons/agent_card/card_created.png';
 
   /// Colored illustration (not a monochrome glyph) — rendered without tint by
   /// the destroy action tile.
   static const destroyCard = 'assets/icons/agent_card/destroy_card.png';
+  static const destroy = 'assets/icons/agent_card/destroy.png';
   static const selfDestruct = 'assets/icons/agent_card/self_destruct.png';
   static const standard = 'assets/icons/agent_card/standard.png';
   static const cardName = 'assets/icons/agent_card/card_name.png';

@@ -63,6 +63,27 @@ void main() {
     expect(page.hasNextPage, isFalse);
   });
 
+  test('updateRules patches the existing card-scoped rules endpoint', () async {
+    final changes = {
+      'nickname': 'Updated',
+      'maxSpendLimit': '100.00',
+      'lock': {
+        'id': 'lock_1',
+        'config': {'usageLimit': 5},
+      },
+    };
+    when(
+      () =>
+          api.patch<Map<String, dynamic>>('/cards/card_1/rules', data: changes),
+    ).thenAnswer((_) async => _json<Map<String, dynamic>>(cardJson()));
+    final card = await repo.updateRules('card_1', changes);
+    expect(card.id, 'card_1');
+    verify(
+      () =>
+          api.patch<Map<String, dynamic>>('/cards/card_1/rules', data: changes),
+    ).called(1);
+  });
+
   test('list trims q and omits it when blank', () async {
     when(
       () => api.get<Map<String, dynamic>>(

@@ -54,6 +54,14 @@ class CardsRepository {
     return CardDto.fromJson(response.data!);
   }
 
+  Future<CardDto> updateRules(String id, Map<String, dynamic> changes) async {
+    final response = await _api.patch<Map<String, dynamic>>(
+      Endpoints.cardRules(id),
+      data: changes,
+    );
+    return CardDto.fromJson(response.data!);
+  }
+
   Future<CardCredentials> credentials(String id) async {
     final response = await _api.get<Map<String, dynamic>>(
       Endpoints.cardCredentials(id),

@@ -41,7 +41,7 @@ class CardActionButtonsBar extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: _ActionButton(
-            iconAsset: CardAssets.pause,
+            iconAsset: paused ? CardAssets.cardResumed : CardAssets.pause,
             label: paused ? 'Resume' : 'Pause',
             onTap: destroyed || busy ? null : () => onPause?.call(!paused),
             loading: busy,

@@ -136,12 +136,18 @@ class CreateCardState {
 /// Validation lives here, not in the widgets: every step is validated before
 /// advancing, and `submit` re-validates defensively before touching the API.
 class CreateCardCubit extends Cubit<CreateCardState> {
-  CreateCardCubit(this._repository, this._log) : super(const CreateCardState());
+  CreateCardCubit(this._repository, this._log, {CreateCardState? initialState})
+    : super(initialState ?? const CreateCardState());
 
   final CardsRepository _repository;
   final LoggingService _log;
 
   CreateCardState get _state => state;
+
+  /// Shared by creation and editing so both forms validate and encode alike.
+  String? get formError => _validateBasics() ?? _validateRules();
+  CreateCardRequest get cardRequest => _buildCreateRequest();
+  AddLockRequest get lockRequest => _buildLockRequest();
 
   // --- Form field mutations -----------------------------------------------
 

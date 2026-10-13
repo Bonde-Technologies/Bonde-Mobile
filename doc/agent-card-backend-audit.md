@@ -21,13 +21,13 @@ Reviewed 12 October 2026 against the mobile app and backend source in this works
 
 ## Remaining gaps
 
-1. **Edit Rules opens creation.** `CardDetailsScreen` pushes the create-card route without the existing card ID or rules. No mobile update flow calls the existing card, lock, merchant, or category update/delete endpoints. Submitting that screen creates a new card.
+1. **Resolved: editing updates the existing card.** Edit Rules now reuses the step 2 controls, preloads the card's current configuration, and saves through `PATCH /cards/:id/rules`. The backend transaction updates the selected lock, limits, preferences, and allowlists together, preserving unrelated locks and usage counters. Details refresh after saving, and the list refreshes on return.
 2. **Creation does not issue a spendable provider card.** The wizard calls `POST /cards`, which generates and stores a local card number. Provider issuance lives at `POST /cards/issued` and requires funding and billing details that the wizard does not collect. Mobile funding, withdrawal, and provider transaction-sync operations are also absent from these screens.
 3. **Rules are persisted, without an enforcement path.** The reviewed backend stores locks and allowlists, but payment/provider processing does not evaluate usage limits, merchant/category restrictions, time windows, or spending caps. Automatic self-destruction and budget-threshold alerts are not implemented. The issued-card funding path does not consult `allowTopUp`.
 4. **Creation is a sequence of independent writes.** A lock/allowlist failure leaves an already-created card behind. Retrying the wizard creates another card rather than resuming or rolling back the partial creation.
 5. **Home does not refresh after creation.** The cards list refreshes after the create wizard returns. The home quick action pushes the wizard without refreshing the home cubit on return.
 
-Backend request wiring therefore exists for creation and reading of every type, but the complete promised card behavior is not implemented. Provider issuance, editing, enforcement, and partial-write recovery need separate implementation work.
+Backend request wiring exists for creation, reading, and editing of every type, but the complete promised card behavior is not implemented. Provider issuance, enforcement, and partial-write recovery during creation still need separate implementation work.
 
 ## Validation
 

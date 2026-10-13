@@ -18,9 +18,11 @@ import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
+import '../../features/cards/presentation/card_activity_screen.dart';
 import '../../features/cards/presentation/card_details_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
 import '../../features/cards/presentation/create_card_screen.dart';
+import '../../features/cards/presentation/edit_card_rules_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/kyc/presentation/kyc_verification_screen.dart';
@@ -320,6 +322,21 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.chatDetail,
     builder: (_, _) => const _ChatDetailScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.cardTransactions,
+    builder: (_, state) =>
+        CardActivityScreen.transactions(cardId: state.pathParameters['id']!),
+  ),
+  GoRoute(
+    path: AppRoutes.cardHistory,
+    builder: (_, state) =>
+        CardActivityScreen.history(cardId: state.pathParameters['id']!),
+  ),
+  GoRoute(
+    path: AppRoutes.editCardRules,
+    builder: (_, state) =>
+        EditCardRulesScreen(cardId: state.pathParameters['id']!),
   ),
   GoRoute(
     path: AppRoutes.cardDetail,

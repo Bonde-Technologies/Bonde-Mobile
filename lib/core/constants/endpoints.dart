@@ -42,6 +42,7 @@ abstract final class Endpoints {
   static String cardPause(String id) => '$_base/cards/$id/pause';
   static String cardResume(String id) => '$_base/cards/$id/resume';
   static String cardLimit(String id) => '$_base/cards/$id/limit';
+  static String cardRules(String id) => '$_base/cards/$id/rules';
   static String cardTransactions(String id) => '$_base/cards/$id/transactions';
   static String cardHistory(String id) => '$_base/cards/$id/history';
   static String cardMerchants(String id) => '$_base/cards/$id/merchants';

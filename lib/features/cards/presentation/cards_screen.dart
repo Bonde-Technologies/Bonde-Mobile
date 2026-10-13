@@ -94,6 +94,11 @@ class _CardsScreenState extends State<CardsScreen> {
     await _cubit.refresh();
   }
 
+  Future<void> _openCard(String id) async {
+    await context.push(AppRoutes.cardDetail.withArg(id));
+    if (mounted) await _cubit.refresh();
+  }
+
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Cards',
@@ -181,8 +186,7 @@ class _CardsScreenState extends State<CardsScreen> {
                     card: card,
                     variant: state.variantOf(card),
                     credentialsLoader: _cubit.credentials,
-                    onTap: () =>
-                        context.push(AppRoutes.cardDetail.withArg(card.id)),
+                    onTap: () => _openCard(card.id),
                   ),
                   SizedBox(height: context.dsH(12)),
                 ],

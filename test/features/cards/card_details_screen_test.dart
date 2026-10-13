@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
@@ -12,10 +13,15 @@ import 'package:bonde/features/cards/cards_detail_cubit.dart';
 import 'package:bonde/features/cards/data/card_credentials.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
+import 'package:bonde/features/cards/presentation/card_activity_screen.dart';
 import 'package:bonde/features/cards/presentation/card_details_screen.dart';
+import 'package:bonde/features/cards/presentation/edit_card_rules_screen.dart';
+import 'package:bonde/features/cards/presentation/widgets/card_action_confirmation_sheet.dart';
+import 'package:bonde/features/cards/presentation/widgets/limit_amount_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
@@ -80,11 +86,38 @@ void main() {
   Future<void> pumpScreen(WidgetTester tester) async {
     setDesignSize(tester);
     mockImageAssets(tester);
+    final router = GoRouter(
+      initialLocation: AppRoutes.cardDetail.withArg('card_1'),
+      routes: [
+        GoRoute(
+          path: AppRoutes.cardDetail,
+          builder: (_, _) => CardDetailsScreen(cardId: 'card_1', cubit: cubit),
+        ),
+        GoRoute(
+          path: AppRoutes.cardTransactions,
+          builder: (_, _) => CardActivityScreen.transactions(
+            cardId: 'card_1',
+            repository: repo,
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.editCardRules,
+          builder: (_, _) =>
+              EditCardRulesScreen(cardId: 'card_1', repository: repo, log: log),
+        ),
+        GoRoute(
+          path: AppRoutes.cardHistory,
+          builder: (_, _) =>
+              CardActivityScreen.history(cardId: 'card_1', repository: repo),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
     await tester.pumpWidget(
-      MaterialApp(
+      MaterialApp.router(
+        routerConfig: router,
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        home: CardDetailsScreen(cardId: 'card_1', cubit: cubit),
       ),
     );
     await tester.pump();
@@ -182,6 +215,11 @@ void main() {
 
     await pumpScreen(tester);
     await tester.tap(find.text('Pause'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CardActionConfirmationSheet), findsOneWidget);
+    verifyNever(() => repo.pause(any()));
+    await tester.tap(find.widgetWithText(FilledButton, 'Pause'));
     await tester.pumpAndSettle();
 
     verify(() => repo.pause('card_1')).called(1);
@@ -293,7 +331,7 @@ void main() {
     await tester.ensureVisible(find.text('View all'));
     await tester.tap(find.text('View all'));
     await tester.pumpAndSettle();
-    expect(find.text('Card transactions'), findsOneWidget);
+    expect(find.text('Card Transactions'), findsOneWidget);
     expect(find.text('Payment 5'), findsOneWidget);
   });
 
@@ -304,8 +342,80 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('View History Log'));
     await tester.pumpAndSettle();
-    expect(find.text('History log'), findsOneWidget);
-    expect(find.text('pause'), findsOneWidget);
+    expect(find.text('Card History Log'), findsOneWidget);
+    expect(find.text('Card Paused'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Edit Rules saves the existing card and refreshes details on return',
+    (tester) async {
+      stubLoaded(
+        card: sampleCard(maxSpendLimit: '50.00'),
+        locks: [
+          sampleLock(config: {'usageLimit': 1}),
+        ],
+      );
+      when(() => repo.updateRules('card_1', any())).thenAnswer((_) async {
+        final updated = sampleCard(maxSpendLimit: '100.00');
+        stubLoaded(
+          card: updated,
+          locks: [
+            sampleLock(config: {'usageLimit': 1}),
+          ],
+        );
+        return updated;
+      });
+      await pumpScreen(tester);
+      await tester.tap(find.text('Edit Rules'));
+      await tester.pumpAndSettle();
+      expect(find.text('Edit Rules'), findsOneWidget);
+      expect(find.textContaining('STEP '), findsNothing);
+      expect(find.text('Save'), findsOneWidget);
+      await tester.enterText(
+        find
+            .descendant(
+              of: find.byType(LimitAmountField),
+              matching: find.byType(TextField),
+            )
+            .first,
+        '100',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      final changes =
+          verify(() => repo.updateRules('card_1', captureAny())).captured.single
+              as Map;
+      expect(changes['maxSpendLimit'], '100.00');
+      expect(changes['lock'], {
+        'id': 'lock_1',
+        'config': {'usageLimit': 1},
+      });
+      expect(find.text('Card Details'), findsOneWidget);
+      expect((cubit.state as CardDetailLoaded).card.maxSpendLimit, '100.00');
+      expect(find.text('₦2,500.00 / ₦100.00'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('hamburger activity pages switch and return to card details', (
+    tester,
+  ) async {
+    stubLoaded(history: [sampleHistory(event: 'create')]);
+    await pumpScreen(tester);
+    await tester.tap(find.byTooltip('Card options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View Transactions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Card Transactions'), findsOneWidget);
+    await tester.tap(find.byTooltip('Card activity options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View History Log'));
+    await tester.pumpAndSettle();
+    expect(find.text('Card Created'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Card Details'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a failed pause keeps Pause and surfaces the snackbar', (
@@ -318,6 +428,9 @@ void main() {
 
     await pumpScreen(tester);
     await tester.tap(find.text('Pause'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Pause'));
     await tester.pumpAndSettle();
 
     // The listener surfaces the server failure message.
@@ -362,6 +475,38 @@ void main() {
 
     expect(find.text('Destroy card?'), findsNothing);
     verifyNever(() => repo.cancel(any()));
+  });
+
+  for (final action in ['Pause', 'Destroy']) {
+    testWidgets('cancelling $action leaves the card unchanged', (tester) async {
+      stubLoaded(externalReferenceId: 'flw-1');
+      await pumpScreen(tester);
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+      expect(find.byType(CardActionConfirmationSheet), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CardActionConfirmationSheet), findsNothing);
+      expect(find.text('Active'), findsOneWidget);
+      verifyNever(() => repo.pause(any()));
+      verifyNever(() => repo.cancel(any()));
+    });
+  }
+
+  testWidgets('resuming a paused card calls the existing backend action', (
+    tester,
+  ) async {
+    stubLoaded(
+      card: sampleCard(id: 'card_1', status: CardStatus.paused),
+    );
+    when(
+      () => repo.resume('card_1'),
+    ).thenAnswer((_) async => sampleCard(id: 'card_1'));
+    await pumpScreen(tester);
+    await tester.tap(find.text('Resume'));
+    await tester.pumpAndSettle();
+    verify(() => repo.resume('card_1')).called(1);
+    expect(find.text('Active'), findsOneWidget);
   });
 
   testWidgets('shows a skeleton while the detail loads', (tester) async {

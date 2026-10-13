@@ -3,7 +3,6 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
-import 'package:bonde/core/utils/date_helpers.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
@@ -20,10 +19,10 @@ import '../data/cards_repository.dart';
 import 'card_assets.dart';
 import 'widgets/agent_card_widget.dart';
 import 'widgets/card_action_buttons_bar.dart';
+import 'widgets/card_action_confirmation_sheet.dart';
 import 'widgets/card_png_icon.dart';
 import 'widgets/card_variant_details.dart';
 import 'widgets/cards_skeletons.dart';
-import 'widgets/create_card_controls.dart';
 import 'widgets/transaction_item_tile.dart';
 
 /// Card details: the card face, its lifecycle actions (pause/resume/destroy),
@@ -56,6 +55,14 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
   }
 
   Future<void> _togglePause(bool paused) async {
+    if (_busy) return;
+    if (paused) {
+      final confirmed = await showCardActionConfirmation(
+        context,
+        CardConfirmationAction.pause,
+      );
+      if (confirmed != true || !mounted || _busy) return;
+    }
     setState(() => _busy = true);
     final ok = await _cubit.setPaused(paused: paused);
     if (!mounted) return;
@@ -69,26 +76,10 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
   }
 
   Future<void> _confirmDestroy() async {
-    final bool? confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Destroy card?'),
-        content: const Text(
-          'This permanently destroys this card. It can no longer be used and '
-          'the action cannot be undone.',
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Brand.error),
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Destroy'),
-          ),
-        ],
-      ),
+    if (_busy) return;
+    final bool? confirmed = await showCardActionConfirmation(
+      context,
+      CardConfirmationAction.destroy,
     );
     if (confirmed != true || !mounted) return;
 
@@ -104,75 +95,17 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     setState(() => _busy = false);
   }
 
-  void _showTransactions(CardDetailLoaded state) => _showDetailsSheet(
-    'Card transactions',
-    state.transactions.isEmpty
-        ? const <Widget>[_NoTransactions()]
-        : <Widget>[
-            for (final transaction in state.transactions)
-              TransactionItemTile(
-                transaction: transaction,
-                onTap: () {
-                  Navigator.of(context).pop();
-                  context.push(
-                    AppRoutes.transactionDetail.withArg(transaction.id),
-                  );
-                },
-              ),
-          ],
-  );
+  void _showTransactions(CardDetailLoaded state) =>
+      context.push(AppRoutes.cardTransactions.withArg(state.card.id));
 
-  void _showHistory(CardDetailLoaded state) => _showDetailsSheet(
-    'History log',
-    state.history.isEmpty
-        ? const <Widget>[Text('No changes to this card yet.')]
-        : <Widget>[
-            for (final entry in state.history)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CardPngIcon(CardAssets.historyLog, size: 20),
-                title: Text(entry.event.replaceAll(RegExp(r'[._]'), ' ')),
-                subtitle: Text(DateHelpers.full(entry.createdAt.toLocal())),
-              ),
-          ],
-  );
+  void _showHistory(CardDetailLoaded state) =>
+      context.push(AppRoutes.cardHistory.withArg(state.card.id));
 
-  void _showDetailsSheet(String title, List<Widget> children) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Brand.surfaceContainer,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(context.dsR(24)),
-        ),
-      ),
-      builder: (context) => SafeArea(
-        child: SizedBox(
-          height: MediaQuery.sizeOf(context).height * 0.7,
-          child: Padding(
-            padding: EdgeInsets.all(context.dsW(20)),
-            child: Column(
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                    const CreateCardSheetCloseButton(),
-                  ],
-                ),
-                SizedBox(height: context.dsH(16)),
-                Expanded(child: ListView(children: children)),
-              ],
-            ),
-          ),
-        ),
-      ),
+  Future<void> _editRules() async {
+    final saved = await context.push<bool>(
+      AppRoutes.editCardRules.withArg(widget.cardId),
     );
+    if (saved == true && mounted) await _cubit.refresh(widget.cardId);
   }
 
   @override
@@ -291,7 +224,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           card: state.card,
           busy: _busy,
           onPause: _togglePause,
-          onEditRules: () => context.push(AppRoutes.createCard),
+          onEditRules: _editRules,
           onDestroy: _confirmDestroy,
         ),
         SizedBox(height: context.dsH(16)),
