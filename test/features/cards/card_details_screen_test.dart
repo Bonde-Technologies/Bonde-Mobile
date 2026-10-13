@@ -17,6 +17,7 @@ import 'package:bonde/features/cards/presentation/card_activity_screen.dart';
 import 'package:bonde/features/cards/presentation/card_details_screen.dart';
 import 'package:bonde/features/cards/presentation/edit_card_rules_screen.dart';
 import 'package:bonde/features/cards/presentation/widgets/card_action_confirmation_sheet.dart';
+import 'package:bonde/features/cards/presentation/widgets/card_variant_details.dart';
 import 'package:bonde/features/cards/presentation/widgets/limit_amount_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -142,10 +143,11 @@ void main() {
     expect(find.text('Edit Rules'), findsOneWidget);
     expect(find.text('Destroy'), findsOneWidget);
 
-    expect(find.text('Limit status'), findsOneWidget);
-    expect(find.text('₦2,500.00 / ₦20,000.00'), findsOneWidget);
-    expect(find.text('State'), findsOneWidget);
-    expect(find.text('Active'), findsOneWidget);
+    expect(find.byType(CardVariantDetails), findsNothing);
+    expect(find.text('Usage Limit'), findsNothing);
+    expect(find.text('Limit status'), findsNothing);
+    expect(find.text('State'), findsNothing);
+    expect(find.text('Restrictions'), findsNothing);
 
     expect(find.text('Recent transaction'), findsOneWidget);
     expect(find.text('Spotify'), findsOneWidget);
@@ -176,7 +178,7 @@ void main() {
         locks: <CardLockDto>[
           sampleLock(
             lockType: CardLockType.selfDestruct,
-            config: {'usageLimit': 5},
+            config: {'usageLimit': 5, 'usageCount': 2},
           ),
         ],
         card: sampleCard(maxSpendLimit: '10000.00'),
@@ -186,7 +188,7 @@ void main() {
 
       expect(find.text('Self-Destruct'), findsWidgets);
       expect(find.text('Usage Limit'), findsOneWidget);
-      expect(find.text('5'), findsOneWidget);
+      expect(find.text('2/5'), findsOneWidget);
       expect(find.text('₦2,500.00 / ₦10,000.00'), findsOneWidget);
     },
   );
@@ -224,7 +226,7 @@ void main() {
 
     verify(() => repo.pause('card_1')).called(1);
     expect(find.text('Resume'), findsOneWidget);
-    expect(find.text('Paused'), findsOneWidget);
+    expect((cubit.state as CardDetailLoaded).card.status, CardStatus.paused);
   });
 
   final variants = <CardVariant, (CardLockType?, Color)>{
@@ -272,7 +274,10 @@ void main() {
           tester.getTopLeft(find.text('CVV')).dx,
           greaterThan(tester.getTopLeft(find.text('Weekend spending')).dx),
         );
-        expect(find.text('Active'), findsOneWidget);
+        expect(
+          find.byType(CardVariantDetails),
+          entry.key == CardVariant.standard ? findsNothing : findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
       },
     );
@@ -461,7 +466,7 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(() => repo.cancel('card_1')).called(1);
-    expect(find.text('Destroyed'), findsOneWidget);
+    expect((cubit.state as CardDetailLoaded).card.status, CardStatus.cancelled);
   });
 
   testWidgets('a card without an external reference cannot be destroyed', (
@@ -487,7 +492,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Cancel'));
       await tester.pumpAndSettle();
       expect(find.byType(CardActionConfirmationSheet), findsNothing);
-      expect(find.text('Active'), findsOneWidget);
+      expect((cubit.state as CardDetailLoaded).card.status, CardStatus.active);
       verifyNever(() => repo.pause(any()));
       verifyNever(() => repo.cancel(any()));
     });
@@ -506,7 +511,7 @@ void main() {
     await tester.tap(find.text('Resume'));
     await tester.pumpAndSettle();
     verify(() => repo.resume('card_1')).called(1);
-    expect(find.text('Active'), findsOneWidget);
+    expect((cubit.state as CardDetailLoaded).card.status, CardStatus.active);
   });
 
   testWidgets('shows a skeleton while the detail loads', (tester) async {

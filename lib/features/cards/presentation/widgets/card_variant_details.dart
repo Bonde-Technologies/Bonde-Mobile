@@ -105,7 +105,10 @@ class CardVariantDetails extends StatelessWidget {
         continue;
       }
       final limit = int.tryParse('${lock.config['usageLimit']}');
-      if (limit != null && limit > 0) return '$limit';
+      if (limit != null && limit > 0) {
+        final used = int.tryParse('${lock.config['usageCount']}');
+        return '${used != null && used >= 0 ? used : '—'}/$limit';
+      }
     }
     return '—';
   }

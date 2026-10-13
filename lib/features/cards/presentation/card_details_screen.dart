@@ -213,14 +213,16 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           onEditRules: _editRules,
           onDestroy: _confirmDestroy,
         ),
-        SizedBox(height: context.dsH(16)),
-        CardVariantDetails(
-          card: state.card,
-          variant: state.variant,
-          locks: state.locks,
-          merchants: state.merchants,
-          categories: state.categories,
-        ),
+        if (state.variant != CardVariant.standard) ...<Widget>[
+          SizedBox(height: context.dsH(16)),
+          CardVariantDetails(
+            card: state.card,
+            variant: state.variant,
+            locks: state.locks,
+            merchants: state.merchants,
+            categories: state.categories,
+          ),
+        ],
         if (state.card.stateStatus == CardStateStatus.destroyed) ...<Widget>[
           SizedBox(height: context.dsH(16)),
           Container(
