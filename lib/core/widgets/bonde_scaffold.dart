@@ -15,7 +15,7 @@ class BondeScaffold extends StatelessWidget {
     this.title,
     this.actions = const <Widget>[],
     this.leading,
-    this.centerTitle = false,
+    this.centerTitle = true,
     this.showBack = true,
     this.background,
     this.bottomNavigationBar,

@@ -12,6 +12,7 @@ import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/storage/prefs_storage.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_otp_fields.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
@@ -218,14 +219,7 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
     showBack: true,
     centerTitle: true,
     background: const BondeBlurBackground(),
-    leading: IconButton(
-      onPressed: _handleBack,
-      icon: Icon(
-        Icons.arrow_back_ios_new,
-        size: context.dsW(16),
-        color: Colors.white,
-      ),
-    ),
+    leading: Center(child: BondeBackButton(onPressed: _handleBack)),
     body: SingleChildScrollView(
       padding: EdgeInsets.symmetric(
         horizontal: context.dsW(24),

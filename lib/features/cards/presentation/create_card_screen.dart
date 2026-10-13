@@ -3,6 +3,7 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
@@ -88,7 +89,9 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
       },
       builder: (context, state) => BondeScaffold(
         title: 'Create new card',
-        leading: _BackButton(onPressed: () => _handleBack(state.step)),
+        leading: Center(
+          child: BondeBackButton(onPressed: () => _handleBack(state.step)),
+        ),
         bottomNavigationBar: SafeArea(
           top: false,
           minimum: EdgeInsets.fromLTRB(
@@ -127,34 +130,6 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
               },
             ),
           ],
-        ),
-      ),
-    ),
-  );
-}
-
-/// Mock's 40×40 rounded back button in place of the default app-bar arrow.
-class _BackButton extends StatelessWidget {
-  const _BackButton({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SizedBox(
-      width: context.dsW(40),
-      height: context.dsW(40),
-      child: Material(
-        color: Brand.surfaceContainer,
-        borderRadius: BorderRadius.circular(context.dsR(12)),
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(context.dsR(12)),
-          child: Icon(
-            Icons.arrow_back_ios_new,
-            color: Brand.onSurface,
-            size: context.dsW(16),
-          ),
         ),
       ),
     ),

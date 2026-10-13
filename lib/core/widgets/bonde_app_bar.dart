@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'bonde_back_button.dart';
+
 /// Bonde app bar: brand background, optional back button, centered/titled.
 class BondeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const BondeAppBar({
@@ -7,7 +9,7 @@ class BondeAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.leading,
     this.actions = const <Widget>[],
-    this.centerTitle = false,
+    this.centerTitle = true,
     this.showBack = true,
   });
 
@@ -22,11 +24,12 @@ class BondeAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) => AppBar(
+    automaticallyImplyLeading: false,
     title: title == null ? null : Text(title!),
     leading:
         leading ??
         (showBack && Navigator.of(context).canPop()
-            ? BackButton(onPressed: () => Navigator.of(context).maybePop())
+            ? const Center(child: BondeBackButton())
             : null),
     actions: actions,
     centerTitle: centerTitle,

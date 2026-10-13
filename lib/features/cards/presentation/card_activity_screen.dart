@@ -7,6 +7,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -153,22 +154,7 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: widget.history ? 'Card History Log' : 'Card Transactions',
-    leading: Center(
-      child: SizedBox.square(
-        dimension: context.dsW(40),
-        child: IconButton(
-          tooltip: 'Back',
-          style: IconButton.styleFrom(
-            backgroundColor: Brand.surfaceContainer,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(context.dsR(12)),
-            ),
-          ),
-          icon: Icon(Icons.arrow_back_ios_new, size: context.dsW(16)),
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
-      ),
-    ),
+    leading: const Center(child: BondeBackButton()),
     actions: [
       Padding(
         padding: EdgeInsets.only(right: context.dsW(16)),

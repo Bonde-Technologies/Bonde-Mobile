@@ -11,6 +11,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import 'widgets/biometric_result_bottom_sheet.dart';
@@ -183,21 +184,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen>
                 SizedBox(height: context.dsH(12)),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: GestureDetector(
-                    onTap: () => context.pop(),
-                    child: Container(
-                      padding: EdgeInsets.all(context.dsW(10)),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(context.dsR(12)),
-                      ),
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: context.dsW(16),
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  child: BondeBackButton(onPressed: () => context.pop()),
                 ),
                 SizedBox(height: context.dsH(32)),
                 Text(

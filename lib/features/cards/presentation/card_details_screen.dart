@@ -4,6 +4,7 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
@@ -122,22 +123,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
       },
       builder: (context, state) => BondeScaffold(
         title: 'Card Details',
-        leading: Center(
-          child: SizedBox.square(
-            dimension: context.dsW(40),
-            child: IconButton(
-              style: IconButton.styleFrom(
-                backgroundColor: Brand.surfaceContainer,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(context.dsR(12)),
-                ),
-              ),
-              tooltip: 'Back',
-              onPressed: () => Navigator.of(context).maybePop(),
-              icon: Icon(Icons.arrow_back_ios_new, size: context.dsW(16)),
-            ),
-          ),
-        ),
+        leading: const Center(child: BondeBackButton()),
         actions: <Widget>[
           Padding(
             padding: EdgeInsets.only(right: context.dsW(16)),

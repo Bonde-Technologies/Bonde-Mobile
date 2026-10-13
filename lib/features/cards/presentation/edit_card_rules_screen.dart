@@ -104,6 +104,7 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
     if (cubit == null) {
       return BondeScaffold(
         title: 'Edit Rules',
+        centerTitle: true,
         body: _error == null
             ? const Center(child: CircularProgressIndicator())
             : ErrorView(message: _error!, onRetry: _load),
@@ -123,6 +124,7 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
         canPop: !state.isSubmitting,
         child: BondeScaffold(
           title: 'Edit Rules',
+          centerTitle: true,
           body: AbsorbPointer(
             absorbing: state.isSubmitting,
             child: CreateCardRulesStep(state: state, cubit: cubit),

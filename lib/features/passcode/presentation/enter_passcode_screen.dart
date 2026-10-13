@@ -11,6 +11,7 @@ import '../../../core/services/biometric_service.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_scrollable_body.dart';
@@ -193,14 +194,7 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     showBack: true,
     centerTitle: true,
     background: const BondeBlurBackground(),
-    leading: IconButton(
-      onPressed: () => Navigator.of(context).maybePop(),
-      icon: Icon(
-        Icons.arrow_back_ios_new,
-        size: context.dsW(16),
-        color: Colors.white,
-      ),
-    ),
+    leading: const Center(child: BondeBackButton()),
     // The keypad is the whole point of this screen, so it is pinned and never
     // scrolls away: [Flexible] lets the header absorb a shortfall and the
     // `Spacer` pushes the keypad to the bottom when there is room to spare.

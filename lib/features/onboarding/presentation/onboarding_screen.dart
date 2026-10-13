@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 
@@ -127,23 +128,9 @@ class _OnboardingTopBar extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         if (canGoBack)
-          GestureDetector(
-            onTap: onBack,
-            child: Container(
-              padding: EdgeInsets.all(context.dsW(8)),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(context.dsR(12)),
-              ),
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                size: context.dsW(16),
-                color: Colors.white,
-              ),
-            ),
-          )
+          BondeBackButton(onPressed: onBack)
         else
-          SizedBox(width: context.dsW(32)),
+          SizedBox(width: context.dsW(40)),
         TextButton(
           onPressed: onSkip,
           style: TextButton.styleFrom(

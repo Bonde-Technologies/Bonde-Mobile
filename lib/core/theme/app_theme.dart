@@ -71,7 +71,7 @@ abstract final class BondeTheme {
         backgroundColor: Brand.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        centerTitle: false,
+        centerTitle: true,
         foregroundColor: Brand.onSurface,
       ),
       cardTheme: CardThemeData(

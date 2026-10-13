@@ -4,6 +4,7 @@ import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/error_view.dart';
@@ -89,11 +90,10 @@ class _KycVerificationScreenState extends State<KycVerificationScreen> {
     value: _cubit,
     child: BondeScaffold(
       showBack: false,
-      leading: _BackTile(onTap: () => Navigator.of(context).maybePop()),
+      leading: const Center(child: BondeBackButton()),
       body: BlocBuilder<KycCubit, KycState>(
         builder: (context, state) => switch (state) {
-          KycInitial() ||
-          KycLoading() => const _KycSkeleton(),
+          KycInitial() || KycLoading() => const _KycSkeleton(),
           KycFailure(:final failure) => ErrorView(
             message: failure.message,
             onRetry: () => _cubit.load(),
@@ -183,32 +183,6 @@ String? _validate(String value, String label) {
   if (value.isEmpty) return 'Enter your $label';
   if (!RegExp(r'^\d{11}$').hasMatch(value)) return '$label must be 11 digits';
   return null;
-}
-
-/// Rounded back button tile matching the prototype's app bar.
-class _BackTile extends StatelessWidget {
-  const _BackTile({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: onTap,
-    child: Container(
-      width: context.dsW(40),
-      height: context.dsW(40),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Brand.surfaceContainer,
-        borderRadius: BorderRadius.circular(context.dsR(12)),
-      ),
-      child: Icon(
-        Icons.arrow_back_ios_new,
-        size: context.dsW(16),
-        color: Brand.onSurface,
-      ),
-    ),
-  );
 }
 
 /// Confirmed state shown when the BVN is already verified.
