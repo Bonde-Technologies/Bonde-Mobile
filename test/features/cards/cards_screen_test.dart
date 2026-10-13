@@ -9,10 +9,13 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/cards/cards_list_cubit.dart';
+import 'package:bonde/features/cards/create_card_cubit.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
+import 'package:bonde/features/cards/data/create_card_models.dart';
 import 'package:bonde/features/cards/presentation/card_assets.dart';
 import 'package:bonde/features/cards/presentation/cards_screen.dart';
+import 'package:bonde/features/cards/presentation/create_card_screen.dart';
 import 'package:bonde/features/cards/presentation/widgets/card_png_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -324,5 +327,66 @@ void main() {
     verify(
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).called(2);
+  });
+
+  testWidgets('successful card creation returns to the refreshed list', (
+    tester,
+  ) async {
+    registerFallbackValue(const CreateCardRequest());
+    final createCubit = CreateCardCubit(repo, log)
+      ..selectVariant(CardVariant.standard);
+    addTearDown(createCubit.close);
+    var created = false;
+    final newCard = sampleCard(id: 'new_1', nickname: 'Standard Card');
+    when(() => repo.createCard(any())).thenAnswer((_) async {
+      created = true;
+      return newCard;
+    });
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer((_) async => _page(created ? [newCard] : []));
+
+    final router = GoRouter(
+      initialLocation: AppRoutes.cards,
+      routes: <RouteBase>[
+        GoRoute(
+          path: AppRoutes.cards,
+          builder: (_, _) => CardsScreen(cubit: cubit),
+        ),
+        GoRoute(
+          path: AppRoutes.createCard,
+          builder: (_, _) => CreateCardScreen(cubit: createCubit),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    setDesignSize(tester);
+    mockImageAssets(tester);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        theme: BondeTheme.dark(),
+        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+        routerConfig: router,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('No cards yet'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Create a card'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create Card'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CreateCardScreen), findsNothing);
+    expect(find.text('Standard Card'), findsOneWidget);
+    expect(find.text('No cards yet'), findsNothing);
+    verify(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).called(2);
+    verify(() => repo.locks('new_1')).called(1);
   });
 }

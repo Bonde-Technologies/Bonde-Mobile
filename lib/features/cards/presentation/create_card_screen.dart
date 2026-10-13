@@ -8,6 +8,7 @@ import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../create_card_cubit.dart';
 import '../data/cards_repository.dart';
@@ -60,7 +61,7 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
       type: FeedbackType.success,
     );
     if (mounted && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop(true);
+      context.pop(true);
     }
   }
 

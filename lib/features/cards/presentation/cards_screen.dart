@@ -89,7 +89,7 @@ class _CardsScreenState extends State<CardsScreen> {
   /// Opens the create-card wizard and refreshes on return so a freshly created
   /// card (or a mid-flow back) is reflected immediately.
   Future<void> _openCreateCard() async {
-    await context.push(AppRoutes.createCard);
+    await context.push<bool>(AppRoutes.createCard);
     if (!mounted) return;
     await _cubit.refresh();
   }
