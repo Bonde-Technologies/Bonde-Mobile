@@ -102,13 +102,28 @@ class _CardsScreenState extends State<CardsScreen> {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Cards',
-    centerTitle: true,
+    centerTitle: false,
     showBack: false,
     actions: <Widget>[
-      IconButton(
-        onPressed: _openCreateCard,
-        tooltip: 'Create a card',
-        icon: const Icon(Icons.add_rounded, color: Brand.primary),
+      Padding(
+        padding: EdgeInsets.only(right: context.dsW(16)),
+        child: Center(
+          child: SizedBox.square(
+            dimension: context.dsW(40),
+            child: IconButton(
+              onPressed: _openCreateCard,
+              tooltip: 'Create a card',
+              style: IconButton.styleFrom(
+                backgroundColor: Brand.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(context.dsR(12)),
+                ),
+              ),
+              icon: const Icon(Icons.add_rounded),
+            ),
+          ),
+        ),
       ),
     ],
     body: BlocProvider<CardsListCubit>.value(
