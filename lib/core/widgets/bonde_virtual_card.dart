@@ -26,7 +26,7 @@ class BondeVirtualCard extends StatefulWidget {
     this.width = 360,
     this.height = 210,
     this.blurRadius = 8.0,
-    this.patternOpacity = 0.08,
+    this.patternOpacity = 1.0,
     this.initiallyBlurred = false,
     this.onVisibilityToggled,
     this.detailsLayout = false,
@@ -53,7 +53,8 @@ class BondeVirtualCard extends StatefulWidget {
   /// Gaussian sigma applied to the number and name/expiry/CVV when blurred.
   final double blurRadius;
 
-  /// Alpha of the white pattern tint (0-1).
+  /// Multiplier for the PNG's authored transparency (0-1). The asset already
+  /// has translucent lines, so the default preserves its original opacity.
   final double patternOpacity;
 
   final bool initiallyBlurred;
