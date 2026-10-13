@@ -20,7 +20,7 @@ import 'create_card_models.dart';
 ///  * `GET /api/cards/:id` returns a `CardDto` with no PAN/CVV and no lock
 ///    information, so the per-card variant is derived from a separate locks
 ///    call in the cubits.
-///  * Only provider-issued cards can be destroyed (`POST /cards/:id/cancel`);
+///  * Local and provider-issued cards can be destroyed (`POST /cards/:id/cancel`);
 ///    [cancel] returns the updated (CANCELLED) card.
 @LazySingleton()
 class CardsRepository {
@@ -129,12 +129,16 @@ class CardsRepository {
     return CardDto.fromJson(response.data!);
   }
 
-  /// `POST /cards/:id/cancel` — permanently destroys a provider-issued card.
+  /// `POST /cards/:id/cancel` — permanently destroys a card.
   Future<CardDto> cancel(String id) async {
     final response = await _api.post<Map<String, dynamic>>(
       Endpoints.cardCancel(id),
     );
     return CardDto.fromJson(response.data!);
+  }
+
+  Future<void> delete(String id) async {
+    await _api.delete<Map<String, dynamic>>(Endpoints.card(id));
   }
 
   Future<List<CardLockDto>> locks(String id) async {

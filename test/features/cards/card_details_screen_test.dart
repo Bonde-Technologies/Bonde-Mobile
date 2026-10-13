@@ -91,6 +91,10 @@ void main() {
       initialLocation: AppRoutes.cardDetail.withArg('card_1'),
       routes: [
         GoRoute(
+          path: AppRoutes.cards,
+          builder: (_, _) => const Scaffold(body: Text('Cards list')),
+        ),
+        GoRoute(
           path: AppRoutes.cardDetail,
           builder: (_, _) => CardDetailsScreen(cardId: 'card_1', cubit: cubit),
         ),
@@ -469,17 +473,65 @@ void main() {
     expect((cubit.state as CardDetailLoaded).card.status, CardStatus.cancelled);
   });
 
-  testWidgets('a card without an external reference cannot be destroyed', (
+  testWidgets(
+    'local card opens Destroy, then exposes Delete only after destruction',
+    (tester) async {
+      stubLoaded();
+      when(
+        () => repo.cancel('card_1'),
+      ).thenAnswer((_) async => sampleCard(status: CardStatus.cancelled));
+      when(() => repo.delete('card_1')).thenAnswer((_) async {});
+
+      await pumpScreen(tester);
+      await tester.tap(find.text('Destroy'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Destroy card?'), findsOneWidget);
+      expect(find.text('Delete card'), findsNothing);
+      verifyNever(() => repo.cancel(any()));
+      await tester.tap(find.widgetWithText(FilledButton, 'Destroy'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete card'), findsOneWidget);
+      expect(find.text('Destroy'), findsNothing);
+      verify(() => repo.cancel('card_1')).called(1);
+      verifyNever(() => repo.delete(any()));
+      await tester.tap(find.text('Delete card'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete card?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+      verify(() => repo.delete('card_1')).called(1);
+      expect(find.text('Cards list'), findsOneWidget);
+    },
+  );
+
+  testWidgets('cancelling deletion keeps the destroyed card', (tester) async {
+    stubLoaded(card: sampleCard(status: CardStatus.cancelled));
+    await pumpScreen(tester);
+    await tester.tap(find.text('Delete card'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Card Details'), findsOneWidget);
+    expect(find.text('Delete card'), findsOneWidget);
+    verifyNever(() => repo.delete(any()));
+  });
+
+  testWidgets('failed deletion keeps the card and shows the global snackbar', (
     tester,
   ) async {
-    stubLoaded();
-
+    stubLoaded(card: sampleCard(status: CardStatus.cancelled));
+    when(() => repo.delete('card_1')).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'Connection lost'),
+    );
     await pumpScreen(tester);
-    await tester.tap(find.text('Destroy'));
+    await tester.tap(find.text('Delete card'));
     await tester.pumpAndSettle();
-
-    expect(find.text('Destroy card?'), findsNothing);
-    verifyNever(() => repo.cancel(any()));
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('Connection lost'), findsOneWidget);
+    expect(find.text('Delete card'), findsOneWidget);
+    expect(find.text('Card Details'), findsOneWidget);
   });
 
   for (final action in ['Pause', 'Destroy']) {

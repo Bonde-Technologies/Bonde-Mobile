@@ -196,6 +196,15 @@ void main() {
     ).called(1);
   });
 
+  test('delete calls the owned-card endpoint', () async {
+    when(() => api.delete<Map<String, dynamic>>('/cards/card_1')).thenAnswer(
+      (_) async =>
+          _json<Map<String, dynamic>>({'deleted': true, 'id': 'card_1'}),
+    );
+    await repo.delete('card_1');
+    verify(() => api.delete<Map<String, dynamic>>('/cards/card_1')).called(1);
+  });
+
   test(
     'locks, merchants, categories and history decode plain arrays',
     () async {

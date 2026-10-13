@@ -17,7 +17,8 @@ Reviewed 12 October 2026 against the mobile app and backend source in this works
 | Category-Locked creation | Create, lock, then category requests | Stores `CATEGORY` and selected categories with `isAllowed: true`. |
 | Budget-Locked creation | Create, then lock request | Stores the monthly limit, top-up/notification preferences, and `BUDGET` config. |
 | Pause and resume | `PATCH /cards/:id/pause`, `/resume` | Connected. Controller routes Flutterwave-issued cards to provider block/unblock operations; local cards change database status. |
-| Destroy | `POST /cards/:id/cancel` | Connected for issued cards only; server requires zero balance. Wizard-created local cards cannot be destroyed through this operation. |
+| Destroy | `POST /cards/:id/cancel` | Connected for local and issued cards; server requires zero balance and uses issuer termination for issued cards. |
+| Delete | `DELETE /cards/:id` | Available after destruction. Server verifies ownership, cancelled status, and zero balance. Transactions and approvals remain in the ledger. |
 
 ## Remaining gaps
 

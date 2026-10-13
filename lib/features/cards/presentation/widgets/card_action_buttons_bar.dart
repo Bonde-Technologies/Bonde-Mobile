@@ -7,11 +7,10 @@ import '../card_assets.dart';
 import 'card_png_icon.dart';
 
 /// Three-tile action bar under the card face: Pause/Resume, Edit Rules and
-/// Destroy.
+/// Destroy. Destroyed cards instead expose Delete card.
 ///
 /// Pause/Resume swaps based on [CardDto.status] and is disabled once the card
-/// is destroyed. Destroy is only enabled for provider-issued cards ([CardDto.canCancel])
-/// — the backend has no way to terminate a non-issued card.
+/// is destroyed. Local and provider-issued cards can both be destroyed.
 class CardActionButtonsBar extends StatelessWidget {
   const CardActionButtonsBar({
     super.key,
@@ -19,6 +18,7 @@ class CardActionButtonsBar extends StatelessWidget {
     this.onPause,
     this.onEditRules,
     this.onDestroy,
+    this.onDelete,
     this.busy = false,
   });
 
@@ -28,6 +28,7 @@ class CardActionButtonsBar extends StatelessWidget {
   final ValueChanged<bool>? onPause;
   final VoidCallback? onEditRules;
   final VoidCallback? onDestroy;
+  final VoidCallback? onDelete;
 
   /// True while a lifecycle action is in flight; blocks every tile.
   final bool busy;
@@ -36,6 +37,16 @@ class CardActionButtonsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool destroyed = card.status == CardStatus.cancelled;
     final bool paused = card.status == CardStatus.paused;
+
+    if (destroyed) {
+      return _ActionButton(
+        iconAsset: CardAssets.deleteCard,
+        label: 'Delete card',
+        onTap: busy ? null : onDelete,
+        destructive: true,
+        loading: busy,
+      );
+    }
 
     return Row(
       children: <Widget>[
@@ -60,7 +71,7 @@ class CardActionButtonsBar extends StatelessWidget {
           child: _ActionButton(
             iconAsset: CardAssets.selfDestruct,
             label: 'Destroy',
-            onTap: destroyed || busy || !card.canCancel ? null : onDestroy,
+            onTap: busy ? null : onDestroy,
             destructive: true,
           ),
         ),
@@ -117,7 +128,12 @@ class _ActionButton extends StatelessWidget {
                   child: const CircularProgressIndicator(strokeWidth: 2.2),
                 )
               else
-                CardPngIcon(iconAsset, color: tint, size: 16),
+                CardPngIcon(
+                  iconAsset,
+                  color: tint,
+                  size: 16,
+                  untinted: iconAsset == CardAssets.deleteCard,
+                ),
               SizedBox(width: context.dsW(6)),
               Flexible(
                 child: Text(

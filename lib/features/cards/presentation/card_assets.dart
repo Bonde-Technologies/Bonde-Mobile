@@ -18,6 +18,7 @@ abstract final class CardAssets {
   /// the destroy action tile.
   static const destroyCard = 'assets/icons/agent_card/destroy_card.png';
   static const destroy = 'assets/icons/agent_card/destroy.png';
+  static const deleteCard = 'assets/icons/agent_card/delete_card.png';
   static const selfDestruct = 'assets/icons/agent_card/self_destruct.png';
   static const standard = 'assets/icons/agent_card/standard.png';
   static const cardName = 'assets/icons/agent_card/card_name.png';

@@ -138,8 +138,7 @@ sealed class CardDto with _$CardDto {
     String? expirationType,
     DateTime? expirationDate,
 
-    /// Set only for provider-issued cards — the only ones that can be
-    /// destroyed via `POST /cards/:id/cancel`.
+    /// External issuer identity, set only for provider-issued cards.
     String? externalReferenceId,
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -184,9 +183,8 @@ sealed class CardDto with _$CardDto {
     return (spent / limitValue).clamp(0.0, 1.0);
   }
 
-  /// Only provider-issued cards carry an external reference and can be
-  /// destroyed.
-  bool get canCancel => externalReferenceId != null;
+  /// Both local and provider-issued cards can be destroyed once.
+  bool get canCancel => status != CardStatus.cancelled;
 
   bool get isExpired {
     final date = expirationDate;

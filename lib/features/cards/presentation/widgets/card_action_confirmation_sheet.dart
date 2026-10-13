@@ -6,7 +6,7 @@ import '../card_assets.dart';
 import 'card_png_icon.dart';
 import 'create_card_controls.dart';
 
-enum CardConfirmationAction { pause, destroy }
+enum CardConfirmationAction { pause, destroy, delete }
 
 Future<bool?> showCardActionConfirmation(
   BuildContext context,
@@ -28,9 +28,13 @@ class CardActionConfirmationSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final destroy = action == CardConfirmationAction.destroy;
-    final color = destroy ? Brand.error : Brand.primary;
-    final label = destroy ? 'Destroy' : 'Pause';
+    final destructive = action != CardConfirmationAction.pause;
+    final color = destructive ? Brand.error : Brand.primary;
+    final label = switch (action) {
+      CardConfirmationAction.pause => 'Pause',
+      CardConfirmationAction.destroy => 'Destroy',
+      CardConfirmationAction.delete => 'Delete',
+    };
     return SafeArea(
       top: false,
       child: SingleChildScrollView(
@@ -44,7 +48,11 @@ class CardActionConfirmationSheet extends StatelessWidget {
             ),
             SizedBox(height: context.dsH(16)),
             CardPngIcon(
-              destroy ? CardAssets.destroyCard : CardAssets.pauseCard,
+              switch (action) {
+                CardConfirmationAction.pause => CardAssets.pauseCard,
+                CardConfirmationAction.destroy => CardAssets.destroyCard,
+                CardConfirmationAction.delete => CardAssets.deleteCard,
+              },
               untinted: true,
               size: 72,
             ),
@@ -59,9 +67,14 @@ class CardActionConfirmationSheet extends StatelessWidget {
             ),
             SizedBox(height: context.dsH(8)),
             Text(
-              destroy
-                  ? 'Destroying this card will permanently disable it. You’ll no longer be able to use it for transactions.'
-                  : 'You won’t be able to use this card while paused. Resume it anytime to use it again.',
+              switch (action) {
+                CardConfirmationAction.pause =>
+                  'You won’t be able to use this card while paused. Resume it anytime to use it again.',
+                CardConfirmationAction.destroy =>
+                  'Destroying this card will permanently disable it. You’ll no longer be able to use it for transactions.',
+                CardConfirmationAction.delete =>
+                  'This will permanently remove the destroyed card from your cards. Your transaction records will remain available.',
+              },
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Brand.onSurfaceVariant,
@@ -85,7 +98,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
                   child: _button(
                     context,
                     label,
-                    destroy ? const Color(0xFFB71C1C) : color,
+                    destructive ? const Color(0xFFB71C1C) : color,
                     true,
                   ),
                 ),

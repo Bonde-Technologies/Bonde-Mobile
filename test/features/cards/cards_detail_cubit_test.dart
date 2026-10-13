@@ -205,4 +205,22 @@ void main() {
     expect(state.card.status, CardStatus.active);
     expect(state.error, 'Balance outstanding');
   });
+
+  test('delete rejects active cards without calling the API', () async {
+    stubHappyPath();
+    await cubit.load('card_1');
+    expect(await cubit.delete(), isFalse);
+    verifyNever(() => repo.delete(any()));
+  });
+
+  test('delete is available after destruction', () async {
+    stubHappyPath();
+    when(
+      () => repo.get('card_1'),
+    ).thenAnswer((_) async => sampleCard(status: CardStatus.cancelled));
+    when(() => repo.delete('card_1')).thenAnswer((_) async {});
+    await cubit.load('card_1');
+    expect(await cubit.delete(), isTrue);
+    verify(() => repo.delete('card_1')).called(1);
+  });
 }

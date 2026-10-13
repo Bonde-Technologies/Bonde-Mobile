@@ -22,7 +22,7 @@ void main() {
       expect(card.hasMonthlyLimit, isTrue);
       expect(card.spendLimitLabel, '₦2,500.00 / ₦20,000.00');
       expect(card.budgetProgress, closeTo(0.125, 0.0001));
-      expect(card.canCancel, isFalse);
+      expect(card.canCancel, isTrue);
       expect(card.stateStatus, CardStateStatus.active);
       expect(card.isExpired, isFalse);
       expect(card.cardTypeLabel, 'Virtual');
@@ -54,6 +54,7 @@ void main() {
       expect(expired.stateLabel, 'Expired');
       expect(destroyed.stateStatus, CardStateStatus.destroyed);
       expect(destroyed.stateLabel, 'Destroyed');
+      expect(destroyed.canCancel, isFalse);
     });
   });
 

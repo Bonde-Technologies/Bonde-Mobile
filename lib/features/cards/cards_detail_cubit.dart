@@ -202,7 +202,7 @@ class CardDetailCubit extends Cubit<CardDetailState> {
     }
   }
 
-  /// Permanently destroys a provider-issued card. Returns whether the server
+  /// Permanently destroys a card. Returns whether the server
   /// accepted it; on success the stored card is replaced with the returned
   /// CANCELLED record.
   Future<bool> destroy() async {
@@ -218,6 +218,31 @@ class CardDetailCubit extends Cubit<CardDetailState> {
       _log.error('[cards] destroy failed', failure, stackTrace);
       final latest = _current;
       if (latest != null) emit(latest.copyWith(error: failure.message));
+      return false;
+    }
+  }
+
+  Future<bool> delete() async {
+    final current = _current;
+    if (current == null || current.card.status != CardStatus.cancelled) {
+      return false;
+    }
+    try {
+      await _repository.delete(current.card.id);
+      return true;
+    } on ApiFailure catch (failure, stackTrace) {
+      _log.error('[cards] delete failed', failure, stackTrace);
+      if (!isClosed) emit(current.copyWith(error: failure.message));
+      return false;
+    } catch (error, stackTrace) {
+      _log.error('[cards] delete failed unexpectedly', error, stackTrace);
+      if (!isClosed) {
+        emit(
+          current.copyWith(
+            error: 'Could not delete this card. Please try again.',
+          ),
+        );
+      }
       return false;
     }
   }

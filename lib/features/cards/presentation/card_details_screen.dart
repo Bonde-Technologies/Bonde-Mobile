@@ -99,6 +99,29 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
   void _showTransactions(CardDetailLoaded state) =>
       context.push(AppRoutes.cardTransactions.withArg(state.card.id));
 
+  Future<void> _confirmDelete() async {
+    if (_busy) return;
+    final confirmed = await showCardActionConfirmation(
+      context,
+      CardConfirmationAction.delete,
+    );
+    if (confirmed != true || !mounted || _busy) return;
+    setState(() => _busy = true);
+    final deleted = await _cubit.delete();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!deleted) return;
+    getIt<UiFeedbackService>().showSnackBar(
+      'Card deleted.',
+      type: FeedbackType.success,
+    );
+    if (context.canPop()) {
+      context.pop(true);
+    } else {
+      context.go(AppRoutes.cards);
+    }
+  }
+
   void _showHistory(CardDetailLoaded state) =>
       context.push(AppRoutes.cardHistory.withArg(state.card.id));
 
@@ -212,6 +235,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           onPause: _togglePause,
           onEditRules: _editRules,
           onDestroy: _confirmDestroy,
+          onDelete: _confirmDelete,
         ),
         if (state.variant != CardVariant.standard) ...<Widget>[
           SizedBox(height: context.dsH(16)),
