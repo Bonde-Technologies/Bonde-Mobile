@@ -70,7 +70,12 @@ class DioProvider {
       ),
     );
     if (!_config.isProduction) {
-      dio.interceptors.add(PrettyDioLogger(requestHeader: false));
+      dio.interceptors.add(
+        PrettyDioLogger(
+          requestHeader: false,
+          filter: (options, _) => !options.path.endsWith('/credentials'),
+        ),
+      );
     }
     return dio;
   }

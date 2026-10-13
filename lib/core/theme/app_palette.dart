@@ -279,6 +279,14 @@ abstract final class Brand {
     cardRed,
     cardCyan,
   ];
+
+  // Agent-card detail colors, one identity per rule type.
+  static const Color agentCardSelfDestruct = Color(0xFF7C5CDB);
+  static const Color agentCardMerchant = Color(0xFFB57C50);
+  static const Color agentCardTime = Color(0xFF2E8B57);
+  static const Color agentCardCategory = Color(0xFF1E90FF);
+  static const Color agentCardBudget = Color(0xFF008B8B);
+  static const Color agentCardStandard = Color(0xFFE53935);
 }
 
 /// Convenience: read AppColors from any BuildContext.

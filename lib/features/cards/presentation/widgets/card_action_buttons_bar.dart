@@ -41,7 +41,7 @@ class CardActionButtonsBar extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: _ActionButton(
-            iconAsset: CardAssets.pauseCard,
+            iconAsset: CardAssets.pause,
             label: paused ? 'Resume' : 'Pause',
             onTap: destroyed || busy ? null : () => onPause?.call(!paused),
             loading: busy,
@@ -50,7 +50,7 @@ class CardActionButtonsBar extends StatelessWidget {
         SizedBox(width: context.dsW(10)),
         Expanded(
           child: _ActionButton(
-            icon: Icons.tune_rounded,
+            iconAsset: CardAssets.limitChanged,
             label: 'Edit Rules',
             onTap: destroyed || busy ? null : onEditRules,
           ),
@@ -58,8 +58,7 @@ class CardActionButtonsBar extends StatelessWidget {
         SizedBox(width: context.dsW(10)),
         Expanded(
           child: _ActionButton(
-            iconAsset: CardAssets.destroyCard,
-            iconUntinted: true,
+            iconAsset: CardAssets.selfDestruct,
             label: 'Destroy',
             onTap: destroyed || busy || !card.canCancel ? null : onDestroy,
             destructive: true,
@@ -73,20 +72,15 @@ class CardActionButtonsBar extends StatelessWidget {
 class _ActionButton extends StatelessWidget {
   const _ActionButton({
     required this.label,
-    this.icon,
-    this.iconAsset,
-    this.iconUntinted = false,
+    required this.iconAsset,
     this.onTap,
     this.destructive = false,
     this.loading = false,
   });
 
   final String label;
-  final IconData? icon;
-  final String? iconAsset;
+  final String iconAsset;
 
-  /// Passed through to [CardPngIcon.untinted] for colored assets.
-  final bool iconUntinted;
   final VoidCallback? onTap;
   final bool destructive;
   final bool loading;
@@ -98,52 +92,43 @@ class _ActionButton extends StatelessWidget {
         : onTap == null
         ? Brand.outline
         : Brand.onSurface;
-    final Color fill = destructive
-        ? Brand.rejectFill
-        : onTap == null
-        ? Brand.pillInactive
-        : Brand.surfaceContainer;
+    const Color fill = Brand.surfaceContainer;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(context.dsR(16)),
+        borderRadius: BorderRadius.circular(context.dsR(12)),
         child: Container(
-          height: context.dsH(72),
+          height: context.dsH(44),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: fill,
-            borderRadius: BorderRadius.circular(context.dsR(16)),
-            border: destructive ? Border.all(color: Brand.rejectBorder) : null,
+            borderRadius: BorderRadius.circular(context.dsR(12)),
           ),
-          child: Column(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               if (loading)
                 SizedBox(
-                  width: context.dsW(20),
-                  height: context.dsW(20),
+                  width: context.dsW(16),
+                  height: context.dsW(16),
                   child: const CircularProgressIndicator(strokeWidth: 2.2),
                 )
-              else if (iconAsset != null)
-                CardPngIcon(
-                  iconAsset!,
-                  color: tint,
-                  size: 22,
-                  untinted: iconUntinted,
-                )
               else
-                Icon(icon, color: tint, size: context.dsW(22)),
-              SizedBox(height: context.dsH(6)),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: tint,
-                  fontSize: context.dsSp(12),
-                  fontWeight: FontWeight.w600,
+                CardPngIcon(iconAsset, color: tint, size: 16),
+              SizedBox(width: context.dsW(6)),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: tint,
+                    fontSize: context.dsSp(12),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],

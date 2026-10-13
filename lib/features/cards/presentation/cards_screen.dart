@@ -180,6 +180,7 @@ class _CardsScreenState extends State<CardsScreen> {
                     key: ValueKey<String>(card.id),
                     card: card,
                     variant: state.variantOf(card),
+                    credentialsLoader: _cubit.credentials,
                     onTap: () =>
                         context.push(AppRoutes.cardDetail.withArg(card.id)),
                   ),

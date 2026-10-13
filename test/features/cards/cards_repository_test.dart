@@ -93,6 +93,30 @@ void main() {
     ).called(1);
   });
 
+  test('credentials fetches the owner-only endpoint', () async {
+    when(
+      () => api.get<Map<String, dynamic>>(
+        '/cards/card_1/credentials',
+        queryParameters: any(named: 'queryParameters'),
+      ),
+    ).thenAnswer(
+      (_) async => _json<Map<String, dynamic>>({
+        'cardNumber': '4242424242424242',
+        'cvv': '123',
+      }),
+    );
+    final credentials = await repo.credentials('card_1');
+    expect(credentials.cardNumber, '4242424242424242');
+    expect(credentials.formattedNumber, '4242 4242 4242 4242');
+    expect(credentials.cvv, '123');
+    verify(
+      () => api.get<Map<String, dynamic>>(
+        '/cards/card_1/credentials',
+        queryParameters: null,
+      ),
+    ).called(1);
+  });
+
   test('get fetches a single card', () async {
     when(
       () => api.get<Map<String, dynamic>>(
@@ -226,42 +250,43 @@ void main() {
     expect(page.items.single.title, 'Spotify');
   });
 
-  test('createCard POSTs the request body and decodes the returned card', () async {
-    when(
-      () => api.post<Map<String, dynamic>>(
-        '/cards',
-        data: any(named: 'data'),
-      ),
-    ).thenAnswer(
-      (_) async => _json<Map<String, dynamic>>(
-        cardJson(nickname: 'Grocery run', maxSpendLimit: '15000.00'),
-      ),
-    );
+  test(
+    'createCard POSTs the request body and decodes the returned card',
+    () async {
+      when(
+        () =>
+            api.post<Map<String, dynamic>>('/cards', data: any(named: 'data')),
+      ).thenAnswer(
+        (_) async => _json<Map<String, dynamic>>(
+          cardJson(nickname: 'Grocery run', maxSpendLimit: '15000.00'),
+        ),
+      );
 
-    final card = await repo.createCard(
-      const CreateCardRequest(
-        nickname: 'Grocery run',
-        maxSpendLimit: '15000.00',
-      ),
-    );
+      final card = await repo.createCard(
+        const CreateCardRequest(
+          nickname: 'Grocery run',
+          maxSpendLimit: '15000.00',
+        ),
+      );
 
-    verify(
-      () => api.post<Map<String, dynamic>>(
-        '/cards',
-        data: <String, dynamic>{
-          'nickname': 'Grocery run',
-          'maxSpendLimit': '15000.00',
-          'monthlyLimit': null,
-          'allowTopUp': null,
-          'notifyHalfSpent': null,
-          'notifyLowBalance': null,
-          'notifyBudgetReached': null,
-        },
-      ),
-    ).called(1);
-    expect(card.nickname, 'Grocery run');
-    expect(card.maxSpendLimit, '15000.00');
-  });
+      verify(
+        () => api.post<Map<String, dynamic>>(
+          '/cards',
+          data: <String, dynamic>{
+            'nickname': 'Grocery run',
+            'maxSpendLimit': '15000.00',
+            'monthlyLimit': null,
+            'allowTopUp': null,
+            'notifyHalfSpent': null,
+            'notifyLowBalance': null,
+            'notifyBudgetReached': null,
+          },
+        ),
+      ).called(1);
+      expect(card.nickname, 'Grocery run');
+      expect(card.maxSpendLimit, '15000.00');
+    },
+  );
 
   test('addLock POSTs the rendered config and decodes the lock', () async {
     when(
@@ -271,14 +296,14 @@ void main() {
       ),
     ).thenAnswer(
       (_) async => _json<Map<String, dynamic>>(
-        lockJson(lockType: 'BUDGET', config: <String, dynamic>{'monthlyLimit': '7000.00'}),
+        lockJson(
+          lockType: 'BUDGET',
+          config: <String, dynamic>{'monthlyLimit': '7000.00'},
+        ),
       ),
     );
 
-    final lock = await repo.addLock(
-      'card_1',
-      AddLockRequest.budget('7000.00'),
-    );
+    final lock = await repo.addLock('card_1', AddLockRequest.budget('7000.00'));
 
     verify(
       () => api.post<Map<String, dynamic>>(
@@ -300,7 +325,8 @@ void main() {
         data: any(named: 'data'),
       ),
     ).thenAnswer(
-      (_) async => _json<Map<String, dynamic>>(merchantJson(merchantName: 'Jumia')),
+      (_) async =>
+          _json<Map<String, dynamic>>(merchantJson(merchantName: 'Jumia')),
     );
     when(
       () => api.post<Map<String, dynamic>>(

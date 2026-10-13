@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
+import 'card_credentials.dart';
 import 'card_models.dart';
 import 'create_card_models.dart';
 
@@ -53,6 +54,13 @@ class CardsRepository {
     return CardDto.fromJson(response.data!);
   }
 
+  Future<CardCredentials> credentials(String id) async {
+    final response = await _api.get<Map<String, dynamic>>(
+      Endpoints.cardCredentials(id),
+    );
+    return CardCredentials.fromJson(response.data!);
+  }
+
   /// `POST /cards` — create a new virtual card (no provider; PAN never
   /// returned, so the UI immediately sees an ACTIVE card).
   Future<CardDto> createCard(CreateCardRequest request) async {
@@ -73,7 +81,10 @@ class CardsRepository {
   }
 
   /// `POST /cards/:id/merchants` — add a merchant to the card's allowlist.
-  Future<CardMerchantDto> addMerchant(String id, AddMerchantRequest request) async {
+  Future<CardMerchantDto> addMerchant(
+    String id,
+    AddMerchantRequest request,
+  ) async {
     final response = await _api.post<Map<String, dynamic>>(
       Endpoints.cardMerchants(id),
       data: request.toJson(),
@@ -83,7 +94,10 @@ class CardsRepository {
 
   /// `POST /cards/:id/categories` — configure a restricted category (allowlist
   /// entry; the API defaults to deny so we always send `isAllowed: true`).
-  Future<CardCategoryDto> addCategory(String id, AddCategoryRequest request) async {
+  Future<CardCategoryDto> addCategory(
+    String id,
+    AddCategoryRequest request,
+  ) async {
     final response = await _api.post<Map<String, dynamic>>(
       Endpoints.cardCategories(id),
       data: request.toJson(),

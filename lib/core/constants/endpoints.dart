@@ -38,6 +38,7 @@ abstract final class Endpoints {
   // Cards
   static const cards = '$_base/cards';
   static String card(String id) => '$_base/cards/$id';
+  static String cardCredentials(String id) => '$_base/cards/$id/credentials';
   static String cardPause(String id) => '$_base/cards/$id/pause';
   static String cardResume(String id) => '$_base/cards/$id/resume';
   static String cardLimit(String id) => '$_base/cards/$id/limit';

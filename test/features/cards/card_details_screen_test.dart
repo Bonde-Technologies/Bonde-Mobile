@@ -6,8 +6,10 @@ import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/widgets/bonde_virtual_card.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/cards/cards_detail_cubit.dart';
+import 'package:bonde/features/cards/data/card_credentials.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/presentation/card_details_screen.dart';
@@ -33,6 +35,9 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
+    when(() => repo.credentials(any())).thenAnswer(
+      (_) async => const CardCredentials(cardNumber: '•••• •••• •••• 4242'),
+    );
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     cubit = CardDetailCubit(repo, log);
@@ -49,17 +54,18 @@ void main() {
     List<CardCategoryDto> categories = const <CardCategoryDto>[],
     List<CardTransaction> transactions = const <CardTransaction>[],
     String? externalReferenceId,
+    CardDto? card,
+    List<CardHistoryDto> history = const <CardHistoryDto>[],
   }) {
     when(() => repo.get('card_1')).thenAnswer(
       (_) async =>
+          card ??
           sampleCard(id: 'card_1', externalReferenceId: externalReferenceId),
     );
     when(() => repo.locks('card_1')).thenAnswer((_) async => locks);
     when(() => repo.merchants('card_1')).thenAnswer((_) async => merchants);
     when(() => repo.categories('card_1')).thenAnswer((_) async => categories);
-    when(
-      () => repo.history('card_1'),
-    ).thenAnswer((_) async => const <CardHistoryDto>[]);
+    when(() => repo.history('card_1')).thenAnswer((_) async => history);
     when(() => repo.transactions('card_1')).thenAnswer(
       (_) async => PaginatedResponse<CardTransaction>(
         items: transactions,
@@ -108,7 +114,7 @@ void main() {
     expect(find.text('State'), findsOneWidget);
     expect(find.text('Active'), findsOneWidget);
 
-    expect(find.text('RECENT TRANSACTIONS'), findsOneWidget);
+    expect(find.text('Recent transaction'), findsOneWidget);
     expect(find.text('Spotify'), findsOneWidget);
     expect(find.text('₦14.00'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -126,21 +132,31 @@ void main() {
     await pumpScreen(tester);
 
     expect(find.text('Merchant-Locked'), findsOneWidget);
-    expect(find.text('Allowed merchants'), findsOneWidget);
+    expect(find.text('Allowed Merchant'), findsOneWidget);
     expect(find.text('Google'), findsOneWidget);
   });
 
-  testWidgets('self-destruct card shows the mode row', (tester) async {
-    stubLoaded(
-      locks: <CardLockDto>[sampleLock(lockType: CardLockType.selfDestruct)],
-    );
+  testWidgets(
+    'self-destruct card shows its configured usage and spending limits',
+    (tester) async {
+      stubLoaded(
+        locks: <CardLockDto>[
+          sampleLock(
+            lockType: CardLockType.selfDestruct,
+            config: {'usageLimit': 5},
+          ),
+        ],
+        card: sampleCard(maxSpendLimit: '10000.00'),
+      );
 
-    await pumpScreen(tester);
+      await pumpScreen(tester);
 
-    expect(find.text('Self-Destruct'), findsWidgets);
-    expect(find.text('Mode'), findsOneWidget);
-    expect(find.text('Self-destruct'), findsOneWidget);
-  });
+      expect(find.text('Self-Destruct'), findsWidgets);
+      expect(find.text('Usage Limit'), findsOneWidget);
+      expect(find.text('5'), findsOneWidget);
+      expect(find.text('₦2,500.00 / ₦10,000.00'), findsOneWidget);
+    },
+  );
 
   testWidgets('a destination-locked card shows the allowed-categories row', (
     tester,
@@ -152,7 +168,7 @@ void main() {
 
     await pumpScreen(tester);
 
-    expect(find.text('Allowed categories'), findsOneWidget);
+    expect(find.text('Allowed Categories'), findsOneWidget);
     expect(find.text('Travel & Hotels'), findsOneWidget);
   });
 
@@ -171,6 +187,125 @@ void main() {
     verify(() => repo.pause('card_1')).called(1);
     expect(find.text('Resume'), findsOneWidget);
     expect(find.text('Paused'), findsOneWidget);
+  });
+
+  final variants = <CardVariant, (CardLockType?, Color)>{
+    CardVariant.standard: (null, const Color(0xFFE53935)),
+    CardVariant.selfDestruct: (
+      CardLockType.selfDestruct,
+      const Color(0xFF7C5CDB),
+    ),
+    CardVariant.merchantLocked: (
+      CardLockType.merchant,
+      const Color(0xFFB57C50),
+    ),
+    CardVariant.timeLocked: (CardLockType.time, const Color(0xFF2E8B57)),
+    CardVariant.categoryLocked: (
+      CardLockType.category,
+      const Color(0xFF1E90FF),
+    ),
+    CardVariant.budgetLocked: (CardLockType.budget, const Color(0xFF008B8B)),
+  };
+  for (final entry in variants.entries) {
+    testWidgets(
+      '${entry.key.label} details has the reference color and card layout',
+      (tester) async {
+        stubLoaded(
+          locks: [
+            if (entry.value.$1 case final type?) sampleLock(lockType: type),
+          ],
+        );
+        await pumpScreen(tester);
+        final card = tester.widget<BondeVirtualCard>(
+          find.byType(BondeVirtualCard),
+        );
+        expect(card.cardColor, entry.value.$2);
+        expect(card.detailsLayout, isTrue);
+        expect(card.initiallyBlurred, isFalse);
+        expect(
+          tester.getTopLeft(find.text('VISA')).dy,
+          lessThan(tester.getTopLeft(find.text('•••• •••• •••• 4242')).dy),
+        );
+        expect(
+          tester.getTopLeft(find.text('•••• •••• •••• 4242')).dy,
+          lessThan(tester.getTopLeft(find.text('Weekend spending')).dy),
+        );
+        expect(
+          tester.getTopLeft(find.text('CVV')).dx,
+          greaterThan(tester.getTopLeft(find.text('Weekend spending')).dx),
+        );
+        expect(find.text('Active'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('budget details display the actual amount and progress', (
+    tester,
+  ) async {
+    stubLoaded(
+      locks: [sampleLock(lockType: CardLockType.budget)],
+      card: sampleCard(monthlyLimit: '5000.00', totalSpent: '1250.00'),
+    );
+    await pumpScreen(tester);
+    expect(find.text('Budget amount'), findsOneWidget);
+    expect(find.text('₦5,000.00'), findsOneWidget);
+    expect(find.text('₦1,250.00 / ₦5,000.00'), findsOneWidget);
+    expect(find.text('25%'), findsOneWidget);
+    expect(
+      tester
+          .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
+          .value,
+      0.25,
+    );
+  });
+
+  testWidgets('time details include the dates and times from the lock', (
+    tester,
+  ) async {
+    stubLoaded(
+      locks: [
+        sampleLock(
+          lockType: CardLockType.time,
+          config: {
+            'start': '2026-10-01T10:00:00',
+            'end': '2026-10-31T21:00:00',
+          },
+        ),
+      ],
+    );
+    await pumpScreen(tester);
+    expect(find.text('Active Period'), findsOneWidget);
+    expect(
+      find.text('01 Oct 2026 – 31 Oct 2026\n10:00 AM – 09:00 PM'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('View all opens the loaded card transactions', (tester) async {
+    stubLoaded(
+      transactions: [
+        for (var i = 0; i < 6; i++)
+          sampleTransaction(id: 'txn_$i', description: 'Payment $i'),
+      ],
+    );
+    await pumpScreen(tester);
+    await tester.ensureVisible(find.text('View all'));
+    await tester.tap(find.text('View all'));
+    await tester.pumpAndSettle();
+    expect(find.text('Card transactions'), findsOneWidget);
+    expect(find.text('Payment 5'), findsOneWidget);
+  });
+
+  testWidgets('options menu displays the card history', (tester) async {
+    stubLoaded(history: [sampleHistory(event: 'pause')]);
+    await pumpScreen(tester);
+    await tester.tap(find.byTooltip('Card options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View History Log'));
+    await tester.pumpAndSettle();
+    expect(find.text('History log'), findsOneWidget);
+    expect(find.text('pause'), findsOneWidget);
   });
 
   testWidgets('a failed pause keeps Pause and surfaces the snackbar', (

@@ -3,6 +3,7 @@ import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'data/card_credentials.dart';
 import 'data/card_models.dart';
 import 'data/cards_repository.dart';
 
@@ -82,6 +83,8 @@ class CardDetailCubit extends Cubit<CardDetailState> {
 
   final CardsRepository _repository;
   final LoggingService _log;
+
+  Future<CardCredentials> credentials(String id) => _repository.credentials(id);
 
   CardDetailLoaded? get _current {
     final state = this.state;

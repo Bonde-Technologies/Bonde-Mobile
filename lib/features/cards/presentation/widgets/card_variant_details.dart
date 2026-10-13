@@ -6,15 +6,8 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_status_chip.dart';
 import '../../data/card_models.dart';
-import '../card_assets.dart';
-import 'card_png_icon.dart';
 
-/// Detail "rules" panel: one or two rows describing the card's variant and
-/// real limits, always finishing with its lifecycle state chip.
-///
-/// Which rows appear depends on [variant]. Data comes from the card and its
-/// sub-resources only — anything the API does not model (e.g. a self-destruct
-/// usage count) falls back to a neutral label instead of a fabricated number.
+/// Variant-specific rules and lifecycle state, read from the card API.
 class CardVariantDetails extends StatelessWidget {
   const CardVariantDetails({
     super.key,
@@ -32,96 +25,132 @@ class CardVariantDetails extends StatelessWidget {
   final List<CardCategoryDto> categories;
 
   @override
-  Widget build(BuildContext context) {
-    final List<Widget> rows = <Widget>[
-      if (variant == CardVariant.budgetLocked)
-        _budgetBlock(context)
-      else
-        _DetailRow(
-          icon: CardAssets.usageLimit,
-          label: 'Limit status',
-          value: card.spendLimitLabel ?? '—',
-        ),
-      if (variant == CardVariant.selfDestruct)
-        const _DetailRow(
-          icon: CardAssets.selfDestruct,
-          label: 'Mode',
-          value: 'Self-destruct',
-        ),
-      if (variant == CardVariant.merchantLocked)
-        _DetailRow(
-          icon: CardAssets.allowedMerchants,
-          label: 'Allowed merchants',
-          value: merchants.isEmpty
-              ? 'None yet'
-              : merchants.map((m) => m.merchantName).join(', '),
-        ),
-      if (variant == CardVariant.timeLocked)
-        _DetailRow(
-          icon: CardAssets.activePeriod,
-          label: 'Active period',
-          value: _activePeriodLabel,
-        ),
-      if (variant == CardVariant.categoryLocked)
-        _DetailRow(
-          icon: CardAssets.allowedCategories,
-          label: 'Allowed categories',
-          value: _allowedCategoriesLabel,
-        ),
-      const Divider(height: 24, color: Brand.outline),
-      _stateRow(context),
-    ];
-
-    return Container(
-      padding: EdgeInsets.all(context.dsW(16)),
-      decoration: BoxDecoration(
-        color: Brand.surfaceContainer,
-        borderRadius: BorderRadius.circular(context.dsR(16)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: rows,
-      ),
-    );
-  }
-
-  Widget _budgetBlock(BuildContext context) {
-    final String limit = card.hasMonthlyLimit
-        ? MoneyFormatter.format(
-            card.monthlyLimit!,
-            prefix: MoneyFormatter.prefixFor('NGN'),
-          )
-        : '—';
-    return Column(
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(context.dsW(16)),
+    decoration: BoxDecoration(
+      color: Brand.surfaceContainer,
+      borderRadius: BorderRadius.circular(context.dsR(16)),
+    ),
+    child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _DetailRow(
-          icon: CardAssets.maxLimit,
-          label: 'Monthly budget',
-          value: '$limit · ${(card.budgetProgress * 100).round()}% used',
-        ),
-        SizedBox(height: context.dsH(10)),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(context.dsR(4)),
-          child: SizedBox(
-            height: context.dsH(8),
-            child: Stack(
+        if (variant == CardVariant.budgetLocked)
+          _budgetBlock(context)
+        else ...<Widget>[
+          _DetailRow(label: 'Limit status', value: _limitStatus),
+          const Divider(height: 24, color: Brand.background),
+          switch (variant) {
+            CardVariant.selfDestruct => _DetailRow(
+              label: 'Usage Limit',
+              value: _usageLimitLabel,
+            ),
+            CardVariant.merchantLocked => _DetailRow(
+              label: 'Allowed Merchant',
+              value: merchants.isEmpty
+                  ? 'None yet'
+                  : merchants.map((m) => m.merchantName).join(', '),
+            ),
+            CardVariant.timeLocked => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Positioned.fill(
-                  child: ColoredBox(color: Brand.surfaceContainerHigh),
+                Text(
+                  'Active Period',
+                  style: TextStyle(
+                    color: Brand.onSurfaceVariant,
+                    fontSize: context.dsSp(13),
+                  ),
                 ),
-                FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: card.budgetProgress,
-                  child: const ColoredBox(color: Brand.primary),
+                SizedBox(height: context.dsH(4)),
+                Text(
+                  _activePeriodLabel,
+                  style: TextStyle(
+                    color: Brand.onSurface,
+                    fontSize: context.dsSp(13),
+                    fontWeight: FontWeight.w700,
+                    height: 1.3,
+                  ),
                 ),
               ],
             ),
-          ),
-        ),
+            CardVariant.categoryLocked => _DetailRow(
+              label: 'Allowed Categories',
+              value: _allowedCategoriesLabel,
+            ),
+            CardVariant.standard => const _DetailRow(
+              label: 'Restrictions',
+              value: 'None',
+            ),
+            CardVariant.budgetLocked => const SizedBox.shrink(),
+          },
+        ],
+        const Divider(height: 24, color: Brand.background),
+        _stateRow(context),
       ],
-    );
+    ),
+  );
+
+  String _money(String amount) =>
+      MoneyFormatter.format(amount, prefix: MoneyFormatter.prefixFor('NGN'));
+
+  String get _limitStatus {
+    final limit = card.maxSpendLimit ?? card.monthlyLimit;
+    return limit == null
+        ? 'No spending limit'
+        : '${_money(card.totalSpent)} / ${_money(limit)}';
   }
+
+  String get _usageLimitLabel {
+    for (final lock in locks) {
+      if (lock.lockType != CardLockType.selfDestruct || !lock.isActive) {
+        continue;
+      }
+      final limit = int.tryParse('${lock.config['usageLimit']}');
+      if (limit != null && limit > 0) return '$limit';
+    }
+    return '—';
+  }
+
+  Widget _budgetBlock(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: <Widget>[
+      _DetailRow(
+        label: 'Budget amount',
+        value: card.hasMonthlyLimit ? _money(card.monthlyLimit!) : '—',
+      ),
+      SizedBox(height: context.dsH(12)),
+      Row(
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              card.spendLimitLabel ?? '—',
+              style: TextStyle(
+                color: Brand.onSurface,
+                fontSize: context.dsSp(13),
+              ),
+            ),
+          ),
+          SizedBox(width: context.dsW(12)),
+          Text(
+            '${(card.budgetProgress * 100).round()}%',
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(13),
+            ),
+          ),
+        ],
+      ),
+      SizedBox(height: context.dsH(8)),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(context.dsR(4)),
+        child: LinearProgressIndicator(
+          value: card.budgetProgress,
+          minHeight: context.dsH(4),
+          color: Brand.primary,
+          backgroundColor: Brand.surfaceContainerHigh,
+        ),
+      ),
+    ],
+  );
 
   Widget _stateRow(BuildContext context) {
     final (label, color) = switch (card.stateStatus) {
@@ -136,9 +165,8 @@ class CardVariantDetails extends StatelessWidget {
         Text(
           'State',
           style: TextStyle(
-            color: Brand.onSurface,
-            fontSize: context.dsSp(14),
-            fontWeight: FontWeight.w600,
+            color: Brand.onSurfaceVariant,
+            fontSize: context.dsSp(13),
           ),
         ),
         BondeStatusChip(label: label, color: color),
@@ -146,18 +174,16 @@ class CardVariantDetails extends StatelessWidget {
     );
   }
 
-  /// `From 01 Aug 2026` / `Until 30 Sep 2026` / a range, read from the TIME
-  /// lock's config when it carries ISO start/end values.
   String get _activePeriodLabel {
     for (final lock in locks) {
       if (lock.lockType != CardLockType.time || !lock.isActive) continue;
-      final DateTime? from = _configDate(lock, 'start');
-      final DateTime? to = _configDate(lock, 'end');
+      final from = _configDate(lock, 'start');
+      final to = _configDate(lock, 'end');
       if (from != null && to != null) {
-        return '${DateHelpers.short(from)} – ${DateHelpers.short(to)}';
+        return '${DateHelpers.short(from)} – ${DateHelpers.short(to)}\n${DateHelpers.time(from)} – ${DateHelpers.time(to)}';
       }
-      if (from != null) return 'From ${DateHelpers.short(from)}';
-      if (to != null) return 'Until ${DateHelpers.short(to)}';
+      if (from != null) return 'From ${DateHelpers.full(from)}';
+      if (to != null) return 'Until ${DateHelpers.full(to)}';
       return 'Enabled';
     }
     return '—';
@@ -165,8 +191,8 @@ class CardVariantDetails extends StatelessWidget {
 
   String get _allowedCategoriesLabel {
     final allowed = categories
-        .where((CardCategoryDto c) => c.isAllowed)
-        .map((CardCategoryDto c) => c.label)
+        .where((c) => c.isAllowed)
+        .map((c) => c.label)
         .toList();
     return allowed.isEmpty ? 'None allowed' : allowed.join(', ');
   }
@@ -178,49 +204,38 @@ class CardVariantDetails extends StatelessWidget {
 }
 
 class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
+  const _DetailRow({required this.label, required this.value});
 
-  final String icon;
   final String label;
   final String value;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(vertical: context.dsH(6)),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        CardPngIcon(icon, color: Brand.onSurfaceVariant, size: 20),
-        SizedBox(width: context.dsW(12)),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                label,
-                style: TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(13),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              SizedBox(height: context.dsH(2)),
-              Text(
-                value,
-                style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(14),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: <Widget>[
+      Expanded(
+        flex: 4,
+        child: Text(
+          label,
+          style: TextStyle(
+            color: Brand.onSurfaceVariant,
+            fontSize: context.dsSp(13),
           ),
         ),
-      ],
-    ),
+      ),
+      SizedBox(width: context.dsW(12)),
+      Expanded(
+        flex: 5,
+        child: Text(
+          value,
+          textAlign: TextAlign.right,
+          style: TextStyle(
+            color: Brand.onSurface,
+            fontSize: context.dsSp(14),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    ],
   );
 }
