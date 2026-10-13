@@ -487,15 +487,24 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Destroy card?'), findsOneWidget);
-      expect(find.text('Delete card'), findsNothing);
+      expect(find.text('Delete Card Permanently'), findsNothing);
       verifyNever(() => repo.cancel(any()));
       await tester.tap(find.widgetWithText(FilledButton, 'Destroy'));
       await tester.pumpAndSettle();
-      expect(find.text('Delete card'), findsOneWidget);
-      expect(find.text('Destroy'), findsNothing);
+      expect(find.text('Delete Card Permanently'), findsOneWidget);
+      expect(find.text('Destroy'), findsOneWidget);
+      expect(find.text('Pause'), findsOneWidget);
+      expect(find.text('Edit Rules'), findsOneWidget);
       verify(() => repo.cancel('card_1')).called(1);
       verifyNever(() => repo.delete(any()));
-      await tester.tap(find.text('Delete card'));
+      await tester.tap(find.text('Pause'));
+      await tester.tap(find.text('Edit Rules'));
+      await tester.tap(find.text('Destroy'));
+      await tester.pumpAndSettle();
+      expect(find.text('Destroy card?'), findsNothing);
+      verifyNever(() => repo.pause(any()));
+      verifyNever(() => repo.cancel(any()));
+      await tester.tap(find.text('Delete Card Permanently'));
       await tester.pumpAndSettle();
       expect(find.text('Delete card?'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
@@ -508,12 +517,12 @@ void main() {
   testWidgets('cancelling deletion keeps the destroyed card', (tester) async {
     stubLoaded(card: sampleCard(status: CardStatus.cancelled));
     await pumpScreen(tester);
-    await tester.tap(find.text('Delete card'));
+    await tester.tap(find.text('Delete Card Permanently'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Cancel'));
     await tester.pumpAndSettle();
     expect(find.text('Card Details'), findsOneWidget);
-    expect(find.text('Delete card'), findsOneWidget);
+    expect(find.text('Delete Card Permanently'), findsOneWidget);
     verifyNever(() => repo.delete(any()));
   });
 
@@ -525,12 +534,12 @@ void main() {
       const ApiFailure(kind: FailureKind.network, message: 'Connection lost'),
     );
     await pumpScreen(tester);
-    await tester.tap(find.text('Delete card'));
+    await tester.tap(find.text('Delete Card Permanently'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(find.text('Connection lost'), findsOneWidget);
-    expect(find.text('Delete card'), findsOneWidget);
+    expect(find.text('Delete Card Permanently'), findsOneWidget);
     expect(find.text('Card Details'), findsOneWidget);
   });
 

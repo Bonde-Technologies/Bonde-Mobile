@@ -24,6 +24,7 @@ import 'widgets/card_action_confirmation_sheet.dart';
 import 'widgets/card_png_icon.dart';
 import 'widgets/card_variant_details.dart';
 import 'widgets/cards_skeletons.dart';
+import 'widgets/delete_card_permanent_widget.dart';
 import 'widgets/transaction_item_tile.dart';
 
 /// Card details: the card face, its lifecycle actions (pause/resume/destroy),
@@ -235,7 +236,6 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           onPause: _togglePause,
           onEditRules: _editRules,
           onDestroy: _confirmDestroy,
-          onDelete: _confirmDelete,
         ),
         if (state.variant != CardVariant.standard) ...<Widget>[
           SizedBox(height: context.dsH(16)),
@@ -249,21 +249,9 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
         ],
         if (state.card.stateStatus == CardStateStatus.destroyed) ...<Widget>[
           SizedBox(height: context.dsH(16)),
-          Container(
-            padding: EdgeInsets.all(context.dsW(16)),
-            decoration: BoxDecoration(
-              color: Brand.rejectFill,
-              border: Border.all(color: Brand.rejectBorder),
-              borderRadius: BorderRadius.circular(context.dsR(16)),
-            ),
-            child: Text(
-              'This card has been destroyed. Future payments will fail.',
-              style: TextStyle(
-                color: Brand.error,
-                fontSize: context.dsSp(12),
-                height: 1.3,
-              ),
-            ),
+          DeleteCardPermanentWidget(
+            onDeletePressed: _busy ? null : _confirmDelete,
+            isLoading: _busy,
           ),
         ],
         SizedBox(height: context.dsH(16)),

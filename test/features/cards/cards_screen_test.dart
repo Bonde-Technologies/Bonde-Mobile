@@ -82,7 +82,7 @@ void main() {
     (widget) => widget is CardPngIcon && widget.asset == CardAssets.filter,
   );
 
-  Finder pillIn(String label, int wrapIndex) => find.descendant(
+  Finder filterOption(String label, int wrapIndex) => find.descendant(
     of: find.byType(Wrap).at(wrapIndex),
     matching: find.text(label),
   );
@@ -190,7 +190,7 @@ void main() {
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard()]));
     when(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:PAUSED'),
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard(id: 'paused_1')]));
 
     await pumpScreen(tester);
@@ -198,13 +198,13 @@ void main() {
     await tester.tap(filterButton());
     await tester.pumpAndSettle();
 
-    await tester.tap(pillIn('Paused', 0));
+    await tester.tap(filterOption('Active', 1));
     await tester.pump();
-    await tester.tap(find.text('Apply filter'));
+    await tester.tap(find.text('Apply Filter'));
     await tester.pumpAndSettle();
 
     verify(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:PAUSED'),
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
     ).called(1);
   });
 
@@ -230,14 +230,70 @@ void main() {
 
     await tester.tap(filterButton());
     await tester.pumpAndSettle();
-    await tester.tap(pillIn('Merchant-Locked', 1));
+    await tester.tap(filterOption('Merchant-Locked', 0));
     await tester.pump();
-    await tester.tap(find.text('Apply filter'));
+    await tester.tap(find.text('Apply Filter'));
     await tester.pumpAndSettle();
 
     expect(find.text('•••• •••• •••• 4242'), findsOneWidget);
     expect(find.text('•••• •••• •••• 9977'), findsNothing);
     expect(find.text('No cards match'), findsNothing);
+  });
+
+  testWidgets('Expired selects cards whose expiry date has passed', (
+    tester,
+  ) async {
+    final cards = <CardDto>[
+      sampleCard(
+        id: 'a1',
+        expirationDate: DateTime.now().add(const Duration(days: 1)),
+      ),
+      sampleCard(
+        id: 'a2',
+        last4: '9977',
+        expirationDate: DateTime.now().subtract(const Duration(days: 1)),
+      ),
+    ];
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer((_) async => _page(cards));
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+    ).thenAnswer((_) async => _page(cards));
+    await pumpScreen(tester);
+    await tester.tap(filterButton());
+    await tester.pumpAndSettle();
+    await tester.tap(filterOption('Expired', 1));
+    await tester.tap(find.text('Apply Filter'));
+    await tester.pumpAndSettle();
+    expect(find.text('•••• •••• •••• 9977'), findsOneWidget);
+    expect(find.text('•••• •••• •••• 4242'), findsNothing);
+  });
+
+  testWidgets('Reset clears the staged type and status filters', (
+    tester,
+  ) async {
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer(
+      (_) async => _page(<CardDto>[
+        sampleCard(id: 'a1'),
+        sampleCard(id: 'a2', last4: '9977'),
+      ]),
+    );
+    await pumpScreen(tester);
+    await tester.tap(filterButton());
+    await tester.pumpAndSettle();
+    await tester.tap(filterOption('Merchant-Locked', 0));
+    await tester.tap(filterOption('Destroyed', 1));
+    await tester.tap(find.text('Reset'));
+    await tester.pump();
+    expect(find.text('Filter cards'), findsOneWidget);
+    await tester.tap(find.text('Apply Filter'));
+    await tester.pumpAndSettle();
+    expect(find.text('•••• •••• •••• 4242'), findsOneWidget);
+    expect(find.text('•••• •••• •••• 9977'), findsOneWidget);
+    expect(cubit.filter.isDefault, isTrue);
   });
 
   testWidgets('tapping a card opens the card detail route', (tester) async {

@@ -7,7 +7,7 @@ import '../card_assets.dart';
 import 'card_png_icon.dart';
 
 /// Three-tile action bar under the card face: Pause/Resume, Edit Rules and
-/// Destroy. Destroyed cards instead expose Delete card.
+/// Destroy. All three actions remain visible and disabled after destruction.
 ///
 /// Pause/Resume swaps based on [CardDto.status] and is disabled once the card
 /// is destroyed. Local and provider-issued cards can both be destroyed.
@@ -18,7 +18,6 @@ class CardActionButtonsBar extends StatelessWidget {
     this.onPause,
     this.onEditRules,
     this.onDestroy,
-    this.onDelete,
     this.busy = false,
   });
 
@@ -28,7 +27,6 @@ class CardActionButtonsBar extends StatelessWidget {
   final ValueChanged<bool>? onPause;
   final VoidCallback? onEditRules;
   final VoidCallback? onDestroy;
-  final VoidCallback? onDelete;
 
   /// True while a lifecycle action is in flight; blocks every tile.
   final bool busy;
@@ -38,16 +36,6 @@ class CardActionButtonsBar extends StatelessWidget {
     final bool destroyed = card.status == CardStatus.cancelled;
     final bool paused = card.status == CardStatus.paused;
 
-    if (destroyed) {
-      return _ActionButton(
-        iconAsset: CardAssets.deleteCard,
-        label: 'Delete card',
-        onTap: busy ? null : onDelete,
-        destructive: true,
-        loading: busy,
-      );
-    }
-
     return Row(
       children: <Widget>[
         Expanded(
@@ -55,7 +43,8 @@ class CardActionButtonsBar extends StatelessWidget {
             iconAsset: paused ? CardAssets.cardResumed : CardAssets.pause,
             label: paused ? 'Resume' : 'Pause',
             onTap: destroyed || busy ? null : () => onPause?.call(!paused),
-            loading: busy,
+            loading: busy && !destroyed,
+            dimmed: destroyed,
           ),
         ),
         SizedBox(width: context.dsW(10)),
@@ -64,6 +53,7 @@ class CardActionButtonsBar extends StatelessWidget {
             iconAsset: CardAssets.limitChanged,
             label: 'Edit Rules',
             onTap: destroyed || busy ? null : onEditRules,
+            dimmed: destroyed,
           ),
         ),
         SizedBox(width: context.dsW(10)),
@@ -71,8 +61,9 @@ class CardActionButtonsBar extends StatelessWidget {
           child: _ActionButton(
             iconAsset: CardAssets.selfDestruct,
             label: 'Destroy',
-            onTap: busy ? null : onDestroy,
+            onTap: destroyed || busy ? null : onDestroy,
             destructive: true,
+            dimmed: destroyed,
           ),
         ),
       ],
@@ -87,6 +78,7 @@ class _ActionButton extends StatelessWidget {
     this.onTap,
     this.destructive = false,
     this.loading = false,
+    this.dimmed = false,
   });
 
   final String label;
@@ -95,12 +87,13 @@ class _ActionButton extends StatelessWidget {
   final VoidCallback? onTap;
   final bool destructive;
   final bool loading;
+  final bool dimmed;
 
   @override
   Widget build(BuildContext context) {
     final Color tint = destructive
         ? Brand.error
-        : onTap == null
+        : onTap == null && !dimmed
         ? Brand.outline
         : Brand.onSurface;
     const Color fill = Brand.surfaceContainer;
@@ -117,6 +110,12 @@ class _ActionButton extends StatelessWidget {
             color: fill,
             borderRadius: BorderRadius.circular(context.dsR(12)),
           ),
+          foregroundDecoration: dimmed
+              ? BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(context.dsR(12)),
+                )
+              : null,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
@@ -132,7 +131,6 @@ class _ActionButton extends StatelessWidget {
                   iconAsset,
                   color: tint,
                   size: 16,
-                  untinted: iconAsset == CardAssets.deleteCard,
                 ),
               SizedBox(width: context.dsW(6)),
               Flexible(

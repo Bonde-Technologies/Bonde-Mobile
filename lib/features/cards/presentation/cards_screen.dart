@@ -200,13 +200,21 @@ class _CardsScreenState extends State<CardsScreen> {
     );
   }
 
-  /// Applies the client-side rules filter over the loaded page (the API can
-  /// only filter by status).
+  /// Applies card type and expiry state over the server-filtered records.
   List<CardDto> _filtered(CardsListLoaded state) {
     final variant = _filter.variantType;
-    if (variant == null) return state.items;
     return state.items
-        .where((card) => state.variantOf(card) == variant)
+        .where(
+          (card) =>
+              (variant == null || state.variantOf(card) == variant) &&
+              switch (_filter.status) {
+                CardsStatusFilter.active =>
+                  card.stateStatus == CardStateStatus.active,
+                CardsStatusFilter.expired =>
+                  card.stateStatus == CardStateStatus.expired,
+                _ => true,
+              },
+        )
         .toList();
   }
 }

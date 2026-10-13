@@ -54,7 +54,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
                 CardConfirmationAction.delete => CardAssets.deleteCard,
               },
               untinted: true,
-              size: 72,
+              size: 98,
             ),
             SizedBox(height: context.dsH(20)),
             Text(

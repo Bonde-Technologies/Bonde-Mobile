@@ -3,12 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
-import '../../../../core/widgets/bonde_filter_pill.dart';
 import '../../cards_list_cubit.dart';
 import '../../data/card_models.dart';
 
-/// Presents the filter sheet and resolves to a [CardsFilter], or `null` when
-/// dismissed without applying.
 Future<CardsFilter?> showFilterCardsSheet(
   BuildContext context,
   CardsFilter initial,
@@ -19,11 +16,8 @@ Future<CardsFilter?> showFilterCardsSheet(
   builder: (_) => _FilterCardsBottomSheet(initial: initial),
 );
 
-/// "Filter cards" sheet: a status filter applied server-side and a variant
-/// ("auto rules") filter applied client-side against the loaded variants.
 class _FilterCardsBottomSheet extends StatefulWidget {
   const _FilterCardsBottomSheet({required this.initial});
-
   final CardsFilter initial;
 
   @override
@@ -32,110 +26,121 @@ class _FilterCardsBottomSheet extends StatefulWidget {
 }
 
 class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
-  late CardsStatusFilter _status;
-  CardVariant? _variant;
+  late CardsStatusFilter _status = widget.initial.status;
+  late CardVariant? _variant = widget.initial.variantType;
 
-  @override
-  void initState() {
-    super.initState();
-    _status = widget.initial.status;
-    _variant = widget.initial.variantType;
-  }
+  void _reset() => setState(() {
+    _status = CardsStatusFilter.all;
+    _variant = null;
+  });
 
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
+      color: const Color(0xFF1B1A1C),
       borderRadius: BorderRadius.vertical(
         top: Radius.circular(context.dsR(28)),
       ),
     ),
-    padding: EdgeInsets.fromLTRB(
-      context.dsW(20),
-      context.dsH(16),
-      context.dsW(20),
-      context.dsH(16),
-    ),
+    padding: EdgeInsets.all(context.dsW(20)),
     child: SafeArea(
       top: false,
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(
-                  'Filter cards',
-                  style: TextStyle(
-                    color: Brand.onSurface,
-                    fontSize: context.dsSp(18),
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Container(
-                    width: context.dsW(32),
-                    height: context.dsW(32),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: Brand.surfaceContainerHigh,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: SizedBox.square(
+                dimension: context.dsW(36),
+                child: IconButton(
+                  tooltip: 'Close filter',
+                  style: IconButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    backgroundColor: const Color(0xFF161618),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.dsR(10)),
                     ),
-                    child: Icon(
-                      Icons.close,
-                      color: Brand.onSurface,
-                      size: context.dsW(18),
-                    ),
                   ),
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: Icon(Icons.close, size: context.dsW(18)),
                 ),
-              ],
+              ),
+            ),
+            SizedBox(height: context.dsH(16)),
+            Text(
+              'Filter cards',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: context.dsSp(20),
+                fontWeight: FontWeight.w700,
+              ),
             ),
             SizedBox(height: context.dsH(20)),
-            const _SectionLabel('Status'),
-            SizedBox(height: context.dsH(10)),
-            Wrap(
-              spacing: context.dsW(8),
-              runSpacing: context.dsH(8),
-              children: <Widget>[
-                for (final option in CardsStatusFilter.values)
-                  BondeFilterPill(
-                    label: option.label,
-                    isSelected: _status == option,
-                    onTap: () => setState(() => _status = option),
-                  ),
-              ],
-            ),
-            SizedBox(height: context.dsH(20)),
-            const _SectionLabel('Rules'),
-            SizedBox(height: context.dsH(10)),
-            Wrap(
-              spacing: context.dsW(8),
-              runSpacing: context.dsH(8),
-              children: <Widget>[
-                BondeFilterPill(
-                  label: 'All rules',
-                  isSelected: _variant == null,
-                  onTap: () => setState(() => _variant = null),
+            const _SectionLabel('Card Type'),
+            SizedBox(height: context.dsH(12)),
+            _OptionGrid(
+              children: [
+                _RadioOption(
+                  label: 'All type',
+                  selected: _variant == null,
+                  onSelect: () => setState(() => _variant = null),
                 ),
                 for (final variant in CardVariant.values)
-                  BondeFilterPill(
+                  _RadioOption(
                     label: variant.label,
-                    isSelected: _variant == variant,
-                    onTap: () => setState(() => _variant = variant),
+                    selected: _variant == variant,
+                    onSelect: () => setState(() => _variant = variant),
                   ),
               ],
             ),
             SizedBox(height: context.dsH(24)),
+            const _SectionLabel('Card Status'),
+            SizedBox(height: context.dsH(12)),
+            _OptionGrid(
+              children: [
+                for (final status in const [
+                  CardsStatusFilter.all,
+                  CardsStatusFilter.active,
+                  CardsStatusFilter.expired,
+                  CardsStatusFilter.cancelled,
+                ])
+                  _RadioOption(
+                    label: status.label,
+                    selected: _status == status,
+                    onSelect: () => setState(() => _status = status),
+                  ),
+              ],
+            ),
+            SizedBox(height: context.dsH(28)),
             BondeButton.primary(
-              label: 'Apply filter',
+              label: 'Apply Filter',
               onPressed: () => Navigator.of(
                 context,
               ).pop(CardsFilter(status: _status, variantType: _variant)),
             ),
-            SizedBox(height: context.dsH(8)),
+            SizedBox(height: context.dsH(16)),
+            Center(
+              child: TextButton(
+                onPressed: _reset,
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.dsW(16),
+                    vertical: context.dsH(8),
+                  ),
+                ),
+                child: Text(
+                  'Reset',
+                  style: TextStyle(
+                    fontSize: context.dsSp(15),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -145,17 +150,101 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
 
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);
-
   final String text;
 
   @override
   Widget build(BuildContext context) => Text(
     text,
     style: TextStyle(
-      color: Brand.onSurfaceVariant,
-      fontSize: context.dsSp(13),
-      fontWeight: FontWeight.w600,
-      letterSpacing: 0.3,
+      color: const Color(0xFF8E8E93),
+      fontSize: context.dsSp(14),
+      fontWeight: FontWeight.w500,
+    ),
+  );
+}
+
+/// Two columns like the reference, with row heights that can grow with text.
+class _OptionGrid extends StatelessWidget {
+  const _OptionGrid({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final gap = context.dsW(8);
+      return Wrap(
+        spacing: gap,
+        runSpacing: context.dsH(8),
+        children: [
+          for (final child in children)
+            SizedBox(width: (constraints.maxWidth - gap) / 2, child: child),
+        ],
+      );
+    },
+  );
+}
+
+class _RadioOption extends StatelessWidget {
+  const _RadioOption({
+    required this.label,
+    required this.selected,
+    required this.onSelect,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onSelect;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    checked: selected,
+    inMutuallyExclusiveGroup: true,
+    child: InkWell(
+      onTap: onSelect,
+      borderRadius: BorderRadius.circular(context.dsR(8)),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: context.dsH(44)),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: context.dsH(6)),
+          child: Row(
+            children: [
+              Container(
+                width: context.dsW(20),
+                height: context.dsW(20),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected ? Brand.primary : const Color(0xFF8E8E93),
+                    width: 2,
+                  ),
+                ),
+                child: selected
+                    ? Center(
+                        child: Container(
+                          width: context.dsW(8),
+                          height: context.dsW(8),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Brand.primary,
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+              SizedBox(width: context.dsW(10)),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: context.dsSp(14),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     ),
   );
 }

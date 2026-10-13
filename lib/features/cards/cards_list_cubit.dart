@@ -67,17 +67,19 @@ class CardsListFailure extends CardsListState {
   final ApiFailure failure;
 }
 
-/// Server-side status tab for the card list. `All` maps to no filter; the rest
-/// become `filter=status:…`.
+/// Status selection for the card list. Expired fetches ACTIVE records and the
+/// view then checks their expiry dates; it is not a backend CardStatus value.
 enum CardsStatusFilter {
   all,
   active,
+  expired,
   paused,
   cancelled;
 
   String? get backendFilter => switch (this) {
     CardsStatusFilter.all => null,
     CardsStatusFilter.active => 'status:ACTIVE',
+    CardsStatusFilter.expired => 'status:ACTIVE',
     CardsStatusFilter.paused => 'status:PAUSED',
     CardsStatusFilter.cancelled => 'status:CANCELLED',
   };
@@ -85,6 +87,7 @@ enum CardsStatusFilter {
   String get label => switch (this) {
     CardsStatusFilter.all => 'All status',
     CardsStatusFilter.active => 'Active',
+    CardsStatusFilter.expired => 'Expired',
     CardsStatusFilter.paused => 'Paused',
     CardsStatusFilter.cancelled => 'Destroyed',
   };
