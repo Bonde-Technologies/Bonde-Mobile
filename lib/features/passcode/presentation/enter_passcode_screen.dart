@@ -37,8 +37,8 @@ class EnterPasscodeScreen extends StatefulWidget {
   /// Explanatory one-liner shown under the title.
   final String reason;
 
-  /// Hook for the transaction flow. Not wired yet: when omitted the screen
-  /// stays put after a successful validation.
+  /// Called once after successful passcode or biometric verification.
+  /// When omitted, successful validation unlocks the session and opens home.
   final void Function(String passcode)? onValidated;
 
   @override
@@ -90,7 +90,6 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     try {
       await _repository.validate(code);
       if (!mounted) return;
-      widget.onValidated?.call(code);
       _handleValidateSuccess();
     } on ApiFailure catch (failure) {
       if (!mounted) return;

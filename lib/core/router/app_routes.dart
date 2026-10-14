@@ -52,8 +52,8 @@ abstract final class AppRoutes {
   /// bottom nav bar, and both of its answers leave via `go(AppRoutes.notifications)`.
   static const notificationPermission = '/notification-permission';
 
-  // Quick-action destinations from the home screen. These are placeholders
-  // until the wallet and card-creation features land.
+  // Quick-action destinations from the home screen.
+  static const withdrawWallet = '$appShell/withdraw';
   static const fundWallet = '$appShell/fund-wallet';
   static const createCard = '$appShell/create-card';
   static const approvals = '$appShell/approvals';

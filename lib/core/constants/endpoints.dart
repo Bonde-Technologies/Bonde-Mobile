@@ -33,6 +33,9 @@ abstract final class Endpoints {
   static const account = '$_base/account';
   static const wallet = '$_base/wallet';
   static const walletDepositAccount = '$_base/wallet/deposit-account';
+  static const walletBankAccounts = '$_base/wallet/bank-accounts';
+  static const walletBanks = '$_base/wallet/banks';
+  static const walletResolveAccount = '$_base/wallet/resolve-account';
   static const walletWithdrawals = '$_base/wallet/withdrawals';
 
   // Cards

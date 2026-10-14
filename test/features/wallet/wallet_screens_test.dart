@@ -1,0 +1,338 @@
+import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/di/di.dart';
+import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/services/biometric_service.dart';
+import 'package:bonde/core/services/ui_feedback_service.dart';
+import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/widgets/bonde_button.dart';
+import 'package:bonde/features/home/data/home_models.dart';
+import 'package:bonde/features/passcode/data/passcode_repository.dart';
+import 'package:bonde/features/wallet/data/wallet_repository.dart';
+import 'package:bonde/features/wallet/presentation/wallet_flow_screens.dart';
+import 'package:bonde/features/wallet/presentation/wallet_screen.dart';
+import 'package:bonde/features/wallet/presentation/widgets/wallet_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import '../../helpers/asset_mock.dart';
+import '../../helpers/viewport.dart';
+
+class MockRepo extends Mock implements WalletRepository {}
+
+class MockPasscode extends Mock implements PasscodeRepository {}
+
+class MockBiometric extends Mock implements BiometricService {}
+
+const bank = WalletBank(name: 'Access Bank', code: '044');
+const account = WithdrawalAccount(
+  bank: bank,
+  number: '0690000034',
+  name: 'VERIFIED OWNER',
+);
+Map<String, dynamic> wallet() => {
+  'id': 'wallet-1',
+  'balance': '2000.00',
+  'currency': 'NGN',
+};
+void main() {
+  late MockRepo repo;
+  setUp(() {
+    repo = MockRepo();
+    getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
+    when(() => repo.wallet()).thenAnswer((_) async => wallet());
+    when(() => repo.transactions()).thenAnswer((_) async => []);
+    when(() => repo.cardSpend('NGN')).thenAnswer((_) async => CardSpend.none);
+    when(() => repo.savedAccounts()).thenAnswer((_) async => []);
+    when(() => repo.banks()).thenAnswer(
+      (_) async => [bank, const WalletBank(name: 'Wema Bank', code: '035')],
+    );
+  });
+  tearDown(() async {
+    await getIt.reset();
+  });
+  Future<void> pump(WidgetTester tester, Widget screen) async {
+    setDesignViewport(tester);
+    mockImageAssets(tester);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: BondeTheme.dark(),
+        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+        home: screen,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('amount presets and decimal keypad pass exact money', (
+    tester,
+  ) async {
+    String? result;
+    await pump(
+      tester,
+      Scaffold(
+        body: WalletAmountEntry(
+          currency: 'NGN',
+          onContinue: (value) => result = value,
+        ),
+      ),
+    );
+    await tester.tap(find.text('1'));
+    await tester.tap(find.text('.'));
+    await tester.tap(find.text('2'));
+    await tester.tap(find.text('5'));
+    await tester.tap(find.text('9'));
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    expect(result, '1.25');
+    await tester.tap(find.text('₦100.00'));
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    expect(result, '100.00');
+  });
+  testWidgets(
+    'funding uses real deposit details and does not create a deposit',
+    (tester) async {
+      when(() => repo.depositAccount()).thenAnswer(
+        (_) async => {
+          'bankName': 'Wema Bank',
+          'accountNumber': '8061234567',
+          'accountName': 'BONDE OWNER',
+          'currency': 'NGN',
+          'expiresAt': null,
+        },
+      );
+      await pump(tester, FundWalletScreen(repository: repo));
+      await tester.tap(find.text('₦100.00'));
+      await tester.pump();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('Funding Details'), findsOneWidget);
+      expect(find.text('8061234567'), findsOneWidget);
+      expect(find.text('BONDE OWNER'), findsOneWidget);
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(find.text('Awaiting your transfer'), findsOneWidget);
+      verify(() => repo.depositAccount()).called(1);
+    },
+  );
+  testWidgets(
+    'saved bank selection carries the server account ID into withdrawals',
+    (tester) async {
+      const saved = WithdrawalAccount(
+        id: 'saved-account-1',
+        bank: bank,
+        number: '0690000034',
+        name: 'VERIFIED OWNER',
+      );
+      when(() => repo.savedAccounts()).thenAnswer((_) async => [saved]);
+      await pump(tester, WithdrawScreen(repository: repo));
+      await tester.tap(find.text('Access Bank'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<WithdrawAmountScreen>(find.byType(WithdrawAmountScreen))
+            .account
+            .id,
+        'saved-account-1',
+      );
+    },
+  );
+  testWidgets(
+    'save checkbox links a verified account to backend and returns its ID',
+    (tester) async {
+      const saved = WithdrawalAccount(
+        id: 'saved-account-1',
+        bank: bank,
+        number: '0690000034',
+        name: 'VERIFIED OWNER',
+      );
+      when(
+        () => repo.resolve(bank, account.number),
+      ).thenAnswer((_) async => account);
+      when(() => repo.saveAccount(account)).thenAnswer((_) async => saved);
+      WithdrawalAccount? selected;
+      await pump(
+        tester,
+        Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                selected = await walletPush<WithdrawalAccount>(
+                  context,
+                  AddBankDetailsScreen(repository: repo),
+                );
+              },
+              child: const Text('Add account'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Add account'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Choose bank'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Access Bank'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), account.number);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(selected?.id, 'saved-account-1');
+      verify(() => repo.saveAccount(account)).called(1);
+    },
+  );
+  testWidgets('bank picker searches supported backend banks', (tester) async {
+    await pump(tester, SelectBankScreen(repository: repo));
+    expect(find.text('Wema Bank'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'access');
+    await tester.pump();
+    expect(find.text('Access Bank'), findsOneWidget);
+    expect(find.text('Wema Bank'), findsNothing);
+  });
+  testWidgets(
+    'bank details continue remains disabled until provider verifies',
+    (tester) async {
+      when(
+        () => repo.resolve(bank, account.number),
+      ).thenAnswer((_) async => account);
+      when(() => repo.saveAccount(account)).thenAnswer((_) async => account);
+      await pump(tester, AddBankDetailsScreen(repository: repo));
+      expect(
+        tester.widget<BondeButton>(find.byType(BondeButton)).onPressed,
+        isNull,
+      );
+      await tester.tap(find.text('Choose bank'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Access Bank'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), account.number);
+      await tester.pumpAndSettle();
+      expect(find.text('VERIFIED OWNER'), findsOneWidget);
+      expect(
+        tester.widget<BondeButton>(find.byType(BondeButton)).onPressed,
+        isNotNull,
+      );
+    },
+  );
+  testWidgets(
+    'provider lookup failure uses global snackbar and blocks continue',
+    (tester) async {
+      when(() => repo.resolve(bank, account.number)).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.business,
+          message: 'Invalid bank account',
+        ),
+      );
+      await pump(tester, AddBankDetailsScreen(repository: repo));
+      await tester.tap(find.text('Choose bank'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Access Bank'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), account.number);
+      await tester.pumpAndSettle();
+      expect(find.text('Invalid bank account'), findsOneWidget);
+      expect(
+        tester.widget<BondeButton>(find.byType(BondeButton)).onPressed,
+        isNull,
+      );
+    },
+  );
+  testWidgets('insufficient funds blocks withdrawal before authorization', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      WithdrawAmountScreen(
+        repository: repo,
+        wallet: wallet(),
+        account: account,
+      ),
+    );
+    await tester.tap(find.text('₦5,000.00'));
+    await tester.pump();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Amount exceeds your available balance.'), findsOneWidget);
+    expect(find.text('Confirm Withdrawal'), findsNothing);
+  });
+  testWidgets(
+    'passcode authorizes one withdrawal and pending response stays pending',
+    (tester) async {
+      final passcode = MockPasscode();
+      final biometric = MockBiometric();
+      getIt.registerSingleton<PasscodeRepository>(passcode);
+      getIt.registerSingleton<BiometricService>(biometric);
+      when(() => passcode.validate('1234')).thenAnswer((_) async {});
+      when(
+        () => repo.withdraw(
+          account: account,
+          amount: '100.00',
+          currency: 'NGN',
+          narration: '',
+        ),
+      ).thenAnswer(
+        (_) async => {
+          'id': 'transaction-1',
+          'amount': '100.00',
+          'currency': 'NGN',
+          'status': 'PENDING',
+        },
+      );
+      await pump(
+        tester,
+        WithdrawAmountScreen(
+          repository: repo,
+          wallet: wallet(),
+          account: account,
+        ),
+      );
+      await tester.tap(find.text('₦100.00'));
+      await tester.pump();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirm withdrawal'));
+      await tester.pumpAndSettle();
+      for (final digit in ['1', '2', '3', '4']) {
+        await tester.tap(find.text(digit));
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pumpAndSettle();
+      expect(find.text('Withdrawal in progress'), findsOneWidget);
+      expect(find.text('Withdrawal Successful'), findsNothing);
+      verify(
+        () => repo.withdraw(
+          account: account,
+          amount: '100.00',
+          currency: 'NGN',
+          narration: '',
+        ),
+      ).called(1);
+    },
+  );
+  testWidgets('wallet dashboard uses wallet icons and loads real balance', (
+    tester,
+  ) async {
+    await pump(tester, WalletScreen(repository: repo));
+    expect(find.text('₦2,000.00'), findsWidgets);
+    expect(find.text('Budgeting'), findsOneWidget);
+    expect(find.text('No transactions yet'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  for (final viewport in kConstrainedViewports) {
+    testWidgets('amount entry fits ${viewport.label}', (tester) async {
+      setViewport(tester, viewport.size);
+      mockImageAssets(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          home: Scaffold(
+            body: WalletAmountEntry(currency: 'NGN', onContinue: (_) {}),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

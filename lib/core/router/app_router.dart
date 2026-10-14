@@ -32,6 +32,8 @@ import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
+import '../../features/wallet/presentation/wallet_flow_screens.dart';
+import '../../features/wallet/presentation/wallet_screen.dart';
 import '../config/app_globals.dart';
 import '../di/di.dart';
 import '../models/session_state.dart';
@@ -297,7 +299,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.wallet,
-            builder: (_, _) => const _WalletScreen(),
+            builder: (_, _) => const WalletScreen(),
           ),
         ],
       ),
@@ -353,7 +355,11 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.fundWallet,
-    builder: (_, _) => const _Placeholder(title: 'Fund Wallet'),
+    builder: (_, _) => const FundWalletScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.withdrawWallet,
+    builder: (_, _) => const WithdrawScreen(),
   ),
   GoRoute(
     path: AppRoutes.createCard,
@@ -378,12 +384,6 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _WalletScreen extends StatelessWidget {
-  const _WalletScreen();
-  @override
-  Widget build(BuildContext context) => const _Placeholder(title: 'Wallet');
-}
 
 class _TransactionsScreen extends StatelessWidget {
   const _TransactionsScreen();

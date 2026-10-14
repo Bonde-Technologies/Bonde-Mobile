@@ -19,6 +19,7 @@ class BondeBalanceCard extends StatefulWidget {
     required this.balance,
     this.gain = '+\$1,280.44 today',
     this.tag = 'ACTIVE',
+    this.showFooter = true,
     this.blurRadius = 8.0,
     this.initiallyBlurred = false,
     this.onVisibilityToggled,
@@ -28,6 +29,9 @@ class BondeBalanceCard extends StatefulWidget {
   final String balance;
   final String gain;
   final String? tag;
+
+  /// Hide the gain/tag footer for a compact wallet balance summary.
+  final bool showFooter;
 
   /// Gaussian sigma applied to the amount (and gain/tag row) when blurred.
   final double blurRadius;
@@ -122,48 +126,50 @@ class _BondeBalanceCardState extends State<BondeBalanceCard> {
                 ),
               ],
             ),
-            SizedBox(height: context.dsH(16.0)),
-            ImageFiltered(
-              imageFilter: _blur(),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      widget.gain,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: context.dsSp(15.0),
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  if (widget.tag != null) ...[
-                    SizedBox(width: context.dsW(12.0)),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.dsW(10.0),
-                        vertical: context.dsH(4.0),
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(context.dsR(8.0)),
-                      ),
+            if (widget.showFooter) ...[
+              SizedBox(height: context.dsH(16.0)),
+              ImageFiltered(
+                imageFilter: _blur(),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: Text(
-                        widget.tag!,
+                        widget.gain,
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: context.dsSp(12.0),
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.8,
+                          fontSize: context.dsSp(15.0),
+                          fontWeight: FontWeight.w500,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    if (widget.tag != null) ...[
+                      SizedBox(width: context.dsW(12.0)),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.dsW(10.0),
+                          vertical: context.dsH(4.0),
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(context.dsR(8.0)),
+                        ),
+                        child: Text(
+                          widget.tag!,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: context.dsSp(12.0),
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

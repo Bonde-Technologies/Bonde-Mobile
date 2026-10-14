@@ -123,6 +123,7 @@ class _Harness {
   late final _FakeBiometricService biometric;
 
   String? validated;
+  int validationCallbacks = 0;
 
   late final GoRouter router;
 
@@ -136,6 +137,7 @@ class _Harness {
             onValidated:
                 onValidated ??
                 (code) {
+                  validationCallbacks++;
                   validated = code;
                 },
           ),
@@ -263,7 +265,7 @@ void main() {
         expect(dotDecoration(tester, i).color, Brand.success);
       }
       expect(find.text('Enter Passcode'), findsOneWidget);
-      expect(harness.validated, '1234');
+      expect(harness.validated, isNull);
 
       // After the flash the dots reset for another attempt.
       await tester.pump(const Duration(milliseconds: 700));
@@ -274,6 +276,7 @@ void main() {
       // Still the passcode that was just verified. Resetting before invoking
       // the callback used to hand the transaction flow an empty string.
       expect(harness.validated, '1234');
+      expect(harness.validationCallbacks, 1);
     },
   );
 
