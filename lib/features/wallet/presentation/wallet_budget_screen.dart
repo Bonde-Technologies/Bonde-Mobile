@@ -372,18 +372,10 @@ class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen> {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
+            Image.asset(
+              'assets/icons/wallet/budget_updated.png',
               width: 72,
               height: 72,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Brand.primary.withValues(alpha: .15),
-                border: Border.all(
-                  color: Brand.primary.withValues(alpha: .4),
-                  width: 2,
-                ),
-              ),
-              child: const Icon(Icons.check, color: Brand.primary, size: 36),
             ),
             const SizedBox(height: 16),
             const Text(
@@ -391,8 +383,16 @@ class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen> {
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
-            Text(
-              'Your monthly budget has been successfully updated to ${walletMoney(budget.limit!, budget.currency)}',
+            Text.rich(
+              TextSpan(
+                text: 'Your monthly budget has been successfully updated to ',
+                children: [
+                  TextSpan(
+                    text: walletMoney(budget.limit!, budget.currency),
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ],
+              ),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Brand.onSurfaceVariant,

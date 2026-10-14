@@ -8,12 +8,17 @@ import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 
 class WalletPanel extends StatelessWidget {
-  const WalletPanel({super.key, required this.child});
+  const WalletPanel({super.key, required this.child, this.color, this.border});
   final Widget child;
+  final Color? color;
+  final BorderSide? border;
   @override
   Widget build(BuildContext context) => Material(
-    color: Brand.surfaceContainer,
-    borderRadius: BorderRadius.circular(context.dsR(16)),
+    color: color ?? Brand.surfaceContainer,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(context.dsR(16)),
+      side: border ?? BorderSide.none,
+    ),
     child: SizedBox(
       width: double.infinity,
       child: Padding(padding: EdgeInsets.all(context.dsW(20)), child: child),
@@ -167,6 +172,10 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                                 child: OutlinedButton(
                                   style: OutlinedButton.styleFrom(
                                     backgroundColor: Brand.surfaceContainer,
+                                    disabledBackgroundColor:
+                                        Brand.surfaceContainer,
+                                    foregroundColor: Brand.onSurface,
+                                    disabledForegroundColor: Brand.onSurface,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
@@ -229,6 +238,10 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                                 child: FilledButton(
                                   style: FilledButton.styleFrom(
                                     backgroundColor: Brand.surfaceContainer,
+                                    disabledBackgroundColor:
+                                        Brand.surfaceContainer,
+                                    foregroundColor: Brand.onSurface,
+                                    disabledForegroundColor: Brand.onSurface,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8),
                                     ),

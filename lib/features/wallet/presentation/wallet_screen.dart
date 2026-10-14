@@ -296,6 +296,8 @@ class WalletSpendingPanel extends StatelessWidget {
   final WalletBudget budget;
   @override
   Widget build(BuildContext context) => WalletPanel(
+    color: Brand.primary.withValues(alpha: 0.12),
+    border: BorderSide(color: Brand.primary.withValues(alpha: 0.4)),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
