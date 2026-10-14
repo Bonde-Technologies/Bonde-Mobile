@@ -23,19 +23,29 @@ class BondeSegmentedTabs extends StatelessWidget {
     required this.selectedIndex,
     required this.onChanged,
     this.padding,
+    this.selectedColor,
+    this.selectedTextColor,
+    this.backgroundColor,
+    this.radius = 22,
+    this.segmentRadius = 18,
   });
 
   final List<BondeSegmentOption> options;
   final int selectedIndex;
   final ValueChanged<int> onChanged;
   final EdgeInsets? padding;
+  final Color? selectedColor;
+  final Color? selectedTextColor;
+  final Color? backgroundColor;
+  final double radius;
+  final double segmentRadius;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: padding ?? EdgeInsets.all(context.dsW(4)),
     decoration: BoxDecoration(
-      color: Brand.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(context.dsR(22)),
+      color: backgroundColor ?? Brand.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(context.dsR(radius)),
     ),
     child: Row(
       children: <Widget>[
@@ -46,6 +56,9 @@ class BondeSegmentedTabs extends StatelessWidget {
               label: options[i].label,
               selected: selectedIndex == i,
               badge: options[i].badge,
+              selectedColor: selectedColor,
+              selectedTextColor: selectedTextColor,
+              radius: segmentRadius,
               onTap: () => onChanged(i),
             ),
           ),
@@ -61,12 +74,18 @@ class _Segment extends StatelessWidget {
     required this.selected,
     required this.badge,
     required this.onTap,
+    required this.selectedColor,
+    required this.selectedTextColor,
+    required this.radius,
   });
 
   final String label;
   final bool selected;
   final int badge;
   final VoidCallback onTap;
+  final Color? selectedColor;
+  final Color? selectedTextColor;
+  final double radius;
 
   @override
   Widget build(BuildContext context) => GestureDetector(
@@ -80,8 +99,10 @@ class _Segment extends StatelessWidget {
         horizontal: context.dsW(8),
       ),
       decoration: BoxDecoration(
-        color: selected ? Brand.primaryContainer : Colors.transparent,
-        borderRadius: BorderRadius.circular(context.dsR(18)),
+        color: selected
+            ? selectedColor ?? Brand.primaryContainer
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(context.dsR(radius)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -93,7 +114,7 @@ class _Segment extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: selected
-                    ? Brand.onPrimaryContainer
+                    ? selectedTextColor ?? Brand.onPrimaryContainer
                     : Brand.onSurfaceVariant,
                 fontSize: context.dsSp(14),
                 fontWeight: FontWeight.w600,

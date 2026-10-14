@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../home/data/home_models.dart';
+import 'wallet_insights.dart';
 
 /// Refresh retained wallet tabs after money movement or returning from funding.
 final walletRevision = ValueNotifier<int>(0);
@@ -138,6 +139,47 @@ class WalletRepository {
 
   static String _decimal(int value) =>
       '${value ~/ 100}.${(value % 100).toString().padLeft(2, '0')}';
+
+  Future<WalletBudget> budget() async => WalletBudget.fromJson(
+    (await api.get<Map<String, dynamic>>(Endpoints.walletBudget)).data!,
+  );
+  Future<WalletBudget> updateBudget(String amount) async =>
+      WalletBudget.fromJson(
+        (await api.patch<Map<String, dynamic>>(
+          Endpoints.walletBudget,
+          data: {'monthlyBudget': amount},
+        )).data!,
+      );
+  Future<void> categorize(String id, SpendingCategory category) async {
+    await api.patch<Map<String, dynamic>>(
+      Endpoints.walletTransactionCategory(id),
+      data: {'category': category.code},
+    );
+  }
+
+  Future<List<WalletActivity>> activity() async {
+    final rows = <WalletActivity>[];
+    for (var page = 1; ; page++) {
+      final data = (await api.get<Map<String, dynamic>>(
+        Endpoints.transactions,
+        queryParameters: {'page': page, 'pageSize': 100},
+      )).data!;
+      final items = data['items'] as List<dynamic>;
+      rows.addAll(
+        items.map(
+          (row) => WalletActivity.fromJson(row as Map<String, dynamic>),
+        ),
+      );
+      if (items.length < 100 ||
+          rows.length >= (data['total'] as num? ?? double.infinity)) {
+        break;
+      }
+    }
+    rows.sort(
+      (a, b) => b.transaction.createdAt.compareTo(a.transaction.createdAt),
+    );
+    return rows;
+  }
 
   Future<List<WithdrawalAccount>> savedAccounts() async =>
       ((await api.get<List<dynamic>>(Endpoints.walletBankAccounts)).data!)

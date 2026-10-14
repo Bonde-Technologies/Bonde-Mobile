@@ -1,0 +1,583 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import '../../../core/di/di.dart';
+import '../../../core/router/app_routes.dart';
+import '../../../core/services/ui_feedback_service.dart';
+import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_snackbar.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../cards/presentation/card_assets.dart';
+import '../data/wallet_insights.dart';
+import '../data/wallet_repository.dart';
+import 'wallet_flow_screens.dart';
+import 'widgets/wallet_widgets.dart';
+
+class WalletBudgetScreen extends StatefulWidget {
+  const WalletBudgetScreen({super.key, required this.repository});
+  final WalletRepository repository;
+  @override
+  State<WalletBudgetScreen> createState() => _WalletBudgetScreenState();
+}
+
+class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
+  WalletBudget? _budget;
+  String? _error;
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final budget = await widget.repository.budget();
+      if (mounted) {
+        setState(() {
+          _budget = budget;
+          _error = null;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = 'Could not load your budget.');
+        walletError(e);
+      }
+    }
+  }
+
+  Future<void> _edit() async {
+    final saved = await walletPush<bool>(
+      context,
+      EditWalletBudgetScreen(repository: widget.repository, budget: _budget!),
+    );
+    if (saved == true && mounted) await _load();
+  }
+
+  Future<void> _allocation(WalletAllocation allocation) async {
+    await walletPush<void>(
+      context,
+      WalletAllocationScreen(
+        repository: widget.repository,
+        allocation: allocation,
+        currency: _budget!.currency,
+      ),
+    );
+    if (mounted) await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) => BondeScaffold(
+    title: 'Budget',
+    actions: [
+      Padding(
+        padding: const EdgeInsets.only(right: 16),
+        child: IconButton(
+          tooltip: 'Edit monthly budget',
+          style: IconButton.styleFrom(
+            backgroundColor: Brand.primary,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          onPressed: _budget == null ? null : _edit,
+          icon: const Icon(Icons.edit_outlined, size: 18),
+        ),
+      ),
+    ],
+    body: _budget == null
+        ? _error != null
+              ? ErrorView(message: _error!, onRetry: _load)
+              : const Center(child: CircularProgressIndicator())
+        : RefreshIndicator(
+            onRefresh: _load,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              children: [
+                WalletBudgetSummary(budget: _budget!),
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFE8E0),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: Brand.primary,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Image.asset(
+                          'assets/icons/wallet/calendar.png',
+                          width: 20,
+                          height: 20,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${_budget!.daysRemaining} days remaining',
+                              style: const TextStyle(
+                                color: Brand.primary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Resets on ${DateFormat('MMMM d, yyyy').format(_budget!.resetAt.toLocal())}',
+                              style: const TextStyle(
+                                color: Colors.black87,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                const Text(
+                  'Allocations',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Budget distributed across your cards',
+                  style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 13),
+                ),
+                const SizedBox(height: 16),
+                if (_budget!.allocations.isEmpty)
+                  const WalletPanel(
+                    child: Text(
+                      'No card allocations yet. Set a monthly limit in your card rules.',
+                    ),
+                  ),
+                for (final allocation in _budget!.allocations)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () => _allocation(allocation),
+                        child: WalletPanel(
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    width: 48,
+                                    height: 32,
+                                    decoration: BoxDecoration(
+                                      color: CardAssets.variantColor(
+                                        allocation.variant,
+                                      ),
+                                      borderRadius: BorderRadius.circular(6),
+                                      image: const DecorationImage(
+                                        image: AssetImage(
+                                          'assets/images/card/card_pattern.png',
+                                        ),
+                                        fit: BoxFit.cover,
+                                        colorFilter: ColorFilter.mode(
+                                          Colors.white,
+                                          BlendMode.srcIn,
+                                        ),
+                                      ),
+                                    ),
+                                    padding: const EdgeInsets.all(4),
+                                    alignment: Alignment.bottomLeft,
+                                    child: Text(
+                                      allocation.last4,
+                                      style: const TextStyle(
+                                        fontSize: 8,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          allocation.name,
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        Text(
+                                          '${walletMoney(allocation.spent, _budget!.currency)} / ${walletMoney(allocation.limit, _budget!.currency)}',
+                                          style: const TextStyle(
+                                            color: Brand.onSurfaceVariant,
+                                            fontSize: 13,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const Icon(Icons.chevron_right, size: 18),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              LinearProgressIndicator(
+                                value: allocation.progress,
+                                color: Brand.primary,
+                                backgroundColor: Brand.surfaceContainerHigh,
+                                minHeight: 4,
+                              ),
+                              const SizedBox(height: 8),
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  '${allocation.percent}% used',
+                                  style: const TextStyle(
+                                    color: Brand.onSurfaceVariant,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (_error != null)
+                  ErrorView(message: _error!, onRetry: _load, compact: true),
+              ],
+            ),
+          ),
+  );
+}
+
+class WalletBudgetSummary extends StatelessWidget {
+  const WalletBudgetSummary({super.key, required this.budget});
+  final WalletBudget budget;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(
+        colors: [Brand.primary, Brand.primaryDarker],
+      ),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'TOTAL MONTHLY BUDGET',
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.1,
+                ),
+              ),
+              const SizedBox(height: 8),
+              FittedBox(
+                child: Text(
+                  budget.limit == null
+                      ? 'Not set'
+                      : walletMoney(budget.limit!, budget.currency),
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${walletMoney(budget.spent, budget.currency)} used',
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 16),
+        SizedBox.square(
+          dimension: 64,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox.expand(
+                child: CircularProgressIndicator(
+                  value: budget.progress,
+                  strokeWidth: 8,
+                  color: Colors.white,
+                  backgroundColor: Colors.white24,
+                ),
+              ),
+              Text(
+                budget.limit == null ? '—' : '${budget.percent}%',
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class EditWalletBudgetScreen extends StatefulWidget {
+  const EditWalletBudgetScreen({
+    super.key,
+    required this.repository,
+    required this.budget,
+  });
+  final WalletRepository repository;
+  final WalletBudget budget;
+  @override
+  State<EditWalletBudgetScreen> createState() => _EditWalletBudgetScreenState();
+}
+
+class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen> {
+  bool _busy = false;
+  Future<void> _save(String amount) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final budget = await widget.repository.updateBudget(amount);
+      if (!mounted) return;
+      setState(() => _busy = false);
+      walletRevision.value++;
+      getIt<UiFeedbackService>().showSnackBar(
+        'Monthly budget updated',
+        type: FeedbackType.success,
+      );
+      await showWalletSheet<void>(
+        context,
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Brand.primary.withValues(alpha: .15),
+                border: Border.all(
+                  color: Brand.primary.withValues(alpha: .4),
+                  width: 2,
+                ),
+              ),
+              child: const Icon(Icons.check, color: Brand.primary, size: 36),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Budget Updated',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Your monthly budget has been successfully updated to ${walletMoney(budget.limit!, budget.currency)}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Brand.onSurfaceVariant,
+                fontSize: 13,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 24),
+            BondeButton.primary(
+              label: 'Back to budget',
+              onPressed: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      );
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (mounted) walletError(e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !_busy,
+    child: BondeScaffold(
+      title: 'Budget',
+      body: WalletAmountEntry(
+        currency: widget.budget.currency,
+        initialAmount: widget.budget.limit,
+        label: 'New Monthly Budget',
+        showPresets: false,
+        busy: _busy,
+        onContinue: _save,
+        header: WalletPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Current monthly budget',
+                style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                widget.budget.limit == null
+                    ? 'Not set'
+                    : walletMoney(widget.budget.limit!, widget.budget.currency),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class WalletAllocationScreen extends StatefulWidget {
+  const WalletAllocationScreen({
+    super.key,
+    required this.repository,
+    required this.allocation,
+    required this.currency,
+  });
+  final WalletRepository repository;
+  final WalletAllocation allocation;
+  final String currency;
+  @override
+  State<WalletAllocationScreen> createState() => _WalletAllocationScreenState();
+}
+
+class _WalletAllocationScreenState extends State<WalletAllocationScreen> {
+  late WalletAllocation _allocation = widget.allocation;
+  Future<void> _edit() async {
+    final saved = await context.push<bool>(
+      AppRoutes.editCardRules.withArg(_allocation.id),
+    );
+    if (saved != true || !mounted) return;
+    try {
+      final budget = await widget.repository.budget();
+      if (!mounted) return;
+      final matching = budget.allocations.where(
+        (allocation) => allocation.id == _allocation.id,
+      );
+      if (matching.isEmpty) {
+        Navigator.pop(context);
+        return;
+      }
+      setState(() => _allocation = matching.first);
+      walletRevision.value++;
+    } catch (e) {
+      if (mounted) walletError(e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => BondeScaffold(
+    title: 'Budget Allocation',
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        WalletPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Card Name',
+                style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _allocation.name,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Divider(height: 32),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Allocated budget',
+                          style: TextStyle(
+                            color: Brand.onSurfaceVariant,
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          walletMoney(_allocation.limit, widget.currency),
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Edit allocation rules',
+                    onPressed: _edit,
+                    icon: const Icon(
+                      Icons.edit_outlined,
+                      color: Brand.primary,
+                      size: 20,
+                    ),
+                  ),
+                ],
+              ),
+              const Divider(height: 32),
+              WalletDetailRow(
+                'Spent',
+                walletMoney(_allocation.spent, widget.currency),
+              ),
+              WalletDetailRow(
+                'Remaining',
+                walletMoney(_allocation.remaining, widget.currency),
+              ),
+              const SizedBox(height: 12),
+              LinearProgressIndicator(
+                value: _allocation.progress,
+                color: Brand.primary,
+                backgroundColor: Brand.surfaceContainerHigh,
+                minHeight: 6,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${_allocation.percent}% used',
+                style: const TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: 11,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}

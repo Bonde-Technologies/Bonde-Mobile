@@ -1,9 +1,19 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/card_models.dart';
 
 /// Icon assets under `assets/icons/agent_card/`. All monochrome glyphs are
 /// tinted through the presentation-layer PNG icon widget with the repo's PNG
 /// idiom.
 abstract final class CardAssets {
+  static Color variantColor(CardVariant variant) => switch (variant) {
+    CardVariant.selfDestruct => Brand.agentCardSelfDestruct,
+    CardVariant.merchantLocked => Brand.agentCardMerchant,
+    CardVariant.timeLocked => Brand.agentCardTime,
+    CardVariant.categoryLocked => Brand.agentCardCategory,
+    CardVariant.budgetLocked => Brand.agentCardBudget,
+    CardVariant.standard => Brand.agentCardStandard,
+  };
   static const emptyCard = 'assets/icons/agent_card/empty_card_icon.png';
   static const search = 'assets/icons/agent_card/search.png';
   static const filter = 'assets/icons/agent_card/filter.png';

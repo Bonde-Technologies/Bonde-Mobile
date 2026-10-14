@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/errors/api_failure.dart';
 import '../../../../core/services/ui_feedback_service.dart';
-import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_snackbar.dart';
 import '../../../../core/widgets/bonde_virtual_card.dart';
@@ -95,14 +94,7 @@ class _AgentCardWidgetState extends State<AgentCardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final color = switch (widget.variant) {
-      CardVariant.selfDestruct => Brand.agentCardSelfDestruct,
-      CardVariant.merchantLocked => Brand.agentCardMerchant,
-      CardVariant.timeLocked => Brand.agentCardTime,
-      CardVariant.categoryLocked => Brand.agentCardCategory,
-      CardVariant.budgetLocked => Brand.agentCardBudget,
-      CardVariant.standard => Brand.agentCardStandard,
-    };
+    final color = CardAssets.variantColor(widget.variant);
     final credentials = _credentials;
     return Material(
       color: Colors.transparent,

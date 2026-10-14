@@ -7,6 +7,7 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
+import 'package:bonde/features/wallet/data/wallet_insights.dart';
 import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:bonde/features/wallet/presentation/wallet_flow_screens.dart';
 import 'package:bonde/features/wallet/presentation/wallet_screen.dart';
@@ -42,6 +43,16 @@ void main() {
     when(() => repo.wallet()).thenAnswer((_) async => wallet());
     when(() => repo.transactions()).thenAnswer((_) async => []);
     when(() => repo.cardSpend('NGN')).thenAnswer((_) async => CardSpend.none);
+    when(() => repo.budget()).thenAnswer(
+      (_) async => WalletBudget.fromJson({
+        'currency': 'NGN',
+        'monthlyBudget': null,
+        'spent': '0.00',
+        'resetAt': '2026-11-01T00:00:00Z',
+        'daysRemaining': 18,
+        'allocations': <dynamic>[],
+      }),
+    );
     when(() => repo.savedAccounts()).thenAnswer((_) async => []);
     when(() => repo.banks()).thenAnswer(
       (_) async => [bank, const WalletBank(name: 'Wema Bank', code: '035')],

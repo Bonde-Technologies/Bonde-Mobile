@@ -1,4 +1,5 @@
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/features/wallet/data/wallet_insights.dart';
 import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -140,6 +141,54 @@ void main() {
       ),
     ).called(1);
   });
+  test(
+    'budget reads and updates use authenticated wallet API and decimal strings',
+    () async {
+      final data = {
+        'currency': 'NGN',
+        'monthlyBudget': '5000.25',
+        'spent': '1000.00',
+        'resetAt': '2026-11-01T00:00:00Z',
+        'daysRemaining': 18,
+        'allocations': <dynamic>[],
+      };
+      when(
+        () => api.get<Map<String, dynamic>>('/wallet/budget'),
+      ).thenAnswer((_) async => json(data));
+      when(
+        () => api.patch<Map<String, dynamic>>(
+          '/wallet/budget',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer((_) async => json(data));
+      expect((await repo.budget()).spent, '1000.00');
+      expect((await repo.updateBudget('5000.25')).limit, '5000.25');
+      verify(
+        () => api.patch<Map<String, dynamic>>(
+          '/wallet/budget',
+          data: {'monthlyBudget': '5000.25'},
+        ),
+      ).called(1);
+    },
+  );
+  test(
+    'category assignment writes only a category to the owned transaction endpoint',
+    () async {
+      when(
+        () => api.patch<Map<String, dynamic>>(
+          '/wallet/transactions/tx-1/category',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer((_) async => json({'id': 'tx-1', 'category': 'TRAVEL'}));
+      await repo.categorize('tx-1', SpendingCategory.travel);
+      verify(
+        () => api.patch<Map<String, dynamic>>(
+          '/wallet/transactions/tx-1/category',
+          data: {'category': 'TRAVEL'},
+        ),
+      ).called(1);
+    },
+  );
   test(
     'card rollup excludes other currencies and sums minor units exactly',
     () async {

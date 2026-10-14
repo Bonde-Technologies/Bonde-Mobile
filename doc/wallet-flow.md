@@ -11,9 +11,20 @@ illustrations/actions are registered from assets/icons/wallet/.
 - GET /transactions: paginated owned transactions for wallet activity, pending
   deposits, reserved pending withdrawals, and analytics. Amount sums use integer
   minor units; records from other currencies are excluded from monetary totals.
-- GET /cards?filter=status:ACTIVE: currency-matched monthly card ceilings and
-  cumulative card spend. This does not claim that cumulative spend is monthly
-  spending or invent a reset date. Budgeting opens management of existing cards.
+- GET /wallet/budget: user-scoped monthly budget target, UTC calendar-month
+  settled outgoing spend, reset date and owner card allocations. Allocation
+  usage is computed from settled payments in this month, not lifetime card spend.
+- PATCH /wallet/budget: persists a positive decimal monthlyBudget on the user's
+  wallet. It is a planning target; card payment restrictions remain controlled
+  by each card's rules. Budget Allocation opens the existing Edit Rules screen.
+- PATCH /wallet/transactions/:id/category: saves a supported spending category
+  for an owned outgoing transaction. An atomic JSON-key update preserves other
+  payment/provider metadata and does not modify balances, amounts or statuses.
+- Analytics fetches every page of owned activity and filters calendar weeks
+  (Monday–Sunday), months and years in the device's timezone. Bar/donut charts,
+  category percentages and prior-period comparisons use settled outgoing amounts
+  in the wallet's currency. Searchable category selection persists through the
+  API; uncategorized items update after saving.
 - GET /wallet/deposit-account: provider-created bank details, currency and expiry.
   Funding amount entry does not itself credit the wallet or invent a transfer ID.
   Credits arrive through the existing provider webhook.
@@ -41,7 +52,8 @@ refresh. Transaction-ID and funding-detail copy actions use the global snackbar.
 
 ## Provider setup and validation
 
-Apply the new withdrawal-bank-accounts migration (`pnpm prisma:deploy`) and restart
+Apply the withdrawal-bank-accounts and wallet-monthly-budget migrations
+(`pnpm prisma:deploy`) and restart
 the backend to enable saving and listing user-linked accounts. Funding,
 bank verification and withdrawals need configured Flutterwave credentials. The
 local development fallback for agent cards does not simulate wallet money.

@@ -67,10 +67,18 @@ class WalletAmountEntry extends StatefulWidget {
     required this.currency,
     required this.onContinue,
     this.busy = false,
+    this.initialAmount,
+    this.header,
+    this.label = 'Amount',
+    this.showPresets = true,
   });
   final String currency;
   final ValueChanged<String> onContinue;
   final bool busy;
+  final String? initialAmount;
+  final Widget? header;
+  final String label;
+  final bool showPresets;
   @override
   State<WalletAmountEntry> createState() => _WalletAmountEntryState();
 }
@@ -86,7 +94,7 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
     '8': 'TUV',
     '9': 'WXYZ',
   };
-  String _value = '';
+  late String _value = widget.initialAmount ?? '';
   String get _amount => _value.isEmpty
       ? '0.00'
       : '${_value.split('.').first}.${_value.contains('.') ? _value.split('.').last.padRight(2, '0') : '00'}';
@@ -119,12 +127,16 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
             children: [
               Column(
                 children: [
+                  if (widget.header != null) ...[
+                    widget.header!,
+                    const SizedBox(height: 20),
+                  ],
                   WalletPanel(
                     child: Column(
                       children: [
-                        const Text(
-                          'Amount',
-                          style: TextStyle(color: Brand.onSurfaceVariant),
+                        Text(
+                          widget.label,
+                          style: const TextStyle(color: Brand.onSurfaceVariant),
                         ),
                         const SizedBox(height: 8),
                         FittedBox(
@@ -143,46 +155,47 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  LayoutBuilder(
-                    builder: (context, size) => Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: [50, 100, 500, 1000, 5000, 10000]
-                          .map(
-                            (value) => SizedBox(
-                              width: (size.maxWidth - 20) / 3,
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  backgroundColor: Brand.surfaceContainer,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
+                  if (widget.showPresets)
+                    LayoutBuilder(
+                      builder: (context, size) => Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [50, 100, 500, 1000, 5000, 10000]
+                            .map(
+                              (value) => SizedBox(
+                                width: (size.maxWidth - 20) / 3,
+                                child: OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    backgroundColor: Brand.surfaceContainer,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    side: BorderSide(
+                                      width: _amount == '$value.00' ? 1.5 : 1,
+                                      color: _amount == '$value.00'
+                                          ? Brand.primary
+                                          : Brand.outline,
+                                    ),
                                   ),
-                                  side: BorderSide(
-                                    width: _amount == '$value.00' ? 1.5 : 1,
-                                    color: _amount == '$value.00'
-                                        ? Brand.primary
-                                        : Brand.outline,
-                                  ),
-                                ),
-                                onPressed: widget.busy
-                                    ? null
-                                    : () => setState(() => _value = '$value'),
-                                child: FittedBox(
-                                  child: Text(
-                                    MoneyFormatter.format(
-                                      '$value',
-                                      prefix: MoneyFormatter.prefixFor(
-                                        widget.currency,
+                                  onPressed: widget.busy
+                                      ? null
+                                      : () => setState(() => _value = '$value'),
+                                  child: FittedBox(
+                                    child: Text(
+                                      MoneyFormatter.format(
+                                        '$value',
+                                        prefix: MoneyFormatter.prefixFor(
+                                          widget.currency,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          )
-                          .toList(),
+                            )
+                            .toList(),
+                      ),
                     ),
-                  ),
                 ],
               ),
               Column(
