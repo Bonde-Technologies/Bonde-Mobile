@@ -1,5 +1,6 @@
 import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
+import 'chat_checkout.dart';
 import 'chat_models.dart';
 
 class ChatsRepository {
@@ -84,4 +85,35 @@ class ChatsRepository {
       data: {'decision': approve ? 'APPROVED' : 'DECLINED'},
     );
   }
+
+  Future<ChatCheckout> startCheckout(
+    String chatId,
+    String messageId,
+    String itemId, {
+    required String method,
+    String? cardId,
+  }) async => ChatCheckout.fromJson(
+    (await api.post<Map<String, dynamic>>(
+      Endpoints.chatCheckout(chatId, messageId, itemId),
+      data: {'method': method, 'cardId': ?cardId},
+    )).data!,
+  );
+  Future<ChatCheckout> checkoutStatus(
+    String chatId,
+    String messageId,
+    String itemId,
+  ) async => ChatCheckout.fromJson(
+    (await api.get<Map<String, dynamic>>(
+      Endpoints.chatCheckout(chatId, messageId, itemId),
+    )).data!,
+  );
+  Future<ChatCheckout> cancelCheckout(
+    String chatId,
+    String messageId,
+    String itemId,
+  ) async => ChatCheckout.fromJson(
+    (await api.post<Map<String, dynamic>>(
+      '${Endpoints.chatCheckout(chatId, messageId, itemId)}/cancel',
+    )).data!,
+  );
 }

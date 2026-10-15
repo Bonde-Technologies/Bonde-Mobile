@@ -236,7 +236,7 @@ class _ChatProductCardState extends State<ChatProductCard> {
               ),
             ],
           ),
-        ] else
+        ] else ...[
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -263,6 +263,14 @@ class _ChatProductCardState extends State<ChatProductCard> {
               ),
             ],
           ),
+          if (product.decision == 'APPROVED') ...[
+            const SizedBox(height: 16),
+            BondeButton.primary(
+              label: 'Continue to payment',
+              onPressed: busy ? null : widget.onApprove,
+            ),
+          ],
+        ],
       ],
     ),
   );

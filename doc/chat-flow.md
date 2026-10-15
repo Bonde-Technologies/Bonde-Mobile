@@ -4,9 +4,9 @@ The home chat card opens `/app/chat`. Sending a request from home opens the same
 
 ## Display and actions
 
-- One product renders its full review card inline. Approving it opens the existing passcode/biometric flow directly.
+- One product renders its full review card inline. Approving it opens the existing passcode/biometric flow, records approval and opens payment preparation.
 - Multiple products render a compact list. Selecting a row opens that exact product in a review bottom sheet using the same full card widget.
-- Modify pre-fills the composer. Cancel records a declined decision. Approval records an approved decision after local authentication; it does not report a completed payment.
+- Modify pre-fills the composer. Cancel records a declined decision before approval. Approved items offer Continue to payment so checkout can be resumed.
 - Feedback uses the global snackbar. Voice input is not integrated.
 
 ## Backend contract
@@ -87,3 +87,21 @@ The backend's `ChatAgent` is an integration boundary. Its default implementation
 Recommended next integration: an OpenAI adapter with structured responses and server-side tools for merchant search. Merchant APIs must confirm current prices and availability. Trusted backend tools should create purchase approvals and enforce spending rules; the model must not invent approval IDs or perform payment execution directly. Approval recorded through this flow is not evidence that a payment succeeded.
 
 Tests cover home navigation, reply retries, single and multiple result layouts, selected-item identity, local authentication before approval, decision errors, history search and narrow layouts. Backend tests cover ownership, response validation, retry persistence and approval matching.
+
+## Payment preparation and checkout
+
+After approval, the user can create a one-time card or select an existing Agent Card. One-time setup displays the generated name, merchant restriction, maximum spending limit and one-use limit before continuing. Existing cards come from the authenticated cards API; expired/inactive cards are excluded and their shared card faces use variants derived from their actual locks.
+
+The screen uses `assets/icons/chat/payment_image.png`. Checkout progress is polled from the backend every three seconds while the screen is open. Polling stops on terminal status, an error or disposal. Cancellation waits for the backend outcome. Closing a screen does not claim that a pending payment was cancelled.
+
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /chats/:id/messages/:messageId/items/:itemId/checkout` | Start with `{ "method": "ONE_TIME" }` or `{ "method": "EXISTING", "cardId": "..." }` |
+| `GET /chats/:id/messages/:messageId/items/:itemId/checkout` | Resume/check the same checkout |
+| `POST /chats/:id/messages/:messageId/items/:itemId/checkout/cancel` | Request cancellation and return confirmed provider status |
+
+Responses include `transactionId`, `status` (`PREPARING`, `PROCESSING`, `SUCCESS`, `FAILED`, `CANCELLED`), `method`, `amount`, `currency`, `merchant`, and optional `cardId`, `cardLast4`, `reference`, `completedAt`, `oneTimeClosed`. The backend checks chat/item/approval ownership, approval status, quote and selected card eligibility. Method selection is claimed under a transaction row lock and preserved in transaction metadata without replacing other metadata. Repeated start requests check the existing attempt instead of issuing another card or charge.
+
+The success sheet uses `assets/icons/chat/payment_success.png`. Only reconciled transaction SUCCESS may produce a paid receipt. The one-time closure notice appears only after the actual card is CANCELLED. Done/close returns to chat; View Receipt opens the existing transaction detail route. Transaction ID copying uses the clipboard and global feedback.
+
+**Integration boundary:** `ChatCheckoutGateway` defaults to a 503 unavailable response before creating a checkout claim. No real merchant checkout or one-time issuance adapter is bound yet. A production adapter must issue a real merchant-restricted, one-use card, enforce all card rules and wallet constraints, use the transaction ID as its stable idempotency key for issuance/payment/recovery, reconcile through the real payment pipeline, and close a one-time card after success. The existing local development card fallback is not a live payment issuer. The screens are complete and tested with injected test gateways; production never simulates success on a timer.

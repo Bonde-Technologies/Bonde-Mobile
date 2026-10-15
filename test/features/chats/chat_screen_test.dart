@@ -120,7 +120,7 @@ void main() {
       }
       await tester.pump(const Duration(milliseconds: 650));
       await tester.pumpAndSettle();
-      expect(find.text('Purchase approval recorded.'), findsOneWidget);
+      expect(find.text('Preparing payment'), findsOneWidget);
       verify(
         () => repo.decide('chat-1', 'assistant-1', 'item-1', approve: true),
       ).called(1);

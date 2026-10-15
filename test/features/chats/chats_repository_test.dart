@@ -31,6 +31,62 @@ Map<String, dynamic> message({String role = 'ASSISTANT'}) => {
   }),
 };
 void main() {
+  test(
+    'checkout endpoints send method and card identity without client prices',
+    () async {
+      final api = Api();
+      final repo = ChatsRepository(api);
+      const path = '/chats/chat-1/messages/message-1/items/item-1/checkout';
+      final data = <String, dynamic>{
+        'transactionId': 'transaction-1',
+        'status': 'PROCESSING',
+        'method': 'ONE_TIME',
+        'amount': '349.00',
+        'currency': 'USD',
+        'merchant': 'Amazon',
+      };
+      when(
+        () => api.post<Map<String, dynamic>>(path, data: any(named: 'data')),
+      ).thenAnswer((_) async => response(data));
+      when(
+        () => api.get<Map<String, dynamic>>(path),
+      ).thenAnswer((_) async => response(data));
+      when(
+        () => api.post<Map<String, dynamic>>('$path/cancel'),
+      ).thenAnswer((_) async => response({...data, 'status': 'CANCELLED'}));
+      await repo.startCheckout(
+        'chat-1',
+        'message-1',
+        'item-1',
+        method: 'ONE_TIME',
+      );
+      verify(
+        () =>
+            api.post<Map<String, dynamic>>(path, data: {'method': 'ONE_TIME'}),
+      ).called(1);
+      await repo.startCheckout(
+        'chat-1',
+        'message-1',
+        'item-1',
+        method: 'EXISTING',
+        cardId: 'card-1',
+      );
+      verify(
+        () => api.post<Map<String, dynamic>>(
+          path,
+          data: {'method': 'EXISTING', 'cardId': 'card-1'},
+        ),
+      ).called(1);
+      expect(
+        (await repo.checkoutStatus('chat-1', 'message-1', 'item-1')).status,
+        'PROCESSING',
+      );
+      expect(
+        (await repo.cancelCheckout('chat-1', 'message-1', 'item-1')).status,
+        'CANCELLED',
+      );
+    },
+  );
   test('only assistant messages render structured product results', () {
     expect(ChatMessage.fromJson(message()).items, hasLength(1));
     expect(ChatMessage.fromJson(message(role: 'USER')).items, isEmpty);

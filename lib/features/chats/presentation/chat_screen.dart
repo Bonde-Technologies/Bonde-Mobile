@@ -14,6 +14,7 @@ import '../../passcode/presentation/enter_passcode_screen.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
 import 'chat_cubit.dart';
+import 'chat_payment_screen.dart';
 import 'widgets/chat_product_card.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -69,10 +70,15 @@ class _ChatScreenState extends State<ChatScreen> {
     _focus.requestFocus();
   }
 
+  bool _authenticating = false;
   Future<void> _approve(ChatMessage message, ChatProduct product) async {
-    if (_cubit.state.deciding || _cubit.state.sending || !product.pending) {
+    if (_authenticating ||
+        _cubit.state.deciding ||
+        _cubit.state.sending ||
+        product.decision == 'DECLINED') {
       return;
     }
+    _authenticating = true;
     var completed = false;
     final validated = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -86,12 +92,28 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
       ),
     );
+    _authenticating = false;
     if (!mounted || validated != true) return;
-    final approved = await _cubit.decide(message, product, approve: true);
-    if (mounted && approved) {
-      getIt<UiFeedbackService>().showSnackBar(
-        'Purchase approval recorded',
-        type: FeedbackType.success,
+    final approved =
+        product.decision == 'APPROVED' ||
+        await _cubit.decide(message, product, approve: true);
+    if (!mounted || !approved) return;
+    final receipt = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => ChatPaymentScreen(
+          chatId: _cubit.state.chatId!,
+          messageId: message.id,
+          product: product,
+          repository: _cubit.repository,
+          resume: product.decision == 'APPROVED',
+        ),
+      ),
+    );
+    if (!mounted) return;
+    await _cubit.load();
+    if (mounted && receipt != null && receipt != 'done') {
+      await context.push(
+        AppRoutes.transactionDetail.replaceFirst(':id', receipt),
       );
     }
   }
