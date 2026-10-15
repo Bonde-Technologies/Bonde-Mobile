@@ -38,14 +38,25 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
       widget.controller ?? TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onTextChanged);
+  }
+
+  void _onTextChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    _controller.removeListener(_onTextChanged);
     if (widget.controller == null) _controller.dispose();
     super.dispose();
   }
 
   void _handleSend() {
     final text = _controller.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || !widget.enabled || widget.onSendPressed == null) return;
     widget.onSendPressed?.call(text);
     _controller.clear();
   }
@@ -107,7 +118,6 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
                 isDense: true,
                 contentPadding: EdgeInsets.symmetric(vertical: context.dsH(8)),
               ),
-              onChanged: (_) => setState(() {}),
               onSubmitted: (_) => _handleSend(),
             ),
           ),

@@ -23,6 +23,8 @@ import '../../features/cards/presentation/card_details_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
 import '../../features/cards/presentation/create_card_screen.dart';
 import '../../features/cards/presentation/edit_card_rules_screen.dart';
+import '../../features/chats/presentation/chat_history_screen.dart';
+import '../../features/chats/presentation/chat_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/kyc/presentation/kyc_verification_screen.dart';
@@ -322,8 +324,18 @@ final List<RouteBase> _routes = [
     ],
   ),
   GoRoute(
+    path: AppRoutes.chat,
+    builder: (_, state) => ChatScreen(
+      initialQuery: state.extra is String ? state.extra as String : null,
+    ),
+  ),
+  GoRoute(
+    path: AppRoutes.chatHistory,
+    builder: (_, _) => const ChatHistoryScreen(),
+  ),
+  GoRoute(
     path: AppRoutes.chatDetail,
-    builder: (_, _) => const _ChatDetailScreen(),
+    builder: (_, state) => ChatScreen(chatId: state.pathParameters['chatId']!),
   ),
   GoRoute(
     path: AppRoutes.cardTransactions,
@@ -390,13 +402,6 @@ class _TransactionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const _Placeholder(title: 'Transactions');
-}
-
-class _ChatDetailScreen extends StatelessWidget {
-  const _ChatDetailScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Chat Detail');
 }
 
 class _TransactionDetailScreen extends StatelessWidget {

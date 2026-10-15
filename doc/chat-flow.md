@@ -1,0 +1,57 @@
+# AI chat flow
+
+The home chat card opens `/app/chat`. Sending a request from home opens the same screen with the request as its initial message. History is at `/app/chat-history`; existing conversations open `/app/chat/:chatId`.
+
+## Display and actions
+
+- One product renders its full review card inline. Approving it opens the existing passcode/biometric flow directly.
+- Multiple products render a compact list. Selecting a row opens that exact product in a review bottom sheet using the same full card widget.
+- Modify pre-fills the composer. Cancel records a declined decision. Approval records an approved decision after local authentication; it does not report a completed payment.
+- Feedback uses the global snackbar. Voice input is not integrated.
+
+## Backend contract
+
+All requests use the existing authenticated API client:
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /chats?q=...&page=...&pageSize=100` | Search and paginate owned conversations |
+| `POST /chats` | Create a conversation |
+| `GET /chats/:id/messages` | Paginate conversation messages |
+| `POST /chats/:id/messages` | Save the user's message |
+| `POST /chats/:id/respond` | Generate or retrieve the reply to `{ "messageId": "..." }` |
+| `POST /chats/:id/messages/:messageId/items/:itemId/decision` | Record `{ "decision": "APPROVED" }` or `DECLINED` |
+
+Assistant message content contains a JSON envelope:
+
+```json
+{
+  "version": 1,
+  "replyTo": "user-message-uuid",
+  "text": "Here are the matching options.",
+  "items": [{
+    "id": "server-generated-item-uuid",
+    "title": "Product title",
+    "merchant": "Merchant name",
+    "amount": "49.99",
+    "currency": "USD",
+    "authorizedLimit": "50.00",
+    "imageUrl": "https://merchant.example/product.png",
+    "specifications": { "Color": "Black" },
+    "approvalId": "server-purchase-approval-uuid",
+    "decision": "PENDING"
+  }]
+}
+```
+
+`imageUrl`, `authorizedLimit`, `specifications`, and `approvalId` are optional. An item without an approval request cannot be approved. Plain assistant text remains supported; user-authored JSON cannot render actionable product cards.
+
+Failed reply generation preserves the user's message. Retry targets that existing message, and the server returns a persisted reply when one already exists. Decisions validate ownership, approval association, amount, currency and any supplied spending limit. The client sends item identity and decision only.
+
+## AI integration status
+
+The backend's `ChatAgent` is an integration boundary. Its default implementation returns HTTP 503 with a friendly unavailable message. No production sample results, external AI provider, merchant search, or checkout execution are configured.
+
+Recommended next integration: an OpenAI adapter with structured responses and server-side tools for merchant search. Merchant APIs must confirm current prices and availability. Trusted backend tools should create purchase approvals and enforce spending rules; the model must not invent approval IDs or perform payment execution directly. Approval recorded through this flow is not evidence that a payment succeeded.
+
+Tests cover home navigation, reply retries, single and multiple result layouts, selected-item identity, local authentication before approval, decision errors, history search and narrow layouts. Backend tests cover ownership, response validation, retry persistence and approval matching.

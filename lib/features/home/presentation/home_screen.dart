@@ -181,7 +181,8 @@ class _HomeContentState extends State<_HomeContent> {
             ),
           ],
           if (profile != null &&
-              (!profile.phoneVerified || !profile.identityVerified)) ...<Widget>[
+              (!profile.phoneVerified ||
+                  !profile.identityVerified)) ...<Widget>[
             SizedBox(height: context.dsH(24)),
             VerificationBannerCarousel(
               banners: <Widget>[
@@ -232,8 +233,9 @@ class _HomeContentState extends State<_HomeContent> {
             talkTitle: 'Talk to Bonde',
             talkSubtitle:
                 'Ask about your finance, budget management, or subscriptions.',
-            onSendPressed: (String _) => getIt<UiFeedbackService>()
-                .showSnackBar('The Bonde assistant is coming soon.'),
+            onOpenChat: () => context.push(AppRoutes.chat),
+            onSendPressed: (String query) =>
+                context.push(AppRoutes.chat, extra: query),
           ),
           SizedBox(height: context.dsH(28)),
           _RecentTransactions(

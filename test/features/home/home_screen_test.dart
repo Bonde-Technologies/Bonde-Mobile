@@ -206,6 +206,12 @@ void main() {
           builder: (_, _) => HomeScreen(cubit: cubit),
         ),
         GoRoute(
+          path: AppRoutes.chat,
+          builder: (_, state) => _Destination(
+            state.extra is String ? 'Chat: ${state.extra}' : 'Chat welcome',
+          ),
+        ),
+        GoRoute(
           path: AppRoutes.wallet,
           builder: (_, _) => const _Destination('Wallet'),
         ),
@@ -264,6 +270,27 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets('the home chat component opens the chat welcome screen', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    await tester.ensureVisible(find.text('Talk to Bonde'));
+    await tester.tap(find.text('Talk to Bonde'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chat welcome'), findsOneWidget);
+  });
+  testWidgets(
+    'sending from the home composer carries the initial query into chat',
+    (tester) async {
+      await pumpHome(tester);
+      final input = find.byType(TextField);
+      await tester.ensureVisible(input);
+      await tester.enterText(input, 'Find headphones');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Chat: Find headphones'), findsOneWidget);
+    },
+  );
   testWidgets('greets the user and shows the balance and recent activity', (
     tester,
   ) async {

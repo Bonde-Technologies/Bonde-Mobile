@@ -36,6 +36,8 @@ abstract final class AppRoutes {
   static const profile = '$appShell/profile';
 
   // Details / secondary
+  static const chat = '$appShell/chat';
+  static const chatHistory = '$appShell/chat-history';
   static const chatDetail = '$appShell/chat/:chatId';
   static const cardDetail = '$appShell/cards/:id';
   static const cardTransactions = '$appShell/cards/:id/transactions';

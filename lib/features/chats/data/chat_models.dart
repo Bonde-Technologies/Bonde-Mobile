@@ -1,0 +1,135 @@
+import 'dart:convert';
+import '../../../core/utils/money_formatter.dart';
+
+class ChatSummary {
+  const ChatSummary({
+    required this.id,
+    required this.title,
+    required this.updatedAt,
+  });
+  factory ChatSummary.fromJson(Map<String, dynamic> json) => ChatSummary(
+    id: json['id'] as String,
+    title: json['title'] as String? ?? 'New chat',
+    updatedAt: DateTime.parse(json['updatedAt'] as String),
+  );
+  final String id;
+  final String title;
+  final DateTime updatedAt;
+}
+
+class ChatProduct {
+  const ChatProduct({
+    required this.id,
+    required this.title,
+    required this.merchant,
+    required this.amount,
+    required this.currency,
+    this.authorizedLimit,
+    this.imageUrl,
+    this.approvalId,
+    this.specifications = const {},
+    this.decision = 'PENDING',
+  });
+  factory ChatProduct.fromJson(Map<String, dynamic> json) {
+    final amount = json['amount'] as String;
+    if (!RegExp(r'^\d{1,13}(\.\d{1,2})?$').hasMatch(amount)) {
+      throw const FormatException('Invalid item amount');
+    }
+    return ChatProduct(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      merchant: json['merchant'] as String,
+      amount: amount,
+      currency: json['currency'] as String,
+      authorizedLimit: json['authorizedLimit'] as String?,
+      imageUrl: json['imageUrl'] as String?,
+      approvalId: json['approvalId'] as String?,
+      specifications: Map<String, String>.from(
+        json['specifications'] as Map? ?? const <String, String>{},
+      ),
+      decision: json['decision'] as String? ?? 'PENDING',
+    );
+  }
+  final String id, title, merchant, amount, currency, decision;
+  final String? authorizedLimit, imageUrl, approvalId;
+  final Map<String, String> specifications;
+  ChatProduct withDecision(String decision) => ChatProduct(
+    id: id,
+    title: title,
+    merchant: merchant,
+    amount: amount,
+    currency: currency,
+    authorizedLimit: authorizedLimit,
+    imageUrl: imageUrl,
+    approvalId: approvalId,
+    specifications: specifications,
+    decision: decision,
+  );
+  String get price => chatMoney(amount, currency);
+  bool get pending => decision == 'PENDING';
+}
+
+String chatMoney(String amount, String currency) => MoneyFormatter.format(
+  amount,
+  prefix: switch (currency) {
+    'USD' => r'$',
+    'EUR' => '€',
+    'GBP' => '£',
+    _ => MoneyFormatter.prefixFor(currency),
+  },
+);
+
+class ChatMessage {
+  const ChatMessage({
+    required this.id,
+    required this.role,
+    required this.text,
+    required this.createdAt,
+    this.items = const [],
+  });
+  factory ChatMessage.fromJson(Map<String, dynamic> json) {
+    final role = json['role'] as String;
+    final content = json['content'] as String;
+    var text = content;
+    var items = <ChatProduct>[];
+    if (role == 'ASSISTANT') {
+      Object? decoded;
+      try {
+        decoded = jsonDecode(content);
+      } on FormatException {
+        decoded = null;
+      }
+      if (decoded is Map<String, dynamic> && decoded['version'] == 1) {
+        try {
+          text = decoded['text'] as String;
+          items = (decoded['items'] as List<dynamic>)
+              .map((item) => ChatProduct.fromJson(item as Map<String, dynamic>))
+              .toList();
+        } catch (_) {
+          text =
+              'This response could not be displayed. Please request another response.';
+          items = [];
+        }
+      }
+    }
+    return ChatMessage(
+      id: json['id'] as String,
+      role: role,
+      text: text,
+      items: items,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+  }
+  ChatMessage withDecision(String itemId, String decision) => ChatMessage(
+    id: id,
+    role: role,
+    text: text,
+    createdAt: createdAt,
+    items: items
+        .map((item) => item.id == itemId ? item.withDecision(decision) : item)
+        .toList(),
+  );
+  final String id, role, text;
+  final DateTime createdAt;
+  final List<ChatProduct> items;
+}

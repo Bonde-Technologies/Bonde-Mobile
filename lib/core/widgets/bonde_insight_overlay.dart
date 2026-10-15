@@ -25,6 +25,7 @@ class BondeInsightOverlay extends StatelessWidget {
     this.onSendPressed,
     this.onAddPressed,
     this.onMicPressed,
+    this.onOpenChat,
   });
 
   final String insightTitle;
@@ -39,6 +40,7 @@ class BondeInsightOverlay extends StatelessWidget {
   final ValueChanged<String>? onSendPressed;
   final VoidCallback? onAddPressed;
   final VoidCallback? onMicPressed;
+  final VoidCallback? onOpenChat;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -69,6 +71,7 @@ class BondeInsightOverlay extends StatelessWidget {
         offset: Offset(0, overlapOffset),
         child: BondeTalkCard(
           title: talkTitle,
+          onTap: onOpenChat,
           subtitle: talkSubtitle,
           inputBox: BondeChatInputBox(
             hintText: inputHint,

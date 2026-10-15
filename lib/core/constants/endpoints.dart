@@ -72,6 +72,12 @@ abstract final class Endpoints {
 
   // Chats
   static const chats = '$_base/chats';
+  static String chatRespond(String chatId) => '$_base/chats/$chatId/respond';
+  static String chatItemDecision(
+    String chatId,
+    String messageId,
+    String itemId,
+  ) => '$_base/chats/$chatId/messages/$messageId/items/$itemId/decision';
   static String chatMessages(String chatId) => '$_base/chats/$chatId/messages';
 
   // Biometrics
