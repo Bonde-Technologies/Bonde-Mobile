@@ -46,6 +46,38 @@ Assistant message content contains a JSON envelope:
 
 `imageUrl`, `authorizedLimit`, `specifications`, and `approvalId` are optional. An item without an approval request cannot be approved. Plain assistant text remains supported; user-authored JSON cannot render actionable product cards.
 
+### Payment preview modes
+
+Each item can additionally include a `preview` object. Its required `mode` selects the layout in both the inline card and selected-item review sheet. Items without a preview retain the original product specifications layout. No mode selector or sample purchase data is inserted into the user flow.
+
+| Mode | Preview fields |
+| --- | --- |
+| `RETAIL` | `selection` (string map), `delivery`; item `specifications` supply material, fit and other details |
+| `FLIGHT` | `flightNumber`, `stops`, `duration`, `departure`, `arrival`, `travellers`, `baggage` |
+| `SUBSCRIPTION` | `plan`, `attributes` (string map), `billing`, `period`, `recurringAmount`, `renewalDate`, `renewalTerms`, `autoRenew` |
+| `SOFTWARE` | `plan`, `seats`, `features` (string array), plus the subscription billing and renewal fields |
+
+All modes support optional `subtitle` and `breakdown` strings. Flight endpoints contain `code`, `airport`, `date`, `time`, and optional `note`. Endpoint dates and times are display strings in airport-local time, including the timezone; the client does not convert them to the device timezone.
+
+For example, a software item may include:
+
+```json
+"preview": {
+  "mode": "SOFTWARE",
+  "subtitle": "Recurring software license",
+  "plan": "Pro • individual plan",
+  "seats": "1 seat",
+  "billing": "Monthly",
+  "period": "20 Oct–19 Nov 2026",
+  "recurringAmount": "15.00",
+  "features": ["Premium templates", "1 TB cloud storage"]
+}
+```
+
+The item `amount` remains the payable total and the amount checked against the server approval. `recurringAmount` is display metadata in the item's currency and never replaces that total. The UI requires renewal acknowledgement before enabling approval for subscription/software previews with `autoRenew: true`; this is a local review acknowledgement, not a recurring payment mandate. Recurring billing execution is not integrated.
+
+The backend validates modes, nested flight endpoints, bounded display fields, string maps, feature lists and positive recurring rates before persisting an assistant reply. Preview metadata survives decisions and reopening chat history.
+
 Failed reply generation preserves the user's message. Retry targets that existing message, and the server returns a persisted reply when one already exists. Decisions validate ownership, approval association, amount, currency and any supplied spending limit. The client sends item identity and decision only.
 
 ## AI integration status

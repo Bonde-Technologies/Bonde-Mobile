@@ -1,5 +1,6 @@
 import 'dart:convert';
 import '../../../core/utils/money_formatter.dart';
+import 'payment_preview.dart';
 
 class ChatSummary {
   const ChatSummary({
@@ -29,6 +30,7 @@ class ChatProduct {
     this.approvalId,
     this.specifications = const {},
     this.decision = 'PENDING',
+    this.preview,
   });
   factory ChatProduct.fromJson(Map<String, dynamic> json) {
     final amount = json['amount'] as String;
@@ -48,11 +50,15 @@ class ChatProduct {
         json['specifications'] as Map? ?? const <String, String>{},
       ),
       decision: json['decision'] as String? ?? 'PENDING',
+      preview: json['preview'] == null
+          ? null
+          : PaymentPreview.fromJson(json['preview'] as Map<String, dynamic>),
     );
   }
   final String id, title, merchant, amount, currency, decision;
   final String? authorizedLimit, imageUrl, approvalId;
   final Map<String, String> specifications;
+  final PaymentPreview? preview;
   ChatProduct withDecision(String decision) => ChatProduct(
     id: id,
     title: title,
@@ -64,6 +70,7 @@ class ChatProduct {
     approvalId: approvalId,
     specifications: specifications,
     decision: decision,
+    preview: preview,
   );
   String get price => chatMoney(amount, currency);
   bool get pending => decision == 'PENDING';

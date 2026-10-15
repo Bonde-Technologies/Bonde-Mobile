@@ -148,6 +148,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 const SizedBox(height: 16),
                 ChatProductCard(
                   product: product,
+                  inSheet: true,
                   onApprove: () => Navigator.pop(sheetContext, 'approve'),
                   onModify: () => Navigator.pop(sheetContext, 'modify'),
                   onCancel: () => Navigator.pop(sheetContext, 'cancel'),

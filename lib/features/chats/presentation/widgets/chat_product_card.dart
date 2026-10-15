@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../../data/chat_models.dart';
+import '../../data/payment_preview.dart';
+import 'payment_preview_details.dart';
 
 class ChatProductHeader extends StatelessWidget {
   const ChatProductHeader({
@@ -20,24 +22,19 @@ class ChatProductHeader extends StatelessWidget {
         child: Container(
           width: compact ? 64 : 72,
           height: compact ? 64 : 72,
-          color: const Color(0xFFF5F0EB),
+          color: product.preview?.mode == PaymentPreviewMode.flight
+              ? const Color(0xFF0F2547)
+              : const Color(0xFFF5F0EB),
           child:
               product.imageUrl != null &&
                   Uri.tryParse(product.imageUrl!)?.scheme == 'https'
               ? Image.network(
                   product.imageUrl!,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const Icon(
-                    Icons.shopping_bag_outlined,
-                    color: Colors.black87,
-                    size: 32,
-                  ),
+                  errorBuilder: (_, _, _) =>
+                      _PreviewIcon(product.preview?.mode),
                 )
-              : const Icon(
-                  Icons.shopping_bag_outlined,
-                  color: Colors.black87,
-                  size: 32,
-                ),
+              : _PreviewIcon(product.preview?.mode),
         ),
       ),
       const SizedBox(width: 12),
@@ -62,12 +59,25 @@ class ChatProductHeader extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              product.price,
+              product.preview?.recurring == true &&
+                      product.preview?.recurringAmount != null
+                  ? recurringPrice(product)
+                  : product.price,
               style: TextStyle(
                 fontSize: compact ? 14 : 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
+            if (!compact && product.preview?.subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                product.preview!.subtitle!,
+                style: const TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: 11,
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -75,7 +85,7 @@ class ChatProductHeader extends StatelessWidget {
   );
 }
 
-class ChatProductCard extends StatelessWidget {
+class ChatProductCard extends StatefulWidget {
   const ChatProductCard({
     super.key,
     required this.product,
@@ -83,13 +93,35 @@ class ChatProductCard extends StatelessWidget {
     required this.onModify,
     required this.onCancel,
     this.busy = false,
+    this.inSheet = false,
   });
   final ChatProduct product;
   final VoidCallback onApprove, onModify, onCancel;
   final bool busy;
+  final bool inSheet;
+  @override
+  State<ChatProductCard> createState() => _ChatProductCardState();
+}
+
+class _ChatProductCardState extends State<ChatProductCard> {
+  bool _renewalAccepted = false;
+  ChatProduct get product => widget.product;
+  bool get busy => widget.busy;
+  bool get requiresRenewalAcknowledgement =>
+      product.preview?.recurring == true && product.preview!.autoRenew;
+
+  @override
+  void didUpdateWidget(covariant ChatProductCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.product.id != product.id ||
+        oldWidget.product.preview != product.preview) {
+      _renewalAccepted = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(16),
+    padding: EdgeInsets.all(widget.inSheet ? 0 : 16),
     decoration: BoxDecoration(
       color: Brand.surfaceContainer,
       borderRadius: BorderRadius.circular(20),
@@ -99,31 +131,49 @@ class ChatProductCard extends StatelessWidget {
       children: [
         ChatProductHeader(product: product),
         const SizedBox(height: 16),
-        if (product.specifications.isNotEmpty) ...[
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Brand.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
+        PaymentPreviewDetails(product: product),
+        if (product.preview?.renewalTerms != null ||
+            requiresRenewalAcknowledgement)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Product specifications',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                if (requiresRenewalAcknowledgement && product.pending)
+                  Checkbox(
+                    value: _renewalAccepted,
+                    activeColor: Brand.primary,
+                    onChanged: busy
+                        ? null
+                        : (value) => setState(() {
+                            _renewalAccepted = value ?? false;
+                          }),
+                  ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Text(
+                      product.preview?.renewalTerms ??
+                          'This purchase renews automatically.',
+                      style: const TextStyle(
+                        color: Brand.onSurfaceVariant,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 10),
-                for (final entry in product.specifications.entries)
-                  _SpecRow(entry.key, entry.value),
               ],
             ),
           ),
-          const SizedBox(height: 16),
+        if (product.preview?.breakdown != null) ...[
+          Text(
+            product.preview!.breakdown!,
+            style: const TextStyle(color: Brand.onSurfaceVariant, fontSize: 11),
+          ),
+          const SizedBox(height: 6),
         ],
-        _SpecRow('Total', product.price, total: true),
-        _SpecRow(
+        PaymentDetailRow('Total', product.price, total: true),
+        PaymentDetailRow(
           'Authorized limit',
           product.authorizedLimit == null
               ? 'Not provided'
@@ -139,7 +189,12 @@ class ChatProductCard extends StatelessWidget {
           BondeButton.primary(
             label: 'Approve purchase',
             isLoading: busy,
-            onPressed: busy || product.approvalId == null ? null : onApprove,
+            onPressed:
+                busy ||
+                    product.approvalId == null ||
+                    (requiresRenewalAcknowledgement && !_renewalAccepted)
+                ? null
+                : widget.onApprove,
           ),
           if (product.approvalId == null) ...[
             const SizedBox(height: 8),
@@ -161,7 +216,7 @@ class ChatProductCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  onPressed: busy ? null : onModify,
+                  onPressed: busy ? null : widget.onModify,
                   child: const Text('Modify'),
                 ),
               ),
@@ -175,7 +230,7 @@ class ChatProductCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  onPressed: busy ? null : onCancel,
+                  onPressed: busy ? null : widget.onCancel,
                   child: const Text('Cancel'),
                 ),
               ),
@@ -213,41 +268,28 @@ class ChatProductCard extends StatelessWidget {
   );
 }
 
-class _SpecRow extends StatelessWidget {
-  const _SpecRow(this.label, this.value, {this.total = false});
-  final String label, value;
-  final bool total;
+class _PreviewIcon extends StatelessWidget {
+  const _PreviewIcon(this.mode);
+  final PaymentPreviewMode? mode;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 6),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              color: total ? Colors.white : Brand.onSurfaceVariant,
-              fontSize: total ? 14 : 12,
-              fontWeight: total ? FontWeight.bold : FontWeight.normal,
-            ),
+  Widget build(BuildContext context) => mode == PaymentPreviewMode.flight
+      ? Padding(
+          padding: const EdgeInsets.all(18),
+          child: Image.asset(
+            'assets/icons/chat/flight.png',
+            color: Colors.white,
           ),
-        ),
-        const SizedBox(width: 12),
-        Flexible(
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: total ? 16 : 12,
-              fontWeight: total ? FontWeight.bold : FontWeight.w500,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
+        )
+      : Icon(
+          switch (mode) {
+            PaymentPreviewMode.retail => Icons.checkroom_outlined,
+            PaymentPreviewMode.subscription => Icons.live_tv_outlined,
+            PaymentPreviewMode.software => Icons.design_services_outlined,
+            _ => Icons.shopping_bag_outlined,
+          },
+          color: Colors.black87,
+          size: 32,
+        );
 }
 
 class ChatProductList extends StatelessWidget {

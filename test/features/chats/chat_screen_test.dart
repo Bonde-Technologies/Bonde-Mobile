@@ -15,6 +15,7 @@ import 'package:mocktail/mocktail.dart';
 import '../../helpers/asset_mock.dart';
 import '../../helpers/viewport.dart';
 import 'chat_samples.dart';
+import 'payment_preview_samples.dart';
 
 class Repo extends Mock implements ChatsRepository {}
 
@@ -44,6 +45,30 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  for (final mode in previewSamples.keys) {
+    testWidgets('$mode single result uses its payment preview inline', (
+      tester,
+    ) async {
+      final item = previewProduct(mode);
+      await pump(tester, [item]);
+      expect(find.byType(ChatProductCard), findsOneWidget);
+      expect(find.byType(ChatProductList), findsNothing);
+      expect(find.text('Review purchase'), findsNothing);
+      expect(find.text(item.preview!.subtitle!), findsOneWidget);
+    });
+  }
+  testWidgets('a flight selected from mixed results opens the flight review', (
+    tester,
+  ) async {
+    await pump(tester, [previewProduct('RETAIL'), previewProduct('FLIGHT')]);
+    await tester.tap(find.text('New York to London'));
+    await tester.pumpAndSettle();
+    expect(find.text('Review purchase'), findsOneWidget);
+    expect(find.text('JFK'), findsOneWidget);
+    expect(find.text('LHR'), findsOneWidget);
+    expect(find.text('Your selection'), findsNothing);
+  });
 
   testWidgets('one result is a full inline item with no review modal', (
     tester,
@@ -95,10 +120,7 @@ void main() {
       }
       await tester.pump(const Duration(milliseconds: 650));
       await tester.pumpAndSettle();
-      expect(
-        find.text('Purchase approval recorded.'),
-        findsOneWidget,
-      );
+      expect(find.text('Purchase approval recorded.'), findsOneWidget);
       verify(
         () => repo.decide('chat-1', 'assistant-1', 'item-1', approve: true),
       ).called(1);
