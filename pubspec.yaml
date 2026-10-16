@@ -152,12 +152,14 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   image_path: "assets/icons/favicon.png"
 
-# Native splash screen generation (`dart run flutter_native_splash:create`)
+# Native launch surface stays plain; Flutter owns the branded splash animation.
+# Regenerate with `dart run flutter_native_splash:create`.
 flutter_native_splash:
   color: "#23030A"
-  image: assets/logo/logo.png
   android: true
   ios: true
+  web: false
+  image_ios: assets/logo/launch-transparent.png
   android_12:
-    image: assets/logo/logo.png
+    image: assets/logo/launch-transparent.png
     color: "#23030A"
