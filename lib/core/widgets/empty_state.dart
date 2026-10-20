@@ -10,6 +10,9 @@ class EmptyState extends StatelessWidget {
     this.icon,
     this.illustration,
     this.action,
+    this.titleStyle,
+    this.subtitleStyle,
+    this.padding,
     required this.title,
     this.subtitle,
     this.actionLabel,
@@ -19,6 +22,8 @@ class EmptyState extends StatelessWidget {
   final IconData? icon;
   final Widget? illustration;
   final Widget? action;
+  final TextStyle? titleStyle, subtitleStyle;
+  final EdgeInsetsGeometry? padding;
   final String title;
   final String? subtitle;
   final String? actionLabel;
@@ -29,7 +34,7 @@ class EmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(context.dsW(32)),
+        padding: padding ?? EdgeInsets.all(context.dsW(32)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -50,16 +55,18 @@ class EmptyState extends StatelessWidget {
             SizedBox(height: context.dsH(20)),
             Text(
               title,
-              style: theme.textTheme.titleMedium,
+              style: titleStyle ?? theme.textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             if (subtitle != null) ...<Widget>[
               SizedBox(height: context.dsH(8)),
               Text(
                 subtitle!,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: Brand.onSurfaceVariant,
-                ),
+                style:
+                    subtitleStyle ??
+                    theme.textTheme.bodyMedium?.copyWith(
+                      color: Brand.onSurfaceVariant,
+                    ),
                 textAlign: TextAlign.center,
               ),
             ],

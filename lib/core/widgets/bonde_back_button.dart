@@ -5,13 +5,14 @@ import '../utils/responsive.dart';
 
 /// Shared rounded back control, matching the card details header.
 class BondeBackButton extends StatelessWidget {
-  const BondeBackButton({super.key, this.onPressed});
+  const BondeBackButton({super.key, this.onPressed, this.size = 40});
 
   final VoidCallback? onPressed;
+  final double size;
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-    dimension: context.dsW(40),
+    dimension: context.dsW(size),
     child: IconButton(
       tooltip: 'Back',
       style: IconButton.styleFrom(

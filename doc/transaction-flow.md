@@ -33,6 +33,11 @@ subscription/credit purchase/refund service.
 
 | transactionType | Optional metadata fields |
 | --- | --- |
+| ONE_TIME_PURCHASE | merchant, item, itemPrice, shipping |
+| SUBSCRIPTION_RENEWAL | displayTitle, service, plan, billingPeriod, renewalAmount, nextRenewalDate |
+| ONLINE_SERVICE_PAYMENT | merchant, service, bookingReference, serviceAmount, taxesAndFees |
+| WALLET_FUNDING | fundingMethod, sender, amountTransferred, fundingFee, fundingFeeRate, totalPaidBySender |
+| PURCHASE_REFUND | merchant, originalPurchase, originalTransactionId, originalAmount, destination |
 | PAYMENT_REVERSAL | merchant, originalTransactionId, originalAmount, reason, destination |
 | PREMIUM_SUBSCRIPTION | merchant, serviceProvider, plan, billingFrequency, planPrice, tax, subscriptionStartDate, nextBillingDate |
 | AI_CREDIT_PURCHASE | merchant, package, creditsPurchased, bonusCredits, totalCredits, packagePrice, paymentMethod |
@@ -42,6 +47,20 @@ Metadata display values are strings; monetary values are unformatted decimal
 strings in the transaction currency. Generic transactions optionally show
 merchant, item, paymentMethod, bankName, accountName and reason. Full transaction
 IDs are always visible and copyable; original IDs are copyable when supplied.
+
+The nine layouts follow the references in `screens/transactions`. Deposits fall
+back to Wallet funding; payments with an item or booking reference select the
+corresponding purchase/service layout. Totals come from the transaction amount.
+`transactionReference` optionally supplies the public, copyable reference;
+otherwise the transaction ID is shown. Only `demo: true` shows Sample data.
+
+An optional `card` metadata snapshot contains name, last4, type, origin and status
+(the corresponding flat cardName/cardLast4/cardType/cardOrigin/cardStatus fields
+are also supported). Only a four-digit last4 is accepted. For linked records
+without a snapshot, the detail request reads the owned card and its locks through
+the existing card repository. No credential endpoint is used. Missing card data
+does not prevent viewing a transaction. Receipt summaries omit the card panel and
+full activity breakdown, matching the supplied receipt design.
 
 ## Receipt actions
 

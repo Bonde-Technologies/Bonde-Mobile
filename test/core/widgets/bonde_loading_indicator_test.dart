@@ -1,6 +1,7 @@
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_loading_indicator.dart';
 import 'package:bonde/core/widgets/loading_view.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,15 +43,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('LoadingView is the branded indicator, not a spinner', (
-    tester,
-  ) async {
+  testWidgets('LoadingView uses skeleton rows', (tester) async {
     mockImageAssets(tester);
 
     await tester.pumpWidget(wrap(const LoadingView()));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.byType(BondeLoadingIndicator), findsOneWidget);
+    expect(find.byType(SkeletonListRow), findsNWidgets(4));
+    expect(find.byType(BondeLoadingIndicator), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(tester.takeException(), isNull);
   });

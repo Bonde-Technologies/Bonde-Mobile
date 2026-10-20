@@ -29,6 +29,11 @@ class BondeButton extends StatelessWidget {
     required this.label,
     this.isLoading = false,
     this.icon,
+    this.leading,
+    this.borderRadius,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.borderColor,
     this.expanded = true,
     this.labelFontSize = _labelSize,
   }) : _variant = _BondeButtonVariant.primary;
@@ -39,6 +44,11 @@ class BondeButton extends StatelessWidget {
     required this.label,
     this.isLoading = false,
     this.icon,
+    this.leading,
+    this.borderRadius,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.borderColor,
     this.expanded = true,
     this.labelFontSize = _labelSize,
   }) : _variant = _BondeButtonVariant.outlined;
@@ -49,6 +59,11 @@ class BondeButton extends StatelessWidget {
     required this.label,
     this.isLoading = false,
     this.icon,
+    this.leading,
+    this.borderRadius,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.borderColor,
     this.expanded = false,
     this.labelFontSize = _labelSize,
   }) : _variant = _BondeButtonVariant.text;
@@ -57,6 +72,9 @@ class BondeButton extends StatelessWidget {
   final String label;
   final bool isLoading;
   final IconData? icon;
+  final Widget? leading;
+  final double? borderRadius;
+  final Color? backgroundColor, foregroundColor, borderColor;
   final bool expanded;
   final double labelFontSize;
   final _BondeButtonVariant _variant;
@@ -91,6 +109,9 @@ class BondeButton extends StatelessWidget {
             child: const CircularProgressIndicator(strokeWidth: 2.4),
           ),
           SizedBox(width: context.dsW(10)),
+        ] else if (leading != null) ...[
+          leading!,
+          SizedBox(width: context.dsW(8)),
         ] else if (icon != null) ...[
           Icon(icon, size: indicatorSize),
           SizedBox(width: context.dsW(8)),
@@ -105,7 +126,10 @@ class BondeButton extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.dsSp(labelFontSize)),
+              style: TextStyle(
+                fontSize: context.dsSp(labelFontSize),
+                fontFamily: Theme.of(context).textTheme.labelLarge?.fontFamily,
+              ),
             ),
           ),
         ),
@@ -121,10 +145,18 @@ class BondeButton extends StatelessWidget {
       vertical: context.dsH(_verticalPadding),
     );
 
+    final shape = borderRadius == null
+        ? null
+        : RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(context.dsR(borderRadius!)),
+          );
     return switch (_variant) {
       _BondeButtonVariant.primary => FilledButton(
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
+          backgroundColor: backgroundColor,
+          foregroundColor: foregroundColor,
+          shape: shape,
           minimumSize: minimumSize,
           padding: padding,
         ),
@@ -133,6 +165,10 @@ class BondeButton extends StatelessWidget {
       _BondeButtonVariant.outlined => OutlinedButton(
         onPressed: enabled ? onPressed : null,
         style: OutlinedButton.styleFrom(
+          backgroundColor: backgroundColor,
+          foregroundColor: foregroundColor,
+          shape: shape,
+          side: borderColor == null ? null : BorderSide(color: borderColor!),
           minimumSize: minimumSize,
           padding: padding,
         ),
@@ -141,7 +177,9 @@ class BondeButton extends StatelessWidget {
       _BondeButtonVariant.text => TextButton(
         onPressed: enabled ? onPressed : null,
         style: TextButton.styleFrom(
-          foregroundColor: Brand.primary,
+          foregroundColor: foregroundColor ?? Brand.primary,
+          backgroundColor: backgroundColor,
+          shape: shape,
           minimumSize: minimumSize,
           padding: padding,
         ),

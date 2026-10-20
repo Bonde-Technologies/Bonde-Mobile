@@ -9,8 +9,10 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../../../core/widgets/bonde_transaction_tile.dart';
+import '../../../core/widgets/dashed_border_painter.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../cards/presentation/card_assets.dart';
@@ -19,8 +21,8 @@ import '../data/transaction_filter.dart';
 import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
 import 'transaction_filter_bottom_sheet.dart';
-
 import 'transaction_skeletons.dart';
+import 'transaction_style.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key, this.repository});
@@ -90,7 +92,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         .where(
           (item) =>
               _filter.matches(item) &&
-              '${item.title} ${item.typeLabel} ${item.id} ${item.field('merchant') ?? ''}'
+              '${item.title} ${item.typeLabel} ${item.id} ${item.reference} ${item.field('merchant') ?? ''}'
                   .toLowerCase()
                   .contains(query),
         )
@@ -115,6 +117,11 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Transactions',
+    titleStyle: TextStyle(
+      fontSize: context.dsSp(20),
+      fontWeight: FontWeight.bold,
+    ),
+    background: const BondeSolidBackground(color: TransactionColors.background),
     centerTitle: false,
     showBack: false,
     body: Column(
@@ -181,7 +188,18 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                             subtitleFontSize: 11,
                             amountFontSize: 13,
                             statusFontSize: 9,
-                            amount: item.signedAmount,
+                            amount: item.formattedAmount,
+                            radius: 20,
+                            leadingSize: 40,
+                            verticalPadding: 18,
+                            borderColor: TransactionColors.border,
+                            backgroundColor: TransactionColors.surface,
+                            statusBorder: true,
+                            statusColor: switch (item.statusLabel) {
+                              'Successful' => TransactionColors.success,
+                              'Pending' => TransactionColors.pending,
+                              _ => TransactionColors.failed,
+                            },
                             isPositive: item.isCredit,
                             leadingAsset: 'assets/icons/transaction/tv.png',
                             leadingAssetSize: 20,
@@ -212,19 +230,55 @@ class _EmptyTransactionsState extends StatelessWidget {
   final VoidCallback onTransfer;
 
   @override
-  Widget build(BuildContext context) => EmptyState(
-    illustration: Image.asset(
-      'assets/icons/wallet/empty_transaction.png',
-      width: context.dsW(96),
-      height: context.dsW(96),
-      fit: BoxFit.contain,
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: context.dsH(filtered ? 16 : 32)),
+    child: DashedBorder(
+      color: TransactionColors.border,
+      strokeWidth: 1,
+      dashWidth: context.dsW(4),
+      dashSpace: context.dsW(4),
+      borderRadius: context.dsR(28),
+      child: Container(
+        constraints: BoxConstraints(
+          minHeight: context.dsH(filtered ? 360 : 530),
+        ),
+        decoration: BoxDecoration(
+          color: TransactionColors.surface,
+          borderRadius: BorderRadius.circular(context.dsR(28)),
+        ),
+        child: EmptyState(
+          illustration: Image.asset(
+            'assets/icons/wallet/empty_transaction.png',
+            width: context.dsW(96),
+            height: context.dsW(96),
+            fit: BoxFit.contain,
+          ),
+          title: filtered ? 'No matching transactions' : 'No transactions yet',
+          titleStyle: TextStyle(
+            fontSize: context.dsSp(24),
+            fontWeight: FontWeight.bold,
+          ),
+          subtitle: filtered
+              ? 'Try a different search or status filter.'
+              : 'Once you send or receive money, every transaction will appear here.',
+          subtitleStyle: TextStyle(
+            fontSize: context.dsSp(14),
+            color: TransactionColors.muted,
+            height: 1.4,
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: context.dsW(24),
+            vertical: context.dsH(32),
+          ),
+          action: filtered
+              ? null
+              : BondeButton.primary(
+                  onPressed: onTransfer,
+                  label: 'Make a transfer',
+                  borderRadius: 26,
+                ),
+        ),
+      ),
     ),
-    title: filtered ? 'No matching transactions' : 'No transactions yet',
-    subtitle: filtered
-        ? 'Try a different search or status filter.'
-        : 'Once you send or receive money, every transaction will appear here.',
-    action: filtered
-        ? null
-        : BondeButton.primary(onPressed: onTransfer, label: 'Make a transfer'),
   );
 }

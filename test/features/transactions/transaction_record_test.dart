@@ -1,5 +1,6 @@
 import 'package:bonde/features/transactions/data/transaction_record.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'transaction_design_samples.dart';
 import 'transaction_samples.dart';
 
 void main() {
@@ -53,6 +54,57 @@ void main() {
     expect(TransactionRecord.fromJson(json).details.map((row) => row.value), [
       'Payment',
       'Selected purchase',
+      '₦5,000.00',
     ]);
+  });
+  for (final kind in designKinds) {
+    test('$kind has its own design breakdown and a truthful total', () {
+      final record = designTransaction(kind);
+      expect(record.kind, kind);
+      expect(record.details.first.value, record.typeLabel);
+      expect(record.details.where((row) => row.emphasized), isNotEmpty);
+      expect(
+        record.details.any((row) => row.value.contains('Selected transaction')),
+        false,
+      );
+      expect(
+        designTransaction(
+          kind,
+          status: 'PENDING',
+        ).details.any((row) => row.highlight),
+        false,
+      );
+      expect(
+        designTransaction(
+          kind,
+          status: 'FAIL',
+        ).details.any((row) => row.highlight),
+        false,
+      );
+    });
+  }
+  test(
+    'receipt contains a summary rather than the activity/card breakdown',
+    () {
+      final record = designTransaction('ONE_TIME_PURCHASE');
+      expect(record.receiptDetails.map((row) => row.label), [
+        'Transaction type',
+        'Merchant',
+        'Item',
+      ]);
+      expect(record.details.any((row) => row.label == 'Shipping'), true);
+      expect(record.card!.last4, '9057');
+      expect(record.card!.status, 'Destroyed');
+    },
+  );
+  test('card snapshots never render full PANs as last four digits', () {
+    final record = TransactionRecord.fromJson(
+      transactionJson(
+        metadata: {
+          'card': {'name': 'Card', 'last4': '1234567890123456'},
+        },
+      ),
+    );
+    expect(record.card, isNull);
   });
 }

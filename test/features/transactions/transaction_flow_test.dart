@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import '../../helpers/asset_mock.dart';
 import '../../helpers/viewport.dart';
+import 'transaction_design_samples.dart';
 import 'transaction_samples.dart';
 
 class _Repo extends Mock implements TransactionsRepository {}
@@ -236,9 +237,19 @@ void main() {
     await tester.ensureVisible(find.text('Share image'));
     await tester.tap(find.text('Share image'));
     await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
+    // Native image encoding completes outside the fake clock. Alternate real
+    // work and frames until capture completes, rather than assuming 100ms.
+    Future<void> waitForExport(bool pdf) async {
+      for (var i = 0; i < 200 && exporter.pdf != pdf; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(exporter.pdf, pdf);
+    }
+
+    await waitForExport(false);
     await tester.pumpAndSettle();
     expect(exporter.bytes, isNotNull);
     expect(exporter.bytes!.take(4), [137, 80, 78, 71]);
@@ -250,9 +261,7 @@ void main() {
     expect(String.fromCharCodes(pdf!.take(5)), '%PDF-');
     await tester.tap(find.text('Share PDF'));
     await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
+    await waitForExport(true);
     await tester.pumpAndSettle();
     expect(exporter.pdf, true);
   });
@@ -417,5 +426,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SkeletonBox), findsNothing);
     });
+  }
+  for (final kind in designKinds) {
+    testWidgets(
+      '$kind matches its reference section and keeps receipt navigation',
+      (tester) async {
+        final record = designTransaction(kind);
+        when(() => repo.get(record.id)).thenAnswer((_) async => record);
+        await pump(
+          tester,
+          TransactionDetailScreen(transactionId: record.id, repository: repo),
+        );
+        expect(find.text(record.title), findsWidgets);
+        expect(find.text(record.subtitle), findsWidgets);
+        expect(find.text('Transaction activity'), findsOneWidget);
+        expect(find.text('View Receipt'), findsOneWidget);
+        expect(find.text(record.reference), findsOneWidget);
+        if (record.card != null) {
+          expect(find.text('Card used'), findsOneWidget);
+          expect(find.text(record.card!.status!), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 }

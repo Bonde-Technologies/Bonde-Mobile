@@ -2,24 +2,29 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_detail_row.dart';
 import '../../../core/widgets/bonde_load_more_indicator.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../cards/presentation/widgets/card_png_icon.dart';
 import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
 import 'receipt_exporter.dart';
 import 'transaction_detail_screen.dart';
-
 import 'transaction_skeletons.dart';
+import 'transaction_style.dart';
 
 class TransactionReceiptScreen extends StatefulWidget {
   const TransactionReceiptScreen({
@@ -149,9 +154,31 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Transaction Receipt',
+    toolbarHeight: context.dsH(76),
+    titleStyle: TextStyle(
+      fontSize: context.dsSp(16),
+      fontWeight: FontWeight.w600,
+    ),
+    leading: Padding(
+      padding: EdgeInsets.only(left: context.dsW(12)),
+      child: Center(
+        child: BondeBackButton(
+          size: 36,
+          onPressed: () => context.canPop()
+              ? context.pop()
+              : context.go(
+                  AppRoutes.transactionDetail.withArg(widget.transactionId),
+                ),
+        ),
+      ),
+    ),
+    background: const BondeSolidBackground(color: TransactionColors.background),
     body: BondeRefreshable(
       onRefresh: _load,
-      padding: EdgeInsets.all(context.dsW(20)),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.dsW(20),
+        vertical: context.dsH(24),
+      ),
       child: _loading
           ? const TransactionReceiptSkeleton()
           : _error != null
@@ -161,131 +188,41 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
               children: [
                 RepaintBoundary(
                   key: _receiptKey,
-                  child: ColoredBox(
-                    color: Brand.background,
-                    child: ClipPath(
-                      clipper: ReceiptJaggedClipper(
-                        toothWidth: context.dsW(12),
-                        toothHeight: context.dsH(8),
-                      ),
-                      child: Container(
-                        color: Brand.surfaceContainer,
-                        padding: EdgeInsets.fromLTRB(
-                          context.dsW(24),
-                          context.dsH(24),
-                          context.dsW(24),
-                          context.dsH(36),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              'Bonde',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Brand.primary,
-                                fontSize: context.dsSp(28),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: context.dsH(20)),
-                            Text(
-                              _transaction!.formattedAmount,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: context.dsSp(30),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: context.dsH(8)),
-                            Text(
-                              'Transaction ${_transaction!.statusLabel.toLowerCase()}',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: transactionColor(_transaction!),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(height: context.dsH(24)),
-                            const Divider(),
-                            SizedBox(height: context.dsH(16)),
-                            const Text(
-                              'Transaction Details',
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(height: context.dsH(16)),
-                            for (final row in _transaction!.details)
-                              TransactionDetailRow(detail: row),
-                            TransactionDetailRow(
-                              detail: TransactionDetail(
-                                'Date and time',
-                                transactionDate(_transaction!),
-                              ),
-                            ),
-                            const Divider(),
-                            SizedBox(height: context.dsH(16)),
-                            const Text(
-                              'Payment Summary',
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(height: context.dsH(16)),
-                            TransactionDetailRow(
-                              detail: TransactionDetail(
-                                _transaction!.statusLabel == 'Successful'
-                                    ? (_transaction!.isCredit
-                                          ? 'Total credited'
-                                          : 'Total debited')
-                                    : 'Transaction amount',
-                                _transaction!.formattedAmount,
-                              ),
-                            ),
-                            TransactionDetailRow(
-                              detail: TransactionDetail(
-                                'Currency',
-                                _transaction!.currency,
-                              ),
-                            ),
-                            TransactionDetailRow(
-                              detail: TransactionDetail(
-                                'Transaction ID',
-                                _transaction!.id,
-                                copy: true,
-                              ),
-                            ),
-                            SizedBox(height: context.dsH(20)),
-                            Text(
-                              'Bonde transaction record',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Brand.onSurfaceVariant,
-                                fontSize: context.dsSp(11),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+                  child: TransactionReceiptPaper(transaction: _transaction!),
                 ),
-                SizedBox(height: context.dsH(24)),
-                Wrap(
-                  spacing: context.dsW(12),
-                  runSpacing: context.dsH(12),
-                  alignment: WrapAlignment.center,
+                SizedBox(height: context.dsH(28)),
+                Row(
                   children: [
-                    BondeButton.outlined(
-                      onPressed: _sharing ? null : () => _share(false),
-                      expanded: false,
-                      icon: Icons.image_outlined,
-                      label: 'Share image',
-                      labelFontSize: 13,
+                    Expanded(
+                      child: BondeButton.outlined(
+                        onPressed: _sharing ? null : () => _share(false),
+                        label: 'Share image',
+                        labelFontSize: 13,
+                        leading: const CardPngIcon(
+                          'assets/icons/transaction/picture.png',
+                          color: Brand.primary,
+                          size: 18,
+                        ),
+                        backgroundColor: TransactionColors.surface,
+                        borderColor: TransactionColors.border,
+                        borderRadius: 16,
+                      ),
                     ),
-                    BondeButton.outlined(
-                      onPressed: _sharing ? null : () => _share(true),
-                      expanded: false,
-                      icon: Icons.picture_as_pdf_outlined,
-                      label: 'Share PDF',
-                      labelFontSize: 13,
+                    SizedBox(width: context.dsW(12)),
+                    Expanded(
+                      child: BondeButton.outlined(
+                        onPressed: _sharing ? null : () => _share(true),
+                        label: 'Share PDF',
+                        labelFontSize: 13,
+                        leading: const CardPngIcon(
+                          'assets/icons/transaction/file.png',
+                          color: Brand.primary,
+                          size: 18,
+                        ),
+                        backgroundColor: TransactionColors.surface,
+                        borderColor: TransactionColors.border,
+                        borderRadius: 16,
+                      ),
                     ),
                   ],
                 ),
@@ -294,14 +231,229 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                     padding: EdgeInsets.all(context.dsW(12)),
                     child: const BondeLoadMoreIndicator(),
                   ),
-                SizedBox(height: context.dsH(8)),
-                BondeButton.text(
-                  onPressed: _help,
-                  label: 'Something not right? Get help',
-                  labelFontSize: 12,
+                SizedBox(height: context.dsH(20)),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'Something not right? ',
+                      style: TextStyle(
+                        color: TransactionColors.muted,
+                        fontSize: context.dsSp(11),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _help,
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.dsW(2),
+                        ),
+                      ),
+                      child: Text(
+                        'Get help',
+                        style: TextStyle(
+                          fontSize: context.dsSp(11),
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
+    ),
+  );
+}
+
+/// Printer slot and paper are captured together for image/PDF sharing.
+class TransactionReceiptPaper extends StatelessWidget {
+  const TransactionReceiptPaper({super.key, required this.transaction});
+  final TransactionRecord transaction;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: TransactionColors.background,
+    child: Stack(
+      children: [
+        Container(
+          height: context.dsH(48),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(context.dsR(12)),
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFF202022), Color(0xFF18181A)],
+            ),
+            border: Border.all(color: TransactionColors.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: .35),
+                blurRadius: context.dsR(16),
+                offset: Offset(0, context.dsH(8)),
+              ),
+            ],
+          ),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: EdgeInsets.all(context.dsW(9)),
+              child: Container(
+                height: context.dsH(11),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF101010),
+                  borderRadius: BorderRadius.circular(context.dsR(8)),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            context.dsW(12),
+            context.dsH(18),
+            context.dsW(12),
+            0,
+          ),
+          child: ClipPath(
+            clipper: ReceiptJaggedClipper(
+              toothWidth: context.dsW(12),
+              toothHeight: context.dsH(8),
+            ),
+            child: Container(
+              decoration: const BoxDecoration(color: TransactionColors.surface),
+              padding: EdgeInsets.fromLTRB(
+                context.dsW(20),
+                context.dsH(22),
+                context.dsW(20),
+                context.dsH(32),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/logo/logo.png',
+                      width: context.dsW(82),
+                      height: context.dsH(27),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(30)),
+                  Text(
+                    transaction.formattedAmount,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: context.dsSp(28),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(8)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        switch (transaction.statusLabel) {
+                          'Successful' => Icons.check_circle,
+                          'Pending' => Icons.schedule,
+                          _ => Icons.cancel,
+                        },
+                        color: transactionColor(transaction),
+                        size: context.dsW(14),
+                      ),
+                      SizedBox(width: context.dsW(6)),
+                      Flexible(
+                        child: Text(
+                          'Transaction ${transaction.statusLabel.toLowerCase()}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: context.dsSp(12)),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: context.dsH(30)),
+                  const TransactionDivider(),
+                  SizedBox(height: context.dsH(16)),
+                  Text(
+                    'Transaction Details',
+                    style: TextStyle(
+                      fontSize: context.dsSp(13),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(8)),
+                  for (final row in transaction.receiptDetails)
+                    TransactionDetailRow(fontSize: 12, detail: row),
+                  TransactionDetailRow(
+                    fontSize: 12,
+                    detail: TransactionDetail(
+                      'Date and time',
+                      transactionDate(transaction),
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(8)),
+                  const TransactionDivider(),
+                  SizedBox(height: context.dsH(16)),
+                  Text(
+                    'Payment Summary',
+                    style: TextStyle(
+                      fontSize: context.dsSp(13),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(8)),
+                  TransactionDetailRow(
+                    fontSize: 12,
+                    detail: TransactionDetail(
+                      transaction.statusLabel == 'Successful'
+                          ? (transaction.isCredit
+                                ? 'Total credited'
+                                : 'Total debited')
+                          : 'Transaction amount',
+                      transaction.formattedAmount,
+                    ),
+                  ),
+                  TransactionDetailRow(
+                    fontSize: 12,
+                    detail: TransactionDetail(
+                      'Transaction ID',
+                      transaction.reference,
+                      copy: true,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(8)),
+                  const TransactionDivider(),
+                  SizedBox(height: context.dsH(20)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.verified_user_outlined,
+                        size: context.dsW(14),
+                        color: TransactionColors.muted,
+                      ),
+                      SizedBox(width: context.dsW(8)),
+                      Flexible(
+                        child: Text(
+                          transaction.statusLabel == 'Successful'
+                              ? 'Securely processed by Bonde'
+                              : 'Bonde transaction record',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: TransactionColors.muted,
+                            fontSize: context.dsSp(10),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

@@ -7,6 +7,8 @@ class BondeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const BondeAppBar({
     super.key,
     this.title,
+    this.titleStyle,
+    this.toolbarHeight = kToolbarHeight,
     this.leading,
     this.actions = const <Widget>[],
     this.centerTitle = true,
@@ -14,18 +16,21 @@ class BondeAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final String? title;
+  final TextStyle? titleStyle;
+  final double toolbarHeight;
   final Widget? leading;
   final List<Widget> actions;
   final bool centerTitle;
   final bool showBack;
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => Size.fromHeight(toolbarHeight);
 
   @override
   Widget build(BuildContext context) => AppBar(
     automaticallyImplyLeading: false,
-    title: title == null ? null : Text(title!),
+    toolbarHeight: toolbarHeight,
+    title: title == null ? null : Text(title!, style: titleStyle),
     leading:
         leading ??
         (showBack && Navigator.of(context).canPop()

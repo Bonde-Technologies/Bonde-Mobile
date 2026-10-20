@@ -13,6 +13,8 @@ class BondeScaffold extends StatelessWidget {
     super.key,
     required this.body,
     this.title,
+    this.titleStyle,
+    this.toolbarHeight = kToolbarHeight,
     this.actions = const <Widget>[],
     this.leading,
     this.centerTitle = true,
@@ -25,6 +27,8 @@ class BondeScaffold extends StatelessWidget {
 
   final Widget body;
   final String? title;
+  final TextStyle? titleStyle;
+  final double toolbarHeight;
   final List<Widget> actions;
   final Widget? leading;
   final bool centerTitle;
@@ -67,6 +71,8 @@ class BondeScaffold extends StatelessWidget {
         appBar: _hasAppBar
             ? BondeAppBar(
                 title: title,
+                titleStyle: titleStyle,
+                toolbarHeight: toolbarHeight,
                 leading: leading,
                 actions: actions,
                 centerTitle: centerTitle,

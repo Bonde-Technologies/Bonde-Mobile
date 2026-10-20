@@ -4,17 +4,20 @@ import 'package:intl/intl.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
-import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_detail_row.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../cards/presentation/card_assets.dart';
+import '../../cards/presentation/widgets/card_png_icon.dart';
 import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
-
 import 'transaction_skeletons.dart';
+import 'transaction_style.dart';
 
 class TransactionDetailScreen extends StatefulWidget {
   const TransactionDetailScreen({
@@ -61,12 +64,39 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     }
   }
 
+  Future<void> _openReceipt() async {
+    await context.push(AppRoutes.transactionReceipt.withArg(_transaction!.id));
+    if (mounted) await _load();
+  }
+
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Transaction Details',
+    toolbarHeight: context.dsH(76),
+    titleStyle: TextStyle(
+      fontSize: context.dsSp(16),
+      fontWeight: FontWeight.w500,
+    ),
+    leading: Padding(
+      padding: EdgeInsets.only(left: context.dsW(12)),
+      child: Center(
+        child: BondeBackButton(
+          size: 36,
+          onPressed: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.transactions),
+        ),
+      ),
+    ),
+    background: const BondeSolidBackground(color: TransactionColors.background),
     body: BondeRefreshable(
       onRefresh: _load,
-      padding: EdgeInsets.all(context.dsW(20)),
+      padding: EdgeInsets.fromLTRB(
+        context.dsW(20),
+        0,
+        context.dsW(20),
+        context.dsH(16),
+      ),
       child: _loading
           ? const TransactionDetailSkeleton()
           : _error != null
@@ -75,56 +105,52 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TransactionHeading(transaction: _transaction!),
-                SizedBox(height: context.dsH(24)),
-                const Divider(),
-                SizedBox(height: context.dsH(16)),
-                const Text(
-                  'Transaction activity',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                SizedBox(height: context.dsH(20)),
+                const TransactionDivider(),
+                SizedBox(height: context.dsH(20)),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Transaction activity',
+                        style: TextStyle(
+                          fontSize: context.dsSp(13),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    if (_transaction!.isDemo)
+                      Text(
+                        'Sample data',
+                        style: TextStyle(
+                          fontSize: context.dsSp(11),
+                          color: TransactionColors.muted,
+                        ),
+                      ),
+                  ],
                 ),
-                SizedBox(height: context.dsH(16)),
+                SizedBox(height: context.dsH(10)),
                 for (final row in _transaction!.details)
                   TransactionDetailRow(detail: row),
                 TransactionDetailRow(
                   detail: TransactionDetail(
-                    'Date and time',
-                    transactionDate(_transaction!),
-                  ),
-                ),
-                TransactionDetailRow(
-                  detail: TransactionDetail('Currency', _transaction!.currency),
-                ),
-                TransactionDetailRow(
-                  detail: TransactionDetail(
-                    'Amount',
-                    _transaction!.formattedAmount,
-                  ),
-                ),
-                TransactionDetailRow(
-                  detail: TransactionDetail(
                     'Transaction ID',
-                    _transaction!.id,
+                    _transaction!.reference,
                     copy: true,
                   ),
                 ),
-                SizedBox(height: context.dsH(20)),
-                BondeButton.outlined(
-                  onPressed: () async {
-                    await context.push(
-                      AppRoutes.transactionReceipt.withArg(_transaction!.id),
-                    );
-                    if (mounted) await _load();
-                  },
-                  label: 'View Receipt',
-                ),
-                SizedBox(height: context.dsH(16)),
-                Text(
-                  'Transaction details are provided for reference. Information may vary depending on the transaction type and status.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Brand.onSurfaceVariant,
-                    fontSize: context.dsSp(12),
-                    height: 1.5,
+                if (_transaction!.card case final card?) ...[
+                  SizedBox(height: context.dsH(10)),
+                  TransactionCardPanel(card: card),
+                ],
+                SizedBox(height: context.dsH(24)),
+                const TransactionDisclaimer(),
+                Align(
+                  alignment: Alignment.center,
+                  child: BondeButton.text(
+                    onPressed: _openReceipt,
+                    label: 'View Receipt',
+                    labelFontSize: 12,
                   ),
                 ),
               ],
@@ -138,9 +164,9 @@ String transactionDate(TransactionRecord transaction) =>
 
 Color transactionColor(TransactionRecord transaction) =>
     switch (transaction.statusLabel) {
-      'Successful' => Brand.success,
-      'Pending' => Brand.warning,
-      _ => Brand.error,
+      'Successful' => TransactionColors.success,
+      'Pending' => TransactionColors.pending,
+      _ => TransactionColors.failed,
     };
 
 class TransactionHeading extends StatelessWidget {
@@ -151,17 +177,18 @@ class TransactionHeading extends StatelessWidget {
     final color = transactionColor(transaction);
     return Column(
       children: [
+        SizedBox(height: context.dsH(2)),
         if (transaction.statusLabel == 'Successful')
           Image.asset(
             'assets/icons/wallet/withdrawal_successful.png',
-            width: context.dsR(72),
-            height: context.dsR(72),
+            width: context.dsR(118),
+            height: context.dsR(118),
             fit: BoxFit.contain,
           )
         else
           Container(
-            width: context.dsR(72),
-            height: context.dsR(72),
+            width: context.dsR(118),
+            height: context.dsR(118),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: color.withValues(alpha: .15),
@@ -179,20 +206,25 @@ class TransactionHeading extends StatelessWidget {
               size: context.dsR(36),
             ),
           ),
-        SizedBox(height: context.dsH(16)),
+        SizedBox(height: context.dsH(12)),
         Text(
           transaction.title,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: context.dsSp(22),
+            fontSize: context.dsSp(24),
+            height: 1.2,
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: context.dsH(4)),
         Text(
-          transaction.typeLabel,
+          transaction.subtitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Brand.onSurfaceVariant),
+          style: TextStyle(
+            color: TransactionColors.muted,
+            fontSize: context.dsSp(14),
+            height: 1.3,
+          ),
         ),
         SizedBox(height: context.dsH(8)),
         Text(
@@ -200,13 +232,19 @@ class TransactionHeading extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: context.dsSp(28),
+            height: 1.2,
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: context.dsH(6)),
         Text(
           transaction.statusLabel,
-          style: TextStyle(color: color, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            color: color,
+            fontSize: context.dsSp(12),
+            height: 1.2,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );
@@ -214,14 +252,120 @@ class TransactionHeading extends StatelessWidget {
 }
 
 class TransactionDetailRow extends StatelessWidget {
-  const TransactionDetailRow({super.key, required this.detail});
+  const TransactionDetailRow({
+    super.key,
+    required this.detail,
+    this.fontSize = 13,
+  });
   final TransactionDetail detail;
+  final double fontSize;
   @override
   Widget build(BuildContext context) => BondeDetailRow(
     label: detail.label,
     value: detail.value,
     copy: detail.copy,
-    fontSize: 13,
+    fontSize: fontSize,
+    lineHeight: 1.25,
+    labelFlex: 3,
+    valueFlex: 5,
+    verticalPadding: 7,
+    copyButtonSize: 24,
+    emphasized: detail.emphasized,
+    valueColor: detail.highlight ? TransactionColors.success : null,
+    labelColor: TransactionColors.muted,
     copyTooltip: 'Copy ${detail.label.toLowerCase()}',
+  );
+}
+
+class TransactionDisclaimer extends StatelessWidget {
+  const TransactionDisclaimer({super.key});
+  @override
+  Widget build(BuildContext context) => Text(
+    'Transaction details are provided for reference. Information may vary depending on the transaction type and status.',
+    style: TextStyle(
+      color: TransactionColors.muted,
+      fontSize: context.dsSp(11),
+      height: 1.5,
+    ),
+  );
+}
+
+class TransactionCardPanel extends StatelessWidget {
+  const TransactionCardPanel({super.key, required this.card});
+  final TransactionCardSummary card;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(context.dsW(16)),
+    decoration: BoxDecoration(
+      color: TransactionColors.surface,
+      borderRadius: BorderRadius.circular(context.dsR(20)),
+      border: Border.all(color: TransactionColors.border),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: context.dsW(40),
+              height: context.dsW(40),
+              decoration: BoxDecoration(
+                color: const Color(0xFF232326),
+                borderRadius: BorderRadius.circular(context.dsR(12)),
+              ),
+              child: const Center(
+                child: CardPngIcon(
+                  CardAssets.selfDestruct,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+            ),
+            SizedBox(width: context.dsW(12)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    card.name,
+                    style: TextStyle(
+                      fontSize: context.dsSp(14),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(4)),
+                  Text(
+                    '•••• ${card.last4}',
+                    style: TextStyle(
+                      fontSize: context.dsSp(12),
+                      color: TransactionColors.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: context.dsH(12)),
+        const Divider(color: TransactionColors.border, height: 1),
+        SizedBox(height: context.dsH(8)),
+        TransactionDetailRow(
+          detail: TransactionDetail(
+            'Card used',
+            '${card.name} · •••• ${card.last4}',
+          ),
+        ),
+        if (card.type case final type?)
+          TransactionDetailRow(detail: TransactionDetail('Card type', type)),
+        if (card.origin case final origin?)
+          TransactionDetailRow(
+            detail: TransactionDetail('Card origin', origin),
+          ),
+        if (card.status case final status?)
+          TransactionDetailRow(
+            detail: TransactionDetail('Card status', status),
+          ),
+      ],
+    ),
   );
 }

@@ -52,7 +52,11 @@ class BondeScrollableBody extends StatelessWidget {
                 ? const AlwaysScrollableScrollPhysics()
                 : physics,
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              constraints: BoxConstraints(
+                minHeight: constraints.hasBoundedHeight
+                    ? constraints.maxHeight
+                    : 0,
+              ),
               child: child,
             ),
           ),

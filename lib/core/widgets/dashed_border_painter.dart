@@ -8,6 +8,7 @@ class DashedBorderPainter extends CustomPainter {
     this.dashWidth = 6.0,
     this.dashSpace = 4.0,
     this.borderRadius = 24.0,
+    this.horizontalLine = false,
   });
 
   final Color color;
@@ -15,6 +16,7 @@ class DashedBorderPainter extends CustomPainter {
   final double dashWidth;
   final double dashSpace;
   final double borderRadius;
+  final bool horizontalLine;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -29,7 +31,13 @@ class DashedBorderPainter extends CustomPainter {
     );
 
     final dashPath = Path();
-    for (final metric in (Path()..addRRect(rrect)).computeMetrics()) {
+    for (final metric
+        in (horizontalLine
+                ? (Path()
+                    ..moveTo(0, size.height / 2)
+                    ..lineTo(size.width, size.height / 2))
+                : (Path()..addRRect(rrect)))
+            .computeMetrics()) {
       double distance = 0;
       while (distance < metric.length) {
         dashPath.addPath(
@@ -49,7 +57,8 @@ class DashedBorderPainter extends CustomPainter {
       oldDelegate.strokeWidth != strokeWidth ||
       oldDelegate.dashWidth != dashWidth ||
       oldDelegate.dashSpace != dashSpace ||
-      oldDelegate.borderRadius != borderRadius;
+      oldDelegate.borderRadius != borderRadius ||
+      oldDelegate.horizontalLine != horizontalLine;
 }
 
 /// Convenience widget that pins a [DashedBorderPainter] around [child].
@@ -62,6 +71,7 @@ class DashedBorder extends StatelessWidget {
     this.dashWidth = 6.0,
     this.dashSpace = 4.0,
     this.borderRadius = 24.0,
+    this.horizontalLine = false,
   });
 
   final Widget child;
@@ -70,6 +80,7 @@ class DashedBorder extends StatelessWidget {
   final double dashWidth;
   final double dashSpace;
   final double borderRadius;
+  final bool horizontalLine;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
@@ -79,6 +90,7 @@ class DashedBorder extends StatelessWidget {
       dashWidth: dashWidth,
       dashSpace: dashSpace,
       borderRadius: borderRadius,
+      horizontalLine: horizontalLine,
     ),
     child: child,
   );

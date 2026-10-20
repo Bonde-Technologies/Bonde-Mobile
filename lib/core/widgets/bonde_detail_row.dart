@@ -30,46 +30,72 @@ class BondeDetailRow extends StatelessWidget {
     this.copy = false,
     this.fontSize,
     this.copyTooltip,
+    this.valueColor,
+    this.labelColor,
+    this.emphasized = false,
+    this.verticalPadding = 8,
+    this.copyButtonSize,
+    this.lineHeight,
+    this.labelFlex = 4,
+    this.valueFlex = 5,
   });
   final String label, value;
   final bool copy;
   final double? fontSize;
   final String? copyTooltip;
+  final Color? valueColor, labelColor;
+  final bool emphasized;
+  final double verticalPadding;
+  final double? copyButtonSize, lineHeight;
+  final int labelFlex, valueFlex;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(vertical: context.dsH(8)),
+    padding: EdgeInsets.symmetric(vertical: context.dsH(verticalPadding)),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          flex: 4,
+          flex: labelFlex,
           child: Text(
             label,
             style: TextStyle(
-              color: Brand.onSurfaceVariant,
+              color: emphasized
+                  ? Theme.of(context).colorScheme.onSurface
+                  : labelColor ?? Brand.onSurfaceVariant,
+              height: lineHeight,
+              fontWeight: emphasized ? FontWeight.bold : FontWeight.normal,
               fontSize: fontSize == null ? null : context.dsSp(fontSize!),
             ),
           ),
         ),
         SizedBox(width: context.dsW(12)),
         Expanded(
-          flex: 5,
+          flex: valueFlex,
           child: Text(
             value,
             textAlign: TextAlign.end,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
+              fontWeight: emphasized ? FontWeight.bold : FontWeight.w500,
+              color: valueColor,
+              height: lineHeight,
               fontSize: fontSize == null ? null : context.dsSp(fontSize!),
             ),
           ),
         ),
         if (copy)
-          IconButton(
-            tooltip: copyTooltip ?? 'Copy $label',
-            visualDensity: VisualDensity.compact,
-            icon: Icon(Icons.copy_outlined, size: context.dsW(16)),
-            onPressed: () => copyBondeValue(value, message: '$label copied'),
+          SizedBox(
+            width: copyButtonSize == null ? null : context.dsW(copyButtonSize!),
+            height: copyButtonSize == null
+                ? null
+                : context.dsW(copyButtonSize!),
+            child: IconButton(
+              padding: copyButtonSize == null ? null : EdgeInsets.zero,
+              tooltip: copyTooltip ?? 'Copy $label',
+              visualDensity: VisualDensity.compact,
+              icon: Icon(Icons.copy_outlined, size: context.dsW(16)),
+              onPressed: () => copyBondeValue(value, message: '$label copied'),
+            ),
           ),
       ],
     ),
