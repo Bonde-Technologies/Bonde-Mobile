@@ -6,6 +6,7 @@ import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
 import 'package:bonde/core/router/app_router.dart';
 import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/storage/offline_cache.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:dio/dio.dart';
@@ -17,6 +18,19 @@ import 'package:get_it/get_it.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/set_design_size.dart';
+
+class _FakeOfflineCache implements OfflineCache {
+  @override
+  Future<void> init() async {}
+  @override
+  Future<T?> read<T>(String key) async => null;
+  @override
+  Future<void> write<T>(String key, T value) async {}
+  @override
+  Future<void> delete(String key) async {}
+  @override
+  Future<void> clear() async {}
+}
 
 class _FakeTokenStorage implements TokenStorage {
   @override
@@ -192,6 +206,7 @@ void main() {
     final di = GetIt.instance;
     di.allowReassignment = true;
     di.registerLazySingleton<TokenStorage>(_FakeTokenStorage.new);
+    di.registerSingleton<OfflineCache>(_FakeOfflineCache());
     // Screens resolve ApiClient from the container, so the override has to
     // happen here rather than on the cubit under test.
     di.registerSingleton<ApiClient>(_FakeApiClient());
@@ -718,42 +733,39 @@ void main() {
   });
 
   group('unhydrated session', () {
-    // Every gate read `user?.flag ?? true`, so a session whose profile had not
-    // loaded — or could not be loaded — was treated as fully onboarded and
-    // dropped straight into the shell. Hydration is a loading window now, so
-    // it parks on /loading rather than on an error screen.
-    testWidgets('never grants the shell while the profile is unread', (
-      tester,
-    ) async {
-      for (final from in [
-        AppRoutes.home,
-        AppRoutes.profile,
-        AppRoutes.wallet,
-      ]) {
-        // Not settled: the loading spinner animates indefinitely.
-        final location = await resolveWithoutSettling(
-          tester,
-          _authenticatedUnhydrated(),
-          from,
-        );
-        expect(
-          location,
-          AppRoutes.loading,
-          reason: 'granted access to $from before hydration',
-        );
-      }
-    });
+    // Home is reachable while hydration runs, but only its skeleton is shown;
+    // protected content stays behind the same session checks.
+    testWidgets(
+      'holds protected content on the Home skeleton while the profile is unread',
+      (tester) async {
+        for (final from in [
+          AppRoutes.home,
+          AppRoutes.profile,
+          AppRoutes.wallet,
+        ]) {
+          // Not settled: the loading spinner animates indefinitely.
+          final location = await resolveWithoutSettling(
+            tester,
+            _authenticatedUnhydrated(),
+            from,
+          );
+          expect(
+            location,
+            AppRoutes.home,
+            reason: 'protected content must wait on Home for $from',
+          );
+        }
+      },
+    );
 
-    testWidgets('the loading screen shows no error while hydrating', (
-      tester,
-    ) async {
+    testWidgets('Home shows no error while hydrating', (tester) async {
       final location = await resolveWithoutSettling(
         tester,
         _authenticatedUnhydrated(),
         AppRoutes.home,
       );
 
-      expect(location, AppRoutes.loading);
+      expect(location, AppRoutes.home);
       expect(find.textContaining("couldn't load your account"), findsNothing);
     });
   });
@@ -938,16 +950,15 @@ void main() {
       expect(location, AppRoutes.passcodeSetup);
     });
 
-    testWidgets('a slow profile still guards the shell', (tester) async {
-      // The tolerance is for the passcode screens only. The dashboard is still
-      // unreachable until the profile answers.
+    testWidgets('a slow profile waits inside Home', (tester) async {
+      // The dashboard owns its skeleton while the profile is pending.
       final location = await resolveWithoutSettling(
         tester,
         _authenticatedProfilePending(passcodeUnlocked: true),
         AppRoutes.home,
       );
 
-      expect(location, AppRoutes.loading);
+      expect(location, AppRoutes.home);
     });
 
     testWidgets('an unknown passcode state does not send the user to setup', (

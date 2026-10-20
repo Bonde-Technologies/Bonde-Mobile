@@ -18,6 +18,7 @@ import '../../features/approvals/approval_center_cubit.dart' as _i474;
 import '../../features/approvals/data/approvals_repository.dart' as _i268;
 import '../../features/cards/cards_list_cubit.dart' as _i932;
 import '../../features/cards/data/cards_repository.dart' as _i469;
+import '../../features/home/data/home_cache.dart' as _i839;
 import '../../features/home/data/home_repository.dart' as _i65;
 import '../../features/home/presentation/home_cubit.dart' as _i982;
 import '../../features/kyc/data/kyc_repository.dart' as _i780;
@@ -87,6 +88,9 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i557.ApiClient>(
     () => _i557.ApiClient(gh<_i651.DioProvider>()),
   );
+  gh.lazySingleton<_i839.HomeCache>(
+    () => _i839.HomeCache(gh<_i153.OfflineCache>()),
+  );
   gh.lazySingleton<_i268.ApprovalsRepository>(
     () => _i268.ApprovalsRepository(gh<_i557.ApiClient>()),
   );
@@ -104,6 +108,13 @@ _i174.GetIt $initGetIt(
   );
   gh.lazySingleton<_i637.PasscodeRepository>(
     () => _i637.PasscodeRepository(gh<_i557.ApiClient>()),
+  );
+  gh.lazySingleton<_i982.HomeCubit>(
+    () => _i982.HomeCubit(
+      gh<_i65.HomeRepository>(),
+      gh<_i520.LoggingService>(),
+      cache: gh<_i839.HomeCache>(),
+    ),
   );
   gh.lazySingleton<_i932.CardsListCubit>(
     () => _i932.CardsListCubit(
@@ -123,10 +134,6 @@ _i174.GetIt $initGetIt(
       gh<_i50.NotificationsRepository>(),
       gh<_i520.LoggingService>(),
     ),
-  );
-  gh.lazySingleton<_i982.HomeCubit>(
-    () =>
-        _i982.HomeCubit(gh<_i65.HomeRepository>(), gh<_i520.LoggingService>()),
   );
   gh.lazySingleton<_i474.ApprovalCenterCubit>(
     () => _i474.ApprovalCenterCubit(

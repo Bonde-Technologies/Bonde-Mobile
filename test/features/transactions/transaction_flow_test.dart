@@ -450,4 +450,37 @@ void main() {
       },
     );
   }
+  for (final kind in [
+    'ONE_TIME_PURCHASE',
+    'PREMIUM_SUBSCRIPTION',
+    'SUBSCRIPTION_RENEWAL',
+  ]) {
+    testWidgets('$kind includes its linked card panel', (tester) async {
+      final record = TransactionRecord.fromJson(
+        transactionJson(
+          metadata: {
+            'transactionType': kind,
+            'card': {
+              'name': 'Subscription Card',
+              'last4': '4821',
+              'type': 'Merchant-Locked',
+              'origin': 'Existing card',
+              'status': 'Active',
+            },
+          },
+        ),
+      );
+      when(() => repo.get(record.id)).thenAnswer((_) async => record);
+      await pump(
+        tester,
+        TransactionDetailScreen(transactionId: record.id, repository: repo),
+      );
+      expect(find.byType(TransactionCardPanel), findsOneWidget);
+      expect(find.text('Subscription Card'), findsOneWidget);
+      expect(find.text('Card used'), findsOneWidget);
+      expect(find.text('Merchant-Locked'), findsOneWidget);
+      expect(find.text('Existing card'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
+    });
+  }
 }

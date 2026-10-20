@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
+import 'package:bonde/core/storage/offline_cache.dart';
+import 'package:bonde/features/home/data/home_cache.dart';
 import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/home/data/home_repository.dart';
 import 'package:bonde/features/home/presentation/home_cubit.dart';
@@ -9,6 +13,26 @@ import 'package:mocktail/mocktail.dart';
 class _MockHomeRepository extends Mock implements HomeRepository {}
 
 class _MockLoggingService extends Mock implements LoggingService {}
+
+class _MemoryCache implements OfflineCache {
+  final values = <String, Object?>{};
+  @override
+  Future<void> init() async {}
+  @override
+  Future<T?> read<T>(String key) async => values[key] as T?;
+  @override
+  Future<void> write<T>(String key, T value) async {
+    values[key] = value;
+  }
+
+  @override
+  Future<void> delete(String key) async {
+    values.remove(key);
+  }
+
+  @override
+  Future<void> clear() async => values.clear();
+}
 
 const UserProfile _profile = UserProfile(
   fullName: 'Ada Lovelace',
@@ -62,6 +86,100 @@ void main() {
   });
 
   tearDown(() async => cubit.close());
+
+  test(
+    'cached dashboard survives a new cubit and updates after all reads',
+    () async {
+      final cache = HomeCache(_MemoryCache());
+      await cubit.close();
+      cubit = HomeCubit(repository, log, cache: cache);
+      await cubit.load(accountId: 'ada');
+      await cubit.close();
+      cubit = HomeCubit(repository, log, cache: cache);
+      final wallet = Completer<WalletBalance>();
+      when(repository.wallet).thenAnswer((_) => wallet.future);
+      final loadedCache = expectLater(
+        cubit.stream,
+        emitsThrough(
+          predicate<HomeLoaded>(
+            (state) =>
+                state.isRefreshing && state.balance?.balance == '125000.50',
+          ),
+        ),
+      );
+      final loading = cubit.load(accountId: 'ada');
+      await loadedCache;
+      expect((cubit.state as HomeLoaded).transactions.single.id, 'txn_1');
+      expect((cubit.state as HomeLoaded).profile?.firstName, 'Ada');
+      expect((cubit.state as HomeLoaded).cardSpend?.spent, '8000.00');
+      wallet.complete(const WalletBalance(balance: '50.00', currency: 'NGN'));
+      await loading;
+      expect((cubit.state as HomeLoaded).balance?.balance, '50.00');
+      expect((await cache.read('ada'))?.balance?.balance, '50.00');
+    },
+  );
+
+  test('another account never sees the previous account dashboard', () async {
+    final cache = HomeCache(_MemoryCache());
+    await cubit.close();
+    cubit = HomeCubit(repository, log, cache: cache);
+    await cubit.load(accountId: 'ada');
+    final pending = Completer<WalletBalance>();
+    when(repository.wallet).thenAnswer((_) => pending.future);
+    final loading = cubit.load(accountId: 'another-user');
+    expect(cubit.state, isA<HomeLoading>());
+    expect(await cache.read('another-user'), isNull);
+    pending.complete(const WalletBalance(balance: '0.00', currency: 'NGN'));
+    await loading;
+  });
+
+  test('late requests cannot replace a newer account dashboard', () async {
+    final pending = Completer<WalletBalance>();
+    when(repository.wallet).thenAnswer((_) => pending.future);
+    final old = cubit.load(accountId: 'ada');
+    when(repository.wallet).thenAnswer((_) async => WalletBalance.zero);
+    await cubit.load(accountId: 'another-user');
+    pending.complete(_balance);
+    await old;
+    expect((cubit.state as HomeLoaded).balance, WalletBalance.zero);
+  });
+
+  test('unreadable cache does not prevent live Home data', () async {
+    final storage = _MemoryCache()
+      ..values['home.v1.ada'] = {'balance': 'broken'};
+    await cubit.close();
+    cubit = HomeCubit(repository, log, cache: HomeCache(storage));
+    await cubit.load(accountId: 'ada');
+    expect((cubit.state as HomeLoaded).balance, _balance);
+  });
+
+  test(
+    'cached Home remains visible when every background request fails',
+    () async {
+      final cache = HomeCache(_MemoryCache());
+      await cache.write(
+        'ada',
+        HomeSnapshot(
+          profile: _profile,
+          balance: _balance,
+          transactions: [_transaction],
+        ),
+      );
+      await cubit.close();
+      cubit = HomeCubit(repository, log, cache: cache);
+      const offline = ApiFailure(kind: FailureKind.network, message: 'offline');
+      when(repository.wallet).thenThrow(offline);
+      when(repository.profile).thenThrow(offline);
+      when(repository.recentTransactions).thenThrow(offline);
+      when(repository.cardSpend).thenThrow(offline);
+      await cubit.load(accountId: 'ada');
+      final loaded = cubit.state as HomeLoaded;
+      expect(loaded.balance, _balance);
+      expect(loaded.profile, _profile);
+      expect(loaded.transactions, [_transaction]);
+      expect(loaded.isRefreshing, false);
+    },
+  );
 
   test('load emits loaded with every section resolved', () async {
     await cubit.load();

@@ -1,6 +1,7 @@
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/router/app_routes.dart';
@@ -18,6 +19,7 @@ import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
@@ -32,6 +34,28 @@ import 'package:go_router/go_router.dart';
 
 import 'home_cubit.dart';
 
+/// Home owns the waiting UI while session checks resolve. Dashboard reads and
+/// cached account data are only exposed after the existing gates are satisfied.
+class SessionHomeScreen extends StatelessWidget {
+  const SessionHomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => BlocBuilder<SessionCubit, SessionState>(
+    builder: (context, state) {
+      if (state is! SessionAuthenticated ||
+          state.passcodeSet != true ||
+          state.user?.isEmailVerified != true ||
+          (state.isRestoredSession && !state.passcodeUnlocked)) {
+        return const BondeScaffold(showBack: false, body: _HomeSkeleton());
+      }
+      return HomeScreen(
+        key: ValueKey(state.user!.id),
+        accountId: state.user!.id,
+      );
+    },
+  );
+}
+
 /// Bonde home: balance, verification nudge, quick actions, the Bonde Insight
 /// + chat card, and the most recent transactions.
 ///
@@ -42,9 +66,10 @@ import 'home_cubit.dart';
 /// Follows the `VerifyEmailScreen` pattern: pass [cubit] to supply one, or leave
 /// it null to have the screen resolve (and own) a `getIt` instance.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.cubit});
+  const HomeScreen({super.key, this.cubit, this.accountId});
 
   final HomeCubit? cubit;
+  final String? accountId;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -57,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _cubit = widget.cubit ?? getIt<HomeCubit>();
-    _cubit.load();
+    _cubit.load(accountId: widget.accountId);
   }
 
   @override
@@ -74,9 +99,12 @@ class _HomeView extends StatelessWidget {
     body: BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) => switch (state) {
         HomeInitial() || HomeLoading() => const _HomeSkeleton(),
-        HomeFailure(:final failure) => ErrorView(
-          message: failure.message,
-          onRetry: () => context.read<HomeCubit>().load(),
+        HomeFailure(:final failure) => BondeRefreshable(
+          onRefresh: () => context.read<HomeCubit>().refresh(),
+          child: ErrorView(
+            message: failure.message,
+            onRetry: () => context.read<HomeCubit>().refresh(),
+          ),
         ),
         HomeLoaded() => _HomeContent(state: state),
       },

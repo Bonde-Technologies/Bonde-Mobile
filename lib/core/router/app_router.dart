@@ -1,5 +1,7 @@
 // ignore_for_file: comment_references
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +28,7 @@ import '../../features/cards/presentation/edit_card_rules_screen.dart';
 import '../../features/chats/presentation/chat_history_screen.dart';
 import '../../features/chats/presentation/chat_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
+import '../../features/home/presentation/home_cubit.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/kyc/presentation/kyc_verification_screen.dart';
 import '../../features/notifications/presentation/notification_permission_screen.dart';
@@ -107,7 +110,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
       //
       // Returns `null` while either hydration field is still `null` — that is
       // "not known yet", and claiming no step is the only safe reading. The auth
-      // gate below parks the user on the loading screen in that case.
+      // Home renders its skeleton until those checks resolve.
       final step = switch (sessionState) {
         SessionAuthenticated() => resolveOnboardingStepForSession(
           passcodeSet: sessionState.passcodeSet,
@@ -171,31 +174,17 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // never render.
           return AppRoutes.isGuestRoute(location) ? null : AppRoutes.login;
         case SessionAuthenticated():
-          // Stage 1 unanswered: nothing can be decided yet. Hold the loading
-          // screen, but never pull the user off a passcode screen to wait for
-          // it — the unlock gate above already has what it needs to place them,
-          // and `/enter-passcode` does not read the profile.
-          // Whichever stage is still outstanding, waiting is only acceptable
-          // somewhere the user can usefully be: the splash or the loading
-          // screen, or a passcode screen — which is where they are *going*, and
-          // which reads nothing from the session. Yanking someone off
-          // `/enter-passcode` mid-keystroke because a background profile read
-          // was slow would be indefensible, and the reverse was the original
-          // bug this whole staging exercise exists to fix.
+          // Open Home immediately after login. Its session-aware shell renders
+          // skeletons until the checks resolve, before reading any cached data.
+          // Passcode screens remain uninterrupted; other protected routes must
+          // still wait for the same gates before becoming available.
           if (sessionState.passcodeSet == null || sessionState.user == null) {
             const waitInPlace = <String>{
-              AppRoutes.loading,
-              AppRoutes.splash,
+              AppRoutes.home,
               AppRoutes.enterPasscode,
               AppRoutes.passcodeSetup,
-              // The sign-in screens are where a fresh login waits out the same
-              // two stages. The user has just submitted credentials and is
-              // watching a button spinner; bouncing them to `/loading` would
-              // flash a second "please wait" for work they cannot see.
-              AppRoutes.login,
-              AppRoutes.register,
             };
-            return waitInPlace.contains(location) ? null : AppRoutes.loading;
+            return waitInPlace.contains(location) ? null : AppRoutes.home;
           }
           // An authenticated user has no business on login, register or the
           // password-reset flow — send them to the shell. `isAuthRoute` is
@@ -297,7 +286,10 @@ final List<RouteBase> _routes = [
     branches: [
       StatefulShellBranch(
         routes: [
-          GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
+          GoRoute(
+            path: AppRoutes.home,
+            builder: (_, _) => const SessionHomeScreen(),
+          ),
         ],
       ),
       StatefulShellBranch(
@@ -469,7 +461,18 @@ class _AppShell extends StatelessWidget {
     body: navigationShell,
     bottomNavigationBar: BondeBottomNavBar(
       currentIndex: navigationShell.currentIndex,
-      onDestinationSelected: navigationShell.goBranch,
+      onDestinationSelected: (index) {
+        navigationShell.goBranch(index);
+        final session = context.read<SessionCubit>().state;
+        if (index == 0 &&
+            session is SessionAuthenticated &&
+            session.passcodeSet == true &&
+            session.user?.isEmailVerified == true &&
+            (!session.isRestoredSession || session.passcodeUnlocked) &&
+            getIt<HomeCubit>().state is HomeLoaded) {
+          unawaited(getIt<HomeCubit>().load(accountId: session.user!.id));
+        }
+      },
       onActionTap: () =>
           getIt<UiFeedbackService>().showSnackBar('Feature hub coming soon'),
     ),

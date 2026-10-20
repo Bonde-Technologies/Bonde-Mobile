@@ -1,5 +1,6 @@
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
+import 'package:bonde/features/home/data/home_cache.dart';
 import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/home/data/home_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -79,30 +80,64 @@ class HomeFailure extends HomeState {
 /// or a failing cards call degrades one card rather than the screen.
 @LazySingleton()
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(this._repository, this._log) : super(const HomeInitial());
+  HomeCubit(this._repository, this._log, {this.cache})
+    : super(const HomeInitial());
 
   final HomeRepository _repository;
   final LoggingService _log;
+  final HomeCache? cache;
+  String? _accountId;
+  int _request = 0;
 
   HomeLoaded? get _current {
     final state = this.state;
     return state is HomeLoaded ? state : null;
   }
 
-  Future<void> load() async {
+  Future<void> load({String? accountId}) async {
+    final cache = this.cache;
+    final request = ++_request;
+    if (_accountId != accountId) {
+      _accountId = accountId;
+      emit(const HomeInitial());
+    }
     if (_current == null) emit(const HomeLoading());
-    await _fetch();
+    if (_current == null && accountId != null && cache != null) {
+      try {
+        final cached = await cache.read(accountId);
+        if (isClosed || request != _request) return;
+        if (cached != null) {
+          emit(
+            HomeLoaded(
+              profile: cached.profile,
+              balance: cached.balance,
+              transactions: cached.transactions,
+              cardSpend: cached.cardSpend,
+              isRefreshing: true,
+            ),
+          );
+        }
+      } catch (error, stackTrace) {
+        _log.error('[home] cache read failed', error, stackTrace);
+      }
+    }
+    if (isClosed || request != _request) return;
+    if (_current case final current?) {
+      emit(current.copyWith(isRefreshing: true, clearError: true));
+    }
+    await _fetch(request, accountId);
   }
 
   /// Pull-to-refresh. Keeps the current data on screen while it runs.
   Future<void> refresh() async {
     final current = _current;
-    if (current == null) return load();
+    if (current == null) return load(accountId: _accountId);
     emit(current.copyWith(isRefreshing: true, clearError: true));
-    await _fetch();
+    await _fetch(++_request, _accountId);
   }
 
-  Future<void> _fetch() async {
+  Future<void> _fetch(int request, String? accountId) async {
+    final cache = this.cache;
     final results = await Future.wait(<Future<Object?>>[
       _guard('wallet', _repository.wallet),
       _guard('profile', _repository.profile),
@@ -111,7 +146,7 @@ class HomeCubit extends Cubit<HomeState> {
     ]);
 
     final loaded = _current;
-    if (isClosed) return;
+    if (isClosed || request != _request) return;
 
     // A completely empty result set means every call failed on a first load —
     // surface the error rather than an empty screen.
@@ -127,21 +162,35 @@ class HomeCubit extends Cubit<HomeState> {
       return;
     }
 
-    emit(
-      HomeLoaded(
-        // Order must match the Future.wait above: wallet, profile,
-        // transactions, cardSpend.
-        balance: _cast<WalletBalance>(results[0]) ?? loaded?.balance,
-        profile: _cast<UserProfile>(results[1]) ?? loaded?.profile,
-        transactions:
-            _cast<List<HomeTransaction>>(results[2]) ??
-            loaded?.transactions ??
-            const <HomeTransaction>[],
-        cardSpend: _cast<CardSpend>(results[3]) ?? loaded?.cardSpend,
-        isRefreshing: false,
-        error: loaded?.error,
-      ),
+    final next = HomeLoaded(
+      // Order must match the Future.wait above: wallet, profile,
+      // transactions, cardSpend.
+      balance: _cast<WalletBalance>(results[0]) ?? loaded?.balance,
+      profile: _cast<UserProfile>(results[1]) ?? loaded?.profile,
+      transactions:
+          _cast<List<HomeTransaction>>(results[2]) ??
+          loaded?.transactions ??
+          const <HomeTransaction>[],
+      cardSpend: _cast<CardSpend>(results[3]) ?? loaded?.cardSpend,
+      isRefreshing: false,
+      error: loaded?.error,
     );
+    emit(next);
+    if (accountId != null && cache != null) {
+      try {
+        await cache.write(
+          accountId,
+          HomeSnapshot(
+            profile: next.profile,
+            balance: next.balance,
+            transactions: next.transactions,
+            cardSpend: next.cardSpend,
+          ),
+        );
+      } catch (error, stackTrace) {
+        _log.error('[home] cache write failed', error, stackTrace);
+      }
+    }
   }
 
   /// Runs [call], swallowing any error so one dead endpoint cannot take the

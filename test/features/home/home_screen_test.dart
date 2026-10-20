@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
 import 'package:bonde/core/notifications/push_service.dart';
@@ -11,6 +14,8 @@ import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/home/data/home_repository.dart';
 import 'package:bonde/features/home/presentation/home_cubit.dart';
@@ -22,6 +27,7 @@ import 'package:bonde/features/home/presentation/widgets/phone_verification_bann
 import 'package:bonde/features/notifications/presentation/notification_permission_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -43,6 +49,8 @@ const AppConfig _kConfig = AppConfig(
 class _MockHomeRepository extends Mock implements HomeRepository {}
 
 class _MockLoggingService extends Mock implements LoggingService {}
+
+class _MockSessionCubit extends Mock implements SessionCubit {}
 
 class _NullTokenStorage implements TokenStorage {
   @override
@@ -185,6 +193,58 @@ void main() {
       await getIt.reset();
     });
   });
+
+  testWidgets(
+    'Home waits with skeletons, then starts fetching when session checks finish',
+    (tester) async {
+      mockImageAssets(tester);
+      final session = _MockSessionCubit();
+      final changes = StreamController<SessionState>.broadcast(sync: true);
+      addTearDown(changes.close);
+      final auth = AuthSessionData(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
+      SessionState state = SessionState.authenticated(
+        session: auth,
+        isRestoredSession: false,
+        passcodeUnlocked: true,
+      );
+      when(() => session.state).thenAnswer((_) => state);
+      when(() => session.stream).thenAnswer((_) => changes.stream);
+      getIt.registerSingleton<HomeCubit>(cubit);
+      await tester.pumpWidget(
+        BlocProvider<SessionCubit>.value(
+          value: session,
+          child: MaterialApp(
+            theme: BondeTheme.dark(),
+            home: const SessionHomeScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(SkeletonBox), findsWidgets);
+      verifyNever(repository.wallet);
+      verifyNever(repository.profile);
+      state = SessionState.authenticated(
+        session: auth,
+        isRestoredSession: false,
+        passcodeUnlocked: true,
+        passcodeSet: true,
+        user: const AuthUserData(
+          id: 'ada',
+          email: 'ada@example.com',
+          isEmailVerified: true,
+        ),
+      );
+      changes.add(state);
+      await tester.pumpAndSettle();
+      expect(find.byType(SkeletonBox), findsNothing);
+      expect(find.textContaining('Ada'), findsWidgets);
+      verify(repository.wallet).called(1);
+    },
+  );
 
   /// Pumps the real [HomeScreen] (so its `BlocProvider` wiring is exercised)
   /// inside a router whose destinations can be asserted on.
