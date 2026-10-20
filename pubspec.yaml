@@ -108,6 +108,7 @@ flutter:
     - assets/icons/agent_card/
     - assets/icons/verification/
     - assets/icons/passcode/
+    - assets/icons/transaction/
     - assets/icons/wallet/
     - assets/icons/kyc/
     - assets/images/card/

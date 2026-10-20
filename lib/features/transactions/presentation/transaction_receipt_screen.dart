@@ -1,11 +1,16 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_detail_row.dart';
+import '../../../core/widgets/bonde_load_more_indicator.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/error_view.dart';
@@ -13,6 +18,8 @@ import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
 import 'receipt_exporter.dart';
 import 'transaction_detail_screen.dart';
+
+import 'transaction_skeletons.dart';
 
 class TransactionReceiptScreen extends StatefulWidget {
   const TransactionReceiptScreen({
@@ -102,26 +109,35 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
   void _help() => showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * .8,
+      maxWidth: BondeMetrics.maxContentWidth,
+    ),
     builder: (context) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.all(context.dsW(24)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
+            Text(
               'Transaction help',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: context.dsSp(20),
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: context.dsH(12)),
             Text(
               'Current status: ${_transaction!.statusLabel}.\nWhen contacting Bonde support, include this transaction ID and receipt so your payment can be traced.',
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: context.dsH(16)),
             SelectableText(_transaction!.id),
-            const SizedBox(height: 16),
+            SizedBox(height: context.dsH(16)),
             BondeButton.outlined(
-              onPressed: () => copyTransactionValue(_transaction!.id),
+              onPressed: () => copyBondeValue(_transaction!.id),
               label: 'Copy transaction ID',
             ),
           ],
@@ -135,9 +151,9 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
     title: 'Transaction Receipt',
     body: BondeRefreshable(
       onRefresh: _load,
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(context.dsW(20)),
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const TransactionReceiptSkeleton()
           : _error != null
           ? ErrorView(message: _error!, onRetry: _load)
           : Column(
@@ -148,32 +164,40 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                   child: ColoredBox(
                     color: Brand.background,
                     child: ClipPath(
-                      clipper: const ReceiptJaggedClipper(),
+                      clipper: ReceiptJaggedClipper(
+                        toothWidth: context.dsW(12),
+                        toothHeight: context.dsH(8),
+                      ),
                       child: Container(
                         color: Brand.surfaceContainer,
-                        padding: const EdgeInsets.fromLTRB(24, 24, 24, 36),
+                        padding: EdgeInsets.fromLTRB(
+                          context.dsW(24),
+                          context.dsH(24),
+                          context.dsW(24),
+                          context.dsH(36),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Text(
+                            Text(
                               'Bonde',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Brand.primary,
-                                fontSize: 28,
+                                fontSize: context.dsSp(28),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const SizedBox(height: 20),
+                            SizedBox(height: context.dsH(20)),
                             Text(
                               _transaction!.formattedAmount,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 30,
+                              style: TextStyle(
+                                fontSize: context.dsSp(30),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: context.dsH(8)),
                             Text(
                               'Transaction ${_transaction!.statusLabel.toLowerCase()}',
                               textAlign: TextAlign.center,
@@ -182,14 +206,14 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(height: 24),
+                            SizedBox(height: context.dsH(24)),
                             const Divider(),
-                            const SizedBox(height: 16),
+                            SizedBox(height: context.dsH(16)),
                             const Text(
                               'Transaction Details',
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
-                            const SizedBox(height: 16),
+                            SizedBox(height: context.dsH(16)),
                             for (final row in _transaction!.details)
                               TransactionDetailRow(detail: row),
                             TransactionDetailRow(
@@ -199,12 +223,12 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                               ),
                             ),
                             const Divider(),
-                            const SizedBox(height: 16),
+                            SizedBox(height: context.dsH(16)),
                             const Text(
                               'Payment Summary',
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
-                            const SizedBox(height: 16),
+                            SizedBox(height: context.dsH(16)),
                             TransactionDetailRow(
                               detail: TransactionDetail(
                                 _transaction!.statusLabel == 'Successful'
@@ -228,13 +252,13 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                                 copy: true,
                               ),
                             ),
-                            const SizedBox(height: 20),
-                            const Text(
+                            SizedBox(height: context.dsH(20)),
+                            Text(
                               'Bonde transaction record',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Brand.onSurfaceVariant,
-                                fontSize: 11,
+                                fontSize: context.dsSp(11),
                               ),
                             ),
                           ],
@@ -243,10 +267,10 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: context.dsH(24)),
                 Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
+                  spacing: context.dsW(12),
+                  runSpacing: context.dsH(12),
                   alignment: WrapAlignment.center,
                   children: [
                     BondeButton.outlined(
@@ -266,11 +290,11 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
                   ],
                 ),
                 if (_sharing)
-                  const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Center(child: CircularProgressIndicator()),
+                  Padding(
+                    padding: EdgeInsets.all(context.dsW(12)),
+                    child: const BondeLoadMoreIndicator(),
                   ),
-                const SizedBox(height: 8),
+                SizedBox(height: context.dsH(8)),
                 BondeButton.text(
                   onPressed: _help,
                   label: 'Something not right? Get help',
@@ -283,16 +307,17 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen> {
 }
 
 class ReceiptJaggedClipper extends CustomClipper<Path> {
-  const ReceiptJaggedClipper();
+  const ReceiptJaggedClipper({this.toothWidth = 12, this.toothHeight = 8});
+  final double toothWidth, toothHeight;
   @override
   Path getClip(Size size) {
-    final path = Path()..lineTo(0, size.height - 8);
-    final teeth = (size.width / 12).ceil();
+    final path = Path()..lineTo(0, size.height - toothHeight);
+    final teeth = (size.width / toothWidth).ceil();
     final width = size.width / teeth;
     for (var i = 0; i < teeth; i++) {
       path
         ..lineTo((i + .5) * width, size.height)
-        ..lineTo((i + 1) * width, size.height - 8);
+        ..lineTo((i + 1) * width, size.height - toothHeight);
     }
     return path
       ..lineTo(size.width, 0)
@@ -300,5 +325,7 @@ class ReceiptJaggedClipper extends CustomClipper<Path> {
   }
 
   @override
-  bool shouldReclip(covariant ReceiptJaggedClipper oldClipper) => false;
+  bool shouldReclip(covariant ReceiptJaggedClipper oldClipper) =>
+      toothWidth != oldClipper.toothWidth ||
+      toothHeight != oldClipper.toothHeight;
 }

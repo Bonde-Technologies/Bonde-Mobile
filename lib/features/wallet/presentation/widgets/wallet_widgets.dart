@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import '../../../../core/di/di.dart';
-import '../../../../core/services/ui_feedback_service.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
+import '../../../../core/widgets/bonde_detail_row.dart';
 
 class WalletPanel extends StatelessWidget {
   const WalletPanel({super.key, required this.child, this.color, this.border});
@@ -32,36 +30,8 @@ class WalletDetailRow extends StatelessWidget {
   final String value;
   final bool copy;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: const TextStyle(color: Brand.onSurfaceVariant),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Flexible(
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-        ),
-        if (copy)
-          IconButton(
-            tooltip: 'Copy $label',
-            icon: const Icon(Icons.copy_rounded, size: 16),
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: value));
-              getIt<UiFeedbackService>().showSnackBar('$label copied');
-            },
-          ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) =>
+      BondeDetailRow(label: label, value: value, copy: copy);
 }
 
 /// Money entry shared by funding and withdrawals; the stored value is an

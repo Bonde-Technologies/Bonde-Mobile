@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 
 import '../config/app_globals.dart';
-import '../widgets/bonde_loading_indicator.dart';
+import '../widgets/bonde_load_more_indicator.dart';
 import '../widgets/bonde_snackbar.dart';
 
 /// Single entry point for app feedback: toasts, snackbars, dialogs, sheets
@@ -113,7 +113,7 @@ class _LoadingMask extends StatelessWidget {
   Widget build(BuildContext context) => Positioned.fill(
     child: ColoredBox(
       color: Colors.black.withValues(alpha: 0.35),
-      child: const Center(child: BondeLoadingIndicator(size: 56)),
+      child: const BondeLoadMoreIndicator(),
     ),
   );
 }

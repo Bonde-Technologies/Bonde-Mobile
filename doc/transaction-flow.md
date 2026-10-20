@@ -87,3 +87,23 @@ Apply commits the draft, reopening restores the applied values, and closing
 without applying discards edits. Reset clears dates, direction, status and
 category in the draft; Apply then restores unrestricted history. Search text
 stays unchanged by Reset. The filter icon highlights when a restriction is active.
+
+
+## Shared layout and refresh behavior
+
+The list, detail and receipt screens use BondeScaffold and BondeRefreshable,
+including initial empty and error states. Refresh catches API failures so its
+indicator completes and a later pull can recover. Returning from a transaction
+refreshes the retained list; returning from a receipt refreshes its detail page.
+Search and applied filters survive a list refresh.
+
+Spacing, text, icons and receipt geometry use the existing dsW/dsH/dsR/dsSp
+helpers. Tablet content and bottom sheets respect BondeMetrics.maxContentWidth;
+filter and help sheets stay below 80% of screen height and scroll internally.
+
+The transaction empty state reuses EmptyState with its existing illustration
+and BondeButton. Page loading composes the existing SkeletonBox/SkeletonListRow widgets into
+list, detail and receipt placeholders; no logo loader is used. Status badges reuse
+BondeStatusChip, and detail/receipt rows share BondeDetailRow, extracted from
+the existing wallet row. WalletDetailRow delegates to the same shared row.
+Clipboard feedback remains centralized through UiFeedbackService.

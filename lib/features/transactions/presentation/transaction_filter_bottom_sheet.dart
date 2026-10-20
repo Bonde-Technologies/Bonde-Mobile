@@ -16,6 +16,7 @@ Future<TransactionFilter?> showTransactionFilterSheet(
   useSafeArea: true,
   constraints: BoxConstraints(
     maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+    maxWidth: BondeMetrics.maxContentWidth,
   ),
   backgroundColor: Colors.transparent,
   builder: (_) => TransactionFilterBottomSheet(initial: initial),

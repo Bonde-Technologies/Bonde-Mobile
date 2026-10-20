@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/date_helpers.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../../../core/widgets/bonde_transaction_tile.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../cards/presentation/card_assets.dart';
 import '../../cards/presentation/widgets/card_png_icon.dart';
@@ -16,6 +19,8 @@ import '../data/transaction_filter.dart';
 import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
 import 'transaction_filter_bottom_sheet.dart';
+
+import 'transaction_skeletons.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key, this.repository});
@@ -92,6 +97,11 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         .toList();
   }
 
+  Future<void> _openTransaction(String id) async {
+    await context.push(AppRoutes.transactionDetail.withArg(id));
+    if (mounted) await _load();
+  }
+
   Future<void> _makeTransfer() async {
     await context.push(AppRoutes.fundWallet);
     if (mounted) await _load();
@@ -144,7 +154,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
               vertical: context.dsH(12),
             ),
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? const TransactionsListSkeleton()
                 : _error != null
                 ? ErrorView(message: _error!, onRetry: _load)
                 : _visible.isEmpty
@@ -161,22 +171,27 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                               ? _visible
                               : <TransactionRecord>[])
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: EdgeInsets.only(bottom: context.dsH(10)),
                           child: BondeTransactionTile(
                             title: item.title,
-                            subtitle: item.typeLabel,
+                            subtitle:
+                                '${DateHelpers.relative(item.createdAt.toLocal())}, '
+                                '${DateHelpers.time(item.createdAt.toLocal())}',
+                            titleFontSize: 13,
+                            subtitleFontSize: 11,
+                            amountFontSize: 13,
+                            statusFontSize: 9,
                             amount: item.signedAmount,
                             isPositive: item.isCredit,
-                            leadingIcon: Icons.receipt_long_outlined,
+                            leadingAsset: 'assets/icons/transaction/tv.png',
+                            leadingAssetSize: 20,
                             status: switch (item.statusLabel) {
                               'Successful' => BondeTransactionStatus.successful,
                               'Failed' => BondeTransactionStatus.failed,
                               'Declined' => BondeTransactionStatus.declined,
                               _ => BondeTransactionStatus.pending,
                             },
-                            onTap: () => context.push(
-                              AppRoutes.transactionDetail.withArg(item.id),
-                            ),
+                            onTap: () => _openTransaction(item.id),
                           ),
                         ),
                     ],
@@ -197,43 +212,19 @@ class _EmptyTransactionsState extends StatelessWidget {
   final VoidCallback onTransfer;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: EdgeInsets.all(context.dsW(28)),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Image.asset(
-            'assets/icons/wallet/empty_transaction.png',
-            width: context.dsW(96),
-            height: context.dsW(96),
-            fit: BoxFit.contain,
-          ),
-          SizedBox(height: context.dsH(20)),
-          Text(
-            filtered ? 'No matching transactions' : 'No transactions yet',
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: context.dsH(8)),
-          Text(
-            filtered
-                ? 'Try a different search or status filter.'
-                : 'Once you send or receive money, every transaction will appear here.',
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: Brand.onSurfaceVariant),
-            textAlign: TextAlign.center,
-          ),
-          if (!filtered) ...[
-            SizedBox(height: context.dsH(20)),
-            BondeButton.primary(
-              onPressed: onTransfer,
-              label: 'Make a transfer',
-            ),
-          ],
-        ],
-      ),
+  Widget build(BuildContext context) => EmptyState(
+    illustration: Image.asset(
+      'assets/icons/wallet/empty_transaction.png',
+      width: context.dsW(96),
+      height: context.dsW(96),
+      fit: BoxFit.contain,
     ),
+    title: filtered ? 'No matching transactions' : 'No transactions yet',
+    subtitle: filtered
+        ? 'Try a different search or status filter.'
+        : 'Once you send or receive money, every transaction will appear here.',
+    action: filtered
+        ? null
+        : BondeButton.primary(onPressed: onTransfer, label: 'Make a transfer'),
   );
 }

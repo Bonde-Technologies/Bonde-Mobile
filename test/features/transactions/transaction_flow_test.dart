@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/transactions/data/transaction_record.dart';
 import 'package:bonde/features/transactions/data/transactions_repository.dart';
 import 'package:bonde/features/transactions/presentation/receipt_exporter.dart';
@@ -60,8 +63,12 @@ void main() {
     WidgetTester tester,
     Widget child, {
     bool constrained = false,
+    Size? viewport,
   }) async {
-    if (constrained) {
+    if (viewport != null) {
+      setViewport(tester, viewport);
+      setTextScale(tester, 1.6);
+    } else if (constrained) {
       setConstrainedViewport(tester);
     } else {
       setDesignViewport(tester);
@@ -286,5 +293,129 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+  }
+  for (final screen in ['list', 'detail', 'receipt']) {
+    testWidgets(
+      '$screen pulls fresh server data and remains refreshable after an error',
+      (tester) async {
+        var requests = 0;
+        Future<TransactionRecord> nextRecord() async {
+          requests++;
+          if (requests == 2) {
+            throw const ApiFailure(
+              kind: FailureKind.network,
+              message: 'Refresh unavailable',
+            );
+          }
+          return transaction(
+            description: requests == 1 ? 'Before refresh' : 'After refresh',
+          );
+        }
+
+        when(() => repo.get('transaction-1')).thenAnswer((_) => nextRecord());
+        when(
+          () => repo.list(),
+        ).thenAnswer((_) async => page([await nextRecord()]));
+        await pump(tester, switch (screen) {
+          'list' => TransactionsScreen(repository: repo),
+          'detail' => TransactionDetailScreen(
+            transactionId: 'transaction-1',
+            repository: repo,
+          ),
+          _ => TransactionReceiptScreen(
+            transactionId: 'transaction-1',
+            repository: repo,
+          ),
+        });
+        expect(find.text('Before refresh'), findsWidgets);
+        await tester.drag(find.byType(RefreshIndicator), const Offset(0, 500));
+        await tester.pumpAndSettle();
+        expect(find.text('Refresh unavailable'), findsOneWidget);
+        await tester.drag(find.byType(RefreshIndicator), const Offset(0, 500));
+        await tester.pumpAndSettle();
+        expect(find.text('After refresh'), findsWidgets);
+        expect(requests, 3);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+  testWidgets('empty history remains pull-to-refreshable', (tester) async {
+    var requests = 0;
+    when(
+      () => repo.list(),
+    ).thenAnswer((_) async => page(++requests == 1 ? [] : [transaction()]));
+    await pump(tester, TransactionsScreen(repository: repo));
+    expect(find.text('Make a transfer'), findsOneWidget);
+    await tester.drag(find.byType(RefreshIndicator), const Offset(0, 500));
+    await tester.pumpAndSettle();
+    expect(find.text('Selected purchase'), findsOneWidget);
+    expect(requests, 2);
+  });
+
+  for (final viewport in [const Size(640, 360), const Size(1024, 1366)]) {
+    for (final screen in ['list', 'detail', 'receipt']) {
+      testWidgets('$screen fits $viewport with large system text', (
+        tester,
+      ) async {
+        when(() => repo.list()).thenAnswer((_) async => page([transaction()]));
+        when(
+          () => repo.get('transaction-1'),
+        ).thenAnswer((_) async => transaction());
+        await pump(tester, switch (screen) {
+          'list' => TransactionsScreen(repository: repo),
+          'detail' => TransactionDetailScreen(
+            transactionId: 'transaction-1',
+            repository: repo,
+          ),
+          _ => TransactionReceiptScreen(
+            transactionId: 'transaction-1',
+            repository: repo,
+          ),
+        }, viewport: viewport);
+        await tester.drag(find.byType(RefreshIndicator), const Offset(0, -600));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+  for (final screen in ['list', 'detail', 'receipt']) {
+    testWidgets('$screen loads with existing skeleton widgets and no logo', (
+      tester,
+    ) async {
+      final pending = Completer<TransactionRecord>();
+      when(() => repo.get('transaction-1')).thenAnswer((_) => pending.future);
+      when(
+        () => repo.list(),
+      ).thenAnswer((_) async => page([await pending.future]));
+      setConstrainedViewport(tester);
+      mockImageAssets(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          home: switch (screen) {
+            'list' => TransactionsScreen(repository: repo),
+            'detail' => TransactionDetailScreen(
+              transactionId: 'transaction-1',
+              repository: repo,
+            ),
+            _ => TransactionReceiptScreen(
+              transactionId: 'transaction-1',
+              repository: repo,
+            ),
+          },
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byType(SkeletonBox), findsWidgets);
+      expect(
+        find.image(const AssetImage('assets/icons/app_icon.png')),
+        findsNothing,
+      );
+      expect(find.byType(RefreshIndicator), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      pending.complete(transaction());
+      await tester.pumpAndSettle();
+      expect(find.byType(SkeletonBox), findsNothing);
+    });
   }
 }

@@ -7,14 +7,18 @@ import '../utils/responsive.dart';
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    required this.icon,
+    this.icon,
+    this.illustration,
+    this.action,
     required this.title,
     this.subtitle,
     this.actionLabel,
     this.onAction,
-  });
+  }) : assert(icon != null || illustration != null);
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? illustration;
+  final Widget? action;
   final String title;
   final String? subtitle;
   final String? actionLabel;
@@ -29,19 +33,20 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Container(
-              width: context.dsR(84),
-              height: context.dsR(84),
-              decoration: const BoxDecoration(
-                color: Brand.surfaceContainer,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                icon,
-                size: context.dsW(40),
-                color: Brand.onSurfaceVariant,
-              ),
-            ),
+            illustration ??
+                Container(
+                  width: context.dsR(84),
+                  height: context.dsR(84),
+                  decoration: const BoxDecoration(
+                    color: Brand.surfaceContainer,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    icon,
+                    size: context.dsW(40),
+                    color: Brand.onSurfaceVariant,
+                  ),
+                ),
             SizedBox(height: context.dsH(20)),
             Text(
               title,
@@ -58,12 +63,14 @@ class EmptyState extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ],
-            if (actionLabel != null && onAction != null) ...<Widget>[
+            if (action != null ||
+                (actionLabel != null && onAction != null)) ...<Widget>[
               SizedBox(height: context.dsH(20)),
-              FilledButton.tonal(
-                onPressed: onAction,
-                child: Text(actionLabel!),
-              ),
+              action ??
+                  FilledButton.tonal(
+                    onPressed: onAction,
+                    child: Text(actionLabel!),
+                  ),
             ],
           ],
         ),

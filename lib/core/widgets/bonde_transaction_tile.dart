@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
+import 'bonde_status_chip.dart';
 
 /// Presentation state of a transaction row, used to label and tint the
 /// optional status badge.
@@ -34,12 +35,17 @@ class BondeTransactionTile extends StatelessWidget {
     this.subtitle,
     this.leadingIcon,
     this.leadingAsset,
+    this.leadingAssetSize,
     this.isPositive = false,
     this.status,
     this.showChevron = false,
     this.showDivider = false,
     this.onTap,
     this.radius = 16,
+    this.titleFontSize = 10,
+    this.subtitleFontSize = 8,
+    this.amountFontSize = 10,
+    this.statusFontSize = 8,
   });
 
   /// Primary line, usually the merchant or counterparty name.
@@ -57,6 +63,9 @@ class BondeTransactionTile extends StatelessWidget {
   /// [leadingIcon] and must be declared in `pubspec.yaml` assets.
   final String? leadingAsset;
 
+  /// Optional artwork size within the leading badge, in design pixels.
+  final double? leadingAssetSize;
+
   /// Tints [amount] with [Brand.success] when true.
   final bool isPositive;
 
@@ -69,6 +78,9 @@ class BondeTransactionTile extends StatelessWidget {
 
   /// Corner radius of the row.
   final double radius;
+
+  /// Authored font sizes, with responsive and system text scaling preserved.
+  final double titleFontSize, subtitleFontSize, amountFontSize, statusFontSize;
 
   static const double _horizontalPadding = 16;
   static const double _verticalPadding = 14;
@@ -106,6 +118,9 @@ class BondeTransactionTile extends StatelessWidget {
                       radius: context.dsR(_leadingRadius),
                       icon: leadingIcon,
                       asset: leadingAsset,
+                      assetSize: leadingAssetSize == null
+                          ? null
+                          : context.dsR(leadingAssetSize!),
                     ),
                     SizedBox(width: context.dsW(_leadingGap)),
                   ],
@@ -120,7 +135,7 @@ class BondeTransactionTile extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: Brand.onSurface,
-                            fontSize: context.dsSp(16),
+                            fontSize: context.dsSp(titleFontSize),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -132,7 +147,7 @@ class BondeTransactionTile extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: Brand.onSurfaceVariant,
-                              fontSize: context.dsSp(13),
+                              fontSize: context.dsSp(subtitleFontSize),
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -143,6 +158,8 @@ class BondeTransactionTile extends StatelessWidget {
                   SizedBox(width: context.dsW(_trailingGap)),
                   _Trailing(
                     amount: amount,
+                    amountFontSize: amountFontSize,
+                    statusFontSize: statusFontSize,
                     isPositive: isPositive,
                     status: status,
                     showChevron: showChevron,
@@ -176,17 +193,26 @@ class _Leading extends StatelessWidget {
     required this.radius,
     this.icon,
     this.asset,
+    this.assetSize,
   });
 
   final double size;
   final double radius;
   final IconData? icon;
   final String? asset;
+  final double? assetSize;
 
   @override
   Widget build(BuildContext context) {
     final child = asset != null
-        ? Image.asset(asset!, width: size, height: size, fit: BoxFit.cover)
+        ? Center(
+            child: Image.asset(
+              asset!,
+              width: assetSize ?? size,
+              height: assetSize ?? size,
+              fit: assetSize == null ? BoxFit.cover : BoxFit.contain,
+            ),
+          )
         : Icon(icon, color: Brand.onSurface, size: size * 0.5);
 
     return Container(
@@ -208,10 +234,13 @@ class _Trailing extends StatelessWidget {
     required this.amount,
     required this.isPositive,
     required this.showChevron,
+    required this.amountFontSize,
+    required this.statusFontSize,
     this.status,
   });
 
   final String amount;
+  final double amountFontSize, statusFontSize;
   final bool isPositive;
   final BondeTransactionStatus? status;
   final bool showChevron;
@@ -234,7 +263,7 @@ class _Trailing extends StatelessWidget {
                 maxLines: 1,
                 style: TextStyle(
                   color: isPositive ? Brand.success : Brand.onSurface,
-                  fontSize: context.dsSp(16),
+                  fontSize: context.dsSp(amountFontSize),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -242,7 +271,7 @@ class _Trailing extends StatelessWidget {
           ),
           if (status != null) ...<Widget>[
             SizedBox(height: context.dsH(6)),
-            _StatusBadge(status: status!),
+            _StatusBadge(status: status!, fontSize: statusFontSize),
           ],
         ],
       ),
@@ -260,9 +289,10 @@ class _Trailing extends StatelessWidget {
 
 /// Small tinted pill describing the transaction state.
 class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.status});
+  const _StatusBadge({required this.status, required this.fontSize});
 
   final BondeTransactionStatus status;
+  final double fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -273,26 +303,13 @@ class _StatusBadge extends StatelessWidget {
       BondeTransactionStatus.declined => ('Declined', Brand.error),
     };
 
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(8),
-        vertical: context.dsH(3),
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(context.dsR(6)),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: color,
-          fontSize: context.dsSp(11),
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.2,
-        ),
-      ),
+    return BondeStatusChip(
+      label: label,
+      color: color,
+      compact: true,
+      fontSize: fontSize,
+      showBorder: false,
+      fontWeight: FontWeight.w600,
     );
   }
 }
