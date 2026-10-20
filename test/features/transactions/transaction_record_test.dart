@@ -1,0 +1,58 @@
+import 'package:bonde/features/transactions/data/transaction_record.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'transaction_samples.dart';
+
+void main() {
+  test('approval pending cannot produce a successful receipt', () {
+    expect(transaction(approval: 'PENDING').statusLabel, 'Pending');
+    expect(transaction(status: 'PENDING').statusLabel, 'Pending');
+    expect(transaction(approval: 'DECLINED').statusLabel, 'Declined');
+    expect(transaction(status: 'FAIL').statusLabel, 'Failed');
+  });
+  test('amount direction is based on transaction type, not a description', () {
+    expect(transaction(description: 'Refund').signedAmount, '-₦5,000.00');
+    final credit = TransactionRecord.fromJson({
+      ...transactionJson(type: 'DEPOSIT'),
+      'currency': 'USD',
+      'amount': '75.00',
+    });
+    expect(credit.signedAmount, '+\$75.00');
+    expect(credit.amount, '75.00');
+  });
+  for (final kind in [
+    'PAYMENT_REVERSAL',
+    'PREMIUM_SUBSCRIPTION',
+    'AI_CREDIT_PURCHASE',
+    'AI_CREDIT_REFUND',
+  ]) {
+    test(
+      '$kind renders only supplied fields and never raw provider metadata',
+      () {
+        final record = TransactionRecord.fromJson(
+          transactionJson(
+            metadata: {
+              'transactionType': kind,
+              'originalTransactionId': 'original-id',
+              'plan': 'Premium',
+              'package': 'Starter Pack',
+              'creditsPurchased': '500 credits',
+              'providerSecret': 'never-render-this',
+            },
+          ),
+        );
+        final values = record.details.map((row) => row.value).toList();
+        expect(values, isNot(contains('never-render-this')));
+        expect(record.details.any((row) => row.label == 'Tax'), false);
+        expect(record.typeLabel, isNot('Payment'));
+        expect(record.details.first.value, record.typeLabel);
+      },
+    );
+  }
+  test('missing metadata supports existing wallet and card transactions', () {
+    final json = transactionJson()..remove('metadata');
+    expect(TransactionRecord.fromJson(json).details.map((row) => row.value), [
+      'Payment',
+      'Selected purchase',
+    ]);
+  });
+}

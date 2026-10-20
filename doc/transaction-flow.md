@@ -1,0 +1,65 @@
+# Transaction flow
+
+The Transactions tab loads authenticated history from `GET /transactions` and
+follows every page before applying search and status filters. This matches card
+activity and lets search cover titles, transaction types, merchant and IDs across
+the full history. Pull to refresh reloads history. Empty, loading and retry states
+use the existing Bonde components.
+
+Home, wallet, card activity and chat checkout links reach
+`/app/transactions/:id`. The detail screen fetches that owned record from
+`GET /transactions/:id`. View Receipt opens
+`/app/transactions/:id/receipt`, which fetches the same ID and supports direct
+navigation without requiring an in-memory extra. These routes remain behind the
+existing session/passcode gates.
+
+## Display contract
+
+Amounts retain the API's decimal strings, use the transaction currency and derive
+credit/debit direction from `type` (`DEPOSIT` is credit). No totals or exchange
+rates are calculated. SUCCESS plus APPROVED is Successful; FAIL is Failed;
+DECLINED approval is Declined; other combinations remain Pending. Non-successful
+receipts say Transaction amount, rather than claiming a settled debit or credit.
+Dates display in the device timezone.
+
+Existing transactions work with no metadata. Additional detail fields are read
+from an explicit metadata allowlist. Metadata is never dumped wholesale, and
+missing fields are omitted rather than filled with reference/sample data.
+
+`metadata.transactionType` selects these optional extended layouts. Producers
+should use PAYMENT for subscriptions/purchases and DEPOSIT for credited
+reversals/refunds; display metadata does not itself move money or create a
+subscription/credit purchase/refund service.
+
+| transactionType | Optional metadata fields |
+| --- | --- |
+| PAYMENT_REVERSAL | merchant, originalTransactionId, originalAmount, reason, destination |
+| PREMIUM_SUBSCRIPTION | merchant, serviceProvider, plan, billingFrequency, planPrice, tax, subscriptionStartDate, nextBillingDate |
+| AI_CREDIT_PURCHASE | merchant, package, creditsPurchased, bonusCredits, totalCredits, packagePrice, paymentMethod |
+| AI_CREDIT_REFUND | merchant, package, originalTransactionId, originalAmount, destination, creditAdjustment |
+
+Metadata display values are strings; monetary values are unformatted decimal
+strings in the transaction currency. Generic transactions optionally show
+merchant, item, paymentMethod, bankName, accountName and reason. Full transaction
+IDs are always visible and copyable; original IDs are copyable when supplied.
+
+## Receipt actions
+
+Image export captures the complete receipt card at 2x resolution. PDF export
+embeds that same image so the app fonts, currency symbols, status and all details
+match. Both open the native share sheet through share_plus; web uses its file
+sharing/download fallback. Sharing errors use the global feedback service, and
+repeat taps are disabled until sharing finishes. No app-initiated message is sent.
+
+Get help opens contextual guidance and a copyable transaction ID. A support ticket
+service/contact destination is not configured in this app; this action does not
+claim to contact support. No new backend/schema changes are required. The
+subscription/refund layouts appear only when the transaction producer supplies
+the corresponding metadata.
+
+## Verification
+
+Transaction tests cover API pagination/identity, search across pages, effective
+status filters, errors/retry/empty states, detail-to-receipt navigation and back,
+clipboard, rendered PNG/PDF export and long values on a 320px viewport with
+increased text size. Native share-sheet delivery still requires a device check.

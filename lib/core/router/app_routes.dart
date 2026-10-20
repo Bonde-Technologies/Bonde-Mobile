@@ -43,6 +43,7 @@ abstract final class AppRoutes {
   static const cardTransactions = '$appShell/cards/:id/transactions';
   static const cardHistory = '$appShell/cards/:id/history';
   static const editCardRules = '$appShell/cards/:id/edit-rules';
+  static const transactionReceipt = '$appShell/transactions/:id/receipt';
   static const transactionDetail = '$appShell/transactions/:id';
   static const notifications = '$appShell/notifications';
   static const settings = '$appShell/settings';

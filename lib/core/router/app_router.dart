@@ -34,6 +34,9 @@ import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
+import '../../features/transactions/presentation/transaction_detail_screen.dart';
+import '../../features/transactions/presentation/transaction_receipt_screen.dart';
+import '../../features/transactions/presentation/transactions_screen.dart';
 import '../../features/wallet/presentation/wallet_flow_screens.dart';
 import '../../features/wallet/presentation/wallet_screen.dart';
 import '../config/app_globals.dart';
@@ -317,7 +320,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.transactions,
-            builder: (_, _) => const _TransactionsScreen(),
+            builder: (_, _) => const TransactionsScreen(),
           ),
         ],
       ),
@@ -358,8 +361,18 @@ final List<RouteBase> _routes = [
         CardDetailsScreen(cardId: state.pathParameters['id']!),
   ),
   GoRoute(
+    path: AppRoutes.transactionReceipt,
+    builder: (_, state) => TransactionReceiptScreen(
+      key: ValueKey(state.pathParameters['id']),
+      transactionId: state.pathParameters['id']!,
+    ),
+  ),
+  GoRoute(
     path: AppRoutes.transactionDetail,
-    builder: (_, _) => const _TransactionDetailScreen(),
+    builder: (_, state) => TransactionDetailScreen(
+      key: ValueKey(state.pathParameters['id']),
+      transactionId: state.pathParameters['id']!,
+    ),
   ),
   GoRoute(
     path: AppRoutes.notifications,
@@ -396,20 +409,6 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _TransactionsScreen extends StatelessWidget {
-  const _TransactionsScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Transactions');
-}
-
-class _TransactionDetailScreen extends StatelessWidget {
-  const _TransactionDetailScreen();
-  @override
-  Widget build(BuildContext context) =>
-      const _Placeholder(title: 'Transaction Detail');
-}
 
 class _SettingsScreen extends StatefulWidget {
   const _SettingsScreen();
@@ -473,19 +472,6 @@ class _AppShell extends StatelessWidget {
       onDestinationSelected: navigationShell.goBranch,
       onActionTap: () =>
           getIt<UiFeedbackService>().showSnackBar('Feature hub coming soon'),
-    ),
-  );
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder({required this.title});
-  final String title;
-  @override
-  Widget build(BuildContext context) => BondeScaffold(
-    title: title,
-    centerTitle: true,
-    body: Center(
-      child: Text(title, style: Theme.of(context).textTheme.headlineMedium),
     ),
   );
 }

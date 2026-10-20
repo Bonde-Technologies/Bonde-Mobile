@@ -1,0 +1,282 @@
+import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/core/services/ui_feedback_service.dart';
+import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/features/transactions/data/transaction_record.dart';
+import 'package:bonde/features/transactions/data/transactions_repository.dart';
+import 'package:bonde/features/transactions/presentation/receipt_exporter.dart';
+import 'package:bonde/features/transactions/presentation/transaction_detail_screen.dart';
+import 'package:bonde/features/transactions/presentation/transaction_receipt_screen.dart';
+import 'package:bonde/features/transactions/presentation/transactions_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import '../../helpers/asset_mock.dart';
+import '../../helpers/viewport.dart';
+import 'transaction_samples.dart';
+
+class _Repo extends Mock implements TransactionsRepository {}
+
+class _Exporter extends ReceiptExporter {
+  Uint8List? bytes;
+  bool? pdf;
+  String? id;
+  @override
+  Future<void> share(
+    Uint8List png, {
+    required String id,
+    required bool pdf,
+    required Rect origin,
+  }) async {
+    bytes = png;
+    this.id = id;
+    this.pdf = pdf;
+  }
+}
+
+PaginatedResponse<TransactionRecord> page(
+  List<TransactionRecord> items, {
+  int number = 1,
+  int pages = 1,
+}) => PaginatedResponse(
+  items: items,
+  total: 21,
+  page: number,
+  pageSize: 20,
+  totalPages: pages,
+);
+void main() {
+  late _Repo repo;
+  setUp(() {
+    repo = _Repo();
+    GetIt.instance.registerSingleton<UiFeedbackService>(UiFeedbackService());
+    addTearDown(GetIt.instance.reset);
+  });
+  Future<void> pump(
+    WidgetTester tester,
+    Widget child, {
+    bool constrained = false,
+  }) async {
+    if (constrained) {
+      setConstrainedViewport(tester);
+    } else {
+      setDesignViewport(tester);
+    }
+    mockImageAssets(tester);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: BondeTheme.dark(),
+        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+        home: child,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('search and effective status filters include subsequent pages', (
+    tester,
+  ) async {
+    when(() => repo.list()).thenAnswer(
+      (_) async => page([transaction(description: 'First purchase')], pages: 2),
+    );
+    when(() => repo.list(page: 2)).thenAnswer(
+      (_) async => page(
+        [
+          transaction(
+            id: 'second',
+            approval: 'PENDING',
+            description: 'Second purchase',
+          ),
+        ],
+        number: 2,
+        pages: 2,
+      ),
+    );
+    await pump(tester, TransactionsScreen(repository: repo));
+    await tester.enterText(find.byType(TextField), 'Second');
+    await tester.pumpAndSettle();
+    expect(find.text('Second purchase'), findsOneWidget);
+    expect(find.text('First purchase'), findsNothing);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Successful'));
+    await tester.pumpAndSettle();
+    expect(find.text('No matching transactions'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Pending'));
+    await tester.pumpAndSettle();
+    expect(find.text('Second purchase'), findsOneWidget);
+    verify(() => repo.list(page: 2)).called(1);
+  });
+  testWidgets('initial errors retry and empty histories are explicit', (
+    tester,
+  ) async {
+    when(() => repo.list()).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'Offline'),
+    );
+    await pump(tester, TransactionsScreen(repository: repo));
+    expect(find.text('Offline'), findsOneWidget);
+    when(() => repo.list()).thenAnswer((_) async => page([]));
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.text('No transactions yet'), findsOneWidget);
+  });
+  testWidgets(
+    'detail to receipt preserves selected identity and back navigation',
+    (tester) async {
+      when(() => repo.get('chosen-id')).thenAnswer(
+        (_) async => TransactionRecord.fromJson({
+          ...transactionJson(id: 'chosen-id'),
+          'amount': '75.00',
+          'currency': 'USD',
+        }),
+      );
+      setDesignViewport(tester);
+      mockImageAssets(tester);
+      final router = GoRouter(
+        initialLocation: '/details/chosen-id',
+        routes: [
+          GoRoute(
+            path: '/details/:id',
+            builder: (_, state) => TransactionDetailScreen(
+              transactionId: state.pathParameters['id']!,
+              repository: repo,
+            ),
+          ),
+          GoRoute(
+            path: '/app/transactions/:id/receipt',
+            builder: (_, state) => TransactionReceiptScreen(
+              transactionId: state.pathParameters['id']!,
+              repository: repo,
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('View Receipt'));
+      await tester.tap(find.text('View Receipt'));
+      await tester.pumpAndSettle();
+      expect(find.text('Transaction Receipt'), findsOneWidget);
+      expect(find.text('chosen-id'), findsOneWidget);
+      expect(find.text('\$75.00'), findsNWidgets(2));
+      expect(find.text('₦35,000.00'), findsNothing);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('Transaction Details'), findsOneWidget);
+    },
+  );
+  testWidgets('copy action sends the selected ID to the clipboard', (
+    tester,
+  ) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    when(
+      () => repo.get('chosen-id'),
+    ).thenAnswer((_) async => transaction(id: 'chosen-id'));
+    await pump(
+      tester,
+      TransactionDetailScreen(transactionId: 'chosen-id', repository: repo),
+    );
+    await tester.ensureVisible(find.byTooltip('Copy transaction id'));
+    await tester.tap(find.byTooltip('Copy transaction id'));
+    await tester.pumpAndSettle();
+    expect(copied, 'chosen-id');
+  });
+  testWidgets('receipt shares real PNG and PDF bytes without sample content', (
+    tester,
+  ) async {
+    final exporter = _Exporter();
+    when(
+      () => repo.get('chosen-id'),
+    ).thenAnswer((_) async => transaction(id: 'chosen-id', status: 'PENDING'));
+    await pump(
+      tester,
+      TransactionReceiptScreen(
+        transactionId: 'chosen-id',
+        repository: repo,
+        exporter: exporter,
+      ),
+    );
+    expect(find.text('Transaction pending'), findsOneWidget);
+    expect(find.text('Total debited'), findsNothing);
+    await tester.ensureVisible(find.text('Share image'));
+    await tester.tap(find.text('Share image'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pumpAndSettle();
+    expect(exporter.bytes, isNotNull);
+    expect(exporter.bytes!.take(4), [137, 80, 78, 71]);
+    expect(exporter.id, 'chosen-id');
+    expect(exporter.pdf, false);
+    final pdf = await tester.runAsync(
+      () => ReceiptExporter().createPdf(exporter.bytes!),
+    );
+    expect(String.fromCharCodes(pdf!.take(5)), '%PDF-');
+    await tester.tap(find.text('Share PDF'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pumpAndSettle();
+    expect(exporter.pdf, true);
+  });
+  for (final receipt in [false, true]) {
+    testWidgets(
+      '${receipt ? 'receipt' : 'detail'} wraps long metadata at accessible sizes',
+      (tester) async {
+        when(() => repo.get('long-id')).thenAnswer(
+          (_) async => TransactionRecord.fromJson(
+            transactionJson(
+              id: 'very-long-transaction-identifier-with-no-breaks-123456',
+              metadata: {
+                'transactionType': 'PREMIUM_SUBSCRIPTION',
+                'plan': 'A premium plan with a very long display name',
+                'billingFrequency': 'Monthly',
+              },
+            ),
+          ),
+        );
+        await pump(
+          tester,
+          receipt
+              ? TransactionReceiptScreen(
+                  transactionId: 'long-id',
+                  repository: repo,
+                )
+              : TransactionDetailScreen(
+                  transactionId: 'long-id',
+                  repository: repo,
+                ),
+          constrained: true,
+        );
+        await tester.drag(
+          find.byType(SingleChildScrollView).first,
+          const Offset(0, -800),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+}
