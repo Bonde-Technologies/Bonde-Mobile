@@ -63,3 +63,27 @@ Transaction tests cover API pagination/identity, search across pages, effective
 status filters, errors/retry/empty states, detail-to-receipt navigation and back,
 clipboard, rendered PNG/PDF export and long values on a 320px viewport with
 increased text size. Native share-sheet delivery still requires a device check.
+
+
+## Transaction filters
+
+The filter sheet combines optional start/end transaction dates, Inflow/Outflow,
+status and category with the search text across every loaded page. Date bounds
+include the full selected local calendar days. Reversed date ranges disable
+Apply Filter. Dates start unset; no sample dates restrict real history.
+
+Completed means the same settled SUCCESS + APPROVED state shown as Successful
+on transaction rows. Failed matches failed records, Pending includes unresolved
+approval, and All status also includes declined records. Inflow uses DEPOSIT;
+the other existing transaction types are Outflow.
+
+Categories prefer metadata.walletCategory, matching the wallet analytics
+contract, with metadata.category as a fallback. Transport includes the existing
+TRAVEL code; Bill & utilities includes ELECTRICITY; Dining matches DINING.
+Health, Shopping and Groceries match HEALTH, SHOPPING and GROCERIES. Uncategorized
+records remain visible with All; category is never inferred from merchant names.
+
+Apply commits the draft, reopening restores the applied values, and closing
+without applying discards edits. Reset clears dates, direction, status and
+category in the draft; Apply then restores unrestricted history. Search text
+stays unchanged by Reset. The filter icon highlights when a restriction is active.
