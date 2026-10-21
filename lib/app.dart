@@ -16,6 +16,7 @@ import 'core/services/connectivity_cubit.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
+import 'core/widgets/bonde_processing_overlay.dart';
 import 'features/auth/presentation/session_cubit.dart';
 import 'features/profile/presentation/profile_session_preferences.dart';
 
@@ -109,7 +110,9 @@ class _BondeAppState extends State<BondeApp> {
             minScaleFactor: 1.0,
             maxScaleFactor: 1.3,
             child: ProfileSessionPreferences(
-              child: Stack(children: [?child, const PushMessageListener()]),
+              child: BondeProcessingOverlay(
+                child: Stack(children: [?child, const PushMessageListener()]),
+              ),
             ),
           ),
         ),

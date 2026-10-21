@@ -1,13 +1,18 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 import 'package:local_auth/local_auth.dart';
 
 import '../constants/storage_keys.dart';
+import 'app_processing.dart';
 
 const _secureOptions = AndroidOptions();
 
 /// Biometric support façade used by UI + app-lock.
 abstract interface class BiometricService {
+  static int _activePrompts = 0;
+  static bool get isAuthenticating => _activePrompts > 0;
+
   /// Whether the device is capable AND user has a biometric enrolled.
   Future<bool> isBiometricAvailable();
 
@@ -17,8 +22,8 @@ abstract interface class BiometricService {
   /// Whether the user enabled biometric unlock in Bonde settings.
   Future<bool> isBiometricEnabled();
 
-  /// Persist the user's biometric preference (handled locally; the
-  /// fingerprint itself is registered server-side via the enrolment call).
+  /// Persist the local unlock preference. Biometric data stays on the device;
+  /// enrollment only reports device metadata to the server.
   Future<void> setBiometricEnabled(bool enabled);
 }
 
@@ -29,31 +34,46 @@ class LocalAuthBiometricService implements BiometricService {
 
   final FlutterSecureStorage _storage;
 
-  bool _hasChecked = false;
-  bool _isAvailable = false;
-
   @override
   Future<bool> isBiometricAvailable() async {
-    if (_hasChecked) return _isAvailable;
-    final auth = LocalAuthentication();
-    _isAvailable =
-        await auth.canCheckBiometrics && await auth.isDeviceSupported();
-    if (_isAvailable) {
-      final biometrics = await auth.getAvailableBiometrics();
-      _isAvailable = biometrics.isNotEmpty;
+    try {
+      // Recheck: users can add/remove biometrics in device settings at any time.
+      final auth = LocalAuthentication();
+      if (!await auth.canCheckBiometrics || !await auth.isDeviceSupported()) {
+        return false;
+      }
+      return (await auth.getAvailableBiometrics()).isNotEmpty;
+    } on LocalAuthException {
+      return false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
     }
-    _hasChecked = true;
-    return _isAvailable;
   }
 
   @override
   Future<bool> authenticate({required String reason}) async {
-    final auth = LocalAuthentication();
-    return auth.authenticate(
-      localizedReason: reason,
-      biometricOnly: true,
-      persistAcrossBackgrounding: true,
-    );
+    if (BiometricService.isAuthenticating) return false;
+    BiometricService._activePrompts++;
+    try {
+      return await AppProcessing.instance.run(() async {
+        final auth = LocalAuthentication();
+        return auth.authenticate(
+          localizedReason: reason,
+          biometricOnly: true,
+          persistAcrossBackgrounding: true,
+        );
+      });
+    } on LocalAuthException {
+      return false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    } finally {
+      BiometricService._activePrompts--;
+    }
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
+import 'bonde_processing_scope.dart';
 
 /// Primary action button for Bonde.
 ///
@@ -153,42 +154,45 @@ class BondeButton extends StatelessWidget {
         : RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.dsR(borderRadius!)),
           );
-    return switch (_variant) {
-      _BondeButtonVariant.primary => FilledButton(
-        onPressed: enabled ? onPressed : null,
-        style: FilledButton.styleFrom(
-          backgroundColor: backgroundColor,
-          foregroundColor: foregroundColor,
-          shape: shape,
-          minimumSize: minimumSize,
-          padding: padding,
+    return BondeProcessingScope(
+      isProcessing: isLoading,
+      child: switch (_variant) {
+        _BondeButtonVariant.primary => FilledButton(
+          onPressed: enabled ? onPressed : null,
+          style: FilledButton.styleFrom(
+            backgroundColor: backgroundColor,
+            foregroundColor: foregroundColor,
+            shape: shape,
+            minimumSize: minimumSize,
+            padding: padding,
+          ),
+          child: child,
         ),
-        child: child,
-      ),
-      _BondeButtonVariant.outlined => OutlinedButton(
-        onPressed: enabled ? onPressed : null,
-        style: OutlinedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          foregroundColor: foregroundColor,
-          shape: shape,
-          side: borderColor == null ? null : BorderSide(color: borderColor!),
-          minimumSize: minimumSize,
-          padding: padding,
+        _BondeButtonVariant.outlined => OutlinedButton(
+          onPressed: enabled ? onPressed : null,
+          style: OutlinedButton.styleFrom(
+            backgroundColor: backgroundColor,
+            foregroundColor: foregroundColor,
+            shape: shape,
+            side: borderColor == null ? null : BorderSide(color: borderColor!),
+            minimumSize: minimumSize,
+            padding: padding,
+          ),
+          child: child,
         ),
-        child: child,
-      ),
-      _BondeButtonVariant.text => TextButton(
-        onPressed: enabled ? onPressed : null,
-        style: TextButton.styleFrom(
-          foregroundColor: foregroundColor ?? Brand.primary,
-          backgroundColor: backgroundColor,
-          shape: shape,
-          minimumSize: minimumSize,
-          padding: padding,
+        _BondeButtonVariant.text => TextButton(
+          onPressed: enabled ? onPressed : null,
+          style: TextButton.styleFrom(
+            foregroundColor: foregroundColor ?? Brand.primary,
+            backgroundColor: backgroundColor,
+            shape: shape,
+            minimumSize: minimumSize,
+            padding: padding,
+          ),
+          child: child,
         ),
-        child: child,
-      ),
-    };
+      },
+    );
   }
 }
 

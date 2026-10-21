@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../errors/api_failure.dart';
+import '../services/app_processing.dart';
 import 'dio_provider.dart';
 
 /// Typed HTTP gateway for feature code.
@@ -78,12 +79,15 @@ class ApiClient {
   );
 
   Future<Response<T>> _safe<T>(Future<Response<T>> Function() run) async {
+    final finish = AppProcessing.instance.begin();
     try {
       return await run();
     } on DioException catch (e) {
       // Preserve the server's message (e.g. passcode lockout copy) and the
       // precise failure kind instead of falling back to a generic error.
       throw mapDioError(e);
+    } finally {
+      finish();
     }
   }
 }

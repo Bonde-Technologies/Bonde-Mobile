@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/services/app_processing.dart';
 
 /// Owner-scoped profile APIs. Payment amounts and entitlements come from the server.
 class ProfileRepository {
@@ -24,34 +25,36 @@ class ProfileRepository {
     await api.patch<dynamic>(path, data: data);
   }
 
-  Future<void> avatar(String userId, XFile file) async {
-    final bytes = await file.readAsBytes();
-    if (bytes.length > 5 * 1024 * 1024) {
-      throw const FormatException('Choose an image smaller than 5 MB.');
-    }
-    final ext = file.name.split('.').last.toLowerCase();
-    final type = switch (ext) {
-      'png' => 'image/png',
-      'jpg' || 'jpeg' => 'image/jpeg',
-      'webp' => 'image/webp',
-      _ => throw const FormatException('Choose a PNG, JPEG or WebP image.'),
-    };
-    final path =
-        'u-$userId/avatar-${DateTime.now().microsecondsSinceEpoch}.$ext';
-    final signed = await post('/storage/upload-url', {
-      'bucket': 'bonde-avatars',
-      'path': path,
-      'contentType': type,
-      'size': bytes.length,
-    });
-    // A separate client prevents sending the account bearer token to storage.
-    await Dio().put<dynamic>(
-      signed['uploadUrl'] as String,
-      data: Stream.value(bytes),
-      options: Options(
-        headers: {'Content-Type': type, 'Content-Length': bytes.length},
-      ),
-    );
-    await patch('/profile/avatar', {'path': path});
-  }
+  Future<void> avatar(String userId, XFile file) => AppProcessing.instance.run(
+    () async {
+      final bytes = await file.readAsBytes();
+      if (bytes.length > 5 * 1024 * 1024) {
+        throw const FormatException('Choose an image smaller than 5 MB.');
+      }
+      final ext = file.name.split('.').last.toLowerCase();
+      final type = switch (ext) {
+        'png' => 'image/png',
+        'jpg' || 'jpeg' => 'image/jpeg',
+        'webp' => 'image/webp',
+        _ => throw const FormatException('Choose a PNG, JPEG or WebP image.'),
+      };
+      final path =
+          'u-$userId/avatar-${DateTime.now().microsecondsSinceEpoch}.$ext';
+      final signed = await post('/storage/upload-url', {
+        'bucket': 'bonde-avatars',
+        'path': path,
+        'contentType': type,
+        'size': bytes.length,
+      });
+      // A separate client prevents sending the account bearer token to storage.
+      await Dio().put<dynamic>(
+        signed['uploadUrl'] as String,
+        data: Stream.value(bytes),
+        options: Options(
+          headers: {'Content-Type': type, 'Content-Length': bytes.length},
+        ),
+      );
+      await patch('/profile/avatar', {'path': path});
+    },
+  );
 }

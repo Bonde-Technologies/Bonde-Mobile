@@ -89,28 +89,32 @@ class _FingerprintScanScreenState extends State<FingerprintScanScreen>
     if (_phase == _ScanPhase.authenticating) return;
     setState(() => _phase = _ScanPhase.authenticating);
 
-    final bool available = await _biometricService.isBiometricAvailable();
-    if (!mounted) return;
-    if (!available) {
-      unawaited(_presentResult(isSuccess: false));
-      return;
+    try {
+      final bool available = await _biometricService.isBiometricAvailable();
+      if (!mounted) return;
+      if (!available) {
+        unawaited(_presentResult(isSuccess: false));
+        return;
+      }
+
+      final bool granted = await _biometricService.authenticate(
+        reason:
+            'Place your finger on the sensor to enable biometric sign-in on Bonde.',
+      );
+      if (!mounted) return;
+
+      if (!granted) {
+        unawaited(_presentResult(isSuccess: false));
+        return;
+      }
+
+      await _biometricService.setBiometricEnabled(true);
+      unawaited(_registerDevice());
+      if (!mounted) return;
+      unawaited(_presentResult(isSuccess: true));
+    } catch (_) {
+      if (mounted) unawaited(_presentResult(isSuccess: false));
     }
-
-    final bool granted = await _biometricService.authenticate(
-      reason:
-          'Place your finger on the sensor to enable biometric sign-in on Bonde.',
-    );
-    if (!mounted) return;
-
-    if (!granted) {
-      unawaited(_presentResult(isSuccess: false));
-      return;
-    }
-
-    await _biometricService.setBiometricEnabled(true);
-    unawaited(_registerDevice());
-    if (!mounted) return;
-    unawaited(_presentResult(isSuccess: true));
   }
 
   /// Best-effort server-side device enrolment. Failures are non-fatal: the

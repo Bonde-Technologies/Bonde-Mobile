@@ -5,6 +5,7 @@ import '../../../core/di/di.dart';
 import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/notifications/push_session_sync.dart';
+import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/theme_cubit.dart';
 import '../../auth/presentation/session_cubit.dart';
 import '../data/profile_repository.dart';
@@ -87,10 +88,13 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
     if (state is SessionAuthenticated &&
         state.passcodeSet == true &&
         state.passcodeUnlocked) {
-      timer = Timer(
-        Duration(seconds: seconds),
-        () => context.read<SessionCubit>().lockPasscodeForInactivity(),
-      );
+      timer = Timer(Duration(seconds: seconds), () {
+        if (BiometricService.isAuthenticating) {
+          resetTimer();
+        } else {
+          context.read<SessionCubit>().lockPasscodeForInactivity();
+        }
+      });
     }
   }
 
@@ -98,7 +102,7 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused) {
       resumed = false;
-      backgrounded = DateTime.now();
+      backgrounded = BiometricService.isAuthenticating ? null : DateTime.now();
       timer?.cancel();
     } else if (state == AppLifecycleState.resumed) {
       resumed = true;

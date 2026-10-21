@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 
 import '../config/app_globals.dart';
-import '../widgets/bonde_load_more_indicator.dart';
 import '../widgets/bonde_snackbar.dart';
+import 'app_processing.dart';
 
 /// Single entry point for app feedback: toasts, snackbars, dialogs, sheets
 /// and a global loading overlay. Works outside the widget tree via the global
@@ -90,30 +90,14 @@ class UiFeedbackService {
 
   // --- Global loading overlay ------------------------------------------------
 
-  OverlayEntry? _loadingEntry;
+  VoidCallback? _finishLoading;
 
   void showLoading() {
-    final navigator = AppGlobals.navigatorKey.currentState;
-    if (navigator == null || _loadingEntry != null) return;
-
-    _loadingEntry = OverlayEntry(builder: (_) => const _LoadingMask());
-    navigator.overlay?.insert(_loadingEntry!);
+    _finishLoading ??= AppProcessing.instance.begin();
   }
 
   void hideLoading() {
-    _loadingEntry?.remove();
-    _loadingEntry = null;
+    _finishLoading?.call();
+    _finishLoading = null;
   }
-}
-
-class _LoadingMask extends StatelessWidget {
-  const _LoadingMask();
-
-  @override
-  Widget build(BuildContext context) => Positioned.fill(
-    child: ColoredBox(
-      color: Colors.black.withValues(alpha: 0.35),
-      child: const BondeLoadMoreIndicator(),
-    ),
-  );
 }

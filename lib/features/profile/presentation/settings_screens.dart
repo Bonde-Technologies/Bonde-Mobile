@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
+import '../../../core/services/app_processing.dart';
 import '../../../core/theme/theme_cubit.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
@@ -58,18 +59,19 @@ class PreferencesScreen extends StatelessWidget {
       return p;
     },
     builder: (context, p, r, refresh) {
-      Future<void> save(String key, dynamic value) async {
-        try {
-          await r.patch('/profile/preferences', {key: value});
-          await ProfilePreferences.instance.update({key: value});
-          if (context.mounted && key == 'theme') {
-            context.read<ThemeCubit>().setMode(value as String);
-          }
-          await refresh();
-        } catch (e) {
-          if (context.mounted) profileMessage(context, profileError(e));
-        }
-      }
+      Future<void> save(String key, dynamic value) =>
+          AppProcessing.instance.run(() async {
+            try {
+              await r.patch('/profile/preferences', {key: value});
+              await ProfilePreferences.instance.update({key: value});
+              if (context.mounted && key == 'theme') {
+                context.read<ThemeCubit>().setMode(value as String);
+              }
+              await refresh();
+            } catch (e) {
+              if (context.mounted) profileMessage(context, profileError(e));
+            }
+          });
 
       Widget toggle(String title, String key, {String? description}) =>
           ProfileTile(
@@ -95,23 +97,24 @@ class PreferencesScreen extends StatelessWidget {
                     icon: 'notification',
                     trailing: Switch.adaptive(
                       value: local['pushEnabled'] != false,
-                      onChanged: (value) async {
-                        try {
-                          await ProfilePreferences.instance.local(
-                            'pushEnabled',
-                            value,
-                          );
-                          if (value) {
-                            await getIt<PushSessionSync>().start();
-                          } else {
-                            await getIt<PushSessionSync>().stop();
-                          }
-                        } catch (e) {
-                          if (context.mounted) {
-                            profileMessage(context, profileError(e));
-                          }
-                        }
-                      },
+                      onChanged: (value) =>
+                          AppProcessing.instance.run(() async {
+                            try {
+                              await ProfilePreferences.instance.local(
+                                'pushEnabled',
+                                value,
+                              );
+                              if (value) {
+                                await getIt<PushSessionSync>().start();
+                              } else {
+                                await getIt<PushSessionSync>().stop();
+                              }
+                            } catch (e) {
+                              if (context.mounted) {
+                                profileMessage(context, profileError(e));
+                              }
+                            }
+                          }),
                     ),
                   ),
                 ),

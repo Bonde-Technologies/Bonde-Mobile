@@ -1,15 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
+import '../../../core/router/app_routes.dart';
+import '../../../core/services/app_processing.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
+import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/data/passcode_repository.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 
-class SecurityScreen extends StatelessWidget {
+class SecurityScreen extends StatefulWidget {
   const SecurityScreen({super.key});
+  @override
+  State<SecurityScreen> createState() => _SecurityScreenState();
+}
+
+class _SecurityScreenState extends State<SecurityScreen> {
+  bool _busy = false;
+
+  Future<bool> _perform(
+    BuildContext context,
+    Future<void> Function() action,
+  ) async {
+    if (_busy) return false;
+    setState(() => _busy = true);
+    try {
+      await AppProcessing.instance.run(action);
+      return true;
+    } catch (e) {
+      if (context.mounted) profileMessage(context, profileError(e));
+      return false;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _confirmBiometrics(String reason) async {
+    final service = getIt<BiometricService>();
+    if (!await service.isBiometricAvailable()) {
+      throw const FormatException(
+        'Biometrics are unavailable. Add Face ID or a fingerprint in your device settings, then try again.',
+      );
+    }
+    if (!await service.authenticate(reason: reason)) {
+      throw const FormatException(
+        'Biometric confirmation was not completed. Your setting has not changed.',
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Security',
@@ -18,15 +60,12 @@ class SecurityScreen extends StatelessWidget {
       'biometric': await getIt<BiometricService>().isBiometricEnabled(),
     },
     builder: (context, p, r, refresh) {
-      Future<void> save(String key, dynamic value) async {
-        try {
-          await r.patch('/profile/preferences', {key: value});
-          await ProfilePreferences.instance.update({key: value});
-          await refresh();
-        } catch (e) {
-          if (context.mounted) profileMessage(context, profileError(e));
-        }
-      }
+      Future<bool> save(String key, dynamic value) =>
+          _perform(context, () async {
+            await r.patch('/profile/preferences', {key: value});
+            await ProfilePreferences.instance.update({key: value});
+            await refresh();
+          });
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,24 +82,19 @@ class SecurityScreen extends StatelessWidget {
                 subtitle: 'Use Face ID or fingerprint to unlock Bonde',
                 trailing: Switch.adaptive(
                   value: p['biometric'] == true,
-                  onChanged: (value) async {
-                    try {
-                      final service = getIt<BiometricService>();
-                      if (value &&
-                          (!await service.isBiometricAvailable() ||
-                              !await service.authenticate(
-                                reason: 'Enable biometric access to Bonde',
-                              ))) {
-                        return;
-                      }
-                      await service.setBiometricEnabled(value);
-                      await refresh();
-                    } catch (e) {
-                      if (context.mounted) {
-                        profileMessage(context, profileError(e));
-                      }
-                    }
-                  },
+                  onChanged: _busy
+                      ? null
+                      : (value) => _perform(context, () async {
+                          if (value) {
+                            await _confirmBiometrics(
+                              'Enable biometric access to Bonde',
+                            );
+                          }
+                          await getIt<BiometricService>().setBiometricEnabled(
+                            value,
+                          );
+                          await refresh();
+                        }),
                 ),
               ),
               ProfileTile(
@@ -88,8 +122,13 @@ class SecurityScreen extends StatelessWidget {
                                 )
                               : null,
                           onTap: () async {
-                            await save('autoLockSeconds', seconds);
-                            if (context.mounted) Navigator.pop(context);
+                            final saved = await save(
+                              'autoLockSeconds',
+                              seconds,
+                            );
+                            if (saved && context.mounted) {
+                              Navigator.pop(context);
+                            }
                           },
                         ),
                     ],
@@ -116,24 +155,19 @@ class SecurityScreen extends StatelessWidget {
                   valueListenable: ProfilePreferences.instance,
                   builder: (context, settings, _) => Switch.adaptive(
                     value: settings['biometricApprovals'] == true,
-                    onChanged: (value) async {
-                      try {
-                        if (value &&
-                            !await getIt<BiometricService>().authenticate(
-                              reason: 'Enable biometric transaction approvals',
-                            )) {
-                          return;
-                        }
-                        await ProfilePreferences.instance.local(
-                          'biometricApprovals',
-                          value,
-                        );
-                      } catch (e) {
-                        if (context.mounted) {
-                          profileMessage(context, profileError(e));
-                        }
-                      }
-                    },
+                    onChanged: _busy
+                        ? null
+                        : (value) => _perform(context, () async {
+                            if (value) {
+                              await _confirmBiometrics(
+                                'Enable biometric transaction approvals',
+                              );
+                            }
+                            await ProfilePreferences.instance.local(
+                              'biometricApprovals',
+                              value,
+                            );
+                          }),
                   ),
                 ),
               ),
@@ -180,6 +214,41 @@ class _PasswordScreenState extends State<PasswordScreen> {
       password = TextEditingController(),
       confirm = TextEditingController();
   bool busy = false;
+
+  Future<void> _recoverPassword() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Reset your password?'),
+        content: const Text(
+          'You’ll be signed out to verify your email and choose a new password.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Continue'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    final router = GoRouter.of(context);
+    final session = context.read<SessionCubit>();
+    setState(() => busy = true);
+    try {
+      await AppProcessing.instance.run(session.logout);
+      router.go(AppRoutes.forgotPassword);
+    } catch (e) {
+      if (mounted) profileMessage(context, profileError(e));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   @override
   void dispose() {
     current.dispose();
@@ -202,7 +271,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         Align(
           alignment: Alignment.centerRight,
           child: BondeButton.text(
-            onPressed: () => context.push('/forgot-password'),
+            onPressed: busy ? null : _recoverPassword,
             label: 'Forgot current password?',
           ),
         ),
@@ -280,7 +349,7 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
     if (pin.length == 4) {
       setState(() => busy = true);
       try {
-        await widget.onSubmit(pin);
+        await AppProcessing.instance.run(() => widget.onSubmit(pin));
       } catch (e) {
         if (mounted) setState(() => error = profileError(e));
       } finally {

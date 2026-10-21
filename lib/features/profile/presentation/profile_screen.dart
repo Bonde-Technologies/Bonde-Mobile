@@ -19,7 +19,16 @@ class ProfileScreen extends StatelessWidget {
     title: edit ? 'Edit profile' : 'Profile',
     load: (r) => r.get('/profile'),
     builder: (context, p, r, refresh) {
-      void open(String page) => context.push('${AppRoutes.profile}/$page');
+      Future<void> open(String page) async {
+        await context.push('${AppRoutes.profile}/$page');
+        if (context.mounted) await refresh();
+      }
+
+      Future<void> verifyIdentity() async {
+        await context.push(AppRoutes.kycVerification);
+        if (context.mounted) await refresh();
+      }
+
       Future<bool> change(String key, String label) async {
         final saved = await profileSheet<bool>(
           context,
@@ -181,6 +190,7 @@ class ProfileScreen extends StatelessWidget {
                         context.mounted &&
                         p['phoneVerified'] != true) {
                       await context.push(AppRoutes.phoneVerification);
+                      if (context.mounted) await refresh();
                     }
                   },
                 ),
@@ -190,7 +200,7 @@ class ProfileScreen extends StatelessWidget {
                   value: p['identityVerified'] == true
                       ? 'Verified'
                       : 'Incomplete',
-                  onTap: () => context.push(AppRoutes.kycVerification),
+                  onTap: verifyIdentity,
                 ),
               ],
             ),
@@ -200,7 +210,7 @@ class ProfileScreen extends StatelessWidget {
           ] else ...[
             if (p['identityVerified'] != true)
               GestureDetector(
-                onTap: () => context.push(AppRoutes.kycVerification),
+                onTap: verifyIdentity,
                 child: const ProfileNotice(
                   'Complete your verification\nIdentity verification is incomplete. Finish setup to unlock all wallet features.',
                 ),
