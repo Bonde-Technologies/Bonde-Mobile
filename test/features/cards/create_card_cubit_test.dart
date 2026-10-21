@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
+import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/data/create_card_models.dart';
@@ -31,6 +32,7 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
+    when(repo.creationAccess).thenAnswer((_) async => sampleCreationAccess);
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     cubit = CreateCardCubit(repo, log);
@@ -66,6 +68,36 @@ void main() {
     if (!cubit.next()) return false;
     return cubit.state.step == CreateCardStep.review;
   }
+
+  test('blocks creation at capacity without changing existing cards', () async {
+    when(repo.creationAccess).thenAnswer(
+      (_) async => const CardCreationAccess(
+        plan: 'FREE',
+        standardActive: 1,
+        ruleBasedActive: 2,
+        standardLimit: 1,
+        ruleBasedLimit: 2,
+        canCreateStandard: false,
+        canCreateRuleBased: false,
+      ),
+    );
+    toReview();
+    expect(await cubit.submit(), false);
+    expect(cubit.state.creationBlocked, true);
+    verifyNever(() => repo.createCard(any()));
+    verifyNever(() => repo.cancel(any()));
+    verifyNever(() => repo.delete(any()));
+  });
+
+  test('a failed capacity check never submits a card', () async {
+    when(repo.creationAccess).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'offline'),
+    );
+    toReview();
+    expect(await cubit.submit(), false);
+    expect(cubit.state.error, 'offline');
+    verifyNever(() => repo.createCard(any()));
+  });
 
   group('step navigation', () {
     test(
@@ -295,6 +327,7 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Weekend',
+            ruleType: CardLockType.selfDestruct,
             maxSpendLimit: '10000.00',
             monthlyLimit: null,
           ),
@@ -328,6 +361,7 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Rent',
+            ruleType: CardLockType.budget,
             maxSpendLimit: null,
             monthlyLimit: '7000.00',
             allowTopUp: true,
@@ -364,6 +398,7 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Rent',
+            ruleType: CardLockType.budget,
             monthlyLimit: '7000.00',
             allowTopUp: false,
             notifyHalfSpent: true,
@@ -390,6 +425,7 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Weekend',
+            ruleType: CardLockType.selfDestruct,
             maxSpendLimit: '10000.00',
             monthlyLimit: null,
           ),

@@ -2,6 +2,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/features/cards/cards_detail_cubit.dart';
+import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,9 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
+    when(
+      () => repo.availability(any()),
+    ).thenAnswer((_) async => const CardAvailability('NONE'));
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     cubit = CardDetailCubit(repo, log);

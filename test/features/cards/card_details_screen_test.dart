@@ -10,6 +10,7 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_virtual_card.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/cards/cards_detail_cubit.dart';
+import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_credentials.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
@@ -42,6 +43,9 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
+    when(
+      () => repo.availability(any()),
+    ).thenAnswer((_) async => const CardAvailability('NONE'));
     when(() => repo.credentials(any())).thenAnswer(
       (_) async => const CardCredentials(cardNumber: '•••• •••• •••• 4242'),
     );

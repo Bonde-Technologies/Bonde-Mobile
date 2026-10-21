@@ -22,6 +22,7 @@ import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
 import '../../features/cards/presentation/card_activity_screen.dart';
 import '../../features/cards/presentation/card_details_screen.dart';
+import '../../features/cards/presentation/card_plan_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
 import '../../features/cards/presentation/create_card_screen.dart';
 import '../../features/cards/presentation/edit_card_rules_screen.dart';
@@ -382,6 +383,11 @@ final List<RouteBase> _routes = [
     path: AppRoutes.createCard,
     builder: (_, _) => const CreateCardScreen(),
   ),
+  GoRoute(
+    path: AppRoutes.cardHistoryOverview,
+    builder: (_, _) => const CardsScreen(historyMode: true),
+  ),
+  GoRoute(path: AppRoutes.cardPlan, builder: (_, _) => const CardPlanScreen()),
   GoRoute(
     path: AppRoutes.approvals,
     builder: (_, _) => const ApprovalCenterScreen(),

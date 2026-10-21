@@ -1,3 +1,4 @@
+import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 
 /// Sample cards and card sub-resources shared across the cards test suites.
@@ -211,3 +212,13 @@ Map<String, dynamic> transactionJson({
   'createdAt': '2026-09-12T14:30:00.000Z',
   'updatedAt': '2026-09-12T14:30:00.000Z',
 };
+
+const sampleCreationAccess = CardCreationAccess(
+  plan: 'FREE',
+  standardActive: 0,
+  ruleBasedActive: 0,
+  standardLimit: 1,
+  ruleBasedLimit: 2,
+  canCreateStandard: true,
+  canCreateRuleBased: true,
+);

@@ -3,6 +3,7 @@ import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'data/card_access.dart';
 import 'data/card_credentials.dart';
 import 'data/card_models.dart';
 import 'data/cards_repository.dart';
@@ -30,6 +31,7 @@ class CardDetailLoaded extends CardDetailState {
     required this.history,
     required this.transactions,
     this.error,
+    this.availability,
   });
 
   final CardDto card;
@@ -44,6 +46,7 @@ class CardDetailLoaded extends CardDetailState {
 
   /// Transient action error preserved for inline retry messaging.
   final String? error;
+  final CardAvailability? availability;
 
   CardDetailLoaded copyWith({
     CardDto? card,
@@ -63,6 +66,7 @@ class CardDetailLoaded extends CardDetailState {
     history: history ?? this.history,
     transactions: transactions ?? this.transactions,
     error: clearError ? null : error ?? this.error,
+    availability: availability,
   );
 }
 
@@ -119,6 +123,7 @@ class CardDetailCubit extends Cubit<CardDetailState> {
       _guard('categories', () => _repository.categories(id)),
       _guard('history', () => _repository.history(id)),
       _guard('transactions', () => _repository.transactions(id)),
+      _guard('availability', () => _repository.availability(id)),
     ]);
 
     if (isClosed) return;
@@ -130,6 +135,7 @@ class CardDetailCubit extends Cubit<CardDetailState> {
     emit(
       CardDetailLoaded(
         card: card,
+        availability: results[5] as CardAvailability?,
         variant: cardVariantFromLocks(locks),
         locks: locks,
         merchants:

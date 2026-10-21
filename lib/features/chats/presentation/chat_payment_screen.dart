@@ -12,9 +12,11 @@ import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
+import '../../cards/data/card_access.dart';
 import '../../cards/data/card_models.dart';
 import '../../cards/data/cards_repository.dart';
 import '../../cards/presentation/widgets/agent_card_widget.dart';
+import '../../cards/presentation/widgets/card_availability_notice.dart';
 import '../data/chat_checkout.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
@@ -51,6 +53,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
   ChatCheckout? _checkout;
   Timer? _poll;
   String? _error;
+  bool _transactionLimit = false;
   ChatProduct get product => widget.product;
   @override
   void initState() {
@@ -103,6 +106,11 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
         type: error ? FeedbackType.error : FeedbackType.info,
       );
   void _failed(Object error) {
+    _transactionLimit =
+        _method == 'EXISTING' &&
+        _selected != null &&
+        error is ApiFailure &&
+        error.message == 'This purchase exceeds the card spending limit';
     _error = error is ApiFailure
         ? error.message
         : 'Could not connect to Bonde. Please try again.';
@@ -172,6 +180,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _transactionLimit = false;
       _phase = 'checkout';
     });
     try {
@@ -372,6 +381,21 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
               ),
             ),
             const SizedBox(height: 16),
+            if (_transactionLimit && _selected != null) ...[
+              CardAvailabilityNotice(
+                status: const CardAvailability('TRANSACTION_LIMIT'),
+                cardId: _selected!.id,
+                onReturn: () {
+                  setState(() {
+                    _transactionLimit = false;
+                    _phase = 'existing';
+                    _selected = null;
+                  });
+                  _loadCards();
+                },
+              ),
+              const SizedBox(height: 16),
+            ],
             if (_phase == 'method') ...[
               _panel(
                 child: const Text(

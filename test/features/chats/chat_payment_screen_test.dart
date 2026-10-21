@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
@@ -14,6 +15,7 @@ import 'package:bonde/features/chats/presentation/chat_payment_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
 import '../../helpers/asset_mock.dart';
 import '../../helpers/viewport.dart';
 import 'chat_samples.dart';
@@ -195,6 +197,39 @@ void main() {
       expect(find.text('Returned: transaction-1'), findsOneWidget);
     },
   );
+  testWidgets('a card spending-limit refusal offers the card review flow', (
+    tester,
+  ) async {
+    existingCards();
+    when(
+      () => repo.startCheckout(
+        'chat-1',
+        'assistant-1',
+        'item-1',
+        method: 'EXISTING',
+        cardId: 'card-1',
+      ),
+    ).thenThrow(
+      const ApiFailure(
+        kind: FailureKind.validation,
+        statusCode: 400,
+        message: 'This purchase exceeds the card spending limit',
+      ),
+    );
+    await pump(tester);
+    await tester.tap(find.text('Use an existing card'));
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(AgentCardWidget));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue with selected card'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('This purchase exceeds your card’s limit'),
+      findsOneWidget,
+    );
+    expect(find.text('View options'), findsOneWidget);
+  });
   testWidgets(
     'pending checkout polls the server and does not claim success on a timer alone',
     (tester) async {

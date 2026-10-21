@@ -59,6 +59,8 @@ abstract final class AppRoutes {
   static const withdrawWallet = '$appShell/withdraw';
   static const fundWallet = '$appShell/fund-wallet';
   static const createCard = '$appShell/create-card';
+  static const cardHistoryOverview = '$appShell/card-history';
+  static const cardPlan = '$appShell/card-plan';
   static const approvals = '$appShell/approvals';
 
   /// Identity verification (BVN + NIN) reached from the home verification

@@ -147,6 +147,11 @@ class CardsListCubit extends Cubit<CardsListState> {
   CardsFilter get filter =>
       CardsFilter(status: _status, variantType: _variantType);
 
+  Future<void> showAll() {
+    _query = '';
+    return load(filter: const CardsFilter());
+  }
+
   /// Replaces the sticky filters and refetches the first page. Keeps the
   /// currently rendered feed visible while the new page loads.
   Future<void> load({CardsFilter? filter}) async {
@@ -192,6 +197,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       _page += 1;
       _hasMore = next.hasNextPage;
       final variants = await _loadVariants(next.items);
+      if (isClosed) return;
       final latest = _current;
       if (latest == null) return;
       emit(
@@ -203,6 +209,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] loadMore failed', failure, stackTrace);
+      if (isClosed) return;
       final latest = _current;
       if (latest != null) emit(latest.copyWith(error: failure.message));
     } finally {
@@ -221,6 +228,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       _page = 1;
       _hasMore = page.hasNextPage;
       final variants = await _loadVariants(page.items);
+      if (isClosed) return;
       emit(
         CardsListLoaded(
           items: page.items,
@@ -231,6 +239,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] load failed', failure, stackTrace);
+      if (isClosed) return;
       if (_current == null) {
         emit(CardsListFailure(failure));
       } else {

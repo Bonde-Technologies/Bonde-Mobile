@@ -50,6 +50,7 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
+    when(repo.creationAccess).thenAnswer((_) async => sampleCreationAccess);
     when(() => repo.credentials(any())).thenAnswer(
       (_) async => const CardCredentials(cardNumber: '•••• •••• •••• 4242'),
     );

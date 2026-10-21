@@ -12,6 +12,7 @@ void main() {
         ).toJson(),
         <String, dynamic>{
           'nickname': 'Grocery run',
+          'ruleType': null,
           'maxSpendLimit': '15000.00',
           'monthlyLimit': null,
           'allowTopUp': null,
@@ -30,6 +31,7 @@ void main() {
         ).toJson(),
         <String, dynamic>{
           'nickname': 'Rent',
+          'ruleType': null,
           'maxSpendLimit': null,
           'monthlyLimit': '7000.00',
           'allowTopUp': null,
@@ -43,14 +45,11 @@ void main() {
 
   group('AddLockRequest builders', () {
     test('selfDestruct carries the usage count', () {
-      expect(
-        AddLockRequest.selfDestruct(3).toJson(),
-        <String, dynamic>{
-          'lockType': 'SELF_DESTRUCT',
-          'config': <String, dynamic>{'usageLimit': 3},
-          'isActive': true,
-        },
-      );
+      expect(AddLockRequest.selfDestruct(3).toJson(), <String, dynamic>{
+        'lockType': 'SELF_DESTRUCT',
+        'config': <String, dynamic>{'usageLimit': 3},
+        'isActive': true,
+      });
     });
 
     test('time carries a UTC ISO window', () {
@@ -92,21 +91,17 @@ void main() {
         AddLockRequest.fromJson(request.toJson()),
         isA<AddLockRequest>()
             .having((r) => r.lockType, 'lockType', CardLockType.budget)
-            .having(
-              (r) => r.config['monthlyLimit'],
-              'monthlyLimit',
-              '7000.00',
-            ),
+            .having((r) => r.config['monthlyLimit'], 'monthlyLimit', '7000.00'),
       );
     });
   });
 
   group('Allowlist requests', () {
     test('AddMerchantRequest serializes its name', () {
-      expect(const AddMerchantRequest(merchantName: 'Jumia').toJson(), <String, dynamic>{
-        'merchantName': 'Jumia',
-        'merchantCode': null,
-      });
+      expect(
+        const AddMerchantRequest(merchantName: 'Jumia').toJson(),
+        <String, dynamic>{'merchantName': 'Jumia', 'merchantCode': null},
+      );
     });
 
     test('AddCategoryRequest serializes the enum and defaults to allowed', () {

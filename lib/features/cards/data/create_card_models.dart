@@ -10,6 +10,7 @@ part 'create_card_models.g.dart';
 sealed class CreateCardRequest with _$CreateCardRequest {
   const factory CreateCardRequest({
     String? nickname,
+    CardLockType? ruleType,
     String? maxSpendLimit,
     String? monthlyLimit,
     bool? allowTopUp,

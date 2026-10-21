@@ -304,6 +304,7 @@ void main() {
           '/cards',
           data: <String, dynamic>{
             'nickname': 'Grocery run',
+            'ruleType': null,
             'maxSpendLimit': '15000.00',
             'monthlyLimit': null,
             'allowTopUp': null,

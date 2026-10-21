@@ -1,0 +1,50 @@
+import 'card_models.dart';
+
+class CardCreationAccess {
+  const CardCreationAccess({
+    required this.plan,
+    required this.standardActive,
+    required this.ruleBasedActive,
+    required this.canCreateStandard,
+    required this.canCreateRuleBased,
+    this.standardLimit,
+    this.ruleBasedLimit,
+    this.subscriptionExpired = false,
+    this.retained = false,
+  });
+  factory CardCreationAccess.fromJson(Map<String, dynamic> json) {
+    final standard = json['standard'] as Map<String, dynamic>;
+    final rules = json['ruleBased'] as Map<String, dynamic>;
+    return CardCreationAccess(
+      plan: json['plan'] as String,
+      standardActive: standard['active'] as int,
+      ruleBasedActive: rules['active'] as int,
+      standardLimit: standard['limit'] as int?,
+      ruleBasedLimit: rules['limit'] as int?,
+      canCreateStandard: json['canCreateStandard'] as bool,
+      canCreateRuleBased: json['canCreateRuleBased'] as bool,
+      subscriptionExpired: json['subscriptionExpired'] == true,
+      retained: json['retained'] == true,
+    );
+  }
+  final String plan;
+  final int standardActive, ruleBasedActive;
+  final int? standardLimit, ruleBasedLimit;
+  final bool canCreateStandard,
+      canCreateRuleBased,
+      subscriptionExpired,
+      retained;
+  int get totalActive => standardActive + ruleBasedActive;
+  bool blocks(CardVariant variant) => variant == CardVariant.standard
+      ? !canCreateStandard
+      : !canCreateRuleBased;
+}
+
+class CardAvailability {
+  const CardAvailability(this.reason);
+  factory CardAvailability.fromJson(Map<String, dynamic> json) =>
+      CardAvailability(json['reason'] as String);
+  final String reason;
+  bool get needsAttention =>
+      const {'EXPIRED', 'USAGE_LIMIT', 'BUDGET_LIMIT'}.contains(reason);
+}

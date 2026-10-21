@@ -15,12 +15,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../cards_detail_cubit.dart';
+import '../data/card_access.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
 import 'card_assets.dart';
 import 'widgets/agent_card_widget.dart';
 import 'widgets/card_action_buttons_bar.dart';
 import 'widgets/card_action_confirmation_sheet.dart';
+import 'widgets/card_availability_notice.dart';
 import 'widgets/card_png_icon.dart';
 import 'widgets/card_variant_details.dart';
 import 'widgets/cards_skeletons.dart';
@@ -224,6 +226,18 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        if (state.card.status != CardStatus.cancelled &&
+            (state.availability?.needsAttention == true ||
+                state.card.isExpired)) ...[
+          CardAvailabilityNotice(
+            status: state.card.isExpired
+                ? const CardAvailability('EXPIRED')
+                : state.availability!,
+            cardId: state.card.id,
+            onReturn: () => _cubit.refresh(widget.cardId),
+          ),
+          SizedBox(height: context.dsH(16)),
+        ],
         AgentCardWidget(
           card: state.card,
           variant: state.variant,

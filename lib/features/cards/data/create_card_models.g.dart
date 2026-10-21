@@ -9,6 +9,7 @@ part of 'create_card_models.dart';
 _CreateCardRequest _$CreateCardRequestFromJson(Map<String, dynamic> json) =>
     _CreateCardRequest(
       nickname: json['nickname'] as String?,
+      ruleType: $enumDecodeNullable(_$CardLockTypeEnumMap, json['ruleType']),
       maxSpendLimit: json['maxSpendLimit'] as String?,
       monthlyLimit: json['monthlyLimit'] as String?,
       allowTopUp: json['allowTopUp'] as bool?,
@@ -20,6 +21,7 @@ _CreateCardRequest _$CreateCardRequestFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$CreateCardRequestToJson(_CreateCardRequest instance) =>
     <String, dynamic>{
       'nickname': instance.nickname,
+      'ruleType': _$CardLockTypeEnumMap[instance.ruleType],
       'maxSpendLimit': instance.maxSpendLimit,
       'monthlyLimit': instance.monthlyLimit,
       'allowTopUp': instance.allowTopUp,
@@ -27,6 +29,14 @@ Map<String, dynamic> _$CreateCardRequestToJson(_CreateCardRequest instance) =>
       'notifyLowBalance': instance.notifyLowBalance,
       'notifyBudgetReached': instance.notifyBudgetReached,
     };
+
+const _$CardLockTypeEnumMap = {
+  CardLockType.selfDestruct: 'SELF_DESTRUCT',
+  CardLockType.merchant: 'MERCHANT',
+  CardLockType.time: 'TIME',
+  CardLockType.category: 'CATEGORY',
+  CardLockType.budget: 'BUDGET',
+};
 
 _AddLockRequest _$AddLockRequestFromJson(Map<String, dynamic> json) =>
     _AddLockRequest(
@@ -42,14 +52,6 @@ Map<String, dynamic> _$AddLockRequestToJson(_AddLockRequest instance) =>
       'config': instance.config,
       'isActive': instance.isActive,
     };
-
-const _$CardLockTypeEnumMap = {
-  CardLockType.selfDestruct: 'SELF_DESTRUCT',
-  CardLockType.merchant: 'MERCHANT',
-  CardLockType.time: 'TIME',
-  CardLockType.category: 'CATEGORY',
-  CardLockType.budget: 'BUDGET',
-};
 
 _AddMerchantRequest _$AddMerchantRequestFromJson(Map<String, dynamic> json) =>
     _AddMerchantRequest(

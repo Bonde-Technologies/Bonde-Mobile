@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
@@ -17,6 +18,7 @@ import 'package:go_router/go_router.dart';
 
 import '../cards_list_cubit.dart';
 import '../data/card_models.dart';
+import '../data/cards_repository.dart';
 import 'card_assets.dart';
 import 'widgets/agent_card_widget.dart';
 import 'widgets/card_png_icon.dart';
@@ -30,9 +32,10 @@ import 'widgets/filter_cards_bottom_sheet.dart';
 /// Follows the approvals/notifications pattern: pass [cubit] to supply one, or
 /// leave it null to resolve the app-scoped singleton from `getIt`.
 class CardsScreen extends StatefulWidget {
-  const CardsScreen({super.key, this.cubit});
+  const CardsScreen({super.key, this.cubit, this.historyMode = false});
 
   final CardsListCubit? cubit;
+  final bool historyMode;
 
   @override
   State<CardsScreen> createState() => _CardsScreenState();
@@ -50,7 +53,11 @@ class _CardsScreenState extends State<CardsScreen> {
   @override
   void initState() {
     super.initState();
-    _cubit = widget.cubit ?? getIt<CardsListCubit>();
+    _cubit =
+        widget.cubit ??
+        (widget.historyMode
+            ? CardsListCubit(getIt<CardsRepository>(), getIt<LoggingService>())
+            : getIt<CardsListCubit>());
     _cubit.load();
     _scrollController.addListener(_onScroll);
   }
@@ -61,6 +68,7 @@ class _CardsScreenState extends State<CardsScreen> {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     _searchController.dispose();
+    if (widget.historyMode && widget.cubit == null) _cubit.close();
     super.dispose();
   }
 
@@ -95,36 +103,40 @@ class _CardsScreenState extends State<CardsScreen> {
   }
 
   Future<void> _openCard(String id) async {
-    await context.push(AppRoutes.cardDetail.withArg(id));
+    await context.push(
+      (widget.historyMode ? AppRoutes.cardHistory : AppRoutes.cardDetail)
+          .withArg(id),
+    );
     if (mounted) await _cubit.refresh();
   }
 
   @override
   Widget build(BuildContext context) => BondeScaffold(
-    title: 'Cards',
+    title: widget.historyMode ? 'Card history' : 'Cards',
     centerTitle: false,
-    showBack: false,
+    showBack: widget.historyMode,
     actions: <Widget>[
-      Padding(
-        padding: EdgeInsets.only(right: context.dsW(16)),
-        child: Center(
-          child: SizedBox.square(
-            dimension: context.dsW(40),
-            child: IconButton(
-              onPressed: _openCreateCard,
-              tooltip: 'Create a card',
-              style: IconButton.styleFrom(
-                backgroundColor: Brand.primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(context.dsR(12)),
+      if (!widget.historyMode)
+        Padding(
+          padding: EdgeInsets.only(right: context.dsW(16)),
+          child: Center(
+            child: SizedBox.square(
+              dimension: context.dsW(40),
+              child: IconButton(
+                onPressed: _openCreateCard,
+                tooltip: 'Create a card',
+                style: IconButton.styleFrom(
+                  backgroundColor: Brand.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(context.dsR(12)),
+                  ),
                 ),
+                icon: const Icon(Icons.add_rounded),
               ),
-              icon: const Icon(Icons.add_rounded),
             ),
           ),
         ),
-      ),
     ],
     body: BlocProvider<CardsListCubit>.value(
       value: _cubit,

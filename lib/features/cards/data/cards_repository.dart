@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
+import 'card_access.dart';
 import 'card_credentials.dart';
 import 'card_models.dart';
 import 'create_card_models.dart';
@@ -27,6 +28,20 @@ class CardsRepository {
   CardsRepository(this._api);
 
   final ApiClient _api;
+
+  Future<CardCreationAccess> creationAccess() async {
+    final response = await _api.get<Map<String, dynamic>>(
+      '${Endpoints.cards}/creation-access',
+    );
+    return CardCreationAccess.fromJson(response.data!);
+  }
+
+  Future<CardAvailability> availability(String id) async {
+    final response = await _api.get<Map<String, dynamic>>(
+      '${Endpoints.card(id)}/availability',
+    );
+    return CardAvailability.fromJson(response.data!);
+  }
 
   Future<PaginatedResponse<CardDto>> list({
     int page = 1,

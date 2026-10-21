@@ -6,6 +6,7 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
+import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/data/create_card_models.dart';
@@ -62,6 +63,7 @@ void main() {
 
   setUp(() {
     repo = _MockRepo();
+    when(repo.creationAccess).thenAnswer((_) async => sampleCreationAccess);
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     cubit = CreateCardCubit(repo, log);
@@ -99,6 +101,29 @@ void main() {
       tap(tester, find.text('Continue'));
 
   Finder cta() => find.widgetWithText(BondeButton, 'Create Card');
+
+  testWidgets('opening Create Card at capacity presents the new limit flow', (
+    tester,
+  ) async {
+    when(repo.creationAccess).thenAnswer(
+      (_) async => const CardCreationAccess(
+        plan: 'FREE',
+        standardActive: 1,
+        ruleBasedActive: 2,
+        standardLimit: 1,
+        ruleBasedLimit: 2,
+        canCreateStandard: false,
+        canCreateRuleBased: false,
+      ),
+    );
+    await pumpScreen(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('Your active-card limit is reached'), findsOneWidget);
+    expect(find.text('1 of 1'), findsOneWidget);
+    expect(find.text('2 of 2'), findsOneWidget);
+    expect(find.text('Upgrade to Premium'), findsOneWidget);
+    verifyNever(() => repo.createCard(any()));
+  });
 
   for (final variant in CardVariant.values) {
     testWidgets('${variant.label} review shows its generated name and limits', (
@@ -266,6 +291,7 @@ void main() {
           () => repo.createCard(
             const CreateCardRequest(
               nickname: 'Trip card',
+              ruleType: CardLockType.selfDestruct,
               maxSpendLimit: '10000.00',
               monthlyLimit: null,
             ),
@@ -314,6 +340,7 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Rent',
+            ruleType: CardLockType.budget,
             maxSpendLimit: null,
             monthlyLimit: '7000.00',
             allowTopUp: true,

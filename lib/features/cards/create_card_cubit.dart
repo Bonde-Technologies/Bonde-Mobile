@@ -2,6 +2,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'data/card_access.dart';
 import 'data/card_models.dart';
 import 'data/cards_repository.dart';
 import 'data/create_card_models.dart';
@@ -38,9 +39,14 @@ class CreateCardState {
     this.notifyBudgetReached = true,
     this.isSubmitting = false,
     this.error,
+    this.access,
+    this.checkingAccess = false,
   });
 
   final CreateCardStep step;
+  final CardCreationAccess? access;
+  final bool checkingAccess;
+  bool get creationBlocked => access?.blocks(variant) ?? false;
 
   /// Selected card type (the create-flow reuses the presentation [CardVariant]
   /// enum as the type selector — labels and icons already exist).
@@ -109,6 +115,8 @@ class CreateCardState {
     bool? isSubmitting,
     String? error,
     bool clearError = false,
+    CardCreationAccess? access,
+    bool? checkingAccess,
   }) => CreateCardState(
     step: step ?? this.step,
     variant: variant ?? this.variant,
@@ -127,6 +135,8 @@ class CreateCardState {
     notifyBudgetReached: notifyBudgetReached ?? this.notifyBudgetReached,
     isSubmitting: isSubmitting ?? this.isSubmitting,
     error: clearError ? null : error ?? this.error,
+    access: access ?? this.access,
+    checkingAccess: checkingAccess ?? this.checkingAccess,
   );
 }
 
@@ -143,6 +153,29 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   final LoggingService _log;
 
   CreateCardState get _state => state;
+
+  Future<bool> checkAccess() async {
+    emit(state.copyWith(checkingAccess: true, clearError: true));
+    try {
+      final access = await _repository.creationAccess();
+      if (isClosed) return false;
+      emit(state.copyWith(access: access, checkingAccess: false));
+      return !state.creationBlocked;
+    } catch (error, stack) {
+      _log.error('[cards] creation access failed', error, stack);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            checkingAccess: false,
+            error: error is ApiFailure
+                ? error.message
+                : 'Could not check card availability. Please try again.',
+          ),
+        );
+      }
+      return false;
+    }
+  }
 
   /// Shared by creation and editing so both forms validate and encode alike.
   String? get formError => _validateBasics() ?? _validateRules();
@@ -287,7 +320,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   /// Returns whether the card was created. The screen turns a `true` result
   /// into the success snackbar + pop; the cards list refreshes on its return.
   Future<bool> submit() async {
-    if (_state.isSubmitting) return false;
+    if (_state.isSubmitting || _state.checkingAccess) return false;
 
     final String? validation = _validateStep(_state.step);
     final String? fullError =
@@ -296,6 +329,8 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       emit(_state.copyWith(error: fullError));
       return false;
     }
+
+    if (!await checkAccess()) return false;
 
     emit(_state.copyWith(isSubmitting: true, clearError: true));
     try {
@@ -320,6 +355,13 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       return true;
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] create failed', failure, stackTrace);
+      if (failure.statusCode == 403 && !isClosed) {
+        await checkAccess();
+        if (!isClosed && state.creationBlocked) {
+          emit(state.copyWith(isSubmitting: false, clearError: true));
+          return false;
+        }
+      }
       if (!isClosed) {
         emit(_state.copyWith(isSubmitting: false, error: failure.message));
       }
@@ -346,6 +388,14 @@ class CreateCardCubit extends Cubit<CreateCardState> {
         : normalizeAmount(_state.maxSpendLimit);
     final bool isBudget = _state.variant == CardVariant.budgetLocked;
     return CreateCardRequest(
+      ruleType: switch (_state.variant) {
+        CardVariant.standard => null,
+        CardVariant.selfDestruct => CardLockType.selfDestruct,
+        CardVariant.timeLocked => CardLockType.time,
+        CardVariant.budgetLocked => CardLockType.budget,
+        CardVariant.merchantLocked => CardLockType.merchant,
+        CardVariant.categoryLocked => CardLockType.category,
+      },
       nickname: _state.resolvedNickname,
       maxSpendLimit: _state.requiresMaxSpendLimit ? money : null,
       monthlyLimit: isBudget ? money : null,

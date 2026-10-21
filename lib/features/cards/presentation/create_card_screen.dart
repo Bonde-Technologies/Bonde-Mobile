@@ -1,4 +1,5 @@
 import 'package:bonde/core/di/di.dart';
+import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
@@ -7,12 +8,15 @@ import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
+import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../cards_list_cubit.dart';
 import '../create_card_cubit.dart';
 import '../data/cards_repository.dart';
+import 'widgets/card_capacity_sheet.dart';
 import 'widgets/create_card_details_step.dart';
 import 'widgets/create_card_review_step.dart';
 import 'widgets/create_card_rules_step.dart';
@@ -37,6 +41,7 @@ class CreateCardScreen extends StatefulWidget {
 
 class _CreateCardScreenState extends State<CreateCardScreen> {
   late final CreateCardCubit _cubit;
+  bool _noticeOpen = false;
 
   @override
   void initState() {
@@ -44,6 +49,35 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
     _cubit =
         widget.cubit ??
         CreateCardCubit(getIt<CardsRepository>(), getIt<LoggingService>());
+    _cubit.checkAccess();
+  }
+
+  @override
+  void dispose() {
+    if (widget.cubit == null) _cubit.close();
+    super.dispose();
+  }
+
+  Future<void> _showLimit() async {
+    if (_noticeOpen || _cubit.state.access == null) return;
+    _noticeOpen = true;
+    final result = await showCardCapacitySheet(context, _cubit.state.access!);
+    _noticeOpen = false;
+    if (!mounted) return;
+    switch (result) {
+      case CardCapacityAction.cards:
+        context.go(AppRoutes.cards);
+        if (getIt.isRegistered<CardsListCubit>()) {
+          await getIt<CardsListCubit>().showAll();
+        }
+      case CardCapacityAction.history:
+        await context.push(AppRoutes.cardHistoryOverview);
+      case CardCapacityAction.premium:
+        await context.push(AppRoutes.cardPlan);
+        if (mounted) await _cubit.checkAccess();
+      case null:
+        break;
+    }
   }
 
   void _handleBack(CreateCardStep step) {
@@ -66,12 +100,14 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
     }
   }
 
-  void _handleCta(CreateCardStep step) {
+  Future<void> _handleCta(CreateCardStep step) async {
+    if (step != CreateCardStep.review && !await _cubit.checkAccess()) return;
+    if (!mounted) return;
     switch (step) {
       case CreateCardStep.details || CreateCardStep.rules:
         _cubit.next();
       case CreateCardStep.review:
-        _submit();
+        await _submit();
     }
   }
 
@@ -80,6 +116,9 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
     value: _cubit,
     child: BlocConsumer<CreateCardCubit, CreateCardState>(
       listener: (context, state) {
+        if (!state.checkingAccess && state.creationBlocked) {
+          _showLimit();
+        }
         if (state.error case final String message?) {
           getIt<UiFeedbackService>().showSnackBar(
             message,
@@ -107,30 +146,45 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
               CreateCardStep.review => 'Create Card',
             },
             isLoading: state.isSubmitting,
-            onPressed: state.isSubmitting ? null : () => _handleCta(state.step),
+            onPressed: state.isSubmitting || state.checkingAccess
+                ? null
+                : () => _handleCta(state.step),
           ),
         ),
-        body: Column(
-          children: <Widget>[
-            _StepHeader(step: state.step),
-            Expanded(
-              child: switch (state.step) {
-                CreateCardStep.details => CreateCardDetailsStep(
-                  state: state,
-                  cubit: _cubit,
+        body: state.checkingAccess && state.access == null
+            ? Padding(
+                padding: EdgeInsets.all(context.dsW(20)),
+                child: Column(
+                  children: [
+                    SkeletonBox(height: context.dsH(24)),
+                    SizedBox(height: context.dsH(24)),
+                    const SkeletonListRow(),
+                    const SkeletonListRow(),
+                    const SkeletonListRow(),
+                  ],
                 ),
-                CreateCardStep.rules => CreateCardRulesStep(
-                  state: state,
-                  cubit: _cubit,
-                ),
-                CreateCardStep.review => CreateCardReviewStep(
-                  state: state,
-                  onEdit: _cubit.goTo,
-                ),
-              },
-            ),
-          ],
-        ),
+              )
+            : Column(
+                children: <Widget>[
+                  _StepHeader(step: state.step),
+                  Expanded(
+                    child: switch (state.step) {
+                      CreateCardStep.details => CreateCardDetailsStep(
+                        state: state,
+                        cubit: _cubit,
+                      ),
+                      CreateCardStep.rules => CreateCardRulesStep(
+                        state: state,
+                        cubit: _cubit,
+                      ),
+                      CreateCardStep.review => CreateCardReviewStep(
+                        state: state,
+                        onEdit: _cubit.goTo,
+                      ),
+                    },
+                  ),
+                ],
+              ),
       ),
     ),
   );
