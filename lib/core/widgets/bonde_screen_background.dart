@@ -8,14 +8,16 @@ import '../theme/app_palette.dart';
 /// used as the bottom layer of a screen — either via the `background` param of
 /// `BondeScaffold` or as the first child of a [Stack] on a standalone page.
 class BondeSolidBackground extends StatelessWidget {
-  const BondeSolidBackground({super.key, this.color = Brand.background});
+  const BondeSolidBackground({super.key, this.color});
 
   /// Base fill color; defaults to the app background token.
-  final Color color;
+  final Color? color;
 
   @override
-  Widget build(BuildContext context) =>
-      ColoredBox(color: color, child: const SizedBox.expand());
+  Widget build(BuildContext context) => ColoredBox(
+    color: color ?? Theme.of(context).scaffoldBackgroundColor,
+    child: const SizedBox.expand(),
+  );
 }
 
 /// Full-bleed screen background with the soft radial glow used by the auth

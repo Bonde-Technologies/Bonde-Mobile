@@ -16,6 +16,8 @@ import 'package:bonde/core/widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/services/biometric_approval.dart';
+import '../../../core/services/biometric_service.dart';
 import '../approval_detail_cubit.dart';
 import '../data/approval_item.dart';
 import '../data/approvals_repository.dart';
@@ -59,6 +61,27 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   }
 
   Future<void> _handleDecision({required bool approve}) async {
+    if (approve) {
+      try {
+        if (!await confirmBiometricApproval(() => getIt<BiometricService>())) {
+          if (mounted) {
+            getIt<UiFeedbackService>().showSnackBar(
+              'Biometric confirmation was not completed.',
+            );
+          }
+          return;
+        }
+      } catch (_) {
+        if (mounted) {
+          getIt<UiFeedbackService>().showSnackBar(
+            'Biometric confirmation is unavailable. Review your security settings.',
+          );
+        }
+        return;
+      }
+      if (!mounted) return;
+    }
+
     setState(() {
       if (approve) {
         _isApproving = true;

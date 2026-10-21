@@ -12,6 +12,7 @@ import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
+import '../../../core/widgets/bonde_passcode_key.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_scrollable_body.dart';
@@ -298,7 +299,7 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     children: digits.map(_buildKeypadButton).toList(),
   );
 
-  Widget _buildKeypadButton(String digit) => _KeypadKey(
+  Widget _buildKeypadButton(String digit) => BondePasscodeKey(
     onTap: () => _onKeyPress(digit),
     child: Text(
       digit,
@@ -310,7 +311,7 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     ),
   );
 
-  Widget _buildScanButton() => _KeypadKey(
+  Widget _buildScanButton() => BondePasscodeKey(
     key: const ValueKey('passcode-scan-button'),
     onTap: _onScanTap,
     child: Image.asset(
@@ -320,37 +321,12 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     ),
   );
 
-  Widget _buildDeleteButton() => _KeypadKey(
+  Widget _buildDeleteButton() => BondePasscodeKey(
     onTap: _onDelete,
     child: Icon(
       Icons.backspace_outlined,
       color: Colors.white,
       size: context.dsW(22),
-    ),
-  );
-}
-
-/// Circular key on the passcode keypad. Shared by the digit, scan and delete
-/// keys so the geometry and fill live in one place.
-class _KeypadKey extends StatelessWidget {
-  const _KeypadKey({super.key, required this.onTap, required this.child});
-
-  final VoidCallback? onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(context.dsR(38)),
-    child: Container(
-      width: context.dsW(76),
-      height: context.dsW(76),
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: Color(0xFF232122),
-        shape: BoxShape.circle,
-      ),
-      child: child,
     ),
   );
 }

@@ -17,6 +17,7 @@ class HomeTopBar extends StatelessWidget {
     required this.initials,
     this.avatarUrl,
     this.onNotificationsTap,
+    this.onProfileTap,
   });
 
   final String firstName;
@@ -25,6 +26,7 @@ class HomeTopBar extends StatelessWidget {
   final String initials;
   final String? avatarUrl;
   final VoidCallback? onNotificationsTap;
+  final VoidCallback? onProfileTap;
 
   static const double _avatarRadius = 20;
   static const double _bellSize = 42;
@@ -33,7 +35,15 @@ class HomeTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: <Widget>[
-      _Avatar(url: avatarUrl, initials: initials),
+      Semantics(
+        label: 'Open profile',
+        button: true,
+        child: InkWell(
+          onTap: onProfileTap,
+          customBorder: const CircleBorder(),
+          child: _Avatar(url: avatarUrl, initials: initials),
+        ),
+      ),
       SizedBox(width: context.dsW(12)),
       Expanded(
         child: Column(
@@ -45,7 +55,7 @@ class HomeTopBar extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Brand.onSurfaceVariant,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: context.dsSp(12),
                 fontWeight: FontWeight.w400,
               ),
@@ -56,7 +66,7 @@ class HomeTopBar extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Brand.onSurface,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: context.dsSp(16),
                 fontWeight: FontWeight.bold,
               ),
@@ -66,7 +76,7 @@ class HomeTopBar extends StatelessWidget {
       ),
       SizedBox(width: context.dsW(12)),
       Material(
-        color: Brand.surfaceContainer,
+        color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(context.dsR(_bellRadius)),
         child: InkWell(
           onTap: onNotificationsTap,
@@ -76,7 +86,7 @@ class HomeTopBar extends StatelessWidget {
             height: context.dsR(_bellSize),
             child: Icon(
               Icons.notifications_none_rounded,
-              color: Brand.onSurface,
+              color: Theme.of(context).colorScheme.onSurface,
               size: context.dsW(20),
             ),
           ),

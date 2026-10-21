@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../services/profile_preferences.dart';
 import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
 import 'grain_painter.dart';
@@ -45,6 +46,30 @@ class BondeBalanceCard extends StatefulWidget {
 
 class _BondeBalanceCardState extends State<BondeBalanceCard> {
   late bool _isBlurred = widget.initiallyBlurred;
+
+  @override
+  void initState() {
+    super.initState();
+    _isBlurred =
+        widget.initiallyBlurred ||
+        ProfilePreferences.instance.value['hideBalances'] == true;
+    ProfilePreferences.instance.addListener(_preferencesChanged);
+  }
+
+  bool? _lastPreference;
+  void _preferencesChanged() {
+    final hidden = ProfilePreferences.instance.value['hideBalances'] == true;
+    if (hidden != _lastPreference && mounted) {
+      _lastPreference = hidden;
+      setState(() => _isBlurred = hidden);
+    }
+  }
+
+  @override
+  void dispose() {
+    ProfilePreferences.instance.removeListener(_preferencesChanged);
+    super.dispose();
+  }
 
   void _toggleBlur() {
     setState(() => _isBlurred = !_isBlurred);

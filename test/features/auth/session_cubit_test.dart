@@ -425,6 +425,25 @@ void main() {
   });
 
   group('passcode commands', () {
+    test(
+      'inactivity locks an authenticated session without discarding tokens or profile',
+      () async {
+        await storeLiveSession();
+        when(() => passcodes.hasPasscode()).thenAnswer((_) async => true);
+        final live = build();
+        await Future<void>.delayed(settle);
+        live.unlockPasscode();
+        final before = live.state as SessionAuthenticated;
+        live.lockPasscodeForInactivity();
+        final locked = live.state as SessionAuthenticated;
+        expect(locked.passcodeUnlocked, isFalse);
+        expect(locked.isRestoredSession, isTrue);
+        expect(locked.session.accessToken, before.session.accessToken);
+        expect(locked.user, before.user);
+        await live.close();
+      },
+    );
+
     test('unlockPasscode only touches a live authenticated session', () async {
       // A signed-out cubit has nothing to unlock, so this is a no-op rather
       // than a way to conjure an authenticated state.

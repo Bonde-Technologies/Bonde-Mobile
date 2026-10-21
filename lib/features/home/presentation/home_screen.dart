@@ -187,6 +187,10 @@ class _HomeContentState extends State<_HomeContent> {
             initials: profile?.initials ?? '?',
             avatarUrl: profile?.avatarUrl,
             onNotificationsTap: _openNotifications,
+            onProfileTap: () async {
+              await context.push(AppRoutes.profile);
+              if (context.mounted) await context.read<HomeCubit>().refresh();
+            },
           ),
           SizedBox(height: context.dsH(24)),
           BondeBalanceCard(

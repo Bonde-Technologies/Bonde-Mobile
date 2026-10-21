@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/utils/date_helpers.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
@@ -160,7 +160,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 }
 
 String transactionDate(TransactionRecord transaction) =>
-    DateFormat('d MMM yyyy, h:mm a').format(transaction.createdAt.toLocal());
+    DateHelpers.full(transaction.createdAt);
 
 Color transactionColor(TransactionRecord transaction) =>
     switch (transaction.statusLabel) {

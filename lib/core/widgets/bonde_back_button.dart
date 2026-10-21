@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
 
 /// Shared rounded back control, matching the card details header.
@@ -16,8 +15,8 @@ class BondeBackButton extends StatelessWidget {
     child: IconButton(
       tooltip: 'Back',
       style: IconButton.styleFrom(
-        backgroundColor: Brand.surfaceContainer,
-        foregroundColor: Brand.onSurface,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.dsR(12)),
         ),

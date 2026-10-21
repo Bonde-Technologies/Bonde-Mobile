@@ -22,7 +22,6 @@ import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
 import '../../features/cards/presentation/card_activity_screen.dart';
 import '../../features/cards/presentation/card_details_screen.dart';
-import '../../features/cards/presentation/card_plan_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
 import '../../features/cards/presentation/create_card_screen.dart';
 import '../../features/cards/presentation/edit_card_rules_screen.dart';
@@ -38,6 +37,12 @@ import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
+import '../../features/profile/presentation/billing_screens.dart';
+import '../../features/profile/presentation/email_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/profile/presentation/security_screens.dart';
+import '../../features/profile/presentation/settings_screens.dart';
+import '../../features/profile/presentation/support_screens.dart';
 import '../../features/transactions/presentation/transaction_detail_screen.dart';
 import '../../features/transactions/presentation/transaction_receipt_screen.dart';
 import '../../features/transactions/presentation/transactions_screen.dart';
@@ -48,8 +53,6 @@ import '../di/di.dart';
 import '../models/session_state.dart';
 import '../services/ui_feedback_service.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
-import '../widgets/bonde_button.dart';
-import '../widgets/bonde_scaffold.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
 import 'onboarding_gate.dart';
@@ -387,7 +390,7 @@ final List<RouteBase> _routes = [
     path: AppRoutes.cardHistoryOverview,
     builder: (_, _) => const CardsScreen(historyMode: true),
   ),
-  GoRoute(path: AppRoutes.cardPlan, builder: (_, _) => const CardPlanScreen()),
+  GoRoute(path: AppRoutes.cardPlan, builder: (_, _) => const PlanScreen()),
   GoRoute(
     path: AppRoutes.approvals,
     builder: (_, _) => const ApprovalCenterScreen(),
@@ -401,50 +404,92 @@ final List<RouteBase> _routes = [
     path: AppRoutes.kycVerification,
     builder: (_, _) => const KycVerificationScreen(),
   ),
-  GoRoute(path: AppRoutes.settings, builder: (_, _) => const _SettingsScreen()),
+  GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
+  GoRoute(
+    path: '${AppRoutes.profile}/edit',
+    builder: (_, _) => const ProfileScreen(edit: true),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/security',
+    builder: (_, _) => const SecurityScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/password',
+    builder: (_, _) => const PasswordScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/passcode',
+    builder: (_, _) => const ChangePasscodeScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/sessions',
+    builder: (_, _) => const SessionsScreen(),
+  ),
+  for (final section in ['notifications', 'appearance', 'language'])
+    GoRoute(
+      path: '${AppRoutes.profile}/$section',
+      builder: (_, _) => section == 'language'
+          ? const LanguageRegionScreen()
+          : PreferencesScreen(section: section),
+    ),
+  GoRoute(
+    path: '${AppRoutes.profile}/email',
+    builder: (_, _) => const EmailScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/support',
+    builder: (_, _) => const SupportScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/support/:ticketId',
+    builder: (_, state) =>
+        SupportTicketScreen(id: state.pathParameters['ticketId']!),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/about',
+    builder: (_, _) => const AboutScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/plan',
+    builder: (_, _) => const PlanScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/upgrade',
+    builder: (_, _) => const UpgradeScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/billing',
+    builder: (_, _) => const BillingScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/credits',
+    builder: (_, _) => const CreditsScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/buy-credits',
+    builder: (_, _) => const CreditPacksScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/payment-methods',
+    builder: (_, _) => const BillingPaymentMethodsScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/billing-history',
+    builder: (_, _) => const BillingHistoryScreen(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.profile}/purchase/:productId',
+    builder: (_, state) => PurchaseScreen(
+      productId: state.pathParameters['productId']!,
+      consent: state.uri.queryParameters['consent'] == 'true',
+    ),
+  ),
+  GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
 ];
 
 // ---------------------------------------------------------------------------
 // Placeholder screens — will be replaced with real feature screens later.
 // ---------------------------------------------------------------------------
-
-class _SettingsScreen extends StatefulWidget {
-  const _SettingsScreen();
-
-  @override
-  State<_SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends State<_SettingsScreen> {
-  bool _signingOut = false;
-
-  Future<void> _signOut() async {
-    setState(() => _signingOut = true);
-    // No navigation call here: clearing the session flips the auth gate, which
-    // redirects to /login on its own.
-    await context.read<SessionCubit>().logout();
-    if (mounted) setState(() => _signingOut = false);
-  }
-
-  @override
-  Widget build(BuildContext context) => BondeScaffold(
-    title: 'Settings',
-    centerTitle: true,
-    body: Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: BondeButton.outlined(
-          // The only reachable logout affordance until the settings feature
-          // lands. Without it `SessionCubit.logout()` had no dispatcher, so a
-          // signed-in user could never end their own session.
-          onPressed: _signingOut ? null : _signOut,
-          isLoading: _signingOut,
-          label: 'Sign out',
-        ),
-      ),
-    ),
-  );
-}
 
 class _ErrorScreen extends StatelessWidget {
   const _ErrorScreen({required this.route});

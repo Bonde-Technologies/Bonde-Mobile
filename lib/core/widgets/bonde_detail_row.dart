@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../di/di.dart';
 import '../services/ui_feedback_service.dart';
-import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
 
 /// Shared clipboard feedback for detail rows and standalone copy actions.
@@ -62,7 +61,8 @@ class BondeDetailRow extends StatelessWidget {
             style: TextStyle(
               color: emphasized
                   ? Theme.of(context).colorScheme.onSurface
-                  : labelColor ?? Brand.onSurfaceVariant,
+                  : labelColor ??
+                        Theme.of(context).colorScheme.onSurfaceVariant,
               height: lineHeight,
               fontWeight: emphasized ? FontWeight.bold : FontWeight.normal,
               fontSize: fontSize == null ? null : context.dsSp(fontSize!),

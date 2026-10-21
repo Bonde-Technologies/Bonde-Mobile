@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'app_palette.dart';
 
-/// Central ThemeData factory. Bonde is **dark-only** this release.
+/// Central ThemeData factory for the account’s selected appearance.
 abstract final class BondeTheme {
   static const ColorScheme _darkScheme = ColorScheme.dark(
     primary: Brand.primary,
@@ -31,6 +31,43 @@ abstract final class BondeTheme {
     inverseSurface: Brand.onSurface,
     inversePrimary: Color(0xFFFFB38F),
   );
+
+  static ThemeData light() {
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Brand.primary,
+        brightness: Brightness.light,
+      ),
+      fontFamily: 'Geist',
+    );
+    return base.copyWith(
+      scaffoldBackgroundColor: const Color(0xFFF8F8FA),
+      extensions: [
+        dark().extension<AppColors>()!.copyWith(
+          surfaceRaised: base.colorScheme.surfaceContainer,
+          surfacePopup: base.colorScheme.surfaceContainerHigh,
+          border: base.colorScheme.outline,
+        ),
+      ],
+      filledButtonTheme: dark().filledButtonTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: const Color(0xFFF8F8FA),
+        foregroundColor: base.colorScheme.onSurface,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: dark().outlinedButtonTheme.style?.copyWith(
+          foregroundColor: WidgetStatePropertyAll(base.colorScheme.primary),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: base.colorScheme.outline),
+          ),
+        ),
+      ),
+    );
+  }
 
   static ThemeData dark() {
     const scheme = _darkScheme;

@@ -372,6 +372,15 @@ class SessionCubit extends Cubit<SessionState> {
   /// Also called after a successful passcode *setup*: the user has just typed
   /// the passcode they are being asked for, so asking them for it again on the
   /// next redirect would be absurd.
+  void lockPasscodeForInactivity() {
+    final current = state;
+    if (current is SessionAuthenticated &&
+        current.passcodeSet == true &&
+        current.passcodeUnlocked) {
+      emit(current.copyWith(passcodeUnlocked: false, isRestoredSession: true));
+    }
+  }
+
   void unlockPasscode() {
     final current = state;
     if (current is SessionAuthenticated) {

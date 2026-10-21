@@ -78,7 +78,7 @@ class _ActionItem extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Material(
-            color: Brand.surfaceContainer,
+            color: Theme.of(context).colorScheme.surfaceContainer,
             borderRadius: borderRadius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -111,7 +111,7 @@ class _ActionItem extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Brand.onSurfaceVariant,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: context.dsSp(12),
               fontWeight: FontWeight.w400,
             ),

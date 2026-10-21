@@ -145,7 +145,7 @@ class BondeTransactionTile extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: Brand.onSurface,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontSize: context.dsSp(titleFontSize),
                             fontWeight: FontWeight.bold,
                           ),
@@ -157,7 +157,9 @@ class BondeTransactionTile extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: Brand.onSurfaceVariant,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
                               fontSize: context.dsSp(subtitleFontSize),
                               fontWeight: FontWeight.w400,
                             ),
@@ -226,13 +228,17 @@ class _Leading extends StatelessWidget {
               fit: assetSize == null ? BoxFit.cover : BoxFit.contain,
             ),
           )
-        : Icon(icon, color: Brand.onSurface, size: size * 0.5);
+        : Icon(
+            icon,
+            color: Theme.of(context).colorScheme.onSurface,
+            size: size * 0.5,
+          );
 
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: Brand.surfaceContainerHigh,
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(radius),
       ),
       clipBehavior: Clip.antiAlias,
@@ -301,7 +307,7 @@ class _Trailing extends StatelessWidget {
         SizedBox(width: context.dsW(6)),
         Icon(
           Icons.chevron_right_rounded,
-          color: Brand.onSurfaceVariant,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
           size: context.dsW(18),
         ),
       ],

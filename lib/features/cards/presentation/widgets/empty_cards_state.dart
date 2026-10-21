@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../card_assets.dart';
@@ -31,11 +30,7 @@ class EmptyCardsState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const CardPngIcon(
-              CardAssets.emptyCard,
-              size: 96,
-              untinted: true,
-            ),
+            const CardPngIcon(CardAssets.emptyCard, size: 96, untinted: true),
             SizedBox(height: context.dsH(20)),
             Text(
               title,
@@ -46,7 +41,7 @@ class EmptyCardsState extends StatelessWidget {
             Text(
               subtitle,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: Brand.onSurfaceVariant,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),

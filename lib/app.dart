@@ -17,6 +17,7 @@ import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'features/auth/presentation/session_cubit.dart';
+import 'features/profile/presentation/profile_session_preferences.dart';
 
 /// Bonde application root.
 ///
@@ -84,7 +85,8 @@ class _BondeAppState extends State<BondeApp> {
         final sync = getIt<PushSessionSync>();
         switch (state) {
           case SessionAuthenticated():
-            unawaited(sync.start());
+            // ProfileSessionPreferences starts push after account-specific preferences load.
+            break;
           case SessionLoggedOut():
           case SessionExpired():
             unawaited(sync.stop());
@@ -97,7 +99,7 @@ class _BondeAppState extends State<BondeApp> {
           title: 'Bonde',
           scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
           debugShowCheckedModeBanner: false,
-          theme: BondeTheme.dark(),
+          theme: BondeTheme.light(),
           darkTheme: BondeTheme.dark(),
           themeMode: themeMode,
           routerConfig: _router,
@@ -106,7 +108,9 @@ class _BondeAppState extends State<BondeApp> {
             // layouts can't break from extreme fonts.
             minScaleFactor: 1.0,
             maxScaleFactor: 1.3,
-            child: Stack(children: [?child, const PushMessageListener()]),
+            child: ProfileSessionPreferences(
+              child: Stack(children: [?child, const PushMessageListener()]),
+            ),
           ),
         ),
       ),

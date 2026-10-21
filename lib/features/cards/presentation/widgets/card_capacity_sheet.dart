@@ -33,6 +33,7 @@ class CardCapacitySheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final retained = access.retained;
+    final premium = access.plan == 'PREMIUM';
     final count = access.totalActive;
     return SafeArea(
       top: false,
@@ -72,6 +73,8 @@ class CardCapacitySheet extends StatelessWidget {
                   Text(
                     retained
                         ? 'New card creation is paused'
+                        : premium
+                        ? 'Your Premium limit of 15 active cards is reached'
                         : 'You can’t create another ${access.canCreateStandard
                               ? 'rule-based card'
                               : access.canCreateRuleBased
@@ -101,20 +104,28 @@ class CardCapacitySheet extends StatelessWidget {
               context,
               child: Column(
                 children: [
-                  BondeDetailRow(
-                    label: 'Standard Card',
-                    value: retained
-                        ? '${access.standardActive} active'
-                        : '${access.standardActive} of ${access.standardLimit}',
-                    fontSize: 14,
-                  ),
-                  BondeDetailRow(
-                    label: 'Rule-based cards',
-                    value: retained
-                        ? '${access.ruleBasedActive} active'
-                        : '${access.ruleBasedActive} of ${access.ruleBasedLimit}',
-                    fontSize: 14,
-                  ),
+                  if (premium)
+                    BondeDetailRow(
+                      label: 'Active cards',
+                      value: '${access.totalActive} of 15',
+                      fontSize: 14,
+                    ),
+                  if (!premium)
+                    BondeDetailRow(
+                      label: 'Standard Card',
+                      value: retained
+                          ? '${access.standardActive} active'
+                          : '${access.standardActive} of ${access.standardLimit}',
+                      fontSize: 14,
+                    ),
+                  if (!premium)
+                    BondeDetailRow(
+                      label: 'Rule-based cards',
+                      value: retained
+                          ? '${access.ruleBasedActive} active'
+                          : '${access.ruleBasedActive} of ${access.ruleBasedLimit}',
+                      fontSize: 14,
+                    ),
                   const Divider(color: Color(0xFF2C2C2E)),
                   SizedBox(height: context.dsH(8)),
                   Text(
@@ -153,12 +164,16 @@ class CardCapacitySheet extends StatelessWidget {
             ),
             SizedBox(height: context.dsH(32)),
             BondeButton.primary(
-              label: access.subscriptionExpired
+              label: premium
+                  ? 'Manage cards'
+                  : access.subscriptionExpired
                   ? 'Renew subscription'
                   : 'Upgrade to Premium',
               borderRadius: 28,
-              onPressed: () =>
-                  Navigator.pop(context, CardCapacityAction.premium),
+              onPressed: () => Navigator.pop(
+                context,
+                premium ? CardCapacityAction.cards : CardCapacityAction.premium,
+              ),
             ),
           ],
         ),
