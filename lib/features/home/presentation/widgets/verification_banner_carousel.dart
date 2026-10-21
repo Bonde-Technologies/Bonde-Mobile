@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_palette.dart';
@@ -14,7 +16,8 @@ class VerificationBannerCarousel extends StatefulWidget {
       _VerificationBannerCarouselState();
 }
 
-class _VerificationBannerCarouselState extends State<VerificationBannerCarousel> {
+class _VerificationBannerCarouselState
+    extends State<VerificationBannerCarousel> {
   late final PageController _pageController;
   int _currentPage = 0;
 
@@ -38,7 +41,20 @@ class _VerificationBannerCarouselState extends State<VerificationBannerCarousel>
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         SizedBox(
-          height: context.dsH(80),
+          // Allow three lines of reminder copy plus a full-sized action.
+          // Short viewports compact the padding, never the text container.
+          height:
+              math.max(
+                math.max(
+                  kMinInteractiveDimension,
+                  context.fitTextHeight(18, verticalPadding: 16),
+                ),
+                (MediaQuery.textScalerOf(context).scale(context.dsSp(12)) * 1.3)
+                            .ceilToDouble() *
+                        3 +
+                    context.dsH(2),
+              ) +
+              context.dsH(24),
           child: PageView(
             controller: _pageController,
             onPageChanged: (int page) => setState(() => _currentPage = page),
@@ -51,7 +67,9 @@ class _VerificationBannerCarouselState extends State<VerificationBannerCarousel>
             label: 'Reminder ${_currentPage + 1} of ${widget.banners.length}',
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List<Widget>.generate(widget.banners.length, (int index) {
+              children: List<Widget>.generate(widget.banners.length, (
+                int index,
+              ) {
                 final bool selected = index == _currentPage;
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 180),

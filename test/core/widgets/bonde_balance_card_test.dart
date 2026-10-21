@@ -103,7 +103,7 @@ void main() {
         colors: <Color>[Brand.primary, Brand.primaryDarker],
       ),
     );
-    expect(decoration.borderRadius, BorderRadius.circular(28.0));
+    expect(decoration.borderRadius, BorderRadius.circular(28 * 0.9));
 
     final grain = tester
         .widgetList<CustomPaint>(find.byType(CustomPaint))

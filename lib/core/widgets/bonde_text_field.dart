@@ -172,6 +172,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
         SizedBox(height: context.dsH(8)),
       ],
       TextField(
+        style: TextStyle(fontSize: context.dsSp(16)),
         controller: widget.controller,
         enabled: widget.enabled,
         keyboardType: widget.keyboardType,
@@ -186,6 +187,22 @@ class _BondeTextFieldState extends State<BondeTextField> {
         autofillHints: widget.autofillHints,
         inputFormatters: widget.inputFormatters,
         decoration: InputDecoration(
+          isDense: true,
+          hintStyle: TextStyle(
+            color: Brand.fieldHint,
+            fontSize: context.dsSp(16),
+          ),
+          constraints: const BoxConstraints(
+            minHeight: kMinInteractiveDimension,
+          ),
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: context.dsW(16),
+            vertical: context.dsH(12),
+          ),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: kMinInteractiveDimension,
+            minHeight: kMinInteractiveDimension,
+          ),
           hintText: widget.hint,
           errorText: widget.errorText,
           prefixIcon: widget.prefixIconAsset != null
@@ -209,7 +226,10 @@ class _BondeTextFieldState extends State<BondeTextField> {
           suffixIcon: widget.isPassword
               ? IconButton(
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
+                  constraints: const BoxConstraints(
+                    minWidth: kMinInteractiveDimension,
+                    minHeight: kMinInteractiveDimension,
+                  ),
                   onPressed: () => setState(() => _obscured = !_obscured),
                   icon: Icon(
                     _obscured

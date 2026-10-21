@@ -74,7 +74,8 @@ void main() {
           w is Container &&
           (w.decoration as BoxDecoration?)?.shape == BoxShape.circle &&
           (w.decoration as BoxDecoration?)?.color == Brand.primary &&
-          w.constraints == const BoxConstraints.tightFor(width: 4, height: 4),
+          w.constraints ==
+              const BoxConstraints.tightFor(width: 3.6, height: 3.6),
     );
     expect(dots, findsNWidgets(2));
   });

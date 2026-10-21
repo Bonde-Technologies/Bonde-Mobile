@@ -1,10 +1,23 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../utils/responsive.dart';
 import 'app_palette.dart';
 
 /// Central ThemeData factory for the account’s selected appearance.
 abstract final class BondeTheme {
+  static TextTheme _compactTextTheme(ThemeData base) {
+    // ThemeData carries colors separately from the locale's font geometry.
+    final theme = base.typography.englishLike.merge(base.textTheme);
+    return theme
+        .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
+        .copyWith(
+          bodySmall: theme.bodySmall?.copyWith(fontFamily: 'Geist'),
+          labelMedium: theme.labelMedium?.copyWith(fontFamily: 'Geist'),
+          labelSmall: theme.labelSmall?.copyWith(fontFamily: 'Geist'),
+        );
+  }
+
   static const ColorScheme _darkScheme = ColorScheme.dark(
     primary: Brand.primary,
     onPrimary: Brand.onPrimary,
@@ -43,6 +56,7 @@ abstract final class BondeTheme {
       fontFamily: 'Geist',
     );
     return base.copyWith(
+      textTheme: _compactTextTheme(base),
       scaffoldBackgroundColor: const Color(0xFFF8F8FA),
       extensions: [
         dark().extension<AppColors>()!.copyWith(
@@ -53,6 +67,7 @@ abstract final class BondeTheme {
       ],
       filledButtonTheme: dark().filledButtonTheme,
       appBarTheme: AppBarTheme(
+        titleTextStyle: _compactTextTheme(base).titleLarge,
         backgroundColor: const Color(0xFFF8F8FA),
         foregroundColor: base.colorScheme.onSurface,
         elevation: 0,
@@ -99,12 +114,11 @@ abstract final class BondeTheme {
 
     return base.copyWith(
       extensions: <ThemeExtension<dynamic>>[colors],
-      textTheme: base.textTheme.apply(
-        fontFamily: 'Geist',
-        bodyColor: Brand.onSurface,
-        displayColor: Brand.onSurface,
-      ),
-      appBarTheme: const AppBarTheme(
+      textTheme: _compactTextTheme(
+        base,
+      ).apply(bodyColor: Brand.onSurface, displayColor: Brand.onSurface),
+      appBarTheme: AppBarTheme(
+        titleTextStyle: _compactTextTheme(base).titleLarge,
         backgroundColor: Brand.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -148,16 +162,20 @@ abstract final class BondeTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Brand.fieldFill,
-        hintStyle: const TextStyle(color: Brand.fieldHint, fontSize: 16),
+        isDense: true,
+        hintStyle: TextStyle(
+          color: Brand.fieldHint,
+          fontSize: BondeMetrics.compactFontSize(16),
+        ),
         prefixIconColor: Brand.fieldIcon,
         suffixIconColor: Brand.fieldIcon,
         prefixIconConstraints: const BoxConstraints(
           minWidth: 48,
-          minHeight: 44,
+          minHeight: kMinInteractiveDimension,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
-          vertical: 16,
+          vertical: 12,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(28),

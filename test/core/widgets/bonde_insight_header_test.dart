@@ -26,10 +26,10 @@ void main() {
     );
 
     expect(title.style?.color, Brand.primary);
-    expect(title.style?.fontSize, 18);
+    expect(title.style?.fontSize, closeTo(16.2, 0.01));
     expect(title.style?.fontWeight, FontWeight.bold);
     expect(body.style?.color, Brand.insightBodyText);
-    expect(body.style?.fontSize, 14);
+    expect(body.style?.fontSize, closeTo(12.6, 0.01));
     expect(body.style?.height, 1.35);
 
     final column = tester.widget<Column>(find.byType(Column));

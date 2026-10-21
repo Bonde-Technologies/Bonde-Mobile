@@ -72,6 +72,7 @@ class PhoneVerificationBanner extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: dsSp(12),
+                    height: 1.3,
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 1,
@@ -80,9 +81,12 @@ class PhoneVerificationBanner extends StatelessWidget {
                 SizedBox(height: dsH(2)),
                 Text(
                   'Unlock full features',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: dsSp(12),
+                    height: 1.3,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
@@ -95,7 +99,6 @@ class PhoneVerificationBanner extends StatelessWidget {
             width: dsR(76),
             child: BondeButton.primary(
               label: 'Verify',
-              labelFontSize: 18,
               expanded: true,
               onPressed: onVerifyPressed,
             ),

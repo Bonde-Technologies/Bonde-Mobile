@@ -407,11 +407,15 @@ void main() {
           .first,
     );
 
-    // `HomeTopBar` sizes its notification tile at 42 with a 12 radius; a
+    // The notification and action tiles share the compact 42dp baseline; a
     // mismatch is what made the quick actions read as a different control.
-    expect(tile.size.width, closeTo(42, 0.5));
-    expect(tile.size.height, closeTo(42, 0.5));
-    expect(tile.width, tile.height, reason: 'tile should stay square');
+    expect(tile.size.width, closeTo(37.8, 0.5));
+    expect(tile.size.height, closeTo(37.8, 0.5));
+    expect(
+      tile.width,
+      closeTo(tile.height, 0.01),
+      reason: 'tile should stay square',
+    );
   });
 
   testWidgets('a quick action navigates to its placeholder route', (

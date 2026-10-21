@@ -43,6 +43,7 @@ class KycBanner extends StatelessWidget {
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: context.dsSp(12),
+                  height: 1.3,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -54,6 +55,7 @@ class KycBanner extends StatelessWidget {
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: context.dsSp(12),
+                  height: 1.3,
                   fontWeight: FontWeight.w400,
                 ),
               ),

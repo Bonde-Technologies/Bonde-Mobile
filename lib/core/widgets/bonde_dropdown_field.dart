@@ -69,7 +69,9 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
             onTap: muted ? null : () => _openSheet(context),
             borderRadius: BorderRadius.circular(context.dsR(12)),
             child: Container(
-              constraints: BoxConstraints(minHeight: context.dsH(50)),
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
               padding: EdgeInsets.symmetric(
                 horizontal: context.dsW(12),
                 vertical: context.dsH(4),

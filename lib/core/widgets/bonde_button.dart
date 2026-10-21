@@ -84,7 +84,7 @@ class BondeButton extends StatelessWidget {
   static const double _labelSize = 16;
 
   /// Vertical breathing room around the label, in design dp.
-  static const double _verticalPadding = 12;
+  static const double _verticalPadding = 8;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +92,7 @@ class BondeButton extends StatelessWidget {
 
     final double height = context.fitTextHeight(
       labelFontSize,
-      verticalPadding: _verticalPadding,
+      verticalPadding: _verticalPadding * 2,
     );
 
     // The spinner is square, so it must scale with width, not height.
@@ -139,7 +139,10 @@ class BondeButton extends StatelessWidget {
     // Only the *minimum* grows with the font: a label that fits keeps the
     // compact height it has at the default scale, so this changes nothing for
     // the common case.
-    final Size minimumSize = Size(0, math.max(context.dsH(52), height));
+    final Size minimumSize = Size(
+      0,
+      math.max(kMinInteractiveDimension, height),
+    );
     final EdgeInsets padding = EdgeInsets.symmetric(
       horizontal: context.dsW(expanded ? 20 : 12),
       vertical: context.dsH(_verticalPadding),

@@ -57,12 +57,24 @@ class BondeBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
-    // Fixed ~30px empty row at the bottom of the bar; grows to cover the
-    // system home-indicator / gesture-bar inset where one is present.
-    final double bottomSpacer = math.max(context.dsH(30), bottomInset);
+    final double bottomSpacer = math.max(context.dsH(12), bottomInset);
+    // Keep the icon/label row readable at large text sizes and preserve a
+    // full tap target even on short phones. System insets are never scaled.
+    final double contentHeight = math.max(
+      kMinInteractiveDimension,
+      context.dsR(24) +
+          context.dsH(12) +
+          MediaQuery.textScalerOf(context).scale(context.dsSp(12)) * 1.3,
+    );
+    final double overhang = context.dsR(12);
+    final double barHeight = contentHeight + bottomSpacer;
+    final double actionSize = math.max(
+      kMinInteractiveDimension,
+      context.dsR(64),
+    );
 
     return Container(
-      height: context.dsH(110),
+      height: barHeight + overhang,
       color: Colors.transparent,
       child: Stack(
         clipBehavior: Clip.none,
@@ -73,7 +85,7 @@ class BondeBottomNavBar extends StatelessWidget {
             left: 0,
             right: 0,
             child: Container(
-              height: context.dsH(85),
+              height: barHeight,
               decoration: BoxDecoration(color: backgroundColor),
               child: Column(
                 children: <Widget>[
@@ -105,13 +117,13 @@ class BondeBottomNavBar extends StatelessWidget {
             ),
           ),
           Positioned(
-            top: context.dsH(20),
+            bottom: bottomSpacer + (contentHeight - actionSize) / 2,
             child: GestureDetector(
               key: const Key('bonde-nav-action'),
               onTap: onActionTap,
               child: Container(
-                width: context.dsR(70),
-                height: context.dsR(70),
+                width: actionSize,
+                height: actionSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: activeBackgroundColor,

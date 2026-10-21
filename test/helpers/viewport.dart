@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Viewports smaller or larger than the design size.
 ///
 /// [BondeMetrics] derives every `ds*` scale factor from a device size that is
-/// *clamped* (see `_cappedSize`): width to 320..520, height to 568..932. Below
+/// *clamped* (see `_cappedSize`): width to 320..390, height to 568..844. Below
 /// those floors the scale stops shrinking while the real viewport keeps
 /// shrinking, so a screen that is comfortable at the design size can still
 /// overflow on a short device. These are the sizes that expose that.

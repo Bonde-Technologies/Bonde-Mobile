@@ -4,13 +4,11 @@ import 'package:flutter/widgets.dart';
 
 /// Design-baseline, capped scaling for Bonde.
 ///
-/// All layout is authored against [designSize] (390×844). These helpers map
-/// those values to the running device while keeping the scale factor bounded:
-/// below [minRealWidth]/[minRealHeight] (the smallest supported phone) or above
-/// [maxRealWidth]/[maxRealHeight] (tablets, large foldables) the factor
-/// freezes. Components therefore render true to the design on the design
-/// phone, adapt down to a 320dp-wide device, and never balloon into tablet
-/// sizes.
+/// Layout is authored against [designSize] (390×844), then rendered at
+/// [compactScale] to keep the original proportions with less visual bulk.
+/// Smaller phones still adapt down; larger phones and tablets gain room
+/// instead of enlarging every component. Typography keeps a readable floor
+/// and leaves the platform's accessibility text scaling untouched.
 ///
 /// Shared widgets must size themselves through these helpers (via the
 /// [BondeResponsive] extension) instead of raw literals. Safe areas and
@@ -24,11 +22,14 @@ abstract final class BondeMetrics {
   /// Narrowest fully-supported device (iPhone SE class).
   static const double minRealWidth = 320;
 
-  /// Beyond this width the scale factor stops growing.
-  static const double maxRealWidth = 520;
+  /// Compact density shared by typography, spacing, icons and surfaces.
+  static const double compactScale = 0.9;
+
+  /// Beyond the design viewport, components stop growing.
+  static const double maxRealWidth = 390;
 
   static const double minRealHeight = 568;
-  static const double maxRealHeight = 932;
+  static const double maxRealHeight = 844;
 
   /// Page content is capped to this width on wide screens.
   static const double maxContentWidth = 600;
@@ -46,10 +47,10 @@ abstract final class BondeMetrics {
   );
 
   static double _scaleWidth(BuildContext context) =>
-      _cappedSize(context).width / designSize.width;
+      _cappedSize(context).width / designSize.width * compactScale;
 
   static double _scaleHeight(BuildContext context) =>
-      _cappedSize(context).height / designSize.height;
+      _cappedSize(context).height / designSize.height * compactScale;
 
   /// Radius scale keeps round shapes round (uses the smaller axis).
   static double _scaleRadius(BuildContext context) =>
@@ -66,9 +67,15 @@ abstract final class BondeMetrics {
   static double r(BuildContext context, double dp) =>
       dp * _scaleRadius(context);
 
-  /// Scales a font size authored in design dp.
-  static double sp(BuildContext context, double dp) =>
-      dp * _scaleWidth(context);
+  /// Compacts larger type while preserving existing small captions.
+  static double compactFontSize(double dp) =>
+      math.min(dp, math.max(12, dp * compactScale));
+
+  /// Scales type independently of layout so small labels remain readable.
+  static double sp(BuildContext context, double dp) => math.max(
+    math.min(dp, 12),
+    compactFontSize(dp) * (_cappedSize(context).width / designSize.width),
+  );
 
   /// The platform font scale as a plain multiplier (1.0 at the system default).
   ///
