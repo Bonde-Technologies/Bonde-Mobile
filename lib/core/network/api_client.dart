@@ -28,6 +28,7 @@ class ApiClient {
       queryParameters: queryParameters,
       cancelToken: cancelToken,
     ),
+    showProcessing: false,
   );
 
   Future<Response<T>> post<T>(
@@ -78,8 +79,13 @@ class ApiClient {
     ),
   );
 
-  Future<Response<T>> _safe<T>(Future<Response<T>> Function() run) async {
-    final finish = AppProcessing.instance.begin();
+  Future<Response<T>> _safe<T>(
+    Future<Response<T>> Function() run, {
+    bool showProcessing = true,
+  }) async {
+    // Reads populate a destination's skeleton. Mutations keep the current
+    // page visible behind the processing overlay.
+    final finish = showProcessing ? AppProcessing.instance.begin() : null;
     try {
       return await run();
     } on DioException catch (e) {
@@ -87,7 +93,7 @@ class ApiClient {
       // precise failure kind instead of falling back to a generic error.
       throw mapDioError(e);
     } finally {
-      finish();
+      finish?.call();
     }
   }
 }

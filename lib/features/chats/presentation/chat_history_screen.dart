@@ -1,14 +1,17 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
@@ -116,7 +119,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
             child: _items == null
                 ? _error != null
                       ? ErrorView(message: _error!, onRetry: _load)
-                      : const Center(child: CircularProgressIndicator())
+                      : const BondePageSkeleton()
                 : RefreshIndicator(
                     onRefresh: _load,
                     child: ListView(

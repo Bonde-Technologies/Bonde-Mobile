@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import '../services/app_processing.dart';
 
@@ -19,9 +19,11 @@ class BondeProcessingScope extends StatefulWidget {
 
 class _BondeProcessingScopeState extends State<BondeProcessingScope> {
   VoidCallback? _finish;
+  bool _isCurrent = true;
+  late bool _initialLoading;
 
   void _sync() {
-    if (widget.isProcessing) {
+    if (widget.isProcessing && _isCurrent && !_initialLoading) {
       _finish ??= AppProcessing.instance.begin();
     } else {
       _finish?.call();
@@ -32,12 +34,21 @@ class _BondeProcessingScopeState extends State<BondeProcessingScope> {
   @override
   void initState() {
     super.initState();
+    _initialLoading = widget.isProcessing;
     _sync();
   }
 
   @override
   void didUpdateWidget(BondeProcessingScope oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!widget.isProcessing) _initialLoading = false;
+    _sync();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
     _sync();
   }
 

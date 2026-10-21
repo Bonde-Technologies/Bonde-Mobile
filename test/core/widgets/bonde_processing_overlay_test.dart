@@ -70,27 +70,31 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('local button processing covers work after a request completes', (
+  testWidgets('local action processing ends after its work completes', (
     tester,
   ) async {
     final done = Completer<void>();
+    var busy = false;
     await tester.pumpWidget(
       MaterialApp(
         builder: (_, child) => BondeProcessingOverlay(child: child!),
         home: StatefulBuilder(
-          builder: (context, setState) => FutureBuilder<void>(
-            future: done.future,
-            builder: (_, snapshot) => Scaffold(
-              body: BondeButton.primary(
-                isLoading: snapshot.connectionState != ConnectionState.done,
-                onPressed: () {},
-                label: 'Save',
-              ),
+          builder: (context, setState) => Scaffold(
+            body: BondeButton.primary(
+              isLoading: busy,
+              label: 'Save',
+              onPressed: () async {
+                setState(() => busy = true);
+                await done.future;
+                setState(() => busy = false);
+              },
             ),
           ),
         ),
       ),
     );
+    await tester.tap(find.text('Save'));
+    await tester.pump();
     await tester.pump();
     expect(AppProcessing.instance.isProcessing, isTrue);
     expect(
@@ -105,4 +109,59 @@ void main() {
       findsNothing,
     );
   });
+
+  testWidgets(
+    'a source page awaiting navigation does not mask its destination',
+    (tester) async {
+      var busy = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (_, child) => BondeProcessingOverlay(child: child!),
+          home: StatefulBuilder(
+            builder: (context, setState) => Scaffold(
+              body: BondeButton.primary(
+                isLoading: busy,
+                label: 'Open destination',
+                onPressed: () async {
+                  setState(() => busy = true);
+                  await Navigator.push<void>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          const Scaffold(body: Text('Destination skeleton')),
+                    ),
+                  );
+                  setState(() => busy = false);
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open destination'));
+      await tester.pumpAndSettle();
+      expect(find.text('Destination skeleton'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('bonde-processing-barrier')),
+        findsNothing,
+      );
+    },
+  );
+
+  test(
+    'request overlays are attached to the screen where they started',
+    () async {
+      final processing = AppProcessing();
+      processing.setScope('/source');
+      final finishSource = processing.begin();
+      expect(processing.isProcessing, isTrue);
+      processing.setScope('/destination');
+      expect(processing.isProcessing, isFalse);
+      final finishDestination = processing.begin();
+      finishSource();
+      expect(processing.isProcessing, isTrue);
+      finishDestination();
+      expect(processing.isProcessing, isFalse);
+    },
+  );
 }

@@ -17,7 +17,13 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: edit ? 'Edit profile' : 'Profile',
-    load: (r) => r.get('/profile'),
+    load: (r) async {
+      final results = await Future.wait([
+        r.get('/profile'),
+        r.get('/billing/summary').catchError((_) => <String, dynamic>{}),
+      ]);
+      return {...results[0], 'billing': results[1]};
+    },
     builder: (context, p, r, refresh) {
       Future<void> open(String page) async {
         await context.push('${AppRoutes.profile}/$page');
@@ -57,17 +63,27 @@ class ProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  CircleAvatar(
-                    radius: context.dsR(36),
-                    backgroundImage: p['avatarUrl'] is String
-                        ? CachedNetworkImageProvider(p['avatarUrl'] as String)
-                        : null,
-                    child: p['avatarUrl'] == null
-                        ? Text(
-                            name.isEmpty ? '?' : name[0].toUpperCase(),
-                            style: TextStyle(fontSize: context.dsSp(26)),
-                          )
-                        : null,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(context.dsR(16)),
+                    child: SizedBox.square(
+                      dimension: context.dsR(72),
+                      child: p['avatarUrl'] is String
+                          ? CachedNetworkImage(
+                              imageUrl: p['avatarUrl'] as String,
+                              fit: BoxFit.cover,
+                            )
+                          : ColoredBox(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.surfaceContainer,
+                              child: Center(
+                                child: Text(
+                                  name.isEmpty ? '?' : name[0].toUpperCase(),
+                                  style: TextStyle(fontSize: context.dsSp(26)),
+                                ),
+                              ),
+                            ),
+                    ),
                   ),
                   if (edit)
                     Positioned(
@@ -93,7 +109,12 @@ class ProfileScreen extends StatelessWidget {
                         },
                         child: CircleAvatar(
                           radius: context.dsR(13),
-                          child: Icon(Icons.edit, size: context.dsR(14)),
+                          backgroundColor: const Color(0xFFFF4500),
+                          foregroundColor: Colors.white,
+                          child: Icon(
+                            Icons.edit_outlined,
+                            size: context.dsR(14),
+                          ),
                         ),
                       ),
                     ),
@@ -167,23 +188,42 @@ class ProfileScreen extends StatelessWidget {
           ],
           if (edit) ...[
             ProfileGroup(
+              title: 'Personal information',
               children: [
                 ProfileTile(
                   'Full name',
                   icon: 'person',
-                  value: name,
+                  subtitle: name,
+                  personalDetail: true,
+                  trailing: Icon(
+                    Icons.edit_outlined,
+                    color: Colors.deepOrange,
+                    size: context.dsR(18),
+                  ),
                   onTap: () => change('fullName', 'Full name'),
                 ),
                 ProfileTile(
                   'Email address',
                   icon: 'email',
-                  value: '${p['email'] ?? ''}',
+                  subtitle: '${p['email'] ?? ''}',
+                  personalDetail: true,
+                  trailing: Icon(
+                    Icons.edit_outlined,
+                    color: Colors.deepOrange,
+                    size: context.dsR(18),
+                  ),
                   onTap: () => open('email'),
                 ),
                 ProfileTile(
                   'Phone number',
-                  icon: 'phone',
-                  value: '${p['phone'] ?? 'Add number'}',
+                  icon: 'call',
+                  subtitle: '${p['phone'] ?? 'Add number'}',
+                  personalDetail: true,
+                  trailing: Icon(
+                    Icons.edit_outlined,
+                    color: Colors.deepOrange,
+                    size: context.dsR(18),
+                  ),
                   onTap: () async {
                     final changed = await change('phone', 'Phone number');
                     if (changed &&
@@ -197,6 +237,7 @@ class ProfileScreen extends StatelessWidget {
                 ProfileTile(
                   'Identity verification',
                   icon: 'identity',
+                  subtitle: 'BVN, NIN',
                   value: p['identityVerified'] == true
                       ? 'Verified'
                       : 'Incomplete',
@@ -205,14 +246,16 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             const ProfileCopy(
-              'Your legal identity details are managed through identity verification.',
+              'Legal identity details are managed through verification, not your display name.',
             ),
           ] else ...[
             if (p['identityVerified'] != true)
               GestureDetector(
                 onTap: verifyIdentity,
                 child: const ProfileNotice(
-                  'Complete your verification\nIdentity verification is incomplete. Finish setup to unlock all wallet features.',
+                  'Identity verification is incomplete. Finish setup to unlock all wallet features.',
+                  title: 'Complete your verification',
+                  icon: 'security_user',
                 ),
               ),
             ProfileGroup(
@@ -220,14 +263,18 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 ProfileTile(
                   'Edit profile',
-                  icon: 'person',
+                  iconData: Icons.edit_outlined,
                   subtitle: 'Your name, photo and personal details',
                   onTap: () => open('edit'),
                 ),
                 ProfileTile(
                   'Your plan',
                   icon: 'renew',
-                  subtitle: 'Explore your plan and Premium benefits',
+                  subtitle: (p['billing'] as Map?)?['plan'] == 'PREMIUM'
+                      ? 'Premium · Manage your plan'
+                      : (p['billing'] as Map?)?['plan'] == 'FREE'
+                      ? 'Free · Explore Premium'
+                      : 'Explore Premium',
                   onTap: () => open('plan'),
                 ),
                 ProfileTile(
@@ -258,7 +305,11 @@ class ProfileScreen extends StatelessWidget {
                   icon: 'support',
                   onTap: () => open('support'),
                 ),
-                ProfileTile('About', icon: 'info', onTap: () => open('about')),
+                ProfileTile(
+                  'About Bonde',
+                  icon: 'security',
+                  onTap: () => open('about'),
+                ),
               ],
             ),
             ProfileGroup(
@@ -340,24 +391,58 @@ class _AccountConfirmation extends StatelessWidget {
         ),
       ),
       SizedBox(height: context.dsH(20)),
-      ProfileCopy(
-        deletion ? 'Request account deletion?' : 'Sign out of Bonde?',
-        heading: true,
+      Text(
+        deletion ? 'Request account deletion?' : 'Log out',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.dsSp(22),
+          fontWeight: FontWeight.w600,
+        ),
       ),
-      ProfileCopy(
+      SizedBox(height: context.dsH(12)),
+      Text(
         deletion
-            ? 'Withdraw your wallet and card balances, resolve pending transactions and approvals, and cancel subscriptions before requesting deletion. We’ll confirm your identity and review your request. Records required by law will be retained.'
-            : 'You can sign back in whenever you need your wallet.',
+            ? 'You’ll lose access to your Bonde wallet, virtual cards and AI history once deletion is complete.'
+            : 'You’ll need to log in again to access your wallet and manage your card',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.dsSp(13),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
       ),
-      BondeButton.primary(
-        borderRadius: 28,
-        onPressed: () => Navigator.pop(context, true),
-        label: deletion ? 'Request deletion' : 'Sign out',
+      SizedBox(height: context.dsH(20)),
+      if (deletion) ...[
+        const ProfileGroup(
+          children: [
+            ProfileTile(
+              'Before you request deletion',
+              subtitle:
+                  'Settle all pending transactions and withdraw any remaining funds. Cancel active subscriptions and resolve outstanding approvals first.',
+            ),
+          ],
+        ),
+        const ProfileCopy(
+          'We’ll check your account and confirm your identity before processing the request. Some records may be retained as explained in the Privacy policy.',
+        ),
+      ],
+      Row(
+        children: [
+          Expanded(
+            child: BondeButton.outlined(
+              onPressed: () => Navigator.pop(context, false),
+              label: 'Cancel',
+            ),
+          ),
+          SizedBox(width: context.dsW(8)),
+          Expanded(
+            child: BondeButton.primary(
+              onPressed: () => Navigator.pop(context, true),
+              label: deletion ? 'Delete' : 'Log out',
+            ),
+          ),
+        ],
       ),
-      BondeButton.text(
-        onPressed: () => Navigator.pop(context, false),
-        label: 'Cancel',
-      ),
+      SizedBox(height: context.dsH(12)),
     ],
   );
 }
@@ -387,7 +472,12 @@ class _EditProfileFieldState extends State<_EditProfileField> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      ProfileCopy('Edit ${widget.label.toLowerCase()}', heading: true),
+      ProfileCopy(
+        widget.label == 'Full name'
+            ? 'Edit name'
+            : 'Edit ${widget.label.toLowerCase()}',
+        heading: true,
+      ),
       BondeTextField(controller: controller, label: widget.label),
       SizedBox(height: context.dsH(24)),
       BondeButton.primary(

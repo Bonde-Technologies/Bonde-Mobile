@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../helpers/asset_mock.dart';
 
 class _Api extends Mock implements ApiClient {}
@@ -355,11 +357,66 @@ void main() {
       }
       await tester.pumpAndSettle();
       expect(find.text('50 credits'), findsWidgets);
-      expect(find.text('Credit package purchase successful'), findsOneWidget);
-      await tester.ensureVisible(find.text('View receipt'));
-      await tester.tap(find.text('View receipt'));
+      expect(find.text('Credit package purchase'), findsOneWidget);
+      await tester.ensureVisible(find.text('View Receipt'));
+      await tester.tap(find.text('View Receipt'));
       await tester.pumpAndSettle();
       expect(find.text('Receipt settled-transaction'), findsOneWidget);
     },
   );
+  testWidgets('profile uses the reference edit icon and verification shield', (
+    tester,
+  ) async {
+    await pump(tester, const ProfileScreen());
+    final edit = tester.widget<ProfileTile>(
+      find.byWidgetPredicate(
+        (w) => w is ProfileTile && w.title == 'Edit profile',
+      ),
+    );
+    expect(edit.iconData, Icons.edit_outlined);
+    final verification = tester.widget<ProfileNotice>(
+      find.byWidgetPredicate(
+        (w) => w is ProfileNotice && w.title == 'Complete your verification',
+      ),
+    );
+    expect(verification.icon, 'security_user');
+    expect(
+      find.text(
+        'Identity verification is incomplete. Finish setup to unlock all wallet features.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'settings and notification rows include the reference subtitles',
+    (tester) async {
+      await pump(tester, const SettingsScreen());
+      expect(find.text('Biometrics, passcode and devices'), findsOneWidget);
+      expect(find.text('Approvals, spending and renewals'), findsOneWidget);
+      await pump(tester, const PreferencesScreen(section: 'notifications'));
+      expect(find.text('When your AI agent needs permission'), findsOneWidget);
+      expect(
+        find.text('Completed, pending and failed payments'),
+        findsOneWidget,
+      );
+      expect(find.text('Approaching your spending limit'), findsOneWidget);
+      expect(
+        find.text('Upcoming subscriptions and price changes'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('edit profile keeps personal values below their labels', (
+    tester,
+  ) async {
+    await pump(tester, const ProfileScreen(edit: true));
+    expect(find.text('PERSONAL INFORMATION'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate((w) => w is ProfileTile && w.personalDetail),
+      findsNWidgets(3),
+    );
+    expect(find.text('BVN, NIN'), findsOneWidget);
+  });
 }

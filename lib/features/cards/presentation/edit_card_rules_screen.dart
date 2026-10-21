@@ -8,6 +8,7 @@ import '../../../core/services/logging_service.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/error_view.dart';
@@ -106,7 +107,7 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
         title: 'Edit Rules',
         centerTitle: true,
         body: _error == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const BondePageSkeleton()
             : ErrorView(message: _error!, onRetry: _load),
       );
     }

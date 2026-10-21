@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_balance_card.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../home/data/home_models.dart';
@@ -135,7 +137,7 @@ class _WalletScreenState extends State<WalletScreen> {
     body: _wallet == null
         ? _error != null
               ? ErrorView(message: _error!, onRetry: _load)
-              : const Center(child: CircularProgressIndicator())
+              : const BondePageSkeleton()
         : RefreshIndicator(
             onRefresh: _load,
             child: ListView(
@@ -414,7 +416,7 @@ class _WalletTransactionsScreenState extends State<WalletTransactionsScreen> {
     body: _error != null
         ? ErrorView(message: _error!, onRetry: _load)
         : _items == null
-        ? const Center(child: CircularProgressIndicator())
+        ? const BondePageSkeleton()
         : RefreshIndicator(
             onRefresh: _load,
             child: ListView(

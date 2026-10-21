@@ -15,6 +15,7 @@ import 'package:bonde/core/widgets/bonde_insight_overlay.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
+import 'package:bonde/core/widgets/bonde_transaction_card.dart';
 import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
@@ -313,8 +314,7 @@ BondeTransactionStatus? _badgeFor(HomeTransaction transaction) {
     return BondeTransactionStatus.declined;
   }
   if (!transaction.isSettled) return BondeTransactionStatus.pending;
-  // A clean success needs no badge — the green amount already says it.
-  return null;
+  return BondeTransactionStatus.successful;
 }
 
 /// Recent transactions list on the home screen.
@@ -341,21 +341,23 @@ class _RecentTransactions extends StatelessWidget {
       SizedBox(height: context.dsH(16)),
       if (transactions.isNotEmpty)
         for (final HomeTransaction transaction in transactions)
-          BondeTransactionTile(
-            key: ValueKey<String>(transaction.id),
-            title: transaction.title,
-            subtitle:
-                '${DateHelpers.relative(transaction.createdAt)}, '
-                '${DateHelpers.time(transaction.createdAt)}',
-            amount: MoneyFormatter.format(
-              transaction.amount,
-              prefix: _symbolFor(transaction.currency),
+          Padding(
+            padding: EdgeInsets.only(bottom: context.dsH(10)),
+            child: BondeTransactionCard(
+              key: ValueKey<String>(transaction.id),
+              title: transaction.title,
+              subtitle:
+                  '${DateHelpers.relative(transaction.createdAt)}, '
+                  '${DateHelpers.time(transaction.createdAt)}',
+              amount: MoneyFormatter.format(
+                transaction.amount,
+                prefix: _symbolFor(transaction.currency),
+              ),
+              leadingIcon: _iconFor(transaction.type),
+              isPositive: transaction.isPositive,
+              status: _badgeFor(transaction),
+              onTap: () => onTransactionTap(transaction),
             ),
-            leadingIcon: _iconFor(transaction.type),
-            isPositive: transaction.isPositive,
-            status: _badgeFor(transaction),
-            showDivider: true,
-            onTap: () => onTransactionTap(transaction),
           )
       else
         _EmptyTransactions(),

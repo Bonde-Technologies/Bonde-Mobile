@@ -1,10 +1,13 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_segmented_control.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -17,12 +20,12 @@ import 'widgets/wallet_transaction_tile.dart';
 import 'widgets/wallet_widgets.dart';
 
 const _categoryColors = [
-  Brand.primary,
-  Color(0xFFFFDAB9),
-  Color(0xFF64DDAD),
-  Color(0xFFB388FF),
   Color(0xFF40C4FF),
-  Color(0xFFFFD740),
+  Color(0xFFB388FF),
+  Brand.primary,
+  Color(0xFFC82BF0),
+  Color(0xFFFFCBB6),
+  Color(0xFF43B02A),
 ];
 Color categoryColor(SpendingCategory category) =>
     _categoryColors[category.index];
@@ -121,139 +124,152 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
     final periodName = _period.name;
     return BondeScaffold(
       title: _tab == 0 ? 'Analytics' : 'Categories',
+      leading: _tab == 1
+          ? IconButton(
+              tooltip: 'Back to analytics',
+              onPressed: () => setState(() => _tab = 0),
+              icon: const Icon(Icons.arrow_back_ios_new, size: 18),
+            )
+          : null,
       body: _rows == null
           ? _error != null
                 ? ErrorView(message: _error!, onRetry: _load)
-                : const Center(child: CircularProgressIndicator())
+                : const BondePageSkeleton()
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(16),
                 children: [
-                  BondeSegmentedTabs(
-                    selectedColor: Brand.primary,
-                    selectedTextColor: Colors.white,
-                    backgroundColor: Brand.surfaceContainer,
-                    radius: 12,
-                    segmentRadius: 10,
-                    options: const [
-                      BondeSegmentOption('Week'),
-                      BondeSegmentOption('Month'),
-                      BondeSegmentOption('Year'),
-                    ],
-                    selectedIndex: _period.index,
-                    onChanged: (value) =>
-                        setState(() => _period = AnalyticsPeriod.values[value]),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    walletMoney(moneyDecimal(spent), widget.currency),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
+                  if (_tab == 0) ...[
+                    BondeSegmentedTabs(
+                      selectedColor: Brand.primary,
+                      selectedTextColor: Colors.white,
+                      backgroundColor: Brand.surfaceContainer,
+                      radius: 12,
+                      segmentRadius: 10,
+                      options: const [
+                        BondeSegmentOption('Week'),
+                        BondeSegmentOption('Month'),
+                        BondeSegmentOption('Year'),
+                      ],
+                      selectedIndex: _period.index,
+                      onChanged: (value) => setState(
+                        () => _period = AnalyticsPeriod.values[value],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (change != null)
-                        Icon(
-                          spent > previous
-                              ? Icons.arrow_drop_up
-                              : Icons.arrow_drop_down,
-                          color: spent > previous
-                              ? Brand.primary
-                              : Brand.success,
-                          size: 16,
-                        ),
-                      Flexible(
-                        child: Text(
-                          change == null
-                              ? 'No spending recorded last $periodName'
-                              : spent == previous
-                              ? 'Same spending as last $periodName'
-                              : 'You spent $change% ${spent > previous ? 'more' : 'less'} than last $periodName',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Brand.onSurfaceVariant,
-                            fontSize: 12,
+                    const SizedBox(height: 24),
+                    Text(
+                      walletMoney(moneyDecimal(spent), widget.currency),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (change != null)
+                          Icon(
+                            spent > previous
+                                ? Icons.arrow_drop_up
+                                : Icons.arrow_drop_down,
+                            color: spent > previous
+                                ? Brand.primary
+                                : Brand.success,
+                            size: 16,
+                          ),
+                        Flexible(
+                          child: Text(
+                            change == null
+                                ? 'No spending recorded last $periodName'
+                                : spent == previous
+                                ? 'Same spending as last $periodName'
+                                : 'You spent $change% ${spent > previous ? 'more' : 'less'} than last $periodName',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Brand.onSurfaceVariant,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  if (_tab == 0)
-                    _bars()
-                  else
-                    SizedBox(
-                      height: 200,
-                      child: Center(
-                        child: SizedBox.square(
-                          dimension: 200,
-                          child: CustomPaint(
-                            painter: WalletDonutPainter(
-                              values: [
-                                for (final category in SpendingCategory.values)
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    if (_tab == 0)
+                      _bars()
+                    else
+                      SizedBox(
+                        height: 200,
+                        child: Center(
+                          child: SizedBox.square(
+                            dimension: 200,
+                            child: CustomPaint(
+                              painter: WalletDonutPainter(
+                                values: [
+                                  for (final category
+                                      in SpendingCategory.values)
+                                    _sum(
+                                      _current.where(
+                                        (row) => row.category == category,
+                                      ),
+                                    ),
                                   _sum(
                                     _current.where(
-                                      (row) => row.category == category,
+                                      (row) => row.category == null,
                                     ),
                                   ),
-                                _sum(
-                                  _current.where((row) => row.category == null),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      for (final (index, label) in [
-                        (0, 'Transactions'),
-                        (1, 'Categories'),
-                      ])
-                        Expanded(
-                          child: TextButton(
-                            style: TextButton.styleFrom(
-                              foregroundColor: _tab == index
-                                  ? Brand.primary
-                                  : Colors.white,
-                              shape: const RoundedRectangleBorder(),
-                            ),
-                            onPressed: () => setState(() {
-                              _tab = index;
-                              _showAll = false;
-                            }),
-                            child: Column(
-                              children: [
-                                Text(
-                                  label,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        for (final (index, label) in [
+                          (0, 'Transactions'),
+                          (1, 'Categories'),
+                        ])
+                          Expanded(
+                            child: TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: _tab == index
+                                    ? Brand.primary
+                                    : Colors.white,
+                                shape: const RoundedRectangleBorder(),
+                              ),
+                              onPressed: () => setState(() {
+                                _tab = index;
+                                _showAll = false;
+                              }),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    label,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 8),
-                                Container(
-                                  height: 2,
-                                  color: _tab == index
-                                      ? Brand.primary
-                                      : Colors.transparent,
-                                ),
-                              ],
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    height: 2,
+                                    color: _tab == index
+                                        ? Brand.primary
+                                        : Colors.transparent,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                  ],
                   if (_tab == 0) ..._transactionList() else ..._categories(),
                   if (_error != null)
                     ErrorView(message: _error!, onRetry: _load, compact: true),
@@ -397,21 +413,6 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
         .where((row) => row.isSpend && row.category == null)
         .toList();
     return [
-      Row(
-        children: [
-          const Expanded(
-            child: Text(
-              'Top Categories',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-          ),
-          TextButton(
-            onPressed: () => setState(() => _showAll = !_showAll),
-            child: Text(_showAll ? 'Show less' : 'View all'),
-          ),
-        ],
-      ),
-      const SizedBox(height: 12),
       if (total == 0)
         const WalletPanel(
           child: Text(
@@ -419,8 +420,7 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
             textAlign: TextAlign.center,
           ),
         ),
-      for (final (category, value)
-          in (_showAll ? grouped : grouped.take(4)).where((row) => row.$2 > 0))
+      for (final (category, value) in grouped.where((row) => row.$2 > 0))
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: WalletPanel(
@@ -476,13 +476,15 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
           ),
         ),
       const SizedBox(height: 24),
-      Row(
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 8,
         children: [
-          const Expanded(
-            child: Text(
-              'Uncategorized',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
+          const Text(
+            'Uncategorized',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -510,6 +512,7 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: WalletPanel(
+            border: const BorderSide(color: Color(0xFF2C2C2E)),
             child: Row(
               children: [
                 Expanded(
@@ -536,6 +539,13 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
                 const SizedBox(width: 8),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
+                    foregroundColor: Brand.primary,
+                    backgroundColor: Brand.primary.withValues(alpha: .06),
+                    minimumSize: const Size(104, 40),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+import '../../../../core/widgets/bonde_transaction_card.dart';
 import '../../../../core/widgets/bonde_transaction_tile.dart';
 import '../../../home/data/home_models.dart';
 import '../wallet_flow_screens.dart';
 
 Widget walletTransactionTile(
   HomeTransaction transaction,
-) => BondeTransactionTile(
+) => BondeTransactionCard(
   title: transaction.title,
   subtitle: DateFormat('MMM d, h:mm a').format(transaction.createdAt.toLocal()),
   amount: walletMoney(transaction.amount, transaction.currency),

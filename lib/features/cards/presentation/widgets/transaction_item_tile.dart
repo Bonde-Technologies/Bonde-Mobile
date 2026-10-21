@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/bonde_transaction_card.dart';
 import '../../../../core/widgets/bonde_transaction_tile.dart';
 import '../../data/card_models.dart';
 import '../card_assets.dart';
@@ -14,7 +15,7 @@ class TransactionItemTile extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => BondeTransactionTile(
+  Widget build(BuildContext context) => BondeTransactionCard(
     title: transaction.title,
     subtitle: transaction.timestampDisplay,
     amount: transaction.amountDisplay,
@@ -29,8 +30,6 @@ class TransactionItemTile extends StatelessWidget {
       CardTransactionType.payment => Icons.payment_rounded,
       CardTransactionType.transfer => Icons.swap_horiz_rounded,
     },
-    showChevron: onTap != null,
-    showDivider: true,
     onTap: onTap,
   );
 

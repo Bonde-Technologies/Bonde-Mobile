@@ -10,6 +10,7 @@ import 'package:bonde/features/wallet/presentation/wallet_budget_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
 import '../../helpers/asset_mock.dart';
 import '../../helpers/viewport.dart';
 
@@ -184,6 +185,47 @@ void main() {
     verify(() => repo.categorize('1', SpendingCategory.travel)).called(1);
     expect(find.text('0 Action Required'), findsOneWidget);
   });
+  testWidgets(
+    'new monthly budget uses an editable amount and preserves cents',
+    (tester) async {
+      when(
+        () => repo.updateBudget('1520.25'),
+      ).thenAnswer((_) async => sampleBudget(limit: '1520.25'));
+      await pump(
+        tester,
+        EditWalletBudgetScreen(repository: repo, budget: sampleBudget()),
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('new-monthly-budget')),
+        '1520.25',
+      );
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      verify(() => repo.updateBudget('1520.25')).called(1);
+      expect(find.text('Budget Updated'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'clearing a new monthly budget disables Continue without an error',
+    (tester) async {
+      await pump(
+        tester,
+        EditWalletBudgetScreen(repository: repo, budget: sampleBudget()),
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('new-monthly-budget')),
+        '',
+      );
+      await tester.pump();
+      final button = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Continue'),
+      );
+      expect(button.onPressed, isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   for (final viewport in kConstrainedViewports) {
     testWidgets('budget editor fits ${viewport.label}', (tester) async {
       setViewport(tester, viewport.size);

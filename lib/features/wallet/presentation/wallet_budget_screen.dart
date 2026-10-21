@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/error_view.dart';
@@ -92,7 +95,7 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
     body: _budget == null
         ? _error != null
               ? ErrorView(message: _error!, onRetry: _load)
-              : const Center(child: CircularProgressIndicator())
+              : const BondePageSkeleton()
         : RefreshIndicator(
             onRefresh: _load,
             child: ListView(
@@ -422,36 +425,190 @@ class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen> {
     canPop: !_busy,
     child: BondeScaffold(
       title: 'Budget',
-      body: WalletAmountEntry(
-        currency: widget.budget.currency,
-        initialAmount: widget.budget.limit,
-        label: 'New Monthly Budget',
-        showPresets: false,
+      body: _MonthlyBudgetEditor(
+        budget: widget.budget,
         busy: _busy,
         onContinue: _save,
-        header: WalletPanel(
+      ),
+    ),
+  );
+}
+
+class _MonthlyBudgetEditor extends StatefulWidget {
+  const _MonthlyBudgetEditor({
+    required this.budget,
+    required this.busy,
+    required this.onContinue,
+  });
+  final WalletBudget budget;
+  final bool busy;
+  final ValueChanged<String> onContinue;
+  @override
+  State<_MonthlyBudgetEditor> createState() => _MonthlyBudgetEditorState();
+}
+
+class _MonthlyBudgetEditorState extends State<_MonthlyBudgetEditor> {
+  static String displayAmount(String amount) {
+    if (amount.isEmpty) return '';
+    final parts = amount.replaceAll(',', '').split('.');
+    final whole = parts.first.isEmpty ? '0' : parts.first;
+    final grouped = whole.replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (_) => ',',
+    );
+    return parts.length == 1 ? grouped : '$grouped.${parts.last}';
+  }
+
+  late final controller = TextEditingController(
+    text: displayAmount(
+      (widget.budget.limit ?? '').replaceFirst(RegExp(r'\.00$'), ''),
+    ),
+  );
+  int get minor {
+    final raw = controller.text.replaceAll(',', '');
+    return raw.isEmpty ? 0 : moneyMinor(raw.startsWith('.') ? '0$raw' : raw);
+  }
+
+  TextEditingValue formatAmount(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final raw = newValue.text.replaceAll(',', '');
+    if (!RegExp(r'^\d{0,9}(\.\d{0,2})?$').hasMatch(raw)) return oldValue;
+    final formatted = displayAmount(raw);
+    final caret = newValue.selection.extentOffset.clamp(
+      0,
+      newValue.text.length,
+    );
+    var logicalOffset = newValue.text
+        .substring(0, caret)
+        .replaceAll(',', '')
+        .length;
+    if (raw.startsWith('.')) logicalOffset++;
+    var offset = 0, seen = 0;
+    while (offset < formatted.length && seen < logicalOffset) {
+      if (formatted[offset] != ',') seen++;
+      offset++;
+    }
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: offset),
+    );
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'Current monthly budget',
-                style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
+              WalletPanel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Current monthly budget',
+                      style: TextStyle(
+                        color: Brand.onSurfaceVariant,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      widget.budget.limit == null
+                          ? 'Not set'
+                          : walletMoney(
+                              widget.budget.limit!,
+                              widget.budget.currency,
+                            ),
+                      style: const TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                widget.budget.limit == null
-                    ? 'Not set'
-                    : walletMoney(widget.budget.limit!, widget.budget.currency),
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+              const SizedBox(height: 24),
+              WalletPanel(
+                border: const BorderSide(color: Color(0xFF353537)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'New Monthly Budget',
+                      style: TextStyle(
+                        color: Brand.onSurfaceVariant,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    TextField(
+                      key: const ValueKey('new-monthly-budget'),
+                      controller: controller,
+                      enabled: !widget.busy,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      textInputAction: TextInputAction.done,
+                      inputFormatters: [
+                        TextInputFormatter.withFunction(formatAmount),
+                      ],
+                      onChanged: (_) => setState(() {}),
+                      style: const TextStyle(fontSize: 22),
+                      cursorColor: Brand.primary,
+                      decoration: InputDecoration(
+                        hintText: '0.00',
+                        prefixStyle: const TextStyle(fontSize: 22),
+                        prefixText: widget.budget.currency == 'NGN'
+                            ? '₦'
+                            : '${widget.budget.currency} ',
+                        filled: true,
+                        fillColor: Brand.primary.withValues(alpha: .08),
+                        contentPadding: const EdgeInsets.all(16),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(
+                            color: Brand.primary.withValues(alpha: .7),
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Brand.primary,
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
         ),
       ),
-    ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+        child: BondeButton.primary(
+          label: 'Continue',
+          borderRadius: 28,
+          isLoading: widget.busy,
+          onPressed: widget.busy || minor <= 0
+              ? null
+              : () => widget.onContinue(moneyDecimal(minor)),
+        ),
+      ),
+    ],
   );
 }
 

@@ -12,6 +12,7 @@ import 'core/network/dio_provider.dart';
 import 'core/notifications/push_message_listener.dart';
 import 'core/notifications/push_session_sync.dart';
 import 'core/router/app_router.dart';
+import 'core/services/app_processing.dart';
 import 'core/services/connectivity_cubit.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
@@ -62,10 +63,17 @@ class _BondeAppState extends State<BondeApp> {
     // Built once. Recreating the router on every theme change discarded the
     // navigation stack and re-ran the whole redirect from scratch.
     _router = createRouter(_sessionCubit);
+    _router.routeInformationProvider.addListener(_processingRouteChanged);
+    _processingRouteChanged();
   }
+
+  void _processingRouteChanged() => AppProcessing.instance.setScope(
+    _router.routeInformationProvider.value.uri.toString(),
+  );
 
   @override
   void dispose() {
+    _router.routeInformationProvider.removeListener(_processingRouteChanged);
     _sessionCubit.close();
     super.dispose();
   }

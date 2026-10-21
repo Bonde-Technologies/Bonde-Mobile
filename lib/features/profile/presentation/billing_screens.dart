@@ -21,21 +21,38 @@ class BillingScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ProfileGroup(
-            title: 'Your current plan',
             children: [
-              ProfileTile(
-                p['plan'] == 'PREMIUM' ? 'Bonde Premium' : 'Bonde Free',
-                icon: 'renew',
-                subtitle: p['plan'] == 'PREMIUM'
-                    ? '₦6,000/month · Active subscription with AI credits and card allowance'
-                    : 'Basic wallet, cards and 100 one-time welcome credits',
-              ),
               Padding(
-                padding: EdgeInsets.all(context.dsW(16)),
-                child: BondeButton.primary(
-                  borderRadius: 28,
-                  onPressed: () => context.push('/app/profile/credits'),
-                  label: 'Manage AI credits',
+                padding: EdgeInsets.all(context.dsW(20)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Image.asset(
+                        'assets/icons/profile/renew.png',
+                        width: context.dsR(24),
+                        height: context.dsR(24),
+                        color: Colors.deepOrange,
+                      ),
+                    ),
+                    SizedBox(height: context.dsH(16)),
+                    const ProfileCopy('YOUR CURRENT PLAN'),
+                    ProfileCopy(
+                      p['plan'] == 'PREMIUM' ? 'Bonde Premium' : 'Bonde Free',
+                      heading: true,
+                    ),
+                    ProfileCopy(
+                      p['plan'] == 'PREMIUM'
+                          ? '${billingMoney(((p['catalog'] as Map<String, dynamic>)['premium'] as Map<String, dynamic>)['amount'])}/month. Active subscription with AI credits and card allowance.'
+                          : 'Basic wallet, cards and 100 one-time welcome credits. No monthly plan charge.',
+                    ),
+                    BondeButton.primary(
+                      borderRadius: 28,
+                      onPressed: () => context.push('/app/profile/credits'),
+                      label: 'Manage AI credits',
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -54,14 +71,13 @@ class BillingScreen extends StatelessWidget {
               ProfileTile(
                 'Payment methods',
                 icon: 'card',
-                subtitle:
-                    'Bonde wallet · Confirmed purchases appear in billing history',
-                onTap: () => context.push('/app/profile/billing-history'),
+                subtitle: 'Manage cards for future renewals',
+                onTap: () => context.push('/app/profile/payment-methods'),
               ),
               ProfileTile(
                 'Billing email',
                 icon: 'email',
-                value: '${p['billingEmail']}',
+                subtitle: '${p['billingEmail']}',
                 onTap: () => context.push('/app/profile/email'),
               ),
             ],
@@ -73,12 +89,12 @@ class BillingScreen extends StatelessWidget {
                 'Monthly allowance',
                 icon: 'plan_credit',
                 subtitle:
-                    '${c['granted']} credits · ${c['used']} used · ${c['plan']} remaining',
+                    '${creditCount(c['granted'])} credits · ${creditCount(c['used'])} used · ${creditCount(c['plan'])} remaining',
               ),
               ProfileTile(
                 'Purchased credits',
-                icon: 'purchased_credit',
-                value: _count(c['purchased']),
+                icon: 'file',
+                subtitle: '${_count(c['purchased'])} credits',
               ),
               ProfileTile(
                 'Welcome credits',
@@ -87,13 +103,13 @@ class BillingScreen extends StatelessWidget {
               ),
               ProfileTile(
                 'Total available',
-                icon: 'ai_credit',
-                value: _count(c['total']),
+                icon: 'file',
+                subtitle: '${_count(c['total'])} credits',
               ),
               ProfileTile(
                 'Active card allowance',
-                icon: 'card',
-                value: '${p['activeCardLimit']} active cards',
+                icon: 'file',
+                subtitle: '${p['activeCardLimit']} active cards',
               ),
             ],
           ),
@@ -112,7 +128,8 @@ class BillingScreen extends StatelessWidget {
                       ? 'Renewal cancelled'
                       : 'Cancel subscription',
                   icon: 'renew',
-                  subtitle: 'Benefits remain until your paid period ends',
+                  subtitle:
+                      'Stops future renewals. Premium benefits remain until ${billingDate(p['periodEnd'])}.',
                   onTap: p['cancelAtPeriodEnd'] == true
                       ? null
                       : () async {
@@ -166,7 +183,7 @@ class BillingScreen extends StatelessWidget {
               ProfileTile(
                 'Billing history',
                 icon: 'file',
-                subtitle: 'View invoices and payment records',
+                subtitle: 'View invoices and renewal records',
                 onTap: () => context.push('/app/profile/billing-history'),
               ),
             ],
@@ -184,7 +201,7 @@ class CreditsScreen extends StatelessWidget {
   const CreditsScreen({super.key});
   @override
   Widget build(BuildContext context) => ProfilePage(
-    title: 'AI credits',
+    title: 'AI Credit',
     load: loadBilling,
     builder: (context, p, r, refresh) {
       final c = p['credits'] as Map<String, dynamic>;
@@ -192,7 +209,7 @@ class CreditsScreen extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ProfileCopy('Your AI credit, at a glance', heading: true),
+          const ProfileCopy('Your AI Credit, at a glance', heading: true),
           const ProfileCopy(
             'Track your allowance, see how you’ve used your credits, and get more when you need them.',
           ),
@@ -212,7 +229,7 @@ class CreditsScreen extends StatelessWidget {
                     ),
                     SizedBox(height: context.dsH(8)),
                     Text(
-                      '${c['total']}',
+                      creditCount(c['total']),
                       style: TextStyle(
                         fontSize: context.dsSp(26),
                         fontWeight: FontWeight.w600,
@@ -252,7 +269,7 @@ class CreditsScreen extends StatelessWidget {
                 'Plan credits',
                 icon: 'plan_credit',
                 subtitle:
-                    '${c['granted']} granted this billing period\n${c['used']} used · ${c['plan']} remaining',
+                    '${creditCount(c['granted'])} granted this billing period\n${creditCount(c['used'])} used · ${creditCount(c['plan'])} remaining',
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
@@ -266,8 +283,8 @@ class CreditsScreen extends StatelessWidget {
               ProfileTile(
                 'Purchased credits',
                 icon: 'purchased_credit',
-                subtitle: 'Credits bought separately',
-                value: '${c['purchased']}',
+                subtitle:
+                    'Credits bought separately\n${(c['purchased'] as num) == 0 ? 'You haven’t purchased AI credits' : '${c['purchased']} credits available'}',
               ),
               ProfileTile(
                 'Welcome credits',
@@ -277,7 +294,7 @@ class CreditsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.all(context.dsW(16)),
                 child: const ProfileCopy(
-                  'Plan credits renew with your subscription. Purchased credits do not expire.',
+                  'Plan credits renew with your subscription. Purchased credits follow their own expiry policy.',
                 ),
               ),
             ],
@@ -286,7 +303,7 @@ class CreditsScreen extends StatelessWidget {
           BondeButton.primary(
             borderRadius: 28,
             onPressed: () => context.push('/app/profile/buy-credits'),
-            label: 'Buy credits',
+            label: 'Buy Credits',
           ),
         ],
       );
@@ -304,7 +321,7 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
   String? selected;
   @override
   Widget build(BuildContext context) => ProfilePage(
-    title: 'Buy credits',
+    title: 'Buy Credit',
     load: (r) => r.get('/billing/catalog'),
     builder: (context, p, r, refresh) {
       final packs = (p['packs'] as List).cast<Map<String, dynamic>>();
@@ -449,4 +466,4 @@ class BillingHistoryScreen extends StatelessWidget {
   );
 }
 
-String _count(dynamic value) => '$value';
+String _count(dynamic value) => creditCount(value);

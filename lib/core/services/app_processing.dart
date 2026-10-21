@@ -6,18 +6,33 @@ import 'package:flutter/foundation.dart';
 class AppProcessing extends ChangeNotifier {
   static final instance = AppProcessing();
 
-  int _active = 0;
+  final Map<Object?, int> _active = {};
+  Object? _scope;
   bool _notificationScheduled = false;
-  bool get isProcessing => _active > 0;
+  bool get isProcessing => (_active[_scope] ?? 0) > 0;
+
+  /// Work remains attached to the screen where it started. Navigation never
+  /// cancels that work, but a destination renders its own loading skeleton.
+  void setScope(Object? scope) {
+    if (_scope == scope) return;
+    _scope = scope;
+    _changed();
+  }
 
   VoidCallback begin() {
-    _active++;
+    final scope = _scope;
+    _active[scope] = (_active[scope] ?? 0) + 1;
     _changed();
     var finished = false;
     return () {
       if (finished) return;
       finished = true;
-      _active--;
+      final remaining = (_active[scope] ?? 1) - 1;
+      if (remaining == 0) {
+        _active.remove(scope);
+      } else {
+        _active[scope] = remaining;
+      }
       _changed();
     };
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
@@ -26,7 +27,10 @@ Future<T?> profileSheet<T>(BuildContext context, Widget child) =>
     showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
-      showDragHandle: true,
+      backgroundColor: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF1B1B1D)
+          : Theme.of(context).colorScheme.surface,
+      showDragHandle: false,
       constraints: BoxConstraints(
         maxHeight: MediaQuery.sizeOf(context).height * .8,
         maxWidth: BondeMetrics.maxContentWidth,
@@ -38,7 +42,22 @@ Future<T?> profileSheet<T>(BuildContext context, Widget child) =>
             right: context.dsW(20),
             bottom: MediaQuery.viewInsetsOf(context).bottom + context.dsH(20),
           ),
-          child: SingleChildScrollView(child: child),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    tooltip: 'Close',
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close, size: 20),
+                  ),
+                ),
+                child,
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -50,8 +69,10 @@ class ProfilePage extends StatefulWidget {
     required this.title,
     required this.load,
     required this.builder,
+    this.showHeader = true,
   });
   final String title;
+  final bool showHeader;
   final Future<Map<String, dynamic>> Function(ProfileRepository) load;
   final Widget Function(
     BuildContext,
@@ -94,7 +115,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) => BondeScaffold(
-    title: widget.title,
+    title: widget.showHeader ? widget.title : null,
+    showBack: widget.showHeader,
     background: BondeSolidBackground(
       color: Theme.of(context).brightness == Brightness.dark
           ? const Color(0xFF121212)
@@ -195,6 +217,8 @@ class ProfileTile extends StatelessWidget {
     this.title, {
     super.key,
     this.icon,
+    this.iconData,
+    this.personalDetail = false,
     this.subtitle,
     this.value,
     this.onTap,
@@ -203,6 +227,8 @@ class ProfileTile extends StatelessWidget {
   });
   final String title;
   final String? icon, subtitle, value;
+  final IconData? iconData;
+  final bool personalDetail;
   final VoidCallback? onTap;
   final Widget? trailing;
   final bool danger;
@@ -217,12 +243,15 @@ class ProfileTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (icon != null) ...[
-            Image.asset(
-              'assets/icons/profile/$icon.png',
-              width: context.dsR(20),
-              height: context.dsR(20),
-            ),
+          if (icon != null || iconData != null) ...[
+            if (iconData != null)
+              Icon(iconData, size: context.dsR(20))
+            else
+              Image.asset(
+                'assets/icons/profile/$icon.png',
+                width: context.dsR(20),
+                height: context.dsR(20),
+              ),
             SizedBox(width: context.dsW(12)),
           ],
           Expanded(
@@ -232,9 +261,13 @@ class ProfileTile extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    fontSize: context.dsSp(14),
+                    fontSize: context.dsSp(personalDetail ? 12 : 14),
                     fontWeight: FontWeight.w500,
-                    color: danger ? Theme.of(context).colorScheme.error : null,
+                    color: danger
+                        ? Theme.of(context).colorScheme.error
+                        : personalDetail
+                        ? Theme.of(context).colorScheme.onSurfaceVariant
+                        : null,
                   ),
                 ),
                 if (subtitle != null)
@@ -243,8 +276,10 @@ class ProfileTile extends StatelessWidget {
                     child: Text(
                       subtitle!,
                       style: TextStyle(
-                        fontSize: context.dsSp(12),
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: context.dsSp(personalDetail ? 14 : 12),
+                        color: personalDetail
+                            ? Theme.of(context).colorScheme.onSurface
+                            : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -287,8 +322,9 @@ class ProfileTile extends StatelessWidget {
 }
 
 class ProfileNotice extends StatelessWidget {
-  const ProfileNotice(this.text, {super.key});
+  const ProfileNotice(this.text, {super.key, this.title, this.icon});
   final String text;
+  final String? title, icon;
   @override
   Widget build(BuildContext context) => Container(
     margin: EdgeInsets.only(bottom: context.dsH(20)),
@@ -301,16 +337,43 @@ class ProfileNotice extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          Icons.info_outline,
-          size: context.dsR(18),
-          color: const Color(0xFFF87933),
-        ),
+        if (icon != null)
+          Image.asset(
+            'assets/icons/profile/$icon.png',
+            width: context.dsR(20),
+            height: context.dsR(20),
+            color: const Color(0xFFFF4500),
+          )
+        else
+          Icon(
+            Icons.info_outline,
+            size: context.dsR(18),
+            color: const Color(0xFFF87933),
+          ),
         SizedBox(width: context.dsW(10)),
         Expanded(
-          child: Text(
-            text,
-            style: TextStyle(fontSize: context.dsSp(12), height: 1.5),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (title != null) ...[
+                Text(
+                  title!,
+                  style: TextStyle(
+                    fontSize: context.dsSp(14),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: context.dsH(6)),
+              ],
+              Text(
+                text,
+                style: TextStyle(
+                  fontSize: context.dsSp(12),
+                  height: 1.5,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -333,6 +396,46 @@ class ProfileCopy extends StatelessWidget {
         fontWeight: heading ? FontWeight.w600 : FontWeight.normal,
         color: heading ? null : Theme.of(context).colorScheme.onSurfaceVariant,
       ),
+    ),
+  );
+}
+
+/// Checkmarked benefit or requirement row used by the profile references.
+class ProfileCheckRow extends StatelessWidget {
+  const ProfileCheckRow(
+    this.text, {
+    super.key,
+    this.satisfied = true,
+    this.accent = false,
+  });
+  final String text;
+  final bool satisfied, accent;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.symmetric(
+      horizontal: context.dsW(16),
+      vertical: context.dsH(10),
+    ),
+    child: Row(
+      children: [
+        Icon(
+          Icons.check,
+          size: context.dsR(20),
+          color: satisfied && accent
+              ? Colors.deepOrange
+              : Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+        SizedBox(width: context.dsW(12)),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: context.dsSp(12),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

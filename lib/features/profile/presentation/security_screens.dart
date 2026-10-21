@@ -6,6 +6,7 @@ import '../../../core/di/di.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/app_processing.dart';
 import '../../../core/services/biometric_service.dart';
+import '../../../core/utils/date_helpers.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
 import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/data/passcode_repository.dart';
@@ -71,7 +72,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const ProfileNotice(
-            'You’re in control. Keep your account and wallet protected with the security settings below.',
+            'Protect app access and confirm wallet actions with your biometrics or transaction passcode.',
+            title: 'You’re in control',
+            icon: 'security_user',
           ),
           ProfileGroup(
             title: 'App access',
@@ -81,6 +84,8 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 icon: 'biometric',
                 subtitle: 'Use Face ID or fingerprint to unlock Bonde',
                 trailing: Switch.adaptive(
+                  activeThumbColor: Colors.white,
+                  activeTrackColor: const Color(0xFFFF4500),
                   value: p['biometric'] == true,
                   onChanged: _busy
                       ? null
@@ -100,11 +105,13 @@ class _SecurityScreenState extends State<SecurityScreen> {
               ProfileTile(
                 'Change password',
                 icon: 'key',
+                subtitle: 'Update your sign-in password',
                 onTap: () => context.push('/app/profile/password'),
               ),
               ProfileTile(
                 'Auto-lock',
                 icon: 'clock',
+                subtitle: 'Lock after inactivity',
                 value: autoLockLabel(p['autoLockSeconds'] as int? ?? 60),
                 onTap: () => profileSheet<void>(
                   context,
@@ -142,18 +149,19 @@ class _SecurityScreenState extends State<SecurityScreen> {
             children: [
               ProfileTile(
                 'Transaction passcode',
-                icon: 'padlock',
-                subtitle: 'Change your 4-digit transaction passcode',
+                icon: 'security',
+                subtitle: 'Change your 4-digit approval passcode',
                 onTap: () => context.push('/app/profile/passcode'),
               ),
               ProfileTile(
                 'Biometric approvals',
-                icon: 'security_user',
-                subtitle:
-                    'Confirm your identity with biometrics before entering your transaction passcode',
+                icon: 'user_security',
+                subtitle: 'Confirm payments with biometrics',
                 trailing: ValueListenableBuilder<Map<String, dynamic>>(
                   valueListenable: ProfilePreferences.instance,
                   builder: (context, settings, _) => Switch.adaptive(
+                    activeThumbColor: Colors.white,
+                    activeTrackColor: const Color(0xFFFF4500),
                     value: settings['biometricApprovals'] == true,
                     onChanged: _busy
                         ? null
@@ -174,6 +182,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
               ProfileTile(
                 'Devices & sessions',
                 icon: 'devices',
+                subtitle: 'Review where you’re signed in',
                 onTap: () => context.push('/app/profile/sessions'),
               ),
             ],
@@ -183,13 +192,14 @@ class _SecurityScreenState extends State<SecurityScreen> {
             children: [
               ProfileTile(
                 'Security alerts',
-                icon: 'user_security',
+                icon: 'notification',
+                subtitle: 'New logins and suspicious activity',
                 value: 'Always on',
               ),
             ],
           ),
           const ProfileCopy(
-            'Critical account and security alerts always stay on to help protect your wallet.',
+            'Security alerts can’t be disabled. Your passcode is still required when biometrics are unavailable or a sensitive change needs confirmation.',
           ),
         ],
       );
@@ -264,8 +274,9 @@ class _PasswordScreenState extends State<PasswordScreen> {
     builder: (context, p, r, refresh) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const ProfileCopy('Keep your account secure', heading: true),
         const ProfileCopy(
-          'Choose a strong password to keep your account secure.',
+          'Choose a unique password you don’t use for any other account.',
         ),
         BondeTextField.password(controller: current, label: 'Current password'),
         Align(
@@ -282,11 +293,30 @@ class _PasswordScreenState extends State<PasswordScreen> {
           label: 'Confirm new password',
         ),
         SizedBox(height: context.dsH(16)),
-        const ProfileCopy(
-          'Use at least 12 characters. Your passwords must match.',
+        ProfileGroup(
+          title: 'Password requirements',
+          children: [
+            ListenableBuilder(
+              listenable: Listenable.merge([password, confirm]),
+              builder: (context, _) => Column(
+                children: [
+                  ProfileCheckRow(
+                    'At least 12 characters',
+                    satisfied: password.text.length >= 12,
+                  ),
+                  ProfileCheckRow(
+                    'New passwords match',
+                    satisfied:
+                        password.text.isNotEmpty &&
+                        password.text == confirm.text,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-        const ProfileNotice(
-          'Updating your password signs out your other sessions. You’ll stay signed in on this device.',
+        const ProfileCopy(
+          'Updating your password signs out other sessions. You’ll remain signed in on this device.',
         ),
         BondeButton.primary(
           borderRadius: 28,
@@ -332,10 +362,11 @@ class ProfilePasscode extends StatefulWidget {
   const ProfilePasscode({
     super.key,
     required this.onSubmit,
-    this.title = 'Enter passcode',
+    this.title = 'Enter Passcode',
+    this.subtitle = 'Passcode is required to complete the transaction',
   });
   final Future<void> Function(String) onSubmit;
-  final String title;
+  final String title, subtitle;
   @override
   State<ProfilePasscode> createState() => _ProfilePasscodeState();
 }
@@ -367,8 +398,16 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      ProfileCopy(widget.title, heading: true),
-      const ProfileCopy('Enter your 4-digit transaction passcode'),
+      Center(child: ProfileCopy(widget.title, heading: true)),
+      Text(
+        widget.subtitle,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.dsSp(12),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+      SizedBox(height: context.dsH(16)),
       Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(
@@ -453,9 +492,14 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
     builder: (context, p, r, refresh) => ProfilePasscode(
       key: ValueKey(step),
       title: [
-        'Enter passcode',
-        'Create new passcode',
-        'Confirm passcode',
+        'Enter Passcode',
+        'Create New Passcode',
+        'Confirm Passcode',
+      ][step],
+      subtitle: [
+        'Passcode is required to complete the transaction',
+        'Choose a 4-digit passcode to secure your account',
+        'Re-enter your 4-digit passcode',
       ][step],
       onSubmit: (pin) async {
         final repository = getIt<PasscodeRepository>();
@@ -501,11 +545,20 @@ class SessionsScreen extends StatelessWidget {
     builder: (context, p, r, refresh) {
       final sessions = (p['sessions'] as List? ?? [])
           .cast<Map<String, dynamic>>();
+      String activity(Map<String, dynamic> session) {
+        final date = DateTime.tryParse(
+          '${session['lastUsedAt'] ?? session['createdAt']}',
+        );
+        return date == null
+            ? 'Last active: Unknown'
+            : 'Last active: ${DateHelpers.relative(date.toLocal())}';
+      }
+
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ProfileNotice(
-            'Don’t recognize a device? Sign it out and change your password. Existing access expires shortly; signed-out sessions cannot renew access.',
+          const ProfileCopy(
+            'Only keep devices you recognize. Signing out of a session removes its access to Bonde.',
           ),
           ProfileGroup(
             title: 'This device',
@@ -513,8 +566,8 @@ class SessionsScreen extends StatelessWidget {
               for (final s in sessions.where((s) => s['current'] == true))
                 ProfileTile(
                   '${s['userAgent'] ?? 'Current device'}',
-                  icon: 'devices',
-                  subtitle: 'Last active: ${s['lastUsedAt'] ?? s['createdAt']}',
+                  icon: 'phone',
+                  subtitle: activity(s),
                   value: 'Current',
                 ),
             ],
@@ -525,30 +578,46 @@ class SessionsScreen extends StatelessWidget {
               if (sessions.every((s) => s['current'] == true))
                 const ProfileTile('No other signed-in devices'),
               for (final s in sessions.where((s) => s['current'] != true))
-                ProfileTile(
-                  '${s['userAgent'] ?? 'Other device'}',
-                  icon: 'devices',
-                  subtitle: 'Last active: ${s['lastUsedAt'] ?? s['createdAt']}',
-                  trailing: IconButton(
-                    tooltip: 'Sign out this session',
-                    icon: const Icon(Icons.logout),
-                    onPressed: () async {
-                      try {
-                        await r.api.delete<dynamic>(
-                          '/auth/sessions/${s['id']}',
-                        );
-                        await refresh();
-                      } catch (e) {
-                        if (context.mounted) {
-                          profileMessage(context, profileError(e));
-                        }
-                      }
-                    },
-                  ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ProfileTile(
+                      '${s['userAgent'] ?? 'Other device'}',
+                      icon: 'phone',
+                      subtitle: activity(s),
+                      trailing: const Icon(Icons.chevron_right, size: 18),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(left: context.dsW(44)),
+                      child: TextButton(
+                        onPressed: () async {
+                          try {
+                            await r.api.delete<dynamic>(
+                              '/auth/sessions/${s['id']}',
+                            );
+                            await refresh();
+                          } catch (e) {
+                            if (context.mounted) {
+                              profileMessage(context, profileError(e));
+                            }
+                          }
+                        },
+                        child: const Text('Sign out this session'),
+                      ),
+                    ),
+                  ],
                 ),
             ],
           ),
-          BondeButton.outlined(
+          const ProfileNotice(
+            'Sign it out, then change your password. Contact support if you notice wallet activity you didn’t approve.',
+            title: 'Don’t recognize a device?',
+            icon: 'security_user',
+          ),
+          const ProfileCopy(
+            'Device names may be approximate. Security alerts notify you when a new device signs in.',
+          ),
+          BondeButton.primary(
             onPressed: sessions.any((s) => s['current'] != true)
                 ? () async {
                     try {

@@ -13,6 +13,7 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_transaction_card.dart';
 import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
@@ -689,12 +690,13 @@ void main() {
 
     await pumpHome(tester);
 
+    expect(find.byType(BondeTransactionCard), findsNWidgets(4));
     expect(find.byType(BondeTransactionTile), findsNWidgets(4));
     expect(find.text('Pending'), findsOneWidget);
     expect(find.text('Failed'), findsOneWidget);
     expect(find.text('Declined'), findsOneWidget);
-    // A clean success carries no badge.
-    expect(find.text('Successful'), findsNothing);
+    // Home uses the same settled-status badge as the transaction list.
+    expect(find.text('Successful'), findsOneWidget);
   });
 
   testWidgets('an empty feed renders the empty state, not an error', (

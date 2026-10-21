@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
@@ -10,6 +11,7 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
@@ -96,7 +98,7 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
     body: _error != null
         ? ErrorView(message: _error!, onRetry: _load)
         : _currency == null
-        ? const Center(child: CircularProgressIndicator())
+        ? const BondePageSkeleton()
         : WalletAmountEntry(
             currency: _currency!,
             busy: _busy,
@@ -303,7 +305,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
     body: _error != null
         ? ErrorView(message: _error!, onRetry: _load)
         : _wallet == null
-        ? const Center(child: CircularProgressIndicator())
+        ? const BondePageSkeleton()
         : ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -552,7 +554,7 @@ class _SelectBankScreenState extends State<SelectBankScreen> {
             child: _error != null
                 ? ErrorView(message: _error!, onRetry: _load)
                 : _banks == null
-                ? const Center(child: CircularProgressIndicator())
+                ? const BondePageSkeleton()
                 : ListView(
                     children: [
                       for (final bank in _banks!.where(

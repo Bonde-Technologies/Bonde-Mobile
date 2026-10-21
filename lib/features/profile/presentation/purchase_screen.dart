@@ -63,7 +63,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
   bool presentingResult = false;
   @override
   Widget build(BuildContext context) => ProfilePage(
-    title: 'Review purchase',
+    title: 'Review Purchase',
     load: (r) async {
       final data = await loadBilling(r);
       if (orderId != null) order = await r.get('/billing/orders/$orderId');
@@ -138,6 +138,13 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             });
             if (result['status'] == 'SUCCESS') {
               walletRevision.value++;
+              try {
+                result['nextBillingDate'] = (await r.get(
+                  '/billing/summary',
+                ))['periodEnd'];
+              } catch (_) {
+                /* A confirmed purchase remains successful if renewal details are unavailable. */
+              }
               await refresh();
             }
             if (!context.mounted) return;
@@ -146,6 +153,8 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               _PurchaseResult(
                 order: result,
                 premium: premium,
+                currentPlan: p['plan'] as String? ?? 'FREE',
+                nextBillingDate: result['nextBillingDate'] as String?,
                 onRetry: () => Navigator.pop(context, 'retry'),
                 onChange: () => Navigator.pop(context, 'change'),
               ),
@@ -176,6 +185,8 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         return _PurchaseResult(
           order: order!,
           premium: premium,
+          currentPlan: p['plan'] as String? ?? 'FREE',
+          nextBillingDate: p['periodEnd'] as String?,
           onRetry: () {
             setState(() => order = null);
             pay();
@@ -203,21 +214,21 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
           SizedBox(height: context.dsH(20)),
           Center(
             child: ProfileCopy(
-              premium ? 'BONDE Premium' : '${product['credits']} AI credits',
+              premium ? 'Move to premium' : '${product['credits']} AI Credits',
               heading: true,
             ),
           ),
           ProfileCopy(
             premium
-                ? 'Monthly subscription. Your current plan stays active until payment is confirmed.'
+                ? 'Premium is not active yet. Your current plan stays active until payment is confirmed.'
                 : 'One-time credit pack. Separate from your wallet and subscription.',
           ),
           ProfileGroup(
             children: [
               ProfileTile(
-                premium ? 'Plan' : 'Credit pack',
+                premium ? 'Current plan' : 'Credit pack',
                 value: premium
-                    ? 'Premium · Monthly'
+                    ? '${p['plan'] == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
                     : '${product['credits']} credits',
               ),
               ProfileTile('Total', value: amount),
@@ -231,56 +242,76 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                     ? 'Bonde card'
                     : 'New card',
               ),
-              ProfileTile('Current balance', value: '${c['total']} credits'),
+              if (!premium)
+                ProfileTile('Current balance', value: '${c['total']} credits'),
             ],
           ),
           ProfileGroup(
-            title: 'Payment method',
+            title: 'Payment Method',
             children: [
-              ProfileTile(
-                'Enter card details',
-                icon: 'card',
-                subtitle: methods['newCard'] == true
-                    ? 'Pay with a new card'
-                    : 'Card payments are not available yet',
-                onTap: () =>
-                    profileSheet<void>(context, const NewBillingCardSheet()),
-              ),
-              ProfileTile(
-                'Use a Bonde card',
-                icon: 'card',
-                subtitle: 'Choose from your existing cards',
-                onTap: () async {
-                  final chosen = await profileSheet<Map<String, dynamic>>(
-                    context,
-                    const BillingCardPicker(),
-                  );
-                  if (chosen != null) {
-                    setState(() {
-                      method = 'CARD';
-                      cardId = chosen['id'] as String;
-                    });
-                    if (context.mounted && methods['card'] != true) {
-                      profileMessage(
-                        context,
-                        'Bonde card payments are not available yet. Choose your wallet to continue.',
-                      );
+              if (method != null) ...[
+                ProfileTile(
+                  method == 'WALLET' ? 'Bonde wallet' : 'Bonde card',
+                  subtitle: method == 'WALLET'
+                      ? 'Pay from your wallet balance'
+                      : 'Selected Agent Card',
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: () => setState(() {
+                      method = null;
+                      cardId = null;
+                    }),
+                    child: const Text('Change'),
+                  ),
+                ),
+              ] else ...[
+                ProfileTile(
+                  'Enter card details',
+                  icon: 'card',
+                  subtitle: methods['newCard'] == true
+                      ? 'Pay with a new card'
+                      : 'Card payments are not available yet',
+                  onTap: () =>
+                      profileSheet<void>(context, const NewBillingCardSheet()),
+                ),
+                ProfileTile(
+                  'Use a Bonde card',
+                  icon: 'card',
+                  subtitle: 'Choose from your existing Agent Cards',
+                  onTap: () async {
+                    final chosen = await profileSheet<Map<String, dynamic>>(
+                      context,
+                      const BillingCardPicker(),
+                    );
+                    if (chosen != null) {
+                      setState(() {
+                        method = 'CARD';
+                        cardId = chosen['id'] as String;
+                      });
+                      if (context.mounted && methods['card'] != true) {
+                        profileMessage(
+                          context,
+                          'Bonde card payments are not available yet. Choose your wallet to continue.',
+                        );
+                      }
                     }
-                  }
-                },
-              ),
-              ProfileTile(
-                'Bonde wallet',
-                icon: 'ai_credit',
-                subtitle: 'Pay from your wallet balance',
-                trailing: method == 'WALLET'
-                    ? const Icon(Icons.check, color: Colors.deepOrange)
-                    : null,
-                onTap: () => setState(() {
-                  method = 'WALLET';
-                  cardId = null;
-                }),
-              ),
+                  },
+                ),
+                ProfileTile(
+                  'Bonde wallet',
+                  icon: 'ai_credit',
+                  subtitle: 'Pay from your wallet balance',
+                  trailing: method == 'WALLET'
+                      ? const Icon(Icons.check, color: Colors.deepOrange)
+                      : null,
+                  onTap: () => setState(() {
+                    method = 'WALLET';
+                    cardId = null;
+                  }),
+                ),
+              ],
             ],
           ),
           if (catalog['billingEnabled'] != true)
@@ -337,57 +368,72 @@ class _PurchaseResult extends StatelessWidget {
   const _PurchaseResult({
     required this.order,
     required this.premium,
+    required this.currentPlan,
     required this.onRetry,
     required this.onChange,
+    this.nextBillingDate,
   });
   final Map<String, dynamic> order;
   final bool premium;
+  final String currentPlan;
+  final String? nextBillingDate;
   final VoidCallback onRetry, onChange;
   @override
   Widget build(BuildContext context) {
-    final success = order['status'] == 'SUCCESS';
+    if (order['status'] != 'SUCCESS') {
+      return _PurchaseFailure(
+        order: order,
+        premium: premium,
+        currentPlan: currentPlan,
+        onRetry: onRetry,
+        onChange: onChange,
+      );
+    }
+    void navigate(String path, {bool replace = false}) {
+      final router = GoRouter.of(context);
+      if (ModalRoute.of(context) is PopupRoute) Navigator.pop(context);
+      if (replace) {
+        router.go(path);
+      } else {
+        router.push(path);
+      }
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(height: context.dsH(28)),
-        if (success)
-          Center(
-            child: Image.asset(
-              'assets/icons/wallet/withdrawal_successful.png',
-              width: context.dsR(86),
-              height: context.dsR(86),
-            ),
-          )
-        else
-          Icon(
-            Icons.error_outline,
-            color: Theme.of(context).colorScheme.error,
-            size: context.dsR(72),
+        Center(
+          child: Image.asset(
+            'assets/icons/wallet/withdrawal_successful.png',
+            width: BondeMetrics.sheetIconSize(context),
+            height: BondeMetrics.sheetIconSize(context),
           ),
+        ),
         SizedBox(height: context.dsH(24)),
         Center(
           child: ProfileCopy(
-            premium ? 'BONDE Premium' : 'AI credits',
+            premium ? 'BONDE Premium' : 'AI Credits',
             heading: true,
           ),
         ),
         Center(
           child: ProfileCopy(
-            success
-                ? '${premium ? 'Subscription' : 'Credit package purchase'} successful'
-                : 'Payment failed',
+            premium
+                ? 'Premium subscription · Monthly'
+                : 'Credit package purchase',
           ),
         ),
         Center(
           child: ProfileCopy(
-            '${success ? '-' : ''}${billingMoney(order['amount'])}',
+            '-${billingMoney(order['amount'])}',
             heading: true,
           ),
         ),
-        if (!success)
-          ProfileNotice(
-            '${order['failureReason'] ?? 'The payment was not completed. Your plan and credit balance are unchanged.'}',
-          ),
+        const Center(
+          child: Text('Successful', style: TextStyle(color: Color(0xFF43B02A))),
+        ),
+        SizedBox(height: context.dsH(20)),
         ProfileGroup(
           title: 'Transaction activity',
           children: [
@@ -396,17 +442,22 @@ class _PurchaseResult extends StatelessWidget {
               value: premium ? 'Premium subscription' : 'AI credit purchase',
             ),
             ProfileTile(
-              'Package',
-              value: '${order['productName'] ?? order['productId']}',
+              premium ? 'Service provider' : 'Package',
+              value: premium
+                  ? 'BONDE'
+                  : '${order['productName'] ?? order['productId']}',
             ),
-            ProfileTile(
-              'Credits ${success ? 'purchased' : 'requested'}',
-              value: '${order['credits']} credits',
-            ),
-            ProfileTile(
-              success ? 'Total charged' : 'Amount',
-              value: billingMoney(order['amount']),
-            ),
+            if (!premium)
+              ProfileTile(
+                'Credits purchased',
+                value: '${order['credits']} credits',
+              ),
+            ProfileTile('Total charged', value: billingMoney(order['amount'])),
+            if (premium && nextBillingDate != null)
+              ProfileTile(
+                'Next billing date',
+                value: billingDate(nextBillingDate),
+              ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
               child: BondeDetailRow(
@@ -424,37 +475,119 @@ class _PurchaseResult extends StatelessWidget {
             ),
           ],
         ),
-        if (success) ...[
-          BondeButton.primary(
-            borderRadius: 28,
-            onPressed: () async {
-              await ProfilePreferences.instance.local(
-                'purchase.${order['productId']}',
-                null,
+        BondeButton.primary(
+          borderRadius: 28,
+          label: 'Done',
+          onPressed: () async {
+            await ProfilePreferences.instance.local(
+              'purchase.${order['productId']}',
+              null,
+            );
+            if (context.mounted) {
+              navigate(
+                '/app/profile/${premium ? 'billing' : 'credits'}',
+                replace: true,
               );
-              if (context.mounted) {
-                context.go('/app/profile/${premium ? 'billing' : 'credits'}');
-              }
-            },
-            label: 'Done',
-          ),
-          BondeButton.text(
-            onPressed: () => context.push(
-              AppRoutes.transactionReceipt.withArg(
-                order['transactionId'] as String,
-              ),
-            ),
-            label: 'View receipt',
-          ),
-        ] else ...[
-          BondeButton.primary(
-            borderRadius: 28,
-            onPressed: onRetry,
-            label: 'Try again',
-          ),
-          BondeButton.text(onPressed: onChange, label: 'Change payment method'),
-        ],
+            }
+          },
+        ),
+        BondeButton.text(
+          label: 'View Receipt',
+          onPressed: order['transactionId'] is String
+              ? () => navigate(
+                  AppRoutes.transactionReceipt.withArg(
+                    order['transactionId'] as String,
+                  ),
+                )
+              : null,
+        ),
       ],
     );
   }
+}
+
+class _PurchaseFailure extends StatelessWidget {
+  const _PurchaseFailure({
+    required this.order,
+    required this.premium,
+    required this.currentPlan,
+    required this.onRetry,
+    required this.onChange,
+  });
+  final Map<String, dynamic> order;
+  final bool premium;
+  final String currentPlan;
+  final VoidCallback onRetry, onChange;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Center(
+        child: Image.asset(
+          'assets/icons/chat/caution_image.png',
+          width: BondeMetrics.sheetIconSize(context),
+          height: BondeMetrics.sheetIconSize(context),
+        ),
+      ),
+      SizedBox(height: context.dsH(24)),
+      Center(
+        child: ProfileCopy(
+          premium ? 'Upgrade payment failed' : 'Payment failed',
+          heading: true,
+        ),
+      ),
+      Text(
+        premium
+            ? 'Payment is confirmed failed. Your ${currentPlan == 'PREMIUM' ? 'Premium' : 'Free'} plan is unchanged.'
+            : 'Your payment is confirmed failed. No AI credits were added.',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.dsSp(13),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+      SizedBox(height: context.dsH(24)),
+      ProfileGroup(
+        children: [
+          ProfileTile(
+            premium ? 'Current plan' : 'Credit pack',
+            value: premium
+                ? '${currentPlan == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
+                : '${order['credits']} credits',
+          ),
+          if (premium)
+            const ProfileTile(
+              'Premium allowance added',
+              value: '0 credits added',
+            ),
+          ProfileTile('Total', value: billingMoney(order['amount'])),
+          ProfileTile(
+            'Payment method',
+            value: order['paymentMethod'] == 'WALLET'
+                ? 'Bonde wallet'
+                : '${order['paymentMethod']}',
+          ),
+        ],
+      ),
+      ProfileNotice(
+        premium
+            ? 'You can retry this upgrade safely using the same subscription purchase identity, or update your payment method.'
+            : 'Retry is available because failure is confirmed. We reuse the same purchase identity to avoid duplicate charges or credit grants.',
+        title: premium
+            ? 'No Premium allowance was added'
+            : 'It’s safe to retry this purchase',
+      ),
+      ProfileCopy(
+        premium
+            ? 'Wallet funding, existing cards and history stay available on Free.'
+            : 'Your wallet, cards and subscription have not changed. You can safely return without retrying.',
+      ),
+      BondeButton.primary(
+        borderRadius: 28,
+        onPressed: onRetry,
+        label: premium ? 'Retry upgrade' : 'Retry payment',
+      ),
+      BondeButton.text(onPressed: onChange, label: 'Change payment method'),
+    ],
+  );
 }

@@ -11,6 +11,7 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../cards/data/card_access.dart';
@@ -49,6 +50,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
   String _method = 'ONE_TIME', _phase = 'method';
   bool _busy = false, _loadingCards = false, _cardsFailed = false;
   bool _presentedSuccess = false, _restoreFailed = false;
+  bool _restoring = false;
   final List<({CardDto card, CardVariant variant})> _cards = [];
   CardDto? _selected;
   ChatCheckout? _checkout;
@@ -59,6 +61,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
   @override
   void initState() {
     super.initState();
+    _restoring = widget.resume;
     if (widget.resume) _restore();
   }
 
@@ -78,6 +81,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
         _method = result.method;
         _phase = 'checkout';
         _busy = false;
+        _restoring = false;
       });
       await _received();
     } catch (e) {
@@ -92,6 +96,8 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
           _failed(e);
         });
       }
+    } finally {
+      if (mounted) setState(() => _restoring = false);
     }
   }
 
@@ -352,228 +358,241 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
           ],
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Image.asset(
-                'assets/icons/chat/payment_image.png',
-                width: 88,
-                height: 88,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              _phase == 'checkout' ? _checkoutTitle : 'Preparing payment',
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              _phase == 'checkout'
-                  ? 'Secure checkout with ${product.merchant}'
-                  : 'Preparing your payment',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Brand.onSurfaceVariant,
-                fontSize: 13,
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (_transactionLimit && _selected != null) ...[
-              CardAvailabilityNotice(
-                status: const CardAvailability('TRANSACTION_LIMIT'),
-                cardId: _selected!.id,
-                onReturn: () {
-                  setState(() {
-                    _transactionLimit = false;
-                    _phase = 'existing';
-                    _selected = null;
-                  });
-                  _loadCards();
-                },
-              ),
-              const SizedBox(height: 16),
-            ],
-            if (_phase == 'method') ...[
-              _panel(
-                child: const Text(
-                  'Choose how to pay',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Brand.primary, fontSize: 12),
-                ),
-                tinted: true,
-              ),
-              const SizedBox(height: 20),
-            ],
-            _panel(child: ChatProductHeader(product: product, compact: true)),
-            const SizedBox(height: 24),
-            if (_phase == 'method') ...[
-              const Text(
-                'Payment method',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-              ),
-              const SizedBox(height: 12),
-              _option(
-                'ONE_TIME',
-                'Create a one-time card',
-                'Automatically create a card specifically for this purchase.',
-              ),
-              const SizedBox(height: 10),
-              _option(
-                'EXISTING',
-                'Use an existing card',
-                'Choose from your existing Agent Cards.',
-              ),
-            ] else if (_phase == 'oneTime') ...[
-              _panel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'One-time Agent Card',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 16),
-                    PaymentDetailRow(
-                      'Card name',
-                      '${product.merchant} purchase',
-                    ),
-                    PaymentDetailRow('Allowed merchant', product.merchant),
-                    PaymentDetailRow(
-                      'Maximum spending limit',
-                      chatMoney(
-                        product.authorizedLimit ?? product.amount,
-                        product.currency,
-                      ),
-                    ),
-                    const PaymentDetailRow('Usage limit', '1'),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Created for this purchase and closed after a successful payment.',
-                      style: TextStyle(
-                        color: Brand.onSurfaceVariant,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ] else if (_phase == 'existing') ...[
-              const Text(
-                'Choose an Agent Card',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 12),
-              if (_loadingCards)
-                const Center(child: CircularProgressIndicator())
-              else if (_cardsFailed)
-                BondeButton.outlined(
-                  label: 'Retry loading cards',
-                  onPressed: _loadCards,
-                )
-              else if (_cards.isEmpty)
-                const Text(
-                  'No active cards are available. Go back and create a one-time card.',
-                  style: TextStyle(color: Brand.onSurfaceVariant),
-                )
-              else
-                for (final row in _cards)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Semantics(
-                          selected: _selected?.id == row.card.id,
-                          button: true,
-                          label:
-                              'Select ${row.card.cardName}, ending ${row.card.cardNumberLast4}',
-                          child: Container(
-                            padding: const EdgeInsets.all(3),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(
-                                color: _selected?.id == row.card.id
-                                    ? Brand.primary
-                                    : Colors.transparent,
-                                width: 2,
-                              ),
-                            ),
-                            child: AgentCardWidget(
-                              card: row.card,
-                              variant: row.variant,
-                              onTap: _busy
-                                  ? null
-                                  : () => setState(() {
-                                      _selected = row.card;
-                                    }),
-                            ),
-                          ),
-                        ),
-                        if (_selected?.id == row.card.id)
-                          const Text(
-                            'Selected',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Brand.primary),
-                          ),
-                      ],
+      body: _restoring
+          ? const BondePageSkeleton()
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/icons/chat/payment_image.png',
+                      width: 88,
+                      height: 88,
                     ),
                   ),
-            ] else ...[
-              _panel(
-                child: Column(
-                  children: [
-                    _timeline(
-                      'Product confirmed',
-                      '${product.title} • ${product.price}',
-                      done: true,
+                  const SizedBox(height: 20),
+                  Text(
+                    _phase == 'checkout' ? _checkoutTitle : 'Preparing payment',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
                     ),
-                    _line(),
-                    _timeline(
-                      'Agent Card ready',
-                      _checkout?.cardLast4 == null
-                          ? (_method == 'ONE_TIME'
-                                ? 'Creating your one-time card'
-                                : 'Checking selected card')
-                          : 'Card ending ${_checkout!.cardLast4}',
-                      done: _checkout?.cardId != null,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _phase == 'checkout'
+                        ? 'Secure checkout with ${product.merchant}'
+                        : 'Preparing your payment',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Brand.onSurfaceVariant,
+                      fontSize: 13,
                     ),
-                    _line(),
-                    _timeline(
-                      'Attempting checkout',
-                      _error != null
-                          ? 'Awaiting status confirmation'
-                          : _checkout?.status == 'FAILED'
-                          ? 'Payment failed'
-                          : 'Submitting secure payment',
-                      done: _checkout?.success == true,
-                      current: _checkout?.terminal != true,
+                  ),
+                  const SizedBox(height: 16),
+                  if (_transactionLimit && _selected != null) ...[
+                    CardAvailabilityNotice(
+                      status: const CardAvailability('TRANSACTION_LIMIT'),
+                      cardId: _selected!.id,
+                      onReturn: () {
+                        setState(() {
+                          _transactionLimit = false;
+                          _phase = 'existing';
+                          _selected = null;
+                        });
+                        _loadCards();
+                      },
                     ),
-                    _line(),
-                    _timeline(
-                      'Order confirmation',
-                      _checkout?.status == 'CANCELLED'
-                          ? 'Purchase cancelled'
-                          : _checkout?.success == true
-                          ? 'Confirmed by ${product.merchant}'
-                          : 'Waiting for ${product.merchant}',
-                      done: _checkout?.success == true,
-                    ),
+                    const SizedBox(height: 16),
                   ],
-                ),
+                  if (_phase == 'method') ...[
+                    _panel(
+                      child: const Text(
+                        'Choose how to pay',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Brand.primary, fontSize: 12),
+                      ),
+                      tinted: true,
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+                  _panel(
+                    child: ChatProductHeader(product: product, compact: true),
+                  ),
+                  const SizedBox(height: 24),
+                  if (_phase == 'method') ...[
+                    const Text(
+                      'Payment method',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _option(
+                      'ONE_TIME',
+                      'Create a one-time card',
+                      'Automatically create a card specifically for this purchase.',
+                    ),
+                    const SizedBox(height: 10),
+                    _option(
+                      'EXISTING',
+                      'Use an existing card',
+                      'Choose from your existing Agent Cards.',
+                    ),
+                  ] else if (_phase == 'oneTime') ...[
+                    _panel(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'One-time Agent Card',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 16),
+                          PaymentDetailRow(
+                            'Card name',
+                            '${product.merchant} purchase',
+                          ),
+                          PaymentDetailRow(
+                            'Allowed merchant',
+                            product.merchant,
+                          ),
+                          PaymentDetailRow(
+                            'Maximum spending limit',
+                            chatMoney(
+                              product.authorizedLimit ?? product.amount,
+                              product.currency,
+                            ),
+                          ),
+                          const PaymentDetailRow('Usage limit', '1'),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Created for this purchase and closed after a successful payment.',
+                            style: TextStyle(
+                              color: Brand.onSurfaceVariant,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ] else if (_phase == 'existing') ...[
+                    const Text(
+                      'Choose an Agent Card',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 12),
+                    if (_loadingCards)
+                      const Center(child: CircularProgressIndicator())
+                    else if (_cardsFailed)
+                      BondeButton.outlined(
+                        label: 'Retry loading cards',
+                        onPressed: _loadCards,
+                      )
+                    else if (_cards.isEmpty)
+                      const Text(
+                        'No active cards are available. Go back and create a one-time card.',
+                        style: TextStyle(color: Brand.onSurfaceVariant),
+                      )
+                    else
+                      for (final row in _cards)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Semantics(
+                                selected: _selected?.id == row.card.id,
+                                button: true,
+                                label:
+                                    'Select ${row.card.cardName}, ending ${row.card.cardNumberLast4}',
+                                child: Container(
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(24),
+                                    border: Border.all(
+                                      color: _selected?.id == row.card.id
+                                          ? Brand.primary
+                                          : Colors.transparent,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: AgentCardWidget(
+                                    card: row.card,
+                                    variant: row.variant,
+                                    onTap: _busy
+                                        ? null
+                                        : () => setState(() {
+                                            _selected = row.card;
+                                          }),
+                                  ),
+                                ),
+                              ),
+                              if (_selected?.id == row.card.id)
+                                const Text(
+                                  'Selected',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(color: Brand.primary),
+                                ),
+                            ],
+                          ),
+                        ),
+                  ] else ...[
+                    _panel(
+                      child: Column(
+                        children: [
+                          _timeline(
+                            'Product confirmed',
+                            '${product.title} • ${product.price}',
+                            done: true,
+                          ),
+                          _line(),
+                          _timeline(
+                            'Agent Card ready',
+                            _checkout?.cardLast4 == null
+                                ? (_method == 'ONE_TIME'
+                                      ? 'Creating your one-time card'
+                                      : 'Checking selected card')
+                                : 'Card ending ${_checkout!.cardLast4}',
+                            done: _checkout?.cardId != null,
+                          ),
+                          _line(),
+                          _timeline(
+                            'Attempting checkout',
+                            _error != null
+                                ? 'Awaiting status confirmation'
+                                : _checkout?.status == 'FAILED'
+                                ? 'Payment failed'
+                                : 'Submitting secure payment',
+                            done: _checkout?.success == true,
+                            current: _checkout?.terminal != true,
+                          ),
+                          _line(),
+                          _timeline(
+                            'Order confirmation',
+                            _checkout?.status == 'CANCELLED'
+                                ? 'Purchase cancelled'
+                                : _checkout?.success == true
+                                ? 'Confirmed by ${product.merchant}'
+                                : 'Waiting for ${product.merchant}',
+                            done: _checkout?.success == true,
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_busy)
+                      const Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Center(child: CircularProgressIndicator()),
+                      ),
+                  ],
+                ],
               ),
-              if (_busy)
-                const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-            ],
-          ],
-        ),
-      ),
+            ),
     ),
   );
   String get _checkoutTitle => switch (_checkout?.status) {

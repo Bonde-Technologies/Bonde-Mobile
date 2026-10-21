@@ -11,6 +11,7 @@ import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_text_field.dart';
+import '../../../core/widgets/bonde_transaction_card.dart';
 import '../../../core/widgets/bonde_transaction_tile.dart';
 import '../../../core/widgets/dashed_border_painter.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -179,30 +180,14 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                               : <TransactionRecord>[])
                         Padding(
                           padding: EdgeInsets.only(bottom: context.dsH(10)),
-                          child: BondeTransactionTile(
+                          child: BondeTransactionCard(
                             title: item.title,
                             subtitle:
                                 '${DateHelpers.relative(item.createdAt.toLocal())}, '
                                 '${DateHelpers.time(item.createdAt.toLocal())}',
-                            titleFontSize: 13,
-                            subtitleFontSize: 11,
-                            amountFontSize: 13,
-                            statusFontSize: 9,
                             amount: item.formattedAmount,
-                            radius: 20,
-                            leadingSize: 40,
-                            verticalPadding: 18,
-                            borderColor: TransactionColors.border,
-                            backgroundColor: TransactionColors.surface,
-                            statusBorder: true,
-                            statusColor: switch (item.statusLabel) {
-                              'Successful' => TransactionColors.success,
-                              'Pending' => TransactionColors.pending,
-                              _ => TransactionColors.failed,
-                            },
                             isPositive: item.isCredit,
                             leadingAsset: 'assets/icons/transaction/tv.png',
-                            leadingAssetSize: 20,
                             status: switch (item.statusLabel) {
                               'Successful' => BondeTransactionStatus.successful,
                               'Failed' => BondeTransactionStatus.failed,

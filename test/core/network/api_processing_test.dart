@@ -38,6 +38,8 @@ void main() {
       ).thenAnswer((_) => second.future);
       final client = ApiClient(provider);
       final a = client.get<dynamic>('/first');
+      // A destination's read request must leave its skeleton visible.
+      expect(AppProcessing.instance.isProcessing, isFalse);
       final b = client.post<dynamic>('/second');
       expect(AppProcessing.instance.isProcessing, isTrue);
       final failed = expectLater(a, throwsA(isA<ApiFailure>()));

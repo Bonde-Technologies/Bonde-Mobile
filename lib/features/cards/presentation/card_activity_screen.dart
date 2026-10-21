@@ -8,6 +8,7 @@ import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
+import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -236,7 +237,7 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
 
   Widget _body(BuildContext context) {
     if (_loading && !_loaded) {
-      return const Center(child: CircularProgressIndicator());
+      return const BondePageSkeleton();
     }
     if (_error != null && !_loaded) {
       return ErrorView(message: _error!, onRetry: _load);

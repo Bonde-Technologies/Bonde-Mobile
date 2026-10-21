@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/services/app_processing.dart';
@@ -18,25 +19,47 @@ class SettingsScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const ProfileCopy(
-          'Manage your preferences and keep your account just the way you like it.',
+          'Make Bonde work your way. Manage your wallet, preferences and account.',
         ),
         ProfileGroup(
+          title: 'Your preferences',
           children: [
             for (final row in [
-              ('Security', 'security', 'security'),
-              ('Notifications', 'notification', 'notifications'),
-              ('Appearance & display', 'appearance', 'appearance'),
-              ('Language & region', 'global_search', 'language'),
+              (
+                'Security',
+                'security',
+                'security',
+                'Biometrics, passcode and devices',
+              ),
+              (
+                'Notifications',
+                'notification',
+                'notifications',
+                'Approvals, spending and renewals',
+              ),
+              (
+                'Appearance & display',
+                'appearance',
+                'appearance',
+                'Theme, text size and balance visibility',
+              ),
+              (
+                'Language & region',
+                'global_search',
+                'language',
+                'Language, dates and currencies',
+              ),
             ])
               ProfileTile(
                 row.$1,
                 icon: row.$2,
+                subtitle: row.$4,
                 onTap: () => context.push('/app/profile/${row.$3}'),
               ),
           ],
         ),
         const ProfileCopy(
-          'Some sensitive changes may require you to confirm your identity.',
+          'Changes to sensitive settings may require your transaction passcode.',
         ),
       ],
     ),
@@ -56,6 +79,9 @@ class PreferencesScreen extends StatelessWidget {
     load: (r) async {
       final p = await r.get('/profile/preferences');
       await ProfilePreferences.instance.update(p);
+      if (section == 'notifications') {
+        p['email'] = (await r.get('/profile'))['email'];
+      }
       return p;
     },
     builder: (context, p, r, refresh) {
@@ -78,6 +104,8 @@ class PreferencesScreen extends StatelessWidget {
             title,
             subtitle: description,
             trailing: Switch.adaptive(
+              activeThumbColor: Colors.white,
+              activeTrackColor: const Color(0xFFFF4500),
               value: p[key] == true,
               onChanged: (value) => save(key, value),
             ),
@@ -86,16 +114,20 @@ class PreferencesScreen extends StatelessWidget {
         'notifications' => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ProfileCopy('Choose the updates you want to receive.'),
+            const ProfileCopy(
+              'Stay informed about your wallet without the noise. Preferences save automatically.',
+            ),
             ProfileGroup(
-              title: 'Channels',
+              title: 'Delivery channels',
               children: [
                 ValueListenableBuilder<Map<String, dynamic>>(
                   valueListenable: ProfilePreferences.instance,
                   builder: (context, local, _) => ProfileTile(
-                    'Push on this device',
-                    icon: 'notification',
+                    'Push notifications',
+                    subtitle: 'On this device',
                     trailing: Switch.adaptive(
+                      activeThumbColor: Colors.white,
+                      activeTrackColor: const Color(0xFFFF4500),
                       value: local['pushEnabled'] != false,
                       onChanged: (value) =>
                           AppProcessing.instance.run(() async {
@@ -118,50 +150,77 @@ class PreferencesScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                toggle('Email notifications', 'emailNotifications'),
-              ],
-            ),
-            ProfileGroup(
-              title: 'Activity updates',
-              children: [
-                toggle('Approval alerts', 'approvalAlerts'),
-                toggle('Transaction updates', 'transactionUpdates'),
-                toggle('Spending alerts', 'spendingAlerts'),
-                toggle('Renewal reminders', 'renewalReminders'),
-              ],
-            ),
-            const ProfileGroup(
-              title: 'Security',
-              children: [
-                ProfileTile(
-                  'Critical security alerts',
-                  icon: 'security',
-                  value: 'Always on',
+                toggle(
+                  'Email notifications',
+                  'emailNotifications',
+                  description: p['email'] as String? ?? 'Your account email',
                 ),
               ],
             ),
             ProfileGroup(
+              title: 'Wallet activity',
+              children: [
+                toggle(
+                  'Approval alerts',
+                  'approvalAlerts',
+                  description: 'When your AI agent needs permission',
+                ),
+                toggle(
+                  'Transaction updates',
+                  'transactionUpdates',
+                  description: 'Completed, pending and failed payments',
+                ),
+                toggle(
+                  'Spending alerts',
+                  'spendingAlerts',
+                  description: 'Approaching your spending limit',
+                ),
+                toggle(
+                  'Renewal reminders',
+                  'renewalReminders',
+                  description: 'Upcoming subscriptions and price changes',
+                ),
+              ],
+            ),
+            const ProfileNotice(
+              'Critical account and security messages remain enabled. Channel preferences don’t turn these off.',
+              title: 'Security alerts · Always on',
+              icon: 'security',
+            ),
+            ProfileGroup(
               title: 'Optional updates',
-              children: [toggle('Product news & offers', 'productNews')],
+              children: [
+                toggle(
+                  'Product news & offers',
+                  'productNews',
+                  description: 'Optional marketing from Bonde',
+                ),
+              ],
             ),
             const ProfileCopy(
-              'Your device notification permission must also be enabled. Critical security emails are always sent.',
+              'Push delivery also depends on your device’s notification permissions.',
             ),
           ],
         ),
         'appearance' => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const ProfileCopy(
+              'Choose a comfortable view for your wallet. Changes save automatically.',
+            ),
             ProfileGroup(
               title: 'Theme',
               children: [
                 for (final e in {
-                  'system': 'Use system setting',
+                  'system': 'System',
                   'light': 'Light',
                   'dark': 'Dark',
                 }.entries)
                   ProfileTile(
                     e.value,
+                    subtitle: e.key == 'system'
+                        ? 'Match your device’s appearance'
+                        : null,
                     trailing: Icon(
                       p['theme'] == e.key
                           ? Icons.radio_button_checked
@@ -174,13 +233,12 @@ class PreferencesScreen extends StatelessWidget {
               ],
             ),
             ProfileGroup(
-              title: 'Privacy',
+              title: 'Wallet display',
               children: [
                 toggle(
                   'Hide balances by default',
                   'hideBalances',
-                  description:
-                      'Keep your wallet balances hidden until you reveal them.',
+                  description: 'Reveal amounts only when you choose.',
                 ),
               ],
             ),
@@ -207,12 +265,15 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
     load: (r) => r.get('/profile/preferences'),
     builder: (context, p, r, refresh) {
       draft ??= {
-        for (final key in ['language', 'region', 'dateFormat', 'timeZone'])
-          key: p[key],
+        'language': p['language'] ?? 'en',
+        'region': p['region'] ?? 'NG',
+        'dateFormat': p['dateFormat'] ?? 'd MMM yyyy',
+        'timeZone': p['timeZone'] ?? 'device',
       };
       Widget choice(String title, String key, Map<String, String> options) =>
           ProfileTile(
             title,
+            icon: key == 'region' ? 'global_search' : null,
             value: options['${draft![key]}'] ?? '${draft![key]}',
             onTap: () => profileSheet<void>(
               context,
@@ -237,13 +298,31 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const ProfileCopy(
+            'Set how Bonde displays language, dates and currencies.',
+          ),
           ProfileGroup(
-            title: 'Language',
+            title: 'App language',
             children: [
-              choice('App language', 'language', {
+              for (final entry in {
                 'en': 'English',
-                'device': 'Use device language (English fallback)',
-              }),
+                'device': 'Use device language',
+              }.entries)
+                ProfileTile(
+                  entry.value,
+                  subtitle: entry.key == 'en'
+                      ? 'Use English throughout Bonde'
+                      : null,
+                  trailing: Icon(
+                    draft!['language'] == entry.key
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: draft!['language'] == entry.key
+                        ? Colors.deepOrange
+                        : null,
+                  ),
+                  onTap: () => setState(() => draft!['language'] = entry.key),
+                ),
             ],
           ),
           ProfileGroup(
@@ -262,14 +341,14 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
                 'yyyy-MM-dd': 'YYYY-MM-DD',
               }),
               choice('Time zone', 'timeZone', {
-                'device': 'Use device time zone',
+                'device': 'Device time zone',
                 'UTC': 'UTC',
                 'Africa/Lagos': 'Africa/Lagos',
               }),
             ],
           ),
           const ProfileCopy(
-            'These preferences only affect display. Your legal country, wallet currency and identity details stay the same.',
+            'Your account’s legal country is managed through identity verification and is separate from these preferences.',
           ),
           BondeButton.primary(
             borderRadius: 28,

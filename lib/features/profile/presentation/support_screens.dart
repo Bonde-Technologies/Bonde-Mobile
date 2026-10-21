@@ -2,28 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'profile_widgets.dart';
 
 const _faq = <(String, String, String)>[
   (
     'Wallet & transactions',
-    'How do I add money to my wallet?',
-    'Open Wallet and choose Deposit. Use the bank account details provided for your deposit. Your balance updates after the payment is confirmed.',
+    'Why is my payment pending?',
+    'A pending payment is awaiting confirmation. Open the transaction to check its status. Your balance updates once the payment is confirmed; avoid repeating the same payment while it is pending.',
   ),
   (
     'Cards & approvals',
-    'Why does a transaction need approval?',
+    'How do AI approvals work?',
     'Some card rules require you to approve a payment. Open Approvals to review the amount and merchant before deciding.',
   ),
   (
     'Plans & subscriptions',
-    'What happens when I cancel Premium?',
-    'Your current benefits stay active until the end of the paid period. Existing cards remain available; Free-plan limits apply to new cards.',
+    'How can I cancel a Bonde plan?',
+    'Open Profile, then Subscription & billing and Cancel subscription. Your current benefits stay active until the end of the paid period. Existing cards remain available; Free-plan limits apply to new cards.',
   ),
   (
     'Account & security',
-    'How do I keep my account secure?',
-    'Use a strong password and transaction passcode, review your devices and sessions, and never share a password, PIN or verification code.',
+    'How do I change my passcode?',
+    'Open Settings, then Security and Transaction passcode. Enter your current 4-digit passcode, choose a new passcode and confirm it. Never share your passcode or verification codes.',
   ),
 ];
 
@@ -43,10 +44,11 @@ class _SupportScreenState extends State<SupportScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const ProfileCopy('How can we help?', heading: true),
+        const ProfileCopy('Search help'),
         TextField(
           onChanged: (v) => setState(() => search = v),
           decoration: const InputDecoration(
-            hintText: 'Search for help',
+            hintText: 'Search questions or topics',
             prefixIcon: Icon(Icons.search),
           ),
         ),
@@ -57,11 +59,14 @@ class _SupportScreenState extends State<SupportScreen> {
             for (final topic in _faq)
               ProfileTile(
                 topic.$1,
+                iconData: topic.$1 == 'Wallet & transactions'
+                    ? Icons.account_balance_wallet_outlined
+                    : null,
                 icon: switch (topic.$1) {
                   'Wallet & transactions' => 'card',
-                  'Cards & approvals' => 'security',
+                  'Cards & approvals' => 'card',
                   'Plans & subscriptions' => 'renew',
-                  _ => 'person',
+                  _ => 'security',
                 },
                 onTap: () => profileSheet<void>(
                   context,
@@ -79,7 +84,7 @@ class _SupportScreenState extends State<SupportScreen> {
         ProfileGroup(
           title: 'Popular questions',
           children: [
-            for (final topic in _faq.where(
+            for (final topic in [_faq[0], _faq[1], _faq[3], _faq[2]].where(
               (f) => '${f.$1} ${f.$2} ${f.$3}'.toLowerCase().contains(
                 search.toLowerCase(),
               ),
@@ -99,27 +104,42 @@ class _SupportScreenState extends State<SupportScreen> {
               ),
           ],
         ),
-        BondeButton.primary(
-          borderRadius: 28,
-          onPressed: () async {
-            await profileSheet<bool>(
-              context,
-              _SupportForm(
-                submit: (subject, message) async {
-                  await r.post('/profile/support', {
-                    'subject': subject,
-                    'message': message,
-                  });
-                },
+        ProfileGroup(
+          children: [
+            const ProfileTile(
+              'Need a hand?',
+              subtitle:
+                  'Send a message to the Bonde support team from the app.',
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.dsW(16),
+                vertical: context.dsH(12),
               ),
-            );
-            await refresh();
-          },
-          label: 'Contact support',
+              child: BondeButton.primary(
+                borderRadius: 28,
+                onPressed: () async {
+                  await profileSheet<bool>(
+                    context,
+                    _SupportForm(
+                      submit: (subject, message) async {
+                        await r.post('/profile/support', {
+                          'subject': subject,
+                          'message': message,
+                        });
+                      },
+                    ),
+                  );
+                  await refresh();
+                },
+                label: 'Contact support',
+              ),
+            ),
+          ],
         ),
         SizedBox(height: context.dsH(12)),
         const ProfileCopy(
-          'We’ll never ask for your password, passcode or card security code.',
+          'Never share your password, passcode or verification codes with anyone, including support.',
         ),
         if (((p['tickets'] as List).cast<Map<String, dynamic>>()).isNotEmpty)
           ProfileGroup(
@@ -264,13 +284,12 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const Center(child: ProfileCopy('Your AI-powered wallet')),
-          Center(
-            child: ProfileCopy('Version ${info.version} (${info.buildNumber})'),
-          ),
+          Center(child: ProfileCopy('Version ${info.version}')),
           const ProfileCopy(
-            'Bonde helps you manage your wallet, cards and everyday spending, with controls that keep you in charge.',
+            'Bonde brings your wallet, virtual cards and AI assistance together. Manage spending, review approvals and keep track of subscriptions in one place.',
           ),
           ProfileGroup(
+            title: 'Information',
             children: [
               ProfileTile(
                 'What’s new',
@@ -294,13 +313,13 @@ class AboutScreen extends StatelessWidget {
             title: 'Legal',
             children: [
               for (final row in [
-                ('Terms of service', 'terms'),
-                ('Privacy policy', 'privacy'),
-                ('Subscription terms', 'subscription'),
+                ('Terms & Conditions', 'terms', 'file'),
+                ('Privacy policy', 'privacy', 'security'),
+                ('Subscription terms', 'subscription', 'renew'),
               ])
                 ProfileTile(
                   row.$1,
-                  icon: 'file',
+                  icon: row.$3,
                   onTap: () =>
                       openProfileLegal(context, legal[row.$2] as String?),
                 ),
@@ -316,7 +335,9 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
           const Center(
-            child: ProfileCopy('Made for a smarter financial life.'),
+            child: ProfileCopy(
+              'Bonde helps you take action. You stay in control of approvals and wallet decisions.',
+            ),
           ),
         ],
       );
