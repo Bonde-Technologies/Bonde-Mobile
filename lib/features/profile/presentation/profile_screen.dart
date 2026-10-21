@@ -325,8 +325,8 @@ class _AccountConfirmation extends StatelessWidget {
       Center(
         child: Image.asset(
           'assets/icons/profile/${deletion ? 'account_deletion' : 'sign_out'}.png',
-          width: context.dsR(64),
-          height: context.dsR(64),
+          width: BondeMetrics.sheetIconSize(context),
+          height: BondeMetrics.sheetIconSize(context),
         ),
       ),
       SizedBox(height: context.dsH(20)),

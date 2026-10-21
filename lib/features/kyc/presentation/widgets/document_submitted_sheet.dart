@@ -16,7 +16,9 @@ class DocumentSubmittedBottomSheet extends StatelessWidget {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.black,
-    builder: (_) => const DocumentSubmittedBottomSheet(),
+    builder: (_) => const SingleChildScrollView(
+      child: DocumentSubmittedBottomSheet(),
+    ),
   );
 
   @override
@@ -53,8 +55,8 @@ class DocumentSubmittedBottomSheet extends StatelessWidget {
         ),
         SizedBox(height: context.dsH(16)),
         Container(
-          width: context.dsW(64),
-          height: context.dsW(64),
+          width: BondeMetrics.sheetIconSize(context),
+          height: BondeMetrics.sheetIconSize(context),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -67,7 +69,11 @@ class DocumentSubmittedBottomSheet extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(Icons.check, color: Colors.white, size: context.dsW(32)),
+          child: Icon(
+            Icons.check,
+            color: Colors.white,
+            size: BondeMetrics.sheetIconSize(context) * 0.5,
+          ),
         ),
         SizedBox(height: context.dsH(20)),
         Text(

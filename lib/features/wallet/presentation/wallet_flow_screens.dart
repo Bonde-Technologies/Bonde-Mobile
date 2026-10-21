@@ -8,6 +8,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/money_formatter.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -120,8 +121,8 @@ class FundingDetailsScreen extends StatelessWidget {
         children: [
           Image.asset(
             'assets/icons/wallet/transaction_in_progress.png',
-            width: 72,
-            height: 72,
+            width: BondeMetrics.sheetIconSize(context),
+            height: BondeMetrics.sheetIconSize(context),
           ),
           const SizedBox(height: 16),
           const Text(
@@ -687,8 +688,8 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
               success
                   ? 'assets/icons/wallet/withdrawal_successful.png'
                   : 'assets/icons/wallet/transaction_in_progress.png',
-              width: 72,
-              height: 72,
+              width: BondeMetrics.sheetIconSize(context),
+              height: BondeMetrics.sheetIconSize(context),
             ),
             const SizedBox(height: 16),
             Text(

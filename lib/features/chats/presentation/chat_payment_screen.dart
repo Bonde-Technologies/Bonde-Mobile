@@ -8,6 +8,7 @@ import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
@@ -754,8 +755,8 @@ class PurchaseCompletedSheet extends StatelessWidget {
             ),
             Image.asset(
               'assets/icons/chat/payment_success.png',
-              width: 96,
-              height: 96,
+              width: BondeMetrics.sheetIconSize(context),
+              height: BondeMetrics.sheetIconSize(context),
             ),
             const SizedBox(height: 16),
             const Text(

@@ -47,64 +47,66 @@ class BondeResultSheet extends StatelessWidget {
       horizontal: context.dsW(24),
       vertical: context.dsH(20),
     ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Align(
-          alignment: Alignment.centerLeft,
-          child: GestureDetector(
-            key: closeButtonKey != null ? ValueKey(closeButtonKey!) : null,
-            onTap: onClose ?? () => Navigator.pop(context),
-            child: Container(
-              padding: EdgeInsets.all(context.dsW(8)),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.close,
-                size: context.dsW(18),
-                color: Colors.white,
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: GestureDetector(
+              key: closeButtonKey != null ? ValueKey(closeButtonKey!) : null,
+              onTap: onClose ?? () => Navigator.pop(context),
+              child: Container(
+                padding: EdgeInsets.all(context.dsW(8)),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.08),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.close,
+                  size: context.dsW(18),
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
-        ),
-        SizedBox(height: context.dsH(12)),
-        _ResultBadge(icon: icon, iconColor: iconColor, glowColor: glowColor),
-        SizedBox(height: context.dsH(24)),
-        Text(
-          title,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: context.dsSp(26),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        SizedBox(height: context.dsH(12)),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.dsW(4)),
-          child: Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white60,
-              fontSize: context.dsSp(14),
-              height: 1.45,
-            ),
-          ),
-        ),
-        SizedBox(height: context.dsH(24)),
-        if (securityBadge != null) ...<Widget>[
-          _SecurityBadge(text: securityBadge!),
+          SizedBox(height: context.dsH(12)),
+          _ResultBadge(icon: icon, iconColor: iconColor, glowColor: glowColor),
           SizedBox(height: context.dsH(24)),
+          Text(
+            title,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: context.dsSp(26),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: context.dsH(12)),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: context.dsW(4)),
+            child: Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white60,
+                fontSize: context.dsSp(14),
+                height: 1.45,
+              ),
+            ),
+          ),
+          SizedBox(height: context.dsH(24)),
+          if (securityBadge != null) ...<Widget>[
+            _SecurityBadge(text: securityBadge!),
+            SizedBox(height: context.dsH(24)),
+          ],
+          _ResultPrimaryButton(
+            label: primaryLabel,
+            color: primaryColor ?? iconColor,
+            onPressed: onPrimaryAction,
+          ),
+          SizedBox(height: context.dsH(12)),
         ],
-        _ResultPrimaryButton(
-          label: primaryLabel,
-          color: primaryColor ?? iconColor,
-          onPressed: onPrimaryAction,
-        ),
-        SizedBox(height: context.dsH(12)),
-      ],
+      ),
     ),
   );
 }
@@ -122,15 +124,19 @@ class _ResultBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: context.dsW(80),
-    height: context.dsW(80),
+    width: BondeMetrics.sheetIconSize(context),
+    height: BondeMetrics.sheetIconSize(context),
     alignment: Alignment.center,
     decoration: BoxDecoration(shape: BoxShape.circle, color: glowColor),
     child: Container(
-      width: context.dsW(56),
-      height: context.dsW(56),
+      width: BondeMetrics.sheetIconSize(context) * 0.72,
+      height: BondeMetrics.sheetIconSize(context) * 0.72,
       decoration: BoxDecoration(shape: BoxShape.circle, color: iconColor),
-      child: Icon(icon, size: context.dsW(32), color: Colors.white),
+      child: Icon(
+        icon,
+        size: BondeMetrics.sheetIconSize(context) * 0.44,
+        color: Colors.white,
+      ),
     ),
   );
 }

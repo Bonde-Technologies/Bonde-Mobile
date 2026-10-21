@@ -71,6 +71,11 @@ abstract final class BondeMetrics {
   static double compactFontSize(double dp) =>
       math.min(dp, math.max(12, dp * compactScale));
 
+  /// Main bottom-sheet illustrations stay prominent at compact UI density.
+  /// Use width alone so short screens keep the same icon proportions.
+  static double sheetIconSize(BuildContext context) =>
+      (112 * _cappedSize(context).width / designSize.width).clamp(96, 112);
+
   /// Scales type independently of layout so small labels remain readable.
   static double sp(BuildContext context, double dp) => math.max(
     math.min(dp, 12),

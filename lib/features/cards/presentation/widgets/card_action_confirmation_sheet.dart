@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../card_assets.dart';
-import 'card_png_icon.dart';
 import 'create_card_controls.dart';
 
 enum CardConfirmationAction { pause, destroy, delete }
@@ -47,14 +46,15 @@ class CardActionConfirmationSheet extends StatelessWidget {
               child: CreateCardSheetCloseButton(),
             ),
             SizedBox(height: context.dsH(16)),
-            CardPngIcon(
+            Image.asset(
               switch (action) {
                 CardConfirmationAction.pause => CardAssets.pauseCard,
                 CardConfirmationAction.destroy => CardAssets.destroyCard,
                 CardConfirmationAction.delete => CardAssets.deleteCard,
               },
-              untinted: true,
-              size: 98,
+              width: BondeMetrics.sheetIconSize(context),
+              height: BondeMetrics.sheetIconSize(context),
+              fit: BoxFit.contain,
             ),
             SizedBox(height: context.dsH(20)),
             Text(

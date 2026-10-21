@@ -5,6 +5,7 @@ import '../../../core/di/di.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -374,8 +375,8 @@ class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen> {
           children: [
             Image.asset(
               'assets/icons/wallet/budget_updated.png',
-              width: 72,
-              height: 72,
+              width: BondeMetrics.sheetIconSize(context),
+              height: BondeMetrics.sheetIconSize(context),
             ),
             const SizedBox(height: 16),
             const Text(
