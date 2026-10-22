@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
@@ -29,6 +31,7 @@ import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart
 import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/verification_banner_carousel.dart';
+import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -84,6 +87,15 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _cubit = widget.cubit ?? getIt<HomeCubit>();
     _cubit.load(accountId: widget.accountId);
+    walletRevision.addListener(_refresh);
+  }
+
+  void _refresh() => unawaited(_cubit.refresh());
+
+  @override
+  void dispose() {
+    walletRevision.removeListener(_refresh);
+    super.dispose();
   }
 
   @override
@@ -124,6 +136,11 @@ class _HomeContent extends StatefulWidget {
 
 class _HomeContentState extends State<_HomeContent> {
   bool _isVerifying = false;
+
+  Future<void> _openPage(String route) async {
+    await context.push(route);
+    if (mounted) await context.read<HomeCubit>().refresh();
+  }
 
   /// `POST /auth/resend-verification-otp` always answers "sent" and is rate
   /// limited, so the button is single-shot and disabled while in flight.
@@ -229,7 +246,7 @@ class _HomeContentState extends State<_HomeContent> {
                   ),
                 if (!profile.identityVerified)
                   KycBanner(
-                    onAction: () => context.push(AppRoutes.kycVerification),
+                    onAction: () => _openPage(AppRoutes.kycVerification),
                   ),
               ],
             ),
@@ -240,17 +257,17 @@ class _HomeContentState extends State<_HomeContent> {
               HomeQuickAction(
                 label: 'Fund Wallet',
                 iconAsset: 'assets/icons/home/fund_wallet.png',
-                onTap: () => context.push(AppRoutes.fundWallet),
+                onTap: () => _openPage(AppRoutes.fundWallet),
               ),
               HomeQuickAction(
                 label: 'Create Card',
                 iconAsset: 'assets/icons/home/create_card.png',
-                onTap: () => context.push(AppRoutes.createCard),
+                onTap: () => _openPage(AppRoutes.createCard),
               ),
               HomeQuickAction(
                 label: 'Approvals',
                 iconAsset: 'assets/icons/home/approvals.png',
-                onTap: () => context.push(AppRoutes.approvals),
+                onTap: () => _openPage(AppRoutes.approvals),
               ),
               HomeQuickAction(
                 label: 'Activity',
@@ -266,7 +283,7 @@ class _HomeContentState extends State<_HomeContent> {
             talkTitle: 'Talk to Bonde',
             talkSubtitle:
                 'Ask about your finance, budget management, or subscriptions.',
-            onOpenChat: () => context.push(AppRoutes.chat),
+            onOpenChat: () => _openPage(AppRoutes.chat),
             onSendPressed: (String query) =>
                 context.push(AppRoutes.chat, extra: query),
           ),

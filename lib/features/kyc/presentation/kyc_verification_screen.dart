@@ -12,6 +12,7 @@ import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../wallet/data/wallet_repository.dart';
 import '../data/kyc_repository.dart';
 import '../kyc_cubit.dart';
 import 'widgets/document_submitted_sheet.dart';
@@ -21,8 +22,8 @@ import 'widgets/kyc_input_card.dart';
 ///
 /// Collects the 11-digit BVN and NIN. The BVN is checked against the provider
 /// in one synchronous call and the NIN is stored (hashed) for records, but the
-/// screen presents the prototype's "details submitted" review flow. A missing
-/// or already-verified status renders the confirmed state instead of the form.
+/// screen presents the confirmed outcome returned by the API. A failed check
+/// keeps the form available for correction and retry.
 class KycVerificationScreen extends StatefulWidget {
   const KycVerificationScreen({super.key, this.cubit});
 
@@ -79,7 +80,11 @@ class _KycVerificationScreenState extends State<KycVerificationScreen> {
     // submission advances to the review sheet.
     if (state is! KycLoaded || state.submitting || state.error != null) return;
 
-    final bool? backToHome = await DocumentSubmittedBottomSheet.show(context);
+    if (state.status.identityVerified) walletRevision.value++;
+    final bool? backToHome = await DocumentSubmittedBottomSheet.show(
+      context,
+      verified: state.status.identityVerified,
+    );
     if (backToHome == true && mounted) {
       unawaited(Navigator.of(context).maybePop());
     }

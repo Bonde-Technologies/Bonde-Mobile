@@ -316,7 +316,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
 
   // --- Submission -----------------------------------------------------------
 
-  /// Orchestrates `create card → lock (per type) → merchants → categories`.
+  /// Creates the card and its complete rule configuration in one transaction.
   /// Returns whether the card was created. The screen turns a `true` result
   /// into the success snackbar + pop; the cards list refreshes on its return.
   Future<bool> submit() async {
@@ -334,22 +334,20 @@ class CreateCardCubit extends Cubit<CreateCardState> {
 
     emit(_state.copyWith(isSubmitting: true, clearError: true));
     try {
-      final CardDto card = await _repository.createCard(_buildCreateRequest());
+      var request = _buildCreateRequest();
       if (_state.variant != CardVariant.standard) {
-        await _repository.addLock(card.id, _buildLockRequest());
-      }
-      for (final String name in _state.merchants) {
-        await _repository.addMerchant(
-          card.id,
-          AddMerchantRequest(merchantName: name),
+        request = request.copyWith(
+          configuration: {
+            'config': _buildLockRequest().config,
+            'merchants': _state.merchants,
+            'categories': [
+              for (final category in _state.categories)
+                AddCategoryRequest(category: category).toJson()['category'],
+            ],
+          },
         );
       }
-      for (final CardRestrictedCategory category in _state.categories) {
-        await _repository.addCategory(
-          card.id,
-          AddCategoryRequest(category: category),
-        );
-      }
+      await _repository.createCard(request);
       if (isClosed) return false;
       emit(_state.copyWith(isSubmitting: false));
       return true;

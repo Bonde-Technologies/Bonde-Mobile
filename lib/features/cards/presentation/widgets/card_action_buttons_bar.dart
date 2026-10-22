@@ -127,11 +127,7 @@ class _ActionButton extends StatelessWidget {
                   child: const CircularProgressIndicator(strokeWidth: 2.2),
                 )
               else
-                CardPngIcon(
-                  iconAsset,
-                  color: tint,
-                  size: 16,
-                ),
+                CardPngIcon(iconAsset, color: tint, size: 16),
               SizedBox(width: context.dsW(6)),
               Flexible(
                 child: Text(

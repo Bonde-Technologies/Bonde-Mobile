@@ -107,4 +107,15 @@ void main() {
       'Bearer token-after-login',
     );
   });
+  test(
+    'public authentication does not send a previous account bearer',
+    () async {
+      storage.accessToken = 'previous-account';
+      await dio.post<dynamic>(
+        '/auth/login',
+        data: {'email': 'user@example.com'},
+      );
+      expect(adapter.lastRequest.headers, isNot(contains('Authorization')));
+    },
+  );
 }

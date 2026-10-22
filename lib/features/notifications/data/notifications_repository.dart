@@ -65,10 +65,17 @@ class NotificationsRepository {
   );
 
   /// Registers (or upserts) this install's FCM token for push routing.
-  Future<void> registerDevice(String token) => _api.post<void>(
-    '/notifications/devices',
-    data: <String, dynamic>{'token': token, 'platform': _platformName},
-  );
+  Future<void> registerDevice(String token) {
+    if (kIsWeb ||
+        (defaultTargetPlatform != TargetPlatform.android &&
+            defaultTargetPlatform != TargetPlatform.iOS)) {
+      return Future.value();
+    }
+    return _api.post<void>(
+      '/notifications/devices',
+      data: <String, dynamic>{'token': token, 'platform': _platformName},
+    );
+  }
 
   /// Removes this token so the server stops pushing to it (e.g. on logout).
   Future<void> unregisterDevice(String token) => _api.delete<void>(
@@ -80,8 +87,8 @@ class NotificationsRepository {
 String get _platformName {
   if (kIsWeb) return 'web';
   return switch (defaultTargetPlatform) {
-    TargetPlatform.android => 'android',
-    TargetPlatform.iOS => 'ios',
+    TargetPlatform.android => 'ANDROID',
+    TargetPlatform.iOS => 'IOS',
     _ => 'other',
   };
 }

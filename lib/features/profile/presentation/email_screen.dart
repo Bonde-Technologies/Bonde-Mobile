@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../auth/presentation/session_cubit.dart';
 import 'profile_widgets.dart';
 import 'security_screens.dart';
 
@@ -75,6 +77,9 @@ class _EmailScreenState extends State<EmailScreen> {
               try {
                 await r.post('/profile/email-change/sync');
                 await refresh();
+                if (context.mounted) {
+                  await context.read<SessionCubit>().refreshProfileNow();
+                }
                 if (context.mounted) {
                   profileMessage(context, 'Verified email refreshed.');
                 }

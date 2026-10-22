@@ -4,6 +4,8 @@
 	<dict>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
+		<key>NSFaceIDUsageDescription</key>
+		<string>Use Face ID to unlock Bonde and confirm actions on your account.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 	<string>Select a profile picture for your Bonde account.</string>
 	<key>CFBundleDevelopmentRegion</key>

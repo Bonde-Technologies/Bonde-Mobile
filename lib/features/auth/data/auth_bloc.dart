@@ -19,6 +19,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({required this._api, required this._session, this._feedback})
     : super(const AuthInitial()) {
     on<AuthLoginRequested>(_onLogin);
+    on<AuthMfaLoginRequested>(_onMfaLogin);
     on<AuthRegisterRequested>(_onRegister);
     on<AuthVerifyEmailRequested>(_onVerifyEmail);
     on<AuthResendVerificationOtp>(_onResendOtp);
@@ -66,28 +67,28 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       // reports it as a generic failure and the user retries a password that
       // was in fact correct.
       if (data['mfaRequired'] == true) {
-        emit(AuthTwoFactorRequired(email: event.email));
+        final challengeId = data['challengeId'] as String?;
+        if (challengeId == null || challengeId.isEmpty) {
+          emit(
+            const AuthFailure(
+              'Unable to start two-factor verification. Sign in again.',
+            ),
+          );
+          return;
+        }
+        emit(
+          AuthTwoFactorRequired(
+            email: event.email,
+            challengeId: challengeId,
+            expiresAt: DateTime.now().add(
+              Duration(seconds: (data['expiresIn'] as num?)?.toInt() ?? 300),
+            ),
+          ),
+        );
         return;
       }
 
-      final accessToken =
-          (data['accessToken'] ?? data['access_token'] ?? data['token'])
-              as String?;
-      final refreshToken =
-          (data['refreshToken'] ?? data['refresh_token']) as String?;
-      final expiresIn = (data['expiresIn'] as num?)?.toInt() ?? 900;
-      final expiry = DateTime.now().add(Duration(seconds: expiresIn));
-
-      if (accessToken == null) {
-        emit(const AuthFailure('Login failed. Please try again.'));
-        return;
-      }
-
-      await _session.onAuthSuccess(
-        accessToken: accessToken,
-        refreshToken: refreshToken ?? '',
-        expiry: expiry,
-      );
+      await _completeLogin(data);
       // Signing in never requests phone verification. Only registration does
       // (via the email-verification handoff); afterwards an unverified phone is
       // nudged by the dashboard banner, not gated at the router.
@@ -99,6 +100,62 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       }
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));
+    }
+  }
+
+  Future<void> _completeLogin(Map<String, dynamic> data) async {
+    final access =
+        (data['accessToken'] ?? data['access_token'] ?? data['token'])
+            as String?;
+    final refresh = (data['refreshToken'] ?? data['refresh_token']) as String?;
+    if (access == null ||
+        access.isEmpty ||
+        refresh == null ||
+        refresh.isEmpty) {
+      throw const FormatException('Login failed. Please sign in again.');
+    }
+    await _session.onAuthSuccess(
+      accessToken: access,
+      refreshToken: refresh,
+      expiry: DateTime.now().add(
+        Duration(seconds: (data['expiresIn'] as num?)?.toInt() ?? 900),
+      ),
+    );
+  }
+
+  Future<void> _onMfaLogin(
+    AuthMfaLoginRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    if (!DateTime.now().isBefore(event.challenge.expiresAt)) {
+      emit(
+        const AuthFailure(
+          'Two-factor verification expired. Sign in again for a new code attempt.',
+        ),
+      );
+      return;
+    }
+    try {
+      final response = await _api.post<Map<String, dynamic>>(
+        Endpoints.authLoginMfa,
+        data: {
+          'challengeId': event.challenge.challengeId,
+          'code': event.code.trim(),
+        },
+      );
+      await _completeLogin(response.data!);
+      emit(const AuthSuccess());
+    } on Exception catch (e) {
+      final message = e is ApiFailure
+          ? e.message
+          : 'Unable to verify the code.';
+      // The server consumes a challenge even when its code is rejected.
+      emit(
+        AuthFailure(
+          '$message Sign in again to start a new verification attempt.',
+        ),
+      );
     }
   }
 
@@ -183,8 +240,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           registrationToken: registrationToken,
         ),
       );
-    } on Exception catch (_) {
-      // Resend is best-effort; the user can retry from the button.
+    } on Exception catch (e) {
+      emit(
+        AuthFailure(
+          e is ApiFailure
+              ? e.message
+              : 'Unable to resend the verification code. Please try again.',
+        ),
+      );
     }
   }
 

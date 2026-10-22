@@ -1,5 +1,6 @@
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
@@ -8,6 +9,7 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
+import 'package:bonde/core/widgets/bonde_text_field.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/login_screen.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
@@ -113,7 +115,7 @@ class _RecordingApiClient extends ApiClient {
     if (data is Map<String, dynamic>) postedBodies.add(data);
     final error = nextError;
     if (error != null) throw error;
-    final body = mfaRequired
+    final body = mfaRequired && path != Endpoints.authLoginMfa
         ? <String, dynamic>{
             'mfaRequired': true,
             'challengeId': 'challenge-1',
@@ -355,7 +357,7 @@ void main() {
     expect(find.text('Home'), findsNothing);
   });
 
-  testWidgets('2FA challenge is reported as unsupported, not a bad password', (
+  testWidgets('2FA challenge accepts a code before creating a session', (
     tester,
   ) async {
     final harness = await pumpLogin(tester);
@@ -368,7 +370,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     // The password was accepted — the app must not imply it was wrong.
-    expect(find.textContaining('two-factor'), findsOneWidget);
+    expect(find.text('Two-factor authentication'), findsOneWidget);
     expect(find.text('Invalid credentials'), findsNothing);
 
     // No tokens were issued, so nothing may be treated as a session...
@@ -381,6 +383,22 @@ void main() {
     expect(AppGlobals.pendingAutoLogin, isNull);
 
     expect(harness.bloc.state, isA<AuthTwoFactorRequired>());
+    await tester.enterText(
+      find.descendant(
+        of: find.widgetWithText(BondeTextField, 'Authentication code'),
+        matching: find.byType(TextField),
+      ),
+      '123456',
+    );
+    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(harness.apiClient.postedBodies.last, {
+      'challengeId': 'challenge-1',
+      'code': '123456',
+    });
+    expect(harness.tokenStorage.accessToken, 'access-token-123');
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('forgot password links to forgot-password route', (tester) async {

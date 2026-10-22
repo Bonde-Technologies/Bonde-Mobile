@@ -18,7 +18,10 @@ import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'core/widgets/bonde_processing_overlay.dart';
+import 'features/approvals/approval_center_cubit.dart';
 import 'features/auth/presentation/session_cubit.dart';
+import 'features/cards/cards_list_cubit.dart';
+import 'features/notifications/notification_cubit.dart';
 import 'features/profile/presentation/profile_session_preferences.dart';
 
 /// Bonde application root.
@@ -74,6 +77,9 @@ class _BondeAppState extends State<BondeApp> {
   @override
   void dispose() {
     _router.routeInformationProvider.removeListener(_processingRouteChanged);
+    _router.dispose();
+    getIt<DioProvider>().onSessionExpired = null;
+    getIt<DioProvider>().onTokensRefreshed = null;
     _sessionCubit.close();
     super.dispose();
   }
@@ -99,6 +105,15 @@ class _BondeAppState extends State<BondeApp> {
           case SessionLoggedOut():
           case SessionExpired():
             unawaited(sync.stop());
+            if (getIt.isRegistered<CardsListCubit>()) {
+              getIt<CardsListCubit>().reset();
+            }
+            if (getIt.isRegistered<NotificationCubit>()) {
+              getIt<NotificationCubit>().reset();
+            }
+            if (getIt.isRegistered<ApprovalCenterCubit>()) {
+              getIt<ApprovalCenterCubit>().reset();
+            }
           default:
             break;
         }

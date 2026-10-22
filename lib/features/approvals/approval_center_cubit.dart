@@ -3,6 +3,7 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+import '../wallet/data/wallet_repository.dart';
 import 'data/approval_item.dart';
 import 'data/approvals_repository.dart';
 
@@ -69,6 +70,7 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
   int _page = 1;
   bool _hasMore = true;
   bool _loadingMore = false;
+  int _request = 0;
 
   /// Sticky backend query filter, set by [load] and reused by [loadMore] so a
   /// tab refetch keeps paging the same feed.
@@ -79,7 +81,18 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
     return state is ApprovalCenterLoaded ? state : null;
   }
 
+  void reset() {
+    _request++;
+    _filter = null;
+    _page = 1;
+    _hasMore = true;
+    _loadingMore = false;
+    if (!isClosed) emit(const ApprovalCenterInitial());
+  }
+
   Future<void> load({bool refresh = true, String? filter}) async {
+    final request = ++_request;
+    _loadingMore = false;
     _filter = filter;
     _page = 1;
     _hasMore = true;
@@ -91,9 +104,11 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
         pageSize: _pageSize,
         filter: _filter,
       );
+      if (isClosed || request != _request) return;
       _hasMore = page.hasNextPage;
       emit(ApprovalCenterLoaded(items: page.items, hasMore: _hasMore));
     } on ApiFailure catch (failure, stackTrace) {
+      if (isClosed || request != _request) return;
       _log.error('[approvals] load failed', failure, stackTrace);
       if (_current == null) {
         emit(ApprovalCenterFailure(failure));
@@ -114,14 +129,17 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
     if (current == null || !current.hasMore) return;
     if (_loadingMore) return;
 
+    final request = _request;
+    final nextPage = _page + 1;
     _loadingMore = true;
     try {
       final next = await _repository.list(
-        page: _page + 1,
+        page: nextPage,
         pageSize: _pageSize,
         filter: _filter,
       );
-      _page += 1;
+      if (isClosed || request != _request) return;
+      _page = nextPage;
       _hasMore = next.hasNextPage;
       emit(
         ApprovalCenterLoaded(
@@ -130,6 +148,7 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
         ),
       );
     } on ApiFailure catch (failure, stackTrace) {
+      if (isClosed || request != _request) return;
       _log.error('[approvals] loadMore failed', failure, stackTrace);
       emit(
         ApprovalCenterLoaded(
@@ -139,13 +158,14 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
         ),
       );
     } finally {
-      _loadingMore = false;
+      if (request == _request) _loadingMore = false;
     }
   }
 
   /// Optimistically re-tints the card, then records the decision. Returns
   /// whether the server accepted it (false ⇒ revert + state.error).
   Future<bool> decide(ApprovalItem item, {required bool approve}) async {
+    final request = _request;
     final current = _current;
     if (current == null) return false;
 
@@ -161,6 +181,8 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
 
     try {
       final updated = await _repository.decide(id: item.id, approve: approve);
+      walletRevision.value++;
+      if (isClosed || request != _request) return false;
       final latest = _current;
       if (latest == null) return true;
       emit(
@@ -172,6 +194,7 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
       return true;
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[approvals] decide failed', failure, stackTrace);
+      if (isClosed || request != _request) return false;
       final latest = _current;
       if (latest != null) {
         emit(

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/utils/date_helpers.dart';
 import 'profile_widgets.dart';
 
 const _faq = <(String, String, String)>[
@@ -236,11 +237,78 @@ class SupportTicketScreen extends StatelessWidget {
           ProfileGroup(
             title: m['role'] == 'SUPPORT' ? 'Bonde support' : 'You',
             children: [
-              ProfileTile('${m['body']}', subtitle: '${m['createdAt']}'),
+              ProfileTile(
+                '${m['body']}',
+                subtitle: DateHelpers.full(DateTime.parse('${m['createdAt']}')),
+              ),
             ],
+          ),
+        if (p['status'] != 'RESOLVED')
+          _SupportReply(
+            submit: (message) async {
+              await r.post('/profile/support/$id/messages', {
+                'message': message,
+              });
+              await refresh();
+            },
+          )
+        else
+          const ProfileCopy(
+            'This request is resolved. Create a new request if you need more help.',
           ),
       ],
     ),
+  );
+}
+
+class _SupportReply extends StatefulWidget {
+  const _SupportReply({required this.submit});
+  final Future<void> Function(String) submit;
+  @override
+  State<_SupportReply> createState() => _SupportReplyState();
+}
+
+class _SupportReplyState extends State<_SupportReply> {
+  final controller = TextEditingController();
+  bool busy = false;
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      BondeTextField(
+        controller: controller,
+        label: 'Reply to support',
+        maxLines: 4,
+        enabled: !busy,
+      ),
+      SizedBox(height: context.dsH(16)),
+      BondeButton.primary(
+        label: 'Send reply',
+        isLoading: busy,
+        onPressed: () async {
+          final message = controller.text.trim();
+          if (message.isEmpty || message.length > 4000) {
+            profileMessage(context, 'Enter a reply of up to 4,000 characters.');
+            return;
+          }
+          setState(() => busy = true);
+          try {
+            await widget.submit(message);
+            if (mounted) controller.clear();
+          } catch (e) {
+            if (context.mounted) profileMessage(context, profileError(e));
+          } finally {
+            if (mounted) setState(() => busy = false);
+          }
+        },
+      ),
+    ],
   );
 }
 

@@ -23,10 +23,7 @@ Future<void> showChooseMerchantSheet({
 );
 
 class _ChooseMerchantSheet extends StatefulWidget {
-  const _ChooseMerchantSheet({
-    required this.selected,
-    required this.onToggle,
-  });
+  const _ChooseMerchantSheet({required this.selected, required this.onToggle});
 
   final List<String> selected;
   final ValueChanged<String> onToggle;

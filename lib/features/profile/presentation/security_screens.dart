@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/di/di.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/app_processing.dart';
+import '../../../core/services/biometric_enrollment.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
@@ -94,6 +95,10 @@ class _SecurityScreenState extends State<SecurityScreen> {
                               'Enable biometric access to Bonde',
                             );
                           }
+                          await recordLocalBiometricEnrollment(
+                            r.api,
+                            enabled: value,
+                          );
                           await getIt<BiometricService>().setBiometricEnabled(
                             value,
                           );

@@ -45,6 +45,17 @@ void main() {
         data: {'autoLockSeconds': 60},
       ),
     );
+    when(
+      () => api.post<dynamic>(
+        '/biometric-devices/local',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(),
+        data: <String, dynamic>{},
+      ),
+    );
     when(biometrics.isBiometricEnabled).thenAnswer((_) async => enabled);
     when(biometrics.isBiometricAvailable).thenAnswer((_) async => true);
     when(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +18,7 @@ import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/two_factor_prompt.dart';
 
 /// Email-OTP verification screen. Reached from two entry points:
 ///
@@ -149,6 +152,17 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     context.go(AppRoutes.login);
   }
 
+  Future<void> _requestSecondFactor(AuthTwoFactorRequired challenge) async {
+    final code = await showTwoFactorPrompt(context);
+    if (!mounted) return;
+    if (code == null) {
+      setState(() => _submitting = false);
+      return;
+    }
+    setState(() => _submitting = true);
+    _bloc.add(AuthMfaLoginRequested(challenge: challenge, code: code));
+  }
+
   @override
   Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
     bloc: _bloc,
@@ -168,6 +182,9 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
               state.registrationToken!.isNotEmpty) {
             setState(() => _registrationToken = state.registrationToken);
           }
+        case AuthTwoFactorRequired():
+          if (!mounted) return;
+          unawaited(_requestSecondFactor(state));
         case AuthEmailVerified():
           _continueAfterVerified();
         case AuthNeedsPhoneVerification():

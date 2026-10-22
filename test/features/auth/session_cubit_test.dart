@@ -129,6 +129,43 @@ void main() {
     });
   });
 
+  test(
+    'an older profile response cannot overwrite a later account login',
+    () async {
+      await storeLiveSession();
+      final old = Completer<Response<dynamic>>();
+      var calls = 0;
+      when(() => api.get<dynamic>(Endpoints.profile)).thenAnswer((_) async {
+        calls++;
+        return calls == 1
+            ? old.future
+            : _profileResponse({
+                ..._profile(email: 'new@example.com'),
+                'id': 'new-user',
+              });
+      });
+      final cubit = build();
+      await Future<void>.delayed(settle);
+      await cubit.onAuthSuccess(
+        accessToken: 'new-access',
+        refreshToken: 'new-refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
+      await Future<void>.delayed(settle);
+      old.complete(_profileResponse(_profile(email: 'old@example.com')));
+      await Future<void>.delayed(settle);
+      expect(
+        (cubit.state as SessionAuthenticated).user?.email,
+        'new@example.com',
+      );
+      expect(
+        (cubit.state as SessionAuthenticated).session.accessToken,
+        'new-access',
+      );
+      await cubit.close();
+    },
+  );
+
   group('restoring a live session', () {
     test('answers the passcode question before the profile', () async {
       await storeLiveSession();

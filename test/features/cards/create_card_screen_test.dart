@@ -291,15 +291,18 @@ void main() {
           () => repo.createCard(
             const CreateCardRequest(
               nickname: 'Trip card',
+              configuration: {
+                'config': {'usageLimit': 2},
+                'merchants': <String>[],
+                'categories': <String>[],
+              },
               ruleType: CardLockType.selfDestruct,
               maxSpendLimit: '10000.00',
               monthlyLimit: null,
             ),
           ),
         ).called(1);
-        verify(
-          () => repo.addLock('new_1', AddLockRequest.selfDestruct(2)),
-        ).called(1);
+        verifyNever(() => repo.addLock(any(), any()));
         expect(find.text('Card created.'), findsOneWidget);
       },
     );
@@ -340,6 +343,11 @@ void main() {
         () => repo.createCard(
           const CreateCardRequest(
             nickname: 'Rent',
+            configuration: {
+              'config': {'monthlyLimit': '7000.00'},
+              'merchants': <String>[],
+              'categories': <String>[],
+            },
             ruleType: CardLockType.budget,
             maxSpendLimit: null,
             monthlyLimit: '7000.00',
@@ -350,14 +358,12 @@ void main() {
           ),
         ),
       ).called(1);
-      verify(
-        () => repo.addLock('new_1', AddLockRequest.budget('7000.00')),
-      ).called(1);
+      verifyNever(() => repo.addLock(any(), any()));
     });
   });
 
   group('merchant flow', () {
-    testWidgets('free-text merchants become chips and per-entry posts', (
+    testWidgets('free-text merchants become chips and one atomic request', (
       tester,
     ) async {
       when(
@@ -414,18 +420,17 @@ void main() {
       expect(find.textContaining('Allowed merchant'), findsOneWidget);
       await tap(tester, cta());
 
-      verify(() => repo.addLock('new_1', AddLockRequest.merchant())).called(1);
-      verify(
-        () => repo.addMerchant(
-          'new_1',
-          const AddMerchantRequest(merchantName: 'Jumia'),
-        ),
-      ).called(1);
+      final request =
+          verify(() => repo.createCard(captureAny())).captured.single
+              as CreateCardRequest;
+      expect(request.configuration?['merchants'], ['Jumia']);
+      verifyNever(() => repo.addLock(any(), any()));
+      verifyNever(() => repo.addMerchant(any(), any()));
     });
   });
 
   group('category flow', () {
-    testWidgets('category tiles toggle the allowlist and post per selection', (
+    testWidgets('category tiles toggle the allowlist in one atomic request', (
       tester,
     ) async {
       when(
@@ -461,19 +466,12 @@ void main() {
       expect(find.textContaining('Allowed Categories'), findsOneWidget);
       await tap(tester, cta());
 
-      verify(() => repo.addLock('new_1', AddLockRequest.category())).called(1);
-      verify(
-        () => repo.addCategory(
-          'new_1',
-          const AddCategoryRequest(category: CardRestrictedCategory.groceries),
-        ),
-      ).called(1);
-      verify(
-        () => repo.addCategory(
-          'new_1',
-          const AddCategoryRequest(category: CardRestrictedCategory.dining),
-        ),
-      ).called(1);
+      final request =
+          verify(() => repo.createCard(captureAny())).captured.single
+              as CreateCardRequest;
+      expect(request.configuration?['categories'], ['GROCERIES', 'DINING']);
+      verifyNever(() => repo.addLock(any(), any()));
+      verifyNever(() => repo.addCategory(any(), any()));
     });
   });
 

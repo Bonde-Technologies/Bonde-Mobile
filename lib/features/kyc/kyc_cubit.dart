@@ -67,7 +67,15 @@ class KycCubit extends Cubit<KycState> {
     emit(KycLoaded(status: current.status, submitting: true));
     try {
       final status = await _repository.verify(bvn: bvn, nin: nin);
-      emit(KycLoaded(status: status));
+      if (isClosed) return;
+      emit(
+        KycLoaded(
+          status: status,
+          error: status.status == 'FAILED'
+              ? 'We could not verify your BVN. Check your details and try again.'
+              : null,
+        ),
+      );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[kyc] verify failed', failure, stackTrace);
       emit(KycLoaded(status: current.status, error: failure.message));

@@ -18,6 +18,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../cards/presentation/card_assets.dart';
 import '../../cards/presentation/widgets/card_png_icon.dart';
+import '../../wallet/data/wallet_repository.dart';
 import '../data/transaction_filter.dart';
 import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
@@ -44,11 +45,13 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   @override
   void initState() {
     super.initState();
+    walletRevision.addListener(_load);
     _load();
   }
 
   @override
   void dispose() {
+    walletRevision.removeListener(_load);
     _search.dispose();
     super.dispose();
   }

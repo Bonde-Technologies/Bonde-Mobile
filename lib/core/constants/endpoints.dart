@@ -9,12 +9,29 @@ abstract final class Endpoints {
   static const authResendVerificationOtp =
       '$_base/auth/resend-verification-otp';
   static const authLogin = '$_base/auth/login';
+  static const authLoginMfa = '$_base/auth/login/mfa';
   static const authRefresh = '$_base/auth/refresh';
   static const authLogout = '$_base/auth/logout';
   static const authForgotPassword = '$_base/auth/forgot-password';
   static const authVerifyResetOtp = '$_base/auth/verify-reset-otp';
   static const authResetPassword = '$_base/auth/reset-password';
   static const authMe = '$_base/auth/me';
+
+  /// Public auth failures must never rotate or clear an existing session.
+  static bool isPublicAuth(String path) {
+    final normalized = Uri.parse(path).path.replaceFirst(RegExp(r'^/api'), '');
+    return const {
+      authRegister,
+      authVerifyEmail,
+      authResendVerificationOtp,
+      authLogin,
+      authLoginMfa,
+      authRefresh,
+      authForgotPassword,
+      authVerifyResetOtp,
+      authResetPassword,
+    }.contains(normalized);
+  }
 
   // Profile / OTP
   static const profile = '$_base/profile';

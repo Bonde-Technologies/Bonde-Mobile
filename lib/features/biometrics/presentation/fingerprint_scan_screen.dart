@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/constants/endpoints.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/biometric_enrollment.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
@@ -108,25 +108,16 @@ class _FingerprintScanScreenState extends State<FingerprintScanScreen>
         return;
       }
 
+      await recordLocalBiometricEnrollment(
+        _apiClient,
+        enabled: true,
+        type: 'FINGERPRINT',
+      );
       await _biometricService.setBiometricEnabled(true);
-      unawaited(_registerDevice());
       if (!mounted) return;
       unawaited(_presentResult(isSuccess: true));
     } catch (_) {
       if (mounted) unawaited(_presentResult(isSuccess: false));
-    }
-  }
-
-  /// Best-effort server-side device enrolment. Failures are non-fatal: the
-  /// local enrollment already succeeded.
-  Future<void> _registerDevice() async {
-    try {
-      await _apiClient.post<dynamic>(
-        Endpoints.biometricDevices,
-        data: <String, dynamic>{'biometricType': 'FINGERPRINT'},
-      );
-    } on Exception {
-      // Ignored — local enrollment stands.
     }
   }
 

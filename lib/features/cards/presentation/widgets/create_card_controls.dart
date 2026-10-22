@@ -34,7 +34,11 @@ class CreateCardSearchRow extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            Icon(Icons.search, color: Brand.onSurfaceVariant, size: context.dsW(18)),
+            Icon(
+              Icons.search,
+              color: Brand.onSurfaceVariant,
+              size: context.dsW(18),
+            ),
             SizedBox(width: context.dsW(10)),
             Text(
               hint,
@@ -180,7 +184,9 @@ class CreateCardMerchantTile extends StatelessWidget {
               ),
             ),
             Icon(
-              selected ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
+              selected
+                  ? Icons.check_circle_rounded
+                  : Icons.chevron_right_rounded,
               color: selected ? Brand.primary : Brand.onSurfaceVariant,
               size: context.dsW(20),
             ),

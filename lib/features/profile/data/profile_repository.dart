@@ -5,8 +5,18 @@ import '../../../core/services/app_processing.dart';
 
 /// Owner-scoped profile APIs. Payment amounts and entitlements come from the server.
 class ProfileRepository {
-  ProfileRepository(this.api);
+  ProfileRepository(this.api, {Dio? uploadClient})
+    : _uploadClient =
+          uploadClient ??
+          Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 30),
+              sendTimeout: const Duration(seconds: 30),
+              receiveTimeout: const Duration(seconds: 30),
+            ),
+          );
   final ApiClient api;
+  final Dio _uploadClient;
   Future<Map<String, dynamic>> get(String path) async =>
       Map<String, dynamic>.from(
         (await api.get<dynamic>(path)).data as Map<String, dynamic>,
@@ -47,7 +57,7 @@ class ProfileRepository {
         'size': bytes.length,
       });
       // A separate client prevents sending the account bearer token to storage.
-      await Dio().put<dynamic>(
+      await _uploadClient.put<dynamic>(
         signed['uploadUrl'] as String,
         data: Stream.value(bytes),
         options: Options(

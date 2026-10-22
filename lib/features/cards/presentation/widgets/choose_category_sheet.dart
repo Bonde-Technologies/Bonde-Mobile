@@ -21,10 +21,7 @@ Future<void> showChooseCategorySheet({
 );
 
 class _ChooseCategorySheet extends StatefulWidget {
-  const _ChooseCategorySheet({
-    required this.selected,
-    required this.onToggle,
-  });
+  const _ChooseCategorySheet({required this.selected, required this.onToggle});
 
   final Set<CardRestrictedCategory> selected;
   final ValueChanged<CardRestrictedCategory> onToggle;
@@ -50,7 +47,9 @@ class _ChooseCategorySheetState extends State<_ChooseCategorySheet> {
     padding: EdgeInsets.all(context.dsW(20)),
     decoration: BoxDecoration(
       color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(context.dsR(24))),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(context.dsR(24)),
+      ),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

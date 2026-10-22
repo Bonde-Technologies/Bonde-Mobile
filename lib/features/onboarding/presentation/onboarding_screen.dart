@@ -64,7 +64,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _OnboardingTopBar(
           canGoBack: _currentPage > 0,
           onBack: _previousPage,
-          onSkip: _goToSignUp,
+          onSkip: _goToLogin,
         ),
         Expanded(
           child: PageView(

@@ -16,6 +16,10 @@ import 'package:bonde/core/widgets/error_view.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/notifications/notification_models.dart';
+import '../../../core/router/app_routes.dart';
+import '../../wallet/data/wallet_repository.dart';
 
 import '../data/notification_item.dart';
 import '../data/notifications_repository.dart';
@@ -86,6 +90,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     _cubit.load(filter: _filter);
   }
 
+  Future<void> _openNotification(NotificationItem item) async {
+    await _cubit.markRead(item);
+    if (!mounted) return;
+    final metadata = item.metadata ?? const <String, dynamic>{};
+    final route = NotificationDeepLink(
+      entityType: '${metadata['entityType'] ?? ''}',
+      entityId: '${metadata['entityId'] ?? ''}',
+    ).resolveRoute();
+    if (route != AppRoutes.notifications) await context.push(route);
+  }
+
   Future<void> _handleDecision(
     NotificationItem item, {
     required bool approve,
@@ -102,6 +117,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         approvalId: approvalId,
         approve: approve,
       );
+      walletRevision.value++;
+      await _cubit.markRead(item);
       if (!mounted) return;
       getIt<UiFeedbackService>().showSnackBar(
         approve ? 'Approval recorded.' : 'Approval declined.',
@@ -214,7 +231,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         _actingItemId == item.id && _actingDecision == true,
                     isDeclining:
                         _actingItemId == item.id && _actingDecision == false,
-                    onTap: () => _cubit.markRead(item),
+                    onTap: () => _openNotification(item),
                     onApprove: () => _handleDecision(item, approve: true),
                     onDecline: () => _handleDecision(item, approve: false),
                   ),

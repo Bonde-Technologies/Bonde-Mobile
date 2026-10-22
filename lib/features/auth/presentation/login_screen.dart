@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +20,7 @@ import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
 import 'widgets/auth_page_header.dart';
+import 'widgets/two_factor_prompt.dart';
 
 /// Login screen: collects email/password and submits an
 /// [AuthLoginRequested] through [AuthBloc].
@@ -81,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _submit() {
-    if (!_canSubmit) return;
+    if (_submitting || !_canSubmit) return;
     setState(() => _submitting = true);
     _bloc.add(
       AuthLoginRequested(
@@ -89,6 +92,17 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _passwordController.text,
       ),
     );
+  }
+
+  Future<void> _requestSecondFactor(AuthTwoFactorRequired challenge) async {
+    final code = await showTwoFactorPrompt(context);
+    if (!mounted) return;
+    if (code == null) {
+      setState(() => _submitting = false);
+      return;
+    }
+    setState(() => _submitting = true);
+    _bloc.add(AuthMfaLoginRequested(challenge: challenge, code: code));
   }
 
   @override
@@ -107,16 +121,8 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         case AuthTwoFactorRequired():
           if (!mounted) return;
-          // Password was correct; the account just needs a second factor this
-          // app cannot present. Say so instead of implying a bad password —
-          // otherwise the user keeps retyping credentials that are fine.
           setState(() => _submitting = false);
-          getIt<UiFeedbackService>().showSnackBar(
-            'This account has two-factor authentication enabled, which this '
-            'app does not support yet. Sign in on the web console, or remove '
-            '2FA there first.',
-            type: FeedbackType.error,
-          );
+          unawaited(_requestSecondFactor(state));
         case AuthEmailVerificationRequired():
           if (!mounted) return;
           // 403 — email not yet verified. Hold the credentials in memory

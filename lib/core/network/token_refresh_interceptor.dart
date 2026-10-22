@@ -28,100 +28,102 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
   /// kept in step with storage.
   final Future<void> Function()? onTokensRefreshed;
 
-  bool _isRefreshing = false;
+  Future<void>? _refreshing;
 
   @override
   Future<void> onError(
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    final isUnauthorized = err.response?.statusCode == 401;
-    // Backstop only. The real loop protection is that the refresh Dio has no
-    // interceptors, so a 401 from /auth/refresh cannot reach this method at
-    // all — this branch is unreachable today. It stays as a guard against
-    // someone later registering this interceptor on the refresh Dio, where it
-    // would turn a rejected refresh into an infinite loop.
-    final isRefreshCall = err.requestOptions.path.endsWith(
-      Endpoints.authRefresh,
-    );
-
-    // Never attempt recovery on the refresh call itself or non-401 errors.
-    if (!isUnauthorized || isRefreshCall) {
+    if (err.response?.statusCode != 401 ||
+        Endpoints.isPublicAuth(err.requestOptions.path)) {
       return handler.next(err);
     }
-
+    final failedAuthorization = err.requestOptions.headers['Authorization'];
     try {
-      await _refreshTokens();
-      final response = await _retry(err.requestOptions);
-      return handler.resolve(response);
-    } on DioException {
-      // Refresh failed — session is dead.
-      await _tokenStorage.clearAll();
-      await onSessionExpired?.call();
-      // Propagate the ORIGINAL failure, not the refresh failure. The refresh
-      // error is an internal recovery detail: a locally-thrown "missing refresh
-      // token" carries no response at all, and a rejected refresh carries the
-      // *refresh* endpoint's 401. Either way it would replace the answer the
-      // server actually gave the caller, discarding `response.statusCode` and
-      // `response.data` — so `mapDioError` could read neither the status nor the
-      // server message, and a rejected sign-in collapsed to
-      // `DioExceptionType.unknown` / `FailureKind.unknown` instead of surfacing
-      // e.g. "Invalid email or password".
+      final currentToken = await _tokenStorage.readAccessToken();
+      // Queued 401s can arrive after a previous request already rotated tokens.
+      if (failedAuthorization == null ||
+          currentToken == null ||
+          failedAuthorization == 'Bearer $currentToken') {
+        await (_refreshing ??= _refreshTokens().whenComplete(
+          () => _refreshing = null,
+        ));
+      }
+    } on DioException catch (failure) {
+      // A network/server outage is retryable and must not sign the user out.
+      if (failure.response?.statusCode == 400 ||
+          failure.response?.statusCode == 401 ||
+          failure.response?.statusCode == 403 ||
+          failure.error is FormatException) {
+        await _tokenStorage.clearAll();
+        await onSessionExpired?.call();
+      }
       return handler.next(err);
+    }
+    try {
+      return handler.resolve(await _retry(err.requestOptions));
+    } on DioException catch (failure) {
+      // Retried requests may fail independently of a successful token refresh.
+      if (failure.response?.statusCode == 401) {
+        await _tokenStorage.clearAll();
+        await onSessionExpired?.call();
+      }
+      return handler.next(failure);
     }
   }
 
   Future<void> _refreshTokens() async {
-    // Single-flight: concurrent 401s wait on the same refresh.
-    while (_isRefreshing) {
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    }
-    _isRefreshing = true;
-    try {
-      final refreshToken = await _tokenStorage.readRefreshToken();
-      if (refreshToken == null || refreshToken.isEmpty) {
-        throw DioException(
-          requestOptions: RequestOptions(path: ''),
-          type: DioExceptionType.unknown,
-          error: 'Missing refresh token',
-        );
-      }
-
-      final response = await _refreshDio.post<Map<String, dynamic>>(
-        Endpoints.authRefresh,
-        data: <String, dynamic>{'refreshToken': refreshToken},
+    final refreshToken = await _tokenStorage.readRefreshToken();
+    if (refreshToken == null || refreshToken.isEmpty) {
+      throw DioException(
+        requestOptions: RequestOptions(path: ''),
+        type: DioExceptionType.unknown,
+        error: const FormatException('Missing refresh token'),
       );
-
-      final data = response.data ?? const <String, dynamic>{};
-      final access =
-          (data['accessToken'] ?? data['access_token'] ?? data['token'])
-              as String?;
-      final refresh =
-          (data['refreshToken'] ?? data['refresh_token']) as String?;
-      if (access == null || access.isEmpty) {
-        throw DioException(
-          requestOptions: response.requestOptions,
-          error: 'Malformed refresh response',
-        );
-      }
-
-      final expiresIn = (data['expiresIn'] as num?)?.toInt() ?? 0;
-      final expiry = expiresIn > 0
-          ? DateTime.now().add(Duration(seconds: expiresIn))
-          : DateTime.now().add(const Duration(minutes: 15));
-
-      await _tokenStorage.saveTokens(
-        accessToken: access,
-        refreshToken: refresh ?? refreshToken,
-        expiry: expiry,
-      );
-      // Storage is the source of truth; without this the cubit keeps serving
-      // the pre-refresh AuthSessionData, so `expiry` goes permanently stale
-      // and `isExpired` latches true.
-      await onTokensRefreshed?.call();
-    } finally {
-      _isRefreshing = false;
     }
+
+    final response = await _refreshDio.post<Map<String, dynamic>>(
+      Endpoints.authRefresh,
+      data: <String, dynamic>{'refreshToken': refreshToken},
+    );
+
+    final data = response.data ?? const <String, dynamic>{};
+    final rawAccess =
+        data['accessToken'] ?? data['access_token'] ?? data['token'];
+    final access = rawAccess is String ? rawAccess : null;
+    final rawRefresh = data['refreshToken'] ?? data['refresh_token'];
+    final refresh = rawRefresh is String ? rawRefresh : null;
+    if (access == null || access.isEmpty) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        error: const FormatException('Malformed refresh response'),
+      );
+    }
+
+    final expiresIn = data['expiresIn'] is num
+        ? (data['expiresIn'] as num).toInt()
+        : 0;
+    final expiry = expiresIn > 0
+        ? DateTime.now().add(Duration(seconds: expiresIn))
+        : DateTime.now().add(const Duration(minutes: 15));
+
+    if (await _tokenStorage.readRefreshToken() != refreshToken) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        type: DioExceptionType.cancel,
+        error: 'Session changed during refresh',
+      );
+    }
+    await _tokenStorage.saveTokens(
+      accessToken: access,
+      refreshToken: refresh ?? refreshToken,
+      expiry: expiry,
+    );
+    // Storage is the source of truth; without this the cubit keeps serving
+    // the pre-refresh AuthSessionData, so `expiry` goes permanently stale
+    // and `isExpired` latches true.
+    await onTokensRefreshed?.call();
   }
 
   Future<Response<dynamic>> _retry(RequestOptions options) async {

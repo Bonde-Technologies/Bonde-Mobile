@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/set_design_size.dart';
@@ -151,6 +152,7 @@ class _Harness {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   Future<_Harness> pumpScreen(WidgetTester tester, {bool push = false}) async {
     setDesignSize(tester);
     mockImageAssets(tester);
@@ -220,10 +222,24 @@ void main() {
       expect(harness.binding.authCalls, 1);
       expect(harness.binding.lastReason, contains('Place your finger'));
       expect(harness.binding.enabled, isTrue);
-      expect(harness.apiClient.postedPaths, contains('/biometric-devices'));
-      expect(harness.apiClient.postedBodies.single, <String, dynamic>{
-        'biometricType': 'FINGERPRINT',
-      });
+      expect(
+        harness.apiClient.postedPaths,
+        contains('/biometric-devices/local'),
+      );
+      expect(
+        harness.apiClient.postedBodies.single,
+        containsPair('biometricType', 'FINGERPRINT'),
+      );
+      expect(
+        harness.apiClient.postedBodies.single,
+        containsPair('isActive', true),
+      );
+      expect(harness.apiClient.postedBodies.single['deviceId'], isNotEmpty);
+      expect(harness.apiClient.postedBodies.single['deviceName'], isNotEmpty);
+      expect(
+        harness.apiClient.postedBodies.single,
+        isNot(contains('publicKey')),
+      );
       // Green ring + check badge over the viewport.
       expect(find.text('Fingerprint verified successfully'), findsOneWidget);
       expect(

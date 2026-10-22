@@ -11,6 +11,12 @@ final class AuthLoginRequested extends AuthEvent {
   final String password;
 }
 
+final class AuthMfaLoginRequested extends AuthEvent {
+  const AuthMfaLoginRequested({required this.challenge, required this.code});
+  final AuthTwoFactorRequired challenge;
+  final String code;
+}
+
 final class AuthRegisterRequested extends AuthEvent {
   const AuthRegisterRequested({
     required this.email,

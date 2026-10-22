@@ -35,11 +35,24 @@ class NotificationDeepLink {
 
   /// Resolves to a routable location or falls back to the feed.
   String resolveRoute() {
+    if (entityId.trim().isEmpty ||
+        entityId.contains('/') ||
+        entityId.contains('?') ||
+        entityId.contains('#')) {
+      return AppRoutes.notifications;
+    }
     switch (entityType) {
       case 'card':
         return AppRoutes.cardDetail.withArg(entityId);
       case 'transaction':
         return AppRoutes.transactionDetail.withArg(entityId);
+      case 'approval':
+      case 'transaction_approval':
+        return AppRoutes.approvalDetail.withArg(entityId);
+      case 'profile':
+        return AppRoutes.profile;
+      case 'support-ticket':
+        return '${AppRoutes.profile}/support/$entityId';
       case 'chat':
         return AppRoutes.chatDetail.withChatArg(entityId);
       default:

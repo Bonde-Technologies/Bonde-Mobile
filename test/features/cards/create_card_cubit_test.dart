@@ -277,290 +277,104 @@ void main() {
     });
   });
 
-  group('submit orchestration', () {
+  group('atomic submission', () {
     for (final variant in CardVariant.values) {
-      test('${variant.label} submits its generated name when blank', () async {
-        cubit.selectVariant(variant);
-        cubit.setNickname('   ');
-        setValidRules();
-        expect(cubit.next(), isTrue);
-        expect(cubit.next(), isTrue);
-        when(
-          () => repo.createCard(any()),
-        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-        when(
-          () => repo.addLock('new_1', any()),
-        ).thenAnswer((_) async => sampleLock());
-        when(
-          () => repo.addMerchant('new_1', any()),
-        ).thenAnswer((_) async => sampleMerchant());
-        when(
-          () => repo.addCategory('new_1', any()),
-        ).thenAnswer((_) async => sampleCategory());
-
-        expect(await cubit.submit(), isTrue);
-        final request =
-            verify(() => repo.createCard(captureAny())).captured.single
-                as CreateCardRequest;
-        expect(request.nickname, '${variant.label} Card');
-        expect(
-          request.maxSpendLimit,
-          cubit.state.requiresMaxSpendLimit ? '10000.00' : null,
-        );
-        expect(cubit.state.nickname, '   ');
-      });
+      test(
+        '${variant.label} sends its rules with a single creation request',
+        () async {
+          cubit.selectVariant(variant);
+          cubit.setNickname('   ');
+          setValidRules();
+          expect(cubit.next(), isTrue);
+          expect(cubit.next(), isTrue);
+          when(
+            () => repo.createCard(any()),
+          ).thenAnswer((_) async => sampleCard(id: 'new_1'));
+          expect(await cubit.submit(), isTrue);
+          final request =
+              verify(() => repo.createCard(captureAny())).captured.single
+                  as CreateCardRequest;
+          expect(request.nickname, '${variant.label} Card');
+          expect(
+            request.maxSpendLimit,
+            cubit.state.requiresMaxSpendLimit ? '10000.00' : null,
+          );
+          if (variant == CardVariant.standard) {
+            expect(request.configuration, isNull);
+          } else {
+            expect(request.configuration?['config'], cubit.lockRequest.config);
+            expect(request.ruleType, cubit.lockRequest.lockType);
+            if (variant == CardVariant.merchantLocked) {
+              expect(request.configuration?['merchants'], ['Jumia']);
+            }
+            if (variant == CardVariant.categoryLocked) {
+              expect(request.configuration?['categories'], ['GROCERIES']);
+            }
+            if (variant == CardVariant.budgetLocked) {
+              expect(request.monthlyLimit, '7000.00');
+            }
+          }
+          verifyNever(() => repo.addLock(any(), any()));
+          verifyNever(() => repo.addMerchant(any(), any()));
+          verifyNever(() => repo.addCategory(any(), any()));
+          expect(cubit.state.isSubmitting, isFalse);
+        },
+      );
     }
 
-    test('self-destruct creates the card and attaches the lock', () async {
-      expect(toReview(), isTrue);
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.selfDestruct),
-      );
-
-      final ok = await cubit.submit();
-
-      expect(ok, isTrue);
-      verify(
-        () => repo.createCard(
-          const CreateCardRequest(
-            nickname: 'Weekend',
-            ruleType: CardLockType.selfDestruct,
-            maxSpendLimit: '10000.00',
-            monthlyLimit: null,
-          ),
-        ),
-      ).called(1);
-      verify(
-        () => repo.addLock('new_1', AddLockRequest.selfDestruct(1)),
-      ).called(1);
-      verifyNever(() => repo.addMerchant(any(), any()));
-      verifyNever(() => repo.addCategory(any(), any()));
-      expect(cubit.state.isSubmitting, isFalse);
-    });
-
-    test('budget-locked sends monthlyLimit on the card and the lock', () async {
+    test('budget preferences travel in the same request', () async {
       cubit.selectVariant(CardVariant.budgetLocked);
-      cubit.setNickname('Rent');
-      expect(cubit.next(), isTrue);
-      cubit.setMonthlyLimit('7000');
-      expect(cubit.next(), isTrue);
-
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.budget));
-
-      expect(await cubit.submit(), isTrue);
-
-      verify(
-        () => repo.createCard(
-          const CreateCardRequest(
-            nickname: 'Rent',
-            ruleType: CardLockType.budget,
-            maxSpendLimit: null,
-            monthlyLimit: '7000.00',
-            allowTopUp: true,
-            notifyHalfSpent: true,
-            notifyLowBalance: true,
-            notifyBudgetReached: true,
-          ),
-        ),
-      ).called(1);
-      verify(
-        () => repo.addLock('new_1', AddLockRequest.budget('7000.00')),
-      ).called(1);
-    });
-
-    test('budget toggles travel with the create request', () async {
-      cubit.selectVariant(CardVariant.budgetLocked);
-      cubit.setNickname('Rent');
-      expect(cubit.next(), isTrue);
-      cubit.setMonthlyLimit('7000');
+      setValidRules();
+      cubit.next();
+      cubit.next();
       cubit.setAllowTopUp(false);
       cubit.setNotifyLowBalance(false);
-      expect(cubit.next(), isTrue);
-
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.budget));
-
+      when(() => repo.createCard(any())).thenAnswer((_) async => sampleCard());
       expect(await cubit.submit(), isTrue);
-
-      verify(
-        () => repo.createCard(
-          const CreateCardRequest(
-            nickname: 'Rent',
-            ruleType: CardLockType.budget,
-            monthlyLimit: '7000.00',
-            allowTopUp: false,
-            notifyHalfSpent: true,
-            notifyLowBalance: false,
-            notifyBudgetReached: true,
-          ),
-        ),
-      ).called(1);
-    });
-
-    test('non-budget variants send the typed max spend cap', () async {
-      cubit.setMaxSpendLimit('10000');
-      expect(toReview(), isTrue);
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(() => repo.addLock('new_1', any())).thenAnswer(
-        (_) async => sampleLock(lockType: CardLockType.selfDestruct),
-      );
-
-      expect(await cubit.submit(), isTrue);
-
-      verify(
-        () => repo.createCard(
-          const CreateCardRequest(
-            nickname: 'Weekend',
-            ruleType: CardLockType.selfDestruct,
-            maxSpendLimit: '10000.00',
-            monthlyLimit: null,
-          ),
-        ),
-      ).called(1);
-    });
-
-    test('merchant variant posts the allowlist entries one per call', () async {
-      cubit.selectVariant(CardVariant.merchantLocked);
-      cubit.setNickname('Stores');
-      cubit.setMaxSpendLimit('10000');
-      expect(cubit.next(), isTrue);
-      cubit.addMerchant('Jumia');
-      cubit.addMerchant('Konga');
-      expect(cubit.next(), isTrue);
-
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.merchant));
-      when(
-        () => repo.addMerchant('new_1', any()),
-      ).thenAnswer((_) async => sampleMerchant());
-
-      expect(await cubit.submit(), isTrue);
-
-      verify(() => repo.addLock('new_1', AddLockRequest.merchant())).called(1);
-      verify(
-        () => repo.addMerchant(
-          'new_1',
-          const AddMerchantRequest(merchantName: 'Jumia'),
-        ),
-      ).called(1);
-      verify(
-        () => repo.addMerchant(
-          'new_1',
-          const AddMerchantRequest(merchantName: 'Konga'),
-        ),
-      ).called(1);
-    });
-
-    test('category variant posts an allowlist entry per selection', () async {
-      cubit.selectVariant(CardVariant.categoryLocked);
-      cubit.setNickname('Food');
-      cubit.setMaxSpendLimit('10000');
-      expect(cubit.next(), isTrue);
-      cubit.toggleCategory(CardRestrictedCategory.groceries);
-      cubit.toggleCategory(CardRestrictedCategory.dining);
-      expect(cubit.next(), isTrue);
-
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.category));
-      when(
-        () => repo.addCategory('new_1', any()),
-      ).thenAnswer((_) async => sampleCategory());
-
-      expect(await cubit.submit(), isTrue);
-
-      verify(() => repo.addLock('new_1', AddLockRequest.category())).called(1);
-      verify(
-        () => repo.addCategory(
-          'new_1',
-          const AddCategoryRequest(category: CardRestrictedCategory.groceries),
-        ),
-      ).called(1);
-      verify(
-        () => repo.addCategory(
-          'new_1',
-          const AddCategoryRequest(category: CardRestrictedCategory.dining),
-        ),
-      ).called(1);
+      final request =
+          verify(() => repo.createCard(captureAny())).captured.single
+              as CreateCardRequest;
+      expect(request.allowTopUp, isFalse);
+      expect(request.notifyLowBalance, isFalse);
     });
 
     test(
-      'standard variants create without any lock or allowlist calls',
+      'a failed atomic create stays retryable without follow-up writes',
       () async {
-        cubit.selectVariant(CardVariant.standard);
-        expect(toReview(nickname: 'Plain'), isTrue);
-        when(
-          () => repo.createCard(any()),
-        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-
-        expect(await cubit.submit(), isTrue);
-
+        expect(toReview(), isTrue);
+        when(() => repo.createCard(any())).thenThrow(
+          const ApiFailure(
+            kind: FailureKind.business,
+            message: 'Limit reached',
+          ),
+        );
+        expect(await cubit.submit(), isFalse);
+        expect(cubit.state.error, 'Limit reached');
+        expect(cubit.state.isSubmitting, isFalse);
         verifyNever(() => repo.addLock(any(), any()));
-        verifyNever(() => repo.addMerchant(any(), any()));
-        verifyNever(() => repo.addCategory(any(), any()));
       },
     );
 
-    test('a failed create returns false and surfaces the failure', () async {
-      expect(toReview(), isTrue);
-      when(() => repo.createCard(any())).thenThrow(
-        const ApiFailure(kind: FailureKind.business, message: 'Limit reached'),
-      );
-
-      expect(await cubit.submit(), isFalse);
-      expect(cubit.state.error, 'Limit reached');
-      expect(cubit.state.isSubmitting, isFalse);
-      verifyNever(() => repo.addLock(any(), any()));
-    });
-
-    test('an unexpected error keeps the card from being created', () async {
+    test('an unexpected error leaves the form available for retry', () async {
       expect(toReview(), isTrue);
       when(() => repo.createCard(any())).thenThrow(StateError('boom'));
-
       expect(await cubit.submit(), isFalse);
       expect(cubit.state.error, 'Something went wrong. Please try again.');
     });
 
-    test('submit re-validates defensively when called early', () async {
-      final ok = await cubit.submit();
-
-      expect(ok, isFalse);
-      expect(cubit.state.error, 'Enter a maximum spending limit for the card.');
+    test('invalid forms never reach the server', () async {
+      expect(await cubit.submit(), isFalse);
       verifyNever(() => repo.createCard(any()));
     });
 
-    test('a second submit is a no-op while one is in flight', () async {
+    test('a second submit is ignored while creation is in flight', () async {
       expect(toReview(), isTrue);
-      final Completer<CardDto> completer = Completer<CardDto>();
-      when(() => repo.createCard(any())).thenAnswer((_) => completer.future);
-
+      final completion = Completer<CardDto>();
+      when(() => repo.createCard(any())).thenAnswer((_) => completion.future);
       final first = cubit.submit();
-      final second = await cubit.submit();
-      completer.complete(sampleCard(id: 'new_1'));
-      await first;
-
-      expect(second, isFalse);
+      expect(await cubit.submit(), isFalse);
+      completion.complete(sampleCard());
+      expect(await first, isTrue);
       verify(() => repo.createCard(any())).called(1);
     });
   });

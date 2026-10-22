@@ -2,6 +2,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../wallet/data/wallet_repository.dart';
 import 'data/approval_item.dart';
 import 'data/approvals_repository.dart';
 
@@ -74,6 +75,7 @@ class ApprovalDetailCubit extends Cubit<ApprovalDetailState> {
         id: current.item.id,
         approve: approve,
       );
+      walletRevision.value++;
       emit(ApprovalDetailLoaded(item: updated));
       return true;
     } on ApiFailure catch (failure, stackTrace) {

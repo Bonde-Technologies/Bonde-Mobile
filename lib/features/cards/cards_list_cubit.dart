@@ -138,6 +138,7 @@ class CardsListCubit extends Cubit<CardsListState> {
   int _page = 1;
   bool _hasMore = true;
   bool _loadingMore = false;
+  int _request = 0;
 
   CardsListLoaded? get _current {
     final state = this.state;
@@ -146,6 +147,17 @@ class CardsListCubit extends Cubit<CardsListState> {
 
   CardsFilter get filter =>
       CardsFilter(status: _status, variantType: _variantType);
+
+  void reset() {
+    _request++;
+    _query = '';
+    _status = CardsStatusFilter.all;
+    _variantType = null;
+    _page = 1;
+    _hasMore = true;
+    _loadingMore = false;
+    if (!isClosed) emit(const CardsListInitial());
+  }
 
   Future<void> showAll() {
     _query = '';
@@ -186,20 +198,22 @@ class CardsListCubit extends Cubit<CardsListState> {
     final current = _current;
     if (current == null || !current.hasMore || _loadingMore) return;
 
+    final request = _request;
+    final nextPage = _page + 1;
     _loadingMore = true;
     try {
       final next = await _repository.list(
-        page: _page + 1,
+        page: nextPage,
         pageSize: _pageSize,
         q: _query,
         filter: _status.backendFilter,
       );
-      _page += 1;
-      _hasMore = next.hasNextPage;
       final variants = await _loadVariants(next.items);
-      if (isClosed) return;
+      if (isClosed || request != _request) return;
       final latest = _current;
       if (latest == null) return;
+      _page = nextPage;
+      _hasMore = next.hasNextPage;
       emit(
         latest.copyWith(
           items: <CardDto>[...latest.items, ...next.items],
@@ -209,15 +223,17 @@ class CardsListCubit extends Cubit<CardsListState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] loadMore failed', failure, stackTrace);
-      if (isClosed) return;
+      if (isClosed || request != _request) return;
       final latest = _current;
       if (latest != null) emit(latest.copyWith(error: failure.message));
     } finally {
-      _loadingMore = false;
+      if (request == _request) _loadingMore = false;
     }
   }
 
   Future<void> _fetch() async {
+    final request = ++_request;
+    _loadingMore = false;
     try {
       final page = await _repository.list(
         page: 1,
@@ -225,10 +241,10 @@ class CardsListCubit extends Cubit<CardsListState> {
         q: _query,
         filter: _status.backendFilter,
       );
+      final variants = await _loadVariants(page.items);
+      if (isClosed || request != _request) return;
       _page = 1;
       _hasMore = page.hasNextPage;
-      final variants = await _loadVariants(page.items);
-      if (isClosed) return;
       emit(
         CardsListLoaded(
           items: page.items,
@@ -239,7 +255,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] load failed', failure, stackTrace);
-      if (isClosed) return;
+      if (isClosed || request != _request) return;
       if (_current == null) {
         emit(CardsListFailure(failure));
       } else {

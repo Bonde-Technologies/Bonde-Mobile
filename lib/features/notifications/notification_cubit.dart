@@ -53,6 +53,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
   int _page = 1;
   bool _hasMore = true;
   bool _loadingMore = false;
+  int _request = 0;
 
   /// Sticky backend query filter (e.g. `status:UNREAD`), set by [load] and
   /// reused by [loadMore] so a filter-tab refetch keeps paging the same feed.
@@ -63,7 +64,18 @@ class NotificationCubit extends Cubit<NotificationsState> {
     return state is NotificationsLoaded ? state : null;
   }
 
+  void reset() {
+    _request++;
+    _filter = null;
+    _page = 1;
+    _hasMore = true;
+    _loadingMore = false;
+    if (!isClosed) emit(const NotificationsInitial());
+  }
+
   Future<void> load({bool refresh = true, String? filter}) async {
+    final request = ++_request;
+    _loadingMore = false;
     _filter = filter;
     _page = 1;
     _hasMore = true;
@@ -75,9 +87,11 @@ class NotificationCubit extends Cubit<NotificationsState> {
         pageSize: _pageSize,
         filter: _filter,
       );
+      if (isClosed || request != _request) return;
       _hasMore = page.hasNextPage;
       emit(NotificationsLoaded(items: page.items, hasMore: _hasMore));
     } on ApiFailure catch (failure, stackTrace) {
+      if (isClosed || request != _request) return;
       _log.error('[notifications] load failed', failure, stackTrace);
       if (_current == null) {
         emit(NotificationsFailure(failure));
@@ -98,14 +112,17 @@ class NotificationCubit extends Cubit<NotificationsState> {
     if (current == null || !current.hasMore) return;
     if (_loadingMore) return;
 
+    final request = _request;
+    final nextPage = _page + 1;
     _loadingMore = true;
     try {
       final next = await _repository.list(
-        page: _page + 1,
+        page: nextPage,
         pageSize: _pageSize,
         filter: _filter,
       );
-      _page += 1;
+      if (isClosed || request != _request) return;
+      _page = nextPage;
       _hasMore = next.hasNextPage;
       emit(
         NotificationsLoaded(
@@ -114,6 +131,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
         ),
       );
     } on ApiFailure catch (failure, stackTrace) {
+      if (isClosed || request != _request) return;
       _log.error('[notifications] loadMore failed', failure, stackTrace);
       emit(
         NotificationsLoaded(
@@ -123,12 +141,13 @@ class NotificationCubit extends Cubit<NotificationsState> {
         ),
       );
     } finally {
-      _loadingMore = false;
+      if (request == _request) _loadingMore = false;
     }
   }
 
   Future<void> markRead(NotificationItem item) async {
     if (!item.isUnread) return;
+    final request = _request;
     final current = _current;
     if (current == null) return;
 
@@ -144,6 +163,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
 
     try {
       final updated = await _repository.markRead(item.id);
+      if (isClosed || request != _request) return;
       final latest = _current;
       if (latest == null) return;
       emit(
@@ -154,11 +174,12 @@ class NotificationCubit extends Cubit<NotificationsState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[notifications] markRead failed', failure, stackTrace);
+      if (isClosed || request != _request) return;
       final latest = _current;
       if (latest == null) return;
       emit(
         NotificationsLoaded(
-          items: latest.items,
+          items: _replace(latest.items, item),
           hasMore: latest.hasMore,
           error: failure.message,
         ),
@@ -167,6 +188,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
   }
 
   Future<void> markAllRead() async {
+    final request = _request;
     final current = _current;
     if (current == null) return;
 
@@ -183,11 +205,19 @@ class NotificationCubit extends Cubit<NotificationsState> {
       await _repository.markAllRead();
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[notifications] markAllRead failed', failure, stackTrace);
+      if (isClosed || request != _request) return;
       final latest = _current;
       if (latest == null) return;
       emit(
         NotificationsLoaded(
-          items: latest.items,
+          items: latest.items.map((item) {
+            final original = current.items
+                .where((old) => old.id == item.id)
+                .firstOrNull;
+            return original == null
+                ? item
+                : item.copyWith(status: original.status);
+          }).toList(),
           hasMore: latest.hasMore,
           error: failure.message,
         ),

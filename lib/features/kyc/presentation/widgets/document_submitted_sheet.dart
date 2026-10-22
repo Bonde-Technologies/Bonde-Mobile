@@ -9,17 +9,19 @@ import '../../../../core/utils/responsive.dart';
 /// `true` when the user chooses "Back to home" and to `false`/`null` when the
 /// sheet is dismissed, so the caller can decide whether to pop the route.
 class DocumentSubmittedBottomSheet extends StatelessWidget {
-  const DocumentSubmittedBottomSheet({super.key});
+  const DocumentSubmittedBottomSheet({super.key, this.verified = false});
+  final bool verified;
 
-  static Future<bool?> show(BuildContext context) => showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: Colors.black,
-    builder: (_) => const SingleChildScrollView(
-      child: DocumentSubmittedBottomSheet(),
-    ),
-  );
+  static Future<bool?> show(BuildContext context, {bool verified = false}) =>
+      showModalBottomSheet<bool>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        barrierColor: Colors.black,
+        builder: (_) => SingleChildScrollView(
+          child: DocumentSubmittedBottomSheet(verified: verified),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) => Container(
@@ -77,7 +79,7 @@ class DocumentSubmittedBottomSheet extends StatelessWidget {
         ),
         SizedBox(height: context.dsH(20)),
         Text(
-          'Document submitted',
+          verified ? 'Identity verified' : 'Document submitted',
           style: TextStyle(
             color: Brand.onSurface,
             fontSize: context.dsSp(22),
@@ -86,8 +88,9 @@ class DocumentSubmittedBottomSheet extends StatelessWidget {
         ),
         SizedBox(height: context.dsH(8)),
         Text(
-          "We're checking your BVN and ID details. This usually takes a few "
-          'minutes, but may take up to 24 hours',
+          verified
+              ? 'Your BVN has been verified. Your NIN details have been received.'
+              : "We're checking your BVN and ID details. This usually takes a few minutes, but may take up to 24 hours",
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Brand.onSurfaceVariant,
@@ -102,13 +105,22 @@ class DocumentSubmittedBottomSheet extends StatelessWidget {
             color: Brand.background,
             borderRadius: BorderRadius.circular(context.dsR(16)),
           ),
-          child: const Column(
+          child: Column(
             children: <Widget>[
-              _TimelineStep(title: 'ID details received', isCompleted: true),
-              _TimelineStep(title: 'BVN details received', isCompleted: true),
+              const _TimelineStep(
+                title: 'ID details received',
+                isCompleted: true,
+              ),
               _TimelineStep(
-                title: 'Reviewing your information',
-                isInProgress: true,
+                title: verified ? 'BVN verified' : 'BVN details received',
+                isCompleted: true,
+              ),
+              _TimelineStep(
+                title: verified
+                    ? 'Verification complete'
+                    : 'Reviewing your information',
+                isCompleted: verified,
+                isInProgress: !verified,
                 isLast: true,
               ),
             ],

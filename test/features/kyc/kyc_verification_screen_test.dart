@@ -103,9 +103,9 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Document submitted'), findsOneWidget);
-    expect(find.text('Reviewing your information'), findsOneWidget);
-    expect(find.text('In progress'), findsOneWidget);
+    expect(find.text('Identity verified'), findsOneWidget);
+    expect(find.text('Verification complete'), findsOneWidget);
+    expect(find.text('In progress'), findsNothing);
   });
 
   testWidgets('shows the confirmed state when already verified', (
@@ -138,5 +138,29 @@ void main() {
 
     expect(find.text('BVN not found'), findsOneWidget);
     expect(find.text('Document submitted'), findsNothing);
+  });
+  testWidgets('a failed verification response never presents a success sheet', (
+    tester,
+  ) async {
+    when(repository.status).thenAnswer((_) async => _pending);
+    when(
+      () => repository.verify(
+        bvn: any(named: 'bvn'),
+        nin: any(named: 'nin'),
+      ),
+    ).thenAnswer((_) async => const KycStatus(status: 'FAILED'));
+    await pump(tester);
+    await tester.enterText(find.byType(TextField).at(0), '12345678901');
+    await tester.enterText(find.byType(TextField).at(1), '98765432109');
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'We could not verify your BVN. Check your details and try again.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Document submitted'), findsNothing);
+    expect(find.text('Identity verified'), findsNothing);
   });
 }

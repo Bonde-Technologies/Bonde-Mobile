@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/core/network/auth_interceptor.dart';
 import 'package:bonde/core/network/token_refresh_interceptor.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:dio/dio.dart';
@@ -287,6 +290,110 @@ void main() {
     // wrong unit (e.g. milliseconds) or a missing offset.
     expect(expiry.difference(before).inSeconds, inInclusiveRange(880, 920));
   });
+
+  test('concurrent expired requests share the rotated token', () async {
+    final h = _Harness.build();
+    addTearDown(() => h.api.close(force: true));
+    h.api.httpClientAdapter = MockAdapter(
+      (_) => jsonResponse({'message': 'Expired'}, statusCode: 401),
+    );
+    h.api.interceptors.insert(0, AuthInterceptor(h.storage));
+    await Future.wait([
+      h.api.get<dynamic>('/profile'),
+      h.api.get<dynamic>('/wallet'),
+    ]);
+    expect(h.refreshCalls, 1);
+    expect(h.storage.clearCount, 0);
+  });
+
+  test('a refresh service outage keeps the stored session for retry', () async {
+    final h = _Harness.build(refreshStatus: 503);
+    addTearDown(() => h.api.close(force: true));
+    await captureDioError(h.api.get<dynamic>('/profile'));
+    expect(h.storage.accessToken, 'old-access');
+    expect(h.storage.clearCount, 0);
+  });
+
+  test(
+    'incorrect login credentials never rotate or clear a stored session',
+    () async {
+      final h = _Harness.build();
+      addTearDown(() => h.api.close(force: true));
+      await captureDioError(h.api.post<dynamic>(Endpoints.authLogin));
+      expect(h.refreshCalls, 0);
+      expect(h.storage.clearCount, 0);
+    },
+  );
+
+  test(
+    'an independent replay failure does not clear freshly rotated tokens',
+    () async {
+      final storage = _FakeTokenStorage(
+        accessToken: 'old',
+        refreshToken: 'refresh',
+      );
+      final refresh = Dio(BaseOptions(baseUrl: _config.apiBaseUrl))
+        ..httpClientAdapter = MockAdapter(
+          (options) => options.path == Endpoints.authRefresh
+              ? jsonResponse(_refreshBody)
+              : jsonResponse({'message': 'Temporary outage'}, statusCode: 503),
+        );
+      final api = Dio(BaseOptions(baseUrl: _config.apiBaseUrl))
+        ..httpClientAdapter = MockAdapter(
+          (_) => jsonResponse({}, statusCode: 401),
+        )
+        ..interceptors.add(
+          TokenRefreshInterceptor(refreshDio: refresh, tokenStorage: storage),
+        );
+      addTearDown(() {
+        api.close(force: true);
+        refresh.close(force: true);
+      });
+      final error = await captureDioError(api.get<dynamic>('/profile'));
+      expect(error.response?.statusCode, 503);
+      expect(storage.accessToken, 'new-access');
+      expect(storage.clearCount, 0);
+    },
+  );
+
+  test(
+    'logout during refresh cannot restore the previous session tokens',
+    () async {
+      final storage = _FakeTokenStorage(
+        accessToken: 'old',
+        refreshToken: 'refresh',
+      );
+      final held = Completer<void>();
+      final refresh = Dio(BaseOptions(baseUrl: _config.apiBaseUrl))
+        ..httpClientAdapter = MockAdapter((_) => jsonResponse(_refreshBody));
+      refresh.interceptors.add(
+        InterceptorsWrapper(
+          onResponse: (response, handler) async {
+            await held.future;
+            handler.next(response);
+          },
+        ),
+      );
+      final api = Dio(BaseOptions(baseUrl: _config.apiBaseUrl))
+        ..httpClientAdapter = MockAdapter(
+          (_) => jsonResponse({}, statusCode: 401),
+        )
+        ..interceptors.add(
+          TokenRefreshInterceptor(refreshDio: refresh, tokenStorage: storage),
+        );
+      addTearDown(() {
+        api.close(force: true);
+        refresh.close(force: true);
+      });
+      final request = captureDioError(api.get<dynamic>('/profile'));
+      await pumpEventQueue();
+      await storage.clearAll();
+      held.complete();
+      await request;
+      expect(storage.accessToken, isNull);
+      expect(storage.refreshToken, isNull);
+    },
+  );
 
   group('the original failure survives a dead refresh', () {
     // Regression: the interceptor used to propagate the *refresh* error instead

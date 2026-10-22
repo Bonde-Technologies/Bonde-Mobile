@@ -51,7 +51,6 @@ import '../../features/wallet/presentation/wallet_screen.dart';
 import '../config/app_globals.dart';
 import '../di/di.dart';
 import '../models/session_state.dart';
-import '../services/ui_feedback_service.dart';
 import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
@@ -488,7 +487,7 @@ final List<RouteBase> _routes = [
 ];
 
 // ---------------------------------------------------------------------------
-// Placeholder screens — will be replaced with real feature screens later.
+// Route fallback and authenticated tab shell.
 // ---------------------------------------------------------------------------
 
 class _ErrorScreen extends StatelessWidget {
@@ -524,8 +523,55 @@ class _AppShell extends StatelessWidget {
           unawaited(getIt<HomeCubit>().load(accountId: session.user!.id));
         }
       },
-      onActionTap: () =>
-          getIt<UiFeedbackService>().showSnackBar('Feature hub coming soon'),
+      onActionTap: () => showFeatureHub(context),
     ),
   );
+}
+
+/// Central navigation action only exposes destinations implemented in the app.
+Future<void> showFeatureHub(BuildContext context) async {
+  final router = GoRouter.of(context);
+  final destination = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (context) => SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text(
+                'Quick actions',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+            ),
+            for (final item in const [
+              (
+                'Create a card',
+                Icons.credit_card_outlined,
+                AppRoutes.createCard,
+              ),
+              ('Approvals', Icons.verified_user_outlined, AppRoutes.approvals),
+              (
+                'Notifications',
+                Icons.notifications_outlined,
+                AppRoutes.notifications,
+              ),
+              ('Profile', Icons.person_outline, AppRoutes.profile),
+              ('Settings', Icons.tune, AppRoutes.settings),
+            ])
+              ListTile(
+                leading: Icon(item.$2),
+                title: Text(item.$1),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.pop(context, item.$3),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (destination != null && context.mounted) await router.push(destination);
 }

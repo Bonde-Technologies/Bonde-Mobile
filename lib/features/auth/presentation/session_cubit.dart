@@ -7,6 +7,7 @@ import '../../../core/constants/endpoints.dart';
 import '../../../core/di/di.dart';
 import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../passcode/data/passcode_repository.dart';
 
@@ -64,6 +65,7 @@ class SessionCubit extends Cubit<SessionState> {
   /// an attempt is still in flight, and a late reply must not resurrect a
   /// session the watchdog has already torn down.
   bool _bootSettled = false;
+  int _generation = 0;
 
   /// Emits [state] unless the boot already settled while this awaited.
   ///
@@ -87,11 +89,14 @@ class SessionCubit extends Cubit<SessionState> {
     required DateTime expiry,
     AuthUserData? user,
   }) async {
+    final generation = ++_generation;
+    AppGlobals.pendingAutoLogin = null;
     await _tokenStorage.saveTokens(
       accessToken: accessToken,
       refreshToken: refreshToken,
       expiry: expiry,
     );
+    if (isClosed || generation != _generation) return;
     _bootSettled = false;
     // A fresh sign-in has just proved identity, so it starts unlocked and is
     // never a restore.
@@ -116,24 +121,23 @@ class SessionCubit extends Cubit<SessionState> {
     unawaited(_settleFreshLogin(accessToken: accessToken));
   }
 
-  /// Resolves the same two stages a restore does, for the sign-in path.
-  ///
-  /// Deliberately sequential rather than parallel: `token_refresh_interceptor`
-  /// polls a single-flight flag, so two concurrent 401s each start their own
-  /// refresh and the second one writes tokens the first has already invalidated.
-  /// One extra round trip on the sign-in path is a far better trade than a
-  /// session that breaks itself on its first request.
+  /// Resolves passcode status before hydrating this login's profile.
   Future<void> _settleFreshLogin({required String accessToken}) async {
+    final generation = _generation;
     final passcodeSet = await _resolvePasscodeSet();
+    final stored = await (
+      _tokenStorage.readAccessToken(),
+      _tokenStorage.readRefreshToken(),
+      _tokenStorage.readExpiry(),
+    ).wait;
+    if (isClosed || generation != _generation) return;
 
     if (!_emitUnlessBootSettled(
       SessionState.authenticated(
         session: AuthSessionData(
-          accessToken: accessToken,
-          refreshToken: await _tokenStorage.readRefreshToken() ?? '',
-          expiry:
-              await _tokenStorage.readExpiry() ??
-              DateTime.now().add(const Duration(minutes: 15)),
+          accessToken: stored.$1 ?? accessToken,
+          refreshToken: stored.$2 ?? '',
+          expiry: stored.$3 ?? DateTime.now().add(const Duration(minutes: 15)),
         ),
         passcodeSet: passcodeSet,
         passcodeUnlocked: true,
@@ -146,7 +150,7 @@ class SessionCubit extends Cubit<SessionState> {
     _bootSettled = true;
 
     final user = await _hydrateProfile(accessToken: accessToken);
-    if (user != null) return;
+    if (user != null || isClosed || generation != _generation) return;
 
     // Signed in, but the profile is unreadable after every retry: there is
     // nothing in flight to release the router, so end the session rather than
@@ -164,12 +168,19 @@ class SessionCubit extends Cubit<SessionState> {
   /// signed-out state is worse than a provider session lingering until it
   /// expires on its own.
   Future<void> logout() async {
+    final generation = _generation;
+    // Unregister while the account's bearer token is still available.
+    if (getIt.isRegistered<PushSessionSync>()) {
+      await getIt<PushSessionSync>().stop();
+    }
     try {
       await _apiClient.post<dynamic>(Endpoints.authLogout);
     } on Exception {
       // Best-effort — always fall through to the local teardown.
     }
-    await _endSession(const SessionState.loggedOut());
+    if (!isClosed && generation == _generation) {
+      await _endSession(const SessionState.loggedOut());
+    }
   }
 
   /// Invoked by the refresh interceptor when the session is unrecoverable.
@@ -183,6 +194,7 @@ class SessionCubit extends Cubit<SessionState> {
   /// though every request is succeeding.
   Future<void> onTokensRefreshed() async {
     final current = state;
+    final generation = _generation;
     if (current is! SessionAuthenticated) return;
 
     // One keystore round trip. This runs on every 401, so the three serial
@@ -194,6 +206,12 @@ class SessionCubit extends Cubit<SessionState> {
       _tokenStorage.readExpiry(),
     ).wait;
 
+    final latest = state;
+    if (isClosed ||
+        generation != _generation ||
+        latest is! SessionAuthenticated) {
+      return;
+    }
     final accessToken = stored.$1;
     final refreshToken = stored.$2;
     final expiry = stored.$3;
@@ -209,10 +227,10 @@ class SessionCubit extends Cubit<SessionState> {
         // `passcodeSet` is load bearing for the unlock gate, and dropping it
         // here would reset it to null — which reads as "unknown" and would
         // strand a locked user on the loading screen mid-refresh.
-        passcodeSet: current.passcodeSet,
-        user: current.user,
-        passcodeUnlocked: current.passcodeUnlocked,
-        isRestoredSession: current.isRestoredSession,
+        passcodeSet: latest.passcodeSet,
+        user: latest.user,
+        passcodeUnlocked: latest.passcodeUnlocked,
+        isRestoredSession: latest.isRestoredSession,
       ),
     );
   }
@@ -224,7 +242,9 @@ class SessionCubit extends Cubit<SessionState> {
     // land afterwards and re-authenticate the cubit, which is how a user who
     // just logged out gets silently signed back in.
     _bootSettled = true;
+    final generation = ++_generation;
     await _tokenStorage.clearAll();
+    if (isClosed || generation != _generation) return;
     // pendingAutoLogin holds a plaintext password across the register →
     // verify-email → auto-login handoff. It must never outlive the session.
     AppGlobals.pendingAutoLogin = null;
@@ -234,6 +254,7 @@ class SessionCubit extends Cubit<SessionState> {
   // ---- internals ----
 
   Future<void> _restoreSession() async {
+    final generation = ++_generation;
     try {
       // One keystore round trip instead of three. These are independent reads
       // on the same encrypted store, so paying for them serially was pure boot
@@ -244,6 +265,7 @@ class SessionCubit extends Cubit<SessionState> {
         _tokenStorage.readExpiry(),
       ).wait;
 
+      if (isClosed || generation != _generation) return;
       final accessToken = stored.$1;
       final refreshToken = stored.$2;
       final expiry = stored.$3;
@@ -279,12 +301,13 @@ class SessionCubit extends Cubit<SessionState> {
       // one question the next screen depends on: does this user get asked to
       // enter a passcode, or to create one? Everything else is deferred.
       final passcodeSet = await _resolvePasscodeSet();
+      if (isClosed || generation != _generation) return;
 
       if (passcodeSet == null) {
         // Budget expired or the answer was unreadable. Fail closed: keeping
         // tokens we cannot even confirm a passcode for would strand the user
         // in a gate with no way past it.
-        await _failBoot();
+        if (!isClosed && generation == _generation) await _failBoot();
         return;
       }
 
@@ -306,7 +329,7 @@ class SessionCubit extends Cubit<SessionState> {
       // the passcode regardless, so nothing is waiting on this yet.
       unawaited(
         _hydrateProfile(accessToken: accessToken).then((user) {
-          if (user != null) return;
+          if (user != null || isClosed || generation != _generation) return;
           // Stage 1 already answered, so the user is on the passcode screen and
           // the profile is the only thing standing between them and the rest of
           // onboarding. If it never lands there is nothing in flight to release
@@ -318,9 +341,9 @@ class SessionCubit extends Cubit<SessionState> {
         }),
       );
     } on TimeoutException {
-      await _failBoot();
+      if (!isClosed && generation == _generation) await _failBoot();
     } on Exception catch (_) {
-      await _failBoot();
+      if (!isClosed && generation == _generation) await _failBoot();
     }
   }
 
@@ -411,9 +434,11 @@ class SessionCubit extends Cubit<SessionState> {
     final current = state;
     if (current is! SessionAuthenticated) return;
 
+    final generation = _generation;
     final user = await _hydrateProfile(
       accessToken: current.session.accessToken,
     );
+    if (isClosed || generation != _generation) return;
     if (!failClosed || user != null) return;
 
     // Nothing left in flight to release the router from `/loading`.
@@ -436,8 +461,11 @@ class SessionCubit extends Cubit<SessionState> {
   /// outcome than briefly unverified navigation. Callers that are *about to
   /// need* the profile decide for themselves what an unanswered read means.
   Future<AuthUserData?> _hydrateProfile({required String accessToken}) async {
+    final generation = _generation;
     for (var attempt = 1; attempt <= _maxHydrationAttempts; attempt++) {
+      if (isClosed || generation != _generation) return null;
       final user = await _fetchProfile(accessToken: accessToken);
+      if (isClosed || generation != _generation) return null;
       if (user == null) {
         if (attempt < _maxHydrationAttempts) {
           await Future<void>.delayed(_hydrationRetryDelay);
@@ -473,9 +501,14 @@ class SessionCubit extends Cubit<SessionState> {
       final data = response.data;
       if (data is! Map<String, dynamic>) return null;
 
+      final id = data['id'];
+      final email = data['email'];
+      if (id is! String || id.isEmpty || email is! String || email.isEmpty) {
+        return null;
+      }
       return AuthUserData(
-        id: data['id'] as String? ?? '',
-        email: data['email'] as String? ?? '',
+        id: id,
+        email: email,
         isEmailVerified: data['emailVerified'] as bool? ?? false,
         isPhoneVerified: data['phoneVerified'] as bool? ?? false,
       );

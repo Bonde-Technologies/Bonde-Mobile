@@ -19,8 +19,7 @@ class MerchantCatalogEntry {
   bool matches(String query) {
     final String q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
-    return name.toLowerCase().contains(q) ||
-        category.toLowerCase().contains(q);
+    return name.toLowerCase().contains(q) || category.toLowerCase().contains(q);
   }
 }
 

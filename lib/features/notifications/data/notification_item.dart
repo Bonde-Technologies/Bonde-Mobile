@@ -52,7 +52,8 @@ sealed class NotificationItem with _$NotificationItem {
   /// every other emitters (cards, withdrawals, deposits) is informational.
   bool get isApprovalDecision {
     final String? action = metadata?['action'] as String?;
-    return metadata?['entityType'] == 'transaction_approval' &&
+    return isUnread &&
+        metadata?['entityType'] == 'transaction_approval' &&
         (action?.startsWith('approval.') ?? false) &&
         ((metadata?['entityId'] as String?) ?? '').isNotEmpty;
   }
