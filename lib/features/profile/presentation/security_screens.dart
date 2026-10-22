@@ -9,7 +9,9 @@ import '../../../core/services/biometric_enrollment.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
+import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
+import '../../../core/widgets/bonde_scrollable_body.dart';
 import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/data/passcode_repository.dart';
 import 'profile_preferences.dart';
@@ -399,94 +401,108 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      if (widget.fullScreen) SizedBox(height: context.dsH(40)),
-      Center(child: ProfileCopy(widget.title, heading: true)),
-      Text(
-        widget.subtitle,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: context.dsSp(12),
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+  Widget build(BuildContext context) {
+    final keypad = Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        for (final row in [
+          ['1', '2', '3'],
+          ['4', '5', '6'],
+          ['7', '8', '9'],
+          ['', '0', '⌫'],
+        ])
+          Padding(
+            padding: EdgeInsets.only(bottom: context.dsH(12)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: row
+                  .map(
+                    (key) => key.isEmpty
+                        ? SizedBox(width: context.dsR(64))
+                        : Semantics(
+                            label: key == '⌫' ? 'Delete digit' : key,
+                            button: true,
+                            child: BondePasscodeKey(
+                              size: 64,
+                              onTap: busy
+                                  ? null
+                                  : () => key == '⌫'
+                                        ? setState(
+                                            () => pin = pin.isEmpty
+                                                ? ''
+                                                : pin.substring(
+                                                    0,
+                                                    pin.length - 1,
+                                                  ),
+                                          )
+                                        : digit(key),
+                              child: key == '⌫'
+                                  ? Icon(
+                                      Icons.backspace_rounded,
+                                      size: context.dsR(22),
+                                    )
+                                  : Text(
+                                      key,
+                                      style: TextStyle(
+                                        fontSize: context.dsSp(24),
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                            ),
+                          ),
+                  )
+                  .toList(),
+            ),
+          ),
+      ],
+    );
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.fullScreen) SizedBox(height: context.dsH(40)),
+        Center(child: ProfileCopy(widget.title, heading: true)),
+        Text(
+          widget.subtitle,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: context.dsSp(12),
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
-      ),
-      SizedBox(height: context.dsH(16)),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(
-          4,
-          (i) => Container(
-            margin: EdgeInsets.all(context.dsR(10)),
-            width: context.dsR(12),
-            height: context.dsR(12),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: pin.length > i ? Colors.deepOrange : Colors.transparent,
-              border: Border.all(
-                color: pin.length > i
-                    ? Colors.deepOrange
-                    : Theme.of(context).colorScheme.onSurfaceVariant,
+        SizedBox(height: context.dsH(16)),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            4,
+            (i) => Container(
+              margin: EdgeInsets.all(context.dsR(10)),
+              width: context.dsR(12),
+              height: context.dsR(12),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: pin.length > i ? Colors.deepOrange : Colors.transparent,
+                border: Border.all(
+                  color: pin.length > i
+                      ? Colors.deepOrange
+                      : Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
         ),
-      ),
-      if (error.isNotEmpty) ProfileCopy(error),
-      if (busy) const ProfileCopy('Verifying…'),
-      SizedBox(height: context.dsH(widget.fullScreen ? 48 : 20)),
-      for (final row in [
-        ['1', '2', '3'],
-        ['4', '5', '6'],
-        ['7', '8', '9'],
-        ['', '0', '⌫'],
-      ])
-        Padding(
-          padding: EdgeInsets.only(bottom: context.dsH(12)),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: row
-                .map(
-                  (key) => key.isEmpty
-                      ? SizedBox(width: context.dsR(64))
-                      : Semantics(
-                          label: key == '⌫' ? 'Delete digit' : key,
-                          button: true,
-                          child: BondePasscodeKey(
-                            size: 64,
-                            onTap: busy
-                                ? null
-                                : () => key == '⌫'
-                                      ? setState(
-                                          () => pin = pin.isEmpty
-                                              ? ''
-                                              : pin.substring(
-                                                  0,
-                                                  pin.length - 1,
-                                                ),
-                                        )
-                                      : digit(key),
-                            child: key == '⌫'
-                                ? Icon(
-                                    Icons.backspace_rounded,
-                                    size: context.dsR(22),
-                                  )
-                                : Text(
-                                    key,
-                                    style: TextStyle(
-                                      fontSize: context.dsSp(24),
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                          ),
-                        ),
-                )
-                .toList(),
-          ),
-        ),
-    ],
-  );
+        if (error.isNotEmpty) ProfileCopy(error),
+        if (busy) const ProfileCopy('Verifying…'),
+        SizedBox(height: context.dsH(widget.fullScreen ? 48 : 20)),
+        if (widget.fullScreen) Expanded(child: keypad) else keypad,
+      ],
+    );
+    if (!widget.fullScreen) return content;
+    return BondeScrollableBody(
+      padding: EdgeInsets.all(context.dsW(20)),
+      child: IntrinsicHeight(child: content),
+    );
+  }
 }
 
 class ChangePasscodeScreen extends StatefulWidget {
@@ -499,13 +515,13 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
   int step = 0;
   String current = '', next = '';
   @override
-  Widget build(BuildContext context) => ProfilePage(
+  Widget build(BuildContext context) => BondeScaffold(
     title: '',
+    toolbarHeight: context.dsH(76),
     background: Theme.of(context).brightness == Brightness.dark
         ? const BondeBlurBackground()
         : null,
-    load: (r) async => {},
-    builder: (context, p, r, refresh) => ProfilePasscode(
+    body: ProfilePasscode(
       key: ValueKey(step),
       fullScreen: true,
       title: [

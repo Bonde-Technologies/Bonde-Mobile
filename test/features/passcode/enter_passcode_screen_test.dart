@@ -234,6 +234,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('keypad rows expand to fill a taller viewport', (tester) async {
+    await pumpScreen(tester, size: const Size(390, 1000));
+    final firstSpacing =
+        tester.getCenter(find.text('4')).dy -
+        tester.getCenter(find.text('1')).dy;
+    expect(
+      tester
+          .getBottomLeft(find.byKey(const ValueKey('passcode-scan-button')))
+          .dy,
+      closeTo(tester.getBottomLeft(find.byType(Scrollable).first).dy, .1),
+    );
+
+    tester.view.physicalSize = const Size(390, 1200);
+    await tester.pump();
+    final tallerSpacing =
+        tester.getCenter(find.text('4')).dy -
+        tester.getCenter(find.text('1')).dy;
+    expect(tallerSpacing, greaterThan(firstSpacing + 50));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a completed passcode calls the validate endpoint', (
     tester,
   ) async {

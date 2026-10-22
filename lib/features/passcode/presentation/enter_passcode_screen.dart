@@ -195,15 +195,8 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     centerTitle: true,
     background: const BondeBlurBackground(),
     leading: const Center(child: BondeBackButton()),
-    // The keypad is the whole point of this screen, so it is pinned and never
-    // scrolls away: [Flexible] lets the header absorb a shortfall and the
-    // `Spacer` pushes the keypad to the bottom when there is room to spare.
-    //
-    // [IntrinsicHeight] is what makes that legal inside a scroll view — a
-    // `Flexible` needs a bounded height, which a raw scroll view does not
-    // provide. It is affordable here (roughly 25 widgets) and it is also the
-    // safety valve: in landscape the keypad alone is taller than the body, so
-    // the intrinsic height wins and the page scrolls instead of clipping.
+    // Spread the rows through the remaining viewport. IntrinsicHeight keeps
+    // their minimum spacing scrollable on short screens and in landscape.
     body: BondeScrollableBody(
       padding: EdgeInsets.symmetric(
         horizontal: context.dsW(24),
@@ -212,82 +205,87 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
       child: IntrinsicHeight(
         child: Column(
           children: [
-            Flexible(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(height: context.dsH(12)),
-                  Center(
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: context.dsH(12)),
+                Center(
+                  child: Text(
+                    'Enter Passcode',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      fontSize: context.dsSp(26),
+                    ),
+                  ),
+                ),
+                SizedBox(height: context.dsH(8)),
+                Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
                     child: Text(
-                      'Enter Passcode',
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: context.dsSp(26),
-                          ),
+                      widget.reason,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: _isError ? Brand.error : Colors.white70,
+                        fontSize: context.dsSp(14),
+                        height: 1.4,
+                      ),
                     ),
                   ),
-                  SizedBox(height: context.dsH(8)),
-                  Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.dsW(16),
-                      ),
-                      child: Text(
-                        widget.reason,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: _isError ? Brand.error : Colors.white70,
-                          fontSize: context.dsSp(14),
-                          height: 1.4,
+                ),
+                SizedBox(height: context.dsH(36)),
+                // 4-digit indicator dots
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    4,
+                    (index) => AnimatedContainer(
+                      duration: const Duration(milliseconds: 150),
+                      margin: EdgeInsets.symmetric(horizontal: context.dsW(10)),
+                      width: context.dsW(14),
+                      height: context.dsW(14),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _dotColor(index),
+                        border: Border.all(
+                          color: _dotBorderColor(index),
+                          width: 1.5,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: context.dsH(36)),
-                  // 4-digit indicator dots
+                ),
+                SizedBox(height: context.dsH(36)),
+              ],
+            ),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Numeric keypad
+                  Padding(
+                    padding: EdgeInsets.only(bottom: context.dsH(16)),
+                    child: _buildKeypadRow(const ['1', '2', '3']),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(bottom: context.dsH(16)),
+                    child: _buildKeypadRow(const ['4', '5', '6']),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(bottom: context.dsH(16)),
+                    child: _buildKeypadRow(const ['7', '8', '9']),
+                  ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      4,
-                      (index) => AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        margin: EdgeInsets.symmetric(
-                          horizontal: context.dsW(10),
-                        ),
-                        width: context.dsW(14),
-                        height: context.dsW(14),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: _dotColor(index),
-                          border: Border.all(
-                            color: _dotBorderColor(index),
-                            width: 1.5,
-                          ),
-                        ),
-                      ),
-                    ),
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _buildScanButton(),
+                      _buildKeypadButton('0'),
+                      _buildDeleteButton(),
+                    ],
                   ),
-                  SizedBox(height: context.dsH(36)),
                 ],
               ),
             ),
-            // Numeric keypad
-            _buildKeypadRow(const ['1', '2', '3']),
-            SizedBox(height: context.dsH(16)),
-            _buildKeypadRow(const ['4', '5', '6']),
-            SizedBox(height: context.dsH(16)),
-            _buildKeypadRow(const ['7', '8', '9']),
-            SizedBox(height: context.dsH(16)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildScanButton(),
-                _buildKeypadButton('0'),
-                _buildDeleteButton(),
-              ],
-            ),
-            SizedBox(height: context.dsH(20)),
           ],
         ),
       ),

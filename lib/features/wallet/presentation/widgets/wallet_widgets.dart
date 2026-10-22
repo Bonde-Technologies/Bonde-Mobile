@@ -97,48 +97,53 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
         constraints: BoxConstraints(minHeight: bounds.maxHeight),
         child: Padding(
           padding: EdgeInsets.all(context.dsW(16)),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                children: [
-                  if (widget.header != null) ...[
-                    widget.header!,
-                    const SizedBox(height: 20),
-                  ],
-                  WalletPanel(
-                    child: Column(
-                      children: [
-                        Text(
-                          widget.label,
-                          style: const TextStyle(color: Brand.onSurfaceVariant),
-                        ),
-                        const SizedBox(height: 8),
-                        FittedBox(
-                          child: Text(
-                            MoneyFormatter.format(
-                              _amount,
-                              prefix: MoneyFormatter.prefixFor(widget.currency),
-                            ),
+          child: IntrinsicHeight(
+            child: Column(
+              children: [
+                Column(
+                  children: [
+                    if (widget.header != null) ...[
+                      widget.header!,
+                      const SizedBox(height: 20),
+                    ],
+                    WalletPanel(
+                      child: Column(
+                        children: [
+                          Text(
+                            widget.label,
                             style: const TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
+                              color: Brand.onSurfaceVariant,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 8),
+                          FittedBox(
+                            child: Text(
+                              MoneyFormatter.format(
+                                _amount,
+                                prefix: MoneyFormatter.prefixFor(
+                                  widget.currency,
+                                ),
+                              ),
+                              style: const TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  if (widget.showPresets)
-                    LayoutBuilder(
-                      builder: (context, size) => Wrap(
+                    const SizedBox(height: 16),
+                    if (widget.showPresets)
+                      Wrap(
                         spacing: 10,
                         runSpacing: 10,
                         children: [50, 100, 500, 1000, 5000, 10000]
                             .map(
                               (value) => SizedBox(
-                                width: (size.maxWidth - 20) / 3,
+                                width:
+                                    (bounds.maxWidth - context.dsW(32) - 20) /
+                                    3,
                                 child: OutlinedButton(
                                   style: OutlinedButton.styleFrom(
                                     backgroundColor: Brand.surfaceContainer,
@@ -174,87 +179,103 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                             )
                             .toList(),
                       ),
-                    ),
-                ],
-              ),
-              Column(
-                children: [
-                  const SizedBox(height: 24),
-                  BondeButton.primary(
-                    label: 'Continue',
-                    isLoading: widget.busy,
-                    onPressed:
-                        widget.busy || !RegExp(r'[1-9]').hasMatch(_amount)
-                        ? null
-                        : () => widget.onContinue(_amount),
-                  ),
-                  const SizedBox(height: 20),
-                  for (final row in [
-                    ['1', '2', '3'],
-                    ['4', '5', '6'],
-                    ['7', '8', '9'],
-                    ['.', '0', 'delete'],
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        children: [
-                          for (final key in row)
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                ),
-                                child: FilledButton(
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: Brand.surfaceContainer,
-                                    disabledBackgroundColor:
-                                        Brand.surfaceContainer,
-                                    foregroundColor: Brand.onSurface,
-                                    disabledForegroundColor: Brand.onSurface,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    minimumSize: const Size(0, 52),
-                                  ),
-                                  onPressed: widget.busy
-                                      ? null
-                                      : () => _key(key),
-                                  child: key == 'delete'
-                                      ? const Icon(
-                                          Icons.backspace_outlined,
-                                          semanticLabel: 'Delete digit',
-                                        )
-                                      : Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              key,
-                                              style: const TextStyle(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.w500,
+                  ],
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 24),
+                      BondeButton.primary(
+                        label: 'Continue',
+                        isLoading: widget.busy,
+                        onPressed:
+                            widget.busy || !RegExp(r'[1-9]').hasMatch(_amount)
+                            ? null
+                            : () => widget.onContinue(_amount),
+                      ),
+                      const SizedBox(height: 20),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            for (final row in [
+                              ['1', '2', '3'],
+                              ['4', '5', '6'],
+                              ['7', '8', '9'],
+                              ['.', '0', 'delete'],
+                            ])
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Row(
+                                  children: [
+                                    for (final key in row)
+                                      Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 4,
+                                          ),
+                                          child: FilledButton(
+                                            style: FilledButton.styleFrom(
+                                              backgroundColor:
+                                                  Brand.surfaceContainer,
+                                              disabledBackgroundColor:
+                                                  Brand.surfaceContainer,
+                                              foregroundColor: Brand.onSurface,
+                                              disabledForegroundColor:
+                                                  Brand.onSurface,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
                                               ),
+                                              minimumSize: const Size(0, 52),
                                             ),
-                                            if (_letters[key] != null)
-                                              Text(
-                                                _letters[key]!,
-                                                style: const TextStyle(
-                                                  color: Brand.onSurfaceVariant,
-                                                  fontSize: 9,
-                                                  letterSpacing: 1.5,
-                                                ),
-                                              ),
-                                          ],
+                                            onPressed: widget.busy
+                                                ? null
+                                                : () => _key(key),
+                                            child: key == 'delete'
+                                                ? const Icon(
+                                                    Icons.backspace_outlined,
+                                                    semanticLabel:
+                                                        'Delete digit',
+                                                  )
+                                                : Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Text(
+                                                        key,
+                                                        style: const TextStyle(
+                                                          fontSize: 20,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                      if (_letters[key] != null)
+                                                        Text(
+                                                          _letters[key]!,
+                                                          style: const TextStyle(
+                                                            color: Brand
+                                                                .onSurfaceVariant,
+                                                            fontSize: 9,
+                                                            letterSpacing: 1.5,
+                                                          ),
+                                                        ),
+                                                    ],
+                                                  ),
+                                          ),
                                         ),
+                                      ),
+                                  ],
                                 ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                ],
-              ),
-            ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

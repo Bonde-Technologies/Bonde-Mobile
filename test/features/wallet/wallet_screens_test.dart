@@ -100,6 +100,34 @@ void main() {
     await tester.tap(find.text('Continue'));
     expect(result, '100.00');
   });
+  testWidgets('amount keypad rows spread across the remaining height', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      Scaffold(
+        body: WalletAmountEntry(currency: 'NGN', onContinue: (_) {}),
+      ),
+    );
+    tester.view.physicalSize = const Size(390, 1000);
+    await tester.pump();
+    final firstSpacing =
+        tester.getCenter(find.text('4')).dy -
+        tester.getCenter(find.text('1')).dy;
+    expect(
+      tester.getBottomLeft(find.byIcon(Icons.backspace_outlined)).dy,
+      greaterThan(940),
+    );
+
+    tester.view.physicalSize = const Size(390, 1200);
+    await tester.pump();
+    final tallerSpacing =
+        tester.getCenter(find.text('4')).dy -
+        tester.getCenter(find.text('1')).dy;
+    expect(tallerSpacing, greaterThan(firstSpacing + 50));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'funding uses real deposit details and does not create a deposit',
     (tester) async {
