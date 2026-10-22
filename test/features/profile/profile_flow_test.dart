@@ -216,34 +216,31 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
-  testWidgets('change passcode fills the page below the indicators', (
-    tester,
-  ) async {
-    await pump(
-      tester,
-      const ChangePasscodeScreen(),
-      size: const Size(390, 1000),
-    );
-    final firstSpacing =
-        tester.getCenter(find.text('4')).dy -
-        tester.getCenter(find.text('1')).dy;
-    final lastKey = tester
-        .getBottomLeft(find.byIcon(Icons.backspace_rounded))
-        .dy;
-    expect(lastKey, greaterThan(940));
-    expect(lastKey, lessThan(1000));
+  testWidgets(
+    'change passcode keeps a moderately spaced keypad on tall screens',
+    (tester) async {
+      await pump(
+        tester,
+        const ChangePasscodeScreen(),
+        size: const Size(390, 1000),
+      );
+      final firstSpacing =
+          tester.getCenter(find.text('4')).dy -
+          tester.getCenter(find.text('1')).dy;
+      expect(firstSpacing, inExclusiveRange(75, 95));
 
-    await pump(
-      tester,
-      const ChangePasscodeScreen(),
-      size: const Size(390, 1200),
-    );
-    final tallerSpacing =
-        tester.getCenter(find.text('4')).dy -
-        tester.getCenter(find.text('1')).dy;
-    expect(tallerSpacing, greaterThan(firstSpacing + 50));
-    expect(tester.takeException(), isNull);
-  });
+      await pump(
+        tester,
+        const ChangePasscodeScreen(),
+        size: const Size(390, 1200),
+      );
+      final tallerSpacing =
+          tester.getCenter(find.text('4')).dy -
+          tester.getCenter(find.text('1')).dy;
+      expect(tallerSpacing, closeTo(firstSpacing, .1));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final size in [const Size(320, 568), const Size(640, 360)]) {
     testWidgets('change passcode remains usable at $size', (tester) async {

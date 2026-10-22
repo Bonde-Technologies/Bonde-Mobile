@@ -195,8 +195,8 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
     centerTitle: true,
     background: const BondeBlurBackground(),
     leading: const Center(child: BondeBackButton()),
-    // Spread the rows through the remaining viewport. IntrinsicHeight keeps
-    // their minimum spacing scrollable on short screens and in landscape.
+    // Keep the keypad roomier than the original without stretching its rows
+    // across tall screens. Short viewports can still scroll to every key.
     body: BondeScrollableBody(
       padding: EdgeInsets.symmetric(
         horizontal: context.dsW(24),
@@ -258,7 +258,8 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
                 SizedBox(height: context.dsH(36)),
               ],
             ),
-            Expanded(
+            SizedBox(
+              height: context.dsH(400),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

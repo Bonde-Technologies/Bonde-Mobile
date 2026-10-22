@@ -494,7 +494,10 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
         if (error.isNotEmpty) ProfileCopy(error),
         if (busy) const ProfileCopy('Verifying…'),
         SizedBox(height: context.dsH(widget.fullScreen ? 48 : 20)),
-        if (widget.fullScreen) Expanded(child: keypad) else keypad,
+        if (widget.fullScreen)
+          SizedBox(height: context.dsH(360), child: keypad)
+        else
+          keypad,
       ],
     );
     if (!widget.fullScreen) return content;
