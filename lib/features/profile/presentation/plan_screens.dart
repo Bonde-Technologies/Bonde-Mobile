@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/bonde_segmented_control.dart';
 import 'billing_common.dart';
 import 'profile_widgets.dart';
 import 'support_screens.dart';
@@ -28,13 +29,16 @@ class _PlanScreenState extends State<PlanScreen> {
           const ProfileCopy(
             'Compare Free and Premium, upgrade to more cards, advanced budgeting, and recurring AI credits, or stay on Free with one-time credit purchases.',
           ),
-          SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('Monthly')),
-              ButtonSegment(value: true, label: Text('Annual billing')),
+          BondeSegmentedTabs(
+            options: const [
+              BondeSegmentOption('Monthly'),
+              BondeSegmentOption('Annual billing'),
             ],
-            selected: {annual},
-            onSelectionChanged: (s) => setState(() => annual = s.first),
+            selectedIndex: annual ? 1 : 0,
+            onChanged: (index) => setState(() => annual = index == 1),
+            selectedColor: const Color(0xFF321B10),
+            selectedTextColor: Colors.white,
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
           ),
           SizedBox(height: context.dsH(20)),
           if (annual)
@@ -223,6 +227,30 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Review upgrade',
     load: loadBilling,
+    footer: (context, p, r, refresh) {
+      final premium =
+          (p['catalog'] as Map<String, dynamic>)['premium']
+              as Map<String, dynamic>;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          BondeButton.primary(
+            borderRadius: 28,
+            onPressed: consent
+                ? () => context.push(
+                    '/app/profile/purchase/${premium['id']}?consent=true',
+                  )
+                : null,
+            label: 'Upgrade to Premium',
+          ),
+          SizedBox(height: context.dsH(12)),
+          const ProfileCopy(
+            'No charge yet. Confirm your payment on the next step.',
+          ),
+        ],
+      );
+    },
     builder: (context, p, r, refresh) {
       final premium = Map<String, dynamic>.from(
         (p['catalog'] as Map<String, dynamic>)['premium']
@@ -263,16 +291,21 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
             title: 'Order summary',
             children: [
               ProfileTile(
-                'Monthly price',
+                'Proposed monthly price',
+                subtitle: 'Pending final pricing',
                 value: '${billingMoney(premium['amount'])}/month',
               ),
             ],
           ),
           ProfileCopy(
-            'Your first charge is ${billingMoney(premium['amount'])}. Premium renews monthly on your billing date until you cancel. Cancel in Subscription & billing before renewal to stop future charges.',
+            'Your first charge is ${billingMoney(premium['amount'])} when you confirm. Premium then renews for ${billingMoney(premium['amount'])} every month on the same billing date until you cancel.',
+          ),
+          const ProfileCopy(
+            'Cancel in Subscription & billing before renewal to stop future charges. Paid benefits continue through the paid period subject to final policy.',
           ),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
             value: consent,
             onChanged: (v) => setState(() => consent = v ?? false),
             title: Text(
@@ -288,19 +321,6 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
                   as String?,
             ),
             label: 'Review subscription terms',
-          ),
-          BondeButton.primary(
-            borderRadius: 28,
-            onPressed: consent
-                ? () => context.push(
-                    '/app/profile/purchase/${premium['id']}?consent=true',
-                  )
-                : null,
-            label: 'Upgrade to Premium',
-          ),
-          SizedBox(height: context.dsH(12)),
-          const ProfileCopy(
-            'No charge yet. Confirm your payment on the next step.',
           ),
         ],
       );

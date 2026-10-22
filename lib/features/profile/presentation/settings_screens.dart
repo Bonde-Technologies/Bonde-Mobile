@@ -99,17 +99,20 @@ class PreferencesScreen extends StatelessWidget {
             }
           });
 
-      Widget toggle(String title, String key, {String? description}) =>
-          ProfileTile(
-            title,
-            subtitle: description,
-            trailing: Switch.adaptive(
-              activeThumbColor: Colors.white,
-              activeTrackColor: const Color(0xFFFF4500),
-              value: p[key] == true,
-              onChanged: (value) => save(key, value),
-            ),
-          );
+      Widget toggle(
+        String title,
+        String key, {
+        String? description,
+        IconData? icon,
+      }) => ProfileTile(
+        title,
+        iconData: icon,
+        subtitle: description,
+        trailing: ProfileSwitch(
+          value: p[key] == true,
+          onChanged: (value) => save(key, value),
+        ),
+      );
       return switch (section) {
         'notifications' => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,9 +128,7 @@ class PreferencesScreen extends StatelessWidget {
                   builder: (context, local, _) => ProfileTile(
                     'Push notifications',
                     subtitle: 'On this device',
-                    trailing: Switch.adaptive(
-                      activeThumbColor: Colors.white,
-                      activeTrackColor: const Color(0xFFFF4500),
+                    trailing: ProfileSwitch(
                       value: local['pushEnabled'] != false,
                       onChanged: (value) =>
                           AppProcessing.instance.run(() async {
@@ -238,7 +239,8 @@ class PreferencesScreen extends StatelessWidget {
                 toggle(
                   'Hide balances by default',
                   'hideBalances',
-                  description: 'Reveal amounts only when you choose.',
+                  description: 'Reveal amounts only when you choose',
+                  icon: Icons.visibility_off_outlined,
                 ),
               ],
             ),
@@ -263,6 +265,26 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Language & region',
     load: (r) => r.get('/profile/preferences'),
+    footer: (context, p, r, refresh) => BondeButton.primary(
+      borderRadius: 28,
+      isLoading: busy,
+      onPressed: () async {
+        setState(() => busy = true);
+        try {
+          await r.patch('/profile/preferences', draft!);
+          await ProfilePreferences.instance.update(draft!);
+          await refresh();
+          if (context.mounted) {
+            profileMessage(context, 'Preferences saved.');
+          }
+        } catch (e) {
+          if (context.mounted) profileMessage(context, profileError(e));
+        } finally {
+          if (mounted) setState(() => busy = false);
+        }
+      },
+      label: 'Save preferences',
+    ),
     builder: (context, p, r, refresh) {
       draft ??= {
         'language': p['language'] ?? 'en',
@@ -349,26 +371,6 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
           ),
           const ProfileCopy(
             'Your account’s legal country is managed through identity verification and is separate from these preferences.',
-          ),
-          BondeButton.primary(
-            borderRadius: 28,
-            isLoading: busy,
-            onPressed: () async {
-              setState(() => busy = true);
-              try {
-                await r.patch('/profile/preferences', draft!);
-                await ProfilePreferences.instance.update(draft!);
-                await refresh();
-                if (context.mounted) {
-                  profileMessage(context, 'Preferences saved.');
-                }
-              } catch (e) {
-                if (context.mounted) profileMessage(context, profileError(e));
-              } finally {
-                if (mounted) setState(() => busy = false);
-              }
-            },
-            label: 'Save preferences',
           ),
         ],
       );

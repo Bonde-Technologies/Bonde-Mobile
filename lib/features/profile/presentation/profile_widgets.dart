@@ -23,44 +23,56 @@ void profileMessage(BuildContext context, String message) =>
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
-Future<T?> profileSheet<T>(BuildContext context, Widget child) =>
-    showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Theme.of(context).brightness == Brightness.dark
-          ? const Color(0xFF1B1B1D)
-          : Theme.of(context).colorScheme.surface,
-      showDragHandle: false,
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * .8,
-        maxWidth: BondeMetrics.maxContentWidth,
+Future<T?> profileSheet<T>(
+  BuildContext context,
+  Widget child, {
+  String? title,
+}) => showModalBottomSheet<T>(
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Theme.of(context).brightness == Brightness.dark
+      ? const Color(0xFF1B1B1D)
+      : Theme.of(context).colorScheme.surface,
+  showDragHandle: false,
+  constraints: BoxConstraints(
+    maxHeight: MediaQuery.sizeOf(context).height * .8,
+    maxWidth: BondeMetrics.maxContentWidth,
+  ),
+  builder: (context) => SafeArea(
+    child: Padding(
+      padding: EdgeInsets.only(
+        left: context.dsW(20),
+        right: context.dsW(20),
+        bottom: MediaQuery.viewInsetsOf(context).bottom + context.dsH(20),
       ),
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: context.dsW(20),
-            right: context.dsW(20),
-            bottom: MediaQuery.viewInsetsOf(context).bottom + context.dsH(20),
-          ),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: IconButton(
-                    tooltip: 'Close',
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close, size: 20),
-                  ),
+                IconButton(
+                  tooltip: 'Close',
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close, size: 20),
                 ),
-                child,
+                if (title != null)
+                  Expanded(
+                    child: Text(
+                      title,
+                      textAlign: TextAlign.end,
+                      style: TextStyle(fontSize: context.dsSp(12)),
+                    ),
+                  ),
               ],
             ),
-          ),
+            child,
+          ],
         ),
       ),
-    );
+    ),
+  ),
+);
 
 /// Shared layout for profile pages, with refresh working in loading/error/empty states.
 class ProfilePage extends StatefulWidget {
@@ -70,8 +82,18 @@ class ProfilePage extends StatefulWidget {
     required this.load,
     required this.builder,
     this.showHeader = true,
+    this.footer,
+    this.background,
   });
   final String title;
+  final Widget? background;
+  final Widget Function(
+    BuildContext,
+    Map<String, dynamic>,
+    ProfileRepository,
+    Future<void> Function(),
+  )?
+  footer;
   final bool showHeader;
   final Future<Map<String, dynamic>> Function(ProfileRepository) load;
   final Widget Function(
@@ -117,16 +139,32 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) => BondeScaffold(
     title: widget.showHeader ? widget.title : null,
     showBack: widget.showHeader,
-    background: BondeSolidBackground(
-      color: Theme.of(context).brightness == Brightness.dark
-          ? const Color(0xFF121212)
-          : Theme.of(context).scaffoldBackgroundColor,
-    ),
+    background:
+        widget.background ??
+        BondeSolidBackground(
+          color: Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xFF121212)
+              : Theme.of(context).scaffoldBackgroundColor,
+        ),
     toolbarHeight: context.dsH(76),
     titleStyle: TextStyle(
       fontSize: context.dsSp(16),
       fontWeight: FontWeight.w500,
     ),
+    bottomNavigationBar: data != null && widget.footer != null
+        ? SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                context.dsW(20),
+                context.dsH(8),
+                context.dsW(20),
+                context.dsH(20),
+              ),
+              child: widget.footer!(context, data!, repository, refresh),
+            ),
+          )
+        : null,
     body: BondeRefreshable(
       onRefresh: refresh,
       padding: EdgeInsets.all(context.dsW(20)),
@@ -159,10 +197,11 @@ class ProfileGroup extends StatelessWidget {
     super.key,
     this.title,
     this.dividers = false,
+    this.uppercaseTitle = true,
     required this.children,
   });
   final String? title;
-  final bool dividers;
+  final bool dividers, uppercaseTitle;
   final List<Widget> children;
   @override
   Widget build(BuildContext context) => Padding(
@@ -174,7 +213,7 @@ class ProfileGroup extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(bottom: context.dsH(10)),
             child: Text(
-              title!.toUpperCase(),
+              uppercaseTitle ? title!.toUpperCase() : title!,
               style: TextStyle(
                 fontSize: context.dsSp(12),
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -239,7 +278,7 @@ class ProfileTile extends StatelessWidget {
     child: Padding(
       padding: EdgeInsets.symmetric(
         horizontal: context.dsW(16),
-        vertical: context.dsH(16),
+        vertical: context.dsH(12),
       ),
       child: Row(
         children: [
@@ -436,6 +475,37 @@ class ProfileCheckRow extends StatelessWidget {
           ),
         ),
       ],
+    ),
+  );
+}
+
+/// Compact visual switch with a full touch target for profile preferences.
+class ProfileSwitch extends StatelessWidget {
+  const ProfileSwitch({
+    super.key,
+    required this.value,
+    required this.onChanged,
+  });
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 48,
+    height: 48,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onChanged == null ? null : () => onChanged!(!value),
+      child: Center(
+        child: Transform.scale(
+          scale: .7,
+          child: Switch.adaptive(
+            activeThumbColor: Colors.white,
+            activeTrackColor: const Color(0xFFFF4500),
+            value: value,
+            onChanged: onChanged,
+          ),
+        ),
+      ),
     ),
   );
 }

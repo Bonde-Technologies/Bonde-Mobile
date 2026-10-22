@@ -205,6 +205,10 @@ void main() {
         await tester.pump();
       }
       expect(submitted, isEmpty);
+      await tester.tap(find.byIcon(Icons.backspace_rounded));
+      await tester.pump();
+      await tester.tap(find.text('8'));
+      await tester.pump();
       await tester.tap(find.text('4'));
       await tester.pumpAndSettle();
       expect(submitted, ['1284']);
@@ -418,5 +422,27 @@ void main() {
       findsNWidgets(3),
     );
     expect(find.text('BVN, NIN'), findsOneWidget);
+  });
+  testWidgets('credit pack action stays visible while the choices scroll', (
+    tester,
+  ) async {
+    await pump(tester, const CreditPacksScreen(), size: const Size(320, 568));
+    final action = find.text('Continue');
+    final before = tester.getCenter(action);
+    expect(action.hitTestable(), findsOneWidget);
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, -500),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('70 credits'));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(action), before);
+    expect(action.hitTestable(), findsOneWidget);
+    final button = tester.widget<BondeButton>(
+      find.ancestor(of: action, matching: find.byType(BondeButton)),
+    );
+    expect(button.onPressed, isNotNull);
+    expect(tester.takeException(), isNull);
   });
 }

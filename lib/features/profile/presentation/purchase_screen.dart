@@ -154,6 +154,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                 order: result,
                 premium: premium,
                 currentPlan: p['plan'] as String? ?? 'FREE',
+                currentBalance: creditCount(c['total']),
                 nextBillingDate: result['nextBillingDate'] as String?,
                 onRetry: () => Navigator.pop(context, 'retry'),
                 onChange: () => Navigator.pop(context, 'change'),
@@ -186,6 +187,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
           order: order!,
           premium: premium,
           currentPlan: p['plan'] as String? ?? 'FREE',
+          currentBalance: creditCount(c['total']),
           nextBillingDate: p['periodEnd'] as String?,
           onRetry: () {
             setState(() => order = null);
@@ -206,7 +208,9 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
           SizedBox(height: context.dsH(24)),
           Center(
             child: Image.asset(
-              'assets/icons/profile/${premium ? 'renew' : 'ai_credit'}.png',
+              premium
+                  ? 'assets/icons/chat/payment_image.png'
+                  : 'assets/icons/profile/ai_credit.png',
               width: context.dsR(56),
               height: context.dsR(56),
             ),
@@ -218,21 +222,27 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               heading: true,
             ),
           ),
-          ProfileCopy(
+          Text(
             premium
-                ? 'Premium is not active yet. Your current plan stays active until payment is confirmed.'
+                ? 'Premium is not active yet. Your current ${p['plan'] == 'PREMIUM' ? 'Premium' : 'Free'} plan stays active until payment is confirmed.'
                 : 'One-time credit pack. Separate from your wallet and subscription.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: context.dsSp(12),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
-          ProfileGroup(
+          SizedBox(height: context.dsH(24)),
+          _PurchaseSummary(
             children: [
-              ProfileTile(
+              _PurchaseDetail(
                 premium ? 'Current plan' : 'Credit pack',
                 value: premium
                     ? '${p['plan'] == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
                     : '${product['credits']} credits',
               ),
-              ProfileTile('Total', value: amount),
-              ProfileTile(
+              _PurchaseDetail('Total', value: amount),
+              _PurchaseDetail(
                 'Payment method',
                 value: method == null
                     ? 'Choose payment method'
@@ -243,11 +253,15 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                     : 'New card',
               ),
               if (!premium)
-                ProfileTile('Current balance', value: '${c['total']} credits'),
+                _PurchaseDetail(
+                  'Current balance',
+                  value: '${c['total']} credits',
+                ),
             ],
           ),
           ProfileGroup(
             title: 'Payment Method',
+            uppercaseTitle: false,
             children: [
               if (method != null) ...[
                 ProfileTile(
@@ -269,7 +283,6 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               ] else ...[
                 ProfileTile(
                   'Enter card details',
-                  icon: 'card',
                   subtitle: methods['newCard'] == true
                       ? 'Pay with a new card'
                       : 'Card payments are not available yet',
@@ -278,7 +291,6 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                 ),
                 ProfileTile(
                   'Use a Bonde card',
-                  icon: 'card',
                   subtitle: 'Choose from your existing Agent Cards',
                   onTap: () async {
                     final chosen = await profileSheet<Map<String, dynamic>>(
@@ -301,7 +313,6 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                 ),
                 ProfileTile(
                   'Bonde wallet',
-                  icon: 'ai_credit',
                   subtitle: 'Pay from your wallet balance',
                   trailing: method == 'WALLET'
                       ? const Icon(Icons.check, color: Colors.deepOrange)
@@ -369,13 +380,14 @@ class _PurchaseResult extends StatelessWidget {
     required this.order,
     required this.premium,
     required this.currentPlan,
+    required this.currentBalance,
     required this.onRetry,
     required this.onChange,
     this.nextBillingDate,
   });
   final Map<String, dynamic> order;
   final bool premium;
-  final String currentPlan;
+  final String currentPlan, currentBalance;
   final String? nextBillingDate;
   final VoidCallback onRetry, onChange;
   @override
@@ -385,6 +397,7 @@ class _PurchaseResult extends StatelessWidget {
         order: order,
         premium: premium,
         currentPlan: currentPlan,
+        currentBalance: currentBalance,
         onRetry: onRetry,
         onChange: onChange,
       );
@@ -434,40 +447,43 @@ class _PurchaseResult extends StatelessWidget {
           child: Text('Successful', style: TextStyle(color: Color(0xFF43B02A))),
         ),
         SizedBox(height: context.dsH(20)),
-        ProfileGroup(
+        _PurchaseSummary(
           title: 'Transaction activity',
+          plain: true,
           children: [
-            ProfileTile(
+            _PurchaseDetail(
               'Transaction type',
               value: premium ? 'Premium subscription' : 'AI credit purchase',
             ),
-            ProfileTile(
+            _PurchaseDetail(
               premium ? 'Service provider' : 'Package',
               value: premium
                   ? 'BONDE'
                   : '${order['productName'] ?? order['productId']}',
             ),
             if (!premium)
-              ProfileTile(
+              _PurchaseDetail(
                 'Credits purchased',
                 value: '${order['credits']} credits',
               ),
-            ProfileTile('Total charged', value: billingMoney(order['amount'])),
+            _PurchaseDetail(
+              'Total charged',
+              value: billingMoney(order['amount']),
+              emphasized: true,
+            ),
             if (premium && nextBillingDate != null)
-              ProfileTile(
+              _PurchaseDetail(
                 'Next billing date',
                 value: billingDate(nextBillingDate),
               ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
-              child: BondeDetailRow(
-                label: 'Transaction ID',
-                value: '${order['transactionId'] ?? order['id']}',
-                copy: true,
-                fontSize: 11,
-              ),
+            BondeDetailRow(
+              label: 'Transaction ID',
+              value: '${order['transactionId'] ?? order['id']}',
+              copy: true,
+              fontSize: 12,
+              copyButtonSize: 24,
             ),
-            ProfileTile(
+            _PurchaseDetail(
               'Payment method',
               value: order['paymentMethod'] == 'WALLET'
                   ? 'BONDE Wallet'
@@ -493,6 +509,7 @@ class _PurchaseResult extends StatelessWidget {
         ),
         BondeButton.text(
           label: 'View Receipt',
+          foregroundColor: Theme.of(context).colorScheme.onSurface,
           onPressed: order['transactionId'] is String
               ? () => navigate(
                   AppRoutes.transactionReceipt.withArg(
@@ -511,12 +528,13 @@ class _PurchaseFailure extends StatelessWidget {
     required this.order,
     required this.premium,
     required this.currentPlan,
+    required this.currentBalance,
     required this.onRetry,
     required this.onChange,
   });
   final Map<String, dynamic> order;
   final bool premium;
-  final String currentPlan;
+  final String currentPlan, currentBalance;
   final VoidCallback onRetry, onChange;
   @override
   Widget build(BuildContext context) => Column(
@@ -547,21 +565,26 @@ class _PurchaseFailure extends StatelessWidget {
         ),
       ),
       SizedBox(height: context.dsH(24)),
-      ProfileGroup(
+      _PurchaseSummary(
         children: [
-          ProfileTile(
+          _PurchaseDetail(
             premium ? 'Current plan' : 'Credit pack',
             value: premium
                 ? '${currentPlan == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
                 : '${order['credits']} credits',
           ),
           if (premium)
-            const ProfileTile(
+            const _PurchaseDetail(
               'Premium allowance added',
               value: '0 credits added',
             ),
-          ProfileTile('Total', value: billingMoney(order['amount'])),
-          ProfileTile(
+          _PurchaseDetail('Total', value: billingMoney(order['amount'])),
+          if (!premium)
+            _PurchaseDetail(
+              'Current balance',
+              value: '$currentBalance credits',
+            ),
+          _PurchaseDetail(
             'Payment method',
             value: order['paymentMethod'] == 'WALLET'
                 ? 'Bonde wallet'
@@ -587,7 +610,74 @@ class _PurchaseFailure extends StatelessWidget {
         onPressed: onRetry,
         label: premium ? 'Retry upgrade' : 'Retry payment',
       ),
-      BondeButton.text(onPressed: onChange, label: 'Change payment method'),
+      BondeButton.text(
+        onPressed: onChange,
+        label: 'Change payment method',
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+      ),
     ],
   );
+}
+
+/// Monetary summaries use compact label/value rows, without navigation styling.
+class _PurchaseDetail extends StatelessWidget {
+  const _PurchaseDetail(
+    this.label, {
+    required this.value,
+    this.emphasized = false,
+  });
+  final String label, value;
+  final bool emphasized;
+  @override
+  Widget build(BuildContext context) => BondeDetailRow(
+    label: label,
+    value: value,
+    fontSize: 12,
+    emphasized: emphasized,
+    valueColor: emphasized ? const Color(0xFF43B02A) : null,
+  );
+}
+
+class _PurchaseSummary extends StatelessWidget {
+  const _PurchaseSummary({
+    required this.children,
+    this.title,
+    this.plain = false,
+  });
+  final List<Widget> children;
+  final String? title;
+  final bool plain;
+  @override
+  Widget build(BuildContext context) {
+    final rows = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    );
+    if (!plain) {
+      return ProfileGroup(
+        children: [
+          Padding(padding: EdgeInsets.all(context.dsW(16)), child: rows),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Divider(color: Theme.of(context).colorScheme.outlineVariant),
+        if (title != null)
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: context.dsH(12)),
+            child: Text(
+              title!,
+              style: TextStyle(
+                fontSize: context.dsSp(12),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        rows,
+        SizedBox(height: context.dsH(20)),
+      ],
+    );
+  }
 }

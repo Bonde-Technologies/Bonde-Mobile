@@ -8,6 +8,7 @@ import '../../../core/services/app_processing.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
 import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/data/passcode_repository.dart';
 import 'profile_preferences.dart';
@@ -83,9 +84,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 'Biometric access',
                 icon: 'biometric',
                 subtitle: 'Use Face ID or fingerprint to unlock Bonde',
-                trailing: Switch.adaptive(
-                  activeThumbColor: Colors.white,
-                  activeTrackColor: const Color(0xFFFF4500),
+                trailing: ProfileSwitch(
                   value: p['biometric'] == true,
                   onChanged: _busy
                       ? null
@@ -159,9 +158,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 subtitle: 'Confirm payments with biometrics',
                 trailing: ValueListenableBuilder<Map<String, dynamic>>(
                   valueListenable: ProfilePreferences.instance,
-                  builder: (context, settings, _) => Switch.adaptive(
-                    activeThumbColor: Colors.white,
-                    activeTrackColor: const Color(0xFFFF4500),
+                  builder: (context, settings, _) => ProfileSwitch(
                     value: settings['biometricApprovals'] == true,
                     onChanged: _busy
                         ? null
@@ -280,7 +277,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         ),
         BondeTextField.password(controller: current, label: 'Current password'),
         Align(
-          alignment: Alignment.centerRight,
+          alignment: Alignment.centerLeft,
           child: BondeButton.text(
             onPressed: busy ? null : _recoverPassword,
             label: 'Forgot current password?',
@@ -362,11 +359,13 @@ class ProfilePasscode extends StatefulWidget {
   const ProfilePasscode({
     super.key,
     required this.onSubmit,
+    this.fullScreen = false,
     this.title = 'Enter Passcode',
     this.subtitle = 'Passcode is required to complete the transaction',
   });
   final Future<void> Function(String) onSubmit;
   final String title, subtitle;
+  final bool fullScreen;
   @override
   State<ProfilePasscode> createState() => _ProfilePasscodeState();
 }
@@ -398,6 +397,7 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
+      if (widget.fullScreen) SizedBox(height: context.dsH(40)),
       Center(child: ProfileCopy(widget.title, heading: true)),
       Text(
         widget.subtitle,
@@ -418,16 +418,19 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
             height: context.dsR(12),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: pin.length > i
-                  ? Colors.deepOrange
-                  : Theme.of(context).colorScheme.outline,
+              color: pin.length > i ? Colors.deepOrange : Colors.transparent,
+              border: Border.all(
+                color: pin.length > i
+                    ? Colors.deepOrange
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
       ),
       if (error.isNotEmpty) ProfileCopy(error),
       if (busy) const ProfileCopy('Verifying…'),
-      SizedBox(height: context.dsH(20)),
+      SizedBox(height: context.dsH(widget.fullScreen ? 48 : 20)),
       for (final row in [
         ['1', '2', '3'],
         ['4', '5', '6'],
@@ -459,13 +462,18 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
                                                 ),
                                         )
                                       : digit(key),
-                            child: Text(
-                              key,
-                              style: TextStyle(
-                                fontSize: context.dsSp(24),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                            child: key == '⌫'
+                                ? Icon(
+                                    Icons.backspace_rounded,
+                                    size: context.dsR(22),
+                                  )
+                                : Text(
+                                    key,
+                                    style: TextStyle(
+                                      fontSize: context.dsSp(24),
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                           ),
                         ),
                 )
@@ -487,10 +495,14 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
   String current = '', next = '';
   @override
   Widget build(BuildContext context) => ProfilePage(
-    title: 'Transaction passcode',
+    title: '',
+    background: Theme.of(context).brightness == Brightness.dark
+        ? const BondeBlurBackground()
+        : null,
     load: (r) async => {},
     builder: (context, p, r, refresh) => ProfilePasscode(
       key: ValueKey(step),
+      fullScreen: true,
       title: [
         'Enter Passcode',
         'Create New Passcode',
@@ -542,6 +554,26 @@ class SessionsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Devices & sessions',
     load: (r) => r.get('/auth/sessions'),
+    footer: (context, p, r, refresh) {
+      final sessions = (p['sessions'] as List? ?? [])
+          .cast<Map<String, dynamic>>();
+      return BondeButton.primary(
+        onPressed: sessions.any((s) => s['current'] != true)
+            ? () async {
+                try {
+                  await r.api.delete<dynamic>('/auth/sessions');
+                  await refresh();
+                } catch (e) {
+                  if (context.mounted) {
+                    profileMessage(context, profileError(e));
+                  }
+                }
+              }
+            : null,
+        borderRadius: 28,
+        label: 'Sign out of other devices',
+      );
+    },
     builder: (context, p, r, refresh) {
       final sessions = (p['sessions'] as List? ?? [])
           .cast<Map<String, dynamic>>();
@@ -567,7 +599,7 @@ class SessionsScreen extends StatelessWidget {
                 ProfileTile(
                   '${s['userAgent'] ?? 'Current device'}',
                   icon: 'phone',
-                  subtitle: activity(s),
+                  subtitle: 'Bonde app · Active now',
                   value: 'Current',
                 ),
             ],
@@ -616,21 +648,6 @@ class SessionsScreen extends StatelessWidget {
           ),
           const ProfileCopy(
             'Device names may be approximate. Security alerts notify you when a new device signs in.',
-          ),
-          BondeButton.primary(
-            onPressed: sessions.any((s) => s['current'] != true)
-                ? () async {
-                    try {
-                      await r.api.delete<dynamic>('/auth/sessions');
-                      await refresh();
-                    } catch (e) {
-                      if (context.mounted) {
-                        profileMessage(context, profileError(e));
-                      }
-                    }
-                  }
-                : null,
-            label: 'Sign out of other devices',
           ),
         ],
       );

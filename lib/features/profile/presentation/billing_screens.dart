@@ -203,6 +203,11 @@ class CreditsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ProfilePage(
     title: 'AI Credit',
     load: loadBilling,
+    footer: (context, p, r, refresh) => BondeButton.primary(
+      borderRadius: 28,
+      onPressed: () => context.push('/app/profile/buy-credits'),
+      label: 'Buy Credits',
+    ),
     builder: (context, p, r, refresh) {
       final c = p['credits'] as Map<String, dynamic>;
       final granted = c['granted'] as num;
@@ -238,10 +243,10 @@ class CreditsScreen extends StatelessWidget {
                     SizedBox(height: context.dsH(6)),
                     Row(
                       children: [
-                        Image.asset(
-                          'assets/icons/profile/ai_credit.png',
-                          width: context.dsR(14),
-                          height: context.dsR(14),
+                        Icon(
+                          Icons.bolt_outlined,
+                          size: context.dsR(14),
+                          color: const Color(0xFFFF4500),
                         ),
                         SizedBox(width: context.dsW(6)),
                         Expanded(
@@ -264,6 +269,7 @@ class CreditsScreen extends StatelessWidget {
           ),
           ProfileGroup(
             title: 'Credit breakdown',
+            uppercaseTitle: false,
             children: [
               ProfileTile(
                 'Plan credits',
@@ -299,12 +305,6 @@ class CreditsScreen extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: context.dsH(40)),
-          BondeButton.primary(
-            borderRadius: 28,
-            onPressed: () => context.push('/app/profile/buy-credits'),
-            label: 'Buy Credits',
-          ),
         ],
       );
     },
@@ -323,6 +323,13 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Buy Credit',
     load: (r) => r.get('/billing/catalog'),
+    footer: (context, p, r, refresh) => BondeButton.primary(
+      borderRadius: 28,
+      onPressed: selected == null
+          ? null
+          : () => context.push('/app/profile/purchase/$selected'),
+      label: 'Continue',
+    ),
     builder: (context, p, r, refresh) {
       final packs = (p['packs'] as List).cast<Map<String, dynamic>>();
       return Column(
@@ -388,13 +395,6 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
                 ),
               ),
             ),
-          BondeButton.primary(
-            borderRadius: 28,
-            onPressed: selected == null
-                ? null
-                : () => context.push('/app/profile/purchase/$selected'),
-            label: 'Continue',
-          ),
         ],
       );
     },

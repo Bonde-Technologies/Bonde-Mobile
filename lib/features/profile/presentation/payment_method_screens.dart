@@ -20,6 +20,15 @@ class _BillingCardPickerState extends State<BillingCardPicker> {
       title: 'Choose an existing card',
       showHeader: false,
       load: (r) => r.get('/cards?pageSize=100'),
+      footer: (context, p, r, refresh) => BondeButton.primary(
+        borderRadius: 28,
+        onPressed: selected == null
+            ? null
+            : () => Navigator.pop(context, selected),
+        label: selected == null
+            ? 'Choose a card'
+            : 'Continue with •••• ${selected!['cardNumberLast4']}',
+      ),
       builder: (context, p, r, refresh) {
         final cards = (p['items'] as List? ?? [])
             .cast<Map<String, dynamic>>()
@@ -39,15 +48,6 @@ class _BillingCardPickerState extends State<BillingCardPicker> {
                 onTap: () => setState(() => selected = card),
               ),
             if (cards.isEmpty) const ProfileCopy('No cards available'),
-            BondeButton.primary(
-              borderRadius: 28,
-              onPressed: selected == null
-                  ? null
-                  : () => Navigator.pop(context, selected),
-              label: selected == null
-                  ? 'Choose a card'
-                  : 'Continue with •••• ${selected!['cardNumberLast4']}',
-            ),
           ],
         );
       },

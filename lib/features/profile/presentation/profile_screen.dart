@@ -45,6 +45,9 @@ class ProfileScreen extends StatelessWidget {
               await r.patch('/profile', {key: value});
             },
           ),
+          title: label == 'Full name'
+              ? 'Edit name'
+              : 'Edit ${label.toLowerCase()}',
         );
         if (saved == true) {
           await refresh();
@@ -307,7 +310,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 ProfileTile(
                   'About Bonde',
-                  icon: 'security',
+                  icon: 'info',
                   onTap: () => open('about'),
                 ),
               ],
@@ -428,7 +431,11 @@ class _AccountConfirmation extends StatelessWidget {
       Row(
         children: [
           Expanded(
-            child: BondeButton.outlined(
+            child: BondeButton.primary(
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHigh,
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
               onPressed: () => Navigator.pop(context, false),
               label: 'Cancel',
             ),
@@ -472,13 +479,34 @@ class _EditProfileFieldState extends State<_EditProfileField> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      ProfileCopy(
-        widget.label == 'Full name'
-            ? 'Edit name'
-            : 'Edit ${widget.label.toLowerCase()}',
-        heading: true,
+      Container(
+        padding: EdgeInsets.all(context.dsW(12)),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(context.dsR(12)),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.outlineVariant,
+          ),
+        ),
+        child: Theme(
+          data: Theme.of(context).copyWith(
+            inputDecorationTheme: Theme.of(context).inputDecorationTheme
+                .copyWith(
+                  fillColor: const Color(0xFFFF4500).withValues(alpha: .05),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(context.dsR(8)),
+                    borderSide: BorderSide(
+                      color: const Color(0xFFFF4500).withValues(alpha: .45),
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(context.dsR(8)),
+                    borderSide: const BorderSide(color: Color(0xFFFF4500)),
+                  ),
+                ),
+          ),
+          child: BondeTextField(controller: controller, label: widget.label),
+        ),
       ),
-      BondeTextField(controller: controller, label: widget.label),
       SizedBox(height: context.dsH(24)),
       BondeButton.primary(
         borderRadius: 28,

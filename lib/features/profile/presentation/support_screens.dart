@@ -18,7 +18,7 @@ const _faq = <(String, String, String)>[
   ),
   (
     'Plans & subscriptions',
-    'How can I cancel a Bonde plan?',
+    'How do I cancel a Bonde plan?',
     'Open Profile, then Subscription & billing and Cancel subscription. Your current benefits stay active until the end of the paid period. Existing cards remain available; Free-plan limits apply to new cards.',
   ),
   (
@@ -283,8 +283,18 @@ class AboutScreen extends StatelessWidget {
               fit: BoxFit.contain,
             ),
           ),
-          const Center(child: ProfileCopy('Your AI-powered wallet')),
+          Center(
+            child: Text(
+              'Your AI-powered wallet',
+              style: TextStyle(
+                fontSize: context.dsSp(14),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          SizedBox(height: context.dsH(16)),
           Center(child: ProfileCopy('Version ${info.version}')),
+          SizedBox(height: context.dsH(32)),
           const ProfileCopy(
             'Bonde brings your wallet, virtual cards and AI assistance together. Manage spending, review approvals and keep track of subscriptions in one place.',
           ),
