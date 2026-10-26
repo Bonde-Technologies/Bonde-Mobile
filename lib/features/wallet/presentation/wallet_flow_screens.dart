@@ -16,7 +16,8 @@ import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../passcode/presentation/enter_passcode_screen.dart';
+import '../../finance/finance_confirmation.dart';
+import '../../finance/finance_setup_screen.dart';
 import '../data/wallet_repository.dart';
 import 'widgets/wallet_widgets.dart';
 
@@ -73,6 +74,7 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
+      if (!await ensureFinanceReady(context)) return;
       final account = await _repo.depositAccount();
       if (!mounted) return;
       if (account['currency'] != _currency) {
@@ -149,7 +151,6 @@ class FundingDetailsScreen extends StatelessWidget {
             label: 'Back to wallet',
             onPressed: () {
               Navigator.pop(context);
-              walletRevision.value++;
               context.go(AppRoutes.wallet);
             },
           ),
@@ -615,6 +616,22 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
       );
       return;
     }
+    late final String fee;
+    try {
+      fee = await widget.repository.withdrawalFee();
+    } catch (error) {
+      if (mounted) walletError(error);
+      return;
+    }
+    if (!mounted) return;
+    if (_minor(amount) + _minor(fee) >
+        _minor(widget.wallet['balance'] as String)) {
+      getIt<UiFeedbackService>().showSnackBar(
+        'Amount and the $fee ${widget.wallet['currency']} fee exceed your available balance.',
+        type: FeedbackType.error,
+      );
+      return;
+    }
     final approved = await showWalletSheet<bool>(
       context,
       Column(
@@ -634,6 +651,10 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
             style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
           ),
           const Divider(height: 32),
+          WalletDetailRow(
+            'Fee',
+            walletMoney(fee, widget.wallet['currency'] as String),
+          ),
           WalletDetailRow('Bank', widget.account.bank.name),
           WalletDetailRow('Account number', widget.account.number),
           WalletDetailRow('Account name', widget.account.name),
@@ -649,38 +670,29 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Requires passcode or biometric validation',
+            'Requires your transaction passcode',
             style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
           ),
         ],
       ),
     );
     if (!mounted || approved != true) return;
-    var validated = false;
-    final authenticated = await walletPush<bool>(
-      context,
-      EnterPasscodeScreen(
-        onValidated: (_) {
-          if (validated) return;
-          validated = true;
-          Navigator.pop(context, true);
-        },
-      ),
-    );
-    if (!mounted || authenticated != true) return;
+    final passcode = await confirmFinance(context);
+    if (!mounted || passcode == null) return;
     setState(() => _busy = true);
     try {
       final result = await widget.repository.withdraw(
         account: widget.account,
+        passcode: passcode,
+        fee: fee,
         amount: amount,
         currency: widget.wallet['currency'] as String,
         narration: _description.text.trim(),
       );
       if (!mounted) return;
       setState(() => _busy = false);
-      walletRevision.value++;
-      final success = result['status'] == 'SUCCESS';
-      final failed = result['status'] == 'FAIL';
+      final success = result['status'] == 'SUCCEEDED';
+      final failed = ['FAILED', 'REVERSED'].contains(result['status']);
       await showWalletSheet<void>(
         context,
         Column(
@@ -731,7 +743,6 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
               label: 'Done',
               onPressed: () {
                 Navigator.pop(context);
-                walletRevision.value++;
                 context.go(AppRoutes.wallet);
               },
             ),

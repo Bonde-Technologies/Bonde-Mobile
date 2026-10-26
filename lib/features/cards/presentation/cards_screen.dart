@@ -212,7 +212,6 @@ class _CardsScreenState extends State<CardsScreen> {
                     key: ValueKey<String>(card.id),
                     card: card,
                     variant: state.variantOf(card),
-                    credentialsLoader: _cubit.credentials,
                     onTap: () => _openCard(card.id),
                   ),
                   SizedBox(height: context.dsH(12)),

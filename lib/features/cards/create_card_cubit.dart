@@ -319,7 +319,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   /// Creates the card and its complete rule configuration in one transaction.
   /// Returns whether the card was created. The screen turns a `true` result
   /// into the success snackbar + pop; the cards list refreshes on its return.
-  Future<bool> submit() async {
+  Future<bool> submit({required String passcode, String? quotedFee}) async {
     if (_state.isSubmitting || _state.checkingAccess) return false;
 
     final String? validation = _validateStep(_state.step);
@@ -347,7 +347,11 @@ class CreateCardCubit extends Cubit<CreateCardState> {
           },
         );
       }
-      await _repository.createCard(request);
+      await _repository.createCard(
+        request,
+        passcode: passcode,
+        quotedFee: quotedFee ?? _state.access!.issueFee,
+      );
       if (isClosed) return false;
       emit(_state.copyWith(isSubmitting: false));
       return true;

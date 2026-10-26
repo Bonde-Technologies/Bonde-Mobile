@@ -214,6 +214,8 @@ Map<String, dynamic> transactionJson({
 };
 
 const sampleCreationAccess = CardCreationAccess(
+  configured: true,
+  customerReady: true,
   plan: 'FREE',
   standardActive: 0,
   ruleBasedActive: 0,

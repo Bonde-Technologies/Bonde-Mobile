@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
+import '../../approvals/data/approvals_repository.dart';
 import 'notification_item.dart';
 
 /// Backend notification feed + push-device registration.
@@ -51,18 +51,16 @@ class NotificationsRepository {
     return MarkAllReadResult.fromJson(response.data!);
   }
 
-  /// Records a decision on an approval (`PATCH /approvals/:id`).
-  ///
-  /// [approve] maps to the backend `ApprovalStatus` `APPROVED`/`DECLINED`.
-  /// Only safe for [NotificationItem.isApprovalDecision] notifications, whose
-  /// metadata `entityId` is the approval id.
+  /// Uses the same passcode-bound authorization flow as Approval Center.
   Future<void> decideApproval({
     required String approvalId,
     required bool approve,
-  }) => _api.patch<void>(
-    Endpoints.approval(approvalId),
-    data: <String, dynamic>{'status': approve ? 'APPROVED' : 'DECLINED'},
-  );
+    required String passcode,
+  }) async {
+    await ApprovalsRepository(
+      _api,
+    ).decide(id: approvalId, approve: approve, passcode: passcode);
+  }
 
   /// Registers (or upserts) this install's FCM token for push routing.
   Future<void> registerDevice(String token) {

@@ -46,9 +46,10 @@ class NotificationDeepLink {
         return AppRoutes.cardDetail.withArg(entityId);
       case 'transaction':
         return AppRoutes.transactionDetail.withArg(entityId);
-      case 'approval':
-      case 'transaction_approval':
+      case 'finance_authorization':
         return AppRoutes.approvalDetail.withArg(entityId);
+      case 'finance_operation':
+        return AppRoutes.bankingActivity;
       case 'profile':
         return AppRoutes.profile;
       case 'support-ticket':

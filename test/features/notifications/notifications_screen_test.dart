@@ -18,6 +18,7 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -54,16 +55,17 @@ NotificationItem _item({
   createdAt: DateTime.now(),
 );
 
-/// A withdrawal that has an outstanding approval: the only notification shape
+/// A card purchase that has an outstanding approval: the only notification shape
 /// that should ever render Approve/Decline.
 final NotificationItem _pendingApproval = _item(
   id: 'n_approval',
-  title: 'A withdrawal needs your approval',
-  content: '₦50,000.00 withdrawal is waiting for you.',
+  title: 'A card purchase needs your approval',
+  content: '₦50,000.00 card purchase is waiting for you.',
   type: NotificationType.transaction,
   metadata: <String, dynamic>{
-    'action': 'approval.create',
-    'entityType': 'transaction_approval',
+    'action': 'finance.authorization.request',
+    'live': true,
+    'entityType': 'finance_authorization',
     'entityId': 'approval_1',
   },
 );
@@ -85,6 +87,7 @@ void main() {
   late NotificationCubit cubit;
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
@@ -108,6 +111,7 @@ void main() {
       () => repo.decideApproval(
         approvalId: any(named: 'approvalId'),
         approve: any(named: 'approve'),
+        passcode: any(named: 'passcode'),
       ),
     ).thenAnswer((_) async {});
 
@@ -182,6 +186,7 @@ void main() {
 
       await tester.tap(find.text('Unread'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
 
       verify(
         () =>
@@ -203,6 +208,7 @@ void main() {
     await pumpScreen(tester);
     await tester.tap(find.text('Unread note'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     verify(() => repo.markRead('n1')).called(1);
   });
@@ -233,9 +239,14 @@ void main() {
     await pumpScreen(tester);
     await tester.tap(find.text('Approve'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     verify(
-      () => repo.decideApproval(approvalId: 'approval_1', approve: true),
+      () => repo.decideApproval(
+        approvalId: 'approval_1',
+        approve: true,
+        passcode: '1234',
+      ),
     ).called(1);
   });
 
@@ -249,9 +260,14 @@ void main() {
     await pumpScreen(tester);
     await tester.tap(find.text('Decline'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     verify(
-      () => repo.decideApproval(approvalId: 'approval_1', approve: false),
+      () => repo.decideApproval(
+        approvalId: 'approval_1',
+        approve: false,
+        passcode: '1234',
+      ),
     ).called(1);
   });
 
@@ -328,6 +344,7 @@ void main() {
 
     completer.complete(_pageOf(<NotificationItem>[]));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.text("You're all caught up"), findsOneWidget);
   });

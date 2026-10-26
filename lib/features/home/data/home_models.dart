@@ -54,6 +54,7 @@ sealed class HomeTransaction with _$HomeTransaction {
     required String currency,
     required DateTime createdAt,
     String? description,
+    @Default(false) bool isIncoming,
   }) = _HomeTransaction;
 
   factory HomeTransaction.fromJson(Map<String, dynamic> json) =>
@@ -72,7 +73,7 @@ sealed class HomeTransaction with _$HomeTransaction {
   }
 
   /// Only credits read as positive; every other type is money leaving.
-  bool get isPositive => type == HomeTransactionType.deposit;
+  bool get isPositive => isIncoming || type == HomeTransactionType.deposit;
 
   /// True when the row settled and cleared its approval gate.
   bool get isSettled =>

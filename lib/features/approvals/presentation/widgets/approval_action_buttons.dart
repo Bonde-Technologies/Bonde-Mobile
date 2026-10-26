@@ -12,14 +12,13 @@ import '../../data/approval_item.dart';
 /// The security-review flow replaces the standard primary with a
 /// verify-and-approve button (biometric hint) per the reference design; a
 /// purchase/subscription/renewal uses the solid Approve CTA. All flows get a
-/// subtle [onModify] and a destructive [onDecline].
+/// destructive [onDecline] action.
 class ApprovalActionButtons extends StatelessWidget {
   const ApprovalActionButtons({
     super.key,
     required this.item,
     this.onApprove,
     this.onDecline,
-    this.onModify,
     this.isApproving = false,
     this.isDeclining = false,
   });
@@ -27,7 +26,6 @@ class ApprovalActionButtons extends StatelessWidget {
   final ApprovalItem item;
   final VoidCallback? onApprove;
   final VoidCallback? onDecline;
-  final VoidCallback? onModify;
   final bool isApproving;
   final bool isDeclining;
 
@@ -47,14 +45,6 @@ class ApprovalActionButtons extends StatelessWidget {
       SizedBox(height: context.dsH(12)),
       Row(
         children: <Widget>[
-          Expanded(
-            child: BondeApprovalCardButton.subtle(
-              label: 'Modify',
-              icon: Icons.edit_outlined,
-              onPressed: onModify,
-            ),
-          ),
-          SizedBox(width: context.dsW(12)),
           Expanded(
             child: BondeApprovalCardButton.destructive(
               label: 'Decline',
@@ -94,7 +84,7 @@ class ApprovalActionButtons extends StatelessWidget {
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Icon(Icons.fingerprint_rounded, size: context.dsW(22)),
+                Icon(Icons.lock_outline, size: context.dsW(22)),
                 SizedBox(width: context.dsW(10)),
                 Column(
                   mainAxisSize: MainAxisSize.min,
@@ -108,7 +98,7 @@ class ApprovalActionButtons extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Use Face ID or fingerprint',
+                      'Enter your transaction passcode',
                       style: TextStyle(
                         fontSize: context.dsSp(11),
                         color: Brand.primaryContainer,

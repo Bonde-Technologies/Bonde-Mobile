@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../finance/finance_confirmation.dart';
+import '../../finance/finance_setup_screen.dart';
 import '../cards_list_cubit.dart';
 import '../create_card_cubit.dart';
 import '../data/cards_repository.dart';
@@ -89,10 +91,36 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
   }
 
   Future<void> _submit() async {
-    final bool created = await _cubit.submit();
+    final access = _cubit.state.access;
+    if (access?.customerReady != true) {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => const FinanceSetupScreen()),
+      );
+      if (!mounted) return;
+      if (!await _cubit.checkAccess()) return;
+      if (!mounted || _cubit.state.access?.customerReady != true) return;
+    }
+    if (_cubit.state.access?.configured != true) {
+      getIt<UiFeedbackService>().showSnackBar(
+        'Card issuance is currently unavailable.',
+        type: FeedbackType.error,
+      );
+      return;
+    }
+    final quotedFee = _cubit.state.access!.issueFee;
+    final passcode = await confirmFinance(
+      context,
+      reason:
+          'Create an NGN virtual card. Issuance fee: $quotedFee NGN. You can allocate spending funds after issuance.',
+    );
+    if (!mounted || passcode == null) return;
+    final bool created = await _cubit.submit(
+      passcode: passcode,
+      quotedFee: quotedFee,
+    );
     if (!mounted || !created) return;
     getIt<UiFeedbackService>().showSnackBar(
-      'Card created.',
+      'Card request submitted. Refresh to check its status.',
       type: FeedbackType.success,
     );
     if (mounted && Navigator.of(context).canPop()) {

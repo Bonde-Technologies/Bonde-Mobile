@@ -3,7 +3,6 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-import '../wallet/data/wallet_repository.dart';
 import 'data/approval_item.dart';
 import 'data/approvals_repository.dart';
 
@@ -164,7 +163,11 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
 
   /// Optimistically re-tints the card, then records the decision. Returns
   /// whether the server accepted it (false ⇒ revert + state.error).
-  Future<bool> decide(ApprovalItem item, {required bool approve}) async {
+  Future<bool> decide(
+    ApprovalItem item, {
+    required bool approve,
+    required String passcode,
+  }) async {
     final request = _request;
     final current = _current;
     if (current == null) return false;
@@ -180,8 +183,11 @@ class ApprovalCenterCubit extends Cubit<ApprovalCenterState> {
     );
 
     try {
-      final updated = await _repository.decide(id: item.id, approve: approve);
-      walletRevision.value++;
+      final updated = await _repository.decide(
+        id: item.id,
+        approve: approve,
+        passcode: passcode,
+      );
       if (isClosed || request != _request) return false;
       final latest = _current;
       if (latest == null) return true;

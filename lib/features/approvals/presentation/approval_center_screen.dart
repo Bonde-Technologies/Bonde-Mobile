@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../finance/finance_confirmation.dart';
 import '../approval_center_cubit.dart';
 import '../data/approval_item.dart';
 import 'widgets/approval_card.dart';
@@ -82,15 +83,19 @@ class _ApprovalCenterScreenState extends State<ApprovalCenterScreen> {
     ApprovalItem item, {
     required bool approve,
   }) async {
+    final passcode = await confirmFinance(context);
+    if (!mounted || passcode == null) return;
     setState(() {
       _actingItemId = item.id;
       _actingDecision = approve;
     });
-    final ok = await _cubit.decide(item, approve: approve);
+    final ok = await _cubit.decide(item, approve: approve, passcode: passcode);
     if (!mounted) return;
     getIt<UiFeedbackService>().showSnackBar(
       ok
-          ? (approve ? 'Approval recorded.' : 'Approval declined.')
+          ? (approve
+                ? 'Retry this purchase at the merchant within five minutes.'
+                : 'Approval declined.')
           : 'Could not record the decision.',
       type: ok ? FeedbackType.success : FeedbackType.error,
     );

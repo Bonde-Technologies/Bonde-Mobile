@@ -9,6 +9,7 @@ import '../../../core/widgets/bonde_balance_card.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../finance/finance_setup_screen.dart';
 import '../../home/data/home_models.dart';
 import '../data/wallet_insights.dart';
 import '../data/wallet_repository.dart';
@@ -145,7 +146,7 @@ class _WalletScreenState extends State<WalletScreen> {
               padding: EdgeInsets.all(context.dsW(16)),
               children: [
                 BondeBalanceCard(
-                  label: 'Total Wallet Balance',
+                  label: 'Available Wallet Balance',
                   balance: walletMoney(
                     _wallet!['balance'] as String,
                     _wallet!['currency'] as String,
@@ -153,6 +154,14 @@ class _WalletScreenState extends State<WalletScreen> {
                   showFooter: false,
                   gain: '',
                   tag: null,
+                ),
+                Text(
+                  'Allocated to cards: ${_wallet!['allocated'] ?? '0.00'} · Pending: ${_wallet!['held'] ?? '0.00'}',
+                ),
+                TextButton(
+                  onPressed: () =>
+                      walletPush<void>(context, const FinanceSetupScreen()),
+                  child: const Text('Banking & activity'),
                 ),
                 const SizedBox(height: 20),
                 Row(

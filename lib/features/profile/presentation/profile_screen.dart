@@ -240,7 +240,7 @@ class ProfileScreen extends StatelessWidget {
                 ProfileTile(
                   'Identity verification',
                   icon: 'identity',
-                  subtitle: 'BVN, NIN',
+                  subtitle: 'Banking identity · BVN or NIN',
                   value: p['identityVerified'] == true
                       ? 'Verified'
                       : 'Incomplete',

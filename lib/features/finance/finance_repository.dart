@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../core/errors/api_failure.dart';
 import '../../core/network/api_client.dart';
+import '../../core/state/finance_revision.dart';
 
 class FinanceRepository {
   FinanceRepository(this.api, {FlutterSecureStorage? storage})
@@ -47,7 +48,35 @@ class FinanceRepository {
 
   /// Keep the command and key encrypted across network failures and app restarts.
   /// A retry never silently becomes a second allocation or payout.
+  static final _inFlight =
+      <String, ({String command, Future<Map<String, dynamic>> future})>{};
+
   Future<Map<String, dynamic>> execute(
+    Map<String, dynamic> command,
+    String passcode,
+  ) async {
+    if (_userId == null) await overview();
+    final owner = _userId!;
+    final encoded = jsonEncode(command);
+    final active = _inFlight[owner];
+    if (active != null) {
+      if (active.command == encoded) return active.future;
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message:
+            'Another financial action is being submitted. Wait for its result.',
+      );
+    }
+    final future = _executeCommand(command, passcode);
+    _inFlight[owner] = (command: encoded, future: future);
+    try {
+      return await future;
+    } finally {
+      if (identical(_inFlight[owner]?.future, future)) _inFlight.remove(owner);
+    }
+  }
+
+  Future<Map<String, dynamic>> _executeCommand(
     Map<String, dynamic> command,
     String passcode,
   ) async {
@@ -114,6 +143,7 @@ class FinanceRepository {
         }),
       );
     }
+    financeRevision.value++;
     return result;
   }
 

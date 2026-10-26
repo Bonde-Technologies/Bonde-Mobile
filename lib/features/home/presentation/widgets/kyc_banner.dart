@@ -49,7 +49,7 @@ class KycBanner extends StatelessWidget {
               ),
               SizedBox(height: context.dsH(2)),
               Text(
-                'Verify your BVN to unlock more',
+                'Complete your banking verification',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

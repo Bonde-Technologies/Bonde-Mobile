@@ -139,15 +139,15 @@ void main() {
     await cubit.load('card_1');
 
     when(
-      () => repo.pause('card_1'),
+      () => repo.pause('card_1', passcode: '1234'),
     ).thenAnswer((_) async => sampleCard(status: CardStatus.paused));
 
-    final ok = await cubit.setPaused(paused: true);
+    final ok = await cubit.setPaused(paused: true, passcode: '1234');
 
     expect(ok, isTrue);
     final state = cubit.state as CardDetailLoaded;
     expect(state.card.status, CardStatus.paused);
-    verify(() => repo.pause('card_1')).called(1);
+    verify(() => repo.pause('card_1', passcode: '1234')).called(1);
   });
 
   test(
@@ -156,14 +156,14 @@ void main() {
       stubHappyPath();
       await cubit.load('card_1');
 
-      when(() => repo.pause('card_1')).thenThrow(
+      when(() => repo.pause('card_1', passcode: '1234')).thenThrow(
         const ApiFailure(
           kind: FailureKind.business,
           message: 'Card is cancelled',
         ),
       );
 
-      final ok = await cubit.setPaused(paused: true);
+      final ok = await cubit.setPaused(paused: true, passcode: '1234');
 
       expect(ok, isFalse);
       final state = cubit.state as CardDetailLoaded;
@@ -176,55 +176,49 @@ void main() {
     stubHappyPath(externalReferenceId: 'flw-1');
     await cubit.load('card_1');
 
-    when(() => repo.cancel('card_1')).thenAnswer(
+    when(
+      () => repo.cancel('card_1', passcode: '1234', cancellationReason: 'lost'),
+    ).thenAnswer(
       (_) async => sampleCard(
         status: CardStatus.cancelled,
         externalReferenceId: 'flw-1',
       ),
     );
 
-    final ok = await cubit.destroy();
+    final ok = await cubit.destroy(
+      passcode: '1234',
+      cancellationReason: 'lost',
+    );
 
     expect(ok, isTrue);
     final state = cubit.state as CardDetailLoaded;
     expect(state.card.status, CardStatus.cancelled);
-    verify(() => repo.cancel('card_1')).called(1);
+    verify(
+      () => repo.cancel('card_1', passcode: '1234', cancellationReason: 'lost'),
+    ).called(1);
   });
 
   test('a failed destroy keeps the card and surfaces the error', () async {
     stubHappyPath(externalReferenceId: 'flw-1');
     await cubit.load('card_1');
 
-    when(() => repo.cancel('card_1')).thenThrow(
+    when(
+      () => repo.cancel('card_1', passcode: '1234', cancellationReason: 'lost'),
+    ).thenThrow(
       const ApiFailure(
         kind: FailureKind.business,
         message: 'Balance outstanding',
       ),
     );
 
-    final ok = await cubit.destroy();
+    final ok = await cubit.destroy(
+      passcode: '1234',
+      cancellationReason: 'lost',
+    );
 
     expect(ok, isFalse);
     final state = cubit.state as CardDetailLoaded;
     expect(state.card.status, CardStatus.active);
     expect(state.error, 'Balance outstanding');
-  });
-
-  test('delete rejects active cards without calling the API', () async {
-    stubHappyPath();
-    await cubit.load('card_1');
-    expect(await cubit.delete(), isFalse);
-    verifyNever(() => repo.delete(any()));
-  });
-
-  test('delete is available after destruction', () async {
-    stubHappyPath();
-    when(
-      () => repo.get('card_1'),
-    ).thenAnswer((_) async => sampleCard(status: CardStatus.cancelled));
-    when(() => repo.delete('card_1')).thenAnswer((_) async {});
-    await cubit.load('card_1');
-    expect(await cubit.delete(), isTrue);
-    verify(() => repo.delete('card_1')).called(1);
   });
 }

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/di/di.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../../../../core/widgets/bonde_text_field.dart';
+import '../../data/cards_repository.dart';
 import '../card_assets.dart';
 import 'create_card_controls.dart';
-import 'merchant_catalog.dart';
 
-/// Mock's `Choose Merchant` sheet. There is no vendor catalog on the backend,
-/// so the bundled [merchantCatalog] supplies suggestions; a query with no exact
-/// match still offers an "add custom" row, keeping the free-text path.
+/// Verified merchants from the user’s card activity.
 Future<void> showChooseMerchantSheet({
   required BuildContext context,
   required List<String> selected,
@@ -42,6 +41,36 @@ class _ChooseMerchantSheetState extends State<_ChooseMerchantSheet> {
     super.dispose();
   }
 
+  List<String> _merchants = [];
+  String? _error;
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final rows = await getIt<CardsRepository>().finance.list('merchants');
+      final counts = <String, int>{};
+      for (final row in rows) {
+        final name = row['merchantName'] as String;
+        counts[name] = (counts[name] ?? 0) + 1;
+      }
+      if (mounted) {
+        setState(
+          () => _merchants = counts.keys
+              .where((name) => name.isNotEmpty && counts[name] == 1)
+              .toList(),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = 'Could not load verified merchants.');
+      }
+    }
+  }
+
   bool _contains(String name) =>
       _selected.any((String s) => s.toLowerCase() == name.toLowerCase());
 
@@ -55,17 +84,9 @@ class _ChooseMerchantSheetState extends State<_ChooseMerchantSheet> {
   @override
   Widget build(BuildContext context) {
     final String query = _query.text.trim();
-    final List<MerchantCatalogEntry> matches = merchantCatalog
-        .where((MerchantCatalogEntry e) => e.matches(query))
+    final matches = _merchants
+        .where((name) => name.toLowerCase().contains(query.toLowerCase()))
         .toList();
-    final bool canAddCustom =
-        query.isNotEmpty &&
-        !merchantCatalog.any(
-          (MerchantCatalogEntry e) =>
-              e.name.toLowerCase() == query.toLowerCase(),
-        ) &&
-        !_contains(query);
-
     return Container(
       height: MediaQuery.sizeOf(context).height * 0.75,
       padding: EdgeInsets.all(context.dsW(20)),
@@ -110,27 +131,21 @@ class _ChooseMerchantSheetState extends State<_ChooseMerchantSheet> {
             onChanged: (_) => setState(() {}),
           ),
           SizedBox(height: context.dsH(8)),
+          if (_error != null) Text(_error!),
+          if (_merchants.isEmpty && _error == null)
+            const Text('Merchants appear after a card purchase attempt.'),
           Expanded(
             child: ListView.separated(
-              itemCount: matches.length + (canAddCustom ? 1 : 0),
+              itemCount: matches.length,
               separatorBuilder: (_, _) =>
                   const Divider(height: 1, color: Brand.outline),
               itemBuilder: (BuildContext context, int index) {
-                if (canAddCustom && index == 0) {
-                  return CreateCardMerchantTile(
-                    name: query,
-                    category: 'Add custom merchant',
-                    selected: false,
-                    onTap: () => _toggle(query),
-                  );
-                }
-                final MerchantCatalogEntry entry =
-                    matches[index - (canAddCustom ? 1 : 0)];
+                final entry = matches[index];
                 return CreateCardMerchantTile(
-                  name: entry.name,
-                  category: entry.category,
-                  selected: _contains(entry.name),
-                  onTap: () => _toggle(entry.name),
+                  name: entry,
+                  category: 'Verified merchant',
+                  selected: _contains(entry),
+                  onTap: () => _toggle(entry),
                 );
               },
             ),

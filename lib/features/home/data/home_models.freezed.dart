@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$HomeTransaction {
 
  String get id; HomeTransactionType get type; HomeTransactionStatus get status; HomeApprovalStatus get approvalStatus;/// Fixed 2-decimal string — format with `MoneyFormatter`, never parse.
- String get amount; String get currency; DateTime get createdAt; String? get description;
+ String get amount; String get currency; DateTime get createdAt; String? get description; bool get isIncoming;
 /// Create a copy of HomeTransaction
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,16 @@ $HomeTransactionCopyWith<HomeTransaction> get copyWith => _$HomeTransactionCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description)&&(identical(other.isIncoming, isIncoming) || other.isIncoming == isIncoming));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description);
+int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description,isIncoming);
 
 @override
 String toString() {
-  return 'HomeTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description)';
+  return 'HomeTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description, isIncoming: $isIncoming)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $HomeTransactionCopyWith<$Res>  {
   factory $HomeTransactionCopyWith(HomeTransaction value, $Res Function(HomeTransaction) _then) = _$HomeTransactionCopyWithImpl;
 @useResult
 $Res call({
- String id, HomeTransactionType type, HomeTransactionStatus status, HomeApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description
+ String id, HomeTransactionType type, HomeTransactionStatus status, HomeApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description, bool isIncoming
 });
 
 
@@ -66,7 +66,7 @@ class _$HomeTransactionCopyWithImpl<$Res>
 
 /// Create a copy of HomeTransaction
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,Object? isIncoming = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -76,7 +76,8 @@ as HomeApprovalStatus,amount: null == amount ? _self.amount : amount // ignore: 
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isIncoming: null == isIncoming ? _self.isIncoming : isIncoming // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  HomeTransactionType type,  HomeTransactionStatus status,  HomeApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  HomeTransactionType type,  HomeTransactionStatus status,  HomeApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description,  bool isIncoming)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeTransaction() when $default != null:
-return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description);case _:
+return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description,_that.isIncoming);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amou
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  HomeTransactionType type,  HomeTransactionStatus status,  HomeApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  HomeTransactionType type,  HomeTransactionStatus status,  HomeApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description,  bool isIncoming)  $default,) {final _that = this;
 switch (_that) {
 case _HomeTransaction():
-return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description);}
+return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description,_that.isIncoming);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -196,10 +197,10 @@ return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amou
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  HomeTransactionType type,  HomeTransactionStatus status,  HomeApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  HomeTransactionType type,  HomeTransactionStatus status,  HomeApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description,  bool isIncoming)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeTransaction() when $default != null:
-return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description);case _:
+return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description,_that.isIncoming);case _:
   return null;
 
 }
@@ -211,7 +212,7 @@ return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amou
 @JsonSerializable()
 
 class _HomeTransaction extends HomeTransaction {
-  const _HomeTransaction({required this.id, required this.type, required this.status, required this.approvalStatus, required this.amount, required this.currency, required this.createdAt, this.description}): super._();
+  const _HomeTransaction({required this.id, required this.type, required this.status, required this.approvalStatus, required this.amount, required this.currency, required this.createdAt, this.description, this.isIncoming = false}): super._();
   factory _HomeTransaction.fromJson(Map<String, dynamic> json) => _$HomeTransactionFromJson(json);
 
 @override final  String id;
@@ -223,6 +224,7 @@ class _HomeTransaction extends HomeTransaction {
 @override final  String currency;
 @override final  DateTime createdAt;
 @override final  String? description;
+@override@JsonKey() final  bool isIncoming;
 
 /// Create a copy of HomeTransaction
 /// with the given fields replaced by the non-null parameter values.
@@ -237,16 +239,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description)&&(identical(other.isIncoming, isIncoming) || other.isIncoming == isIncoming));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description);
+int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description,isIncoming);
 
 @override
 String toString() {
-  return 'HomeTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description)';
+  return 'HomeTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description, isIncoming: $isIncoming)';
 }
 
 
@@ -257,7 +259,7 @@ abstract mixin class _$HomeTransactionCopyWith<$Res> implements $HomeTransaction
   factory _$HomeTransactionCopyWith(_HomeTransaction value, $Res Function(_HomeTransaction) _then) = __$HomeTransactionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, HomeTransactionType type, HomeTransactionStatus status, HomeApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description
+ String id, HomeTransactionType type, HomeTransactionStatus status, HomeApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description, bool isIncoming
 });
 
 
@@ -274,7 +276,7 @@ class __$HomeTransactionCopyWithImpl<$Res>
 
 /// Create a copy of HomeTransaction
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,Object? isIncoming = null,}) {
   return _then(_HomeTransaction(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -284,7 +286,8 @@ as HomeApprovalStatus,amount: null == amount ? _self.amount : amount // ignore: 
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isIncoming: null == isIncoming ? _self.isIncoming : isIncoming // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

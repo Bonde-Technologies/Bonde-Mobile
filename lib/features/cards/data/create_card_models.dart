@@ -5,7 +5,7 @@ import 'card_models.dart';
 part 'create_card_models.freezed.dart';
 part 'create_card_models.g.dart';
 
-/// Body for `POST /api/cards`. Money fields are fixed 2-decimal strings.
+/// Complete issuance form, converted into a canonical finance command.
 @freezed
 sealed class CreateCardRequest with _$CreateCardRequest {
   const factory CreateCardRequest({
@@ -24,9 +24,9 @@ sealed class CreateCardRequest with _$CreateCardRequest {
       _$CreateCardRequestFromJson(json);
 }
 
-/// Body for `POST /api/cards/:id/locks`. `config` is the type-specific JSON
+/// Rule form configuration. `config` is the type-specific JSON
 /// payload; allowlist lock types (merchant/category) carry the data on the
-/// associated `/merchants` and `/categories` resources instead.
+/// complete issuance or rules command.
 @freezed
 sealed class AddLockRequest with _$AddLockRequest {
   const AddLockRequest._();
@@ -70,7 +70,7 @@ sealed class AddLockRequest with _$AddLockRequest {
       const AddLockRequest(lockType: CardLockType.category);
 }
 
-/// Body for `POST /api/cards/:id/merchants`.
+/// A merchant selection in the card configuration form.
 @freezed
 sealed class AddMerchantRequest with _$AddMerchantRequest {
   const factory AddMerchantRequest({
@@ -82,7 +82,7 @@ sealed class AddMerchantRequest with _$AddMerchantRequest {
       _$AddMerchantRequestFromJson(json);
 }
 
-/// Body for `POST /api/cards/:id/categories`.
+/// A category selection in the card configuration form.
 @freezed
 sealed class AddCategoryRequest with _$AddCategoryRequest {
   const factory AddCategoryRequest({

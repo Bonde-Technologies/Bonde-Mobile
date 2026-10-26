@@ -64,7 +64,7 @@ class EditCardRulesCubit extends CreateCardCubit {
   }
 
   @override
-  Future<bool> submit() async {
+  Future<bool> submit({required String passcode, String? quotedFee}) async {
     if (state.isSubmitting) return false;
     if (card.status == CardStatus.cancelled) {
       emit(state.copyWith(error: 'Destroyed cards cannot be edited.'));
@@ -108,7 +108,7 @@ class EditCardRulesCubit extends CreateCardCubit {
     }
     emit(state.copyWith(isSubmitting: true, clearError: true));
     try {
-      await repository.updateRules(card.id, changes);
+      await repository.updateRules(card.id, changes, passcode: passcode);
       if (isClosed) return false;
       emit(state.copyWith(isSubmitting: false));
       return true;

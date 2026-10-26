@@ -18,8 +18,7 @@ mixin _$CardDto {
  String get id; String get cardNumberLast4; String get cardType; CardStatus get status; String? get nickname;/// Single-transaction cap, a fixed 2-decimal string.
  String? get maxSpendLimit;/// Per-month cap, a fixed 2-decimal string.
  String? get monthlyLimit;/// Budget preferences carried on the card (top-up + notification toggles).
- bool get allowTopUp; bool get notifyHalfSpent; bool get notifyLowBalance; bool get notifyBudgetReached; String get totalSpent; String get balance; String? get expirationType; DateTime? get expirationDate;/// Set only for provider-issued cards — the only ones that can be
-/// destroyed via `POST /cards/:id/cancel`.
+ bool get allowTopUp; bool get notifyHalfSpent; bool get notifyLowBalance; bool get notifyBudgetReached; String get totalSpent; String get balance; String get currency; String? get expirationType; DateTime? get expirationDate;/// External issuer identity, set only for provider-issued cards.
  String? get externalReferenceId; DateTime get createdAt; DateTime get updatedAt;
 /// Create a copy of CardDto
 /// with the given fields replaced by the non-null parameter values.
@@ -33,16 +32,16 @@ $CardDtoCopyWith<CardDto> get copyWith => _$CardDtoCopyWithImpl<CardDto>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardDto&&(identical(other.id, id) || other.id == id)&&(identical(other.cardNumberLast4, cardNumberLast4) || other.cardNumberLast4 == cardNumberLast4)&&(identical(other.cardType, cardType) || other.cardType == cardType)&&(identical(other.status, status) || other.status == status)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit)&&(identical(other.allowTopUp, allowTopUp) || other.allowTopUp == allowTopUp)&&(identical(other.notifyHalfSpent, notifyHalfSpent) || other.notifyHalfSpent == notifyHalfSpent)&&(identical(other.notifyLowBalance, notifyLowBalance) || other.notifyLowBalance == notifyLowBalance)&&(identical(other.notifyBudgetReached, notifyBudgetReached) || other.notifyBudgetReached == notifyBudgetReached)&&(identical(other.totalSpent, totalSpent) || other.totalSpent == totalSpent)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.expirationType, expirationType) || other.expirationType == expirationType)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.externalReferenceId, externalReferenceId) || other.externalReferenceId == externalReferenceId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardDto&&(identical(other.id, id) || other.id == id)&&(identical(other.cardNumberLast4, cardNumberLast4) || other.cardNumberLast4 == cardNumberLast4)&&(identical(other.cardType, cardType) || other.cardType == cardType)&&(identical(other.status, status) || other.status == status)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit)&&(identical(other.allowTopUp, allowTopUp) || other.allowTopUp == allowTopUp)&&(identical(other.notifyHalfSpent, notifyHalfSpent) || other.notifyHalfSpent == notifyHalfSpent)&&(identical(other.notifyLowBalance, notifyLowBalance) || other.notifyLowBalance == notifyLowBalance)&&(identical(other.notifyBudgetReached, notifyBudgetReached) || other.notifyBudgetReached == notifyBudgetReached)&&(identical(other.totalSpent, totalSpent) || other.totalSpent == totalSpent)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.expirationType, expirationType) || other.expirationType == expirationType)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.externalReferenceId, externalReferenceId) || other.externalReferenceId == externalReferenceId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,cardNumberLast4,cardType,status,nickname,maxSpendLimit,monthlyLimit,allowTopUp,notifyHalfSpent,notifyLowBalance,notifyBudgetReached,totalSpent,balance,expirationType,expirationDate,externalReferenceId,createdAt,updatedAt);
+int get hashCode => Object.hashAll([runtimeType,id,cardNumberLast4,cardType,status,nickname,maxSpendLimit,monthlyLimit,allowTopUp,notifyHalfSpent,notifyLowBalance,notifyBudgetReached,totalSpent,balance,currency,expirationType,expirationDate,externalReferenceId,createdAt,updatedAt]);
 
 @override
 String toString() {
-  return 'CardDto(id: $id, cardNumberLast4: $cardNumberLast4, cardType: $cardType, status: $status, nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit, allowTopUp: $allowTopUp, notifyHalfSpent: $notifyHalfSpent, notifyLowBalance: $notifyLowBalance, notifyBudgetReached: $notifyBudgetReached, totalSpent: $totalSpent, balance: $balance, expirationType: $expirationType, expirationDate: $expirationDate, externalReferenceId: $externalReferenceId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'CardDto(id: $id, cardNumberLast4: $cardNumberLast4, cardType: $cardType, status: $status, nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit, allowTopUp: $allowTopUp, notifyHalfSpent: $notifyHalfSpent, notifyLowBalance: $notifyLowBalance, notifyBudgetReached: $notifyBudgetReached, totalSpent: $totalSpent, balance: $balance, currency: $currency, expirationType: $expirationType, expirationDate: $expirationDate, externalReferenceId: $externalReferenceId, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -53,7 +52,7 @@ abstract mixin class $CardDtoCopyWith<$Res>  {
   factory $CardDtoCopyWith(CardDto value, $Res Function(CardDto) _then) = _$CardDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String cardNumberLast4, String cardType, CardStatus status, String? nickname, String? maxSpendLimit, String? monthlyLimit, bool allowTopUp, bool notifyHalfSpent, bool notifyLowBalance, bool notifyBudgetReached, String totalSpent, String balance, String? expirationType, DateTime? expirationDate, String? externalReferenceId, DateTime createdAt, DateTime updatedAt
+ String id, String cardNumberLast4, String cardType, CardStatus status, String? nickname, String? maxSpendLimit, String? monthlyLimit, bool allowTopUp, bool notifyHalfSpent, bool notifyLowBalance, bool notifyBudgetReached, String totalSpent, String balance, String currency, String? expirationType, DateTime? expirationDate, String? externalReferenceId, DateTime createdAt, DateTime updatedAt
 });
 
 
@@ -70,7 +69,7 @@ class _$CardDtoCopyWithImpl<$Res>
 
 /// Create a copy of CardDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? cardNumberLast4 = null,Object? cardType = null,Object? status = null,Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,Object? allowTopUp = null,Object? notifyHalfSpent = null,Object? notifyLowBalance = null,Object? notifyBudgetReached = null,Object? totalSpent = null,Object? balance = null,Object? expirationType = freezed,Object? expirationDate = freezed,Object? externalReferenceId = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? cardNumberLast4 = null,Object? cardType = null,Object? status = null,Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,Object? allowTopUp = null,Object? notifyHalfSpent = null,Object? notifyLowBalance = null,Object? notifyBudgetReached = null,Object? totalSpent = null,Object? balance = null,Object? currency = null,Object? expirationType = freezed,Object? expirationDate = freezed,Object? externalReferenceId = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,cardNumberLast4: null == cardNumberLast4 ? _self.cardNumberLast4 : cardNumberLast4 // ignore: cast_nullable_to_non_nullable
@@ -85,6 +84,7 @@ as bool,notifyLowBalance: null == notifyLowBalance ? _self.notifyLowBalance : no
 as bool,notifyBudgetReached: null == notifyBudgetReached ? _self.notifyBudgetReached : notifyBudgetReached // ignore: cast_nullable_to_non_nullable
 as bool,totalSpent: null == totalSpent ? _self.totalSpent : totalSpent // ignore: cast_nullable_to_non_nullable
 as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,expirationType: freezed == expirationType ? _self.expirationType : expirationType // ignore: cast_nullable_to_non_nullable
 as String?,expirationDate: freezed == expirationDate ? _self.expirationDate : expirationDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,externalReferenceId: freezed == externalReferenceId ? _self.externalReferenceId : externalReferenceId // ignore: cast_nullable_to_non_nullable
@@ -172,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String cardNumberLast4,  String cardType,  CardStatus status,  String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool allowTopUp,  bool notifyHalfSpent,  bool notifyLowBalance,  bool notifyBudgetReached,  String totalSpent,  String balance,  String? expirationType,  DateTime? expirationDate,  String? externalReferenceId,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String cardNumberLast4,  String cardType,  CardStatus status,  String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool allowTopUp,  bool notifyHalfSpent,  bool notifyLowBalance,  bool notifyBudgetReached,  String totalSpent,  String balance,  String currency,  String? expirationType,  DateTime? expirationDate,  String? externalReferenceId,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CardDto() when $default != null:
-return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached,_that.totalSpent,_that.balance,_that.expirationType,_that.expirationDate,_that.externalReferenceId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached,_that.totalSpent,_that.balance,_that.currency,_that.expirationType,_that.expirationDate,_that.externalReferenceId,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -193,10 +193,10 @@ return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String cardNumberLast4,  String cardType,  CardStatus status,  String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool allowTopUp,  bool notifyHalfSpent,  bool notifyLowBalance,  bool notifyBudgetReached,  String totalSpent,  String balance,  String? expirationType,  DateTime? expirationDate,  String? externalReferenceId,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String cardNumberLast4,  String cardType,  CardStatus status,  String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool allowTopUp,  bool notifyHalfSpent,  bool notifyLowBalance,  bool notifyBudgetReached,  String totalSpent,  String balance,  String currency,  String? expirationType,  DateTime? expirationDate,  String? externalReferenceId,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _CardDto():
-return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached,_that.totalSpent,_that.balance,_that.expirationType,_that.expirationDate,_that.externalReferenceId,_that.createdAt,_that.updatedAt);}
+return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached,_that.totalSpent,_that.balance,_that.currency,_that.expirationType,_that.expirationDate,_that.externalReferenceId,_that.createdAt,_that.updatedAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -210,10 +210,10 @@ return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String cardNumberLast4,  String cardType,  CardStatus status,  String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool allowTopUp,  bool notifyHalfSpent,  bool notifyLowBalance,  bool notifyBudgetReached,  String totalSpent,  String balance,  String? expirationType,  DateTime? expirationDate,  String? externalReferenceId,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String cardNumberLast4,  String cardType,  CardStatus status,  String? nickname,  String? maxSpendLimit,  String? monthlyLimit,  bool allowTopUp,  bool notifyHalfSpent,  bool notifyLowBalance,  bool notifyBudgetReached,  String totalSpent,  String balance,  String currency,  String? expirationType,  DateTime? expirationDate,  String? externalReferenceId,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _CardDto() when $default != null:
-return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached,_that.totalSpent,_that.balance,_that.expirationType,_that.expirationDate,_that.externalReferenceId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that.nickname,_that.maxSpendLimit,_that.monthlyLimit,_that.allowTopUp,_that.notifyHalfSpent,_that.notifyLowBalance,_that.notifyBudgetReached,_that.totalSpent,_that.balance,_that.currency,_that.expirationType,_that.expirationDate,_that.externalReferenceId,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -225,7 +225,7 @@ return $default(_that.id,_that.cardNumberLast4,_that.cardType,_that.status,_that
 @JsonSerializable()
 
 class _CardDto extends CardDto {
-  const _CardDto({required this.id, required this.cardNumberLast4, required this.cardType, required this.status, this.nickname, this.maxSpendLimit, this.monthlyLimit, this.allowTopUp = true, this.notifyHalfSpent = true, this.notifyLowBalance = true, this.notifyBudgetReached = true, required this.totalSpent, required this.balance, this.expirationType, this.expirationDate, this.externalReferenceId, required this.createdAt, required this.updatedAt}): super._();
+  const _CardDto({required this.id, required this.cardNumberLast4, required this.cardType, required this.status, this.nickname, this.maxSpendLimit, this.monthlyLimit, this.allowTopUp = true, this.notifyHalfSpent = true, this.notifyLowBalance = true, this.notifyBudgetReached = true, required this.totalSpent, required this.balance, this.currency = 'NGN', this.expirationType, this.expirationDate, this.externalReferenceId, required this.createdAt, required this.updatedAt}): super._();
   factory _CardDto.fromJson(Map<String, dynamic> json) => _$CardDtoFromJson(json);
 
 @override final  String id;
@@ -244,10 +244,10 @@ class _CardDto extends CardDto {
 @override@JsonKey() final  bool notifyBudgetReached;
 @override final  String totalSpent;
 @override final  String balance;
+@override@JsonKey() final  String currency;
 @override final  String? expirationType;
 @override final  DateTime? expirationDate;
-/// Set only for provider-issued cards — the only ones that can be
-/// destroyed via `POST /cards/:id/cancel`.
+/// External issuer identity, set only for provider-issued cards.
 @override final  String? externalReferenceId;
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
@@ -265,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardDto&&(identical(other.id, id) || other.id == id)&&(identical(other.cardNumberLast4, cardNumberLast4) || other.cardNumberLast4 == cardNumberLast4)&&(identical(other.cardType, cardType) || other.cardType == cardType)&&(identical(other.status, status) || other.status == status)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit)&&(identical(other.allowTopUp, allowTopUp) || other.allowTopUp == allowTopUp)&&(identical(other.notifyHalfSpent, notifyHalfSpent) || other.notifyHalfSpent == notifyHalfSpent)&&(identical(other.notifyLowBalance, notifyLowBalance) || other.notifyLowBalance == notifyLowBalance)&&(identical(other.notifyBudgetReached, notifyBudgetReached) || other.notifyBudgetReached == notifyBudgetReached)&&(identical(other.totalSpent, totalSpent) || other.totalSpent == totalSpent)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.expirationType, expirationType) || other.expirationType == expirationType)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.externalReferenceId, externalReferenceId) || other.externalReferenceId == externalReferenceId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardDto&&(identical(other.id, id) || other.id == id)&&(identical(other.cardNumberLast4, cardNumberLast4) || other.cardNumberLast4 == cardNumberLast4)&&(identical(other.cardType, cardType) || other.cardType == cardType)&&(identical(other.status, status) || other.status == status)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.maxSpendLimit, maxSpendLimit) || other.maxSpendLimit == maxSpendLimit)&&(identical(other.monthlyLimit, monthlyLimit) || other.monthlyLimit == monthlyLimit)&&(identical(other.allowTopUp, allowTopUp) || other.allowTopUp == allowTopUp)&&(identical(other.notifyHalfSpent, notifyHalfSpent) || other.notifyHalfSpent == notifyHalfSpent)&&(identical(other.notifyLowBalance, notifyLowBalance) || other.notifyLowBalance == notifyLowBalance)&&(identical(other.notifyBudgetReached, notifyBudgetReached) || other.notifyBudgetReached == notifyBudgetReached)&&(identical(other.totalSpent, totalSpent) || other.totalSpent == totalSpent)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.expirationType, expirationType) || other.expirationType == expirationType)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.externalReferenceId, externalReferenceId) || other.externalReferenceId == externalReferenceId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,cardNumberLast4,cardType,status,nickname,maxSpendLimit,monthlyLimit,allowTopUp,notifyHalfSpent,notifyLowBalance,notifyBudgetReached,totalSpent,balance,expirationType,expirationDate,externalReferenceId,createdAt,updatedAt);
+int get hashCode => Object.hashAll([runtimeType,id,cardNumberLast4,cardType,status,nickname,maxSpendLimit,monthlyLimit,allowTopUp,notifyHalfSpent,notifyLowBalance,notifyBudgetReached,totalSpent,balance,currency,expirationType,expirationDate,externalReferenceId,createdAt,updatedAt]);
 
 @override
 String toString() {
-  return 'CardDto(id: $id, cardNumberLast4: $cardNumberLast4, cardType: $cardType, status: $status, nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit, allowTopUp: $allowTopUp, notifyHalfSpent: $notifyHalfSpent, notifyLowBalance: $notifyLowBalance, notifyBudgetReached: $notifyBudgetReached, totalSpent: $totalSpent, balance: $balance, expirationType: $expirationType, expirationDate: $expirationDate, externalReferenceId: $externalReferenceId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'CardDto(id: $id, cardNumberLast4: $cardNumberLast4, cardType: $cardType, status: $status, nickname: $nickname, maxSpendLimit: $maxSpendLimit, monthlyLimit: $monthlyLimit, allowTopUp: $allowTopUp, notifyHalfSpent: $notifyHalfSpent, notifyLowBalance: $notifyLowBalance, notifyBudgetReached: $notifyBudgetReached, totalSpent: $totalSpent, balance: $balance, currency: $currency, expirationType: $expirationType, expirationDate: $expirationDate, externalReferenceId: $externalReferenceId, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -285,7 +285,7 @@ abstract mixin class _$CardDtoCopyWith<$Res> implements $CardDtoCopyWith<$Res> {
   factory _$CardDtoCopyWith(_CardDto value, $Res Function(_CardDto) _then) = __$CardDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String cardNumberLast4, String cardType, CardStatus status, String? nickname, String? maxSpendLimit, String? monthlyLimit, bool allowTopUp, bool notifyHalfSpent, bool notifyLowBalance, bool notifyBudgetReached, String totalSpent, String balance, String? expirationType, DateTime? expirationDate, String? externalReferenceId, DateTime createdAt, DateTime updatedAt
+ String id, String cardNumberLast4, String cardType, CardStatus status, String? nickname, String? maxSpendLimit, String? monthlyLimit, bool allowTopUp, bool notifyHalfSpent, bool notifyLowBalance, bool notifyBudgetReached, String totalSpent, String balance, String currency, String? expirationType, DateTime? expirationDate, String? externalReferenceId, DateTime createdAt, DateTime updatedAt
 });
 
 
@@ -302,7 +302,7 @@ class __$CardDtoCopyWithImpl<$Res>
 
 /// Create a copy of CardDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? cardNumberLast4 = null,Object? cardType = null,Object? status = null,Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,Object? allowTopUp = null,Object? notifyHalfSpent = null,Object? notifyLowBalance = null,Object? notifyBudgetReached = null,Object? totalSpent = null,Object? balance = null,Object? expirationType = freezed,Object? expirationDate = freezed,Object? externalReferenceId = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? cardNumberLast4 = null,Object? cardType = null,Object? status = null,Object? nickname = freezed,Object? maxSpendLimit = freezed,Object? monthlyLimit = freezed,Object? allowTopUp = null,Object? notifyHalfSpent = null,Object? notifyLowBalance = null,Object? notifyBudgetReached = null,Object? totalSpent = null,Object? balance = null,Object? currency = null,Object? expirationType = freezed,Object? expirationDate = freezed,Object? externalReferenceId = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_CardDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,cardNumberLast4: null == cardNumberLast4 ? _self.cardNumberLast4 : cardNumberLast4 // ignore: cast_nullable_to_non_nullable
@@ -317,6 +317,7 @@ as bool,notifyLowBalance: null == notifyLowBalance ? _self.notifyLowBalance : no
 as bool,notifyBudgetReached: null == notifyBudgetReached ? _self.notifyBudgetReached : notifyBudgetReached // ignore: cast_nullable_to_non_nullable
 as bool,totalSpent: null == totalSpent ? _self.totalSpent : totalSpent // ignore: cast_nullable_to_non_nullable
 as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,expirationType: freezed == expirationType ? _self.expirationType : expirationType // ignore: cast_nullable_to_non_nullable
 as String?,expirationDate: freezed == expirationDate ? _self.expirationDate : expirationDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,externalReferenceId: freezed == externalReferenceId ? _self.externalReferenceId : externalReferenceId // ignore: cast_nullable_to_non_nullable
@@ -1425,7 +1426,7 @@ as DateTime,
 mixin _$CardTransaction {
 
  String get id; CardTransactionType get type; CardTransactionStatus get status; CardApprovalStatus get approvalStatus;/// Fixed 2-decimal string — format with `MoneyFormatter`, never parse.
- String get amount; String get currency; DateTime get createdAt; String? get description;
+ String get amount; String get currency; DateTime get createdAt; String? get description; bool get isIncoming;
 /// Create a copy of CardTransaction
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1438,16 +1439,16 @@ $CardTransactionCopyWith<CardTransaction> get copyWith => _$CardTransactionCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description)&&(identical(other.isIncoming, isIncoming) || other.isIncoming == isIncoming));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description);
+int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description,isIncoming);
 
 @override
 String toString() {
-  return 'CardTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description)';
+  return 'CardTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description, isIncoming: $isIncoming)';
 }
 
 
@@ -1458,7 +1459,7 @@ abstract mixin class $CardTransactionCopyWith<$Res>  {
   factory $CardTransactionCopyWith(CardTransaction value, $Res Function(CardTransaction) _then) = _$CardTransactionCopyWithImpl;
 @useResult
 $Res call({
- String id, CardTransactionType type, CardTransactionStatus status, CardApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description
+ String id, CardTransactionType type, CardTransactionStatus status, CardApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description, bool isIncoming
 });
 
 
@@ -1475,7 +1476,7 @@ class _$CardTransactionCopyWithImpl<$Res>
 
 /// Create a copy of CardTransaction
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,Object? isIncoming = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -1485,7 +1486,8 @@ as CardApprovalStatus,amount: null == amount ? _self.amount : amount // ignore: 
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isIncoming: null == isIncoming ? _self.isIncoming : isIncoming // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -1567,10 +1569,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  CardTransactionType type,  CardTransactionStatus status,  CardApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  CardTransactionType type,  CardTransactionStatus status,  CardApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description,  bool isIncoming)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CardTransaction() when $default != null:
-return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description);case _:
+return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description,_that.isIncoming);case _:
   return orElse();
 
 }
@@ -1588,10 +1590,10 @@ return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amou
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  CardTransactionType type,  CardTransactionStatus status,  CardApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  CardTransactionType type,  CardTransactionStatus status,  CardApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description,  bool isIncoming)  $default,) {final _that = this;
 switch (_that) {
 case _CardTransaction():
-return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description);}
+return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description,_that.isIncoming);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -1605,10 +1607,10 @@ return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amou
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  CardTransactionType type,  CardTransactionStatus status,  CardApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  CardTransactionType type,  CardTransactionStatus status,  CardApprovalStatus approvalStatus,  String amount,  String currency,  DateTime createdAt,  String? description,  bool isIncoming)?  $default,) {final _that = this;
 switch (_that) {
 case _CardTransaction() when $default != null:
-return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description);case _:
+return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amount,_that.currency,_that.createdAt,_that.description,_that.isIncoming);case _:
   return null;
 
 }
@@ -1620,7 +1622,7 @@ return $default(_that.id,_that.type,_that.status,_that.approvalStatus,_that.amou
 @JsonSerializable()
 
 class _CardTransaction extends CardTransaction {
-  const _CardTransaction({required this.id, required this.type, required this.status, required this.approvalStatus, required this.amount, required this.currency, required this.createdAt, this.description}): super._();
+  const _CardTransaction({required this.id, required this.type, required this.status, required this.approvalStatus, required this.amount, required this.currency, required this.createdAt, this.description, this.isIncoming = false}): super._();
   factory _CardTransaction.fromJson(Map<String, dynamic> json) => _$CardTransactionFromJson(json);
 
 @override final  String id;
@@ -1632,6 +1634,7 @@ class _CardTransaction extends CardTransaction {
 @override final  String currency;
 @override final  DateTime createdAt;
 @override final  String? description;
+@override@JsonKey() final  bool isIncoming;
 
 /// Create a copy of CardTransaction
 /// with the given fields replaced by the non-null parameter values.
@@ -1646,16 +1649,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardTransaction&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.description, description) || other.description == description)&&(identical(other.isIncoming, isIncoming) || other.isIncoming == isIncoming));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description);
+int get hashCode => Object.hash(runtimeType,id,type,status,approvalStatus,amount,currency,createdAt,description,isIncoming);
 
 @override
 String toString() {
-  return 'CardTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description)';
+  return 'CardTransaction(id: $id, type: $type, status: $status, approvalStatus: $approvalStatus, amount: $amount, currency: $currency, createdAt: $createdAt, description: $description, isIncoming: $isIncoming)';
 }
 
 
@@ -1666,7 +1669,7 @@ abstract mixin class _$CardTransactionCopyWith<$Res> implements $CardTransaction
   factory _$CardTransactionCopyWith(_CardTransaction value, $Res Function(_CardTransaction) _then) = __$CardTransactionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, CardTransactionType type, CardTransactionStatus status, CardApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description
+ String id, CardTransactionType type, CardTransactionStatus status, CardApprovalStatus approvalStatus, String amount, String currency, DateTime createdAt, String? description, bool isIncoming
 });
 
 
@@ -1683,7 +1686,7 @@ class __$CardTransactionCopyWithImpl<$Res>
 
 /// Create a copy of CardTransaction
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? status = null,Object? approvalStatus = null,Object? amount = null,Object? currency = null,Object? createdAt = null,Object? description = freezed,Object? isIncoming = null,}) {
   return _then(_CardTransaction(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -1693,7 +1696,8 @@ as CardApprovalStatus,amount: null == amount ? _self.amount : amount // ignore: 
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isIncoming: null == isIncoming ? _self.isIncoming : isIncoming // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

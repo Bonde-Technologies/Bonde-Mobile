@@ -15,7 +15,9 @@ import 'package:bonde/features/wallet/presentation/widgets/wallet_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/viewport.dart';
 
 class MockRepo extends Mock implements WalletRepository {}
@@ -39,6 +41,7 @@ void main() {
   late MockRepo repo;
   setUp(() {
     repo = MockRepo();
+    when(repo.withdrawalFee).thenAnswer((_) async => '0.00');
     getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
     when(() => repo.wallet()).thenAnswer((_) async => wallet());
     when(() => repo.transactions()).thenAnswer((_) async => []);
@@ -72,6 +75,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
   }
 
   testWidgets('amount presets and decimal keypad pass exact money', (
@@ -117,11 +121,13 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.text('Funding Details'), findsOneWidget);
       expect(find.text('8061234567'), findsOneWidget);
       expect(find.text('BONDE OWNER'), findsOneWidget);
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.text('Awaiting your transfer'), findsOneWidget);
       verify(() => repo.depositAccount()).called(1);
     },
@@ -139,6 +145,7 @@ void main() {
       await pump(tester, WithdrawScreen(repository: repo));
       await tester.tap(find.text('Access Bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(
         tester
             .widget<WithdrawAmountScreen>(find.byType(WithdrawAmountScreen))
@@ -180,14 +187,19 @@ void main() {
       );
       await tester.tap(find.text('Add account'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.tap(find.text('Choose bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.tap(find.text('Access Bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.enterText(find.byType(TextField), account.number);
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(selected?.id, 'saved-account-1');
       verify(() => repo.saveAccount(account)).called(1);
     },
@@ -214,10 +226,13 @@ void main() {
       );
       await tester.tap(find.text('Choose bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.tap(find.text('Access Bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.enterText(find.byType(TextField), account.number);
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.text('VERIFIED OWNER'), findsOneWidget);
       expect(
         tester.widget<BondeButton>(find.byType(BondeButton)).onPressed,
@@ -237,10 +252,13 @@ void main() {
       await pump(tester, AddBankDetailsScreen(repository: repo));
       await tester.tap(find.text('Choose bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.tap(find.text('Access Bank'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.enterText(find.byType(TextField), account.number);
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.text('Invalid bank account'), findsOneWidget);
       expect(
         tester.widget<BondeButton>(find.byType(BondeButton)).onPressed,
@@ -263,6 +281,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Amount exceeds your available balance.'), findsOneWidget);
     expect(find.text('Confirm Withdrawal'), findsNothing);
   });
@@ -280,6 +299,8 @@ void main() {
           amount: '100.00',
           currency: 'NGN',
           narration: '',
+          passcode: '1234',
+          fee: '0.00',
         ),
       ).thenAnswer(
         (_) async => {
@@ -301,14 +322,17 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tester.tap(find.text('Confirm withdrawal'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       for (final digit in ['1', '2', '3', '4']) {
         await tester.tap(find.text(digit));
         await tester.pump();
       }
       await tester.pump(const Duration(milliseconds: 650));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.text('Withdrawal in progress'), findsOneWidget);
       expect(find.text('Withdrawal Successful'), findsNothing);
       verify(
@@ -317,6 +341,8 @@ void main() {
           amount: '100.00',
           currency: 'NGN',
           narration: '',
+          passcode: '1234',
+          fee: '0.00',
         ),
       ).called(1);
     },
@@ -343,6 +369,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(tester.takeException(), isNull);
     });
   }

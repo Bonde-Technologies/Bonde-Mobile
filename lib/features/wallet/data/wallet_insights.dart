@@ -41,7 +41,10 @@ class WalletActivity {
   );
   final HomeTransaction transaction;
   final SpendingCategory? category;
-  bool get isSpend => !transaction.isPositive && transaction.isSettled;
+  bool get isSpend =>
+      transaction.isSettled &&
+      (transaction.type == HomeTransactionType.payment ||
+          transaction.type == HomeTransactionType.withdrawal);
 }
 
 enum AnalyticsPeriod { week, month, year }

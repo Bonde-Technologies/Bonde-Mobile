@@ -3,6 +3,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../wallet/data/wallet_repository.dart';
 import 'home_models.dart';
 
 /// Aggregates the reads behind the home screen.
@@ -60,40 +61,6 @@ class HomeRepository {
         .toList();
   }
 
-  /// Roll-up behind the Bonde Insight card: the sum of every active card's
-  /// `totalSpent` against the sum of their `monthlyLimit`.
-  ///
-  /// `totalSpent` is cumulative rather than period-scoped, so the aggregate is
-  /// a lifetime spend measured against a monthly cap. Cards without a limit
-  /// still contribute to [CardSpend.spent] but not to [CardSpend.limit].
-  Future<CardSpend> cardSpend() async {
-    final response = await _api.get<Map<String, dynamic>>(
-      Endpoints.cards,
-      queryParameters: <String, dynamic>{
-        'page': 1,
-        'pageSize': 100,
-        // The backend mounts `hpp`, which collapses repeated query params to a
-        // single value — one filter per request only.
-        'filter': 'status:ACTIVE',
-      },
-    );
-
-    final items =
-        (response.data?['items'] as List<dynamic>?) ?? const <dynamic>[];
-    double spent = 0;
-    double limit = 0;
-    for (final Object? item in items) {
-      final card = item! as Map<String, dynamic>;
-      spent += double.tryParse(card['totalSpent'] as String? ?? '') ?? 0;
-      limit += double.tryParse(card['monthlyLimit'] as String? ?? '') ?? 0;
-    }
-
-    if (limit <= 0) {
-      return CardSpend(spent: spent.toStringAsFixed(2), limit: '');
-    }
-    return CardSpend(
-      spent: spent.toStringAsFixed(2),
-      limit: limit.toStringAsFixed(2),
-    );
-  }
+  /// Provider-confirmed spending in the current UTC month.
+  Future<CardSpend> cardSpend() => WalletRepository(_api).cardSpend('NGN');
 }

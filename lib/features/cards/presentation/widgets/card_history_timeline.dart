@@ -17,6 +17,8 @@ class CardHistoryTimeline extends StatelessWidget {
     'pause' => ('Card Paused', CardAssets.cardPaused),
     'limit' => ('Limit Changed', CardAssets.limitChanged),
     'create' => ('Card Created', CardAssets.cardCreated),
+    'allocate' => ('Funds allocated to card', CardAssets.historyLog),
+    'return' => ('Funds returned to wallet', CardAssets.historyLog),
     'cancel' => ('Card Destroyed', CardAssets.destroy),
     'update' => ('Edit Rules', CardAssets.limitChanged),
     'rules.update' => ('Edit Rules', CardAssets.limitChanged),

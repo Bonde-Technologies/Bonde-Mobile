@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
-import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/data/create_card_models.dart';
@@ -69,34 +68,16 @@ void main() {
     return cubit.state.step == CreateCardStep.review;
   }
 
-  test('blocks creation at capacity without changing existing cards', () async {
-    when(repo.creationAccess).thenAnswer(
-      (_) async => const CardCreationAccess(
-        plan: 'FREE',
-        standardActive: 1,
-        ruleBasedActive: 2,
-        standardLimit: 1,
-        ruleBasedLimit: 2,
-        canCreateStandard: false,
-        canCreateRuleBased: false,
-      ),
-    );
-    toReview();
-    expect(await cubit.submit(), false);
-    expect(cubit.state.creationBlocked, true);
-    verifyNever(() => repo.createCard(any()));
-    verifyNever(() => repo.cancel(any()));
-    verifyNever(() => repo.delete(any()));
-  });
-
   test('a failed capacity check never submits a card', () async {
     when(repo.creationAccess).thenThrow(
       const ApiFailure(kind: FailureKind.network, message: 'offline'),
     );
     toReview();
-    expect(await cubit.submit(), false);
+    expect(await cubit.submit(passcode: '1234'), false);
     expect(cubit.state.error, 'offline');
-    verifyNever(() => repo.createCard(any()));
+    verifyNever(
+      () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+    );
   });
 
   group('step navigation', () {
@@ -154,8 +135,10 @@ void main() {
             'Enter a maximum spending limit for the card.',
           );
           cubit.goTo(CreateCardStep.review);
-          expect(await cubit.submit(), isFalse);
-          verifyNever(() => repo.createCard(any()));
+          expect(await cubit.submit(passcode: '1234'), isFalse);
+          verifyNever(
+            () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+          );
           cubit.goTo(CreateCardStep.rules);
           for (final amount in [' ', '0', '-1', 'invalid']) {
             cubit.setMaxSpendLimit(amount);
@@ -288,11 +271,17 @@ void main() {
           expect(cubit.next(), isTrue);
           expect(cubit.next(), isTrue);
           when(
-            () => repo.createCard(any()),
+            () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
           ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-          expect(await cubit.submit(), isTrue);
+          expect(await cubit.submit(passcode: '1234'), isTrue);
           final request =
-              verify(() => repo.createCard(captureAny())).captured.single
+              verify(
+                    () => repo.createCard(
+                      captureAny(),
+                      passcode: '1234',
+                      quotedFee: '0.00',
+                    ),
+                  ).captured.single
                   as CreateCardRequest;
           expect(request.nickname, '${variant.label} Card');
           expect(
@@ -314,9 +303,7 @@ void main() {
               expect(request.monthlyLimit, '7000.00');
             }
           }
-          verifyNever(() => repo.addLock(any(), any()));
-          verifyNever(() => repo.addMerchant(any(), any()));
-          verifyNever(() => repo.addCategory(any(), any()));
+
           expect(cubit.state.isSubmitting, isFalse);
         },
       );
@@ -329,10 +316,18 @@ void main() {
       cubit.next();
       cubit.setAllowTopUp(false);
       cubit.setNotifyLowBalance(false);
-      when(() => repo.createCard(any())).thenAnswer((_) async => sampleCard());
-      expect(await cubit.submit(), isTrue);
+      when(
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+      ).thenAnswer((_) async => sampleCard());
+      expect(await cubit.submit(passcode: '1234'), isTrue);
       final request =
-          verify(() => repo.createCard(captureAny())).captured.single
+          verify(
+                () => repo.createCard(
+                  captureAny(),
+                  passcode: '1234',
+                  quotedFee: '0.00',
+                ),
+              ).captured.single
               as CreateCardRequest;
       expect(request.allowTopUp, isFalse);
       expect(request.notifyLowBalance, isFalse);
@@ -342,40 +337,49 @@ void main() {
       'a failed atomic create stays retryable without follow-up writes',
       () async {
         expect(toReview(), isTrue);
-        when(() => repo.createCard(any())).thenThrow(
+        when(
+          () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+        ).thenThrow(
           const ApiFailure(
             kind: FailureKind.business,
             message: 'Limit reached',
           ),
         );
-        expect(await cubit.submit(), isFalse);
+        expect(await cubit.submit(passcode: '1234'), isFalse);
         expect(cubit.state.error, 'Limit reached');
         expect(cubit.state.isSubmitting, isFalse);
-        verifyNever(() => repo.addLock(any(), any()));
       },
     );
 
     test('an unexpected error leaves the form available for retry', () async {
       expect(toReview(), isTrue);
-      when(() => repo.createCard(any())).thenThrow(StateError('boom'));
-      expect(await cubit.submit(), isFalse);
+      when(
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+      ).thenThrow(StateError('boom'));
+      expect(await cubit.submit(passcode: '1234'), isFalse);
       expect(cubit.state.error, 'Something went wrong. Please try again.');
     });
 
     test('invalid forms never reach the server', () async {
-      expect(await cubit.submit(), isFalse);
-      verifyNever(() => repo.createCard(any()));
+      expect(await cubit.submit(passcode: '1234'), isFalse);
+      verifyNever(
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+      );
     });
 
     test('a second submit is ignored while creation is in flight', () async {
       expect(toReview(), isTrue);
       final completion = Completer<CardDto>();
-      when(() => repo.createCard(any())).thenAnswer((_) => completion.future);
-      final first = cubit.submit();
-      expect(await cubit.submit(), isFalse);
+      when(
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+      ).thenAnswer((_) => completion.future);
+      final first = cubit.submit(passcode: '1234');
+      expect(await cubit.submit(passcode: '1234'), isFalse);
       completion.complete(sampleCard());
       expect(await first, isTrue);
-      verify(() => repo.createCard(any())).called(1);
+      verify(
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+      ).called(1);
     });
   });
 

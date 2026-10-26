@@ -43,7 +43,7 @@ abstract final class Endpoints {
   static String notificationRead(String id) => '$_base/notifications/$id/read';
   static const notificationsReadAll = '$_base/notifications/read-all';
 
-  /// Records a decision on a single approval (`PATCH /approvals/:id`).
+  /// Reads a single owned card authorization approval.
   static String approval(String id) => '$_base/approvals/$id';
 
   // Wallet / account / funding
@@ -56,26 +56,15 @@ abstract final class Endpoints {
       '$_base/wallet/transactions/$id/category';
   static const walletBanks = '$_base/wallet/banks';
   static const walletResolveAccount = '$_base/wallet/resolve-account';
-  static const walletWithdrawals = '$_base/wallet/withdrawals';
 
   // Cards
   static const cards = '$_base/cards';
   static String card(String id) => '$_base/cards/$id';
-  static String cardCredentials(String id) => '$_base/cards/$id/credentials';
-  static String cardPause(String id) => '$_base/cards/$id/pause';
-  static String cardResume(String id) => '$_base/cards/$id/resume';
-  static String cardLimit(String id) => '$_base/cards/$id/limit';
-  static String cardRules(String id) => '$_base/cards/$id/rules';
   static String cardTransactions(String id) => '$_base/cards/$id/transactions';
   static String cardHistory(String id) => '$_base/cards/$id/history';
   static String cardMerchants(String id) => '$_base/cards/$id/merchants';
   static String cardLocks(String id) => '$_base/cards/$id/locks';
   static String cardCategories(String id) => '$_base/cards/$id/categories';
-  static String cardFund(String id) => '$_base/cards/$id/fund';
-  static String cardWithdraw(String id) => '$_base/cards/$id/withdraw';
-  static String cardCancel(String id) => '$_base/cards/$id/cancel';
-  static String cardSyncTransactions(String id) =>
-      '$_base/cards/$id/transactions/sync';
 
   // Transactions / approvals / thresholds
   static const transactions = '$_base/transactions';
@@ -95,16 +84,12 @@ abstract final class Endpoints {
     String messageId,
     String itemId,
   ) => '$_base/chats/$chatId/messages/$messageId/items/$itemId/decision';
-  static String chatCheckout(String chatId, String messageId, String itemId) =>
-      '$_base/chats/$chatId/messages/$messageId/items/$itemId/checkout';
+  static String chatPayment(String chatId, String messageId, String itemId) =>
+      '$_base/chats/$chatId/messages/$messageId/items/$itemId/payment';
   static String chatMessages(String chatId) => '$_base/chats/$chatId/messages';
 
   // Biometrics
   static const biometricDevices = '$_base/biometric-devices';
-
-  // Identity verification (BVN / NIN)
-  static const kyc = '$_base/kyc';
-  static const kycVerify = '$_base/kyc/verify';
 
   // Passcode
   static const passcode = '$_base/passcode';

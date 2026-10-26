@@ -52,13 +52,15 @@ void main() {
     when(
       () => repo.get('approval_1'),
     ).thenAnswer((_) async => sampleApproval(id: 'approval_1'));
-    when(() => repo.decide(id: 'approval_1', approve: true)).thenAnswer(
+    when(
+      () => repo.decide(id: 'approval_1', approve: true, passcode: '1234'),
+    ).thenAnswer(
       (_) async =>
           sampleApproval(id: 'approval_1', status: ApprovalStatus.approved),
     );
 
     await cubit.load('approval_1');
-    final ok = await cubit.decide(approve: true);
+    final ok = await cubit.decide(approve: true, passcode: '1234');
 
     expect(ok, isTrue);
     final state = cubit.state as ApprovalDetailLoaded;
@@ -68,51 +70,18 @@ void main() {
   test('a failed decide reverts and returns false', () async {
     final pending = sampleApproval(id: 'approval_1');
     when(() => repo.get('approval_1')).thenAnswer((_) async => pending);
-    when(() => repo.decide(id: 'approval_1', approve: true)).thenThrow(
+    when(
+      () => repo.decide(id: 'approval_1', approve: true, passcode: '1234'),
+    ).thenThrow(
       const ApiFailure(kind: FailureKind.network, message: 'Offline'),
     );
 
     await cubit.load('approval_1');
-    final ok = await cubit.decide(approve: true);
+    final ok = await cubit.decide(approve: true, passcode: '1234');
 
     expect(ok, isFalse);
     final state = cubit.state as ApprovalDetailLoaded;
     expect(state.item.status, ApprovalStatus.pending);
     expect(state.error, 'Offline');
-  });
-
-  test('saveNotes updates the note and returns true', () async {
-    when(
-      () => repo.get('approval_1'),
-    ).thenAnswer((_) async => sampleApproval(id: 'approval_1'));
-    when(
-      () => repo.updateNotes(id: 'approval_1', notes: 'Brand kit v2'),
-    ).thenAnswer(
-      (_) async => sampleApproval(id: 'approval_1', notes: 'Brand kit v2'),
-    );
-
-    await cubit.load('approval_1');
-    final ok = await cubit.saveNotes('Brand kit v2');
-
-    expect(ok, isTrue);
-    final state = cubit.state as ApprovalDetailLoaded;
-    expect(state.item.notes, 'Brand kit v2');
-  });
-
-  test('a failed note update surfaces the error and returns false', () async {
-    when(
-      () => repo.get('approval_1'),
-    ).thenAnswer((_) async => sampleApproval(id: 'approval_1'));
-    when(() => repo.updateNotes(id: 'approval_1', notes: 'x')).thenThrow(
-      const ApiFailure(kind: FailureKind.server, message: 'Server error'),
-    );
-
-    await cubit.load('approval_1');
-    final ok = await cubit.saveNotes('x');
-
-    expect(ok, isFalse);
-    final state = cubit.state as ApprovalDetailLoaded;
-    expect(state.item.notes, isNull);
-    expect(state.error, 'Server error');
   });
 }

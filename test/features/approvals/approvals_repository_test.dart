@@ -1,7 +1,7 @@
 import 'package:bonde/core/network/api_client.dart';
-import 'package:bonde/features/approvals/data/approval_item.dart';
 import 'package:bonde/features/approvals/data/approvals_repository.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -15,10 +15,12 @@ Response<T> _json<T>(Object data) => Response<T>(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late _MockApi api;
   late ApprovalsRepository repo;
 
   setUp(() {
+    FlutterSecureStorage.setMockInitialValues({});
     api = _MockApi();
     repo = ApprovalsRepository(api);
   });
@@ -112,72 +114,57 @@ void main() {
     expect(item.id, 'approval_1');
   });
 
-  test('decide records APPROVED against the approval', () async {
-    when(
-      () => api.patch<Map<String, dynamic>>(
-        '/approvals/approval_1',
-        data: any(named: 'data'),
-      ),
-    ).thenAnswer(
-      (_) async =>
-          _json<Map<String, dynamic>>(approvalJson(status: 'APPROVED')),
+  for (final approve in [true, false]) {
+    test(
+      'decision uses an exact authorization command with a server passcode proof: $approve',
+      () async {
+        when(
+          () => api.get<Map<String, dynamic>>('/approvals/approval_1'),
+        ).thenAnswer((_) async => _json<Map<String, dynamic>>(approvalJson()));
+        when(
+          () => api.get<Map<String, dynamic>>('/finance/overview'),
+        ).thenAnswer(
+          (_) async => _json<Map<String, dynamic>>({'userId': 'owner'}),
+        );
+        when(
+          () => api.post<Map<String, dynamic>>(
+            '/finance/proof',
+            data: any(named: 'data'),
+          ),
+        ).thenAnswer(
+          (_) async => _json<Map<String, dynamic>>({'proof': 'bound-proof'}),
+        );
+        when(
+          () => api.postIdempotent<Map<String, dynamic>>(
+            '/finance/operations',
+            data: any(named: 'data'),
+            key: any(named: 'key'),
+          ),
+        ).thenAnswer(
+          (_) async => _json<Map<String, dynamic>>({'status': 'SUCCEEDED'}),
+        );
+        await repo.decide(id: 'approval_1', approve: approve, passcode: '1234');
+        final payload =
+            verify(
+                  () => api.post<Map<String, dynamic>>(
+                    '/finance/proof',
+                    data: captureAny(named: 'data'),
+                  ),
+                ).captured.single
+                as Map;
+        expect(payload['passcode'], '1234');
+        expect(
+          (payload['command'] as Map)['kind'],
+          approve ? 'APPROVE' : 'DECLINE',
+        );
+        expect((payload['command'] as Map)['authorizationId'], 'approval_1');
+        verifyNever(
+          () => api.patch<Map<String, dynamic>>(
+            '/approvals/approval_1',
+            data: any(named: 'data'),
+          ),
+        );
+      },
     );
-
-    final item = await repo.decide(id: 'approval_1', approve: true);
-
-    verify(
-      () => api.patch<Map<String, dynamic>>(
-        '/approvals/approval_1',
-        data: <String, dynamic>{'status': 'APPROVED'},
-      ),
-    ).called(1);
-    expect(item.status, ApprovalStatus.approved);
-  });
-
-  test('decide records DECLINED against the approval', () async {
-    when(
-      () => api.patch<Map<String, dynamic>>(
-        '/approvals/approval_1',
-        data: any(named: 'data'),
-      ),
-    ).thenAnswer(
-      (_) async =>
-          _json<Map<String, dynamic>>(approvalJson(status: 'DECLINED')),
-    );
-
-    await repo.decide(id: 'approval_1', approve: false);
-
-    verify(
-      () => api.patch<Map<String, dynamic>>(
-        '/approvals/approval_1',
-        data: <String, dynamic>{'status': 'DECLINED'},
-      ),
-    ).called(1);
-  });
-
-  test('updateNotes sends the note text', () async {
-    when(
-      () => api.patch<Map<String, dynamic>>(
-        '/approvals/approval_1',
-        data: any(named: 'data'),
-      ),
-    ).thenAnswer(
-      (_) async => _json<Map<String, dynamic>>(
-        approvalJson()..['notes'] = 'Brand kit v2',
-      ),
-    );
-
-    final item = await repo.updateNotes(
-      id: 'approval_1',
-      notes: 'Brand kit v2',
-    );
-
-    verify(
-      () => api.patch<Map<String, dynamic>>(
-        '/approvals/approval_1',
-        data: <String, dynamic>{'notes': 'Brand kit v2'},
-      ),
-    ).called(1);
-    expect(item.notes, 'Brand kit v2');
-  });
+  }
 }

@@ -622,7 +622,7 @@ class _BudgetRuleState extends State<_BudgetRule> {
             const Divider(height: 1, color: Brand.outline),
             CreateCardSwitchRow(
               title: 'Low balance',
-              subtitle: 'Notify me when a set amount is remaining',
+              subtitle: 'Notify me when 20% of the monthly budget remains',
               value: widget.state.notifyLowBalance,
               onChanged: widget.cubit.setNotifyLowBalance,
             ),

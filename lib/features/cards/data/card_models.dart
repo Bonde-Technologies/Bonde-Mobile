@@ -135,6 +135,7 @@ sealed class CardDto with _$CardDto {
     @Default(true) bool notifyBudgetReached,
     required String totalSpent,
     required String balance,
+    @Default('NGN') String currency,
     String? expirationType,
     DateTime? expirationDate,
 
@@ -296,6 +297,7 @@ sealed class CardTransaction with _$CardTransaction {
     required String currency,
     required DateTime createdAt,
     String? description,
+    @Default(false) bool isIncoming,
   }) = _CardTransaction;
 
   factory CardTransaction.fromJson(Map<String, dynamic> json) =>
@@ -314,7 +316,7 @@ sealed class CardTransaction with _$CardTransaction {
   }
 
   /// Only credits read as positive.
-  bool get isPositive => type == CardTransactionType.deposit;
+  bool get isPositive => isIncoming || type == CardTransactionType.deposit;
 
   /// True when the row settled and cleared its approval gate.
   bool get isSettled =>

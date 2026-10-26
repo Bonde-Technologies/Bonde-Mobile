@@ -1,10 +1,11 @@
 import 'package:injectable/injectable.dart';
 
 import '../../../core/constants/endpoints.dart';
+import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
+import '../../finance/finance_repository.dart';
 import 'card_access.dart';
-import 'card_credentials.dart';
 import 'card_models.dart';
 import 'create_card_models.dart';
 
@@ -69,91 +70,154 @@ class CardsRepository {
     return CardDto.fromJson(response.data!);
   }
 
-  Future<CardDto> updateRules(String id, Map<String, dynamic> changes) async {
-    final response = await _api.patch<Map<String, dynamic>>(
-      Endpoints.cardRules(id),
-      data: changes,
-    );
-    return CardDto.fromJson(response.data!);
+  FinanceRepository get finance => FinanceRepository(_api);
+
+  Future<Map<String, dynamic>> command(
+    String kind,
+    String passcode, {
+    String currency = 'NGN',
+    String amount = '0.00',
+    String? cardId,
+    String? nickname,
+    String? quotedFee,
+    String? cancellationReason,
+    Map<String, dynamic>? rules,
+  }) async {
+    final overview = await finance.overview();
+    final capabilities = overview['capabilities'] as Map<String, dynamic>;
+    final currencies = capabilities['currencies'] as Map<String, dynamic>;
+    final fee = kind == 'ISSUE'
+        ? (currencies[currency] as Map<String, dynamic>)['issueFee'] as String
+        : '0.00';
+    if (quotedFee != null && quotedFee != fee) {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message:
+            'The issuance fee has changed. Refresh and review the new fee.',
+      );
+    }
+    final command = <String, dynamic>{
+      'kind': kind,
+      'currency': currency,
+      'amount': amount,
+      'fee': fee,
+      'cardId': ?cardId,
+      'nickname': ?nickname,
+      'cancellationReason': ?cancellationReason,
+      'rules': ?rules,
+    };
+    await finance.quote(command);
+    final result = await finance.execute(command, passcode);
+    if (['FAILED', 'REVERSED'].contains(result['status'])) {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message:
+            'The action could not be completed. Your balance has been restored.',
+      );
+    }
+    return result;
   }
 
-  Future<CardCredentials> credentials(String id) async {
-    final response = await _api.get<Map<String, dynamic>>(
-      Endpoints.cardCredentials(id),
-    );
-    return CardCredentials.fromJson(response.data!);
+  Future<Map<String, dynamic>> _rules(Map<String, dynamic> changes) async {
+    final configuration =
+        changes['configuration'] as Map<String, dynamic>? ?? {};
+    final lock = changes['lock'] as Map<String, dynamic>? ?? {};
+    final config =
+        (configuration['config'] ?? lock['config']) as Map<String, dynamic>? ??
+        {};
+    final merchants = changes['merchants'] ?? configuration['merchants'];
+    final rules = <String, dynamic>{
+      if (changes['ruleType'] != null) 'type': changes['ruleType'],
+      if (changes['maxSpendLimit'] != null)
+        'maxSpendLimit': changes['maxSpendLimit'],
+      if (changes['monthlyLimit'] != null)
+        'monthlyLimit': changes['monthlyLimit'],
+      if (changes['allowTopUp'] != null) 'allowTopUp': changes['allowTopUp'],
+      for (final key in [
+        'notifyHalfSpent',
+        'notifyLowBalance',
+        'notifyBudgetReached',
+      ])
+        if (changes[key] != null) key: changes[key],
+      ...config,
+      if (changes['categories'] != null || configuration['categories'] != null)
+        'categories': changes['categories'] ?? configuration['categories'],
+    };
+    if (merchants is List && merchants.isNotEmpty) {
+      final verified = await finance.list('merchants');
+      rules['merchantIds'] = merchants.map((value) {
+        final name = value is Map ? value['merchantName'] : value;
+        final matches = verified
+            .where((merchant) => merchant['merchantName'] == name)
+            .toList();
+        if (matches.length != 1) {
+          throw const ApiFailure(
+            kind: FailureKind.business,
+            message: 'Choose a verified merchant from your card activity.',
+          );
+        }
+        return matches.single['merchantId'];
+      }).toList();
+    }
+    return rules;
   }
 
-  /// `POST /cards` — create a new virtual card (no provider; PAN never
-  /// returned, so the UI immediately sees an ACTIVE card).
-  Future<CardDto> createCard(CreateCardRequest request) async {
-    final response = await _api.post<Map<String, dynamic>>(
-      Endpoints.cards,
-      data: request.toJson(),
-    );
-    return CardDto.fromJson(response.data!);
-  }
-
-  /// `POST /cards/:id/locks` — attach one lock (one per type per card).
-  Future<CardLockDto> addLock(String id, AddLockRequest request) async {
-    final response = await _api.post<Map<String, dynamic>>(
-      Endpoints.cardLocks(id),
-      data: request.toJson(),
-    );
-    return CardLockDto.fromJson(response.data!);
-  }
-
-  /// `POST /cards/:id/merchants` — add a merchant to the card's allowlist.
-  Future<CardMerchantDto> addMerchant(
+  Future<CardDto> updateRules(
     String id,
-    AddMerchantRequest request,
-  ) async {
-    final response = await _api.post<Map<String, dynamic>>(
-      Endpoints.cardMerchants(id),
-      data: request.toJson(),
+    Map<String, dynamic> changes, {
+    required String passcode,
+  }) async {
+    final card = await get(id);
+    await command(
+      'RULES',
+      passcode,
+      cardId: id,
+      currency: card.currency,
+      nickname: changes['nickname'] as String?,
+      rules: await _rules(changes),
     );
-    return CardMerchantDto.fromJson(response.data!);
+    return get(id);
   }
 
-  /// `POST /cards/:id/categories` — configure a restricted category (allowlist
-  /// entry; the API defaults to deny so we always send `isAllowed: true`).
-  Future<CardCategoryDto> addCategory(
-    String id,
-    AddCategoryRequest request,
-  ) async {
-    final response = await _api.post<Map<String, dynamic>>(
-      Endpoints.cardCategories(id),
-      data: request.toJson(),
+  Future<CardDto> createCard(
+    CreateCardRequest request, {
+    required String passcode,
+    String? quotedFee,
+  }) async {
+    final result = await command(
+      'ISSUE',
+      passcode,
+      quotedFee: quotedFee,
+      nickname: request.nickname,
+      rules: await _rules(request.toJson()),
     );
-    return CardCategoryDto.fromJson(response.data!);
+    return get(result['cardId'] as String);
   }
 
-  /// `PATCH /cards/:id/pause` — returns the refreshed card.
-  Future<CardDto> pause(String id) async {
-    final response = await _api.patch<Map<String, dynamic>>(
-      Endpoints.cardPause(id),
+  Future<CardDto> pause(String id, {required String passcode}) =>
+      _lifecycle('PAUSE', id, passcode);
+  Future<CardDto> resume(String id, {required String passcode}) =>
+      _lifecycle('RESUME', id, passcode);
+  Future<CardDto> cancel(
+    String id, {
+    required String passcode,
+    required String cancellationReason,
+  }) async {
+    final card = await get(id);
+    await command(
+      'CANCEL',
+      passcode,
+      cardId: id,
+      currency: card.currency,
+      cancellationReason: cancellationReason,
     );
-    return CardDto.fromJson(response.data!);
+    return get(id);
   }
 
-  /// `PATCH /cards/:id/resume` — returns the refreshed card.
-  Future<CardDto> resume(String id) async {
-    final response = await _api.patch<Map<String, dynamic>>(
-      Endpoints.cardResume(id),
-    );
-    return CardDto.fromJson(response.data!);
-  }
-
-  /// `POST /cards/:id/cancel` — permanently destroys a card.
-  Future<CardDto> cancel(String id) async {
-    final response = await _api.post<Map<String, dynamic>>(
-      Endpoints.cardCancel(id),
-    );
-    return CardDto.fromJson(response.data!);
-  }
-
-  Future<void> delete(String id) async {
-    await _api.delete<Map<String, dynamic>>(Endpoints.card(id));
+  Future<CardDto> _lifecycle(String kind, String id, String passcode) async {
+    final card = await get(id);
+    await command(kind, passcode, cardId: id, currency: card.currency);
+    return get(id);
   }
 
   Future<List<CardLockDto>> locks(String id) async {

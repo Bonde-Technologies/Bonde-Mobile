@@ -33,10 +33,12 @@ class EnterPasscodeScreen extends StatefulWidget {
     super.key,
     this.reason = 'Passcode is required to complete the transaction',
     this.onValidated,
+    this.allowBiometrics = true,
   });
 
   /// Explanatory one-liner shown under the title.
   final String reason;
+  final bool allowBiometrics;
 
   /// Called once after successful passcode or biometric verification.
   /// When omitted, successful validation unlocks the session and opens home.
@@ -279,7 +281,10 @@ class _EnterPasscodeScreenState extends State<EnterPasscodeScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _buildScanButton(),
+                      if (widget.allowBiometrics)
+                        _buildScanButton()
+                      else
+                        const SizedBox(width: 72),
                       _buildKeypadButton('0'),
                       _buildDeleteButton(),
                     ],

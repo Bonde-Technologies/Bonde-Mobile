@@ -1,11 +1,12 @@
-import 'package:flutter/foundation.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/state/finance_revision.dart';
+import '../../finance/finance_repository.dart';
 import '../../home/data/home_models.dart';
 import 'wallet_insights.dart';
 
 /// Refresh retained wallet tabs after money movement or returning from funding.
-final walletRevision = ValueNotifier<int>(0);
+final walletRevision = financeRevision;
 
 class WalletBank {
   const WalletBank({required this.name, required this.code});
@@ -64,24 +65,34 @@ class WalletRepository {
     );
   }
 
+  Future<String> withdrawalFee() async {
+    final overview = await FinanceRepository(api).overview();
+    return (overview['capabilities'] as Map<String, dynamic>)['withdrawalFee']
+        as String;
+  }
+
   Future<Map<String, dynamic>> withdraw({
     required WithdrawalAccount account,
     required String amount,
     required String currency,
+    required String passcode,
+    required String fee,
     String? narration,
-  }) async => (await api.post<Map<String, dynamic>>(
-    Endpoints.walletWithdrawals,
-    data: {
-      if (account.id != null) 'bankAccountId': account.id,
-      if (account.id == null) ...{
-        'bankCode': account.bank.code,
-        'accountNumber': account.number,
-      },
-      'amount': amount,
+  }) async {
+    final finance = FinanceRepository(api);
+    final command = <String, dynamic>{
+      'kind': 'WITHDRAW',
       'currency': currency,
-      if (narration != null && narration.isNotEmpty) 'narration': narration,
-    },
-  )).data!;
+      'amount': amount,
+      'fee': fee,
+      'bankCode': account.bank.code,
+      'accountNumber': account.number,
+      'accountName': account.name,
+    };
+    await finance.quote(command);
+    return finance.execute(command, passcode);
+  }
+
   Future<List<HomeTransaction>> transactions() async {
     final items = <HomeTransaction>[];
     for (var page = 1; ; page++) {
@@ -103,42 +114,18 @@ class WalletRepository {
   }
 
   Future<CardSpend> cardSpend(String currency) async {
-    var spent = 0;
-    var limit = 0;
-    for (var page = 1; ; page++) {
-      final data = (await api.get<Map<String, dynamic>>(
-        Endpoints.cards,
-        queryParameters: {
-          'page': page,
-          'pageSize': 100,
-          'filter': 'status:ACTIVE',
-        },
-      )).data!;
-      final rows = data['items'] as List<dynamic>;
-      for (final row in rows.cast<Map<String, dynamic>>()) {
-        if (row['currency'] != currency) continue;
-        spent += _minor(row['totalSpent'] as String? ?? '0.00');
-        limit += _minor(row['monthlyLimit'] as String? ?? '0.00');
-      }
-      if (rows.length < 100 ||
-          page >= (data['totalPages'] as num? ?? double.infinity)) {
-        break;
-      }
+    final data = (await api.get<Map<String, dynamic>>(
+      Endpoints.walletBudget,
+    )).data!;
+    if (data['currency'] != currency) {
+      return const CardSpend(spent: '0.00', limit: '');
     }
+    final limit = data['cardLimit'] as String? ?? '0.00';
     return CardSpend(
-      spent: _decimal(spent),
-      limit: limit > 0 ? _decimal(limit) : '',
+      spent: data['cardSpent'] as String? ?? '0.00',
+      limit: limit == '0.00' ? '' : limit,
     );
   }
-
-  static int _minor(String value) {
-    final parts = value.split('.');
-    return int.parse(parts.first) * 100 +
-        int.parse((parts.length > 1 ? parts.last : '').padRight(2, '0'));
-  }
-
-  static String _decimal(int value) =>
-      '${value ~/ 100}.${(value % 100).toString().padLeft(2, '0')}';
 
   Future<WalletBudget> budget() async => WalletBudget.fromJson(
     (await api.get<Map<String, dynamic>>(Endpoints.walletBudget)).data!,

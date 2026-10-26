@@ -20,6 +20,7 @@ _CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
   notifyBudgetReached: json['notifyBudgetReached'] as bool? ?? true,
   totalSpent: json['totalSpent'] as String,
   balance: json['balance'] as String,
+  currency: json['currency'] as String? ?? 'NGN',
   expirationType: json['expirationType'] as String?,
   expirationDate: json['expirationDate'] == null
       ? null
@@ -43,6 +44,7 @@ Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
   'notifyBudgetReached': instance.notifyBudgetReached,
   'totalSpent': instance.totalSpent,
   'balance': instance.balance,
+  'currency': instance.currency,
   'expirationType': instance.expirationType,
   'expirationDate': instance.expirationDate?.toIso8601String(),
   'externalReferenceId': instance.externalReferenceId,
@@ -162,6 +164,7 @@ _CardTransaction _$CardTransactionFromJson(Map<String, dynamic> json) =>
       currency: json['currency'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
       description: json['description'] as String?,
+      isIncoming: json['isIncoming'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$CardTransactionToJson(_CardTransaction instance) =>
@@ -174,6 +177,7 @@ Map<String, dynamic> _$CardTransactionToJson(_CardTransaction instance) =>
       'currency': instance.currency,
       'createdAt': instance.createdAt.toIso8601String(),
       'description': instance.description,
+      'isIncoming': instance.isIncoming,
     };
 
 const _$CardTransactionTypeEnumMap = {
