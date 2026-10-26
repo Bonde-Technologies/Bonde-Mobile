@@ -146,7 +146,7 @@ void main() {
 
   test('unreadable cache does not prevent live Home data', () async {
     final storage = _MemoryCache()
-      ..values['home.v1.ada'] = {'balance': 'broken'};
+      ..values['home.finance.v1.ada'] = {'balance': 'broken'};
     await cubit.close();
     cubit = HomeCubit(repository, log, cache: HomeCache(storage));
     await cubit.load(accountId: 'ada');

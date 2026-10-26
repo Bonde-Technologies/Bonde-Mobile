@@ -2,6 +2,7 @@ import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/features/wallet/data/wallet_insights.dart';
 import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -12,6 +13,7 @@ Response<T> json<T>(T data) => Response<T>(
   data: data,
 );
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late MockApi api;
   late WalletRepository repo;
   const account = WithdrawalAccount(
@@ -20,7 +22,33 @@ void main() {
     name: 'Verified Owner',
   );
   setUp(() {
+    FlutterSecureStorage.setMockInitialValues({});
     api = MockApi();
+    when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenAnswer(
+      (_) async => json({
+        'userId': 'owner',
+        'capabilities': {'withdrawalFee': '1.00'},
+      }),
+    );
+    when(
+      () => api.post<Map<String, dynamic>>(
+        '/finance/quote',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer((_) async => json({'total': '51.25'}));
+    when(
+      () => api.post<Map<String, dynamic>>(
+        '/finance/proof',
+        data: any(named: 'data'),
+      ),
+    ).thenAnswer((_) async => json({'proof': 'proof'}));
+    when(
+      () => api.postIdempotent<Map<String, dynamic>>(
+        '/finance/operations',
+        data: any(named: 'data'),
+        key: any(named: 'key'),
+      ),
+    ).thenAnswer((_) async => json({'id': 'op', 'status': 'QUEUED'}));
     repo = WalletRepository(api);
   });
   test(
@@ -48,40 +76,40 @@ void main() {
     },
   );
   test(
-    'withdraw sends decimal money and selected recipient without passcode',
+    'withdrawal binds amount, fee and verified recipient to the passcode proof',
     () async {
-      when(
-        () => api.post<Map<String, dynamic>>(
-          '/wallet/withdrawals',
-          data: any(named: 'data'),
-        ),
-      ).thenAnswer(
-        (_) async => json({
-          'id': 'tx',
-          'status': 'PENDING',
-          'amount': '50.25',
-          'currency': 'NGN',
-        }),
-      );
       final result = await repo.withdraw(
         account: account,
         amount: '50.25',
         currency: 'NGN',
-        narration: 'Rent',
+        passcode: '1234',
+        fee: '1.00',
       );
-      expect(result['status'], 'PENDING');
-      verify(
+      expect(result['status'], 'QUEUED');
+      final proof =
+          verify(
+                () => api.post<Map<String, dynamic>>(
+                  '/finance/proof',
+                  data: captureAny(named: 'data'),
+                ),
+              ).captured.single
+              as Map;
+      expect(proof['passcode'], '1234');
+      expect(proof['command'], {
+        'kind': 'WITHDRAW',
+        'currency': 'NGN',
+        'amount': '50.25',
+        'fee': '1.00',
+        'bankCode': '044',
+        'accountNumber': '0690000034',
+        'accountName': 'Verified Owner',
+      });
+      verifyNever(
         () => api.post<Map<String, dynamic>>(
           '/wallet/withdrawals',
-          data: {
-            'bankCode': '044',
-            'accountNumber': '0690000034',
-            'amount': '50.25',
-            'currency': 'NGN',
-            'narration': 'Rent',
-          },
+          data: any(named: 'data'),
         ),
-      ).called(1);
+      );
     },
   );
   test(
@@ -113,34 +141,6 @@ void main() {
       ).called(1);
     },
   );
-  test('withdrawal to a saved account uses its backend ID', () async {
-    when(
-      () => api.post<Map<String, dynamic>>(
-        '/wallet/withdrawals',
-        data: any(named: 'data'),
-      ),
-    ).thenAnswer((_) async => json({'status': 'PENDING'}));
-    await repo.withdraw(
-      account: const WithdrawalAccount(
-        id: 'saved-1',
-        bank: WalletBank(name: 'Access', code: '044'),
-        number: '0690000034',
-        name: 'Owner',
-      ),
-      amount: '50.00',
-      currency: 'NGN',
-    );
-    verify(
-      () => api.post<Map<String, dynamic>>(
-        '/wallet/withdrawals',
-        data: {
-          'bankAccountId': 'saved-1',
-          'amount': '50.00',
-          'currency': 'NGN',
-        },
-      ),
-    ).called(1);
-  });
   test(
     'budget reads and updates use authenticated wallet API and decimal strings',
     () async {
@@ -189,32 +189,15 @@ void main() {
       ).called(1);
     },
   );
-  test(
-    'card rollup excludes other currencies and sums minor units exactly',
-    () async {
-      when(
-        () => api.get<Map<String, dynamic>>(
-          '/cards',
-          queryParameters: any(named: 'queryParameters'),
-        ),
-      ).thenAnswer(
-        (_) async => json({
-          'items': [
-            {'currency': 'NGN', 'totalSpent': '0.10', 'monthlyLimit': '10.00'},
-            {'currency': 'NGN', 'totalSpent': '0.20', 'monthlyLimit': '20.00'},
-            {
-              'currency': 'USD',
-              'totalSpent': '999.00',
-              'monthlyLimit': '1000.00',
-            },
-          ],
-        }),
-      );
-      final spend = await repo.cardSpend('NGN');
-      expect(spend.spent, '0.30');
-      expect(spend.limit, '30.00');
-    },
-  );
+  test('card rollup uses provider-confirmed monthly spending', () async {
+    when(() => api.get<Map<String, dynamic>>('/wallet/budget')).thenAnswer(
+      (_) async =>
+          json({'currency': 'NGN', 'cardSpent': '0.30', 'cardLimit': '30.00'}),
+    );
+    final spend = await repo.cardSpend('NGN');
+    expect(spend.spent, '0.30');
+    expect(spend.limit, '30.00');
+  });
   test('transactions follow pagination beyond first 100 records', () async {
     final row = {
       'id': 'tx',

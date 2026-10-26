@@ -11,6 +11,22 @@ _CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
   cardNumberLast4: json['cardNumberLast4'] as String,
   cardType: json['cardType'] as String,
   status: $enumDecode(_$CardStatusEnumMap, json['status']),
+  rulesVersion: (json['rulesVersion'] as num?)?.toInt() ?? 1,
+  creationLockType: $enumDecodeNullable(
+    _$CardLockTypeEnumMap,
+    json['creationLockType'],
+  ),
+  retiredAt: json['retiredAt'] == null
+      ? null
+      : DateTime.parse(json['retiredAt'] as String),
+  retirementReason: json['retirementReason'] as String?,
+  retirementStatus: json['retirementStatus'] as String?,
+  effectiveStatus: json['effectiveStatus'] as String?,
+  controlExpiresAt: json['controlExpiresAt'] == null
+      ? null
+      : DateTime.parse(json['controlExpiresAt'] as String),
+  merchantSetupRequired: json['merchantSetupRequired'] as bool? ?? false,
+  monthlySpent: json['monthlySpent'] as String? ?? '0.00',
   nickname: json['nickname'] as String?,
   maxSpendLimit: json['maxSpendLimit'] as String?,
   monthlyLimit: json['monthlyLimit'] as String?,
@@ -20,6 +36,7 @@ _CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
   notifyBudgetReached: json['notifyBudgetReached'] as bool? ?? true,
   totalSpent: json['totalSpent'] as String,
   balance: json['balance'] as String,
+  currency: json['currency'] as String? ?? 'NGN',
   expirationType: json['expirationType'] as String?,
   expirationDate: json['expirationDate'] == null
       ? null
@@ -34,6 +51,15 @@ Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
   'cardNumberLast4': instance.cardNumberLast4,
   'cardType': instance.cardType,
   'status': _$CardStatusEnumMap[instance.status]!,
+  'rulesVersion': instance.rulesVersion,
+  'creationLockType': _$CardLockTypeEnumMap[instance.creationLockType],
+  'retiredAt': instance.retiredAt?.toIso8601String(),
+  'retirementReason': instance.retirementReason,
+  'retirementStatus': instance.retirementStatus,
+  'effectiveStatus': instance.effectiveStatus,
+  'controlExpiresAt': instance.controlExpiresAt?.toIso8601String(),
+  'merchantSetupRequired': instance.merchantSetupRequired,
+  'monthlySpent': instance.monthlySpent,
   'nickname': instance.nickname,
   'maxSpendLimit': instance.maxSpendLimit,
   'monthlyLimit': instance.monthlyLimit,
@@ -43,6 +69,7 @@ Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
   'notifyBudgetReached': instance.notifyBudgetReached,
   'totalSpent': instance.totalSpent,
   'balance': instance.balance,
+  'currency': instance.currency,
   'expirationType': instance.expirationType,
   'expirationDate': instance.expirationDate?.toIso8601String(),
   'externalReferenceId': instance.externalReferenceId,
@@ -54,6 +81,14 @@ const _$CardStatusEnumMap = {
   CardStatus.active: 'ACTIVE',
   CardStatus.paused: 'PAUSED',
   CardStatus.cancelled: 'CANCELLED',
+};
+
+const _$CardLockTypeEnumMap = {
+  CardLockType.selfDestruct: 'SELF_DESTRUCT',
+  CardLockType.merchant: 'MERCHANT',
+  CardLockType.time: 'TIME',
+  CardLockType.category: 'CATEGORY',
+  CardLockType.budget: 'BUDGET',
 };
 
 _CardLockDto _$CardLockDtoFromJson(Map<String, dynamic> json) => _CardLockDto(
@@ -74,14 +109,6 @@ Map<String, dynamic> _$CardLockDtoToJson(_CardLockDto instance) =>
       'isActive': instance.isActive,
       'createdAt': instance.createdAt.toIso8601String(),
     };
-
-const _$CardLockTypeEnumMap = {
-  CardLockType.selfDestruct: 'SELF_DESTRUCT',
-  CardLockType.merchant: 'MERCHANT',
-  CardLockType.time: 'TIME',
-  CardLockType.category: 'CATEGORY',
-  CardLockType.budget: 'BUDGET',
-};
 
 _CardMerchantDto _$CardMerchantDtoFromJson(Map<String, dynamic> json) =>
     _CardMerchantDto(
@@ -162,6 +189,7 @@ _CardTransaction _$CardTransactionFromJson(Map<String, dynamic> json) =>
       currency: json['currency'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
       description: json['description'] as String?,
+      isIncoming: json['isIncoming'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$CardTransactionToJson(_CardTransaction instance) =>
@@ -174,6 +202,7 @@ Map<String, dynamic> _$CardTransactionToJson(_CardTransaction instance) =>
       'currency': instance.currency,
       'createdAt': instance.createdAt.toIso8601String(),
       'description': instance.description,
+      'isIncoming': instance.isIncoming,
     };
 
 const _$CardTransactionTypeEnumMap = {

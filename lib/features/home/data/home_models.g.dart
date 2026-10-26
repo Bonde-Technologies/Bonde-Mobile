@@ -19,6 +19,7 @@ _HomeTransaction _$HomeTransactionFromJson(Map<String, dynamic> json) =>
       currency: json['currency'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
       description: json['description'] as String?,
+      isIncoming: json['isIncoming'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$HomeTransactionToJson(_HomeTransaction instance) =>
@@ -31,6 +32,7 @@ Map<String, dynamic> _$HomeTransactionToJson(_HomeTransaction instance) =>
       'currency': instance.currency,
       'createdAt': instance.createdAt.toIso8601String(),
       'description': instance.description,
+      'isIncoming': instance.isIncoming,
     };
 
 const _$HomeTransactionTypeEnumMap = {

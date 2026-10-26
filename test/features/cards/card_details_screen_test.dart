@@ -11,7 +11,6 @@ import 'package:bonde/core/widgets/bonde_virtual_card.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/cards/cards_detail_cubit.dart';
 import 'package:bonde/features/cards/data/card_access.dart';
-import 'package:bonde/features/cards/data/card_credentials.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/presentation/card_activity_screen.dart';
@@ -27,6 +26,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -42,13 +42,12 @@ void main() {
   late CardDetailCubit cubit;
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     when(
       () => repo.availability(any()),
     ).thenAnswer((_) async => const CardAvailability('NONE'));
-    when(() => repo.credentials(any())).thenAnswer(
-      (_) async => const CardCredentials(cardNumber: '•••• •••• •••• 4242'),
-    );
+
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     cubit = CardDetailCubit(repo, log);
@@ -149,7 +148,7 @@ void main() {
 
     expect(find.text('Pause'), findsOneWidget);
     expect(find.text('Edit Rules'), findsOneWidget);
-    expect(find.text('Destroy'), findsOneWidget);
+    expect(find.text('Retire'), findsOneWidget);
 
     expect(find.byType(CardVariantDetails), findsNothing);
     expect(find.text('Usage Limit'), findsNothing);
@@ -219,20 +218,22 @@ void main() {
     tester,
   ) async {
     stubLoaded();
-    when(() => repo.pause('card_1')).thenAnswer(
+    when(() => repo.pause('card_1', passcode: '1234')).thenAnswer(
       (_) async => sampleCard(id: 'card_1', status: CardStatus.paused),
     );
 
     await pumpScreen(tester);
     await tester.tap(find.text('Pause'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.byType(CardActionConfirmationSheet), findsOneWidget);
-    verifyNever(() => repo.pause(any()));
+    verifyNever(() => repo.pause(any(), passcode: '1234'));
     await tester.tap(find.widgetWithText(FilledButton, 'Pause'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
-    verify(() => repo.pause('card_1')).called(1);
+    verify(() => repo.pause('card_1', passcode: '1234')).called(1);
     expect(find.text('Resume'), findsOneWidget);
     expect((cubit.state as CardDetailLoaded).card.status, CardStatus.paused);
   });
@@ -344,6 +345,7 @@ void main() {
     await tester.ensureVisible(find.text('View all'));
     await tester.tap(find.text('View all'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Card Transactions'), findsOneWidget);
     expect(find.text('Payment 5'), findsOneWidget);
   });
@@ -353,8 +355,10 @@ void main() {
     await pumpScreen(tester);
     await tester.tap(find.byTooltip('Card options'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     await tester.tap(find.text('View History Log'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Card History Log'), findsOneWidget);
     expect(find.text('Card Paused'), findsOneWidget);
   });
@@ -368,7 +372,14 @@ void main() {
           sampleLock(config: {'usageLimit': 1}),
         ],
       );
-      when(() => repo.updateRules('card_1', any())).thenAnswer((_) async {
+      when(
+        () => repo.updateRules(
+          'card_1',
+          any(),
+          passcode: '1234',
+          rulesVersion: 1,
+        ),
+      ).thenAnswer((_) async {
         final updated = sampleCard(maxSpendLimit: '100.00');
         stubLoaded(
           card: updated,
@@ -381,6 +392,7 @@ void main() {
       await pumpScreen(tester);
       await tester.tap(find.text('Edit Rules'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.text('Edit Rules'), findsOneWidget);
       expect(find.textContaining('STEP '), findsNothing);
       expect(find.text('Save'), findsOneWidget);
@@ -395,12 +407,19 @@ void main() {
       );
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       final changes =
-          verify(() => repo.updateRules('card_1', captureAny())).captured.single
+          verify(
+                () => repo.updateRules(
+                  'card_1',
+                  captureAny(),
+                  passcode: '1234',
+                  rulesVersion: 1,
+                ),
+              ).captured.single
               as Map;
       expect(changes['maxSpendLimit'], '100.00');
       expect(changes['lock'], {
-        'id': 'lock_1',
         'config': {'usageLimit': 1},
       });
       expect(find.text('Card Details'), findsOneWidget);
@@ -417,16 +436,21 @@ void main() {
     await pumpScreen(tester);
     await tester.tap(find.byTooltip('Card options'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     await tester.tap(find.text('View Transactions'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Card Transactions'), findsOneWidget);
     await tester.tap(find.byTooltip('Card activity options'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     await tester.tap(find.text('View History Log'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Card Created'), findsOneWidget);
     await tester.tap(find.byTooltip('Back').last);
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Card Details'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -435,16 +459,18 @@ void main() {
     tester,
   ) async {
     stubLoaded();
-    when(() => repo.pause('card_1')).thenThrow(
+    when(() => repo.pause('card_1', passcode: '1234')).thenThrow(
       const ApiFailure(kind: FailureKind.business, message: 'Cannot pause'),
     );
 
     await pumpScreen(tester);
     await tester.tap(find.text('Pause'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Pause'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     // The listener surfaces the server failure message.
     expect(find.text('Cannot pause'), findsOneWidget);
@@ -456,7 +482,7 @@ void main() {
     tester,
   ) async {
     stubLoaded(externalReferenceId: 'flw-1');
-    when(() => repo.cancel('card_1')).thenAnswer(
+    when(() => repo.retire('card_1', passcode: '1234')).thenAnswer(
       (_) async => sampleCard(
         id: 'card_1',
         status: CardStatus.cancelled,
@@ -465,101 +491,35 @@ void main() {
     );
 
     await pumpScreen(tester);
-    await tester.tap(find.text('Destroy'));
+    await tester.tap(find.text('Retire'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
-    expect(find.text('Destroy card?'), findsOneWidget);
+    expect(find.text('Retire card?'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Destroy'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Retire'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
-    verify(() => repo.cancel('card_1')).called(1);
+    verify(() => repo.retire('card_1', passcode: '1234')).called(1);
     expect((cubit.state as CardDetailLoaded).card.status, CardStatus.cancelled);
   });
 
-  testWidgets(
-    'local card opens Destroy, then exposes Delete only after destruction',
-    (tester) async {
-      stubLoaded();
-      when(
-        () => repo.cancel('card_1'),
-      ).thenAnswer((_) async => sampleCard(status: CardStatus.cancelled));
-      when(() => repo.delete('card_1')).thenAnswer((_) async {});
-
-      await pumpScreen(tester);
-      await tester.tap(find.text('Destroy'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Destroy card?'), findsOneWidget);
-      expect(find.text('Delete Card Permanently'), findsNothing);
-      verifyNever(() => repo.cancel(any()));
-      await tester.tap(find.widgetWithText(FilledButton, 'Destroy'));
-      await tester.pumpAndSettle();
-      expect(find.text('Delete Card Permanently'), findsOneWidget);
-      expect(find.text('Destroy'), findsOneWidget);
-      expect(find.text('Pause'), findsOneWidget);
-      expect(find.text('Edit Rules'), findsOneWidget);
-      verify(() => repo.cancel('card_1')).called(1);
-      verifyNever(() => repo.delete(any()));
-      await tester.tap(find.text('Pause'));
-      await tester.tap(find.text('Edit Rules'));
-      await tester.tap(find.text('Destroy'));
-      await tester.pumpAndSettle();
-      expect(find.text('Destroy card?'), findsNothing);
-      verifyNever(() => repo.pause(any()));
-      verifyNever(() => repo.cancel(any()));
-      await tester.tap(find.text('Delete Card Permanently'));
-      await tester.pumpAndSettle();
-      expect(find.text('Delete card?'), findsOneWidget);
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
-      await tester.pumpAndSettle();
-      verify(() => repo.delete('card_1')).called(1);
-      expect(find.text('Cards list'), findsOneWidget);
-    },
-  );
-
-  testWidgets('cancelling deletion keeps the destroyed card', (tester) async {
-    stubLoaded(card: sampleCard(status: CardStatus.cancelled));
-    await pumpScreen(tester);
-    await tester.tap(find.text('Delete Card Permanently'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Cancel'));
-    await tester.pumpAndSettle();
-    expect(find.text('Card Details'), findsOneWidget);
-    expect(find.text('Delete Card Permanently'), findsOneWidget);
-    verifyNever(() => repo.delete(any()));
-  });
-
-  testWidgets('failed deletion keeps the card and shows the global snackbar', (
-    tester,
-  ) async {
-    stubLoaded(card: sampleCard(status: CardStatus.cancelled));
-    when(() => repo.delete('card_1')).thenThrow(
-      const ApiFailure(kind: FailureKind.network, message: 'Connection lost'),
-    );
-    await pumpScreen(tester);
-    await tester.tap(find.text('Delete Card Permanently'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
-    await tester.pumpAndSettle();
-    expect(find.text('Connection lost'), findsOneWidget);
-    expect(find.text('Delete Card Permanently'), findsOneWidget);
-    expect(find.text('Card Details'), findsOneWidget);
-  });
-
-  for (final action in ['Pause', 'Destroy']) {
+  for (final action in ['Pause', 'Retire']) {
     testWidgets('cancelling $action leaves the card unchanged', (tester) async {
       stubLoaded(externalReferenceId: 'flw-1');
       await pumpScreen(tester);
       await tester.tap(find.text(action));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.byType(CardActionConfirmationSheet), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Cancel'));
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       expect(find.byType(CardActionConfirmationSheet), findsNothing);
       expect((cubit.state as CardDetailLoaded).card.status, CardStatus.active);
-      verifyNever(() => repo.pause(any()));
-      verifyNever(() => repo.cancel(any()));
+      verifyNever(() => repo.pause(any(), passcode: '1234'));
+      verifyNever(() => repo.retire(any(), passcode: '1234'));
     });
   }
 
@@ -570,12 +530,13 @@ void main() {
       card: sampleCard(id: 'card_1', status: CardStatus.paused),
     );
     when(
-      () => repo.resume('card_1'),
+      () => repo.resume('card_1', passcode: '1234'),
     ).thenAnswer((_) async => sampleCard(id: 'card_1'));
     await pumpScreen(tester);
     await tester.tap(find.text('Resume'));
     await tester.pumpAndSettle();
-    verify(() => repo.resume('card_1')).called(1);
+    await completeFinanceConfirmation(tester);
+    verify(() => repo.resume('card_1', passcode: '1234')).called(1);
     expect((cubit.state as CardDetailLoaded).card.status, CardStatus.active);
   });
 
@@ -619,6 +580,7 @@ void main() {
 
     completer.complete(sampleCard(id: 'card_1'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.text('Weekend spending'), findsOneWidget);
   });

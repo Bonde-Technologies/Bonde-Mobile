@@ -32,7 +32,7 @@ class EditCardRulesCubit extends CreateCardCubit {
     List<CardMerchantDto> merchants,
     List<CardCategoryDto> categories,
   ) {
-    final variant = cardVariantFromLocks(locks);
+    final variant = card.variantFor(locks);
     final config = <String, dynamic>{
       for (final lock in locks.where((lock) => lock.isActive)) ...lock.config,
     };
@@ -51,7 +51,15 @@ class EditCardRulesCubit extends CreateCardCubit {
           : UsageLimitType.singleUse,
       start: date('start'),
       end: date('end'),
-      merchants: merchants.map((merchant) => merchant.merchantName).toList(),
+      merchants: merchants
+          .map((merchant) => merchant.merchantCode ?? 'identity:${merchant.id}')
+          .toList(),
+      merchantLabels: {
+        for (final merchant in merchants)
+          merchant.merchantCode ?? 'identity:${merchant.id}':
+              merchant.merchantName,
+      },
+      pendingMerchantLabel: config['pendingMerchantLabel'] as String? ?? '',
       categories: categories
           .where((category) => category.isAllowed)
           .map((category) => category.category)
@@ -64,9 +72,9 @@ class EditCardRulesCubit extends CreateCardCubit {
   }
 
   @override
-  Future<bool> submit() async {
+  Future<bool> submit({required String passcode, String? quotedFee}) async {
     if (state.isSubmitting) return false;
-    if (card.status == CardStatus.cancelled) {
+    if (card.status == CardStatus.cancelled || card.isRetired) {
       emit(state.copyWith(error: 'Destroyed cards cannot be edited.'));
       return false;
     }
@@ -79,24 +87,13 @@ class EditCardRulesCubit extends CreateCardCubit {
       ..removeWhere((_, value) => value == null);
     if (state.variant != CardVariant.standard) {
       final request = lockRequest;
-      final lock = locks.firstWhere(
-        (lock) => lock.isActive && lock.lockType == request.lockType,
-      );
-      changes['lock'] = {'id': lock.id, 'config': request.config};
+      changes['lock'] = {'config': request.config};
     }
     if (state.variant == CardVariant.merchantLocked) {
-      changes['merchants'] = [
-        for (final name in state.merchants)
-          {
-            'merchantName': name,
-            for (final merchant in merchants.where(
-              (merchant) =>
-                  merchant.merchantName == name &&
-                  merchant.merchantCode != null,
-            ))
-              'merchantCode': merchant.merchantCode,
-          },
-      ];
+      changes['merchants'] = state.merchants;
+      if (state.pendingMerchantLabel.isNotEmpty) {
+        changes['pendingMerchantLabel'] = state.pendingMerchantLabel;
+      }
     }
     if (state.variant == CardVariant.categoryLocked) {
       changes['categories'] = state.categories
@@ -108,7 +105,12 @@ class EditCardRulesCubit extends CreateCardCubit {
     }
     emit(state.copyWith(isSubmitting: true, clearError: true));
     try {
-      await repository.updateRules(card.id, changes);
+      await repository.updateRules(
+        card.id,
+        changes,
+        passcode: passcode,
+        rulesVersion: card.rulesVersion,
+      );
       if (isClosed) return false;
       emit(state.copyWith(isSubmitting: false));
       return true;

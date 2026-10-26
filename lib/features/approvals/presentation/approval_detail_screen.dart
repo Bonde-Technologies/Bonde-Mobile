@@ -1,28 +1,22 @@
-import 'dart:async';
-
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_screen_background.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
 import 'package:bonde/core/widgets/bonde_status_chip.dart';
-import 'package:bonde/core/widgets/bonde_text_field.dart';
 import 'package:bonde/core/widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/services/biometric_approval.dart';
-import '../../../core/services/biometric_service.dart';
+import '../../finance/finance_confirmation.dart';
 import '../approval_detail_cubit.dart';
 import '../data/approval_item.dart';
 import '../data/approvals_repository.dart';
 import 'widgets/approval_action_buttons.dart';
-import 'widgets/approval_ai_recommendation_card.dart';
 import 'widgets/approval_avatar.dart';
 import 'widgets/approval_payment_details_card.dart';
 import 'widgets/approval_skeletons.dart';
@@ -61,27 +55,8 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   }
 
   Future<void> _handleDecision({required bool approve}) async {
-    if (approve) {
-      try {
-        if (!await confirmBiometricApproval(() => getIt<BiometricService>())) {
-          if (mounted) {
-            getIt<UiFeedbackService>().showSnackBar(
-              'Biometric confirmation was not completed.',
-            );
-          }
-          return;
-        }
-      } catch (_) {
-        if (mounted) {
-          getIt<UiFeedbackService>().showSnackBar(
-            'Biometric confirmation is unavailable. Review your security settings.',
-          );
-        }
-        return;
-      }
-      if (!mounted) return;
-    }
-
+    final passcode = await confirmFinance(context);
+    if (!mounted || passcode == null) return;
     setState(() {
       if (approve) {
         _isApproving = true;
@@ -89,11 +64,13 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
         _isDeclining = true;
       }
     });
-    final ok = await _cubit.decide(approve: approve);
+    final ok = await _cubit.decide(approve: approve, passcode: passcode);
     if (!mounted) return;
     getIt<UiFeedbackService>().showSnackBar(
       ok
-          ? (approve ? 'Approval recorded.' : 'Approval declined.')
+          ? (approve
+                ? 'Retry this purchase at the merchant within five minutes.'
+                : 'Approval declined.')
           : 'Could not record the decision.',
       type: ok ? FeedbackType.success : FeedbackType.error,
     );
@@ -101,21 +78,6 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
       _isApproving = false;
       _isDeclining = false;
     });
-  }
-
-  Future<void> _openModifySheet(BuildContext context, ApprovalItem item) async {
-    final feedback = getIt<UiFeedbackService>();
-    final notes = await feedback.showBottomSheet<String>(
-      (context) => _ModifyNoteSheet(initialNote: item.notes ?? ''),
-    );
-    if (notes == null || !mounted) return;
-
-    final ok = await _cubit.saveNotes(notes);
-    if (!mounted) return;
-    feedback.showSnackBar(
-      ok ? 'Note updated.' : 'Could not update the note.',
-      type: ok ? FeedbackType.success : FeedbackType.error,
-    );
   }
 
   @override
@@ -191,7 +153,10 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
           _RiskFactorsCard(item.riskFactors),
           SizedBox(height: context.dsH(12)),
         ],
-        ApprovalAiRecommendationCard(recommendation: item.aiRecommendation),
+        Text(
+          item.notes ??
+              'Approve to allow one matching merchant retry within five minutes.',
+        ),
         SizedBox(height: context.dsH(12)),
         ApprovalPaymentDetailsCard(rows: _paymentRows(item)),
         SizedBox(height: context.dsH(20)),
@@ -202,7 +167,6 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
             isDeclining: _isDeclining,
             onApprove: () => _handleDecision(approve: true),
             onDecline: () => _handleDecision(approve: false),
-            onModify: () => _openModifySheet(context, item),
           )
         else
           _DecisionChip(item.status),
@@ -227,81 +191,6 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
   }
 }
 
-/// Bottom sheet for editing the note shown to the requester. Owns its
-/// [TextEditingController] so disposal happens with the sheet, never while the
-/// exit animation is still rebuilding the field.
-class _ModifyNoteSheet extends StatefulWidget {
-  const _ModifyNoteSheet({required this.initialNote});
-
-  final String initialNote;
-
-  @override
-  State<_ModifyNoteSheet> createState() => _ModifyNoteSheetState();
-}
-
-class _ModifyNoteSheetState extends State<_ModifyNoteSheet> {
-  late final TextEditingController _controller = TextEditingController(
-    text: widget.initialNote,
-  );
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Padding(
-      padding: EdgeInsets.fromLTRB(
-        context.dsW(20),
-        context.dsH(16),
-        context.dsW(20),
-        context.dsH(24),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Text(
-            'Modify Request',
-            style: TextStyle(
-              color: Brand.onSurface,
-              fontSize: context.dsSp(19),
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          SizedBox(height: context.dsH(14)),
-          BondeTextField.multiline(
-            controller: _controller,
-            label: 'Note',
-            hint: 'Add or update the note shown to the requester.',
-          ),
-          SizedBox(height: context.dsH(18)),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: BondeButton.outlined(
-                  label: 'Cancel',
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ),
-              SizedBox(width: context.dsW(12)),
-              Expanded(
-                child: BondeButton.primary(
-                  label: 'Save',
-                  onPressed: () => Navigator.of(context).pop(_controller.text),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-/// Orange-toned callout for the estimated annual cost of a recurring charge.
 class _RecurringEstimateCard extends StatelessWidget {
   const _RecurringEstimateCard(this.text);
 

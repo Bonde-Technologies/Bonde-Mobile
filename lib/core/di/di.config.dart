@@ -21,7 +21,6 @@ import '../../features/cards/data/cards_repository.dart' as _i469;
 import '../../features/home/data/home_cache.dart' as _i839;
 import '../../features/home/data/home_repository.dart' as _i65;
 import '../../features/home/presentation/home_cubit.dart' as _i982;
-import '../../features/kyc/data/kyc_repository.dart' as _i780;
 import '../../features/notifications/data/notifications_repository.dart'
     as _i50;
 import '../../features/notifications/notification_cubit.dart' as _i175;
@@ -99,9 +98,6 @@ _i174.GetIt $initGetIt(
   );
   gh.lazySingleton<_i65.HomeRepository>(
     () => _i65.HomeRepository(gh<_i557.ApiClient>()),
-  );
-  gh.lazySingleton<_i780.KycRepository>(
-    () => _i780.KycRepository(gh<_i557.ApiClient>()),
   );
   gh.lazySingleton<_i50.NotificationsRepository>(
     () => _i50.NotificationsRepository(gh<_i557.ApiClient>()),

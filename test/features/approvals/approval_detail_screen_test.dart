@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 import 'approval_samples.dart';
 
@@ -28,17 +29,10 @@ void main() {
   late ApprovalDetailCubit cubit;
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
-    when(
-      () => repo.updateNotes(
-        id: 'approval_1',
-        notes: any(named: 'notes'),
-      ),
-    ).thenAnswer(
-      (_) async => sampleApproval(id: 'approval_1', notes: 'Brand kit v2'),
-    );
 
     cubit = ApprovalDetailCubit(repo, log);
     getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
@@ -129,50 +123,36 @@ void main() {
     tester,
   ) async {
     when(
-      () => repo.decide(id: 'approval_1', approve: true),
+      () => repo.decide(id: 'approval_1', approve: true, passcode: '1234'),
     ).thenAnswer((_) async => sampleApproval(status: ApprovalStatus.approved));
     await pumpDetail(tester, item: sampleApproval());
 
     await tester.tap(find.text('Approve Request'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
-    verify(() => repo.decide(id: 'approval_1', approve: true)).called(1);
+    verify(
+      () => repo.decide(id: 'approval_1', approve: true, passcode: '1234'),
+    ).called(1);
     expect(find.text('APPROVED'), findsOneWidget);
     expect(find.byType(ApprovalActionButtons), findsNothing);
   });
 
   testWidgets('declining shows the DECLINED chip', (tester) async {
     when(
-      () => repo.decide(id: 'approval_1', approve: false),
+      () => repo.decide(id: 'approval_1', approve: false, passcode: '1234'),
     ).thenAnswer((_) async => sampleApproval(status: ApprovalStatus.declined));
     await pumpDetail(tester, item: sampleApproval());
 
     await tester.ensureVisible(find.text('Decline'));
     await tester.tap(find.text('Decline'));
     await tester.pumpAndSettle();
-
-    verify(() => repo.decide(id: 'approval_1', approve: false)).called(1);
-    expect(find.text('DECLINED'), findsOneWidget);
-  });
-
-  testWidgets('Modify saves the note back through the repository', (
-    tester,
-  ) async {
-    await pumpDetail(tester, item: sampleApproval());
-
-    await tester.ensureVisible(find.text('Modify'));
-    await tester.tap(find.text('Modify'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Modify Request'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'Brand kit v2');
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     verify(
-      () => repo.updateNotes(id: 'approval_1', notes: 'Brand kit v2'),
+      () => repo.decide(id: 'approval_1', approve: false, passcode: '1234'),
     ).called(1);
-    expect(find.text('Note updated.'), findsOneWidget);
+    expect(find.text('DECLINED'), findsOneWidget);
   });
 
   testWidgets('a failed load shows the error view and retries', (tester) async {
@@ -202,6 +182,7 @@ void main() {
     ).thenAnswer((_) async => sampleApproval());
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.text('Google Play'), findsOneWidget);
   });

@@ -4,7 +4,6 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'data/card_access.dart';
-import 'data/card_credentials.dart';
 import 'data/card_models.dart';
 import 'data/cards_repository.dart';
 
@@ -88,8 +87,6 @@ class CardDetailCubit extends Cubit<CardDetailState> {
   final CardsRepository _repository;
   final LoggingService _log;
 
-  Future<CardCredentials> credentials(String id) => _repository.credentials(id);
-
   CardDetailLoaded? get _current {
     final state = this.state;
     return state is CardDetailLoaded ? state : null;
@@ -136,7 +133,7 @@ class CardDetailCubit extends Cubit<CardDetailState> {
       CardDetailLoaded(
         card: card,
         availability: results[5] as CardAvailability?,
-        variant: cardVariantFromLocks(locks),
+        variant: card.variantFor(locks),
         locks: locks,
         merchants:
             results[1] as List<CardMerchantDto>? ?? const <CardMerchantDto>[],
@@ -175,7 +172,10 @@ class CardDetailCubit extends Cubit<CardDetailState> {
 
   /// Pauses or resumes the card, optimistically flipping the status and
   /// reverting if the server rejects it. Returns whether the change stuck.
-  Future<bool> setPaused({required bool paused}) async {
+  Future<bool> setPaused({
+    required bool paused,
+    required String passcode,
+  }) async {
     final current = _current;
     if (current == null) return false;
 
@@ -189,8 +189,8 @@ class CardDetailCubit extends Cubit<CardDetailState> {
 
     try {
       final updated = paused
-          ? await _repository.pause(current.card.id)
-          : await _repository.resume(current.card.id);
+          ? await _repository.pause(current.card.id, passcode: passcode)
+          : await _repository.resume(current.card.id, passcode: passcode);
       final latest = _current;
       if (latest != null) emit(latest.copyWith(card: updated));
       return true;
@@ -211,12 +211,18 @@ class CardDetailCubit extends Cubit<CardDetailState> {
   /// Permanently destroys a card. Returns whether the server
   /// accepted it; on success the stored card is replaced with the returned
   /// CANCELLED record.
-  Future<bool> destroy() async {
+  Future<bool> destroy({
+    required String passcode,
+    String? cancellationReason,
+  }) async {
     final current = _current;
     if (current == null) return false;
 
     try {
-      final updated = await _repository.cancel(current.card.id);
+      final updated = await _repository.retire(
+        current.card.id,
+        passcode: passcode,
+      );
       final latest = _current;
       if (latest != null) emit(latest.copyWith(card: updated));
       return true;
@@ -224,31 +230,6 @@ class CardDetailCubit extends Cubit<CardDetailState> {
       _log.error('[cards] destroy failed', failure, stackTrace);
       final latest = _current;
       if (latest != null) emit(latest.copyWith(error: failure.message));
-      return false;
-    }
-  }
-
-  Future<bool> delete() async {
-    final current = _current;
-    if (current == null || current.card.status != CardStatus.cancelled) {
-      return false;
-    }
-    try {
-      await _repository.delete(current.card.id);
-      return true;
-    } on ApiFailure catch (failure, stackTrace) {
-      _log.error('[cards] delete failed', failure, stackTrace);
-      if (!isClosed) emit(current.copyWith(error: failure.message));
-      return false;
-    } catch (error, stackTrace) {
-      _log.error('[cards] delete failed unexpectedly', error, stackTrace);
-      if (!isClosed) {
-        emit(
-          current.copyWith(
-            error: 'Could not delete this card. Please try again.',
-          ),
-        );
-      }
       return false;
     }
   }

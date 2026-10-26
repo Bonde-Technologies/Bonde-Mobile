@@ -212,7 +212,6 @@ class _CardsScreenState extends State<CardsScreen> {
                     key: ValueKey<String>(card.id),
                     card: card,
                     variant: state.variantOf(card),
-                    credentialsLoader: _cubit.credentials,
                     onTap: () => _openCard(card.id),
                   ),
                   SizedBox(height: context.dsH(12)),
@@ -238,7 +237,7 @@ class _CardsScreenState extends State<CardsScreen> {
                 CardsStatusFilter.active =>
                   card.stateStatus == CardStateStatus.active,
                 CardsStatusFilter.expired =>
-                  card.stateStatus == CardStateStatus.expired,
+                  card.isExpired || card.retirementReason == 'TIME_EXPIRED',
                 _ => true,
               },
         )

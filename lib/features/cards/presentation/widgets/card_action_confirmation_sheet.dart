@@ -5,7 +5,7 @@ import '../../../../core/utils/responsive.dart';
 import '../card_assets.dart';
 import 'create_card_controls.dart';
 
-enum CardConfirmationAction { pause, destroy, delete }
+enum CardConfirmationAction { pause, destroy }
 
 Future<bool?> showCardActionConfirmation(
   BuildContext context,
@@ -31,8 +31,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
     final color = destructive ? Brand.error : Brand.primary;
     final label = switch (action) {
       CardConfirmationAction.pause => 'Pause',
-      CardConfirmationAction.destroy => 'Destroy',
-      CardConfirmationAction.delete => 'Delete',
+      CardConfirmationAction.destroy => 'Retire',
     };
     return SafeArea(
       top: false,
@@ -50,7 +49,6 @@ class CardActionConfirmationSheet extends StatelessWidget {
               switch (action) {
                 CardConfirmationAction.pause => CardAssets.pauseCard,
                 CardConfirmationAction.destroy => CardAssets.destroyCard,
-                CardConfirmationAction.delete => CardAssets.deleteCard,
               },
               width: BondeMetrics.sheetIconSize(context),
               height: BondeMetrics.sheetIconSize(context),
@@ -71,9 +69,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
                 CardConfirmationAction.pause =>
                   'You won’t be able to use this card while paused. Resume it anytime to use it again.',
                 CardConfirmationAction.destroy =>
-                  'Destroying this card will permanently disable it. You’ll no longer be able to use it for transactions.',
-                CardConfirmationAction.delete =>
-                  'This will permanently remove the destroyed card from your cards. Your transaction records will remain available.',
+                  'Closing this card permanently disables it. Remaining funds return after provider deactivation and pending purchases resolve. Your transaction history remains available.',
               },
               textAlign: TextAlign.center,
               style: TextStyle(

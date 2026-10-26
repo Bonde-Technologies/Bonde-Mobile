@@ -120,6 +120,15 @@ sealed class CardDto with _$CardDto {
     required String cardNumberLast4,
     required String cardType,
     required CardStatus status,
+    @Default(1) int rulesVersion,
+    CardLockType? creationLockType,
+    DateTime? retiredAt,
+    String? retirementReason,
+    String? retirementStatus,
+    String? effectiveStatus,
+    DateTime? controlExpiresAt,
+    @Default(false) bool merchantSetupRequired,
+    @Default('0.00') String monthlySpent,
     String? nickname,
 
     /// Single-transaction cap, a fixed 2-decimal string.
@@ -135,6 +144,7 @@ sealed class CardDto with _$CardDto {
     @Default(true) bool notifyBudgetReached,
     required String totalSpent,
     required String balance,
+    @Default('NGN') String currency,
     String? expirationType,
     DateTime? expirationDate,
 
@@ -146,6 +156,20 @@ sealed class CardDto with _$CardDto {
 
   factory CardDto.fromJson(Map<String, dynamic> json) =>
       _$CardDtoFromJson(json);
+
+  CardVariant variantFor(Iterable<CardLockDto> locks) {
+    if (creationLockType == null && effectiveStatus != 'REVIEW') {
+      return cardVariantFromLocks(locks);
+    }
+    return switch (creationLockType) {
+      CardLockType.selfDestruct => CardVariant.selfDestruct,
+      CardLockType.merchant => CardVariant.merchantLocked,
+      CardLockType.time => CardVariant.timeLocked,
+      CardLockType.category => CardVariant.categoryLocked,
+      CardLockType.budget => CardVariant.budgetLocked,
+      null => CardVariant.standard,
+    };
+  }
 
   /// Card-face name: the user's nickname or a neutral fallback.
   String get cardName {
@@ -169,7 +193,7 @@ sealed class CardDto with _$CardDto {
   /// `₦2,500.00 / ₦20,000.00` — cumulative spend against the monthly cap.
   String? get spendLimitLabel {
     if (!hasMonthlyLimit) return null;
-    return '${MoneyFormatter.format(totalSpent, prefix: _prefix)} / '
+    return '${MoneyFormatter.format(monthlySpent, prefix: _prefix)} / '
         '${MoneyFormatter.format(monthlyLimit!, prefix: _prefix)}';
   }
 
@@ -179,31 +203,41 @@ sealed class CardDto with _$CardDto {
     if (!hasMonthlyLimit) return 0;
     final double? limitValue = double.tryParse(monthlyLimit!);
     if (limitValue == null || limitValue <= 0) return 0;
-    final double spent = double.tryParse(totalSpent) ?? 0;
+    final double spent = double.tryParse(monthlySpent) ?? 0;
     return (spent / limitValue).clamp(0.0, 1.0);
   }
 
   /// Both local and provider-issued cards can be destroyed once.
-  bool get canCancel => status != CardStatus.cancelled;
+  bool get isRetired =>
+      retiredAt != null ||
+      effectiveStatus == 'RETIRED' ||
+      (controlExpiresAt != null && !controlExpiresAt!.isAfter(DateTime.now()));
+  bool get canCancel => status != CardStatus.cancelled && !isRetired;
 
   bool get isExpired {
     final date = expirationDate;
     return date != null && !date.isAfter(DateTime.now());
   }
 
-  CardStateStatus get stateStatus => switch (status) {
-    CardStatus.cancelled => CardStateStatus.destroyed,
-    CardStatus.paused => CardStateStatus.paused,
-    CardStatus.active =>
-      isExpired ? CardStateStatus.expired : CardStateStatus.active,
-  };
+  CardStateStatus get stateStatus => isRetired
+      ? CardStateStatus.destroyed
+      : effectiveStatus == 'REVIEW'
+      ? CardStateStatus.paused
+      : switch (status) {
+          CardStatus.cancelled => CardStateStatus.destroyed,
+          CardStatus.paused => CardStateStatus.paused,
+          CardStatus.active =>
+            isExpired ? CardStateStatus.expired : CardStateStatus.active,
+        };
 
-  String get stateLabel => switch (stateStatus) {
-    CardStateStatus.active => 'Active',
-    CardStateStatus.paused => 'Paused',
-    CardStateStatus.expired => 'Expired',
-    CardStateStatus.destroyed => 'Destroyed',
-  };
+  String get stateLabel => effectiveStatus == 'REVIEW'
+      ? 'Review required'
+      : switch (stateStatus) {
+          CardStateStatus.active => 'Active',
+          CardStateStatus.paused => 'Paused',
+          CardStateStatus.expired => 'Expired',
+          CardStateStatus.destroyed => isRetired ? 'Retired' : 'Closed',
+        };
 
   String get cardTypeLabel =>
       cardType.trim().isEmpty ? 'Virtual' : _capitalize(cardType);
@@ -296,6 +330,7 @@ sealed class CardTransaction with _$CardTransaction {
     required String currency,
     required DateTime createdAt,
     String? description,
+    @Default(false) bool isIncoming,
   }) = _CardTransaction;
 
   factory CardTransaction.fromJson(Map<String, dynamic> json) =>
@@ -314,7 +349,7 @@ sealed class CardTransaction with _$CardTransaction {
   }
 
   /// Only credits read as positive.
-  bool get isPositive => type == CardTransactionType.deposit;
+  bool get isPositive => isIncoming || type == CardTransactionType.deposit;
 
   /// True when the row settled and cleared its approval gate.
   bool get isSettled =>

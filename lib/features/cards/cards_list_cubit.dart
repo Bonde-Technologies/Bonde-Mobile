@@ -3,7 +3,6 @@ import 'package:bonde/core/services/logging_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-import 'data/card_credentials.dart';
 import 'data/card_models.dart';
 import 'data/cards_repository.dart';
 
@@ -78,10 +77,10 @@ enum CardsStatusFilter {
 
   String? get backendFilter => switch (this) {
     CardsStatusFilter.all => null,
-    CardsStatusFilter.active => 'status:ACTIVE',
-    CardsStatusFilter.expired => 'status:ACTIVE',
-    CardsStatusFilter.paused => 'status:PAUSED',
-    CardsStatusFilter.cancelled => 'status:CANCELLED',
+    CardsStatusFilter.active => 'effectiveStatus:ACTIVE',
+    CardsStatusFilter.expired => 'effectiveStatus:EXPIRED',
+    CardsStatusFilter.paused => 'effectiveStatus:PAUSED',
+    CardsStatusFilter.cancelled => 'effectiveStatus:RETIRED',
   };
 
   String get label => switch (this) {
@@ -89,7 +88,7 @@ enum CardsStatusFilter {
     CardsStatusFilter.active => 'Active',
     CardsStatusFilter.expired => 'Expired',
     CardsStatusFilter.paused => 'Paused',
-    CardsStatusFilter.cancelled => 'Destroyed',
+    CardsStatusFilter.cancelled => 'Retired',
   };
 }
 
@@ -126,8 +125,6 @@ class CardsListCubit extends Cubit<CardsListState> {
 
   final CardsRepository _repository;
   final LoggingService _log;
-
-  Future<CardCredentials> credentials(String id) => _repository.credentials(id);
 
   static const int _pageSize = 20;
 
@@ -279,7 +276,7 @@ class CardsListCubit extends Cubit<CardsListState> {
   Future<CardVariant?> _cardVariant(CardDto card) async {
     try {
       final locks = await _repository.locks(card.id);
-      return cardVariantFromLocks(locks);
+      return card.variantFor(locks);
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] variant for ${card.id} failed', failure, stackTrace);
       return null;

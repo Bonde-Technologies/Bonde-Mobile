@@ -92,14 +92,18 @@ void main() {
     when(
       () => repo.list(page: 1, pageSize: 20, filter: null),
     ).thenAnswer((_) async => _page(<ApprovalItem>[pending]));
-    when(() => repo.decide(id: 'a1', approve: true)).thenAnswer(
+    when(
+      () => repo.decide(id: 'a1', approve: true, passcode: '1234'),
+    ).thenAnswer(
       (_) async => sampleApproval(id: 'a1', status: ApprovalStatus.approved),
     );
 
     await cubit.load();
-    await cubit.decide(pending, approve: true);
+    await cubit.decide(pending, approve: true, passcode: '1234');
 
-    verify(() => repo.decide(id: 'a1', approve: true)).called(1);
+    verify(
+      () => repo.decide(id: 'a1', approve: true, passcode: '1234'),
+    ).called(1);
     final state = cubit.state as ApprovalCenterLoaded;
     expect(state.items.single.status, ApprovalStatus.approved);
   });
@@ -111,12 +115,14 @@ void main() {
       when(
         () => repo.list(page: 1, pageSize: 20, filter: null),
       ).thenAnswer((_) async => _page(<ApprovalItem>[pending]));
-      when(() => repo.decide(id: 'a1', approve: true)).thenThrow(
+      when(
+        () => repo.decide(id: 'a1', approve: true, passcode: '1234'),
+      ).thenThrow(
         const ApiFailure(kind: FailureKind.network, message: 'Offline'),
       );
 
       await cubit.load();
-      final ok = await cubit.decide(pending, approve: true);
+      final ok = await cubit.decide(pending, approve: true, passcode: '1234');
 
       expect(ok, isFalse);
       final state = cubit.state as ApprovalCenterLoaded;

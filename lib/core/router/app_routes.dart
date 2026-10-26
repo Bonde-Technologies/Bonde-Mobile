@@ -1,5 +1,6 @@
 /// Central route constants used by GoRouter and `context.go()`/`push()`.
 abstract final class AppRoutes {
+  static const bankingActivity = '/banking-activity';
   // Auth / entry
   static const splash = '/';
   static const login = '/login';
@@ -63,7 +64,7 @@ abstract final class AppRoutes {
   static const cardPlan = '$appShell/card-plan';
   static const approvals = '$appShell/approvals';
 
-  /// Identity verification (BVN + NIN) reached from the home verification
+  /// Safe Haven banking identity verification (BVN or NIN) reached from the home verification
   /// banner.
   static const kycVerification = '$appShell/kyc';
 

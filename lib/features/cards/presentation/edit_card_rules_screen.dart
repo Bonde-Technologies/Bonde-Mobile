@@ -12,6 +12,7 @@ import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../finance/finance_confirmation.dart';
 import '../create_card_cubit.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
@@ -61,7 +62,9 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
       ]);
       if (!mounted) return;
       final card = results[0] as CardDto;
-      if (card.status == CardStatus.cancelled) {
+      if (card.status == CardStatus.cancelled ||
+          card.isRetired ||
+          card.isExpired) {
         throw const ApiFailure(
           kind: FailureKind.business,
           message: 'Destroyed cards cannot be edited.',
@@ -88,7 +91,9 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
   }
 
   Future<void> _save() async {
-    final saved = await _cubit!.submit();
+    final passcode = await confirmFinance(context);
+    if (!mounted || passcode == null) return;
+    final saved = await _cubit!.submit(passcode: passcode);
     if (!saved || !mounted) return;
     await WidgetsBinding.instance.endOfFrame;
     if (!mounted) return;

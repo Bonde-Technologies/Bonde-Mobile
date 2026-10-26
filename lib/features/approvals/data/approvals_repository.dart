@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
+import '../../finance/finance_repository.dart';
 import 'approval_item.dart';
 
 /// Approval feed + single-record access.
@@ -43,28 +44,21 @@ class ApprovalsRepository {
     return ApprovalItem.fromJson(response.data!);
   }
 
-  /// Records a decision (`PATCH /approvals/:id` → `status: APPROVED/DECLINED`)
-  /// and returns the refreshed record.
   Future<ApprovalItem> decide({
     required String id,
     required bool approve,
+    required String passcode,
   }) async {
-    final response = await _api.patch<Map<String, dynamic>>(
-      Endpoints.approval(id),
-      data: <String, dynamic>{'status': approve ? 'APPROVED' : 'DECLINED'},
-    );
-    return ApprovalItem.fromJson(response.data!);
-  }
-
-  /// Adds/replaces the approval requester's note (`PATCH /approvals/:id`).
-  Future<ApprovalItem> updateNotes({
-    required String id,
-    required String notes,
-  }) async {
-    final response = await _api.patch<Map<String, dynamic>>(
-      Endpoints.approval(id),
-      data: <String, dynamic>{'notes': notes},
-    );
-    return ApprovalItem.fromJson(response.data!);
+    final current = await get(id);
+    final finance = FinanceRepository(_api);
+    final command = <String, dynamic>{
+      'kind': approve ? 'APPROVE' : 'DECLINE',
+      'currency': current.currency,
+      'amount': '0.00',
+      'fee': '0.00',
+      'authorizationId': id,
+    };
+    await finance.execute(command, passcode);
+    return get(id);
   }
 }

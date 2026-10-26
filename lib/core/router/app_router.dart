@@ -28,9 +28,9 @@ import '../../features/cards/presentation/edit_card_rules_screen.dart';
 import '../../features/chats/presentation/chat_history_screen.dart';
 import '../../features/chats/presentation/chat_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
+import '../../features/finance/finance_setup_screen.dart';
 import '../../features/home/presentation/home_cubit.dart';
 import '../../features/home/presentation/home_screen.dart';
-import '../../features/kyc/presentation/kyc_verification_screen.dart';
 import '../../features/notifications/presentation/notification_permission_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -374,6 +374,10 @@ final List<RouteBase> _routes = [
     builder: (_, _) => const NotificationsScreen(),
   ),
   GoRoute(
+    path: AppRoutes.bankingActivity,
+    builder: (_, _) => const FinanceSetupScreen(),
+  ),
+  GoRoute(
     path: AppRoutes.fundWallet,
     builder: (_, _) => const FundWalletScreen(),
   ),
@@ -401,7 +405,7 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.kycVerification,
-    builder: (_, _) => const KycVerificationScreen(),
+    builder: (_, _) => const FinanceSetupScreen(),
   ),
   GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
   GoRoute(

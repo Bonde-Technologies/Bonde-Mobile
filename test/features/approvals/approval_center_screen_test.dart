@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 import 'approval_samples.dart';
 
@@ -41,6 +42,7 @@ void main() {
   late ApprovalCenterCubit cubit;
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
@@ -121,6 +123,7 @@ void main() {
 
     await tester.tap(find.text('Pending'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     verify(
       () => repo.list(page: 1, pageSize: 20, filter: 'status:PENDING'),
@@ -135,15 +138,20 @@ void main() {
     when(
       () => repo.list(page: 1, pageSize: 20, filter: null),
     ).thenAnswer((_) async => _page(<ApprovalItem>[sampleApproval(id: 'a1')]));
-    when(() => repo.decide(id: 'a1', approve: true)).thenAnswer(
+    when(
+      () => repo.decide(id: 'a1', approve: true, passcode: '1234'),
+    ).thenAnswer(
       (_) async => sampleApproval(id: 'a1', status: ApprovalStatus.approved),
     );
 
     await pumpScreen(tester);
     await tester.tap(find.text('Approve'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
-    verify(() => repo.decide(id: 'a1', approve: true)).called(1);
+    verify(
+      () => repo.decide(id: 'a1', approve: true, passcode: '1234'),
+    ).called(1);
     expect(find.text('APPROVED'), findsOneWidget);
     expect(find.text('Approve'), findsNothing);
   });
@@ -152,15 +160,20 @@ void main() {
     when(
       () => repo.list(page: 1, pageSize: 20, filter: null),
     ).thenAnswer((_) async => _page(<ApprovalItem>[sampleApproval(id: 'a1')]));
-    when(() => repo.decide(id: 'a1', approve: false)).thenAnswer(
+    when(
+      () => repo.decide(id: 'a1', approve: false, passcode: '1234'),
+    ).thenAnswer(
       (_) async => sampleApproval(id: 'a1', status: ApprovalStatus.declined),
     );
 
     await pumpScreen(tester);
     await tester.tap(find.text('Decline'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
-    verify(() => repo.decide(id: 'a1', approve: false)).called(1);
+    verify(
+      () => repo.decide(id: 'a1', approve: false, passcode: '1234'),
+    ).called(1);
     expect(find.text('DECLINED'), findsOneWidget);
   });
 
@@ -185,6 +198,7 @@ void main() {
 
     completer.complete(_page(<ApprovalItem>[]));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.text('No approvals yet'), findsOneWidget);
   });
@@ -216,6 +230,7 @@ void main() {
     ).thenAnswer((_) async => _page(<ApprovalItem>[sampleApproval()]));
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.text('Google Play'), findsOneWidget);
   });

@@ -11,6 +11,9 @@ class CardCreationAccess {
     this.ruleBasedLimit,
     this.subscriptionExpired = false,
     this.retained = false,
+    this.configured = false,
+    this.customerReady = false,
+    this.issueFee = '0.00',
   });
   factory CardCreationAccess.fromJson(Map<String, dynamic> json) {
     final standard = json['standard'] as Map<String, dynamic>;
@@ -25,9 +28,14 @@ class CardCreationAccess {
       canCreateRuleBased: json['canCreateRuleBased'] as bool,
       subscriptionExpired: json['subscriptionExpired'] == true,
       retained: json['retained'] == true,
+      configured: json['configured'] == true,
+      customerReady: json['customerReady'] == true,
+      issueFee: json['issueFee'] as String? ?? '0.00',
     );
   }
   final String plan;
+  final bool configured, customerReady;
+  final String issueFee;
   final int standardActive, ruleBasedActive;
   final int? standardLimit, ruleBasedLimit;
   final bool canCreateStandard,
@@ -45,6 +53,14 @@ class CardAvailability {
   factory CardAvailability.fromJson(Map<String, dynamic> json) =>
       CardAvailability(json['reason'] as String);
   final String reason;
-  bool get needsAttention =>
-      const {'EXPIRED', 'USAGE_LIMIT', 'BUDGET_LIMIT'}.contains(reason);
+  bool get needsAttention => const {
+    'EXPIRED',
+    'USAGE_LIMIT',
+    'USAGE_RESERVED',
+    'CONTROL_REVIEW',
+    'RETIRED',
+    'CLOSED',
+    'MERCHANT_SETUP',
+    'BUDGET_LIMIT',
+  }.contains(reason);
 }

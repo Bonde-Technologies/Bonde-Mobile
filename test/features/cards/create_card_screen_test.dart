@@ -17,6 +17,7 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -62,6 +63,7 @@ void main() {
   });
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     when(repo.creationAccess).thenAnswer((_) async => sampleCreationAccess);
     log = _MockLog();
@@ -93,8 +95,10 @@ void main() {
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     await tester.tap(finder);
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
   }
 
   Future<void> tapContinue(WidgetTester tester) =>
@@ -118,11 +122,14 @@ void main() {
     );
     await pumpScreen(tester);
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(find.text('Your active-card limit is reached'), findsOneWidget);
     expect(find.text('1 of 1'), findsOneWidget);
     expect(find.text('2 of 2'), findsOneWidget);
     expect(find.text('Upgrade to Premium'), findsOneWidget);
-    verifyNever(() => repo.createCard(any()));
+    verifyNever(
+      () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+    );
   });
 
   for (final variant in CardVariant.values) {
@@ -171,6 +178,7 @@ void main() {
     expect(feedback.toasts, hasLength(2));
     cubit.setNickname('Trip');
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
     expect(feedback.toasts, hasLength(2));
     cubit.setMaxSpendLimit('10000');
     await tapContinue(tester);
@@ -179,7 +187,9 @@ void main() {
   });
 
   testWidgets('submit failures use the shared error toast', (tester) async {
-    when(() => repo.createCard(any())).thenThrow(
+    when(
+      () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+    ).thenThrow(
       const ApiFailure(kind: FailureKind.server, message: 'Please try again.'),
     );
     cubit.selectVariant(CardVariant.standard);
@@ -219,7 +229,9 @@ void main() {
       await tapContinue(tester);
 
       expect(find.byType(TextField), findsWidgets);
-      verifyNever(() => repo.createCard(any()));
+      verifyNever(
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+      );
     });
   });
 
@@ -228,11 +240,9 @@ void main() {
       'rules step counts uses, review summarises, submit wires the lock',
       (tester) async {
         when(
-          () => repo.createCard(any()),
+          () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
         ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-        when(() => repo.addLock('new_1', any())).thenAnswer(
-          (_) async => sampleLock(lockType: CardLockType.selfDestruct),
-        );
+
         await pumpScreen(tester);
 
         await tapContinue(tester);
@@ -251,6 +261,7 @@ void main() {
           '10000',
         );
         await tester.pumpAndSettle();
+        await completeFinanceConfirmation(tester);
 
         // Rules (self-destruct layout).
         expect(find.text('Usage Limit'), findsOneWidget);
@@ -266,11 +277,13 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        await completeFinanceConfirmation(tester);
         final usesField = find.byWidgetPredicate(
           (w) => w is TextField && w.keyboardType == TextInputType.number,
         );
         await tester.enterText(usesField, '2');
         await tester.pumpAndSettle();
+        await completeFinanceConfirmation(tester);
 
         // Review.
         await tapContinue(tester);
@@ -300,10 +313,15 @@ void main() {
               maxSpendLimit: '10000.00',
               monthlyLimit: null,
             ),
+            passcode: '1234',
+            quotedFee: '0.00',
           ),
         ).called(1);
-        verifyNever(() => repo.addLock(any(), any()));
-        expect(find.text('Card created.'), findsOneWidget);
+
+        expect(
+          find.text('Card request submitted. Refresh to check its status.'),
+          findsOneWidget,
+        );
       },
     );
   });
@@ -313,11 +331,9 @@ void main() {
       tester,
     ) async {
       when(
-        () => repo.createCard(any()),
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.budget));
+
       await pumpScreen(tester);
 
       await tap(tester, find.text('Budget-Locked'));
@@ -328,12 +344,14 @@ void main() {
       final nameField = find.byType(TextField).first;
       await tester.enterText(nameField, 'Rent');
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
 
       final monthlyField = find.byWidgetPredicate(
         (w) => w is TextField && w.decoration?.hintText == 'e.g. 7000',
       );
       await tester.enterText(monthlyField, '7000');
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tapContinue(tester);
 
       expect(find.textContaining('Total Budget Limit'), findsOneWidget);
@@ -356,77 +374,67 @@ void main() {
             notifyLowBalance: true,
             notifyBudgetReached: true,
           ),
+          passcode: '1234',
+          quotedFee: '0.00',
         ),
       ).called(1);
-      verifyNever(() => repo.addLock(any(), any()));
     });
   });
 
   group('merchant flow', () {
-    testWidgets('free-text merchants become chips and one atomic request', (
-      tester,
-    ) async {
-      when(
-        () => repo.createCard(any()),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.merchant));
-      when(
-        () => repo.addMerchant('new_1', any()),
-      ).thenAnswer((_) async => sampleMerchant(merchantName: 'Jumia'));
-      await pumpScreen(tester);
+    testWidgets(
+      'unknown merchant remains a pending setup intent in the atomic request',
+      (tester) async {
+        when(
+          () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
 
-      await tap(tester, find.text('Merchant-Locked'));
-      await tapContinue(tester);
+        await pumpScreen(tester);
 
-      final nameField = find.byType(TextField).first;
-      await tester.enterText(nameField, 'Stores');
-      await tester.enterText(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is TextField &&
-              widget.decoration?.hintText == 'e.g. 15000',
-        ),
-        '10000',
-      );
-      await tester.pumpAndSettle();
+        await tap(tester, find.text('Merchant-Locked'));
+        await tapContinue(tester);
 
-      // Open merchant sheet via search row
-      await tap(tester, find.text('Search merchants'));
-      await tester.pumpAndSettle();
-      // Add Jumia from catalog or custom
-      await tester.enterText(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is TextField &&
-              widget.decoration?.hintText == 'Search merchants',
-        ),
-        'Jumia',
-      );
-      await tester.pumpAndSettle();
-      // Tap add custom or the entry
-      await tester.tap(
-        find.byWidgetPredicate(
-          (widget) => widget is Text && widget.data == 'Jumia',
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Done'));
-      await tester.pumpAndSettle();
+        final nameField = find.byType(TextField).first;
+        await tester.enterText(nameField, 'Stores');
+        await tester.enterText(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is TextField &&
+                widget.decoration?.hintText == 'e.g. 15000',
+          ),
+          '10000',
+        );
+        await tester.pumpAndSettle();
+        await completeFinanceConfirmation(tester);
 
-      await tapContinue(tester);
+        await tester.enterText(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is TextField &&
+                widget.decoration?.labelText ==
+                    'Merchant not listed? Enter its name',
+          ),
+          'Jumia',
+        );
+        await tester.pumpAndSettle();
+        await tapContinue(tester);
 
-      expect(find.textContaining('Allowed merchant'), findsOneWidget);
-      await tap(tester, cta());
+        expect(find.textContaining('Allowed merchant'), findsOneWidget);
+        await tap(tester, cta());
 
-      final request =
-          verify(() => repo.createCard(captureAny())).captured.single
-              as CreateCardRequest;
-      expect(request.configuration?['merchants'], ['Jumia']);
-      verifyNever(() => repo.addLock(any(), any()));
-      verifyNever(() => repo.addMerchant(any(), any()));
-    });
+        final request =
+            verify(
+                  () => repo.createCard(
+                    captureAny(),
+                    passcode: '1234',
+                    quotedFee: '0.00',
+                  ),
+                ).captured.single
+                as CreateCardRequest;
+        expect(request.configuration?['merchants'], isEmpty);
+        expect(request.configuration?['pendingMerchantLabel'], 'Jumia');
+      },
+    );
   });
 
   group('category flow', () {
@@ -434,14 +442,9 @@ void main() {
       tester,
     ) async {
       when(
-        () => repo.createCard(any()),
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
-      when(
-        () => repo.addLock('new_1', any()),
-      ).thenAnswer((_) async => sampleLock(lockType: CardLockType.category));
-      when(
-        () => repo.addCategory('new_1', any()),
-      ).thenAnswer((_) async => sampleCategory());
+
       await pumpScreen(tester);
 
       await tap(tester, find.text('Category-Locked'));
@@ -458,6 +461,7 @@ void main() {
         '10000',
       );
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
 
       await tap(tester, find.text('Groceries'));
       await tap(tester, find.text('Dining'));
@@ -467,11 +471,15 @@ void main() {
       await tap(tester, cta());
 
       final request =
-          verify(() => repo.createCard(captureAny())).captured.single
+          verify(
+                () => repo.createCard(
+                  captureAny(),
+                  passcode: '1234',
+                  quotedFee: '0.00',
+                ),
+              ).captured.single
               as CreateCardRequest;
       expect(request.configuration?['categories'], ['GROCERIES', 'DINING']);
-      verifyNever(() => repo.addLock(any(), any()));
-      verifyNever(() => repo.addCategory(any(), any()));
     });
   });
 
@@ -480,7 +488,7 @@ void main() {
       tester,
     ) async {
       when(
-        () => repo.createCard(any()),
+        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
       ).thenAnswer((_) async => sampleCard(id: 'new_1'));
       await pumpScreen(tester);
 
@@ -490,15 +498,16 @@ void main() {
       final nameField = find.byType(TextField).first;
       await tester.enterText(nameField, 'Plain');
       await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
       await tapContinue(tester);
 
       expect(find.textContaining('Card Type'), findsOneWidget);
       await tap(tester, cta());
 
-      verifyNever(() => repo.addLock(any(), any()));
-      verifyNever(() => repo.addMerchant(any(), any()));
-      verifyNever(() => repo.addCategory(any(), any()));
-      expect(find.text('Card created.'), findsOneWidget);
+      expect(
+        find.text('Card request submitted. Refresh to check its status.'),
+        findsOneWidget,
+      );
     });
   });
 }

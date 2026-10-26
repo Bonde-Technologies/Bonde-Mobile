@@ -19,12 +19,24 @@ class CardAvailabilityNotice extends StatelessWidget {
   final String cardId;
   final VoidCallback onReturn;
   String get title => switch (status.reason) {
+    'CONTROL_REVIEW' => 'Your card controls need review',
+    'RETIRED' || 'CLOSED' => 'Your card is permanently retired',
+    'MERCHANT_SETUP' => 'Confirm your merchant before spending',
+    'USAGE_RESERVED' => 'Pending purchases reserve the remaining uses',
     'EXPIRED' => 'Your card has expired',
     'USAGE_LIMIT' => 'Your card’s usage limit is reached',
     'TRANSACTION_LIMIT' => 'This purchase exceeds your card’s limit',
     _ => 'Your monthly card budget is reached',
   };
   String get description => switch (status.reason) {
+    'CONTROL_REVIEW' =>
+      'Purchases and reactivation are blocked because the saved controls are incomplete. Review the card rules before spending.',
+    'RETIRED' || 'CLOSED' =>
+      'Purchases and reactivation are blocked. Funds return after pending purchases resolve. History remains available.',
+    'MERCHANT_SETUP' =>
+      'Use merchant setup on this card to review an identity captured from a declined checkout.',
+    'USAGE_RESERVED' =>
+      'Wait for the pending purchases to settle or reverse. Funding does not add more uses.',
     'EXPIRED' =>
       'Your card history remains available. You can create a replacement card if your plan has capacity.',
     'USAGE_LIMIT' =>
@@ -88,7 +100,8 @@ class CardAvailabilityNotice extends StatelessWidget {
                 borderRadius: 28,
                 label:
                     status.reason == 'BUDGET_LIMIT' ||
-                        status.reason == 'TRANSACTION_LIMIT'
+                        status.reason == 'TRANSACTION_LIMIT' ||
+                        status.reason == 'CONTROL_REVIEW'
                     ? 'Review card rules'
                     : 'Create a new card',
                 onPressed: () => Navigator.pop(context, 'continue'),
@@ -103,7 +116,8 @@ class CardAvailabilityNotice extends StatelessWidget {
       result == 'history'
           ? AppRoutes.cardHistory.withArg(cardId)
           : status.reason == 'BUDGET_LIMIT' ||
-                status.reason == 'TRANSACTION_LIMIT'
+                status.reason == 'TRANSACTION_LIMIT' ||
+                status.reason == 'CONTROL_REVIEW'
           ? AppRoutes.editCardRules.withArg(cardId)
           : AppRoutes.createCard,
     );

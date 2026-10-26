@@ -17,10 +17,10 @@ import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/notifications/notification_models.dart';
 import '../../../core/router/app_routes.dart';
-import '../../wallet/data/wallet_repository.dart';
-
+import '../../finance/finance_confirmation.dart';
 import '../data/notification_item.dart';
 import '../data/notifications_repository.dart';
 import '../notification_cubit.dart';
@@ -29,7 +29,7 @@ import 'notification_card.dart';
 /// The in-app notification feed: All/Unread tabs (server-filtered), a
 /// paged, pull-to-refreshable list of cards, and — only on notifications whose
 /// metadata is an approval record — Approve/Decline actions wired to
-/// `PATCH /approvals/:id`.
+/// passcode-bound finance authorization commands.
 ///
 /// `GET /notifications` sorts by `createdAt desc`; `filter=status:UNREAD`
 /// narrows the Unread tab server-side and the rendered list is additionally
@@ -107,6 +107,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }) async {
     final approvalId = item.metadata?['entityId'] as String?;
     if (approvalId == null) return;
+    final passcode = await confirmFinance(context);
+    if (!mounted || passcode == null) return;
 
     setState(() {
       _actingItemId = item.id;
@@ -115,13 +117,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     try {
       await getIt<NotificationsRepository>().decideApproval(
         approvalId: approvalId,
+        passcode: passcode,
         approve: approve,
       );
-      walletRevision.value++;
       await _cubit.markRead(item);
       if (!mounted) return;
       getIt<UiFeedbackService>().showSnackBar(
-        approve ? 'Approval recorded.' : 'Approval declined.',
+        approve
+            ? 'Retry the matching purchase within five minutes.'
+            : 'Approval declined.',
         type: FeedbackType.success,
       );
       unawaited(_cubit.load(filter: _filter));

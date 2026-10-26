@@ -53,7 +53,7 @@ class HomeSnapshot {
 class HomeCache {
   HomeCache(this._storage);
   final OfflineCache _storage;
-  String _key(String accountId) => 'home.v1.$accountId';
+  String _key(String accountId) => 'home.finance.v1.$accountId';
 
   Future<HomeSnapshot?> read(String accountId) async {
     final json = await _storage.read<Map<dynamic, dynamic>>(_key(accountId));

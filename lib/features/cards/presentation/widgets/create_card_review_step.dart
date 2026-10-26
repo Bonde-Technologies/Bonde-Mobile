@@ -139,7 +139,13 @@ extension on CreateCardReviewStep {
       _ReviewRow(
         icon: CardAssets.allowedMerchants,
         label: 'Allowed merchant',
-        value: state.merchants.isEmpty ? '—' : state.merchants.join(', '),
+        value: [
+          ...state.merchants.map(
+            (id) => state.merchantLabels[id] ?? 'Selected merchant',
+          ),
+          if (state.pendingMerchantLabel.isNotEmpty)
+            'Setup required: ${state.pendingMerchantLabel}',
+        ].join(', '),
         onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
       ),
     ],

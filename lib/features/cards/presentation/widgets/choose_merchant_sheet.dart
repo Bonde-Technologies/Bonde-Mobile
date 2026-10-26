@@ -1,147 +1,151 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../../core/di/di.dart';
+import '../../data/cards_repository.dart';
 
-import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
-import '../../../../core/widgets/bonde_button.dart';
-import '../../../../core/widgets/bonde_text_field.dart';
-import '../card_assets.dart';
-import 'create_card_controls.dart';
-import 'merchant_catalog.dart';
-
-/// Mock's `Choose Merchant` sheet. There is no vendor catalog on the backend,
-/// so the bundled [merchantCatalog] supplies suggestions; a query with no exact
-/// match still offers an "add custom" row, keeping the free-text path.
 Future<void> showChooseMerchantSheet({
   required BuildContext context,
   required List<String> selected,
   required ValueChanged<String> onToggle,
+  void Function(String id, String label)? onLabel,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
-  backgroundColor: Colors.transparent,
-  builder: (_) => _ChooseMerchantSheet(selected: selected, onToggle: onToggle),
+  builder: (_) =>
+      _MerchantPicker(selected: selected, onToggle: onToggle, onLabel: onLabel),
 );
 
-class _ChooseMerchantSheet extends StatefulWidget {
-  const _ChooseMerchantSheet({required this.selected, required this.onToggle});
-
+class _MerchantPicker extends StatefulWidget {
+  const _MerchantPicker({
+    required this.selected,
+    required this.onToggle,
+    this.onLabel,
+  });
   final List<String> selected;
   final ValueChanged<String> onToggle;
-
+  final void Function(String, String)? onLabel;
   @override
-  State<_ChooseMerchantSheet> createState() => _ChooseMerchantSheetState();
+  State<_MerchantPicker> createState() => _MerchantPickerState();
 }
 
-class _ChooseMerchantSheetState extends State<_ChooseMerchantSheet> {
-  final TextEditingController _query = TextEditingController();
-  late final Set<String> _selected = widget.selected.toSet();
+class _MerchantPickerState extends State<_MerchantPicker> {
+  final _query = TextEditingController();
+  late final _selected = widget.selected.toSet();
+  List<Map<String, dynamic>> _rows = [];
+  String? _cursor, _error;
+  bool _loading = false;
+  int _generation = 0;
+  Timer? _debounce;
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
 
   @override
   void dispose() {
+    _generation++;
+    _debounce?.cancel();
     _query.dispose();
     super.dispose();
   }
 
-  bool _contains(String name) =>
-      _selected.any((String s) => s.toLowerCase() == name.toLowerCase());
-
-  void _toggle(String name) {
+  Future<void> _load({bool more = false}) async {
+    final generation = ++_generation;
     setState(() {
-      if (!_selected.remove(name)) _selected.add(name);
+      _loading = true;
+      _error = null;
     });
-    widget.onToggle(name);
+    try {
+      final data = await getIt<CardsRepository>().merchantChoices(
+        q: _query.text.trim(),
+        cursor: more ? _cursor : null,
+      );
+      if (!mounted || generation != _generation) return;
+      setState(() {
+        final rows = (data['items'] as List).cast<Map<String, dynamic>>();
+        _rows = more ? [..._rows, ...rows] : rows;
+        _cursor = data['nextCursor'] as String?;
+      });
+    } catch (_) {
+      if (mounted && generation == _generation) {
+        setState(() => _error = 'Could not load merchants. Try again.');
+      }
+    } finally {
+      if (mounted && generation == _generation) {
+        setState(() => _loading = false);
+      }
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final String query = _query.text.trim();
-    final List<MerchantCatalogEntry> matches = merchantCatalog
-        .where((MerchantCatalogEntry e) => e.matches(query))
-        .toList();
-    final bool canAddCustom =
-        query.isNotEmpty &&
-        !merchantCatalog.any(
-          (MerchantCatalogEntry e) =>
-              e.name.toLowerCase() == query.toLowerCase(),
-        ) &&
-        !_contains(query);
-
-    return Container(
-      height: MediaQuery.sizeOf(context).height * 0.75,
-      padding: EdgeInsets.all(context.dsW(20)),
-      decoration: BoxDecoration(
-        color: Brand.surfaceContainer,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(context.dsR(24)),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              Text(
-                'Choose Merchant',
-                style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(18),
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const CreateCardSheetCloseButton(),
-            ],
-          ),
-          SizedBox(height: context.dsH(4)),
-          Text(
-            'Select the merchants that can use this card. Transactions at '
-            'other merchants will be declined.',
-            style: TextStyle(
-              color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(12),
-              height: 1.3,
+  Widget build(BuildContext context) => SafeArea(
+    child: SizedBox(
+      height: MediaQuery.sizeOf(context).height * .75,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            const Text(
+              'Choose verified merchants',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
-          ),
-          SizedBox(height: context.dsH(16)),
-          BondeTextField(
-            controller: _query,
-            hint: 'Search merchants',
-            prefixIconAsset: CardAssets.search,
-            onChanged: (_) => setState(() {}),
-          ),
-          SizedBox(height: context.dsH(8)),
-          Expanded(
-            child: ListView.separated(
-              itemCount: matches.length + (canAddCustom ? 1 : 0),
-              separatorBuilder: (_, _) =>
-                  const Divider(height: 1, color: Brand.outline),
-              itemBuilder: (BuildContext context, int index) {
-                if (canAddCustom && index == 0) {
-                  return CreateCardMerchantTile(
-                    name: query,
-                    category: 'Add custom merchant',
-                    selected: false,
-                    onTap: () => _toggle(query),
-                  );
-                }
-                final MerchantCatalogEntry entry =
-                    matches[index - (canAddCustom ? 1 : 0)];
-                return CreateCardMerchantTile(
-                  name: entry.name,
-                  category: entry.category,
-                  selected: _contains(entry.name),
-                  onTap: () => _toggle(entry.name),
+            TextField(
+              controller: _query,
+              decoration: const InputDecoration(labelText: 'Search merchants'),
+              onChanged: (_) {
+                _debounce?.cancel();
+                _generation++;
+                _debounce = Timer(
+                  const Duration(milliseconds: 300),
+                  () => _load(),
                 );
               },
             ),
-          ),
-          SizedBox(height: context.dsH(16)),
-          BondeButton.primary(
-            label: 'Done',
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-        ],
+            if (_error != null)
+              TextButton(onPressed: _load, child: Text(_error!)),
+            if (_loading) const LinearProgressIndicator(),
+            Expanded(
+              child: ListView(
+                children: [
+                  if (_rows.isEmpty && !_loading)
+                    const ListTile(
+                      title: Text('No verified matches'),
+                      subtitle: Text(
+                        'You can enter an intended merchant in the card form and confirm its identity after a declined checkout.',
+                      ),
+                    ),
+                  for (final row in _rows)
+                    CheckboxListTile(
+                      title: Text(row['label'] as String),
+                      subtitle: Text(
+                        '${row['source'] == 'CATALOG' ? 'Reviewed catalog' : row['country']} · ${row['descriptor']}',
+                      ),
+                      value: _selected.contains(row['id']),
+                      onChanged: (_) {
+                        final id = row['id'] as String;
+                        setState(() {
+                          if (!_selected.remove(id)) _selected.add(id);
+                        });
+                        widget.onLabel?.call(id, row['label'] as String);
+                        widget.onToggle(id);
+                      },
+                    ),
+                  if (_cursor != null)
+                    TextButton(
+                      onPressed: _loading ? null : () => _load(more: true),
+                      child: const Text('Load more'),
+                    ),
+                ],
+              ),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Done'),
+            ),
+          ],
+        ),
       ),
-    );
-  }
+    ),
+  );
 }

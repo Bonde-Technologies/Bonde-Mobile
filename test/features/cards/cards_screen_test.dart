@@ -10,7 +10,6 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/cards/cards_list_cubit.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
-import 'package:bonde/features/cards/data/card_credentials.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/data/create_card_models.dart';
@@ -25,6 +24,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -49,14 +49,10 @@ void main() {
   late CardsListCubit cubit;
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     when(repo.creationAccess).thenAnswer((_) async => sampleCreationAccess);
-    when(() => repo.credentials(any())).thenAnswer(
-      (_) async => const CardCredentials(cardNumber: '•••• •••• •••• 4242'),
-    );
-    when(() => repo.credentials('a2')).thenAnswer(
-      (_) async => const CardCredentials(cardNumber: '•••• •••• •••• 9977'),
-    );
+
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
     when(
@@ -191,7 +187,12 @@ void main() {
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard()]));
     when(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:ACTIVE',
+      ),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard(id: 'paused_1')]));
 
     await pumpScreen(tester);
@@ -205,7 +206,12 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:ACTIVE',
+      ),
     ).called(1);
   });
 
@@ -259,7 +265,12 @@ void main() {
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).thenAnswer((_) async => _page(cards));
     when(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:EXPIRED',
+      ),
     ).thenAnswer((_) async => _page(cards));
     await pumpScreen(tester);
     await tester.tap(filterButton());
@@ -286,7 +297,7 @@ void main() {
     await tester.tap(filterButton());
     await tester.pumpAndSettle();
     await tester.tap(filterOption('Merchant-Locked', 0));
-    await tester.tap(filterOption('Destroyed', 1));
+    await tester.tap(filterOption('Retired', 1));
     await tester.tap(find.text('Reset'));
     await tester.pump();
     expect(find.text('Filter cards'), findsOneWidget);
@@ -402,7 +413,9 @@ void main() {
     addTearDown(createCubit.close);
     var created = false;
     final newCard = sampleCard(id: 'new_1', nickname: 'Standard Card');
-    when(() => repo.createCard(any())).thenAnswer((_) async {
+    when(
+      () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+    ).thenAnswer((_) async {
       created = true;
       return newCard;
     });
@@ -444,6 +457,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Create Card'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.byType(CreateCardScreen), findsNothing);
     expect(find.text('Standard Card'), findsOneWidget);

@@ -107,7 +107,6 @@ class _ChatScreenState extends State<ChatScreen> {
           messageId: message.id,
           product: product,
           repository: _cubit.repository,
-          resume: product.decision == 'APPROVED',
         ),
       ),
     );
