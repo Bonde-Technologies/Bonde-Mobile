@@ -276,7 +276,7 @@ class CardsListCubit extends Cubit<CardsListState> {
   Future<CardVariant?> _cardVariant(CardDto card) async {
     try {
       final locks = await _repository.locks(card.id);
-      return cardVariantFromLocks(locks);
+      return card.variantFor(locks);
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] variant for ${card.id} failed', failure, stackTrace);
       return null;

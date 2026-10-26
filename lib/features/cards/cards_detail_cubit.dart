@@ -133,7 +133,7 @@ class CardDetailCubit extends Cubit<CardDetailState> {
       CardDetailLoaded(
         card: card,
         availability: results[5] as CardAvailability?,
-        variant: cardVariantFromLocks(locks),
+        variant: card.variantFor(locks),
         locks: locks,
         merchants:
             results[1] as List<CardMerchantDto>? ?? const <CardMerchantDto>[],

@@ -12,6 +12,10 @@ _CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
   cardType: json['cardType'] as String,
   status: $enumDecode(_$CardStatusEnumMap, json['status']),
   rulesVersion: (json['rulesVersion'] as num?)?.toInt() ?? 1,
+  creationLockType: $enumDecodeNullable(
+    _$CardLockTypeEnumMap,
+    json['creationLockType'],
+  ),
   retiredAt: json['retiredAt'] == null
       ? null
       : DateTime.parse(json['retiredAt'] as String),
@@ -48,6 +52,7 @@ Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
   'cardType': instance.cardType,
   'status': _$CardStatusEnumMap[instance.status]!,
   'rulesVersion': instance.rulesVersion,
+  'creationLockType': _$CardLockTypeEnumMap[instance.creationLockType],
   'retiredAt': instance.retiredAt?.toIso8601String(),
   'retirementReason': instance.retirementReason,
   'retirementStatus': instance.retirementStatus,
@@ -78,6 +83,14 @@ const _$CardStatusEnumMap = {
   CardStatus.cancelled: 'CANCELLED',
 };
 
+const _$CardLockTypeEnumMap = {
+  CardLockType.selfDestruct: 'SELF_DESTRUCT',
+  CardLockType.merchant: 'MERCHANT',
+  CardLockType.time: 'TIME',
+  CardLockType.category: 'CATEGORY',
+  CardLockType.budget: 'BUDGET',
+};
+
 _CardLockDto _$CardLockDtoFromJson(Map<String, dynamic> json) => _CardLockDto(
   id: json['id'] as String,
   cardId: json['cardId'] as String,
@@ -96,14 +109,6 @@ Map<String, dynamic> _$CardLockDtoToJson(_CardLockDto instance) =>
       'isActive': instance.isActive,
       'createdAt': instance.createdAt.toIso8601String(),
     };
-
-const _$CardLockTypeEnumMap = {
-  CardLockType.selfDestruct: 'SELF_DESTRUCT',
-  CardLockType.merchant: 'MERCHANT',
-  CardLockType.time: 'TIME',
-  CardLockType.category: 'CATEGORY',
-  CardLockType.budget: 'BUDGET',
-};
 
 _CardMerchantDto _$CardMerchantDtoFromJson(Map<String, dynamic> json) =>
     _CardMerchantDto(

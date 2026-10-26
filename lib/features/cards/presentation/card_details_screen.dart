@@ -338,7 +338,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
             children: [
               Expanded(
                 child: TextButton(
-                  onPressed: _busy
+                  onPressed: _busy || state.card.effectiveStatus == 'REVIEW'
                       ? null
                       : () => _moveFunds(state, allocate: true),
                   child: const Text('Allocate funds'),

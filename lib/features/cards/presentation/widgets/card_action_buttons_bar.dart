@@ -43,7 +43,9 @@ class CardActionButtonsBar extends StatelessWidget {
           child: _ActionButton(
             iconAsset: paused ? CardAssets.cardResumed : CardAssets.pause,
             label: paused ? 'Resume' : 'Pause',
-            onTap: destroyed || busy ? null : () => onPause?.call(!paused),
+            onTap: destroyed || busy || card.effectiveStatus == 'REVIEW'
+                ? null
+                : () => onPause?.call(!paused),
             loading: busy && !destroyed,
             dimmed: destroyed,
           ),

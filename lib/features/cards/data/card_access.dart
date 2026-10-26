@@ -57,6 +57,7 @@ class CardAvailability {
     'EXPIRED',
     'USAGE_LIMIT',
     'USAGE_RESERVED',
+    'CONTROL_REVIEW',
     'RETIRED',
     'CLOSED',
     'MERCHANT_SETUP',

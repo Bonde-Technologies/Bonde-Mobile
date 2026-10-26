@@ -382,74 +382,59 @@ void main() {
   });
 
   group('merchant flow', () {
-    testWidgets('free-text merchants become chips and one atomic request', (
-      tester,
-    ) async {
-      when(
-        () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
-      ).thenAnswer((_) async => sampleCard(id: 'new_1'));
+    testWidgets(
+      'unknown merchant remains a pending setup intent in the atomic request',
+      (tester) async {
+        when(
+          () => repo.createCard(any(), passcode: '1234', quotedFee: '0.00'),
+        ).thenAnswer((_) async => sampleCard(id: 'new_1'));
 
-      await pumpScreen(tester);
+        await pumpScreen(tester);
 
-      await tap(tester, find.text('Merchant-Locked'));
-      await tapContinue(tester);
+        await tap(tester, find.text('Merchant-Locked'));
+        await tapContinue(tester);
 
-      final nameField = find.byType(TextField).first;
-      await tester.enterText(nameField, 'Stores');
-      await tester.enterText(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is TextField &&
-              widget.decoration?.hintText == 'e.g. 15000',
-        ),
-        '10000',
-      );
-      await tester.pumpAndSettle();
-      await completeFinanceConfirmation(tester);
+        final nameField = find.byType(TextField).first;
+        await tester.enterText(nameField, 'Stores');
+        await tester.enterText(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is TextField &&
+                widget.decoration?.hintText == 'e.g. 15000',
+          ),
+          '10000',
+        );
+        await tester.pumpAndSettle();
+        await completeFinanceConfirmation(tester);
 
-      // Open merchant sheet via search row
-      await tap(tester, find.text('Search merchants'));
-      await tester.pumpAndSettle();
-      await completeFinanceConfirmation(tester);
-      // Add Jumia from catalog or custom
-      await tester.enterText(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is TextField &&
-              widget.decoration?.hintText == 'Search merchants',
-        ),
-        'Jumia',
-      );
-      await tester.pumpAndSettle();
-      await completeFinanceConfirmation(tester);
-      // Tap add custom or the entry
-      await tester.tap(
-        find.byWidgetPredicate(
-          (widget) => widget is Text && widget.data == 'Jumia',
-        ),
-      );
-      await tester.pumpAndSettle();
-      await completeFinanceConfirmation(tester);
-      await tester.tap(find.text('Done'));
-      await tester.pumpAndSettle();
-      await completeFinanceConfirmation(tester);
+        await tester.enterText(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is TextField &&
+                widget.decoration?.labelText ==
+                    'Merchant not listed? Enter its name',
+          ),
+          'Jumia',
+        );
+        await tester.pumpAndSettle();
+        await tapContinue(tester);
 
-      await tapContinue(tester);
+        expect(find.textContaining('Allowed merchant'), findsOneWidget);
+        await tap(tester, cta());
 
-      expect(find.textContaining('Allowed merchant'), findsOneWidget);
-      await tap(tester, cta());
-
-      final request =
-          verify(
-                () => repo.createCard(
-                  captureAny(),
-                  passcode: '1234',
-                  quotedFee: '0.00',
-                ),
-              ).captured.single
-              as CreateCardRequest;
-      expect(request.configuration?['merchants'], ['Jumia']);
-    });
+        final request =
+            verify(
+                  () => repo.createCard(
+                    captureAny(),
+                    passcode: '1234',
+                    quotedFee: '0.00',
+                  ),
+                ).captured.single
+                as CreateCardRequest;
+        expect(request.configuration?['merchants'], isEmpty);
+        expect(request.configuration?['pendingMerchantLabel'], 'Jumia');
+      },
+    );
   });
 
   group('category flow', () {

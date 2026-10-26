@@ -111,7 +111,8 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
     final blocked =
         _card.isRetired ||
         _card.isExpired ||
-        _card.status == CardStatus.cancelled;
+        _card.status == CardStatus.cancelled ||
+        _card.effectiveStatus == 'REVIEW';
     return Scaffold(
       appBar: AppBar(
         title: const Text('Merchant setup'),
@@ -137,7 +138,7 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
             Text(_error!, style: const TextStyle(color: Colors.red)),
           if (blocked)
             const Text(
-              'This card cannot enroll merchants because it is retired or expired.',
+              'This card is unavailable for merchant setup. Review its controls and lifecycle status.',
             ),
           if (!blocked) ...[
             TextField(

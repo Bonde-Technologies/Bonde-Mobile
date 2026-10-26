@@ -420,7 +420,6 @@ void main() {
               as Map;
       expect(changes['maxSpendLimit'], '100.00');
       expect(changes['lock'], {
-        'id': 'lock_1',
         'config': {'usageLimit': 1},
       });
       expect(find.text('Card Details'), findsOneWidget);

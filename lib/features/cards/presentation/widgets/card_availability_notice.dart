@@ -19,6 +19,7 @@ class CardAvailabilityNotice extends StatelessWidget {
   final String cardId;
   final VoidCallback onReturn;
   String get title => switch (status.reason) {
+    'CONTROL_REVIEW' => 'Your card controls need review',
     'RETIRED' || 'CLOSED' => 'Your card is permanently retired',
     'MERCHANT_SETUP' => 'Confirm your merchant before spending',
     'USAGE_RESERVED' => 'Pending purchases reserve the remaining uses',
@@ -28,6 +29,8 @@ class CardAvailabilityNotice extends StatelessWidget {
     _ => 'Your monthly card budget is reached',
   };
   String get description => switch (status.reason) {
+    'CONTROL_REVIEW' =>
+      'Purchases and reactivation are blocked because the saved controls are incomplete. Review the card rules before spending.',
     'RETIRED' || 'CLOSED' =>
       'Purchases and reactivation are blocked. Funds return after pending purchases resolve. History remains available.',
     'MERCHANT_SETUP' =>
@@ -97,7 +100,8 @@ class CardAvailabilityNotice extends StatelessWidget {
                 borderRadius: 28,
                 label:
                     status.reason == 'BUDGET_LIMIT' ||
-                        status.reason == 'TRANSACTION_LIMIT'
+                        status.reason == 'TRANSACTION_LIMIT' ||
+                        status.reason == 'CONTROL_REVIEW'
                     ? 'Review card rules'
                     : 'Create a new card',
                 onPressed: () => Navigator.pop(context, 'continue'),
@@ -112,7 +116,8 @@ class CardAvailabilityNotice extends StatelessWidget {
       result == 'history'
           ? AppRoutes.cardHistory.withArg(cardId)
           : status.reason == 'BUDGET_LIMIT' ||
-                status.reason == 'TRANSACTION_LIMIT'
+                status.reason == 'TRANSACTION_LIMIT' ||
+                status.reason == 'CONTROL_REVIEW'
           ? AppRoutes.editCardRules.withArg(cardId)
           : AppRoutes.createCard,
     );

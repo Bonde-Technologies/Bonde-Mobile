@@ -32,7 +32,7 @@ class EditCardRulesCubit extends CreateCardCubit {
     List<CardMerchantDto> merchants,
     List<CardCategoryDto> categories,
   ) {
-    final variant = cardVariantFromLocks(locks);
+    final variant = card.variantFor(locks);
     final config = <String, dynamic>{
       for (final lock in locks.where((lock) => lock.isActive)) ...lock.config,
     };
@@ -87,10 +87,7 @@ class EditCardRulesCubit extends CreateCardCubit {
       ..removeWhere((_, value) => value == null);
     if (state.variant != CardVariant.standard) {
       final request = lockRequest;
-      final lock = locks.firstWhere(
-        (lock) => lock.isActive && lock.lockType == request.lockType,
-      );
-      changes['lock'] = {'id': lock.id, 'config': request.config};
+      changes['lock'] = {'config': request.config};
     }
     if (state.variant == CardVariant.merchantLocked) {
       changes['merchants'] = state.merchants;

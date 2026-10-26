@@ -60,7 +60,7 @@ void main() {
   );
 
   test(
-    'self-destruct preloads usage, sends the existing lock id and normalized limit',
+    'self-destruct preloads usage and sends complete rules with a normalized limit',
     () async {
       final cubit = form(
         type: CardLockType.selfDestruct,
@@ -83,7 +83,6 @@ void main() {
               as Map;
       expect(changes['maxSpendLimit'], '100.00');
       expect(changes['lock'], {
-        'id': 'lock_1',
         'config': {'usageLimit': 5},
       });
     },

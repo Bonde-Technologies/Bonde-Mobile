@@ -28,6 +28,34 @@ void main() {
       expect(card.cardTypeLabel, 'Virtual');
     });
 
+    test(
+      'monthly presentation uses current booked spending and retirement overrides provider state',
+      () {
+        final card = CardDto.fromJson({
+          ...cardJson(),
+          'totalSpent': '999999.00',
+          'monthlySpent': '10.00',
+          'retiredAt': '2026-10-26T00:00:00Z',
+          'retirementStatus': 'RETIRING',
+          'status': 'ACTIVE',
+        });
+        expect(card.spendLimitLabel, '₦10.00 / ₦20,000.00');
+        expect(card.isRetired, isTrue);
+        expect(card.canCancel, isFalse);
+        expect(card.stateLabel, 'Retired');
+      },
+    );
+
+    test('primary card type remains visible when legacy locks need repair', () {
+      final card = CardDto.fromJson({
+        ...cardJson(),
+        'creationLockType': 'MERCHANT',
+        'effectiveStatus': 'REVIEW',
+      });
+      expect(card.variantFor([]), CardVariant.merchantLocked);
+      expect(card.stateLabel, 'Review required');
+      expect(card.stateStatus, CardStateStatus.paused);
+    });
     test('null nickname and missing limit degrade gracefully', () {
       final card = CardDto.fromJson(
         cardJson(

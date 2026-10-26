@@ -121,6 +121,7 @@ sealed class CardDto with _$CardDto {
     required String cardType,
     required CardStatus status,
     @Default(1) int rulesVersion,
+    CardLockType? creationLockType,
     DateTime? retiredAt,
     String? retirementReason,
     String? retirementStatus,
@@ -155,6 +156,20 @@ sealed class CardDto with _$CardDto {
 
   factory CardDto.fromJson(Map<String, dynamic> json) =>
       _$CardDtoFromJson(json);
+
+  CardVariant variantFor(Iterable<CardLockDto> locks) {
+    if (creationLockType == null && effectiveStatus != 'REVIEW') {
+      return cardVariantFromLocks(locks);
+    }
+    return switch (creationLockType) {
+      CardLockType.selfDestruct => CardVariant.selfDestruct,
+      CardLockType.merchant => CardVariant.merchantLocked,
+      CardLockType.time => CardVariant.timeLocked,
+      CardLockType.category => CardVariant.categoryLocked,
+      CardLockType.budget => CardVariant.budgetLocked,
+      null => CardVariant.standard,
+    };
+  }
 
   /// Card-face name: the user's nickname or a neutral fallback.
   String get cardName {
@@ -206,6 +221,8 @@ sealed class CardDto with _$CardDto {
 
   CardStateStatus get stateStatus => isRetired
       ? CardStateStatus.destroyed
+      : effectiveStatus == 'REVIEW'
+      ? CardStateStatus.paused
       : switch (status) {
           CardStatus.cancelled => CardStateStatus.destroyed,
           CardStatus.paused => CardStateStatus.paused,
@@ -213,12 +230,14 @@ sealed class CardDto with _$CardDto {
             isExpired ? CardStateStatus.expired : CardStateStatus.active,
         };
 
-  String get stateLabel => switch (stateStatus) {
-    CardStateStatus.active => 'Active',
-    CardStateStatus.paused => 'Paused',
-    CardStateStatus.expired => 'Expired',
-    CardStateStatus.destroyed => isRetired ? 'Retired' : 'Closed',
-  };
+  String get stateLabel => effectiveStatus == 'REVIEW'
+      ? 'Review required'
+      : switch (stateStatus) {
+          CardStateStatus.active => 'Active',
+          CardStateStatus.paused => 'Paused',
+          CardStateStatus.expired => 'Expired',
+          CardStateStatus.destroyed => isRetired ? 'Retired' : 'Closed',
+        };
 
   String get cardTypeLabel =>
       cardType.trim().isEmpty ? 'Virtual' : _capitalize(cardType);

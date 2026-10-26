@@ -55,6 +55,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
                 (card) =>
                     !card.isExpired &&
                     !card.isRetired &&
+                    card.effectiveStatus != 'REVIEW' &&
                     card.currency == payment['currency'],
               )
               .map(

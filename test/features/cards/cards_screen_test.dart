@@ -24,6 +24,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_confirmation.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -48,6 +49,7 @@ void main() {
   late CardsListCubit cubit;
 
   setUp(() {
+    registerFinanceConfirmation();
     repo = _MockRepo();
     when(repo.creationAccess).thenAnswer((_) async => sampleCreationAccess);
 
@@ -267,7 +269,7 @@ void main() {
         page: 1,
         pageSize: 20,
         q: '',
-        filter: 'effectiveStatus:ACTIVE',
+        filter: 'effectiveStatus:EXPIRED',
       ),
     ).thenAnswer((_) async => _page(cards));
     await pumpScreen(tester);
@@ -455,6 +457,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Create Card'));
     await tester.pumpAndSettle();
+    await completeFinanceConfirmation(tester);
 
     expect(find.byType(CreateCardScreen), findsNothing);
     expect(find.text('Standard Card'), findsOneWidget);
