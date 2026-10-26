@@ -82,6 +82,10 @@ class CardsRepository {
     String? quotedFee,
     String? cancellationReason,
     Map<String, dynamic>? rules,
+    int? rulesVersion,
+    String? merchantLabel,
+    String? enrollmentId,
+    String? candidateId,
   }) async {
     final overview = await finance.overview();
     final capabilities = overview['capabilities'] as Map<String, dynamic>;
@@ -105,10 +109,14 @@ class CardsRepository {
       'nickname': ?nickname,
       'cancellationReason': ?cancellationReason,
       'rules': ?rules,
+      'rulesVersion': ?rulesVersion,
+      'merchantLabel': ?merchantLabel,
+      'enrollmentId': ?enrollmentId,
+      'candidateId': ?candidateId,
     };
     await finance.quote(command);
     final result = await finance.execute(command, passcode);
-    if (['FAILED', 'REVERSED'].contains(result['status'])) {
+    if (['FAILED', 'REVERSED', 'SUPERSEDED'].contains(result['status'])) {
       throw const ApiFailure(
         kind: FailureKind.business,
         message:
@@ -143,21 +151,12 @@ class CardsRepository {
       if (changes['categories'] != null || configuration['categories'] != null)
         'categories': changes['categories'] ?? configuration['categories'],
     };
-    if (merchants is List && merchants.isNotEmpty) {
-      final verified = await finance.list('merchants');
-      rules['merchantIds'] = merchants.map((value) {
-        final name = value is Map ? value['merchantName'] : value;
-        final matches = verified
-            .where((merchant) => merchant['merchantName'] == name)
-            .toList();
-        if (matches.length != 1) {
-          throw const ApiFailure(
-            kind: FailureKind.business,
-            message: 'Choose a verified merchant from your card activity.',
-          );
-        }
-        return matches.single['merchantId'];
-      }).toList();
+    if (merchants is List) rules['merchantSelections'] = merchants;
+    if (configuration['pendingMerchantLabel'] != null) {
+      rules['pendingMerchantLabel'] = configuration['pendingMerchantLabel'];
+    }
+    if (changes['pendingMerchantLabel'] != null) {
+      rules['pendingMerchantLabel'] = changes['pendingMerchantLabel'];
     }
     return rules;
   }
@@ -166,6 +165,7 @@ class CardsRepository {
     String id,
     Map<String, dynamic> changes, {
     required String passcode,
+    required int rulesVersion,
   }) async {
     final card = await get(id);
     await command(
@@ -175,6 +175,7 @@ class CardsRepository {
       currency: card.currency,
       nickname: changes['nickname'] as String?,
       rules: await _rules(changes),
+      rulesVersion: rulesVersion,
     );
     return get(id);
   }
@@ -193,6 +194,24 @@ class CardsRepository {
     );
     return get(result['cardId'] as String);
   }
+
+  Future<Map<String, dynamic>> merchantChoices({
+    String q = '',
+    String? cursor,
+  }) async {
+    final response = await _api.get<Map<String, dynamic>>(
+      '/finance/merchants',
+      queryParameters: {'q': q, 'cursor': ?cursor},
+    );
+    return response.data!;
+  }
+
+  Future<Map<String, dynamic>> enrollment(String id) async =>
+      (await _api.get<Map<String, dynamic>>(
+        '/finance/cards/$id/merchant-enrollment',
+      )).data!;
+  Future<CardDto> retire(String id, {required String passcode}) =>
+      _lifecycle('RETIRE', id, passcode);
 
   Future<CardDto> pause(String id, {required String passcode}) =>
       _lifecycle('PAUSE', id, passcode);

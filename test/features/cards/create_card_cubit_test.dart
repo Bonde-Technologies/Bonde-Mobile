@@ -224,7 +224,10 @@ void main() {
 
       cubit.addMerchant('   ');
       expect(cubit.next(), isFalse);
-      expect(cubit.state.error, 'Add at least one allowed merchant.');
+      expect(
+        cubit.state.error,
+        'Choose a merchant or enter one to set up after creation.',
+      );
 
       cubit.addMerchant('  Jumia  ');
       expect(cubit.state.merchants.single, 'Jumia');
@@ -389,6 +392,24 @@ void main() {
       expect(CreateCardCubit.normalizeAmount('1250.5'), '1250.50');
     });
 
+    test(
+      'money parsing preserves large exact values and rejects silent rounding',
+      () {
+        expect(
+          CreateCardCubit.normalizeAmount('999999999999.99'),
+          '999999999999.99',
+        );
+        for (final value in [
+          '1.001',
+          'Infinity',
+          'NaN',
+          '1e3',
+          '1000000000000',
+        ]) {
+          expect(CreateCardCubit.normalizeAmount(value), isNull);
+        }
+      },
+    );
     test('normalizeAmount rejects blanks, junk and zeros', () {
       expect(CreateCardCubit.normalizeAmount(''), isNull);
       expect(CreateCardCubit.normalizeAmount('  '), isNull);

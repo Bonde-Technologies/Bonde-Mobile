@@ -11,6 +11,18 @@ _CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
   cardNumberLast4: json['cardNumberLast4'] as String,
   cardType: json['cardType'] as String,
   status: $enumDecode(_$CardStatusEnumMap, json['status']),
+  rulesVersion: (json['rulesVersion'] as num?)?.toInt() ?? 1,
+  retiredAt: json['retiredAt'] == null
+      ? null
+      : DateTime.parse(json['retiredAt'] as String),
+  retirementReason: json['retirementReason'] as String?,
+  retirementStatus: json['retirementStatus'] as String?,
+  effectiveStatus: json['effectiveStatus'] as String?,
+  controlExpiresAt: json['controlExpiresAt'] == null
+      ? null
+      : DateTime.parse(json['controlExpiresAt'] as String),
+  merchantSetupRequired: json['merchantSetupRequired'] as bool? ?? false,
+  monthlySpent: json['monthlySpent'] as String? ?? '0.00',
   nickname: json['nickname'] as String?,
   maxSpendLimit: json['maxSpendLimit'] as String?,
   monthlyLimit: json['monthlyLimit'] as String?,
@@ -35,6 +47,14 @@ Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
   'cardNumberLast4': instance.cardNumberLast4,
   'cardType': instance.cardType,
   'status': _$CardStatusEnumMap[instance.status]!,
+  'rulesVersion': instance.rulesVersion,
+  'retiredAt': instance.retiredAt?.toIso8601String(),
+  'retirementReason': instance.retirementReason,
+  'retirementStatus': instance.retirementStatus,
+  'effectiveStatus': instance.effectiveStatus,
+  'controlExpiresAt': instance.controlExpiresAt?.toIso8601String(),
+  'merchantSetupRequired': instance.merchantSetupRequired,
+  'monthlySpent': instance.monthlySpent,
   'nickname': instance.nickname,
   'maxSpendLimit': instance.maxSpendLimit,
   'monthlyLimit': instance.monthlyLimit,

@@ -32,6 +32,8 @@ class CreateCardState {
     this.start,
     this.end,
     this.merchants = const <String>[],
+    this.merchantLabels = const {},
+    this.pendingMerchantLabel = '',
     this.categories = const <CardRestrictedCategory>{},
     this.allowTopUp = true,
     this.notifyHalfSpent = true,
@@ -81,6 +83,8 @@ class CreateCardState {
 
   /// MERCHANT: free-text allowlist entries.
   final List<String> merchants;
+  final Map<String, String> merchantLabels;
+  final String pendingMerchantLabel;
 
   /// CATEGORY: allowed restricted categories.
   final Set<CardRestrictedCategory> categories;
@@ -107,6 +111,8 @@ class CreateCardState {
     DateTime? start,
     DateTime? end,
     List<String>? merchants,
+    Map<String, String>? merchantLabels,
+    String? pendingMerchantLabel,
     Set<CardRestrictedCategory>? categories,
     bool? allowTopUp,
     bool? notifyHalfSpent,
@@ -128,6 +134,8 @@ class CreateCardState {
     start: start ?? this.start,
     end: end ?? this.end,
     merchants: merchants ?? this.merchants,
+    merchantLabels: merchantLabels ?? this.merchantLabels,
+    pendingMerchantLabel: pendingMerchantLabel ?? this.pendingMerchantLabel,
     categories: categories ?? this.categories,
     allowTopUp: allowTopUp ?? this.allowTopUp,
     notifyHalfSpent: notifyHalfSpent ?? this.notifyHalfSpent,
@@ -239,11 +247,20 @@ class CreateCardCubit extends Cubit<CreateCardState> {
         end: null,
         monthlyLimit: '',
         merchants: const <String>[],
+        merchantLabels: const {},
+        pendingMerchantLabel: '',
         categories: const <CardRestrictedCategory>{},
         clearError: true,
       ),
     );
   }
+
+  void setPendingMerchant(String label) => emit(
+    _state.copyWith(pendingMerchantLabel: label.trim(), clearError: true),
+  );
+  void labelMerchant(String id, String label) => emit(
+    _state.copyWith(merchantLabels: {..._state.merchantLabels, id: label}),
+  );
 
   void addMerchant(String name) {
     final String trimmed = name.trim();
@@ -340,6 +357,8 @@ class CreateCardCubit extends Cubit<CreateCardState> {
           configuration: {
             'config': _buildLockRequest().config,
             'merchants': _state.merchants,
+            if (_state.pendingMerchantLabel.isNotEmpty)
+              'pendingMerchantLabel': _state.pendingMerchantLabel,
             'categories': [
               for (final category in _state.categories)
                 AddCategoryRequest(category: category).toJson()['category'],
@@ -459,7 +478,9 @@ class CreateCardCubit extends Cubit<CreateCardState> {
           ? 'Enter a monthly budget for the card.'
           : null,
     CardVariant.merchantLocked =>
-      _state.merchants.isEmpty ? 'Add at least one allowed merchant.' : null,
+      _state.merchants.isEmpty && _state.pendingMerchantLabel.isEmpty
+          ? 'Choose a merchant or enter one to set up after creation.'
+          : null,
     CardVariant.categoryLocked =>
       _state.categories.isEmpty
           ? 'Select at least one allowed category.'
@@ -480,9 +501,12 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   /// returns `null` when the text is blank/unparseable/non-positive.
   static String? normalizeAmount(String raw) {
     final String trimmed = raw.trim();
-    if (trimmed.isEmpty) return null;
-    final double? parsed = double.tryParse(trimmed);
-    if (parsed == null || parsed <= 0) return null;
-    return parsed.toStringAsFixed(2);
+    if (!RegExp(r'^\d{1,12}(\.\d{1,2})?$').hasMatch(trimmed)) return null;
+    final parts = trimmed.split('.');
+    if (BigInt.parse(parts.join().padRight(parts[0].length + 2, '0')) ==
+        BigInt.zero) {
+      return null;
+    }
+    return '${parts[0]}.${(parts.length > 1 ? parts[1] : '').padRight(2, '0')}';
   }
 }

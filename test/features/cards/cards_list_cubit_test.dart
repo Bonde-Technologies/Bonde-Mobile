@@ -105,7 +105,12 @@ void main() {
 
   test('load passes the selected status filter to the repository', () async {
     when(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:PAUSED'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:PAUSED',
+      ),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard(id: 'a1')]));
     when(() => repo.locks('a1')).thenAnswer((_) async => const <CardLockDto>[]);
 
@@ -114,7 +119,12 @@ void main() {
     );
 
     verify(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:PAUSED'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:PAUSED',
+      ),
     ).called(1);
   });
 
@@ -192,7 +202,12 @@ void main() {
       await cubit.load();
 
       when(
-        () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+        () => repo.list(
+          page: 1,
+          pageSize: 20,
+          q: '',
+          filter: 'effectiveStatus:ACTIVE',
+        ),
       ).thenThrow(
         const ApiFailure(kind: FailureKind.network, message: 'Offline'),
       );

@@ -28,7 +28,7 @@ void main() {
               'Use your funded virtual card at the merchant checkout.',
         },
       );
-      when(() => cards.list(pageSize: 100, filter: 'status:ACTIVE')).thenAnswer(
+      when(() => cards.list(pageSize: 100, filter: 'effectiveStatus:ACTIVE')).thenAnswer(
         (_) async => const PaginatedResponse<CardDto>(
           items: [],
           total: 0,

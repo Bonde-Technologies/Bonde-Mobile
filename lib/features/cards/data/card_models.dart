@@ -120,6 +120,14 @@ sealed class CardDto with _$CardDto {
     required String cardNumberLast4,
     required String cardType,
     required CardStatus status,
+    @Default(1) int rulesVersion,
+    DateTime? retiredAt,
+    String? retirementReason,
+    String? retirementStatus,
+    String? effectiveStatus,
+    DateTime? controlExpiresAt,
+    @Default(false) bool merchantSetupRequired,
+    @Default('0.00') String monthlySpent,
     String? nickname,
 
     /// Single-transaction cap, a fixed 2-decimal string.
@@ -170,7 +178,7 @@ sealed class CardDto with _$CardDto {
   /// `₦2,500.00 / ₦20,000.00` — cumulative spend against the monthly cap.
   String? get spendLimitLabel {
     if (!hasMonthlyLimit) return null;
-    return '${MoneyFormatter.format(totalSpent, prefix: _prefix)} / '
+    return '${MoneyFormatter.format(monthlySpent, prefix: _prefix)} / '
         '${MoneyFormatter.format(monthlyLimit!, prefix: _prefix)}';
   }
 
@@ -180,30 +188,36 @@ sealed class CardDto with _$CardDto {
     if (!hasMonthlyLimit) return 0;
     final double? limitValue = double.tryParse(monthlyLimit!);
     if (limitValue == null || limitValue <= 0) return 0;
-    final double spent = double.tryParse(totalSpent) ?? 0;
+    final double spent = double.tryParse(monthlySpent) ?? 0;
     return (spent / limitValue).clamp(0.0, 1.0);
   }
 
   /// Both local and provider-issued cards can be destroyed once.
-  bool get canCancel => status != CardStatus.cancelled;
+  bool get isRetired =>
+      retiredAt != null ||
+      effectiveStatus == 'RETIRED' ||
+      (controlExpiresAt != null && !controlExpiresAt!.isAfter(DateTime.now()));
+  bool get canCancel => status != CardStatus.cancelled && !isRetired;
 
   bool get isExpired {
     final date = expirationDate;
     return date != null && !date.isAfter(DateTime.now());
   }
 
-  CardStateStatus get stateStatus => switch (status) {
-    CardStatus.cancelled => CardStateStatus.destroyed,
-    CardStatus.paused => CardStateStatus.paused,
-    CardStatus.active =>
-      isExpired ? CardStateStatus.expired : CardStateStatus.active,
-  };
+  CardStateStatus get stateStatus => isRetired
+      ? CardStateStatus.destroyed
+      : switch (status) {
+          CardStatus.cancelled => CardStateStatus.destroyed,
+          CardStatus.paused => CardStateStatus.paused,
+          CardStatus.active =>
+            isExpired ? CardStateStatus.expired : CardStateStatus.active,
+        };
 
   String get stateLabel => switch (stateStatus) {
     CardStateStatus.active => 'Active',
     CardStateStatus.paused => 'Paused',
     CardStateStatus.expired => 'Expired',
-    CardStateStatus.destroyed => 'Destroyed',
+    CardStateStatus.destroyed => isRetired ? 'Retired' : 'Closed',
   };
 
   String get cardTypeLabel =>

@@ -237,7 +237,7 @@ class _CardsScreenState extends State<CardsScreen> {
                 CardsStatusFilter.active =>
                   card.stateStatus == CardStateStatus.active,
                 CardsStatusFilter.expired =>
-                  card.stateStatus == CardStateStatus.expired,
+                  card.isExpired || card.retirementReason == 'TIME_EXPIRED',
                 _ => true,
               },
         )

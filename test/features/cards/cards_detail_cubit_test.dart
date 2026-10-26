@@ -176,9 +176,7 @@ void main() {
     stubHappyPath(externalReferenceId: 'flw-1');
     await cubit.load('card_1');
 
-    when(
-      () => repo.cancel('card_1', passcode: '1234', cancellationReason: 'lost'),
-    ).thenAnswer(
+    when(() => repo.retire('card_1', passcode: '1234')).thenAnswer(
       (_) async => sampleCard(
         status: CardStatus.cancelled,
         externalReferenceId: 'flw-1',
@@ -193,18 +191,14 @@ void main() {
     expect(ok, isTrue);
     final state = cubit.state as CardDetailLoaded;
     expect(state.card.status, CardStatus.cancelled);
-    verify(
-      () => repo.cancel('card_1', passcode: '1234', cancellationReason: 'lost'),
-    ).called(1);
+    verify(() => repo.retire('card_1', passcode: '1234')).called(1);
   });
 
   test('a failed destroy keeps the card and surfaces the error', () async {
     stubHappyPath(externalReferenceId: 'flw-1');
     await cubit.load('card_1');
 
-    when(
-      () => repo.cancel('card_1', passcode: '1234', cancellationReason: 'lost'),
-    ).thenThrow(
+    when(() => repo.retire('card_1', passcode: '1234')).thenThrow(
       const ApiFailure(
         kind: FailureKind.business,
         message: 'Balance outstanding',

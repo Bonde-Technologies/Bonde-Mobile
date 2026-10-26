@@ -185,7 +185,12 @@ void main() {
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard()]));
     when(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:ACTIVE',
+      ),
     ).thenAnswer((_) async => _page(<CardDto>[sampleCard(id: 'paused_1')]));
 
     await pumpScreen(tester);
@@ -199,7 +204,12 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:ACTIVE',
+      ),
     ).called(1);
   });
 
@@ -253,7 +263,12 @@ void main() {
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).thenAnswer((_) async => _page(cards));
     when(
-      () => repo.list(page: 1, pageSize: 20, q: '', filter: 'status:ACTIVE'),
+      () => repo.list(
+        page: 1,
+        pageSize: 20,
+        q: '',
+        filter: 'effectiveStatus:ACTIVE',
+      ),
     ).thenAnswer((_) async => _page(cards));
     await pumpScreen(tester);
     await tester.tap(filterButton());
@@ -280,7 +295,7 @@ void main() {
     await tester.tap(filterButton());
     await tester.pumpAndSettle();
     await tester.tap(filterOption('Merchant-Locked', 0));
-    await tester.tap(filterOption('Destroyed', 1));
+    await tester.tap(filterOption('Retired', 1));
     await tester.tap(find.text('Reset'));
     await tester.pump();
     expect(find.text('Filter cards'), findsOneWidget);

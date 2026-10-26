@@ -213,16 +213,15 @@ class CardDetailCubit extends Cubit<CardDetailState> {
   /// CANCELLED record.
   Future<bool> destroy({
     required String passcode,
-    required String cancellationReason,
+    String? cancellationReason,
   }) async {
     final current = _current;
     if (current == null) return false;
 
     try {
-      final updated = await _repository.cancel(
+      final updated = await _repository.retire(
         current.card.id,
         passcode: passcode,
-        cancellationReason: cancellationReason,
       );
       final latest = _current;
       if (latest != null) emit(latest.copyWith(card: updated));

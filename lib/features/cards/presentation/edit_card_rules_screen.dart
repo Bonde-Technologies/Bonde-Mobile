@@ -62,7 +62,9 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
       ]);
       if (!mounted) return;
       final card = results[0] as CardDto;
-      if (card.status == CardStatus.cancelled) {
+      if (card.status == CardStatus.cancelled ||
+          card.isRetired ||
+          card.isExpired) {
         throw const ApiFailure(
           kind: FailureKind.business,
           message: 'Destroyed cards cannot be edited.',

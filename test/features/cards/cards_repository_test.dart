@@ -111,9 +111,9 @@ void main() {
     },
   );
   test(
-    'closing a card carries the explicit provider cancellation reason',
+    'normal retirement has no fabricated provider cancellation reason',
     () async {
-      await repo.cancel('card', passcode: '1234', cancellationReason: 'stolen');
+      await repo.retire('card', passcode: '1234');
       final payload =
           verify(
                 () => api.post<Map<String, dynamic>>(
@@ -122,7 +122,38 @@ void main() {
                 ),
               ).captured.single
               as Map;
-      expect((payload['command'] as Map)['cancellationReason'], 'stolen');
+      expect((payload['command'] as Map)['kind'], 'RETIRE');
+      expect(
+        (payload['command'] as Map).containsKey('cancellationReason'),
+        isFalse,
+      );
+    },
+  );
+  test(
+    'merchant selections retain opaque identities without any name lookup',
+    () async {
+      await repo.createCard(
+        const CreateCardRequest(
+          ruleType: CardLockType.merchant,
+          configuration: {
+            'merchants': ['catalog:verified:2'],
+            'config': <String, dynamic>{},
+          },
+        ),
+        passcode: '1234',
+      );
+      final command =
+          verify(
+                () => api.post<Map<String, dynamic>>(
+                  '/finance/quote',
+                  data: captureAny(named: 'data'),
+                ),
+              ).captured.single
+              as Map;
+      expect((command['rules'] as Map)['merchantSelections'], [
+        'catalog:verified:2',
+      ]);
+      expect((command['rules'] as Map).containsKey('merchantIds'), isFalse);
     },
   );
 }

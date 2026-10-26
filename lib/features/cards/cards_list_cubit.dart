@@ -77,10 +77,10 @@ enum CardsStatusFilter {
 
   String? get backendFilter => switch (this) {
     CardsStatusFilter.all => null,
-    CardsStatusFilter.active => 'status:ACTIVE',
-    CardsStatusFilter.expired => 'status:ACTIVE',
-    CardsStatusFilter.paused => 'status:PAUSED',
-    CardsStatusFilter.cancelled => 'status:CANCELLED',
+    CardsStatusFilter.active => 'effectiveStatus:ACTIVE',
+    CardsStatusFilter.expired => 'effectiveStatus:EXPIRED',
+    CardsStatusFilter.paused => 'effectiveStatus:PAUSED',
+    CardsStatusFilter.cancelled => 'effectiveStatus:RETIRED',
   };
 
   String get label => switch (this) {
@@ -88,7 +88,7 @@ enum CardsStatusFilter {
     CardsStatusFilter.active => 'Active',
     CardsStatusFilter.expired => 'Expired',
     CardsStatusFilter.paused => 'Paused',
-    CardsStatusFilter.cancelled => 'Destroyed',
+    CardsStatusFilter.cancelled => 'Retired',
   };
 }
 

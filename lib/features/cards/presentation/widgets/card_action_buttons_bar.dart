@@ -33,7 +33,8 @@ class CardActionButtonsBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool destroyed = card.status == CardStatus.cancelled;
+    final bool destroyed =
+        card.status == CardStatus.cancelled || card.isRetired || card.isExpired;
     final bool paused = card.status == CardStatus.paused;
 
     return Row(
@@ -60,7 +61,7 @@ class CardActionButtonsBar extends StatelessWidget {
         Expanded(
           child: _ActionButton(
             iconAsset: CardAssets.selfDestruct,
-            label: 'Destroy',
+            label: 'Retire',
             onTap: destroyed || busy ? null : onDestroy,
             destructive: true,
             dimmed: destroyed,

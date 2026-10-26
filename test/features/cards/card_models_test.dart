@@ -53,7 +53,7 @@ void main() {
       expect(expired.stateStatus, CardStateStatus.expired);
       expect(expired.stateLabel, 'Expired');
       expect(destroyed.stateStatus, CardStateStatus.destroyed);
-      expect(destroyed.stateLabel, 'Destroyed');
+      expect(destroyed.stateLabel, 'Closed');
       expect(destroyed.canCancel, isFalse);
     });
   });

@@ -666,14 +666,26 @@ class _MerchantRule extends StatelessWidget {
             onTap: () => showChooseMerchantSheet(
               context: context,
               selected: state.merchants,
+              onLabel: cubit.labelMerchant,
               onToggle: (String name) {
-                if (state.merchants.contains(name)) {
+                if (cubit.state.merchants.contains(name)) {
                   cubit.removeMerchant(name);
                 } else {
                   cubit.addMerchant(name);
                 }
               },
             ),
+          ),
+          TextFormField(
+            initialValue: state.pendingMerchantLabel,
+            maxLength: 100,
+            decoration: const InputDecoration(
+              labelText: 'Merchant not listed? Enter its name',
+            ),
+            onChanged: cubit.setPendingMerchant,
+          ),
+          const Text(
+            'After creating the card, open merchant setup. A checkout attempt will be declined so you can review and confirm the actual merchant. Entering a name does not authorize that merchant.',
           ),
           SizedBox(height: context.dsH(16)),
           Row(
@@ -708,7 +720,7 @@ class _MerchantRule extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(bottom: context.dsH(8)),
               child: _SelectedMerchantRow(
-                name: name,
+                name: state.merchantLabels[name] ?? 'Selected merchant',
                 onRemove: () => cubit.removeMerchant(name),
               ),
             ),

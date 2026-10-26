@@ -20,7 +20,7 @@ void main() {
     repo = _Repo();
     log = _Log();
     when(
-      () => repo.updateRules(any(), any(), passcode: '1234'),
+      () => repo.updateRules(any(), any(), passcode: '1234', rulesVersion: 1),
     ).thenAnswer((_) async => sampleCard());
   });
 
@@ -49,9 +49,12 @@ void main() {
       cubit.setNickname('Renamed');
       expect(await cubit.submit(passcode: '1234'), isTrue);
       verify(
-        () => repo.updateRules('card_1', {
-          'nickname': 'Renamed',
-        }, passcode: '1234'),
+        () => repo.updateRules(
+          'card_1',
+          {'nickname': 'Renamed'},
+          passcode: '1234',
+          rulesVersion: 1,
+        ),
       ).called(1);
     },
   );
@@ -70,8 +73,12 @@ void main() {
       expect(await cubit.submit(passcode: '1234'), isTrue);
       final changes =
           verify(
-                () =>
-                    repo.updateRules('card_1', captureAny(), passcode: '1234'),
+                () => repo.updateRules(
+                  'card_1',
+                  captureAny(),
+                  passcode: '1234',
+                  rulesVersion: 1,
+                ),
               ).captured.single
               as Map;
       expect(changes['maxSpendLimit'], '100.00');
@@ -91,7 +98,12 @@ void main() {
     expect(await cubit.submit(passcode: '1234'), isTrue);
     final changes =
         verify(
-              () => repo.updateRules('card_1', captureAny(), passcode: '1234'),
+              () => repo.updateRules(
+                'card_1',
+                captureAny(),
+                passcode: '1234',
+                rulesVersion: 1,
+              ),
             ).captured.single
             as Map;
     expect((changes['lock'] as Map)['config'], {
@@ -105,19 +117,23 @@ void main() {
     () async {
       final merchant = sampleMerchant(
         merchantName: 'Amazon',
-      ).copyWith(merchantCode: 'amazon-code');
+      ).copyWith(merchantCode: 'identity:amazon-code');
       final cubit = form(type: CardLockType.merchant, merchants: [merchant]);
-      cubit.addMerchant('Netflix');
+      cubit.addMerchant('catalog:netflix:1');
       expect(await cubit.submit(passcode: '1234'), isTrue);
       final changes =
           verify(
-                () =>
-                    repo.updateRules('card_1', captureAny(), passcode: '1234'),
+                () => repo.updateRules(
+                  'card_1',
+                  captureAny(),
+                  passcode: '1234',
+                  rulesVersion: 1,
+                ),
               ).captured.single
               as Map;
       expect(changes['merchants'], [
-        {'merchantName': 'Amazon', 'merchantCode': 'amazon-code'},
-        {'merchantName': 'Netflix'},
+        'identity:amazon-code',
+        'catalog:netflix:1',
       ]);
     },
   );
@@ -140,8 +156,12 @@ void main() {
       expect(await cubit.submit(passcode: '1234'), isTrue);
       final changes =
           verify(
-                () =>
-                    repo.updateRules('card_1', captureAny(), passcode: '1234'),
+                () => repo.updateRules(
+                  'card_1',
+                  captureAny(),
+                  passcode: '1234',
+                  rulesVersion: 1,
+                ),
               ).captured.single
               as Map;
       expect(changes['categories'], ['GROCERIES']);
@@ -161,8 +181,12 @@ void main() {
       expect(await cubit.submit(passcode: '1234'), isTrue);
       final changes =
           verify(
-                () =>
-                    repo.updateRules('card_1', captureAny(), passcode: '1234'),
+                () => repo.updateRules(
+                  'card_1',
+                  captureAny(),
+                  passcode: '1234',
+                  rulesVersion: 1,
+                ),
               ).captured.single
               as Map;
       expect(changes['monthlyLimit'], '500.00');
@@ -180,7 +204,9 @@ void main() {
     cubit.setMaxSpendLimit('');
     expect(await cubit.submit(passcode: '1234'), isFalse);
     expect(cubit.state.error, contains('maximum spending limit'));
-    verifyNever(() => repo.updateRules(any(), any(), passcode: '1234'));
+    verifyNever(
+      () => repo.updateRules(any(), any(), passcode: '1234', rulesVersion: 1),
+    );
   });
 
   test(
@@ -188,7 +214,9 @@ void main() {
     () async {
       final cubit = form();
       cubit.setNickname('Keep this name');
-      when(() => repo.updateRules(any(), any(), passcode: '1234')).thenThrow(
+      when(
+        () => repo.updateRules(any(), any(), passcode: '1234', rulesVersion: 1),
+      ).thenThrow(
         const ApiFailure(kind: FailureKind.network, message: 'Connection lost'),
       );
       expect(await cubit.submit(passcode: '1234'), isFalse);

@@ -53,6 +53,13 @@ class CardAvailability {
   factory CardAvailability.fromJson(Map<String, dynamic> json) =>
       CardAvailability(json['reason'] as String);
   final String reason;
-  bool get needsAttention =>
-      const {'EXPIRED', 'USAGE_LIMIT', 'BUDGET_LIMIT'}.contains(reason);
+  bool get needsAttention => const {
+    'EXPIRED',
+    'USAGE_LIMIT',
+    'USAGE_RESERVED',
+    'RETIRED',
+    'CLOSED',
+    'MERCHANT_SETUP',
+    'BUDGET_LIMIT',
+  }.contains(reason);
 }

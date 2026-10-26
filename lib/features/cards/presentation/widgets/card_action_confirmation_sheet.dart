@@ -31,7 +31,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
     final color = destructive ? Brand.error : Brand.primary;
     final label = switch (action) {
       CardConfirmationAction.pause => 'Pause',
-      CardConfirmationAction.destroy => 'Destroy',
+      CardConfirmationAction.destroy => 'Retire',
     };
     return SafeArea(
       top: false,
@@ -69,7 +69,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
                 CardConfirmationAction.pause =>
                   'You won’t be able to use this card while paused. Resume it anytime to use it again.',
                 CardConfirmationAction.destroy =>
-                  'Closing this card permanently disables it. Available card funds return to your wallet after provider confirmation. Your transaction history remains available.',
+                  'Closing this card permanently disables it. Remaining funds return after provider deactivation and pending purchases resolve. Your transaction history remains available.',
               },
               textAlign: TextAlign.center,
               style: TextStyle(

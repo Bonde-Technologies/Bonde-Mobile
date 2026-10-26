@@ -95,6 +95,7 @@ class FinanceRepository {
         'SUCCEEDED',
         'FAILED',
         'REVERSED',
+        'SUPERSEDED',
       ].contains(operation.data?['status'])) {
         throw StateError(
           'A previous action is still processing. Refresh its status before starting another.',
@@ -131,7 +132,12 @@ class FinanceRepository {
       }
       rethrow;
     }
-    if (['SUCCEEDED', 'FAILED', 'REVERSED'].contains(result['status'])) {
+    if ([
+      'SUCCEEDED',
+      'FAILED',
+      'REVERSED',
+      'SUPERSEDED',
+    ].contains(result['status'])) {
       await _storage.delete(key: storageKey);
     } else {
       await _storage.write(

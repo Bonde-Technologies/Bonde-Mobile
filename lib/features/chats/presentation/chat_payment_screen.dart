@@ -45,7 +45,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
         widget.product.id,
       );
       final cards = await (widget.cardsRepository ?? getIt<CardsRepository>())
-          .list(pageSize: 100, filter: 'status:ACTIVE');
+          .list(pageSize: 100, filter: 'effectiveStatus:ACTIVE');
       if (mounted) {
         setState(() {
           _payment = payment;
@@ -53,7 +53,9 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
           _cards = cards.items
               .where(
                 (card) =>
-                    !card.isExpired && card.currency == payment['currency'],
+                    !card.isExpired &&
+                    !card.isRetired &&
+                    card.currency == payment['currency'],
               )
               .map(
                 (card) => (
