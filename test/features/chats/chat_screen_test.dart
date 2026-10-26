@@ -1,8 +1,11 @@
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/di/di.dart';
+import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/features/cards/data/card_models.dart';
+import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
 import 'package:bonde/features/chats/presentation/chat_history_screen.dart';
@@ -12,12 +15,15 @@ import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
 import '../../helpers/asset_mock.dart';
 import '../../helpers/viewport.dart';
 import 'chat_samples.dart';
 import 'payment_preview_samples.dart';
 
 class Repo extends Mock implements ChatsRepository {}
+
+class Cards extends Mock implements CardsRepository {}
 
 class Passcode extends Mock implements PasscodeRepository {}
 
@@ -108,6 +114,30 @@ void main() {
       when(
         () => repo.decide('chat-1', 'assistant-1', 'item-1', approve: true),
       ).thenAnswer((_) async {});
+      final cards = Cards();
+      getIt.registerSingleton<CardsRepository>(cards);
+      when(
+        () => cards.list(pageSize: 100, filter: 'effectiveStatus:ACTIVE'),
+      ).thenAnswer(
+        (_) async => const PaginatedResponse<CardDto>(
+          items: [],
+          total: 0,
+          page: 1,
+          pageSize: 100,
+          totalPages: 0,
+        ),
+      );
+      when(
+        () => repo.paymentInstructions('chat-1', 'assistant-1', 'item-1'),
+      ).thenAnswer(
+        (_) async => {
+          'merchant': 'Amazon',
+          'amount': '100.00',
+          'currency': 'NGN',
+          'instructions':
+              'Prepare a funded card and complete merchant checkout.',
+        },
+      );
       await pump(tester, [product()]);
       await tester.ensureVisible(find.text('Approve purchase'));
       await tester.tap(find.text('Approve purchase'));
@@ -120,7 +150,11 @@ void main() {
       }
       await tester.pump(const Duration(milliseconds: 650));
       await tester.pumpAndSettle();
-      expect(find.text('Preparing payment'), findsOneWidget);
+      expect(find.text('Prepare your card'), findsOneWidget);
+      expect(
+        find.text('Prepare a funded card and complete merchant checkout.'),
+        findsOneWidget,
+      );
       verify(
         () => repo.decide('chat-1', 'assistant-1', 'item-1', approve: true),
       ).called(1);

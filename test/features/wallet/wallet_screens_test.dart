@@ -1,6 +1,7 @@
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
@@ -12,6 +13,7 @@ import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:bonde/features/wallet/presentation/wallet_flow_screens.dart';
 import 'package:bonde/features/wallet/presentation/wallet_screen.dart';
 import 'package:bonde/features/wallet/presentation/widgets/wallet_widgets.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -21,6 +23,8 @@ import '../../helpers/finance_confirmation.dart';
 import '../../helpers/viewport.dart';
 
 class MockRepo extends Mock implements WalletRepository {}
+
+class MockApi extends Mock implements ApiClient {}
 
 class MockPasscode extends Mock implements PasscodeRepository {}
 
@@ -107,6 +111,17 @@ void main() {
   testWidgets(
     'funding uses real deposit details and does not create a deposit',
     (tester) async {
+      final api = MockApi();
+      getIt.registerSingleton<ApiClient>(api);
+      when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenAnswer(
+        (_) async => Response(
+          data: {
+            'userId': 'owner',
+            'customer': {'status': 'READY'},
+          },
+          requestOptions: RequestOptions(path: '/finance/overview'),
+        ),
+      );
       when(() => repo.depositAccount()).thenAnswer(
         (_) async => {
           'bankName': 'Wema Bank',

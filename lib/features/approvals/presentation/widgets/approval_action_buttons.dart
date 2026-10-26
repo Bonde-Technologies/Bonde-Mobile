@@ -60,15 +60,20 @@ class ApprovalActionButtons extends StatelessWidget {
 
   Widget _securityApproveButton(BuildContext context) => SizedBox(
     width: double.infinity,
-    // Two stacked lines (16 + 11) must stay inside the CTA as the platform
-    // font grows, so the height tracks the scaled text rather than a fixed 60.
-    height: math.max(
-      context.dsH(60),
-      context.fitTextHeight(27, verticalPadding: 10),
-    ),
     child: FilledButton(
       onPressed: isApproving ? null : onApprove,
       style: FilledButton.styleFrom(
+        minimumSize: Size(
+          double.infinity,
+          math.max(
+            context.dsH(60),
+            context.fitTextHeight(27, verticalPadding: 10),
+          ),
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.dsW(16),
+          vertical: context.dsH(12),
+        ),
         backgroundColor: Brand.primary,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -86,25 +91,27 @@ class ApprovalActionButtons extends StatelessWidget {
               children: <Widget>[
                 Icon(Icons.lock_outline, size: context.dsW(22)),
                 SizedBox(width: context.dsW(10)),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      'Verify & Approve',
-                      style: TextStyle(
-                        fontSize: context.dsSp(16),
-                        fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Verify & Approve',
+                        style: TextStyle(
+                          fontSize: context.dsSp(16),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text(
-                      'Enter your transaction passcode',
-                      style: TextStyle(
-                        fontSize: context.dsSp(11),
-                        color: Brand.primaryContainer,
+                      Text(
+                        'Enter your transaction passcode',
+                        style: TextStyle(
+                          fontSize: context.dsSp(11),
+                          color: Brand.primaryContainer,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),

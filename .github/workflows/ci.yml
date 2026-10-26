@@ -1,6 +1,13 @@
 name: CI
 
 on:
+  workflow_dispatch:
+    inputs:
+      upload_artifacts:
+        description: "Upload coverage and APK artifacts (uses Actions storage)"
+        required: false
+        default: false
+        type: boolean
   pull_request:
   push:
     branches: [main, dev]
@@ -37,11 +44,21 @@ jobs:
       - name: Test
         run: flutter test --coverage
 
+      # Optional downloads must not turn passing tests into a failed quality gate.
       - name: Upload coverage
+        id: coverage-upload
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_artifacts
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: coverage
-          path: coverage
+          path: coverage/lcov.info
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Report coverage upload failure
+        if: always() && steps.coverage-upload.outcome == 'failure'
+        run: echo "::warning::Coverage tests completed, but the optional artifact upload failed. Check Actions artifact storage."
 
   build-apk:
     name: Build APK (dev flavor)
@@ -71,7 +88,17 @@ jobs:
         run: flutter build apk --debug --flavor dev --dart-define=APP_ENV=dev
 
       - name: Upload APK
+        id: apk-upload
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_artifacts
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: bonde-dev-apk
           path: build/app/outputs/flutter-apk/*.apk
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Report APK upload failure
+        if: always() && steps.apk-upload.outcome == 'failure'
+        run: echo "::warning::APK build completed, but the optional artifact upload failed. Check Actions artifact storage."

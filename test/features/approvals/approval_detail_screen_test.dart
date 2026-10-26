@@ -81,7 +81,7 @@ void main() {
     expect(find.text('Recurring Charge Scheduled'), findsOneWidget);
     expect(find.text('Estimated annual cost: ₦168.00/yr'), findsOneWidget);
     expect(find.text('Approve Request'), findsOneWidget);
-    expect(find.text('AI Context & Recommendation'), findsOneWidget);
+    expect(find.text('AI Context & Recommendation'), findsNothing);
   });
 
   testWidgets(
@@ -100,7 +100,39 @@ void main() {
       );
       expect(find.text('Verify & Approve'), findsOneWidget);
       expect(find.text('Approve Request'), findsNothing);
-      expect(find.text('Use Face ID or fingerprint'), findsOneWidget);
+      expect(find.text('Enter your transaction passcode'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'security approval controls wrap on a small phone with large text',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 568));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: ApprovalActionButtons(
+                item: sampleApproval(thresholdWarning: true),
+                onApprove: () {},
+                onDecline: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Verify & Approve'), findsOneWidget);
+      expect(find.text('Enter your transaction passcode'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 
