@@ -45,6 +45,19 @@ class ApiClient {
     ),
   );
 
+  /// Financial retries must carry a stable server idempotency key.
+  Future<Response<T>> postIdempotent<T>(
+    String path, {
+    required Object data,
+    required String key,
+  }) => _safe(
+    () => _dio.post<T>(
+      path,
+      data: data,
+      options: Options(headers: {'Idempotency-Key': key}),
+    ),
+  );
+
   Future<Response<T>> patch<T>(
     String path, {
     Object? data,

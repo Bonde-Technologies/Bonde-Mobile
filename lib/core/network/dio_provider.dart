@@ -73,7 +73,9 @@ class DioProvider {
       dio.interceptors.add(
         PrettyDioLogger(
           requestHeader: false,
-          filter: (options, _) => !options.path.endsWith('/credentials'),
+          filter: (options, _) =>
+              !options.path.endsWith('/credentials') &&
+              !options.path.contains('/finance/'),
         ),
       );
     }

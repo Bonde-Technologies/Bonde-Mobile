@@ -28,6 +28,7 @@ import '../../features/cards/presentation/edit_card_rules_screen.dart';
 import '../../features/chats/presentation/chat_history_screen.dart';
 import '../../features/chats/presentation/chat_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
+import '../../features/finance/finance_gate.dart';
 import '../../features/home/presentation/home_cubit.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/kyc/presentation/kyc_verification_screen.dart';
@@ -299,7 +300,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.wallet,
-            builder: (_, _) => const WalletScreen(),
+            builder: (_, _) => const FinanceGate(child: WalletScreen()),
           ),
         ],
       ),
@@ -307,7 +308,8 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.cards,
-            builder: (_, _) => const CardsScreen(),
+            builder: (_, _) =>
+                const FinanceGate(section: 1, child: CardsScreen()),
           ),
         ],
       ),
@@ -347,13 +349,19 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.editCardRules,
-    builder: (_, state) =>
-        EditCardRulesScreen(cardId: state.pathParameters['id']!),
+    builder: (_, state) => FinanceGate(
+      section: 1,
+      showBack: true,
+      child: EditCardRulesScreen(cardId: state.pathParameters['id']!),
+    ),
   ),
   GoRoute(
     path: AppRoutes.cardDetail,
-    builder: (_, state) =>
-        CardDetailsScreen(cardId: state.pathParameters['id']!),
+    builder: (_, state) => FinanceGate(
+      section: 1,
+      showBack: true,
+      child: CardDetailsScreen(cardId: state.pathParameters['id']!),
+    ),
   ),
   GoRoute(
     path: AppRoutes.transactionReceipt,
@@ -375,15 +383,21 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.fundWallet,
-    builder: (_, _) => const FundWalletScreen(),
+    builder: (_, _) =>
+        const FinanceGate(showBack: true, child: FundWalletScreen()),
   ),
   GoRoute(
     path: AppRoutes.withdrawWallet,
-    builder: (_, _) => const WithdrawScreen(),
+    builder: (_, _) =>
+        const FinanceGate(showBack: true, child: WithdrawScreen()),
   ),
   GoRoute(
     path: AppRoutes.createCard,
-    builder: (_, _) => const CreateCardScreen(),
+    builder: (_, _) => const FinanceGate(
+      section: 1,
+      showBack: true,
+      child: CreateCardScreen(),
+    ),
   ),
   GoRoute(
     path: AppRoutes.cardHistoryOverview,
@@ -392,7 +406,11 @@ final List<RouteBase> _routes = [
   GoRoute(path: AppRoutes.cardPlan, builder: (_, _) => const PlanScreen()),
   GoRoute(
     path: AppRoutes.approvals,
-    builder: (_, _) => const ApprovalCenterScreen(),
+    builder: (_, _) => const FinanceGate(
+      section: 2,
+      showBack: true,
+      child: ApprovalCenterScreen(),
+    ),
   ),
   GoRoute(
     path: AppRoutes.approvalDetail,
