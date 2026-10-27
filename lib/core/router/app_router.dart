@@ -38,6 +38,7 @@ import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
 import '../../features/profile/presentation/billing_screens.dart';
+import '../../features/profile/presentation/delivery_address_screen.dart';
 import '../../features/profile/presentation/email_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/profile/presentation/security_screens.dart';
@@ -486,6 +487,10 @@ final List<RouteBase> _routes = [
       productId: state.pathParameters['productId']!,
       consent: state.uri.queryParameters['consent'] == 'true',
     ),
+  ),
+  GoRoute(
+    path: AppRoutes.deliveryAddress,
+    builder: (_, _) => const DeliveryAddressScreen(),
   ),
   GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
 ];

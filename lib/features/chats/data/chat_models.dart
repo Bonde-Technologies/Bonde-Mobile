@@ -25,6 +25,7 @@ class ChatProduct {
     required this.merchant,
     required this.amount,
     required this.currency,
+    this.requiresDelivery,
     this.authorizedLimit,
     this.imageUrl,
     this.approvalId,
@@ -43,6 +44,7 @@ class ChatProduct {
       merchant: json['merchant'] as String,
       amount: amount,
       currency: json['currency'] as String,
+      requiresDelivery: json['requiresDelivery'] as bool?,
       authorizedLimit: json['authorizedLimit'] as String?,
       imageUrl: json['imageUrl'] as String?,
       approvalId: json['approvalId'] as String?,
@@ -59,12 +61,14 @@ class ChatProduct {
   final String? authorizedLimit, imageUrl, approvalId;
   final Map<String, String> specifications;
   final PaymentPreview? preview;
+  final bool? requiresDelivery;
   ChatProduct withDecision(String decision) => ChatProduct(
     id: id,
     title: title,
     merchant: merchant,
     amount: amount,
     currency: currency,
+    requiresDelivery: requiresDelivery,
     authorizedLimit: authorizedLimit,
     imageUrl: imageUrl,
     approvalId: approvalId,

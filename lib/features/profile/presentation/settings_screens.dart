@@ -24,6 +24,12 @@ class SettingsScreen extends StatelessWidget {
         ProfileGroup(
           title: 'Your preferences',
           children: [
+            ProfileTile(
+              'Delivery address',
+              iconData: Icons.local_shipping_outlined,
+              subtitle: 'Default address for physical purchases',
+              onTap: () => context.push('/app/profile/delivery-address'),
+            ),
             for (final row in [
               (
                 'Security',

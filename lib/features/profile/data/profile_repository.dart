@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/services/app_processing.dart';
+import 'delivery_address.dart';
 
 /// Owner-scoped profile APIs. Payment amounts and entitlements come from the server.
 class ProfileRepository {
@@ -33,6 +34,21 @@ class ProfileRepository {
   );
   Future<void> patch(String path, Map<String, dynamic> data) async {
     await api.patch<dynamic>(path, data: data);
+  }
+
+  Future<DeliveryAddress?> deliveryAddress() async {
+    final data = (await api.get<dynamic>('/profile/delivery-address')).data;
+    return data == null
+        ? null
+        : DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
+  }
+
+  Future<DeliveryAddress> saveDeliveryAddress(DeliveryAddress address) async {
+    final data = (await api.put<dynamic>(
+      '/profile/delivery-address',
+      data: address.toJson(),
+    )).data;
+    return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
   Future<void> avatar(String userId, XFile file) => AppProcessing.instance.run(

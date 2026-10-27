@@ -21,6 +21,7 @@ void main() {
         () => repo.paymentInstructions('chat', 'message', 'item'),
       ).thenAnswer(
         (_) async => {
+          'requiresDelivery': false,
           'merchant': 'Shop',
           'amount': '10.00',
           'currency': 'NGN',
@@ -28,7 +29,9 @@ void main() {
               'Use your funded virtual card at the merchant checkout.',
         },
       );
-      when(() => cards.list(pageSize: 100, filter: 'effectiveStatus:ACTIVE')).thenAnswer(
+      when(
+        () => cards.list(pageSize: 100, filter: 'effectiveStatus:ACTIVE'),
+      ).thenAnswer(
         (_) async => const PaginatedResponse<CardDto>(
           items: [],
           total: 0,
