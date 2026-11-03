@@ -8,6 +8,7 @@ import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../cards/data/cards_repository.dart';
 import '../../profile/data/delivery_address.dart';
+import '../../profile/presentation/address_form_sheet.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
 import '../data/payment_preview.dart';
@@ -38,6 +39,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
   String _recipientName = '', _recipientPhone = '';
   bool _requiresDelivery = true, _confirmed = false;
   int _generation = 0;
+  bool get _oneTimeAddress => _payment?['oneTimeAddress'] == true;
   bool get _deliveryReady =>
       _address?.isComplete == true &&
       _recipientName.isNotEmpty &&
@@ -134,17 +136,27 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
                 if (_address == null)
                   const Text('Add a delivery address to continue.')
                 else ...[
+                  if (_oneTimeAddress)
+                    const Text('One-time address for this purchase.'),
                   Text(_recipientName),
                   Text(_recipientPhone),
                   Text(_address!.formatted),
                 ],
                 TextButton(
                   onPressed: () async {
-                    await context.push(AppRoutes.deliveryAddress);
-                    if (mounted) await _load();
+                    final result = await showAddressFormSheet(
+                      context,
+                      existing: _address,
+                      checkout: (
+                        chatId: widget.chatId,
+                        messageId: widget.messageId,
+                        itemId: widget.product.id,
+                      ),
+                    );
+                    if (result != null && mounted) await _load();
                   },
                   child: Text(
-                    _address == null
+                    _address == null || _address!.id == null
                         ? 'Add delivery address'
                         : 'Edit delivery address',
                   ),
@@ -206,7 +218,7 @@ class _ChatPaymentScreenState extends State<ChatPaymentScreen> {
                     child: const Text('Confirm delivery details'),
                   ),
                 const Text(
-                  'Use these delivery details at merchant checkout. Editing the saved address changes your default for future purchases.',
+                  'Use these delivery details at merchant checkout. Saving an address here also offers it for future purchases.',
                 ),
                 const SizedBox(height: 20),
               ],

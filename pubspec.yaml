@@ -102,6 +102,7 @@ flutter:
 
   assets:
     - .env
+    - assets/reference/
     - assets/icons/
     - assets/icons/biometrics/
     - assets/icons/navbar/

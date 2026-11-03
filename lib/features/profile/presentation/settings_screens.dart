@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/services/app_processing.dart';
 import '../../../core/theme/theme_cubit.dart';
 import 'profile_preferences.dart';
@@ -25,10 +26,10 @@ class SettingsScreen extends StatelessWidget {
           title: 'Your preferences',
           children: [
             ProfileTile(
-              'Delivery address',
-              iconData: Icons.local_shipping_outlined,
-              subtitle: 'Default address for physical purchases',
-              onTap: () => context.push('/app/profile/delivery-address'),
+              'Saved addresses',
+              iconData: Icons.place_outlined,
+              subtitle: 'Manage your delivery address',
+              onTap: () => context.push(AppRoutes.savedAddresses),
             ),
             for (final row in [
               (

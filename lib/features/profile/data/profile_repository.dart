@@ -36,17 +36,39 @@ class ProfileRepository {
     await api.patch<dynamic>(path, data: data);
   }
 
-  Future<DeliveryAddress?> deliveryAddress() async {
-    final data = (await api.get<dynamic>('/profile/delivery-address')).data;
-    return data == null
-        ? null
-        : DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
+  Future<List<DeliveryAddress>> addresses() async =>
+      ((await api.get<dynamic>('/profile/addresses')).data as List)
+          .map(
+            (e) =>
+                DeliveryAddress.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
+          .toList();
+
+  Future<DeliveryAddress> createAddress(
+    DeliveryAddress address, {
+    bool setAsDefault = false,
+  }) async {
+    final data = (await api.post<dynamic>(
+      '/profile/addresses',
+      data: {...address.toJson(), 'setAsDefault': setAsDefault},
+    )).data;
+    return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
-  Future<DeliveryAddress> saveDeliveryAddress(DeliveryAddress address) async {
-    final data = (await api.put<dynamic>(
-      '/profile/delivery-address',
+  Future<DeliveryAddress> updateAddress(DeliveryAddress address) async {
+    final data = (await api.patch<dynamic>(
+      '/profile/addresses/${address.id}',
       data: address.toJson(),
+    )).data;
+    return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
+  }
+
+  Future<void> deleteAddress(String id) =>
+      api.delete<dynamic>('/profile/addresses/$id');
+
+  Future<DeliveryAddress> setDefaultAddress(String id) async {
+    final data = (await api.post<dynamic>(
+      '/profile/addresses/$id/default',
     )).data;
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }

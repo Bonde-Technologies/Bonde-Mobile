@@ -86,6 +86,12 @@ abstract final class Endpoints {
   ) => '$_base/chats/$chatId/messages/$messageId/items/$itemId/decision';
   static String chatPayment(String chatId, String messageId, String itemId) =>
       '$_base/chats/$chatId/messages/$messageId/items/$itemId/payment';
+  static String chatItemDeliveryAddress(
+    String chatId,
+    String messageId,
+    String itemId,
+  ) =>
+      '$_base/chats/$chatId/messages/$messageId/items/$itemId/delivery-address';
   static String chatMessages(String chatId) => '$_base/chats/$chatId/messages';
 
   // Biometrics

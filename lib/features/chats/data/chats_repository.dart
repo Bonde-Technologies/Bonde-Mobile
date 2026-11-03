@@ -92,4 +92,18 @@ class ChatsRepository {
   ) async => (await api.get<Map<String, dynamic>>(
     Endpoints.chatPayment(chatId, messageId, itemId),
   )).data!;
+
+  /// Attaches a one-time delivery address to an approved purchase without
+  /// saving it to the profile's address book.
+  Future<void> setItemDeliveryAddress(
+    String chatId,
+    String messageId,
+    String itemId,
+    Map<String, dynamic> address,
+  ) async {
+    await api.put<dynamic>(
+      Endpoints.chatItemDeliveryAddress(chatId, messageId, itemId),
+      data: address,
+    );
+  }
 }

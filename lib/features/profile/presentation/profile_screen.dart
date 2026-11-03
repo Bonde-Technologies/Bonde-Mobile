@@ -271,6 +271,12 @@ class ProfileScreen extends StatelessWidget {
                   onTap: () => open('edit'),
                 ),
                 ProfileTile(
+                  'Saved addresses',
+                  iconData: Icons.place_outlined,
+                  subtitle: 'Manage your delivery address',
+                  onTap: () => context.push(AppRoutes.savedAddresses),
+                ),
+                ProfileTile(
                   'Your plan',
                   icon: 'renew',
                   subtitle: (p['billing'] as Map?)?['plan'] == 'PREMIUM'

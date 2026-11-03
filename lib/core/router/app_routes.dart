@@ -47,7 +47,7 @@ abstract final class AppRoutes {
   static const transactionReceipt = '$appShell/transactions/:id/receipt';
   static const transactionDetail = '$appShell/transactions/:id';
   static const notifications = '$appShell/notifications';
-  static const deliveryAddress = '$profile/delivery-address';
+  static const savedAddresses = '$profile/addresses';
   static const settings = '$appShell/settings';
   static const approvalDetail = '$appShell/approvals/:id';
 
