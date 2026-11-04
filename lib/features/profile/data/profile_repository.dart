@@ -51,6 +51,7 @@ class ProfileRepository {
     final data = (await api.post<dynamic>(
       '/profile/addresses',
       data: {...address.toJson(), 'setAsDefault': setAsDefault},
+      showProcessing: false,
     )).data;
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
@@ -59,6 +60,7 @@ class ProfileRepository {
     final data = (await api.patch<dynamic>(
       '/profile/addresses/${address.id}',
       data: address.toJson(),
+      showProcessing: false,
     )).data;
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }

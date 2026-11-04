@@ -36,6 +36,7 @@ class ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) => _safe(
     () => _dio.post<T>(
       path,
@@ -43,6 +44,7 @@ class ApiClient {
       queryParameters: queryParameters,
       cancelToken: cancelToken,
     ),
+    showProcessing: showProcessing,
   );
 
   /// Financial retries must carry a stable server idempotency key.
@@ -63,6 +65,7 @@ class ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) => _safe(
     () => _dio.patch<T>(
       path,
@@ -70,6 +73,7 @@ class ApiClient {
       queryParameters: queryParameters,
       cancelToken: cancelToken,
     ),
+    showProcessing: showProcessing,
   );
 
   Future<Response<T>> put<T>(

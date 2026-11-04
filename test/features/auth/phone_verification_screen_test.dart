@@ -82,6 +82,7 @@ class _RecordingApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) async {
     if (data is Map<String, dynamic>) {
       patchedBodies.add(data);
@@ -104,6 +105,7 @@ class _RecordingApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) async {
     if (data is Map<String, dynamic>) {
       postedBodies.add(data);

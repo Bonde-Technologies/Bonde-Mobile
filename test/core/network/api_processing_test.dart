@@ -13,6 +13,48 @@ class _Provider extends Mock implements DioProvider {}
 class _Dio extends Mock implements Dio {}
 
 void main() {
+  for (final method in ['post', 'patch']) {
+    test(
+      '$method can save with local loading instead of the overlay',
+      () async {
+        final provider = _Provider();
+        final dio = _Dio();
+        when(() => provider.apiDio).thenReturn(dio);
+        final response = Completer<Response<dynamic>>();
+        if (method == 'post') {
+          when(
+            () => dio.post<dynamic>(
+              '/profile/addresses',
+              data: null,
+              queryParameters: null,
+              cancelToken: null,
+            ),
+          ).thenAnswer((_) => response.future);
+        } else {
+          when(
+            () => dio.patch<dynamic>(
+              '/profile/addresses/a1',
+              data: null,
+              queryParameters: null,
+              cancelToken: null,
+            ),
+          ).thenAnswer((_) => response.future);
+        }
+        final client = ApiClient(provider);
+        final request = method == 'post'
+            ? client.post<dynamic>('/profile/addresses', showProcessing: false)
+            : client.patch<dynamic>(
+                '/profile/addresses/a1',
+                showProcessing: false,
+              );
+        expect(AppProcessing.instance.isProcessing, isFalse);
+        response.complete(Response<dynamic>(requestOptions: RequestOptions()));
+        await request;
+        expect(AppProcessing.instance.isProcessing, isFalse);
+      },
+    );
+  }
+
   test(
     'API work stays visible across concurrency, failures and cancellation',
     () async {

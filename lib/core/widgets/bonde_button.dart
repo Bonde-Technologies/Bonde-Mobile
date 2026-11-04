@@ -29,6 +29,7 @@ class BondeButton extends StatelessWidget {
     required this.onPressed,
     required this.label,
     this.isLoading = false,
+    this.showProcessing = true,
     this.icon,
     this.leading,
     this.borderRadius,
@@ -44,6 +45,7 @@ class BondeButton extends StatelessWidget {
     required this.onPressed,
     required this.label,
     this.isLoading = false,
+    this.showProcessing = true,
     this.icon,
     this.leading,
     this.borderRadius,
@@ -59,6 +61,7 @@ class BondeButton extends StatelessWidget {
     required this.onPressed,
     required this.label,
     this.isLoading = false,
+    this.showProcessing = true,
     this.icon,
     this.leading,
     this.borderRadius,
@@ -72,6 +75,9 @@ class BondeButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label;
   final bool isLoading;
+
+  /// Whether loading also displays the app-wide processing overlay.
+  final bool showProcessing;
   final IconData? icon;
   final Widget? leading;
   final double? borderRadius;
@@ -155,7 +161,7 @@ class BondeButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(context.dsR(borderRadius!)),
           );
     return BondeProcessingScope(
-      isProcessing: isLoading,
+      isProcessing: isLoading && showProcessing,
       child: switch (_variant) {
         _BondeButtonVariant.primary => FilledButton(
           onPressed: enabled ? onPressed : null,

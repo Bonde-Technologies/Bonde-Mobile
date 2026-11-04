@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/app_processing.dart';
+import 'package:bonde/core/widgets/bonde_processing_overlay.dart';
 import 'package:bonde/features/profile/data/nigeria_geo.dart';
 import 'package:bonde/features/profile/presentation/saved_addresses_screen.dart';
 import 'package:bonde/features/profile/presentation/settings_screens.dart';
@@ -54,7 +58,11 @@ void main() {
       ),
     );
     when(
-      () => api.post<dynamic>('/profile/addresses', data: any(named: 'data')),
+      () => api.post<dynamic>(
+        '/profile/addresses',
+        data: any(named: 'data'),
+        showProcessing: false,
+      ),
     ).thenAnswer((call) async {
       final body = Map<String, dynamic>.from(call.namedArguments[#data] as Map);
       final row = {
@@ -74,6 +82,7 @@ void main() {
       () => api.patch<dynamic>(
         any(that: startsWith('/profile/addresses/')),
         data: any(named: 'data'),
+        showProcessing: false,
       ),
     ).thenAnswer((call) async {
       final id = (call.positionalArguments.first as String).split('/').last;
@@ -102,7 +111,10 @@ void main() {
   Future<void> pump(WidgetTester tester, {Widget? home}) async {
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(home: home ?? const SavedAddressesScreen()),
+      MaterialApp(
+        builder: (_, child) => BondeProcessingOverlay(child: child!),
+        home: home ?? const SavedAddressesScreen(),
+      ),
     );
     await tester.pumpAndSettle();
   }
@@ -182,7 +194,11 @@ void main() {
     expect(find.text('Enter the street address.'), findsOneWidget);
     expect(find.text('Select the state.'), findsOneWidget);
     verifyNever(
-      () => api.post<dynamic>('/profile/addresses', data: any(named: 'data')),
+      () => api.post<dynamic>(
+        '/profile/addresses',
+        data: any(named: 'data'),
+        showProcessing: false,
+      ),
     );
   });
 
@@ -199,6 +215,7 @@ void main() {
               () => api.post<dynamic>(
                 '/profile/addresses',
                 data: captureAny(named: 'data'),
+                showProcessing: false,
               ),
             ).captured.single
             as Map<String, dynamic>;
@@ -213,6 +230,56 @@ void main() {
     expect(
       find.text('14, Efonalaye Street, Lajo, Ikorodu, Lagos'),
       findsOneWidget,
+    );
+  });
+
+  testWidgets('saving stays in the form and returns with snackbar feedback', (
+    tester,
+  ) async {
+    final save = Completer<Response<dynamic>>();
+    when(
+      () => api.post<dynamic>(
+        '/profile/addresses',
+        data: any(named: 'data'),
+        showProcessing: false,
+      ),
+    ).thenAnswer((_) => save.future);
+    await pump(tester);
+    await tester.tap(find.text('Add new address'));
+    await tester.pumpAndSettle();
+    await fillForm(tester);
+    await tester.ensureVisible(find.text('Save Address'));
+    await tester.tap(find.text('Save Address'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Save Address'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(AppProcessing.instance.isProcessing, isFalse);
+    expect(
+      find.byKey(const ValueKey('bonde-processing-barrier')),
+      findsNothing,
+    );
+    await tester.tap(find.text('Save Address'));
+    verify(
+      () => api.post<dynamic>(
+        '/profile/addresses',
+        data: any(named: 'data'),
+        showProcessing: false,
+      ),
+    ).called(1);
+    final row = savedRow();
+    stored.add(row);
+    save.complete(
+      Response<dynamic>(requestOptions: RequestOptions(), data: row),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Save Address'), findsNothing);
+    expect(find.text('Saved address'), findsOneWidget);
+    expect(find.text('12 Example street, Ikeja, Lagos'), findsOneWidget);
+    expect(find.widgetWithText(SnackBar, 'Address saved.'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('bonde-processing-barrier')),
+      findsNothing,
     );
   });
 
@@ -245,8 +312,11 @@ void main() {
     );
     await submit(tester, 'Update Address');
     verify(
-      () =>
-          api.patch<dynamic>('/profile/addresses/a1', data: any(named: 'data')),
+      () => api.patch<dynamic>(
+        '/profile/addresses/a1',
+        data: any(named: 'data'),
+        showProcessing: false,
+      ),
     ).called(1);
     expect(stored.single['street'], '20 New Road');
     expect(find.text('Address updated.'), findsOneWidget);

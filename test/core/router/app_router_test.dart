@@ -107,6 +107,7 @@ class _FakeApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) => _respond<T>(path);
 
   @override
@@ -115,6 +116,7 @@ class _FakeApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) => _respond<T>(path);
 
   @override

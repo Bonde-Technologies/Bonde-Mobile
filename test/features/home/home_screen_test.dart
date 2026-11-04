@@ -90,6 +90,7 @@ class _RecordingApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) async {
     postedPaths.add(path);
     if (data is Map<String, dynamic>) postedBodies.add(data);

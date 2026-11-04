@@ -226,7 +226,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byType(Checkbox));
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((w) => w is Checkbox && w.value == false), findsOneWidget);
+    expect(
+      find.byWidgetPredicate((w) => w is Checkbox && w.value == false),
+      findsOneWidget,
+    );
     await tester.enterText(
       find.descendant(
         of: find.byKey(const ValueKey('recipientName')),
@@ -281,7 +284,11 @@ void main() {
     expect(sent['lga'], 'Ikeja');
     // Nothing was written to the address book.
     verifyNever(
-      () => api.post<dynamic>('/profile/addresses', data: any(named: 'data')),
+      () => api.post<dynamic>(
+        '/profile/addresses',
+        data: any(named: 'data'),
+        showProcessing: false,
+      ),
     );
   });
 }

@@ -81,6 +81,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
   bool get _isNigeria => _country == 'Nigeria';
 
   Future<void> _submit() async {
+    if (_busy) return;
     final errors = <String, String>{};
     if (_name.text.trim().isEmpty) {
       errors['recipientName'] = 'Enter the recipient’s full name.';
@@ -325,6 +326,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
                 ? 'Save Address'
                 : 'Update Address',
             isLoading: _busy,
+            showProcessing: false,
             borderRadius: 24,
             onPressed: _busy ? null : _submit,
           ),

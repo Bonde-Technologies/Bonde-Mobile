@@ -92,6 +92,7 @@ class _RecordingApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) async {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
@@ -108,6 +109,7 @@ class _RecordingApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
+    bool showProcessing = true,
   }) async {
     if (data is Map<String, dynamic>) patchBodies.add(data);
     final error = nextError;
