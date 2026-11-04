@@ -58,6 +58,92 @@ void main() {
     addTearDown(cubit.close);
   });
 
+  void unreadTotal(int total) {
+    when(
+      () => repo.list(page: 1, pageSize: 1, filter: 'status:UNREAD'),
+    ).thenAnswer(
+      (_) async => PaginatedResponse<NotificationItem>(
+        items: const [],
+        total: total,
+        page: 1,
+        pageSize: 1,
+        totalPages: total,
+      ),
+    );
+  }
+
+  test(
+    'unread indicator uses the server total independently of loaded items',
+    () async {
+      unreadTotal(25);
+      await cubit.load();
+      expect((cubit.state as NotificationsLoaded).items, isEmpty);
+      expect(cubit.hasUnread.value, isTrue);
+      unreadTotal(0);
+      await cubit.refreshUnread();
+      expect(cubit.hasUnread.value, isFalse);
+    },
+  );
+
+  test('failed unread checks preserve the last known indicator', () async {
+    unreadTotal(1);
+    await cubit.refreshUnread();
+    when(
+      () => repo.list(page: 1, pageSize: 1, filter: 'status:UNREAD'),
+    ).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'Offline'),
+    );
+    await cubit.refreshUnread();
+    expect(cubit.hasUnread.value, isTrue);
+  });
+
+  test(
+    'reset clears unread status and ignores a previous account response',
+    () async {
+      unreadTotal(1);
+      await cubit.refreshUnread();
+      final pending = Completer<PaginatedResponse<NotificationItem>>();
+      when(
+        () => repo.list(page: 1, pageSize: 1, filter: 'status:UNREAD'),
+      ).thenAnswer((_) => pending.future);
+      final refresh = cubit.refreshUnread();
+      cubit.reset();
+      pending.complete(_page([_item('old-account')]));
+      await refresh;
+      expect(cubit.hasUnread.value, isFalse);
+    },
+  );
+
+  test('reading the last unread notification clears the indicator', () async {
+    unreadTotal(1);
+    when(
+      () => repo.list(page: 1, pageSize: 20, filter: null),
+    ).thenAnswer((_) async => _page([_item('last')]));
+    when(() => repo.markRead('last')).thenAnswer((_) async {
+      unreadTotal(0);
+      return _item('last', status: NotificationStatus.read);
+    });
+    await cubit.load();
+    expect(cubit.hasUnread.value, isTrue);
+    await cubit.markRead(_item('last'));
+    expect(cubit.hasUnread.value, isFalse);
+  });
+
+  test('mark all read clears unread status only after success', () async {
+    unreadTotal(30);
+    await cubit.load();
+    when(repo.markAllRead).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'Offline'),
+    );
+    await cubit.markAllRead();
+    expect(cubit.hasUnread.value, isTrue);
+    when(
+      repo.markAllRead,
+    ).thenAnswer((_) async => const MarkAllReadResult(updated: 30));
+    await cubit.markAllRead();
+    expect(cubit.hasUnread.value, isFalse);
+  });
+
   NotificationItem item(String id) => _item(id);
 
   test('load passes the given filter through to the repository', () async {

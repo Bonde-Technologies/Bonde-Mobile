@@ -6,6 +6,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
+import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
@@ -25,6 +26,9 @@ import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
+import 'package:bonde/features/notifications/data/notification_item.dart';
+import 'package:bonde/features/notifications/data/notifications_repository.dart';
+import 'package:bonde/features/notifications/notification_cubit.dart';
 import 'package:bonde/features/notifications/presentation/notification_permission_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -48,6 +52,9 @@ const AppConfig _kConfig = AppConfig(
 );
 
 class _MockHomeRepository extends Mock implements HomeRepository {}
+
+class _MockNotificationsRepository extends Mock
+    implements NotificationsRepository {}
 
 class _MockLoggingService extends Mock implements LoggingService {}
 
@@ -331,6 +338,41 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
   }
+
+  testWidgets('notification bell updates when unread notifications change', (
+    tester,
+  ) async {
+    final notificationsRepo = _MockNotificationsRepository();
+    var total = 1;
+    when(
+      () =>
+          notificationsRepo.list(page: 1, pageSize: 1, filter: 'status:UNREAD'),
+    ).thenAnswer(
+      (_) async => PaginatedResponse<NotificationItem>(
+        items: const [],
+        total: total,
+        page: 1,
+        pageSize: 1,
+        totalPages: total,
+      ),
+    );
+    final notifications = NotificationCubit(notificationsRepo, log);
+    getIt.registerSingleton<NotificationCubit>(notifications);
+    addTearDown(notifications.close);
+    await pumpHome(tester);
+    Badge badge() => tester.widget<Badge>(
+      find.byKey(const ValueKey('notification-unread-indicator')),
+    );
+    expect(badge().isLabelVisible, isTrue);
+    total = 0;
+    await notifications.refreshUnread();
+    await tester.pumpAndSettle();
+    expect(badge().isLabelVisible, isFalse);
+    total = 1;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(badge().isLabelVisible, isTrue);
+  });
 
   testWidgets('the home chat component opens the chat welcome screen', (
     tester,

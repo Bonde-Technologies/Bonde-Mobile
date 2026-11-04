@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/bonde_notification_banner.dart';
-
+import '../../features/notifications/notification_cubit.dart';
 import '../config/app_globals.dart';
 import '../di/di.dart';
 import 'notification_models.dart';
@@ -67,6 +67,9 @@ class _PushMessageListenerState extends State<PushMessageListener>
   }
 
   void _enqueue(NotificationMessage message) {
+    if (getIt.isRegistered<NotificationCubit>()) {
+      unawaited(getIt<NotificationCubit>().refreshUnread());
+    }
     final title = message.title?.trim();
     final body = message.body?.trim();
     if ((title == null || title.isEmpty) && (body == null || body.isEmpty)) {

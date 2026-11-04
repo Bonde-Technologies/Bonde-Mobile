@@ -1,5 +1,6 @@
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -54,6 +55,34 @@ class NotificationCubit extends Cubit<NotificationsState> {
   bool _hasMore = true;
   bool _loadingMore = false;
   int _request = 0;
+  int _unreadRequest = 0;
+  final ValueNotifier<bool> _hasUnread = ValueNotifier(false);
+
+  /// Independent of the feed's active filter and currently loaded pages.
+  ValueListenable<bool> get hasUnread => _hasUnread;
+
+  Future<void> refreshUnread() async {
+    final request = ++_unreadRequest;
+    try {
+      final page = await _repository.list(
+        page: 1,
+        pageSize: 1,
+        filter: 'status:UNREAD',
+      );
+      if (isClosed || request != _unreadRequest) return;
+      _hasUnread.value = page.total > 0;
+    } on ApiFailure catch (failure, stackTrace) {
+      if (isClosed || request != _unreadRequest) return;
+      _log.error('[notifications] unread check failed', failure, stackTrace);
+    }
+  }
+
+  @override
+  Future<void> close() {
+    _unreadRequest++;
+    _hasUnread.dispose();
+    return super.close();
+  }
 
   /// Sticky backend query filter (e.g. `status:UNREAD`), set by [load] and
   /// reused by [loadMore] so a filter-tab refetch keeps paging the same feed.
@@ -66,6 +95,8 @@ class NotificationCubit extends Cubit<NotificationsState> {
 
   void reset() {
     _request++;
+    _unreadRequest++;
+    _hasUnread.value = false;
     _filter = null;
     _page = 1;
     _hasMore = true;
@@ -90,6 +121,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
       if (isClosed || request != _request) return;
       _hasMore = page.hasNextPage;
       emit(NotificationsLoaded(items: page.items, hasMore: _hasMore));
+      await refreshUnread();
     } on ApiFailure catch (failure, stackTrace) {
       if (isClosed || request != _request) return;
       _log.error('[notifications] load failed', failure, stackTrace);
@@ -172,6 +204,7 @@ class NotificationCubit extends Cubit<NotificationsState> {
           hasMore: latest.hasMore,
         ),
       );
+      await refreshUnread();
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[notifications] markRead failed', failure, stackTrace);
       if (isClosed || request != _request) return;
@@ -203,6 +236,9 @@ class NotificationCubit extends Cubit<NotificationsState> {
 
     try {
       await _repository.markAllRead();
+      if (isClosed || request != _request) return;
+      _unreadRequest++;
+      _hasUnread.value = false;
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[notifications] markAllRead failed', failure, stackTrace);
       if (isClosed || request != _request) return;

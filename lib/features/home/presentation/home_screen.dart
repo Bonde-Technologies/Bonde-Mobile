@@ -31,6 +31,7 @@ import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart
 import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/verification_banner_carousel.dart';
+import 'package:bonde/features/notifications/notification_cubit.dart';
 import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -134,8 +135,46 @@ class _HomeContent extends StatefulWidget {
   State<_HomeContent> createState() => _HomeContentState();
 }
 
-class _HomeContentState extends State<_HomeContent> {
+class _HomeContentState extends State<_HomeContent>
+    with WidgetsBindingObserver {
   bool _isVerifying = false;
+  NotificationCubit? _notifications;
+
+  @override
+  void initState() {
+    super.initState();
+    if (getIt.isRegistered<NotificationCubit>()) {
+      _notifications = getIt<NotificationCubit>();
+      _notifications!.hasUnread.addListener(_unreadChanged);
+      unawaited(_notifications!.refreshUnread());
+    }
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  void _unreadChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_notifications?.refreshUnread());
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _notifications?.hasUnread.removeListener(_unreadChanged);
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    await Future.wait([
+      context.read<HomeCubit>().refresh(),
+      if (_notifications != null) _notifications!.refreshUnread(),
+    ]);
+  }
 
   Future<void> _openPage(String route) async {
     await context.push(route);
@@ -183,6 +222,7 @@ class _HomeContentState extends State<_HomeContent> {
     await context.push(
       enabled ? AppRoutes.notifications : AppRoutes.notificationPermission,
     );
+    if (mounted) await _notifications?.refreshUnread();
   }
 
   @override
@@ -192,7 +232,7 @@ class _HomeContentState extends State<_HomeContent> {
     final CardSpend? spend = state.cardSpend;
 
     return BondeRefreshable(
-      onRefresh: () => context.read<HomeCubit>().refresh(),
+      onRefresh: _refresh,
       padding: EdgeInsets.symmetric(
         horizontal: context.dsW(20),
         vertical: context.dsH(12),
@@ -201,6 +241,7 @@ class _HomeContentState extends State<_HomeContent> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           HomeTopBar(
+            hasUnreadNotifications: _notifications?.hasUnread.value ?? false,
             firstName: profile?.firstName ?? 'there',
             initials: profile?.initials ?? '?',
             avatarUrl: profile?.avatarUrl,

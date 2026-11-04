@@ -18,6 +18,7 @@ class HomeTopBar extends StatelessWidget {
     this.avatarUrl,
     this.onNotificationsTap,
     this.onProfileTap,
+    this.hasUnreadNotifications = false,
   });
 
   final String firstName;
@@ -27,6 +28,7 @@ class HomeTopBar extends StatelessWidget {
   final String? avatarUrl;
   final VoidCallback? onNotificationsTap;
   final VoidCallback? onProfileTap;
+  final bool hasUnreadNotifications;
 
   static const double _avatarRadius = 20;
   static const double _bellSize = 42;
@@ -75,19 +77,31 @@ class HomeTopBar extends StatelessWidget {
         ),
       ),
       SizedBox(width: context.dsW(12)),
-      Material(
-        color: Theme.of(context).colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(context.dsR(_bellRadius)),
-        child: InkWell(
-          onTap: onNotificationsTap,
+      Semantics(
+        label: hasUnreadNotifications
+            ? 'Notifications, unread notifications'
+            : 'Notifications',
+        button: true,
+        child: Material(
+          color: Theme.of(context).colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(context.dsR(_bellRadius)),
-          child: SizedBox(
-            width: context.dsR(_bellSize),
-            height: context.dsR(_bellSize),
-            child: Icon(
-              Icons.notifications_none_rounded,
-              color: Theme.of(context).colorScheme.onSurface,
-              size: context.dsW(20),
+          child: InkWell(
+            onTap: onNotificationsTap,
+            borderRadius: BorderRadius.circular(context.dsR(_bellRadius)),
+            child: SizedBox(
+              width: context.dsR(_bellSize),
+              height: context.dsR(_bellSize),
+              child: Badge(
+                key: const ValueKey('notification-unread-indicator'),
+                isLabelVisible: hasUnreadNotifications,
+                backgroundColor: Brand.primary,
+                alignment: const AlignmentDirectional(0.6, -0.6),
+                child: Icon(
+                  Icons.notifications_none_rounded,
+                  color: Theme.of(context).colorScheme.onSurface,
+                  size: context.dsW(20),
+                ),
+              ),
             ),
           ),
         ),
