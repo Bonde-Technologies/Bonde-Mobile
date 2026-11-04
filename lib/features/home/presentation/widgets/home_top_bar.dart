@@ -91,15 +91,18 @@ class HomeTopBar extends StatelessWidget {
             child: SizedBox(
               width: context.dsR(_bellSize),
               height: context.dsR(_bellSize),
-              child: Badge(
-                key: const ValueKey('notification-unread-indicator'),
-                isLabelVisible: hasUnreadNotifications,
-                backgroundColor: Brand.primary,
-                alignment: const AlignmentDirectional(0.6, -0.6),
-                child: Icon(
-                  Icons.notifications_none_rounded,
-                  color: Theme.of(context).colorScheme.onSurface,
-                  size: context.dsW(20),
+              child: Center(
+                child: Badge(
+                  key: const ValueKey('notification-unread-indicator'),
+                  isLabelVisible: hasUnreadNotifications,
+                  backgroundColor: Brand.primary,
+                  alignment: AlignmentDirectional.topEnd,
+                  offset: Offset.zero,
+                  child: Icon(
+                    Icons.notifications_none_rounded,
+                    color: Theme.of(context).colorScheme.onSurface,
+                    size: context.dsW(20),
+                  ),
                 ),
               ),
             ),
