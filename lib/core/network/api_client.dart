@@ -121,6 +121,9 @@ ApiFailure mapDioError(DioException err) {
   return ApiFailure(
     kind: _classify(err),
     statusCode: err.response?.statusCode,
+    code: err.response?.data is Map
+        ? (err.response!.data as Map)['code'] as String?
+        : null,
     message: message,
     cause: err,
   );

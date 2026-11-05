@@ -12,8 +12,13 @@ class ChatState {
     this.deciding = false,
     this.error,
     this.failedMessageId,
+    this.remainingCredits,
+    this.checkingCredits = false,
   });
   final String? chatId, error, failedMessageId;
+  final int? remainingCredits;
+  final bool checkingCredits;
+  bool get canChat => remainingCredits != null && remainingCredits! > 0;
   final List<ChatMessage> messages;
   final bool loading, sending, deciding;
   ChatState copyWith({
@@ -24,10 +29,14 @@ class ChatState {
     bool? deciding,
     String? error,
     String? failedMessageId,
+    int? remainingCredits,
+    bool? checkingCredits,
     bool clearError = false,
     bool clearFailed = false,
   }) => ChatState(
     chatId: chatId ?? this.chatId,
+    remainingCredits: remainingCredits ?? this.remainingCredits,
+    checkingCredits: checkingCredits ?? this.checkingCredits,
     messages: messages ?? this.messages,
     loading: loading ?? this.loading,
     sending: sending ?? this.sending,
@@ -43,13 +52,53 @@ class ChatCubit extends Cubit<ChatState> {
   ChatCubit(this.repository, {String? chatId})
     : super(ChatState(chatId: chatId));
   final ChatsRepository repository;
+  Future<void> refreshCredits() async {
+    if (isClosed) return;
+    emit(state.copyWith(checkingCredits: true));
+    try {
+      final credits = await repository.credits();
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            remainingCredits:
+                (credits['spendable'] as num? ?? credits['total'] as num? ?? 0)
+                    .toInt(),
+            checkingCredits: false,
+          ),
+        );
+      }
+    } catch (e) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            remainingCredits: 0,
+            checkingCredits: false,
+            error: _error(e),
+          ),
+        );
+      }
+    }
+  }
+
   Future<void> load() async {
     final id = state.chatId;
     if (id == null || state.sending) return;
     emit(state.copyWith(loading: state.messages.isEmpty, clearError: true));
     try {
       final messages = await repository.messages(id);
-      if (!isClosed) emit(state.copyWith(messages: messages, loading: false));
+      if (!isClosed) {
+        final unanswered = messages.isNotEmpty && messages.last.role == 'USER'
+            ? messages.last.id
+            : null;
+        emit(
+          state.copyWith(
+            messages: messages,
+            loading: false,
+            failedMessageId: unanswered,
+            clearFailed: unanswered == null,
+          ),
+        );
+      }
     } catch (e) {
       if (!isClosed) emit(state.copyWith(loading: false, error: _error(e)));
     }
@@ -69,13 +118,31 @@ class ChatCubit extends Cubit<ChatState> {
     emit(state.copyWith(sending: true, clearError: true, clearFailed: true));
     String? messageId;
     try {
+      await refreshCredits();
+      if (isClosed) return;
+      if (!state.canChat) {
+        emit(
+          state.copyWith(
+            sending: false,
+            error: 'Buy AI credits to continue chatting.',
+          ),
+        );
+        return;
+      }
       final id = state.chatId ?? await repository.create(text);
       if (isClosed) return;
       emit(state.copyWith(chatId: id));
       final user = await repository.send(id, text);
       messageId = user.id;
       if (isClosed) return;
-      emit(state.copyWith(messages: [...state.messages, user]));
+      emit(
+        state.copyWith(
+          messages: [
+            ...state.messages.where((message) => message.id != user.id),
+            user,
+          ],
+        ),
+      );
       final reply = await repository.respond(id, user.id);
       if (!isClosed) {
         emit(
@@ -84,6 +151,9 @@ class ChatCubit extends Cubit<ChatState> {
       }
     } catch (e) {
       if (!isClosed) {
+        if (e is ApiFailure && e.code == 'AI_CREDITS_REQUIRED') {
+          emit(state.copyWith(remainingCredits: 0));
+        }
         emit(
           state.copyWith(
             sending: false,
@@ -92,6 +162,8 @@ class ChatCubit extends Cubit<ChatState> {
           ),
         );
       }
+    } finally {
+      await refreshCredits();
     }
   }
 
@@ -100,6 +172,7 @@ class ChatCubit extends Cubit<ChatState> {
     if (id == null || messageId == null || state.sending) return;
     emit(state.copyWith(sending: true, clearError: true));
     try {
+      await refreshCredits();
       final reply = await repository.respond(id, messageId);
       if (!isClosed) {
         emit(
@@ -115,6 +188,8 @@ class ChatCubit extends Cubit<ChatState> {
       }
     } catch (e) {
       if (!isClosed) emit(state.copyWith(sending: false, error: _error(e)));
+    } finally {
+      await refreshCredits();
     }
   }
 

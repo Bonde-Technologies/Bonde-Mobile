@@ -27,6 +27,7 @@ import '../../features/cards/presentation/create_card_screen.dart';
 import '../../features/cards/presentation/edit_card_rules_screen.dart';
 import '../../features/chats/presentation/chat_history_screen.dart';
 import '../../features/chats/presentation/chat_screen.dart';
+import '../../features/chats/presentation/service_orders_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/finance/finance_setup_screen.dart';
 import '../../features/home/presentation/home_cubit.dart';
@@ -217,6 +218,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 }
 
 final List<RouteBase> _routes = [
+  GoRoute(
+    path: '/app/services/:orderId',
+    builder: (_, state) =>
+        ServiceOrdersScreen(orderId: state.pathParameters['orderId']),
+  ),
   GoRoute(
     path: AppRoutes.splash,
     builder: (context, _) =>

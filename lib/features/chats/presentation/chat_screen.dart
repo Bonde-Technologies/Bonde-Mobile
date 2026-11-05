@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
@@ -13,10 +16,13 @@ import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../passcode/presentation/enter_passcode_screen.dart';
+import '../../wallet/data/wallet_repository.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
 import 'chat_cubit.dart';
 import 'chat_payment_screen.dart';
+import 'service_orders_screen.dart';
+import 'service_purchase_screen.dart';
 import 'widgets/chat_product_card.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -34,7 +40,7 @@ class ChatScreen extends StatefulWidget {
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends State<ChatScreen> {
+class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   late final _cubit =
       widget.cubit ??
       ChatCubit(
@@ -47,10 +53,20 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    walletRevision.addListener(_creditsChanged);
     _initialize();
   }
 
+  void _creditsChanged() => unawaited(_cubit.refreshCredits());
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_cubit.refreshCredits());
+  }
+
   Future<void> _initialize() async {
+    await _cubit.refreshCredits();
     if (widget.chatId != null) await _cubit.load();
     if (widget.initialQuery?.trim().isNotEmpty ?? false) {
       await _cubit.send(widget.initialQuery!);
@@ -59,6 +75,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    walletRevision.removeListener(_creditsChanged);
     _input.dispose();
     _focus.dispose();
     _scroll.dispose();
@@ -216,6 +234,16 @@ class _ChatScreenState extends State<ChatScreen> {
       builder: (context, state) => BondeScaffold(
         title: 'Bonde',
         actions: [
+          IconButton(
+            tooltip: 'Subscriptions and purchases',
+            icon: const Icon(Icons.receipt_long_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) =>
+                    ServiceOrdersScreen(repository: _cubit.repository),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: IconButton(
@@ -238,6 +266,33 @@ class _ChatScreenState extends State<ChatScreen> {
         ],
         body: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      state.checkingCredits
+                          ? 'Checking AI credits…'
+                          : '${state.remainingCredits ?? 0} AI credits · 1 per reply',
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      await context.push('${AppRoutes.profile}/buy-credits');
+                      if (mounted) await _cubit.refreshCredits();
+                    },
+                    child: const Text('Buy credits'),
+                  ),
+                  if (!state.canChat && !state.checkingCredits)
+                    IconButton(
+                      tooltip: 'Refresh AI credits',
+                      onPressed: _cubit.refreshCredits,
+                      icon: const Icon(Icons.refresh),
+                    ),
+                ],
+              ),
+            ),
             Expanded(
               child: state.loading
                   ? const BondePageSkeleton()
@@ -289,6 +344,79 @@ class _ChatScreenState extends State<ChatScreen> {
                                         _assistantBubble(message.text),
                                         if (message.items.isNotEmpty)
                                           const SizedBox(height: 16),
+                                        for (final result
+                                            in message.discoveries)
+                                          Card(
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(14),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    '${result['title']}',
+                                                    style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Text('${result['merchant']}'),
+                                                  Text(
+                                                    '${result['description']}',
+                                                  ),
+                                                  const Text(
+                                                    'Check current price, stock and delivery at merchant checkout.',
+                                                  ),
+                                                  TextButton(
+                                                    onPressed: () async {
+                                                      final url = Uri.tryParse(
+                                                        '${result['url']}',
+                                                      );
+                                                      if (url != null &&
+                                                          url.scheme ==
+                                                              'https' &&
+                                                          url
+                                                              .userInfo
+                                                              .isEmpty) {
+                                                        await launchUrl(
+                                                          url,
+                                                          mode: LaunchMode
+                                                              .externalApplication,
+                                                        );
+                                                      }
+                                                    },
+                                                    child: const Text(
+                                                      'Open official checkout',
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        for (final quote
+                                            in message.serviceQuotes)
+                                          Card(
+                                            child: ListTile(
+                                              title: Text('${quote['name']}'),
+                                              subtitle: Text(
+                                                '${quote['beneficiary']} · ${chatMoney('${quote['total']}', 'NGN')}',
+                                              ),
+                                              trailing: const Icon(
+                                                Icons.chevron_right,
+                                              ),
+                                              onTap: () => Navigator.of(context)
+                                                  .push<void>(
+                                                    MaterialPageRoute(
+                                                      builder: (_) =>
+                                                          ServicePurchaseScreen(
+                                                            quote: quote,
+                                                            repository: _cubit
+                                                                .repository,
+                                                          ),
+                                                    ),
+                                                  ),
+                                            ),
+                                          ),
                                         if (message.items.length == 1)
                                           ChatProductCard(
                                             product: message.items.single,
@@ -356,7 +484,11 @@ class _ChatScreenState extends State<ChatScreen> {
               child: BondeChatInputBox(
                 controller: _input,
                 focusNode: _focus,
-                enabled: !state.sending && !state.deciding,
+                enabled:
+                    state.canChat &&
+                    !state.sending &&
+                    !state.deciding &&
+                    !state.checkingCredits,
                 onSendPressed: _cubit.send,
                 onAddPressed: () => getIt<UiFeedbackService>().showSnackBar(
                   'You can describe the item or paste its product link.',
@@ -431,9 +563,9 @@ class _ChatScreenState extends State<ChatScreen> {
         const Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: 'Hey there, ready to manage your '),
+              TextSpan(text: 'Hey there, ready to find your '),
               TextSpan(
-                text: 'finances',
+                text: 'next purchase',
                 style: TextStyle(color: Brand.primary),
               ),
               TextSpan(text: '?'),
@@ -453,21 +585,21 @@ class _ChatScreenState extends State<ChatScreen> {
         const SizedBox(height: 14),
         _suggestion(
           'schedule',
-          'Schedule a Payment',
-          'Set up automated transfers instantly',
-          'Schedule a payment',
+          'Renew cable TV',
+          'Compare available cable TV plans',
+          'Help me renew my cable TV subscription',
         ),
         _suggestion(
           'graph',
-          'Track my spending',
-          'Analyze your spending breakdown',
-          'Track my spending',
+          'Find a product',
+          'Compare goods from official merchants',
+          'Help me find headphones within my budget',
         ),
         _suggestion(
           'flight',
-          'Book a flight',
-          'Find an itinerary that fits your plans',
-          'Find me a flight to London next week',
+          'Buy a data plan',
+          'Choose a supported mobile data bundle',
+          'Show me mobile data plans',
         ),
       ],
     ),

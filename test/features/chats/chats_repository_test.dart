@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
@@ -46,6 +48,80 @@ void main() {
     });
     expect(ChatMessage.fromJson(data).items, isEmpty);
   });
+  test(
+    'sourced discovery results and subscription quotes preserve their server references',
+    () {
+      final data = message();
+      data['content'] = jsonEncode({
+        'version': 1,
+        'text': 'Review an option',
+        'items': <dynamic>[],
+        'discoveries': [
+          {
+            'id': 'source-1',
+            'title': 'Headphones',
+            'url': 'https://shop.example/item',
+            'priceVerified': false,
+          },
+        ],
+        'serviceQuotes': [
+          {'id': 'quote-1', 'total': '1000.00'},
+        ],
+      });
+      final parsed = ChatMessage.fromJson(data);
+      expect(parsed.discoveries.single['id'], 'source-1');
+      expect(parsed.serviceQuotes.single['id'], 'quote-1');
+      expect(parsed.items, isEmpty);
+    },
+  );
+  test(
+    'a lost submission reuses its request key while a new message gets a new key',
+    () async {
+      final api = Api();
+      final repo = ChatsRepository(api);
+      final keys = <String>[];
+      when(
+        () => api.post<Map<String, dynamic>>(
+          '/chats/chat-1/turns',
+          data: any(named: 'data'),
+          showProcessing: false,
+        ),
+      ).thenAnswer((call) async {
+        final payload = call.namedArguments[#data] as Map<String, dynamic>;
+        keys.add(payload['requestKey'] as String);
+        if (keys.length == 1) {
+          throw const ApiFailure(
+            kind: FailureKind.network,
+            message: 'Lost connection',
+          );
+        }
+        return response({
+          'id': 'turn-1',
+          'message': {
+            'id': 'user-1',
+            'role': 'USER',
+            'content': 'Find headphones',
+            'createdAt': '2026-11-04T10:00:00Z',
+          },
+        });
+      });
+      when(() => api.get<Map<String, dynamic>>(any())).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.business,
+          statusCode: 404,
+          message: 'Not found',
+        ),
+      );
+      await expectLater(
+        repo.send('chat-1', 'Find headphones'),
+        throwsA(isA<ApiFailure>()),
+      );
+      await repo.send('chat-1', 'Find headphones');
+      await repo.send('chat-1', 'Find headphones');
+      expect(keys[0], keys[1]);
+      expect(keys[2], isNot(keys[1]));
+    },
+  );
   test('response retry targets an existing user message ID', () async {
     final api = Api();
     final actual = ChatsRepository(api);

@@ -97,12 +97,16 @@ class ChatMessage {
     required this.text,
     required this.createdAt,
     this.items = const [],
+    this.discoveries = const [],
+    this.serviceQuotes = const [],
   });
   factory ChatMessage.fromJson(Map<String, dynamic> json) {
     final role = json['role'] as String;
     final content = json['content'] as String;
     var text = content;
     var items = <ChatProduct>[];
+    var discoveries = <Map<String, dynamic>>[];
+    var serviceQuotes = <Map<String, dynamic>>[];
     if (role == 'ASSISTANT') {
       Object? decoded;
       try {
@@ -113,6 +117,12 @@ class ChatMessage {
       if (decoded is Map<String, dynamic> && decoded['version'] == 1) {
         try {
           text = decoded['text'] as String;
+          discoveries = (decoded['discoveries'] as List? ?? [])
+              .map((row) => Map<String, dynamic>.from(row as Map))
+              .toList();
+          serviceQuotes = (decoded['serviceQuotes'] as List? ?? [])
+              .map((row) => Map<String, dynamic>.from(row as Map))
+              .toList();
           items = (decoded['items'] as List<dynamic>)
               .map((item) => ChatProduct.fromJson(item as Map<String, dynamic>))
               .toList();
@@ -120,6 +130,8 @@ class ChatMessage {
           text =
               'This response could not be displayed. Please request another response.';
           items = [];
+          discoveries = [];
+          serviceQuotes = [];
         }
       }
     }
@@ -128,6 +140,8 @@ class ChatMessage {
       role: role,
       text: text,
       items: items,
+      discoveries: discoveries,
+      serviceQuotes: serviceQuotes,
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
   }
@@ -136,6 +150,8 @@ class ChatMessage {
     role: role,
     text: text,
     createdAt: createdAt,
+    discoveries: discoveries,
+    serviceQuotes: serviceQuotes,
     items: items
         .map((item) => item.id == itemId ? item.withDecision(decision) : item)
         .toList(),
@@ -143,4 +159,5 @@ class ChatMessage {
   final String id, role, text;
   final DateTime createdAt;
   final List<ChatProduct> items;
+  final List<Map<String, dynamic>> discoveries, serviceQuotes;
 }

@@ -33,6 +33,7 @@ void main() {
   late Repo repo;
   setUp(() {
     repo = Repo();
+    when(repo.credits).thenAnswer((_) async => {'total': 100, 'spendable': 100});
     getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
   });
   tearDown(() async => getIt.reset());

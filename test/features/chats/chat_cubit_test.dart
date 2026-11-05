@@ -12,6 +12,9 @@ void main() {
   late ChatCubit cubit;
   setUp(() {
     repo = Repo();
+    when(
+      repo.credits,
+    ).thenAnswer((_) async => {'total': 100, 'spendable': 100});
     cubit = ChatCubit(repo);
   });
   tearDown(() async => cubit.close());
@@ -55,6 +58,38 @@ void main() {
       expect(cubit.state.messages, hasLength(2));
       verify(() => repo.send('chat-1', 'Find headphones')).called(1);
       expect(cubit.state.failedMessageId, isNull);
+    },
+  );
+  test(
+    'exhausted credits block new chat and a confirmed top-up restores access',
+    () async {
+      var total = 0;
+      when(repo.credits).thenAnswer((_) async => {'total': total});
+      await cubit.send('Find headphones');
+      expect(cubit.state.canChat, isFalse);
+      verifyNever(() => repo.create(any()));
+      total = 10;
+      await cubit.refreshCredits();
+      expect(cubit.state.canChat, isTrue);
+      expect(cubit.state.remainingCredits, 10);
+    },
+  );
+  test(
+    'a completed final-credit reply remains visible while further messages are blocked',
+    () async {
+      var total = 1;
+      when(repo.credits).thenAnswer((_) async => {'total': total});
+      when(() => repo.create(any())).thenAnswer((_) async => 'chat-1');
+      when(() => repo.send('chat-1', any())).thenAnswer((_) async => user());
+      when(() => repo.respond('chat-1', 'user-1')).thenAnswer((_) async {
+        total = 0;
+        return assistant();
+      });
+      await cubit.send('Find headphones');
+      expect(cubit.state.messages, hasLength(2));
+      expect(cubit.state.canChat, isFalse);
+      await cubit.send('Find another item');
+      verify(() => repo.send('chat-1', any())).called(1);
     },
   );
   test('empty sends do not create a conversation', () async {

@@ -42,6 +42,8 @@ class NotificationDeepLink {
       return AppRoutes.notifications;
     }
     switch (entityType) {
+      case 'service_renewal':
+        return '/app/services/$entityId';
       case 'card':
         return AppRoutes.cardDetail.withArg(entityId);
       case 'transaction':

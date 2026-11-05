@@ -300,7 +300,7 @@ class CreditsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.all(context.dsW(16)),
                 child: const ProfileCopy(
-                  'Plan credits renew with your subscription. Purchased credits follow their own expiry policy.',
+                  'Plan credits expire at the end of each billing period. Purchased credits do not expire.',
                 ),
               ),
             ],

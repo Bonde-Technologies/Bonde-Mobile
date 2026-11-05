@@ -75,6 +75,16 @@ class _FakeApiClient extends ApiClient {
       );
 
   static final Map<String, dynamic> _payloads = <String, dynamic>{
+    '/notifications': <String, dynamic>{
+      'items': <dynamic>[],
+      'total': 0,
+      'page': 1,
+      'pageSize': 20,
+      'totalPages': 0,
+    },
+    '/billing/summary': <String, dynamic>{
+      'credits': <String, dynamic>{'total': 100, 'spendable': 100},
+    },
     Endpoints.profile: <String, dynamic>{
       'id': 'u-1',
       'fullName': 'Amina Yusuf',

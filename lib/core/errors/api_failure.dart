@@ -33,6 +33,7 @@ class ApiFailure implements Exception {
     required this.kind,
     required this.message,
     this.statusCode,
+    this.code,
     this.cause,
   });
 
@@ -43,6 +44,7 @@ class ApiFailure implements Exception {
 
   final FailureKind kind;
   final int? statusCode;
+  final String? code;
   final String message;
   final Object? cause;
 
