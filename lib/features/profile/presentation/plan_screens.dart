@@ -51,14 +51,14 @@ class _PlanScreenState extends State<PlanScreen> {
             price: '₦0 / month',
             description:
                 'Useful for everyday wallet management. No monthly plan renewal charge.',
-            benefits: const [
+            benefits: [
               'Wallet creation, balance and bank-transfer funding',
               'Transaction history and status',
               'View, freeze, unfreeze, and manage existing cards',
               'Basic budgeting',
               '1 active Standard Card plus 2 active rule-based cards',
               'BONDE AI while credits are available',
-              '100 AI credits — one-time welcome grant with no monthly renewal',
+              '${welcomeCreditsDescription(p)}; no monthly renewal',
               'Buy more AI credits without upgrading',
               '2% deposit fee unchanged',
             ],

@@ -8,6 +8,7 @@ import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/router/app_routes.dart';
 import '../../auth/presentation/session_cubit.dart';
+import 'billing_common.dart';
 import 'profile_widgets.dart';
 import 'security_screens.dart';
 
@@ -294,8 +295,7 @@ class ProfileScreen extends StatelessWidget {
                 ProfileTile(
                   'AI credits',
                   icon: 'security',
-                  subtitle:
-                      '100-credit one-time welcome grant · Manage credits',
+                  subtitle: '${welcomeCreditsDescription(p)} · Manage credits',
                   onTap: () => open('credits'),
                 ),
               ],

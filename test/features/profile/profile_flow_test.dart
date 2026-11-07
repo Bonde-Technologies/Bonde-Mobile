@@ -31,7 +31,8 @@ const _profile = {
   'identityVerified': false,
 };
 const _catalog = {
-  'premium': {'id': 'premium-monthly', 'amount': '6000.00', 'credits': 8000},
+  'free': {'welcomeCredits': 10},
+  'premium': {'id': 'premium-monthly', 'amount': '6000.00', 'credits': 100},
   'packs': [
     {'id': 'starter-10', 'amount': '5000.00', 'credits': 10},
     {'id': 'pack-50', 'amount': '6000.00', 'credits': 50},
@@ -43,18 +44,20 @@ const _catalog = {
   'legal': {'terms': 'https://www.usebonde.com'},
 };
 const _summary = {
+  'welcomeAllowance': 10,
+  'renewalRequiresReview': false,
   'plan': 'FREE',
   'billingEmail': 'test@example.com',
   'periodEnd': null,
   'cancelAtPeriodEnd': false,
   'activeCardLimit': 3,
-  'credits': {
-    'welcome': 100,
+  'credits': <String, dynamic>{
+    'welcome': 10,
     'plan': 0,
     'purchased': 0,
     'granted': 0,
     'used': 0,
-    'total': 100,
+    'total': 10,
   },
 };
 
@@ -161,6 +164,56 @@ void main() {
       }
     });
   }
+  testWidgets(
+    'plan offers use current server allowances while old welcome balances remain visible',
+    (tester) async {
+      when(() => api.get<dynamic>('/billing/summary')).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(path: '/billing/summary'),
+          data: {
+            ..._summary,
+            'credits': <String, dynamic>{
+              ...Map<String, dynamic>.from(_summary['credits'] as Map),
+              'welcome': 100,
+              'total': 100,
+            },
+          },
+        ),
+      );
+      await pump(tester, const PlanScreen());
+      expect(
+        find.text(
+          '10 one-time welcome credits for new accounts; no monthly renewal',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text('100 AI credits per monthly billing period'),
+        findsOneWidget,
+      );
+      await pump(tester, const CreditsScreen());
+      expect(find.text('100'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('billing explains why old Premium offers need review', (
+    tester,
+  ) async {
+    when(() => api.get<dynamic>('/billing/summary')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(path: '/billing/summary'),
+        data: {..._summary, 'renewalRequiresReview': true},
+      ),
+    );
+    await pump(tester, const BillingScreen());
+    expect(
+      find.text(
+        'Your previous Premium offer will not auto-renew. Review the current plan before subscribing again.',
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('API loading uses skeletons and errors remain refreshable', (
     tester,
   ) async {

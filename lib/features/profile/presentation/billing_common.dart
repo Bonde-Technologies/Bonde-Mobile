@@ -9,6 +9,20 @@ String creditCount(dynamic value) => NumberFormat.decimalPattern().format(
 );
 
 String billingMoney(dynamic amount) => MoneyFormatter.format('$amount');
+
+String welcomeCreditsDescription(Map<String, dynamic> profile) {
+  final catalog = profile['catalog'] as Map?;
+  final free = catalog?['free'] as Map?;
+  final billing = profile['billing'] as Map?;
+  final allowance =
+      free?['welcomeCredits'] ??
+      profile['welcomeAllowance'] ??
+      billing?['welcomeAllowance'];
+  return allowance == null
+      ? 'One-time welcome credits for new accounts'
+      : '${creditCount(allowance)} one-time welcome credits for new accounts';
+}
+
 String billingDate(dynamic value) {
   final date = DateTime.tryParse('$value');
   return date == null ? '—' : DateHelpers.short(date);

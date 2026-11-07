@@ -45,7 +45,7 @@ class BillingScreen extends StatelessWidget {
                     ProfileCopy(
                       p['plan'] == 'PREMIUM'
                           ? '${billingMoney(((p['catalog'] as Map<String, dynamic>)['premium'] as Map<String, dynamic>)['amount'])}/month. Active subscription with AI credits and card allowance.'
-                          : 'Basic wallet, cards and 100 one-time welcome credits. No monthly plan charge.',
+                          : 'Basic wallet and cards. ${welcomeCreditsDescription(p)}. No monthly plan charge.',
                     ),
                     BondeButton.primary(
                       borderRadius: 28,
@@ -122,6 +122,10 @@ class BillingScreen extends StatelessWidget {
                 subtitle: 'Add purchased credits separately',
                 onTap: () => context.push('/app/profile/buy-credits'),
               ),
+              if (p['renewalRequiresReview'] == true)
+                const ProfileNotice(
+                  'Your previous Premium offer will not auto-renew. Review the current plan before subscribing again.',
+                ),
               if (p['plan'] == 'PREMIUM')
                 ProfileTile(
                   p['cancelAtPeriodEnd'] == true
