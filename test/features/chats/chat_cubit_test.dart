@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
 import 'package:bonde/features/chats/presentation/chat_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +21,65 @@ void main() {
     cubit = ChatCubit(repo);
   });
   tearDown(() async => cubit.close());
+  test(
+    'shows the message before credit, chat creation and send requests complete',
+    () async {
+      final credits = Completer<Map<String, dynamic>>();
+      final created = Completer<String>();
+      final saved = Completer<ChatMessage>();
+      final reply = Completer<ChatMessage>();
+      when(repo.credits).thenAnswer((_) => credits.future);
+      when(() => repo.create(any())).thenAnswer((_) => created.future);
+      when(() => repo.send('chat-1', any())).thenAnswer((_) => saved.future);
+      when(
+        () => repo.respond('chat-1', 'user-1'),
+      ).thenAnswer((_) => reply.future);
+      final sending = cubit.send('Find headphones');
+      expect(cubit.state.messages.single.text, 'Find headphones');
+      final localId = cubit.state.messages.single.id;
+      expect(cubit.state.unsentMessageIds, contains(localId));
+      expect(cubit.state.sending, isTrue);
+      credits.complete({'total': 100});
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.messages.single.id, localId);
+      created.complete('chat-1');
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.messages.single.id, localId);
+      saved.complete(user());
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.messages.single.id, 'user-1');
+      expect(cubit.state.unsentMessageIds, isEmpty);
+      reply.complete(assistant());
+      await sending;
+      expect(cubit.state.messages, hasLength(2));
+    },
+  );
+  test(
+    'retains a failed unsaved message and retries it without duplicate bubbles',
+    () async {
+      when(() => repo.create(any())).thenAnswer((_) async => 'chat-1');
+      when(() => repo.send('chat-1', any())).thenThrow(
+        const ApiFailure(kind: FailureKind.server, message: 'Send failed'),
+      );
+      await cubit.send('Find headphones');
+      final localId = cubit.state.messages.single.id;
+      expect(cubit.state.failedMessageId, localId);
+      expect(cubit.state.unsentMessageIds, contains(localId));
+      expect(cubit.state.sending, isFalse);
+      when(() => repo.send('chat-1', any())).thenAnswer((_) async => user());
+      when(
+        () => repo.respond('chat-1', 'user-1'),
+      ).thenAnswer((_) async => assistant());
+      await cubit.retry();
+      expect(cubit.state.messages.map((message) => message.id), [
+        'user-1',
+        'assistant-1',
+      ]);
+      expect(cubit.state.unsentMessageIds, isEmpty);
+      expect(cubit.state.failedMessageId, isNull);
+      verify(() => repo.create(any())).called(1);
+    },
+  );
   test(
     'initial query creates a chat, persists the user message and appends the actual response',
     () async {

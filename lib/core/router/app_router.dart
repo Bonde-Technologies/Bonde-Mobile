@@ -331,6 +331,7 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.chat,
     builder: (_, state) => ChatScreen(
+      key: state.pageKey,
       initialQuery: state.extra is String ? state.extra as String : null,
     ),
   ),
@@ -340,7 +341,8 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.chatDetail,
-    builder: (_, state) => ChatScreen(chatId: state.pathParameters['chatId']!),
+    builder: (_, state) =>
+        ChatScreen(key: state.pageKey, chatId: state.pathParameters['chatId']!),
   ),
   GoRoute(
     path: AppRoutes.cardTransactions,

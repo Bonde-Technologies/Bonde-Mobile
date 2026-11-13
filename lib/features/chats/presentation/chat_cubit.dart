@@ -14,16 +14,21 @@ class ChatState {
     this.failedMessageId,
     this.remainingCredits,
     this.checkingCredits = false,
+    this.unsentMessageIds = const {},
+    this.sendingMessageId,
   });
-  final String? chatId, error, failedMessageId;
+  final String? chatId, error, failedMessageId, sendingMessageId;
   final int? remainingCredits;
   final bool checkingCredits;
   bool get canChat => remainingCredits != null && remainingCredits! > 0;
   final List<ChatMessage> messages;
+  final Set<String> unsentMessageIds;
   final bool loading, sending, deciding;
   ChatState copyWith({
     String? chatId,
     List<ChatMessage>? messages,
+    Set<String>? unsentMessageIds,
+    String? sendingMessageId,
     bool? loading,
     bool? sending,
     bool? deciding,
@@ -38,6 +43,10 @@ class ChatState {
     remainingCredits: remainingCredits ?? this.remainingCredits,
     checkingCredits: checkingCredits ?? this.checkingCredits,
     messages: messages ?? this.messages,
+    unsentMessageIds: unsentMessageIds ?? this.unsentMessageIds,
+    sendingMessageId: sending == false
+        ? null
+        : sendingMessageId ?? this.sendingMessageId,
     loading: loading ?? this.loading,
     sending: sending ?? this.sending,
     deciding: deciding ?? this.deciding,
@@ -52,6 +61,8 @@ class ChatCubit extends Cubit<ChatState> {
   ChatCubit(this.repository, {String? chatId})
     : super(ChatState(chatId: chatId));
   final ChatsRepository repository;
+  final Map<String, ChatMessage> _unsent = {};
+  int _localSequence = 0;
   Future<void> refreshCredits() async {
     if (isClosed) return;
     emit(state.copyWith(checkingCredits: true));
@@ -86,13 +97,13 @@ class ChatCubit extends Cubit<ChatState> {
     emit(state.copyWith(loading: state.messages.isEmpty, clearError: true));
     try {
       final messages = await repository.messages(id);
-      if (!isClosed) {
+      if (!isClosed && !state.sending) {
         final unanswered = messages.isNotEmpty && messages.last.role == 'USER'
             ? messages.last.id
             : null;
         emit(
           state.copyWith(
-            messages: messages,
+            messages: [...messages, ..._unsent.values],
             loading: false,
             failedMessageId: unanswered,
             clearFailed: unanswered == null,
@@ -104,7 +115,9 @@ class ChatCubit extends Cubit<ChatState> {
     }
   }
 
-  Future<void> send(String text) async {
+  Future<void> send(String text) => _send(text);
+
+  Future<void> _send(String text, {ChatMessage? draft}) async {
     text = text.trim();
     if (text.isEmpty || state.sending || state.loading || state.deciding) {
       return;
@@ -115,7 +128,25 @@ class ChatCubit extends Cubit<ChatState> {
       );
       return;
     }
-    emit(state.copyWith(sending: true, clearError: true, clearFailed: true));
+    final local =
+        draft ??
+        ChatMessage(
+          id: 'local-${_localSequence++}',
+          role: 'USER',
+          text: text,
+          createdAt: DateTime.now(),
+        );
+    _unsent[local.id] = local;
+    emit(
+      state.copyWith(
+        messages: draft == null ? [...state.messages, local] : state.messages,
+        unsentMessageIds: _unsent.keys.toSet(),
+        sendingMessageId: local.id,
+        sending: true,
+        clearError: true,
+        clearFailed: true,
+      ),
+    );
     String? messageId;
     try {
       await refreshCredits();
@@ -125,6 +156,7 @@ class ChatCubit extends Cubit<ChatState> {
           state.copyWith(
             sending: false,
             error: 'Buy AI credits to continue chatting.',
+            failedMessageId: local.id,
           ),
         );
         return;
@@ -135,12 +167,17 @@ class ChatCubit extends Cubit<ChatState> {
       final user = await repository.send(id, text);
       messageId = user.id;
       if (isClosed) return;
+      _unsent.remove(local.id);
       emit(
         state.copyWith(
           messages: [
-            ...state.messages.where((message) => message.id != user.id),
-            user,
+            for (final message in state.messages)
+              if (message.id == local.id)
+                user
+              else if (message.id != user.id)
+                message,
           ],
+          unsentMessageIds: _unsent.keys.toSet(),
         ),
       );
       final reply = await repository.respond(id, user.id);
@@ -158,7 +195,7 @@ class ChatCubit extends Cubit<ChatState> {
           state.copyWith(
             sending: false,
             error: _error(e),
-            failedMessageId: messageId,
+            failedMessageId: messageId ?? local.id,
           ),
         );
       }
@@ -167,8 +204,14 @@ class ChatCubit extends Cubit<ChatState> {
     }
   }
 
-  Future<void> retry() async {
-    final id = state.chatId, messageId = state.failedMessageId;
+  Future<void> retry({String? messageId}) async {
+    messageId ??= state.failedMessageId;
+    final draft = _unsent[messageId];
+    if (draft != null) {
+      await _send(draft.text, draft: draft);
+      return;
+    }
+    final id = state.chatId;
     if (id == null || messageId == null || state.sending) return;
     emit(state.copyWith(sending: true, clearError: true));
     try {

@@ -52,6 +52,7 @@ class ChatsRepository {
             data: {
               'title': query.length > 255 ? query.substring(0, 255) : query,
             },
+            showProcessing: false,
           )).data!['id']
           as String;
   Future<List<ChatMessage>> messages(String chatId) async {
@@ -112,6 +113,7 @@ class ChatsRepository {
         (await api.post<Map<String, dynamic>>(
           Endpoints.chatRespond(chatId),
           data: {'messageId': messageId},
+          showProcessing: false,
         )).data!,
       );
     }

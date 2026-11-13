@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
@@ -23,6 +22,7 @@ import 'chat_cubit.dart';
 import 'chat_payment_screen.dart';
 import 'service_orders_screen.dart';
 import 'service_purchase_screen.dart';
+import 'widgets/chat_discovery_card.dart';
 import 'widgets/chat_product_card.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -50,6 +50,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _input = TextEditingController();
   final _focus = FocusNode();
   final _scroll = ScrollController();
+  bool _initializing = true;
   @override
   void initState() {
     super.initState();
@@ -66,10 +67,28 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _initialize() async {
-    await _cubit.refreshCredits();
-    if (widget.chatId != null) await _cubit.load();
-    if (widget.initialQuery?.trim().isNotEmpty ?? false) {
-      await _cubit.send(widget.initialQuery!);
+    final query = widget.initialQuery?.trim();
+    if (widget.chatId == null && query != null && query.isNotEmpty) {
+      // Publish the user's first bubble before starting any network work.
+      _initializing = false;
+      await _cubit.send(query);
+      return;
+    }
+    await Future.wait([
+      if (widget.chatId != null) _cubit.load(),
+      _cubit.refreshCredits(),
+    ]);
+    if (!mounted) return;
+    setState(() => _initializing = false);
+    if (query != null && query.isNotEmpty) await _cubit.send(query);
+  }
+
+  void _back() {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+    } else {
+      GoRouter.maybeOf(context)?.go(AppRoutes.home);
     }
   }
 
@@ -223,16 +242,17 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         }
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && _scroll.hasClients) {
-            _scroll.animateTo(
-              _scroll.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
-            );
+            _scroll.jumpTo(0);
           }
         });
       },
       builder: (context, state) => BondeScaffold(
         title: 'Bonde',
+        leading: IconButton(
+          tooltip: 'Back',
+          onPressed: _back,
+          icon: const Icon(Icons.arrow_back),
+        ),
         actions: [
           IconButton(
             tooltip: 'Subscriptions and purchases',
@@ -294,18 +314,25 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               ),
             ),
             Expanded(
-              child: state.loading
+              child: (_initializing || state.loading)
                   ? const BondePageSkeleton()
                   : state.messages.isEmpty
                   ? state.sending
                         ? const Center(child: CircularProgressIndicator())
                         : state.error != null
-                        ? ErrorView(message: state.error!, onRetry: _cubit.load)
+                        ? ErrorView(
+                            message: state.error!,
+                            onRetry: () async {
+                              setState(() => _initializing = true);
+                              await _initialize();
+                            },
+                          )
                         : _welcome()
                   : RefreshIndicator(
                       onRefresh: _cubit.load,
                       child: ListView(
                         controller: _scroll,
+                        reverse: true,
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.all(16),
                         children: [
@@ -331,9 +358,44 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                             16,
                                           ),
                                         ),
-                                        child: Text(
-                                          message.text,
-                                          style: const TextStyle(fontSize: 14),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              message.text,
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                            if (state.unsentMessageIds.contains(
+                                              message.id,
+                                            )) ...[
+                                              const SizedBox(height: 4),
+                                              if (state.sendingMessageId ==
+                                                  message.id)
+                                                const Text(
+                                                  'Sending…',
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    color:
+                                                        Brand.onSurfaceVariant,
+                                                  ),
+                                                )
+                                              else
+                                                TextButton(
+                                                  onPressed: state.sending
+                                                      ? null
+                                                      : () => _cubit.retry(
+                                                          messageId: message.id,
+                                                        ),
+                                                  child: const Text(
+                                                    'Not sent · Retry',
+                                                  ),
+                                                ),
+                                            ],
+                                          ],
                                         ),
                                       ),
                                     )
@@ -344,55 +406,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                         _assistantBubble(message.text),
                                         if (message.items.isNotEmpty)
                                           const SizedBox(height: 16),
-                                        for (final result
-                                            in message.discoveries)
-                                          Card(
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(14),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    '${result['title']}',
-                                                    style: const TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                    ),
-                                                  ),
-                                                  Text('${result['merchant']}'),
-                                                  Text(
-                                                    '${result['description']}',
-                                                  ),
-                                                  const Text(
-                                                    'Check current price, stock and delivery at merchant checkout.',
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () async {
-                                                      final url = Uri.tryParse(
-                                                        '${result['url']}',
-                                                      );
-                                                      if (url != null &&
-                                                          url.scheme ==
-                                                              'https' &&
-                                                          url
-                                                              .userInfo
-                                                              .isEmpty) {
-                                                        await launchUrl(
-                                                          url,
-                                                          mode: LaunchMode
-                                                              .externalApplication,
-                                                        );
-                                                      }
-                                                    },
-                                                    child: const Text(
-                                                      'Open official checkout',
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
+                                        if (message.discoveries.isNotEmpty) ...[
+                                          const SizedBox(height: 16),
+                                          ChatDiscoveryList(
+                                            results: message.discoveries,
                                           ),
+                                        ],
                                         for (final quote
                                             in message.serviceQuotes)
                                           Card(
@@ -470,12 +489,18 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                       Icons.refresh_rounded,
                                       size: 18,
                                     ),
-                                    label: const Text('Retry response'),
+                                    label: Text(
+                                      state.unsentMessageIds.contains(
+                                            state.failedMessageId,
+                                          )
+                                          ? 'Retry message'
+                                          : 'Retry response',
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
-                        ],
+                        ].reversed.toList(),
                       ),
                     ),
             ),
@@ -485,6 +510,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 controller: _input,
                 focusNode: _focus,
                 enabled:
+                    !_initializing &&
+                    !state.loading &&
                     state.canChat &&
                     !state.sending &&
                     !state.deciding &&
@@ -506,20 +533,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   Widget _assistantBubble(String text, {bool loading = false}) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFF0E6),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: const Text(
-          'Bonde',
-          style: TextStyle(
-            color: Color(0xFFD35400),
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.asset('assets/icons/favicon.png', width: 40, height: 40),
       ),
       const SizedBox(width: 10),
       Expanded(
@@ -558,7 +574,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('assets/icons/navbar/logomark.png', width: 56, height: 56),
+        Image.asset('assets/icons/favicon.png', width: 56, height: 56),
         const SizedBox(height: 24),
         const Text.rich(
           TextSpan(

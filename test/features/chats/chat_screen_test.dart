@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/widgets/bonde_page_skeleton.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
@@ -33,7 +36,9 @@ void main() {
   late Repo repo;
   setUp(() {
     repo = Repo();
-    when(repo.credits).thenAnswer((_) async => {'total': 100, 'spendable': 100});
+    when(
+      repo.credits,
+    ).thenAnswer((_) async => {'total': 100, 'spendable': 100});
     getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
   });
   tearDown(() async => getIt.reset());
@@ -53,6 +58,134 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  for (final existing in [false, true]) {
+    testWidgets(
+      '${existing ? 'existing' : 'new'} chat keeps its skeleton until initialization completes',
+      (tester) async {
+        setDesignViewport(tester);
+        mockImageAssets(tester);
+        final credits = Completer<Map<String, dynamic>>();
+        final history = Completer<List<ChatMessage>>();
+        when(repo.credits).thenAnswer((_) => credits.future);
+        when(() => repo.messages('chat-1')).thenAnswer((_) => history.future);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: BondeTheme.dark(),
+            home: ChatScreen(
+              chatId: existing ? 'chat-1' : null,
+              repository: repo,
+            ),
+          ),
+        );
+        expect(find.byType(BondePageSkeleton), findsOneWidget);
+        expect(find.text('Things you can do'), findsNothing);
+        if (existing) {
+          history.complete([user(), assistant(items: [])]);
+          await tester.pump();
+          expect(find.byType(BondePageSkeleton), findsOneWidget);
+        }
+        credits.complete({'total': 100});
+        await tester.pumpAndSettle();
+        expect(find.byType(BondePageSkeleton), findsNothing);
+        expect(
+          find.text('Things you can do'),
+          existing ? findsNothing : findsOneWidget,
+        );
+      },
+    );
+  }
+  testWidgets(
+    'a new chat shows its first message before the initial credit check',
+    (tester) async {
+      setDesignViewport(tester);
+      mockImageAssets(tester);
+      final credits = Completer<Map<String, dynamic>>();
+      when(repo.credits).thenAnswer((_) => credits.future);
+      when(() => repo.create(any())).thenAnswer((_) async => 'chat-1');
+      when(() => repo.send('chat-1', any())).thenAnswer((_) async => user());
+      when(
+        () => repo.respond('chat-1', 'user-1'),
+      ).thenAnswer((_) async => assistant(items: []));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          home: ChatScreen(initialQuery: 'Find shoes now', repository: repo),
+        ),
+      );
+      expect(find.text('Find shoes now').hitTestable(), findsOneWidget);
+      expect(find.byType(BondePageSkeleton), findsNothing);
+      expect(find.text('Sending…'), findsOneWidget);
+      final avatar = tester
+          .widgetList<Image>(find.byType(Image))
+          .where((image) => image.image is AssetImage)
+          .map((image) => (image.image as AssetImage).assetName);
+      expect(avatar, contains('assets/icons/favicon.png'));
+      credits.complete({'total': 100});
+      await tester.pumpAndSettle();
+    },
+  );
+  testWidgets('sending in a long chat immediately reveals the new message', (
+    tester,
+  ) async {
+    setDesignViewport(tester);
+    mockImageAssets(tester);
+    final credits = Completer<Map<String, dynamic>>();
+    when(() => repo.messages('chat-1')).thenAnswer(
+      (_) async => [
+        for (var i = 0; i < 40; i++)
+          ChatMessage(
+            id: 'old-$i',
+            role: 'USER',
+            text: 'Previous message $i',
+            createdAt: DateTime(2026),
+          ),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: BondeTheme.dark(),
+        home: ChatScreen(chatId: 'chat-1', repository: repo),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final list = tester.widget<ListView>(find.byType(ListView));
+    list.controller!.jumpTo(list.controller!.position.maxScrollExtent);
+    await tester.pump();
+    when(repo.credits).thenAnswer((_) => credits.future);
+    when(() => repo.send('chat-1', any())).thenAnswer((_) async => user());
+    when(
+      () => repo.respond('chat-1', 'user-1'),
+    ).thenAnswer((_) async => assistant(items: []));
+    await tester.enterText(find.byType(TextField).last, 'My newest request');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('My newest request').hitTestable(), findsOneWidget);
+    expect(find.text('Sending…'), findsOneWidget);
+    credits.complete({'total': 100});
+    await tester.pumpAndSettle();
+  });
+  testWidgets('sent text appears while the server is still saving it', (
+    tester,
+  ) async {
+    final saved = Completer<ChatMessage>();
+    when(
+      () => repo.send('chat-1', 'Find shoes'),
+    ).thenAnswer((_) => saved.future);
+    when(
+      () => repo.respond('chat-1', 'user-1'),
+    ).thenAnswer((_) async => assistant());
+    await pump(tester, []);
+    await tester.enterText(find.byType(TextField).last, 'Find shoes');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(find.text('Find shoes'), findsOneWidget);
+    expect(find.text('Sending…'), findsOneWidget);
+    expect(find.text('Searching for the best option…'), findsOneWidget);
+    saved.complete(user());
+    await tester.pumpAndSettle();
+    expect(find.text('Sending…'), findsNothing);
+  });
   for (final mode in previewSamples.keys) {
     testWidgets('$mode single result uses its payment preview inline', (
       tester,

@@ -129,6 +129,7 @@ void main() {
       () => api.post<Map<String, dynamic>>(
         '/chats/chat-1/respond',
         data: any(named: 'data'),
+        showProcessing: false,
       ),
     ).thenAnswer((_) async => response(message()));
     await actual.respond('chat-1', 'user-1');
@@ -136,6 +137,7 @@ void main() {
       () => api.post<Map<String, dynamic>>(
         '/chats/chat-1/respond',
         data: {'messageId': 'user-1'},
+        showProcessing: false,
       ),
     ).called(1);
   });
