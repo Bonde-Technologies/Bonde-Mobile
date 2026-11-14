@@ -8,6 +8,29 @@ import 'chat_models.dart';
 class ChatsRepository {
   ChatsRepository(this.api);
   final ApiClient api;
+  Future<void> scheduleSubscriptionReminder(
+    String messageId,
+    String subscriptionId,
+    DateTime dueAt,
+  ) async {
+    await api.post<Map<String, dynamic>>(
+      '/subscription-reminders',
+      data: {
+        'messageId': messageId,
+        'subscriptionId': subscriptionId,
+        'dueAt': dueAt.toUtc().toIso8601String(),
+      },
+    );
+  }
+
+  Future<List<Map<String, dynamic>>> subscriptionReminders() async =>
+      ((await api.get<List<dynamic>>('/subscription-reminders')).data ?? [])
+          .map((row) => Map<String, dynamic>.from(row as Map))
+          .toList();
+  Future<void> cancelSubscriptionReminder(String id) async {
+    await api.delete<dynamic>('/subscription-reminders/$id');
+  }
+
   final Map<String, Map<String, dynamic>> _turns = {};
   final Map<String, String> _requests = {};
   final Set<String> _failed = {};

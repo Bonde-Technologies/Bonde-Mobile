@@ -1,0 +1,211 @@
+import 'dart:convert';
+
+import 'package:bonde/features/chats/data/chat_models.dart';
+import 'package:bonde/features/chats/data/chats_repository.dart';
+import 'package:bonde/features/chats/presentation/subscription_reminders_screen.dart';
+import 'package:bonde/features/chats/presentation/widgets/chat_subscription_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _Repository extends Mock implements ChatsRepository {}
+
+Map<String, dynamic> subscription({
+  String service = 'netflix',
+  String intent = 'NEW',
+}) => {
+  'id': 'subscription-1',
+  'serviceId': service,
+  'countryCode': 'NG',
+  'intent': intent,
+  'checkoutUrl': service == 'netflix'
+      ? (intent == 'NEW'
+            ? 'https://www.netflix.com/signup'
+            : 'https://www.netflix.com/YourAccount')
+      : (intent == 'NEW'
+            ? 'https://www.spotify.com/premium/'
+            : 'https://www.spotify.com/account/'),
+  'activationStatus': 'UNVERIFIED',
+  'priceStatus': 'CHECK_AT_CHECKOUT',
+};
+
+ChatMessage message(Map<String, dynamic> card, {String role = 'ASSISTANT'}) =>
+    ChatMessage.fromJson({
+      'id': 'message-1',
+      'role': role,
+      'createdAt': '2026-11-14T12:00:00Z',
+      'content': jsonEncode({
+        'version': 1,
+        'text': 'Review your subscription',
+        'items': <dynamic>[],
+        'subscriptions': [card],
+      }),
+    });
+
+void main() {
+  setUpAll(() => registerFallbackValue(DateTime(2026)));
+  testWidgets(
+    'reminder requires explicit confirmation and saves the chosen time',
+    (tester) async {
+      final repo = _Repository();
+      when(
+        () => repo.scheduleSubscriptionReminder(
+          'message-1',
+          'subscription-1',
+          any(),
+        ),
+      ).thenAnswer((_) async {});
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ChatSubscriptionCard(
+                subscription: ChatSubscription.fromJson(subscription()),
+                messageId: 'message-1',
+                repository: repo,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Set renewal reminder'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TimePickerDialog), findsOneWidget);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      verifyNever(() => repo.scheduleSubscriptionReminder(any(), any(), any()));
+      expect(
+        find.textContaining('will not renew, charge or cancel'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Schedule'));
+      await tester.pumpAndSettle();
+      final captured =
+          verify(
+                () => repo.scheduleSubscriptionReminder(
+                  'message-1',
+                  'subscription-1',
+                  captureAny(),
+                ),
+              ).captured.single
+              as DateTime;
+      expect(captured.isAfter(DateTime.now()), isTrue);
+      expect(captured.hour, 9);
+      expect(find.textContaining('Reminder scheduled for'), findsOneWidget);
+    },
+  );
+  for (final service in ['netflix', 'spotify']) {
+    for (final intent in ['NEW', 'RENEW']) {
+      test(
+        'historical $service $intent messages preserve assistance without product prices',
+        () {
+          final parsed = message(
+            subscription(service: service, intent: intent),
+          );
+          expect(parsed.subscriptions.single.serviceId, service);
+          expect(parsed.subscriptions.single.intent, intent);
+          expect(parsed.items, isEmpty);
+          expect(
+            parsed.withDecision('unrelated', 'DECLINED').subscriptions,
+            hasLength(1),
+          );
+        },
+      );
+    }
+  }
+  test('user messages cannot create subscription cards', () {
+    expect(message(subscription(), role: 'USER').subscriptions, isEmpty);
+  });
+  test('rejects forged destinations and activation claims', () {
+    for (final change in [
+      {'checkoutUrl': 'https://netflix.com.evil.test/signup'},
+      {'checkoutUrl': 'javascript:alert(1)'},
+      {'activationStatus': 'ACTIVE'},
+      {'serviceId': 'unknown'},
+    ]) {
+      final parsed = message({...subscription(), ...change});
+      expect(parsed.subscriptions, isEmpty);
+      expect(parsed.text, contains('could not be displayed'));
+    }
+  });
+  for (final service in ['netflix', 'spotify']) {
+    testWidgets(
+      '$service card shows official checkout and user-controlled reminder actions',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ChatSubscriptionCard(
+                  subscription: ChatSubscription.fromJson(
+                    subscription(service: service),
+                  ),
+                  messageId: 'message-1',
+                  repository: _Repository(),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(find.text('Account billing country: NG'), findsOneWidget);
+        expect(
+          find.text('Checkout assistance · Activation not verified'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'Continue to ${service == 'netflix' ? 'Netflix' : 'Spotify Premium'}',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Set renewal reminder'), findsOneWidget);
+        expect(
+          find.textContaining('Confirm the current price'),
+          findsOneWidget,
+        );
+        await tester.tap(find.text('Set renewal reminder'));
+        await tester.pumpAndSettle();
+        expect(find.byType(DatePickerDialog), findsOneWidget);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        expect(find.byType(DatePickerDialog), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+  testWidgets('scheduled reminders can be managed without AI credits', (
+    tester,
+  ) async {
+    final repo = _Repository();
+    var cancelled = false;
+    when(repo.subscriptionReminders).thenAnswer(
+      (_) async => cancelled
+          ? []
+          : [
+              {
+                'id': 'reminder-1',
+                'serviceId': 'spotify',
+                'countryCode': 'NG',
+                'dueAt': '2026-12-14T09:00:00Z',
+              },
+            ],
+    );
+    when(() => repo.cancelSubscriptionReminder('reminder-1')).thenAnswer((
+      _,
+    ) async {
+      cancelled = true;
+    });
+    await tester.pumpWidget(
+      MaterialApp(home: SubscriptionRemindersScreen(repository: repo)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Spotify Premium'), findsOneWidget);
+    await tester.tap(find.byTooltip('Cancel reminder'));
+    await tester.pumpAndSettle();
+    verify(() => repo.cancelSubscriptionReminder('reminder-1')).called(1);
+    verifyNever(repo.credits);
+    expect(find.text('No scheduled subscription reminders.'), findsOneWidget);
+  });
+}

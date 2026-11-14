@@ -24,6 +24,7 @@ import 'service_orders_screen.dart';
 import 'service_purchase_screen.dart';
 import 'widgets/chat_discovery_card.dart';
 import 'widgets/chat_product_card.dart';
+import 'widgets/chat_subscription_card.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({
@@ -412,6 +413,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                             results: message.discoveries,
                                           ),
                                         ],
+                                        for (final subscription
+                                            in message.subscriptions)
+                                          ChatSubscriptionCard(
+                                            key: ValueKey(
+                                              '${message.id}:${subscription.id}',
+                                            ),
+                                            subscription: subscription,
+                                            messageId: message.id,
+                                            repository: _cubit.repository,
+                                          ),
                                         for (final quote
                                             in message.serviceQuotes)
                                           Card(

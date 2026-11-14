@@ -7,6 +7,7 @@ import '../../../core/widgets/bonde_scaffold.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
 import 'service_purchase_screen.dart';
+import 'subscription_reminders_screen.dart';
 
 /// Purchase management stays available after AI credits are exhausted.
 class ServiceOrdersScreen extends StatefulWidget {
@@ -58,6 +59,18 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Subscriptions and purchases',
+    actions: [
+      IconButton(
+        tooltip: 'Subscription reminders',
+        icon: const Icon(Icons.event_outlined),
+        onPressed: () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) =>
+                SubscriptionRemindersScreen(repository: _repository),
+          ),
+        ),
+      ),
+    ],
     body: FutureBuilder<List<Map<String, dynamic>>>(
       future: _orders,
       builder: (context, snapshot) {

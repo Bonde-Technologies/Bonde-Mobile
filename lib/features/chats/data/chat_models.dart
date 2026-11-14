@@ -99,6 +99,7 @@ class ChatMessage {
     this.items = const [],
     this.discoveries = const [],
     this.serviceQuotes = const [],
+    this.subscriptions = const [],
   });
   factory ChatMessage.fromJson(Map<String, dynamic> json) {
     final role = json['role'] as String;
@@ -107,6 +108,7 @@ class ChatMessage {
     var items = <ChatProduct>[];
     var discoveries = <Map<String, dynamic>>[];
     var serviceQuotes = <Map<String, dynamic>>[];
+    var subscriptions = <ChatSubscription>[];
     if (role == 'ASSISTANT') {
       Object? decoded;
       try {
@@ -123,6 +125,13 @@ class ChatMessage {
           serviceQuotes = (decoded['serviceQuotes'] as List? ?? [])
               .map((row) => Map<String, dynamic>.from(row as Map))
               .toList();
+          subscriptions = (decoded['subscriptions'] as List? ?? [])
+              .map(
+                (row) => ChatSubscription.fromJson(
+                  Map<String, dynamic>.from(row as Map),
+                ),
+              )
+              .toList();
           items = (decoded['items'] as List<dynamic>)
               .map((item) => ChatProduct.fromJson(item as Map<String, dynamic>))
               .toList();
@@ -132,6 +141,7 @@ class ChatMessage {
           items = [];
           discoveries = [];
           serviceQuotes = [];
+          subscriptions = [];
         }
       }
     }
@@ -142,6 +152,7 @@ class ChatMessage {
       items: items,
       discoveries: discoveries,
       serviceQuotes: serviceQuotes,
+      subscriptions: subscriptions,
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
   }
@@ -152,6 +163,7 @@ class ChatMessage {
     createdAt: createdAt,
     discoveries: discoveries,
     serviceQuotes: serviceQuotes,
+    subscriptions: subscriptions,
     items: items
         .map((item) => item.id == itemId ? item.withDecision(decision) : item)
         .toList(),
@@ -160,4 +172,41 @@ class ChatMessage {
   final DateTime createdAt;
   final List<ChatProduct> items;
   final List<Map<String, dynamic>> discoveries, serviceQuotes;
+  final List<ChatSubscription> subscriptions;
+}
+
+class ChatSubscription {
+  const ChatSubscription({
+    required this.id,
+    required this.serviceId,
+    required this.countryCode,
+    required this.intent,
+  });
+  factory ChatSubscription.fromJson(Map<String, dynamic> json) {
+    final card = ChatSubscription(
+      id: json['id'] as String,
+      serviceId: json['serviceId'] as String,
+      countryCode: json['countryCode'] as String,
+      intent: json['intent'] as String,
+    );
+    if (!['netflix', 'spotify'].contains(card.serviceId) ||
+        !['NEW', 'RENEW'].contains(card.intent) ||
+        !RegExp(r'^[A-Z]{2}$').hasMatch(card.countryCode) ||
+        card.id.isEmpty ||
+        json['checkoutUrl'] != card.checkoutUrl ||
+        json['priceStatus'] != 'CHECK_AT_CHECKOUT' ||
+        json['activationStatus'] != 'UNVERIFIED') {
+      throw const FormatException('Invalid subscription assistance');
+    }
+    return card;
+  }
+  final String id, serviceId, countryCode, intent;
+  String get name => serviceId == 'netflix' ? 'Netflix' : 'Spotify Premium';
+  String get checkoutUrl => serviceId == 'netflix'
+      ? (intent == 'NEW'
+            ? 'https://www.netflix.com/signup'
+            : 'https://www.netflix.com/YourAccount')
+      : (intent == 'NEW'
+            ? 'https://www.spotify.com/premium/'
+            : 'https://www.spotify.com/account/');
 }
