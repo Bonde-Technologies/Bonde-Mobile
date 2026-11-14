@@ -46,33 +46,66 @@ abstract interface class SocketService {
 /// [SocketService] backed by `web_socket_channel`.
 @LazySingleton(as: SocketService)
 class WebSocketService implements SocketService {
+  WebSocketService()
+    : _connect = ((uri) => WebSocketChannel.connect(uri, protocols: ['chat']));
+
+  WebSocketService.forTesting(WebSocketChannel Function(Uri) connect)
+    : _connect = connect;
+
+  final WebSocketChannel Function(Uri) _connect;
   WebSocketChannel? _channel;
   StreamController<SocketMessage>? _controller;
+  StreamSubscription<dynamic>? _subscription;
+  bool _ready = false;
+  int _generation = 0;
 
   @override
-  bool get isConnected => _channel != null;
+  bool get isConnected => _ready && _channel != null;
 
   @override
   Future<void> connect(String url, {Map<String, String>? headers}) async {
-    await disconnect();
+    final generation = ++_generation;
+    await _closeCurrent();
+    if (generation != _generation) return;
 
-    final channel = WebSocketChannel.connect(
-      Uri.parse(url),
-      protocols: <String>['chat'],
-    );
-
-    _controller = StreamController<SocketMessage>.broadcast();
+    final channel = _connect(Uri.parse(url));
+    final controller = StreamController<SocketMessage>.broadcast();
+    _controller = controller;
     _channel = channel;
 
-    channel.stream.listen(
+    _subscription = channel.stream.listen(
       (event) {
-        if (event is String) {
-          _controller?.add(SocketMessage.fromJson(event));
+        if (identical(_channel, channel) && event is String) {
+          controller.add(SocketMessage.fromJson(event));
         }
       },
-      onError: (_) => _controller?.close(),
-      onDone: () => _controller?.close(),
+      onError: (_) => _finish(channel, controller),
+      onDone: () => _finish(channel, controller),
+      cancelOnError: true,
     );
+    try {
+      await channel.ready;
+      if (generation == _generation && identical(_channel, channel)) {
+        _ready = true;
+      }
+    } catch (_) {
+      _finish(channel, controller);
+      rethrow;
+    }
+  }
+
+  void _finish(
+    WebSocketChannel channel,
+    StreamController<SocketMessage> controller,
+  ) {
+    if (!identical(_channel, channel)) return;
+    _channel = null;
+    _controller = null;
+    unawaited(_subscription?.cancel());
+    _subscription = null;
+    _ready = false;
+    unawaited(controller.close());
+    unawaited(channel.sink.close().then<void>((_) {}, onError: (_) {}));
   }
 
   @override
@@ -82,7 +115,7 @@ class WebSocketService implements SocketService {
   @override
   Future<void> send(Map<String, dynamic> payload) async {
     final channel = _channel;
-    if (channel == null) {
+    if (channel == null || !_ready) {
       throw StateError('Socket not connected');
     }
     channel.sink.add(jsonEncode(payload));
@@ -90,9 +123,23 @@ class WebSocketService implements SocketService {
 
   @override
   Future<void> disconnect() async {
-    await _channel?.sink.close();
-    await _controller?.close();
+    ++_generation;
+    await _closeCurrent();
+  }
+
+  Future<void> _closeCurrent() async {
+    final channel = _channel;
+    final controller = _controller;
+    final subscription = _subscription;
     _channel = null;
     _controller = null;
+    _subscription = null;
+    _ready = false;
+    try {
+      await subscription?.cancel();
+      await channel?.sink.close();
+    } finally {
+      await controller?.close();
+    }
   }
 }

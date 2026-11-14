@@ -22,19 +22,28 @@ abstract interface class OfflineCache {
 /// stay out of the box.
 @LazySingleton(as: OfflineCache)
 class HiveOfflineCache implements OfflineCache {
+  HiveOfflineCache()
+    : _initialize = Hive.initFlutter,
+      _openBox = (() => Hive.openBox<dynamic>(_boxName));
+
+  HiveOfflineCache.forTesting(this._initialize, this._openBox);
+
   static const String _boxName = 'bonde_cache';
 
+  final Future<void> Function() _initialize;
+  final Future<Box<dynamic>> Function() _openBox;
   Box<dynamic>? _box;
-  bool _initStarted = false;
+  Future<void>? _initializing;
 
   @override
   Future<void> init() async {
     if (_box != null) return;
-    if (!_initStarted) {
-      _initStarted = true;
-      await Hive.initFlutter();
-    }
-    _box ??= await Hive.openBox<dynamic>(_boxName);
+    await (_initializing ??= _init().whenComplete(() => _initializing = null));
+  }
+
+  Future<void> _init() async {
+    await _initialize();
+    _box = await _openBox();
   }
 
   Future<Box<dynamic>> _getBox() async {
