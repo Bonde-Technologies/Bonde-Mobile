@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../data/chats_repository.dart';
+import '../data/subscription_catalog.dart';
 
 class SubscriptionRemindersScreen extends StatefulWidget {
   const SubscriptionRemindersScreen({super.key, required this.repository});
@@ -78,9 +79,8 @@ class _SubscriptionRemindersScreenState
                 Card(
                   child: ListTile(
                     title: Text(
-                      reminder['serviceId'] == 'netflix'
-                          ? 'Netflix'
-                          : 'Spotify Premium',
+                      subscriptionServices[reminder['serviceId']]?.name ??
+                          'Subscription',
                     ),
                     subtitle: Text(
                       '${MaterialLocalizations.of(context).formatMediumDate(DateTime.parse(reminder['dueAt'] as String).toLocal())} · ${TimeOfDay.fromDateTime(DateTime.parse(reminder['dueAt'] as String).toLocal()).format(context)} · ${reminder['countryCode']}',

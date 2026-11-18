@@ -1,6 +1,7 @@
 import 'dart:convert';
 import '../../../core/utils/money_formatter.dart';
 import 'payment_preview.dart';
+import 'subscription_catalog.dart';
 
 class ChatSummary {
   const ChatSummary({
@@ -189,7 +190,7 @@ class ChatSubscription {
       countryCode: json['countryCode'] as String,
       intent: json['intent'] as String,
     );
-    if (!['netflix', 'spotify'].contains(card.serviceId) ||
+    if (!subscriptionServices.containsKey(card.serviceId) ||
         !['NEW', 'RENEW'].contains(card.intent) ||
         !RegExp(r'^[A-Z]{2}$').hasMatch(card.countryCode) ||
         card.id.isEmpty ||
@@ -201,12 +202,11 @@ class ChatSubscription {
     return card;
   }
   final String id, serviceId, countryCode, intent;
-  String get name => serviceId == 'netflix' ? 'Netflix' : 'Spotify Premium';
-  String get checkoutUrl => serviceId == 'netflix'
-      ? (intent == 'NEW'
-            ? 'https://www.netflix.com/signup'
-            : 'https://www.netflix.com/YourAccount')
-      : (intent == 'NEW'
-            ? 'https://www.spotify.com/premium/'
-            : 'https://www.spotify.com/account/');
+  SubscriptionService get service =>
+      subscriptionServices[serviceId] ??
+      (throw const FormatException('Unsupported subscription service'));
+  String get name => service.name;
+  String get checkoutUrl =>
+      intent == 'NEW' ? service.signupUrl : service.accountUrl;
+  String get handoffNote => service.handoffNote;
 }

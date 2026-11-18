@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
+import 'package:bonde/features/chats/presentation/merchant_browser_screen.dart';
 import 'package:bonde/features/chats/presentation/subscription_reminders_screen.dart';
 import 'package:bonde/features/chats/presentation/widgets/chat_subscription_card.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,62 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _Repository extends Mock implements ChatsRepository {}
+
+const expectedServices = <String, List<String>>{
+  'microsoft-365': [
+    'Microsoft 365',
+    'https://www.microsoft.com/microsoft-365',
+    'https://account.microsoft.com/services',
+  ],
+  'canva-pro': [
+    'Canva Pro',
+    'https://www.canva.com/pricing/',
+    'https://www.canva.com/',
+  ],
+  'adobe-creative-cloud': [
+    'Adobe Creative Cloud',
+    'https://www.adobe.com/creativecloud/plans.html',
+    'https://account.adobe.com/plans',
+  ],
+  'netflix': [
+    'Netflix',
+    'https://www.netflix.com/signup',
+    'https://www.netflix.com/YourAccount',
+  ],
+  'spotify': [
+    'Spotify Premium',
+    'https://www.spotify.com/premium/',
+    'https://www.spotify.com/account/',
+  ],
+  'youtube-premium': [
+    'YouTube Premium',
+    'https://www.youtube.com/premium',
+    'https://www.youtube.com/paid_memberships',
+  ],
+  'apple-music': [
+    'Apple Music',
+    'https://music.apple.com/',
+    'https://music.apple.com/',
+  ],
+  'prime-video': [
+    'Prime Video',
+    'https://www.primevideo.com/',
+    'https://www.primevideo.com/settings',
+  ],
+  'google-one': [
+    'Google One',
+    'https://one.google.com/about/plans',
+    'https://one.google.com/settings',
+  ],
+};
+
+class _Routes extends NavigatorObserver {
+  final pushed = <Route<dynamic>>[];
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    pushed.add(route);
+  }
+}
 
 Map<String, dynamic> subscription({
   String service = 'netflix',
@@ -18,13 +75,7 @@ Map<String, dynamic> subscription({
   'serviceId': service,
   'countryCode': 'NG',
   'intent': intent,
-  'checkoutUrl': service == 'netflix'
-      ? (intent == 'NEW'
-            ? 'https://www.netflix.com/signup'
-            : 'https://www.netflix.com/YourAccount')
-      : (intent == 'NEW'
-            ? 'https://www.spotify.com/premium/'
-            : 'https://www.spotify.com/account/'),
+  'checkoutUrl': expectedServices[service]![intent == 'NEW' ? 1 : 2],
   'activationStatus': 'UNVERIFIED',
   'priceStatus': 'CHECK_AT_CHECKOUT',
 };
@@ -96,7 +147,7 @@ void main() {
       expect(find.textContaining('Reminder scheduled for'), findsOneWidget);
     },
   );
-  for (final service in ['netflix', 'spotify']) {
+  for (final service in expectedServices.keys) {
     for (final intent in ['NEW', 'RENEW']) {
       test(
         'historical $service $intent messages preserve assistance without product prices',
@@ -106,6 +157,14 @@ void main() {
           );
           expect(parsed.subscriptions.single.serviceId, service);
           expect(parsed.subscriptions.single.intent, intent);
+          expect(
+            parsed.subscriptions.single.name,
+            expectedServices[service]![0],
+          );
+          expect(
+            parsed.subscriptions.single.checkoutUrl,
+            expectedServices[service]![intent == 'NEW' ? 1 : 2],
+          );
           expect(parsed.items, isEmpty);
           expect(
             parsed.withDecision('unrelated', 'DECLINED').subscriptions,
@@ -130,7 +189,46 @@ void main() {
       expect(parsed.text, contains('could not be displayed'));
     }
   });
-  for (final service in ['netflix', 'spotify']) {
+  for (final service in expectedServices.keys) {
+    for (final intent in ['NEW', 'RENEW']) {
+      testWidgets('$service $intent opens its own official page inside Bonde', (
+        tester,
+      ) async {
+        final routes = _Routes();
+        await tester.pumpWidget(
+          MaterialApp(
+            navigatorObservers: [routes],
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ChatSubscriptionCard(
+                  subscription: ChatSubscription.fromJson(
+                    subscription(service: service, intent: intent),
+                  ),
+                  messageId: 'message-1',
+                  repository: _Repository(),
+                ),
+              ),
+            ),
+          ),
+        );
+        final action = find.text(
+          'Continue to ${expectedServices[service]![0]}',
+        );
+        await tester.ensureVisible(action);
+        await tester.tap(action);
+        final route = routes.pushed.last as MaterialPageRoute;
+        expect(route.settings.name, '/merchant/subscription');
+        expect(
+          route.settings.arguments,
+          expectedServices[service]![intent == 'NEW' ? 1 : 2],
+        );
+        final destination =
+            route.builder(tester.element(find.byType(ChatSubscriptionCard)))
+                as MerchantBrowserScreen;
+        expect(destination.merchant, expectedServices[service]![0]);
+        expect(destination.url, route.settings.arguments);
+      });
+    }
     testWidgets(
       '$service card shows official checkout and user-controlled reminder actions',
       (tester) async {
@@ -155,9 +253,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.text(
-            'Continue to ${service == 'netflix' ? 'Netflix' : 'Spotify Premium'}',
-          ),
+          find.text('Continue to ${expectedServices[service]![0]}'),
           findsOneWidget,
         );
         expect(find.text('Set renewal reminder'), findsOneWidget);
@@ -165,6 +261,19 @@ void main() {
           find.textContaining('Confirm the current price'),
           findsOneWidget,
         );
+        if (service == 'google-one' || service == 'youtube-premium') {
+          expect(
+            find.textContaining('Google sign-in may be unavailable'),
+            findsOneWidget,
+          );
+        }
+        if (service == 'apple-music') {
+          expect(
+            find.textContaining('Account → Settings → Subscriptions'),
+            findsOneWidget,
+          );
+        }
+        await tester.ensureVisible(find.text('Set renewal reminder'));
         await tester.tap(find.text('Set renewal reminder'));
         await tester.pumpAndSettle();
         expect(find.byType(DatePickerDialog), findsOneWidget);
@@ -175,37 +284,43 @@ void main() {
       },
     );
   }
-  testWidgets('scheduled reminders can be managed without AI credits', (
-    tester,
-  ) async {
-    final repo = _Repository();
-    var cancelled = false;
-    when(repo.subscriptionReminders).thenAnswer(
-      (_) async => cancelled
-          ? []
-          : [
-              {
-                'id': 'reminder-1',
-                'serviceId': 'spotify',
-                'countryCode': 'NG',
-                'dueAt': '2026-12-14T09:00:00Z',
-              },
-            ],
+  for (final service in expectedServices.keys) {
+    testWidgets(
+      'scheduled $service reminders can be managed without AI credits',
+      (tester) async {
+        final repo = _Repository();
+        var cancelled = false;
+        when(repo.subscriptionReminders).thenAnswer(
+          (_) async => cancelled
+              ? []
+              : [
+                  {
+                    'id': 'reminder-1',
+                    'serviceId': service,
+                    'countryCode': 'NG',
+                    'dueAt': '2026-12-14T09:00:00Z',
+                  },
+                ],
+        );
+        when(() => repo.cancelSubscriptionReminder('reminder-1')).thenAnswer((
+          _,
+        ) async {
+          cancelled = true;
+        });
+        await tester.pumpWidget(
+          MaterialApp(home: SubscriptionRemindersScreen(repository: repo)),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(expectedServices[service]![0]), findsOneWidget);
+        await tester.tap(find.byTooltip('Cancel reminder'));
+        await tester.pumpAndSettle();
+        verify(() => repo.cancelSubscriptionReminder('reminder-1')).called(1);
+        verifyNever(repo.credits);
+        expect(
+          find.text('No scheduled subscription reminders.'),
+          findsOneWidget,
+        );
+      },
     );
-    when(() => repo.cancelSubscriptionReminder('reminder-1')).thenAnswer((
-      _,
-    ) async {
-      cancelled = true;
-    });
-    await tester.pumpWidget(
-      MaterialApp(home: SubscriptionRemindersScreen(repository: repo)),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Spotify Premium'), findsOneWidget);
-    await tester.tap(find.byTooltip('Cancel reminder'));
-    await tester.pumpAndSettle();
-    verify(() => repo.cancelSubscriptionReminder('reminder-1')).called(1);
-    verifyNever(repo.credits);
-    expect(find.text('No scheduled subscription reminders.'), findsOneWidget);
-  });
+  }
 }

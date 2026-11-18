@@ -106,12 +106,24 @@ class _ChatSubscriptionCardState extends State<ChatSubscriptionCard> {
             Row(
               children: [
                 Icon(
-                  card.serviceId == 'netflix'
-                      ? Icons.live_tv
-                      : Icons.music_note,
-                  color: card.serviceId == 'netflix'
-                      ? Colors.red
-                      : Colors.green,
+                  switch (card.serviceId) {
+                    'netflix' => Icons.live_tv,
+                    'youtube-premium' => Icons.smart_display_outlined,
+                    'prime-video' => Icons.ondemand_video,
+                    'google-one' => Icons.cloud_outlined,
+                    'microsoft-365' => Icons.description_outlined,
+                    'canva-pro' => Icons.palette_outlined,
+                    'adobe-creative-cloud' => Icons.design_services_outlined,
+                    _ => Icons.music_note,
+                  },
+                  color: switch (card.serviceId) {
+                    'netflix' || 'youtube-premium' => Colors.red,
+                    'spotify' => Colors.green,
+                    'apple-music' => Colors.pink,
+                    'canva-pro' => Colors.teal,
+                    'adobe-creative-cloud' => Colors.redAccent,
+                    _ => Colors.lightBlue,
+                  },
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -135,6 +147,10 @@ class _ChatSubscriptionCardState extends State<ChatSubscriptionCard> {
             ),
             const SizedBox(height: 8),
             const Text('Checkout assistance · Activation not verified'),
+            if (card.handoffNote.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(card.handoffNote),
+            ],
             const SizedBox(height: 12),
             FilledButton(
               onPressed: () => Navigator.of(context).push<void>(

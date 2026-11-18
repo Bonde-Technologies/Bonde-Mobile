@@ -628,6 +628,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           'Choose a supported mobile data bundle',
           'Show me mobile data plans',
         ),
+        _suggestion(
+          'schedule',
+          'Explore subscriptions',
+          'Streaming, music, storage and productivity',
+          'Help me choose a streaming, music, storage or productivity subscription',
+        ),
       ],
     ),
   );
