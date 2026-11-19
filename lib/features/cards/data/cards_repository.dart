@@ -212,6 +212,13 @@ class CardsRepository {
       brand: request.brand,
       rules: await _rules(request.toJson()),
     );
+    if (result['status'] != 'SUCCEEDED') {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message:
+            'Your card is still being created. Open Banking & activity to check its status.',
+      );
+    }
     return get(result['cardId'] as String);
   }
 

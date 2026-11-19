@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/features/finance/finance_repository.dart';
 import 'package:bonde/features/finance/finance_setup_screen.dart';
@@ -48,6 +49,17 @@ void main() {
           data: any(named: 'data'),
         ),
       ).thenAnswer((_) async => response({'proof': 'bound-proof'}));
+      when(
+        () => api.get<Map<String, dynamic>>(
+          any(that: startsWith('/finance/operation-key/')),
+        ),
+      ).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.business,
+          message: 'Not found',
+          statusCode: 404,
+        ),
+      );
       var calls = 0;
       when(
         () => api.postIdempotent<Map<String, dynamic>>(
@@ -80,6 +92,59 @@ void main() {
       expect(pending, isNull);
     },
   );
+
+  for (final status in ['SUCCEEDED', 'PENDING', 'REVERSED']) {
+    test(
+      'recovers an existing $status operation without another proof or POST',
+      () async {
+        final api = MockApi(), storage = MockStorage();
+        final command = {
+          'kind': 'WITHDRAW',
+          'currency': 'NGN',
+          'amount': '100.00',
+          'fee': '5.00',
+        };
+        var cleared = false;
+        when(
+          () => api.get<Map<String, dynamic>>('/finance/overview'),
+        ).thenAnswer((_) async => response({'userId': 'user'}));
+        when(() => storage.read(key: any(named: 'key'))).thenAnswer(
+          (_) async => jsonEncode({
+            'command': jsonEncode(command),
+            'key': 'original-key',
+          }),
+        );
+        when(() => storage.delete(key: any(named: 'key'))).thenAnswer((
+          _,
+        ) async {
+          cleared = true;
+        });
+        when(
+          () => api.get<Map<String, dynamic>>(
+            '/finance/operation-key/original-key',
+          ),
+        ).thenAnswer(
+          (_) async => response({'id': 'operation', 'status': status}),
+        );
+        final repository = FinanceRepository(api, storage: storage);
+        expect((await repository.execute(command, '1234'))['status'], status);
+        expect(cleared, status != 'PENDING');
+        verifyNever(
+          () => api.post<Map<String, dynamic>>(
+            '/finance/proof',
+            data: any(named: 'data'),
+          ),
+        );
+        verifyNever(
+          () => api.postIdempotent<Map<String, dynamic>>(
+            '/finance/operations',
+            data: any(named: 'data'),
+            key: any(named: 'key'),
+          ),
+        );
+      },
+    );
+  }
 
   test(
     'secure display contains only the scoped provider token and escapes script injection',

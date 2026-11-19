@@ -118,6 +118,7 @@ class FundingDetailsScreen extends StatelessWidget {
   final Map<String, dynamic> account;
   final String amount;
   Future<void> _done(BuildContext context) async {
+    walletRevision.value++;
     await showWalletSheet<void>(
       context,
       Column(

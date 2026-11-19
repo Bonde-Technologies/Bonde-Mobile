@@ -87,6 +87,26 @@ class FinanceRepository {
     final pending = previous == null
         ? null
         : jsonDecode(previous) as Map<String, dynamic>;
+    if (pending != null && pending['command'] == encoded) {
+      try {
+        final existing = (await api.get<Map<String, dynamic>>(
+          '/finance/operation-key/${pending['key']}',
+        )).data!;
+        if ([
+          'SUCCEEDED',
+          'FAILED',
+          'REVERSED',
+          'SUPERSEDED',
+        ].contains(existing['status'])) {
+          await _storage.delete(key: storageKey);
+        }
+        financeRevision.value++;
+        return existing;
+      } on ApiFailure catch (failure) {
+        if (failure.statusCode != 404) rethrow;
+        // No recorded operation: retry the original key, never a new payment.
+      }
+    }
     if (pending != null && pending['command'] != encoded) {
       final operation = await api.get<Map<String, dynamic>>(
         '/finance/operation-key/${pending['key']}',
