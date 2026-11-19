@@ -31,6 +31,28 @@ class CreateCardDetailsStep extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        if (state.access?.programmes.isNotEmpty == true) ...[
+          Text('Card network', style: Theme.of(context).textTheme.titleMedium),
+          SizedBox(height: context.dsH(8)),
+          Wrap(
+            spacing: context.dsW(8),
+            children: [
+              for (final programme in state.access!.programmes)
+                ChoiceChip(
+                  label: Text(
+                    programme.brand == 'MasterCard'
+                        ? 'Mastercard'
+                        : programme.brand,
+                  ),
+                  selected: state.brand == programme.brand,
+                  onSelected: (_) => cubit.selectBrand(programme.brand),
+                ),
+            ],
+          ),
+          SizedBox(height: context.dsH(8)),
+          Text('Issuance fee: ${state.issueFee} NGN'),
+          SizedBox(height: context.dsH(20)),
+        ],
         for (final CardVariant variant in CardVariant.values) ...<Widget>[
           _VariantTile(
             variant: variant,

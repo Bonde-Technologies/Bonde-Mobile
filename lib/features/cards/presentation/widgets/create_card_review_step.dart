@@ -49,6 +49,23 @@ class CreateCardReviewStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
+              if (state.brand != null) ...[
+                _ReviewRow(
+                  icon: CardAssets.cardName,
+                  label: 'Card network',
+                  value: state.brand!,
+                  onEdit: onEdit == null
+                      ? null
+                      : () => onEdit!(CreateCardStep.details),
+                ),
+                _divider(context),
+              ],
+              _ReviewRow(
+                icon: CardAssets.cardName,
+                label: 'Issuance fee',
+                value: '${state.issueFee} NGN',
+              ),
+              _divider(context),
               _ReviewRow(
                 icon: CardAssets.variantIcon(state.variant),
                 label: 'Card Type',

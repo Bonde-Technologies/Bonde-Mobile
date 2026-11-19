@@ -6,6 +6,7 @@ import 'package:bonde/features/cards/data/card_models.dart';
 CardDto sampleCard({
   String id = 'card_1',
   String last4 = '4242',
+  String? brand = 'Visa',
   String nickname = 'Weekend spending',
   CardStatus status = CardStatus.active,
   String totalSpent = '2500.00',
@@ -17,6 +18,7 @@ CardDto sampleCard({
   id: id,
   cardNumberLast4: last4,
   cardType: 'virtual',
+  brand: brand,
   status: status,
   nickname: nickname,
   maxSpendLimit: maxSpendLimit,
@@ -103,6 +105,7 @@ CardTransaction sampleTransaction({
 Map<String, dynamic> cardJson({
   String id = 'card_1',
   String last4 = '4242',
+  String? brand = 'Visa',
   String status = 'ACTIVE',
   String? nickname = 'Weekend spending',
   String? maxSpendLimit,

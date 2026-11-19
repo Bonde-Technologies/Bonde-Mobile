@@ -91,6 +91,34 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets('network choices update the reviewed issuance fee', (
+    tester,
+  ) async {
+    when(repo.creationAccess).thenAnswer(
+      (_) async => const CardCreationAccess(
+        plan: 'FREE',
+        standardActive: 0,
+        ruleBasedActive: 0,
+        canCreateStandard: true,
+        canCreateRuleBased: true,
+        configured: true,
+        customerReady: true,
+        defaultBrand: 'Verve',
+        programmes: [
+          CardProgramme(brand: 'Verve', issueFee: '2.50'),
+          CardProgramme(brand: 'MasterCard', issueFee: '5.00'),
+        ],
+      ),
+    );
+    await pumpScreen(tester);
+    expect(find.text('Issuance fee: 2.50 NGN'), findsOneWidget);
+    expect(find.text('Visa'), findsNothing);
+    await tester.tap(find.text('Mastercard'));
+    await tester.pumpAndSettle();
+    expect(find.text('Issuance fee: 5.00 NGN'), findsOneWidget);
+    expect(cubit.cardRequest.brand, 'MasterCard');
+  });
+
   /// Scrolls [finder] into view (the details step is long) and taps it.
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);

@@ -62,6 +62,53 @@ void main() {
       }),
     );
   });
+  test('uses the selected network fee in the quote and proof', () async {
+    when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenAnswer(
+      (_) async => response({
+        'userId': 'owner',
+        'capabilities': {
+          'currencies': {
+            'NGN': {
+              'issueFee': '2.50',
+              'programmes': [
+                {'brand': 'Verve', 'issueFee': '2.50'},
+                {'brand': 'MasterCard', 'issueFee': '5.00'},
+              ],
+            },
+          },
+        },
+      }),
+    );
+    await repo.createCard(
+      const CreateCardRequest(brand: 'MasterCard'),
+      passcode: '1234',
+      quotedFee: '5.00',
+    );
+    final payload =
+        verify(
+              () => api.post<Map<String, dynamic>>(
+                '/finance/proof',
+                data: captureAny(named: 'data'),
+              ),
+            ).captured.single
+            as Map;
+    expect((payload['command'] as Map)['brand'], 'MasterCard');
+    expect((payload['command'] as Map)['fee'], '5.00');
+  });
+
+  test('rejects a removed network before requesting a proof', () async {
+    await expectLater(
+      repo.createCard(const CreateCardRequest(brand: 'Visa'), passcode: '1234'),
+      throwsA(isA<Exception>()),
+    );
+    verifyNever(
+      () => api.post<Map<String, dynamic>>(
+        '/finance/proof',
+        data: any(named: 'data'),
+      ),
+    );
+  });
+
   test(
     'issues through one complete rule command and the provider fee',
     () async {

@@ -29,6 +29,7 @@ class AgentCardWidget extends StatelessWidget {
         cardColor: CardAssets.variantColor(variant),
         cardNumber: card.maskedNumber,
         cardName: card.cardName,
+        brandLabel: card.brand?.toUpperCase() ?? 'CARD',
         expiryDate: card.expiryLabel,
         cvv: '—',
         lockType: variant.label,

@@ -79,6 +79,7 @@ class CardsRepository {
     String amount = '0.00',
     String? cardId,
     String? nickname,
+    String? brand,
     String? quotedFee,
     String? cancellationReason,
     Map<String, dynamic>? rules,
@@ -90,8 +91,25 @@ class CardsRepository {
     final overview = await finance.overview();
     final capabilities = overview['capabilities'] as Map<String, dynamic>;
     final currencies = capabilities['currencies'] as Map<String, dynamic>;
+    final programmes =
+        (currencies[currency] as Map<String, dynamic>)['programmes']
+            as List<dynamic>?;
+    final programme = brand == null
+        ? null
+        : programmes
+              ?.cast<Map<String, dynamic>>()
+              .where((p) => p['brand'] == brand)
+              .firstOrNull;
+    if (kind == 'ISSUE' && brand != null && programme == null) {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message: 'This card network is no longer available.',
+      );
+    }
     final fee = kind == 'ISSUE'
-        ? (currencies[currency] as Map<String, dynamic>)['issueFee'] as String
+        ? (programme?['issueFee'] ??
+                  (currencies[currency] as Map<String, dynamic>)['issueFee'])
+              as String
         : '0.00';
     if (quotedFee != null && quotedFee != fee) {
       throw const ApiFailure(
@@ -107,6 +125,7 @@ class CardsRepository {
       'fee': fee,
       'cardId': ?cardId,
       'nickname': ?nickname,
+      'brand': ?brand,
       'cancellationReason': ?cancellationReason,
       'rules': ?rules,
       'rulesVersion': ?rulesVersion,
@@ -190,6 +209,7 @@ class CardsRepository {
       passcode,
       quotedFee: quotedFee,
       nickname: request.nickname,
+      brand: request.brand,
       rules: await _rules(request.toJson()),
     );
     return get(result['cardId'] as String);

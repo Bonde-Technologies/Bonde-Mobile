@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
+import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/cards/data/create_card_models.dart';
@@ -67,6 +68,68 @@ void main() {
     if (!cubit.next()) return false;
     return cubit.state.step == CreateCardStep.review;
   }
+
+  CardCreationAccess networkAccess(List<CardProgramme> programmes) =>
+      CardCreationAccess(
+        plan: 'FREE',
+        standardActive: 0,
+        ruleBasedActive: 0,
+        canCreateStandard: true,
+        canCreateRuleBased: true,
+        configured: true,
+        customerReady: true,
+        defaultBrand: 'Verve',
+        issueFee: '2.50',
+        programmes: programmes,
+      );
+  const verve = CardProgramme(brand: 'Verve', issueFee: '2.50');
+  const mastercard = CardProgramme(brand: 'MasterCard', issueFee: '5.00');
+
+  test('selects an available network and quotes its own fee', () async {
+    when(
+      repo.creationAccess,
+    ).thenAnswer((_) async => networkAccess([verve, mastercard]));
+    await cubit.checkAccess();
+    expect(cubit.state.brand, 'Verve');
+    cubit.selectBrand('MasterCard');
+    expect(cubit.state.issueFee, '5.00');
+    expect(cubit.cardRequest.brand, 'MasterCard');
+    cubit.selectBrand('Visa');
+    expect(cubit.state.brand, 'MasterCard');
+  });
+
+  test(
+    'does not silently switch a removed network during submission',
+    () async {
+      when(
+        repo.creationAccess,
+      ).thenAnswer((_) async => networkAccess([verve, mastercard]));
+      await cubit.checkAccess();
+      cubit.selectBrand('MasterCard');
+      toReview();
+      when(repo.creationAccess).thenAnswer((_) async => networkAccess([verve]));
+      expect(await cubit.submit(passcode: '1234', quotedFee: '5.00'), false);
+      expect(cubit.state.brand, 'MasterCard');
+      expect(cubit.state.error, 'Choose an available card network.');
+    },
+  );
+
+  test('requires another fee review if programme fees change', () async {
+    when(
+      repo.creationAccess,
+    ).thenAnswer((_) async => networkAccess([verve, mastercard]));
+    await cubit.checkAccess();
+    cubit.selectBrand('MasterCard');
+    toReview();
+    when(repo.creationAccess).thenAnswer(
+      (_) async => networkAccess([
+        verve,
+        const CardProgramme(brand: 'MasterCard', issueFee: '6.00'),
+      ]),
+    );
+    expect(await cubit.submit(passcode: '1234', quotedFee: '5.00'), false);
+    expect(cubit.state.error, contains('fee has changed'));
+  });
 
   test('a failed capacity check never submits a card', () async {
     when(repo.creationAccess).thenThrow(

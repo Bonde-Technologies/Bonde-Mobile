@@ -14,6 +14,8 @@ class CardCreationAccess {
     this.configured = false,
     this.customerReady = false,
     this.issueFee = '0.00',
+    this.defaultBrand,
+    this.programmes = const [],
   });
   factory CardCreationAccess.fromJson(Map<String, dynamic> json) {
     final standard = json['standard'] as Map<String, dynamic>;
@@ -31,8 +33,14 @@ class CardCreationAccess {
       configured: json['configured'] == true,
       customerReady: json['customerReady'] == true,
       issueFee: json['issueFee'] as String? ?? '0.00',
+      defaultBrand: json['defaultBrand'] as String?,
+      programmes: (json['programmes'] as List<dynamic>? ?? [])
+          .map((p) => CardProgramme.fromJson(p as Map<String, dynamic>))
+          .toList(),
     );
   }
+  final String? defaultBrand;
+  final List<CardProgramme> programmes;
   final String plan;
   final bool configured, customerReady;
   final String issueFee;
@@ -46,6 +54,16 @@ class CardCreationAccess {
   bool blocks(CardVariant variant) => variant == CardVariant.standard
       ? !canCreateStandard
       : !canCreateRuleBased;
+}
+
+class CardProgramme {
+  const CardProgramme({required this.brand, required this.issueFee});
+  factory CardProgramme.fromJson(Map<String, dynamic> json) => CardProgramme(
+    brand: json['brand'] as String,
+    issueFee: json['issueFee'] as String,
+  );
+  final String brand;
+  final String issueFee;
 }
 
 class CardAvailability {

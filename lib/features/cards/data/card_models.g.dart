@@ -10,6 +10,7 @@ _CardDto _$CardDtoFromJson(Map<String, dynamic> json) => _CardDto(
   id: json['id'] as String,
   cardNumberLast4: json['cardNumberLast4'] as String,
   cardType: json['cardType'] as String,
+  brand: json['brand'] as String?,
   status: $enumDecode(_$CardStatusEnumMap, json['status']),
   rulesVersion: (json['rulesVersion'] as num?)?.toInt() ?? 1,
   creationLockType: $enumDecodeNullable(
@@ -50,6 +51,7 @@ Map<String, dynamic> _$CardDtoToJson(_CardDto instance) => <String, dynamic>{
   'id': instance.id,
   'cardNumberLast4': instance.cardNumberLast4,
   'cardType': instance.cardType,
+  'brand': instance.brand,
   'status': _$CardStatusEnumMap[instance.status]!,
   'rulesVersion': instance.rulesVersion,
   'creationLockType': _$CardLockTypeEnumMap[instance.creationLockType],

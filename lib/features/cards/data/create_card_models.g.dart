@@ -9,6 +9,7 @@ part of 'create_card_models.dart';
 _CreateCardRequest _$CreateCardRequestFromJson(Map<String, dynamic> json) =>
     _CreateCardRequest(
       nickname: json['nickname'] as String?,
+      brand: json['brand'] as String?,
       configuration: json['configuration'] as Map<String, dynamic>?,
       ruleType: $enumDecodeNullable(_$CardLockTypeEnumMap, json['ruleType']),
       maxSpendLimit: json['maxSpendLimit'] as String?,
@@ -22,6 +23,7 @@ _CreateCardRequest _$CreateCardRequestFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$CreateCardRequestToJson(_CreateCardRequest instance) =>
     <String, dynamic>{
       'nickname': instance.nickname,
+      'brand': ?instance.brand,
       'configuration': ?instance.configuration,
       'ruleType': _$CardLockTypeEnumMap[instance.ruleType],
       'maxSpendLimit': instance.maxSpendLimit,

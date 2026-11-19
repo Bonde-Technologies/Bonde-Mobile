@@ -107,11 +107,11 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
       );
       return;
     }
-    final quotedFee = _cubit.state.access!.issueFee;
+    final quotedFee = _cubit.state.issueFee;
     final passcode = await confirmFinance(
       context,
       reason:
-          'Create an NGN virtual card. Issuance fee: $quotedFee NGN. You can allocate spending funds after issuance.',
+          'Create an NGN ${_cubit.state.brand ?? 'virtual'} card. Issuance fee: $quotedFee NGN. You can allocate spending funds after issuance.',
     );
     if (!mounted || passcode == null) return;
     final bool created = await _cubit.submit(

@@ -25,6 +25,7 @@ class CreateCardState {
     this.step = CreateCardStep.details,
     this.variant = CardVariant.selfDestruct,
     this.nickname = '',
+    this.brand,
     this.maxSpendLimit = '',
     this.monthlyLimit = '',
     this.usageLimitType = UsageLimitType.singleUse,
@@ -55,6 +56,13 @@ class CreateCardState {
   final CardVariant variant;
 
   final String nickname;
+  final String? brand;
+  String get issueFee {
+    for (final programme in access?.programmes ?? <CardProgramme>[]) {
+      if (programme.brand == brand) return programme.issueFee;
+    }
+    return access?.issueFee ?? '0.00';
+  }
 
   /// Name shared by the review and create request when the input is blank.
   String get resolvedNickname =>
@@ -104,6 +112,7 @@ class CreateCardState {
     CreateCardStep? step,
     CardVariant? variant,
     String? nickname,
+    String? brand,
     String? maxSpendLimit,
     String? monthlyLimit,
     UsageLimitType? usageLimitType,
@@ -127,6 +136,7 @@ class CreateCardState {
     step: step ?? this.step,
     variant: variant ?? this.variant,
     nickname: nickname ?? this.nickname,
+    brand: brand ?? this.brand,
     maxSpendLimit: maxSpendLimit ?? this.maxSpendLimit,
     monthlyLimit: monthlyLimit ?? this.monthlyLimit,
     usageLimitType: usageLimitType ?? this.usageLimitType,
@@ -167,7 +177,17 @@ class CreateCardCubit extends Cubit<CreateCardState> {
     try {
       final access = await _repository.creationAccess();
       if (isClosed) return false;
-      emit(state.copyWith(access: access, checkingAccess: false));
+      final available = access.programmes;
+      final defaultBrand = available.any((p) => p.brand == access.defaultBrand)
+          ? access.defaultBrand
+          : (available.isEmpty ? null : available.first.brand);
+      emit(
+        state.copyWith(
+          access: access,
+          checkingAccess: false,
+          brand: state.brand ?? defaultBrand,
+        ),
+      );
       return !state.creationBlocked;
     } catch (error, stack) {
       _log.error('[cards] creation access failed', error, stack);
@@ -191,6 +211,11 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   AddLockRequest get lockRequest => _buildLockRequest();
 
   // --- Form field mutations -----------------------------------------------
+
+  void selectBrand(String brand) {
+    if (state.access?.programmes.any((p) => p.brand == brand) != true) return;
+    emit(state.copyWith(brand: brand, clearError: true));
+  }
 
   void setNickname(String value) =>
       emit(_state.copyWith(nickname: value, clearError: true));
@@ -348,6 +373,18 @@ class CreateCardCubit extends Cubit<CreateCardState> {
     }
 
     if (!await checkAccess()) return false;
+    final refreshedError = _validateBasics();
+    if (refreshedError != null ||
+        (quotedFee != null && quotedFee != state.issueFee)) {
+      emit(
+        state.copyWith(
+          error:
+              refreshedError ??
+              'The issuance fee has changed. Review the new fee before creating your card.',
+        ),
+      );
+      return false;
+    }
 
     emit(_state.copyWith(isSubmitting: true, clearError: true));
     try {
@@ -369,7 +406,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       await _repository.createCard(
         request,
         passcode: passcode,
-        quotedFee: quotedFee ?? _state.access!.issueFee,
+        quotedFee: quotedFee ?? _state.issueFee,
       );
       if (isClosed) return false;
       emit(_state.copyWith(isSubmitting: false));
@@ -418,6 +455,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
         CardVariant.categoryLocked => CardLockType.category,
       },
       nickname: _state.resolvedNickname,
+      brand: _state.brand,
       maxSpendLimit: _state.requiresMaxSpendLimit ? money : null,
       monthlyLimit: isBudget ? money : null,
       allowTopUp: isBudget ? _state.allowTopUp : null,
@@ -453,6 +491,11 @@ class CreateCardCubit extends Cubit<CreateCardState> {
 
   /// Optional nickname and the required per-transaction cap where applicable.
   String? _validateBasics() {
+    if (_state.brand != null &&
+        !(_state.access?.programmes.any((p) => p.brand == _state.brand) ??
+            false)) {
+      return 'Choose an available card network.';
+    }
     final String nickname = _state.nickname.trim();
     if (nickname.length > 25) return 'Nickname must be 25 characters or fewer.';
     if (_state.requiresMaxSpendLimit) {

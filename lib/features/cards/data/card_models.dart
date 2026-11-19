@@ -119,6 +119,7 @@ sealed class CardDto with _$CardDto {
     required String id,
     required String cardNumberLast4,
     required String cardType,
+    String? brand,
     required CardStatus status,
     @Default(1) int rulesVersion,
     CardLockType? creationLockType,
