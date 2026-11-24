@@ -47,9 +47,11 @@ val devApiUrl: String =
 
 val prodApiUrl = configuredApiUrl ?: localProperties("bonde.prodApiUrl")?.takeIf { it.isNotBlank() } ?: ""
 // Never silently ship a production flavor against the staging backend.
+// Android plugins can add preProdDebugBuild to a dev graph; check app artifact tasks.
+val productionArtifactTask = Regex("^(assemble|bundle|package|install)Prod(?=[A-Z]|$)")
 gradle.taskGraph.whenReady(object : org.gradle.api.Action<org.gradle.api.execution.TaskExecutionGraph> {
     override fun execute(graph: org.gradle.api.execution.TaskExecutionGraph) {
-        if (graph.allTasks.any { it.name.contains("Prod", ignoreCase = true) } && prodApiUrl.isBlank()) {
+        if (graph.allTasks.any { it.project == project && productionArtifactTask.containsMatchIn(it.name) } && prodApiUrl.isBlank()) {
             throw GradleException("Set the production API_URL or bonde.prodApiUrl before building prod")
         }
     }
@@ -96,9 +98,7 @@ android {
         create("prod") {
             dimension = "environment"
             // No suffix — production uses the base applicationId.
-            // Verified live: /api/health returns 200 and /api/auth/me returns
-            // 401 (correctly rejecting an unauthenticated request), so the
-            // global `/api` prefix is required here.
+            // The selected production API must include the backend /api prefix.
             buildConfigField("String", "API_URL", "\"$prodApiUrl\"")
             buildConfigField("String", "APP_FLAVOR_NAME", "\"prod\"")
         }
