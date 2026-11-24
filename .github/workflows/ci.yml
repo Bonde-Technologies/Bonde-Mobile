@@ -10,13 +10,23 @@ on:
         type: boolean
   pull_request:
   push:
-    branches: [main, dev]
+    branches: [main, staging]
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  env-tools:
+    name: Environment sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/env-vercel.test.mjs
+
   analyze:
     name: Analyze & Test
     runs-on: ubuntu-latest
@@ -61,6 +71,7 @@ jobs:
         run: echo "::warning::Coverage tests completed, but the optional artifact upload failed. Check Actions artifact storage."
 
   build-apk:
+    needs: [analyze, env-tools]
     name: Build APK (dev flavor)
     runs-on: ubuntu-latest
     defaults:
@@ -102,3 +113,48 @@ jobs:
       - name: Report APK upload failure
         if: always() && steps.apk-upload.outcome == 'failure'
         run: echo "::warning::APK build completed, but the optional artifact upload failed. Check Actions artifact storage."
+
+  check:
+    name: All checks passed
+    if: always()
+    needs: [analyze, env-tools, build-apk]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every check
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: node -e 'if(Object.values(JSON.parse(process.env.RESULTS)).some(j=>j.result!=="success"))process.exit(1)'
+
+  release-build:
+    name: Environment build
+    if: github.event_name == 'push' && (github.ref_name == 'staging' || github.ref_name == 'main')
+    needs: [check]
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.1"
+          channel: stable
+          cache: true
+      - name: Prepare environment
+        env:
+          BONDE_ENV_JSON: ${{ secrets.BONDE_ENV_JSON }}
+        run: |
+          test -n "$BONDE_ENV_JSON"
+          target=preview
+          if [ "$GITHUB_REF_NAME" = main ]; then target=production; fi
+          node scripts/env-vercel.mjs prepare --environment "$target"
+          node scripts/env-vercel.mjs export --environment "$target" --output .env
+          node --input-type=module -e 'import {parseEnv} from "node:util"; import fs from "node:fs"; fs.writeFileSync(".env.vercel-build.json",JSON.stringify(parseEnv(fs.readFileSync(".env","utf8"))))'
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - name: Build selected flavor
+        run: |
+          flavor=dev
+          if [ "$GITHUB_REF_NAME" = main ]; then flavor=prod; fi
+          flutter build apk --debug --flavor "$flavor" --dart-define-from-file=.env.vercel-build.json
