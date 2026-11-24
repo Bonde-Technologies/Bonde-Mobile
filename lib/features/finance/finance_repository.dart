@@ -108,17 +108,30 @@ class FinanceRepository {
       }
     }
     if (pending != null && pending['command'] != encoded) {
-      final operation = await api.get<Map<String, dynamic>>(
-        '/finance/operation-key/${pending['key']}',
-      );
+      Map<String, dynamic> operation;
+      try {
+        operation = (await api.get<Map<String, dynamic>>(
+          '/finance/operation-key/${pending['key']}',
+        )).data!;
+      } on ApiFailure catch (failure) {
+        if (failure.statusCode != 404) rethrow;
+        // Fence the old key before replacing it: a delayed original submission
+        // must not execute after the new action has started.
+        operation = (await api.post<Map<String, dynamic>>(
+          '/finance/operation-key/${pending['key']}/abandon',
+          data: jsonDecode(pending['command'] as String),
+        )).data!;
+      }
       if (![
         'SUCCEEDED',
         'FAILED',
         'REVERSED',
         'SUPERSEDED',
-      ].contains(operation.data?['status'])) {
-        throw StateError(
-          'A previous action is still processing. Refresh its status before starting another.',
+      ].contains(operation['status'])) {
+        throw const ApiFailure(
+          kind: FailureKind.business,
+          message:
+              'A previous action is still processing. Refresh its status before starting another.',
         );
       }
     }

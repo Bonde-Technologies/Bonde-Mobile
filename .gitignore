@@ -63,3 +63,7 @@ ios/Runner/GoogleService-Info.plist
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Private Vercel environment values; commit only the empty template.
+.env.vercel.json
+!.env.vercel.example.json

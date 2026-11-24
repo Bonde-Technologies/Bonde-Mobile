@@ -1,0 +1,15 @@
+{
+  "name": "bonde-mobile-tooling",
+  "private": true,
+  "description": "Environment sync tooling only; the app is built with Flutter.",
+  "scripts": {
+    "env:init": "node scripts/env-vercel.mjs init",
+    "env:pull": "node scripts/env-vercel.mjs pull",
+    "env:push": "node scripts/env-vercel.mjs push",
+    "env:plan": "node scripts/env-vercel.mjs plan",
+    "env:validate": "node scripts/env-vercel.mjs validate",
+    "env:export": "node scripts/env-vercel.mjs export",
+    "test:env": "node --test scripts/env-vercel.test.mjs",
+    "env:github": "node scripts/env-vercel.mjs github"
+  }
+}

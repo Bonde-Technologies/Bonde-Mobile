@@ -38,11 +38,22 @@ fun localProperties(key: String): String? {
 //
 // For a USB-connected device `adb reverse tcp:3001 tcp:3001` is the zero-config
 // alternative — it tunnels the device's own localhost to the host, so no
-// override is needed. Neither path touches `prod`, which stays pinned to the
-// deployed host so a stray flag can never repoint a release build.
+// override is needed. CI supplies the selected public API_URL explicitly;
+// production has no staging fallback and requires its own configured URL.
+val configuredApiUrl = System.getenv("API_URL")?.takeIf { it.isNotBlank() }
 val devApiUrl: String =
-    localProperties("bonde.devApiUrl")?.takeIf { it.isNotBlank() }
+    configuredApiUrl ?: localProperties("bonde.devApiUrl")?.takeIf { it.isNotBlank() }
         ?: "http://10.0.2.2:3001/api"
+
+val prodApiUrl = configuredApiUrl ?: localProperties("bonde.prodApiUrl")?.takeIf { it.isNotBlank() } ?: ""
+// Never silently ship a production flavor against the staging backend.
+gradle.taskGraph.whenReady(object : org.gradle.api.Action<org.gradle.api.execution.TaskExecutionGraph> {
+    override fun execute(graph: org.gradle.api.execution.TaskExecutionGraph) {
+        if (graph.allTasks.any { it.name.contains("Prod", ignoreCase = true) } && prodApiUrl.isBlank()) {
+            throw GradleException("Set the production API_URL or bonde.prodApiUrl before building prod")
+        }
+    }
+})
 
 android {
     namespace = "com.bonde"
@@ -88,7 +99,7 @@ android {
             // Verified live: /api/health returns 200 and /api/auth/me returns
             // 401 (correctly rejecting an unauthenticated request), so the
             // global `/api` prefix is required here.
-            buildConfigField("String", "API_URL", "\"https://api.usebonde.com/api\"")
+            buildConfigField("String", "API_URL", "\"$prodApiUrl\"")
             buildConfigField("String", "APP_FLAVOR_NAME", "\"prod\"")
         }
     }

@@ -146,6 +146,100 @@ void main() {
     );
   }
 
+  for (final outcome in ['SUPERSEDED', 'PENDING', 'NETWORK_ERROR']) {
+    test('safely fences a missing old payment key: $outcome', () async {
+      final api = MockApi(), storage = MockStorage();
+      const oldCommand = {
+        'kind': 'ALLOCATE',
+        'currency': 'NGN',
+        'amount': '10.00',
+        'fee': '0.00',
+      };
+      const newCommand = {
+        'kind': 'WITHDRAW',
+        'currency': 'NGN',
+        'amount': '20.00',
+        'fee': '0.00',
+      };
+      var pending = jsonEncode({
+        'command': jsonEncode(oldCommand),
+        'key': 'old-key',
+      });
+      when(
+        () => storage.read(key: any(named: 'key')),
+      ).thenAnswer((_) async => pending);
+      when(
+        () => storage.write(
+          key: any(named: 'key'),
+          value: any(named: 'value'),
+        ),
+      ).thenAnswer((call) async {
+        pending = call.namedArguments[#value] as String;
+      });
+      when(
+        () => storage.delete(key: any(named: 'key')),
+      ).thenAnswer((_) async {});
+      when(
+        () => api.get<Map<String, dynamic>>('/finance/overview'),
+      ).thenAnswer((_) async => response({'userId': 'user'}));
+      when(
+        () => api.get<Map<String, dynamic>>('/finance/operation-key/old-key'),
+      ).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.business,
+          message: 'Not found',
+          statusCode: 404,
+        ),
+      );
+      when(
+        () => api.post<Map<String, dynamic>>(
+          '/finance/operation-key/old-key/abandon',
+          data: oldCommand,
+        ),
+      ).thenAnswer((_) async {
+        if (outcome == 'NETWORK_ERROR') {
+          throw const ApiFailure(kind: FailureKind.network, message: 'Offline');
+        }
+        return response({'status': outcome});
+      });
+      when(
+        () => api.post<Map<String, dynamic>>(
+          '/finance/proof',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer((_) async => response({'proof': 'new-proof'}));
+      when(
+        () => api.postIdempotent<Map<String, dynamic>>(
+          '/finance/operations',
+          data: any(named: 'data'),
+          key: any(named: 'key'),
+        ),
+      ).thenAnswer((call) async {
+        expect(call.namedArguments[#key], isNot('old-key'));
+        return response({'id': 'new-operation', 'status': 'SUCCEEDED'});
+      });
+      final repository = FinanceRepository(api, storage: storage);
+      if (outcome == 'SUPERSEDED') {
+        expect(
+          (await repository.execute(newCommand, '1234'))['status'],
+          'SUCCEEDED',
+        );
+      } else {
+        await expectLater(
+          repository.execute(newCommand, '1234'),
+          throwsA(isA<ApiFailure>()),
+        );
+        expect((jsonDecode(pending) as Map<String, dynamic>)['key'], 'old-key');
+        verifyNever(
+          () => api.post<Map<String, dynamic>>(
+            '/finance/proof',
+            data: any(named: 'data'),
+          ),
+        );
+      }
+    });
+  }
+
   test(
     'secure display contains only the scoped provider token and escapes script injection',
     () {
