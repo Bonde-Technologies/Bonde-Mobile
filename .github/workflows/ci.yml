@@ -150,7 +150,17 @@ jobs:
           if [ "$GITHUB_REF_NAME" = main ]; then target=production; fi
           node scripts/env-vercel.mjs prepare --environment "$target"
           node scripts/env-vercel.mjs export --environment "$target" --output .env
-          node --input-type=module -e 'import {parseEnv} from "node:util"; import fs from "node:fs"; fs.writeFileSync(".env.vercel-build.json",JSON.stringify(parseEnv(fs.readFileSync(".env","utf8"))))'
+          node --input-type=module <<'JS'
+          import { parseEnv } from 'node:util';
+          import fs from 'node:fs';
+          const values = parseEnv(fs.readFileSync('.env', 'utf8'));
+          if (!values.API_URL || /[\r\n]/.test(values.API_URL)) {
+            throw new Error('A valid API_URL is required for the Android build');
+          }
+          fs.writeFileSync('.env.vercel-build.json', JSON.stringify(values));
+          // Android BuildConfig reads the shell environment before Dart defines.
+          fs.appendFileSync(process.env.GITHUB_ENV, `API_URL=${values.API_URL}\n`);
+          JS
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - name: Build selected flavor
