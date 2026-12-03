@@ -61,7 +61,9 @@ class BillingScreen extends StatelessWidget {
             title: 'Billing details',
             children: [
               ProfileTile(
-                p['cancelAtPeriodEnd'] == true
+                p['renewalMethod'] == 'EXTERNAL_MANUAL'
+                    ? 'Paid through'
+                    : p['cancelAtPeriodEnd'] == true
                     ? 'Benefits end'
                     : 'Next renewal',
                 value: p['periodEnd'] == null
@@ -71,7 +73,7 @@ class BillingScreen extends StatelessWidget {
               ProfileTile(
                 'Payment methods',
                 icon: 'card',
-                subtitle: 'Manage cards for future renewals',
+                subtitle: 'Wallet and Safe Haven bank-transfer payments',
                 onTap: () => context.push('/app/profile/payment-methods'),
               ),
               ProfileTile(
@@ -128,12 +130,15 @@ class BillingScreen extends StatelessWidget {
                 ),
               if (p['plan'] == 'PREMIUM')
                 ProfileTile(
-                  p['cancelAtPeriodEnd'] == true
+                  p['renewalMethod'] == 'EXTERNAL_MANUAL'
+                      ? 'Manual renewal'
+                      : p['cancelAtPeriodEnd'] == true
                       ? 'Renewal cancelled'
                       : 'Cancel subscription',
                   icon: 'renew',
-                  subtitle:
-                      'Stops future renewals. Premium benefits remain until ${billingDate(p['periodEnd'])}.',
+                  subtitle: p['renewalMethod'] == 'EXTERNAL_MANUAL'
+                      ? 'Your bank-transfer covers this paid period. Start a new checkout to renew.'
+                      : 'Stops future renewals. Premium benefits remain until ${billingDate(p['periodEnd'])}.',
                   onTap: p['cancelAtPeriodEnd'] == true
                       ? null
                       : () async {

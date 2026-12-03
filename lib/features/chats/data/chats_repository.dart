@@ -1,13 +1,31 @@
 import 'dart:math';
+import 'dart:typed_data';
+import 'package:dio/dio.dart';
 
 import '../../../core/constants/endpoints.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import 'chat_models.dart';
 
+Future<Uint8List> readChatFileBytes(
+  Stream<Uint8List> stream, {
+  int maxBytes = 5 * 1024 * 1024,
+}) async {
+  final bytes = BytesBuilder(copy: false);
+  await for (final chunk in stream) {
+    if (bytes.length + chunk.length > maxBytes) {
+      throw const FormatException('Choose a file up to 5 MB.');
+    }
+    bytes.add(chunk);
+  }
+  return bytes.takeBytes();
+}
+
 class ChatsRepository {
-  ChatsRepository(this.api);
+  ChatsRepository(this.api, {Dio? uploadClient})
+    : _uploadClient = uploadClient ?? Dio();
   final ApiClient api;
+  final Dio _uploadClient;
   Future<void> scheduleSubscriptionReminder(
     String messageId,
     String subscriptionId,
@@ -101,9 +119,25 @@ class ChatsRepository {
         .toList();
   }
 
-  Future<ChatMessage> send(String chatId, String text) async {
-    final requestKey = _requests.putIfAbsent('$chatId:$text', _key);
-    final payload = {'content': text, 'requestKey': requestKey};
+  Future<ChatMessage> send(String chatId, String text) =>
+      _send(chatId, text, const []);
+  Future<ChatMessage> sendFiles(
+    String chatId,
+    String text,
+    List<ChatFile> files,
+  ) => _send(chatId, text, files);
+  Future<ChatMessage> _send(
+    String chatId,
+    String text,
+    List<ChatFile> files,
+  ) async {
+    final identity = '$chatId:$text:${files.map((f) => f.id).join(',')}';
+    final requestKey = _requests.putIfAbsent(identity, _key);
+    final payload = {
+      'content': text,
+      'requestKey': requestKey,
+      if (files.isNotEmpty) 'fileIds': files.map((f) => f.id).toList(),
+    };
     Map<String, dynamic> turn;
     try {
       turn = (await api.post<Map<String, dynamic>>(
@@ -125,9 +159,66 @@ class ChatsRepository {
       turn['message'] as Map<String, dynamic>,
     );
     _turns[message.id] = {...turn, 'payload': payload, 'text': text};
-    _requests.remove('$chatId:$text');
+    _requests.remove(identity);
     return message;
   }
+
+  Future<ChatFile> uploadFile(
+    String chatId,
+    String name,
+    String type,
+    Uint8List bytes,
+  ) async {
+    final limit = type == 'audio/mp4' ? 1024 * 1024 : 5 * 1024 * 1024;
+    if (bytes.isEmpty || bytes.length > limit) {
+      throw const FormatException(
+        'File is empty or too large. Images and PDFs can be up to 5 MB.',
+      );
+    }
+    final signed = (await api.post<Map<String, dynamic>>(
+      '/chats/$chatId/files/upload-url',
+      data: {'name': name, 'contentType': type, 'size': bytes.length},
+      showProcessing: false,
+    )).data!;
+    try {
+      // Signed object uploads never receive the Bonde bearer token.
+      await _uploadClient.put<dynamic>(
+        signed['uploadUrl'] as String,
+        data: Stream.value(bytes),
+        options: Options(
+          headers: {'Content-Type': type, 'Content-Length': bytes.length},
+          sendTimeout: const Duration(seconds: 45),
+          receiveTimeout: const Duration(seconds: 45),
+        ),
+      );
+      final file = (await api.post<Map<String, dynamic>>(
+        '/chats/$chatId/files/${signed['id']}/complete',
+        showProcessing: false,
+      )).data!;
+      return ChatFile.fromJson(file);
+    } catch (_) {
+      try {
+        await removeFile(chatId, signed['id'] as String);
+      } catch (_) {}
+      rethrow;
+    }
+  }
+
+  Future<String> transcribe(String chatId, String fileId) async =>
+      (await api.post<Map<String, dynamic>>(
+            '/chats/$chatId/files/$fileId/transcribe',
+            showProcessing: false,
+          )).data!['text']
+          as String;
+  Future<void> removeFile(String chatId, String fileId) async {
+    await api.delete<dynamic>('/chats/$chatId/files/$fileId');
+  }
+
+  Future<String> fileUrl(String chatId, String fileId) async =>
+      (await api.get<Map<String, dynamic>>(
+            '/chats/$chatId/files/$fileId/download-url',
+          )).data!['signedUrl']
+          as String;
 
   Future<ChatMessage> respond(String chatId, String messageId) async {
     final pending = _turns[messageId];

@@ -44,6 +44,22 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('apply and reset are visible above the navigation inset', (
+    tester,
+  ) async {
+    await open(tester);
+    tester.view.padding = const FakeViewPadding(bottom: 24);
+    addTearDown(tester.view.resetPadding);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Apply Filter').hitTestable(), findsOneWidget);
+    expect(find.text('Reset').hitTestable(), findsOneWidget);
+    final reset = tester.getRect(find.widgetWithText(TextButton, 'Reset'));
+    final height =
+        tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    expect(reset.bottom, lessThanOrEqualTo(height - 24));
+  });
+
   testWidgets('apply returns every selected criterion', (tester) async {
     await open(tester);
     await tap(tester, 'Outflow');

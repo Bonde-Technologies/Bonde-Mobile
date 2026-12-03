@@ -33,6 +33,12 @@ const _profile = {
 const _catalog = {
   'free': {'welcomeCredits': 10},
   'premium': {'id': 'premium-monthly', 'amount': '6000.00', 'credits': 100},
+  'annual': {
+    'id': 'premium-annual',
+    'amount': '72000.00',
+    'credits': 1200,
+    'monthlyCredits': 100,
+  },
   'packs': [
     {'id': 'starter-10', 'amount': '5000.00', 'credits': 10},
     {'id': 'pack-50', 'amount': '6000.00', 'credits': 50},
@@ -40,7 +46,7 @@ const _catalog = {
     {'id': 'pack-70', 'amount': '7000.00', 'credits': 70},
   ],
   'billingEnabled': true,
-  'methods': {'wallet': true, 'card': false, 'newCard': false},
+  'methods': {'wallet': true, 'card': false, 'bankTransfer': false},
   'legal': {'terms': 'https://www.usebonde.com'},
 };
 const _summary = {
@@ -142,6 +148,105 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Edit destination'), findsOneWidget);
   });
+  testWidgets(
+    'annual Premium shows the yearly price and monthly credit cadence',
+    (tester) async {
+      await pump(tester, const PlanScreen());
+      await tester.tap(find.text('Annual billing'));
+      await tester.pumpAndSettle();
+      expect(find.text('₦72,000.00 / year'), findsOneWidget);
+      expect(find.text('100 AI credits each month'), findsOneWidget);
+      await pump(tester, const UpgradeScreen(annual: true));
+      expect(find.text('BONDE Premium · Annual'), findsOneWidget);
+      expect(find.textContaining('100 AI credits each month.'), findsOneWidget);
+      expect(find.textContaining('₦72,000.00/year'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'bank-transfer selection uses hosted checkout instead of raw card fields',
+    (tester) async {
+      when(() => api.get<dynamic>('/billing/catalog')).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(path: '/billing/catalog'),
+          data: {
+            ..._catalog,
+            'methods': {'wallet': true, 'bankTransfer': true, 'card': false},
+          },
+        ),
+      );
+      await pump(tester, const PurchaseScreen(productId: 'starter-10'));
+      await tester.ensureVisible(find.text('Safe Haven bank transfer'));
+      await tester.tap(find.text('Safe Haven bank transfer'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Transfer from your bank using Safe Haven'),
+        findsOneWidget,
+      );
+      expect(find.text('Card Number'), findsNothing);
+      expect(find.text('CVV'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('an unavailable annual offer cannot crash or start a purchase', (
+    tester,
+  ) async {
+    when(() => api.get<dynamic>('/billing/catalog')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(path: '/billing/catalog'),
+        data: {..._catalog, 'annual': null},
+      ),
+    );
+    await pump(tester, const UpgradeScreen(annual: true));
+    expect(find.text('This plan is currently unavailable.'), findsOneWidget);
+    expect(find.text('Upgrade to Premium'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets(
+    'changing an unpaid wallet purchase cancels the existing order first',
+    (tester) async {
+      await ProfilePreferences.instance.local('purchase.starter-10', {
+        'key': 'purchase-key',
+        'id': 'pending-order',
+        'method': 'WALLET',
+      });
+      final pending = {
+        'id': 'pending-order',
+        'status': 'PENDING',
+        'paymentMethod': 'WALLET',
+      };
+      when(() => api.get<dynamic>('/billing/orders/pending-order')).thenAnswer(
+        (_) async => Response(requestOptions: RequestOptions(), data: pending),
+      );
+      when(
+        () => api.post<dynamic>(
+          '/billing/orders/pending-order/cancel',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(),
+          data: {...pending, 'status': 'CANCELLED'},
+        ),
+      );
+      await pump(tester, const PurchaseScreen(productId: 'starter-10'));
+      await tester.ensureVisible(find.text('Change'));
+      await tester.tap(find.text('Change'));
+      await tester.pumpAndSettle();
+      verify(
+        () => api.post<dynamic>(
+          '/billing/orders/pending-order/cancel',
+          data: any(named: 'data'),
+        ),
+      ).called(1);
+      expect(find.text('Choose payment method'), findsOneWidget);
+      expect(
+        (ProfilePreferences.instance.value['purchase.starter-10']
+            as Map)['method'],
+        isNull,
+      );
+    },
+  );
   for (final size in [
     const Size(320, 568),
     const Size(390, 844),

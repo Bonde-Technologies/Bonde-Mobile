@@ -18,6 +18,30 @@ void main() {
         (w.image as AssetImage).assetName == asset,
   );
 
+  testWidgets('long validation messages wrap without truncation', (
+    tester,
+  ) async {
+    mockImageAssets(tester);
+    await tester.pumpWidget(
+      wrap(
+        SizedBox(
+          width: 280,
+          child: BondeTextField(
+            controller: TextEditingController(),
+            errorText:
+                'Enter a valid international phone number, e.g. +2348012345678',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final error = tester.widget<Text>(
+      find.textContaining('Enter a valid international'),
+    );
+    expect(error.maxLines, 3);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('multiline constructor creates an auto-height textarea', (
     tester,
   ) async {

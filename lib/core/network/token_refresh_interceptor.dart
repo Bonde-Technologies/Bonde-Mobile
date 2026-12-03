@@ -36,7 +36,8 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     if (err.response?.statusCode != 401 ||
-        Endpoints.isPublicAuth(err.requestOptions.path)) {
+        Endpoints.isPublicAuth(err.requestOptions.path) ||
+        _isPasscodeRejection(err)) {
       return handler.next(err);
     }
     final failedAuthorization = err.requestOptions.headers['Authorization'];
@@ -65,12 +66,37 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
       return handler.resolve(await _retry(err.requestOptions));
     } on DioException catch (failure) {
       // Retried requests may fail independently of a successful token refresh.
-      if (failure.response?.statusCode == 401) {
+      if (failure.response?.statusCode == 401 &&
+          !_isPasscodeRejection(failure)) {
         await _tokenStorage.clearAll();
         await onSessionExpired?.call();
       }
       return handler.next(failure);
     }
+  }
+
+  // A transaction PIN failure is independent of bearer-token validity. Replaying
+  // it spends another failed attempt and can incorrectly sign the user out.
+  bool _isPasscodeRejection(DioException failure) {
+    if (failure.response?.statusCode != 401) return false;
+    final data = failure.response?.data;
+    if (data is! Map) return false;
+    if (const ['PASSCODE_INVALID', 'PASSCODE_LOCKED'].contains(data['code'])) {
+      return true;
+    }
+    // Compatibility with deployed API versions without structured PIN codes.
+    final raw = data['message'];
+    final message = raw is String
+        ? raw
+        : raw is List && raw.length == 1 && raw.first is String
+        ? raw.first as String
+        : null;
+    return message == 'Invalid passcode' ||
+        message == 'Current passcode is incorrect' ||
+        (message != null &&
+            RegExp(
+              r'^Too many failed attempts\. Passcode locked for \d+ (?:minutes|more minutes?)$',
+            ).hasMatch(message));
   }
 
   Future<void> _refreshTokens() async {

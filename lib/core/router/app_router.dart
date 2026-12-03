@@ -264,7 +264,9 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.enterPasscode,
-    builder: (_, _) => const EnterPasscodeScreen(),
+    builder: (_, _) => const EnterPasscodeScreen(
+      reason: 'Enter your passcode to unlock Bonde',
+    ),
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,
@@ -467,7 +469,9 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: '${AppRoutes.profile}/upgrade',
-    builder: (_, _) => const UpgradeScreen(),
+    builder: (_, state) => UpgradeScreen(
+      annual: state.uri.queryParameters['interval'] == 'annual',
+    ),
   ),
   GoRoute(
     path: '${AppRoutes.profile}/billing',

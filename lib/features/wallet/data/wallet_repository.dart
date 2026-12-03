@@ -44,6 +44,9 @@ class WalletRepository {
   WalletRepository(this.api);
   final ApiClient api;
 
+  Future<Map<String, dynamic>> bankingOverview() =>
+      FinanceRepository(api).overview();
+
   Future<Map<String, dynamic>> wallet() async =>
       (await api.get<Map<String, dynamic>>(Endpoints.wallet)).data!;
   Future<Map<String, dynamic>> depositAccount() async =>

@@ -205,6 +205,7 @@ class _BondeTextFieldState extends State<BondeTextField> {
           ),
           hintText: widget.hint,
           errorText: widget.errorText,
+          errorMaxLines: 3,
           prefixIcon: widget.prefixIconAsset != null
               ? Padding(
                   padding: EdgeInsets.symmetric(horizontal: context.dsW(12)),

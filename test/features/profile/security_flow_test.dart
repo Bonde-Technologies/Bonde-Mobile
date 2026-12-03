@@ -86,6 +86,24 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('missing session records still explain the current device', (
+    tester,
+  ) async {
+    when(() => api.get<dynamic>('/auth/sessions')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(),
+        data: {'sessions': <Map<String, dynamic>>[]},
+      ),
+    );
+    await pump(tester, const SessionsScreen());
+    expect(find.text('Current device'), findsOneWidget);
+    expect(
+      find.text('You’re signed in here. Device details are unavailable.'),
+      findsOneWidget,
+    );
+    expect(find.text('No other signed-in devices'), findsOneWidget);
+  });
+
   testWidgets(
     'unavailable biometrics explain device enrollment without changing preferences',
     (tester) async {

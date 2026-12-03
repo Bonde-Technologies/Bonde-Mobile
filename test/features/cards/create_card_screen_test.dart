@@ -5,6 +5,7 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
+import 'package:bonde/core/widgets/bonde_time_picker_dialog.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
 import 'package:bonde/features/cards/data/card_access.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
@@ -355,6 +356,24 @@ void main() {
   });
 
   group('budget flow', () {
+    testWidgets('review explains when top-ups are disabled', (tester) async {
+      cubit.selectVariant(CardVariant.budgetLocked);
+      cubit.setMonthlyLimit('7000');
+      cubit.setAllowTopUp(false);
+      cubit.next();
+      cubit.next();
+      await pumpScreen(tester);
+
+      expect(
+        find.textContaining('Top-ups are disabled for this card.'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('You can top up the budget if needed.'),
+        findsNothing,
+      );
+    });
+
     testWidgets('sends monthlyLimit on the card and in the lock', (
       tester,
     ) async {
@@ -383,6 +402,10 @@ void main() {
       await tapContinue(tester);
 
       expect(find.textContaining('Total Budget Limit'), findsOneWidget);
+      expect(
+        find.textContaining('You can top up the budget if needed.'),
+        findsOneWidget,
+      );
       await tap(tester, cta());
 
       verify(
@@ -407,6 +430,31 @@ void main() {
         ),
       ).called(1);
     });
+  });
+
+  testWidgets('editing a time lock preserves the chosen time and seconds', (
+    tester,
+  ) async {
+    final start = DateTime(2026, 12, 3, 9, 17, 42);
+    cubit.selectVariant(CardVariant.timeLocked);
+    cubit.setMaxSpendLimit('5000');
+    cubit.setStart(start);
+    cubit.setEnd(start.add(const Duration(days: 1)));
+    cubit.next();
+    await pumpScreen(tester);
+
+    await tap(tester, find.textContaining('3 Dec 2026'));
+    await tap(tester, find.text('Save'));
+    final picker = tester.widget<BondeTimePickerDialog>(
+      find.byType(BondeTimePickerDialog),
+    );
+    expect(picker.initialHour, 9);
+    expect(picker.initialMinute, 17);
+    expect(picker.initialSecond, 42);
+    expect(picker.initialIsAm, isTrue);
+    await tap(tester, find.text('Save'));
+    expect(cubit.state.start, start);
+    expect(tester.takeException(), isNull);
   });
 
   group('merchant flow', () {
