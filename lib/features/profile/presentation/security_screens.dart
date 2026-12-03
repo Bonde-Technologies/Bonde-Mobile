@@ -533,7 +533,7 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
         'Confirm Passcode',
       ][step],
       subtitle: [
-        'Passcode is required to complete the transaction',
+        'Enter your current passcode to change it',
         'Choose a 4-digit passcode to secure your account',
         'Re-enter your 4-digit passcode',
       ][step],
@@ -619,6 +619,14 @@ class SessionsScreen extends StatelessWidget {
           ProfileGroup(
             title: 'This device',
             children: [
+              if (!sessions.any((s) => s['current'] == true))
+                const ProfileTile(
+                  'Current device',
+                  icon: 'phone',
+                  subtitle:
+                      'You’re signed in here. Device details are unavailable.',
+                  value: 'Current',
+                ),
               for (final s in sessions.where((s) => s['current'] == true))
                 ProfileTile(
                   '${s['userAgent'] ?? 'Current device'}',

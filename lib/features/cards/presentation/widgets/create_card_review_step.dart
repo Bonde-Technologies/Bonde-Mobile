@@ -196,8 +196,11 @@ extension on CreateCardReviewStep {
     CardVariant.standard =>
       'This is a flexible card for everyday spending with no restrictions.',
     CardVariant.budgetLocked =>
-      'This card will be deactivated once the budget is fully spent. '
-          'You can top up the budget if needed.',
+      state.allowTopUp
+          ? 'This card will be deactivated once the budget is fully spent. '
+                'You can top up the budget if needed.'
+          : 'This card will be deactivated once the budget is fully spent. '
+                'Top-ups are disabled for this card.',
     CardVariant.selfDestruct =>
       'This card will automatically deactivate and be destroyed after its '
           'configured uses.',

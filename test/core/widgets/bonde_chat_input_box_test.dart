@@ -53,6 +53,48 @@ void main() {
     );
   });
 
+  testWidgets('composer actions have accessible labels and send availability', (
+    tester,
+  ) async {
+    mockImageAssets(tester);
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(
+      wrap(
+        BondeChatInputBox(
+          onAddPressed: () {},
+          onMicPressed: () {},
+          onSendPressed: (_) {},
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.bySemanticsLabel('Add content'), findsOneWidget);
+    expect(find.byTooltip('Voice input'), findsOneWidget);
+    final send = find.bySemanticsLabel('Send message');
+    expect(
+      tester.getSemantics(send),
+      matchesSemantics(
+        label: 'Send message',
+        isButton: true,
+        hasEnabledState: true,
+      ),
+    );
+    await tester.enterText(find.byType(TextField), 'Hello');
+    await tester.pump();
+    expect(
+      tester.getSemantics(send),
+      matchesSemantics(
+        label: 'Send message',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        hasTapAction: true,
+      ),
+    );
+    semantics.dispose();
+  });
+
   testWidgets('submitting from the keyboard also sends', (tester) async {
     mockImageAssets(tester);
     String? sent;

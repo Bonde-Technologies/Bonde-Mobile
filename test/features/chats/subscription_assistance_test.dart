@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
 import 'package:bonde/features/chats/presentation/merchant_browser_screen.dart';
+import 'package:bonde/features/chats/presentation/service_orders_screen.dart';
 import 'package:bonde/features/chats/presentation/subscription_reminders_screen.dart';
 import 'package:bonde/features/chats/presentation/widgets/chat_subscription_card.dart';
 import 'package:flutter/material.dart';
@@ -95,6 +96,21 @@ ChatMessage message(Map<String, dynamic> card, {String role = 'ASSISTANT'}) =>
 
 void main() {
   setUpAll(() => registerFallbackValue(DateTime(2026)));
+  testWidgets('purchase history refresh completes without a state error', (
+    tester,
+  ) async {
+    final repo = _Repository();
+    when(repo.serviceOrders).thenAnswer((_) async => []);
+    await tester.pumpWidget(
+      MaterialApp(home: ServiceOrdersScreen(repository: repo)),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    verify(repo.serviceOrders).called(2);
+    expect(tester.takeException(), isNull);
+    expect(find.text('No cable or data purchases yet.'), findsOneWidget);
+  });
   testWidgets(
     'reminder requires explicit confirmation and saves the chosen time',
     (tester) async {
@@ -319,6 +335,10 @@ void main() {
         expect(
           find.text('No scheduled subscription reminders.'),
           findsOneWidget,
+        );
+        expect(
+          find.text('Could not cancel the reminder. Please retry.'),
+          findsNothing,
         );
       },
     );

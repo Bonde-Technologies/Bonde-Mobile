@@ -1,10 +1,14 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/di.dart';
+import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
@@ -22,6 +26,7 @@ import 'chat_cubit.dart';
 import 'chat_payment_screen.dart';
 import 'service_orders_screen.dart';
 import 'service_purchase_screen.dart';
+import 'voice_recording_dialog.dart';
 import 'widgets/chat_discovery_card.dart';
 import 'widgets/chat_product_card.dart';
 import 'widgets/chat_subscription_card.dart';
@@ -52,6 +57,139 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _focus = FocusNode();
   final _scroll = ScrollController();
   bool _initializing = true;
+  bool _mediaBusy = false;
+  final List<ChatFile> _files = [];
+  void _mediaError(Object error) {
+    if (mounted) {
+      getIt<UiFeedbackService>().showSnackBar(
+        error is ApiFailure
+            ? error.message
+            : error is FormatException
+            ? error.message
+            : 'The file could not be processed. Please retry.',
+      );
+    }
+  }
+
+  Future<void> _pickFile() async {
+    if (_mediaBusy) return;
+    if (_files.length >= 3) {
+      _mediaError(
+        const FormatException('Send up to three attachments per message.'),
+      );
+      return;
+    }
+    setState(() => _mediaBusy = true);
+    try {
+      final result = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'pdf'],
+      );
+      if (result.isEmpty || !mounted) return;
+      final picked = result.single;
+      if ((picked.lengthSync() ?? 0) > 5 * 1024 * 1024) {
+        throw const FormatException('Choose an image or PDF up to 5 MB.');
+      }
+      final type = switch (picked.extension?.toLowerCase()) {
+        'jpg' || 'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'webp' => 'image/webp',
+        'pdf' => 'application/pdf',
+        _ => throw const FormatException(
+          'Choose a JPEG, PNG, WebP or PDF file.',
+        ),
+      };
+      final chat = await _cubit.ensureChat(picked.name);
+      final file = await _cubit.repository.uploadFile(
+        chat,
+        picked.name,
+        type,
+        await readChatFileBytes(picked.readAsByteStream()),
+      );
+      if (mounted) {
+        setState(() => _files.add(file));
+      } else {
+        await _cubit.repository.removeFile(chat, file.id);
+      }
+    } catch (e) {
+      _mediaError(e);
+    } finally {
+      if (mounted) setState(() => _mediaBusy = false);
+    }
+  }
+
+  Future<void> _voice() async {
+    if (_mediaBusy) return;
+    final path = await showDialog<String>(
+      context: context,
+      builder: (_) => const VoiceRecordingDialog(),
+    );
+    if (path == null || !mounted) return;
+    setState(() => _mediaBusy = true);
+    ChatFile? audio;
+    String? chat;
+    try {
+      chat = await _cubit.ensureChat('Voice request');
+      audio = await _cubit.repository.uploadFile(
+        chat,
+        'voice.m4a',
+        'audio/mp4',
+        await File(path).readAsBytes(),
+      );
+      final text = await _cubit.repository.transcribe(chat, audio.id);
+      if (!mounted) return;
+      if (text.isEmpty) {
+        throw const FormatException(
+          'No speech was detected. Please try again.',
+        );
+      }
+      _input.text = [
+        _input.text.trim(),
+        text,
+      ].where((s) => s.isNotEmpty).join(' ');
+      _focus.requestFocus();
+    } catch (e) {
+      _mediaError(e);
+    } finally {
+      try {
+        await File(path).delete();
+      } catch (_) {}
+      if (chat != null && audio != null) {
+        try {
+          await _cubit.repository.removeFile(chat, audio.id);
+        } catch (_) {}
+      }
+      if (mounted) setState(() => _mediaBusy = false);
+    }
+  }
+
+  Future<void> _openFile(ChatFile file) async {
+    try {
+      final url = await _cubit.repository.fileUrl(
+        _cubit.state.chatId!,
+        file.id,
+      );
+      if (!await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      )) {
+        throw const FormatException('This file could not be opened.');
+      }
+    } catch (e) {
+      _mediaError(e);
+    }
+  }
+
+  void _send(String text) {
+    if (_files.isEmpty) {
+      unawaited(_cubit.send(text));
+      return;
+    }
+    final files = List<ChatFile>.of(_files);
+    setState(_files.clear);
+    unawaited(_cubit.sendFiles(text, files));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -97,6 +235,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     walletRevision.removeListener(_creditsChanged);
+    for (final file in _files) {
+      if (_cubit.state.chatId case final String id) {
+        unawaited(_cubit.repository.removeFile(id, file.id).catchError((_) {}));
+      }
+    }
     _input.dispose();
     _focus.dispose();
     _scroll.dispose();
@@ -295,7 +438,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     child: Text(
                       state.checkingCredits
                           ? 'Checking AI credits…'
-                          : '${state.remainingCredits ?? 0} AI credits · 1 per reply',
+                          : '${state.remainingCredits ?? 0} AI credits · 1 per paid reply',
                     ),
                   ),
                   TextButton(
@@ -364,6 +507,25 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                               CrossAxisAlignment.end,
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
+                                            for (final file in message.files)
+                                              TextButton.icon(
+                                                onPressed: () =>
+                                                    _openFile(file),
+                                                icon: Icon(
+                                                  file.contentType.startsWith(
+                                                        'image/',
+                                                      )
+                                                      ? Icons.image_outlined
+                                                      : Icons
+                                                            .description_outlined,
+                                                ),
+                                                label: Text(
+                                                  file.name,
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
                                             Text(
                                               message.text,
                                               style: const TextStyle(
@@ -515,25 +677,51 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                       ),
                     ),
             ),
+            if (_mediaBusy)
+              const LinearProgressIndicator(
+                semanticsLabel: 'Processing attachment or recording',
+              ),
+            if (_files.isNotEmpty)
+              SizedBox(
+                height: 52,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final file in _files)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: InputChip(
+                          label: Text(file.name),
+                          onDeleted: () {
+                            setState(() => _files.remove(file));
+                            unawaited(
+                              _cubit.repository
+                                  .removeFile(_cubit.state.chatId!, file.id)
+                                  .catchError(_mediaError),
+                            );
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
               child: BondeChatInputBox(
                 controller: _input,
                 focusNode: _focus,
+                hasAttachments: _files.isNotEmpty,
                 enabled:
+                    !_mediaBusy &&
                     !_initializing &&
                     !state.loading &&
                     state.canChat &&
                     !state.sending &&
                     !state.deciding &&
                     !state.checkingCredits,
-                onSendPressed: _cubit.send,
-                onAddPressed: () => getIt<UiFeedbackService>().showSnackBar(
-                  'You can describe the item or paste its product link.',
-                ),
-                onMicPressed: () => getIt<UiFeedbackService>().showSnackBar(
-                  'Voice input is not available yet. Please type your request.',
-                ),
+                onSendPressed: _send,
+                onAddPressed: _pickFile,
+                onMicPressed: _voice,
               ),
             ),
           ],

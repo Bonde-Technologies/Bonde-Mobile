@@ -21,6 +21,12 @@ class FinanceRepository {
     return result;
   }
 
+  Future<Map<String, dynamic>> profile() async =>
+      (await api.get<Map<String, dynamic>>('/profile')).data!;
+
+  Future<void> updatePhone(String phone) =>
+      api.patch<void>('/profile', data: {'phone': phone});
+
   Future<List<Map<String, dynamic>>> list(String resource) async =>
       ((await api.get<List<dynamic>>(
         '/finance/$resource',

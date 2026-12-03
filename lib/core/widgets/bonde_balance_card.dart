@@ -123,21 +123,26 @@ class _BondeBalanceCardState extends State<BondeBalanceCard> {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
-                    child: ImageFiltered(
-                      imageFilter: _blur(),
-                      child: Text(
-                        widget.balance,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: context.dsSp(38.0),
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: -0.5,
+                    child: Semantics(
+                      label: _isBlurred ? 'Balance hidden' : null,
+                      excludeSemantics: _isBlurred,
+                      child: ImageFiltered(
+                        imageFilter: _blur(),
+                        child: Text(
+                          widget.balance,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: context.dsSp(38.0),
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: -0.5,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
                 IconButton(
+                  tooltip: _isBlurred ? 'Show balance' : 'Hide balance',
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                   onPressed: _toggleBlur,
@@ -153,45 +158,50 @@ class _BondeBalanceCardState extends State<BondeBalanceCard> {
             ),
             if (widget.showFooter) ...[
               SizedBox(height: context.dsH(16.0)),
-              ImageFiltered(
-                imageFilter: _blur(),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        widget.gain,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: context.dsSp(15.0),
-                          fontWeight: FontWeight.w500,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    if (widget.tag != null) ...[
-                      SizedBox(width: context.dsW(12.0)),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: context.dsW(10.0),
-                          vertical: context.dsH(4.0),
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(context.dsR(8.0)),
-                        ),
+              ExcludeSemantics(
+                excluding: _isBlurred,
+                child: ImageFiltered(
+                  imageFilter: _blur(),
+                  child: Row(
+                    children: [
+                      Expanded(
                         child: Text(
-                          widget.tag!,
+                          widget.gain,
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: context.dsSp(12.0),
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.8,
+                            fontSize: context.dsSp(15.0),
+                            fontWeight: FontWeight.w500,
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      if (widget.tag != null) ...[
+                        SizedBox(width: context.dsW(12.0)),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: context.dsW(10.0),
+                            vertical: context.dsH(4.0),
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(
+                              context.dsR(8.0),
+                            ),
+                          ),
+                          child: Text(
+                            widget.tag!,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: context.dsSp(12.0),
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ],

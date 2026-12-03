@@ -1,3 +1,5 @@
+> Historical route notes. Current banking routes and financial verification requirements are documented in [live-finance.md](live-finance.md).
+
 # Wallet flow
 
 The Wallet tab and Home's Fund wallet action use the real wallet flow. It reuses
@@ -28,7 +30,7 @@ illustrations/actions are registered from assets/icons/wallet/.
 - GET /wallet/deposit-account: provider-created bank details, currency and expiry.
   Funding amount entry does not itself credit the wallet or invent a transfer ID.
   Credits arrive through the existing provider webhook.
-- GET /wallet/banks: supported Nigerian banks from Flutterwave.
+- GET /wallet/banks: supported Nigerian banks from Safe Haven.
 - POST /wallet/resolve-account: { bankCode, accountNumber }; displays the verified
   name from the provider before enabling Continue.
 - GET /wallet/bank-accounts: accounts saved by the authenticated user.
@@ -55,11 +57,10 @@ refresh. Transaction-ID and funding-detail copy actions use the global snackbar.
 Apply the withdrawal-bank-accounts and wallet-monthly-budget migrations
 (`pnpm prisma:deploy`) and restart
 the backend to enable saving and listing user-linked accounts. Funding,
-bank verification and withdrawals need configured Flutterwave credentials. The
+bank verification and withdrawals need configured Safe Haven credentials. The
 local development fallback for agent cards does not simulate wallet money.
 
-Bank resolution follows Flutterwave's official account verification contract:
-https://developer.flutterwave.com/docs/bank-account-verification-1
+Current bank resolution uses Safe Haven name enquiry, with authenticated provider verification in the backend.
 Only provider test accounts can be resolved with sandbox credentials.
 
 Automated checks cover API payloads, pagination, exact currency sums, recipient

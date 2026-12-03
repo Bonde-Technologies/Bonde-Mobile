@@ -19,7 +19,10 @@ class _SubscriptionRemindersScreenState
   String? _actingId, _error;
   Future<void> _refresh() async {
     final next = widget.repository.subscriptionReminders();
-    setState(() => _reminders = next);
+    setState(() {
+      _reminders = next;
+      _error = null;
+    });
     try {
       await next;
     } catch (_) {

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/di/di.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/biometric_approval.dart';
@@ -10,7 +11,7 @@ import '../../../core/services/biometric_service.dart';
 import '../../../core/widgets/bonde_detail_row.dart';
 import '../../wallet/data/wallet_repository.dart';
 import 'billing_common.dart';
-import 'payment_method_screens.dart';
+import 'hosted_checkout_screen.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 import 'security_screens.dart';
@@ -73,6 +74,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
       final catalog = p['catalog'] as Map<String, dynamic>;
       final products = <Map<String, dynamic>>[
         catalog['premium'] as Map<String, dynamic>,
+        if (catalog['annual'] is Map) catalog['annual'] as Map<String, dynamic>,
         ...(catalog['packs'] as List).cast<Map<String, dynamic>>(),
       ];
       final matches = products
@@ -84,10 +86,47 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         );
       }
       final product = matches.first;
-      final premium = widget.productId == 'premium-monthly';
+      final premium = widget.productId.startsWith('premium-');
       final amount = billingMoney(product['amount']);
       final c = p['credits'] as Map<String, dynamic>;
       final methods = catalog['methods'] as Map<String, dynamic>;
+      Future<void> changeMethod() async {
+        if (busy) return;
+        setState(() => busy = true);
+        try {
+          if (orderId != null) {
+            final current = await r.get('/billing/orders/$orderId');
+            if (current['status'] == 'SUCCESS') {
+              if (mounted) setState(() => order = current);
+              await refresh();
+              return;
+            }
+            if (current['status'] == 'PENDING') {
+              final cancelled = await r.post(
+                '/billing/orders/$orderId/cancel',
+                {},
+              );
+              if (cancelled['status'] != 'CANCELLED') {
+                if (mounted) setState(() => order = cancelled);
+                await refresh();
+                return;
+              }
+            }
+          }
+          if (!mounted) return;
+          setState(() {
+            order = null;
+            method = null;
+            cardId = null;
+          });
+          await remember();
+        } catch (error) {
+          if (context.mounted) profileMessage(context, profileError(error));
+        } finally {
+          if (mounted) setState(() => busy = false);
+        }
+      }
+
       Future<void> pay() async {
         setState(() => busy = true);
         try {
@@ -120,9 +159,12 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
           }
           if (!context.mounted) return;
           setState(() => busy = false);
-          final result = await profileSheet<Map<String, dynamic>>(
+          var result = await profileSheet<Map<String, dynamic>>(
             context,
             ProfilePasscode(
+              subtitle: method == 'BANK_TRANSFER'
+                  ? 'Enter your passcode to start Safe Haven bank-transfer checkout'
+                  : 'Enter your passcode to confirm this purchase',
               onSubmit: (pin) async {
                 final paid = await r.post('/billing/orders/$orderId/confirm', {
                   'passcode': pin,
@@ -131,6 +173,31 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               },
             ),
           );
+          if (result != null &&
+              result['checkout'] is Map &&
+              result['status'] == 'PENDING') {
+            if (!context.mounted) return;
+            await Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => HostedCheckoutScreen(
+                  checkout: Map<String, dynamic>.from(
+                    result!['checkout'] as Map,
+                  ),
+                  returnHost: Uri.parse(getIt<AppConfig>().apiBaseUrl).host,
+                ),
+              ),
+            );
+            try {
+              result = await r.post('/billing/orders/$orderId/reconcile', {});
+            } catch (_) {
+              if (context.mounted) {
+                profileMessage(
+                  context,
+                  'Payment is not confirmed yet. Check its status before making another purchase.',
+                );
+              }
+            }
+          }
           if (result != null) {
             setState(() {
               order = result;
@@ -167,11 +234,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               await pay();
             }
             if (next == 'change') {
-              setState(() {
-                order = null;
-                method = null;
-                cardId = null;
-              });
+              await changeMethod();
             }
           }
         } catch (e) {
@@ -193,13 +256,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             setState(() => order = null);
             pay();
           },
-          onChange: () {
-            setState(() {
-              order = null;
-              method = null;
-              cardId = null;
-            });
-          },
+          onChange: changeMethod,
         );
       }
       return Column(
@@ -248,9 +305,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                     ? 'Choose payment method'
                     : method == 'WALLET'
                     ? 'Bonde wallet'
-                    : method == 'CARD'
-                    ? 'Bonde card'
-                    : 'New card',
+                    : 'Safe Haven bank transfer',
               ),
               if (!premium)
                 _PurchaseDetail(
@@ -265,51 +320,34 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             children: [
               if (method != null) ...[
                 ProfileTile(
-                  method == 'WALLET' ? 'Bonde wallet' : 'Bonde card',
+                  method == 'WALLET'
+                      ? 'Bonde wallet'
+                      : 'Safe Haven bank transfer',
                   subtitle: method == 'WALLET'
                       ? 'Pay from your wallet balance'
+                      : method == 'BANK_TRANSFER'
+                      ? 'Transfer from your bank using Safe Haven'
                       : 'Selected Agent Card',
                 ),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
-                    onPressed: () => setState(() {
-                      method = null;
-                      cardId = null;
-                    }),
+                    onPressed: busy ? null : changeMethod,
                     child: const Text('Change'),
                   ),
                 ),
               ] else ...[
                 ProfileTile(
-                  'Enter card details',
-                  subtitle: methods['newCard'] == true
-                      ? 'Pay with a new card'
-                      : 'Card payments are not available yet',
-                  onTap: () =>
-                      profileSheet<void>(context, const NewBillingCardSheet()),
-                ),
-                ProfileTile(
-                  'Use a Bonde card',
-                  subtitle: 'Choose from your existing Agent Cards',
-                  onTap: () async {
-                    final chosen = await profileSheet<Map<String, dynamic>>(
-                      context,
-                      const BillingCardPicker(),
-                    );
-                    if (chosen != null) {
-                      setState(() {
-                        method = 'CARD';
-                        cardId = chosen['id'] as String;
-                      });
-                      if (context.mounted && methods['card'] != true) {
-                        profileMessage(
-                          context,
-                          'Bonde card payments are not available yet. Choose your wallet to continue.',
-                        );
-                      }
-                    }
-                  },
+                  'Safe Haven bank transfer',
+                  subtitle: methods['bankTransfer'] == true
+                      ? 'Transfer from your bank using Safe Haven.'
+                      : 'Safe Haven bank-transfer checkout is not configured',
+                  onTap: methods['bankTransfer'] == true
+                      ? () => setState(() {
+                          method = 'BANK_TRANSFER';
+                          cardId = null;
+                        })
+                      : null,
                 ),
                 ProfileTile(
                   'Bonde wallet',
@@ -337,11 +375,45 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
           BondeButton.primary(
             borderRadius: 28,
             isLoading: busy,
-            onPressed: method == 'WALLET' && methods['wallet'] == true
+            onPressed:
+                (method == 'WALLET' && methods['wallet'] == true) ||
+                    (method == 'BANK_TRANSFER' &&
+                        methods['bankTransfer'] == true)
                 ? pay
                 : null,
             label: 'Pay $amount',
           ),
+          if (orderId != null && method == 'BANK_TRANSFER')
+            BondeButton.text(
+              label: 'Check payment status',
+              onPressed: busy
+                  ? null
+                  : () async {
+                      try {
+                        final checked = await r.post(
+                          '/billing/orders/$orderId/reconcile',
+                          {},
+                        );
+                        if (mounted) setState(() => order = checked);
+                        if (checked['status'] == 'SUCCESS') {
+                          walletRevision.value++;
+                          await refresh();
+                          if (context.mounted) {
+                            profileMessage(
+                              context,
+                              'Payment confirmed. Your purchase is active.',
+                            );
+                          }
+                        } else if (context.mounted) {
+                          profileMessage(context, 'Payment is still pending.');
+                        }
+                      } catch (e) {
+                        if (context.mounted) {
+                          profileMessage(context, profileError(e));
+                        }
+                      }
+                    },
+            ),
           if (orderId != null)
             BondeButton.text(
               onPressed: () async {

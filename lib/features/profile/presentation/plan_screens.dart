@@ -20,7 +20,10 @@ class _PlanScreenState extends State<PlanScreen> {
     load: loadBilling,
     builder: (context, p, r, refresh) {
       final premium =
-          (p['catalog'] as Map<String, dynamic>)['premium']
+          ((p['catalog'] as Map<String, dynamic>)[annual
+                      ? 'annual'
+                      : 'premium'] ??
+                  (p['catalog'] as Map<String, dynamic>)['premium'])
               as Map<String, dynamic>;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -41,9 +44,13 @@ class _PlanScreenState extends State<PlanScreen> {
             backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
           ),
           SizedBox(height: context.dsH(20)),
-          if (annual)
+          if (annual &&
+              (p['catalog'] as Map<String, dynamic>)['annual'] == null)
+            const ProfileNotice('Annual Premium is currently unavailable.'),
+          if (annual &&
+              (p['catalog'] as Map<String, dynamic>)['annual'] != null)
             const ProfileNotice(
-              'Annual billing is not available yet. You can choose the monthly plan.',
+              'Annual Premium is billed once per year. 100 AI credits are released each month and expire at the end of that month.',
             ),
           _PlanCard(
             title: 'Free',
@@ -70,9 +77,14 @@ class _PlanScreenState extends State<PlanScreen> {
           _PlanCard(
             title: 'Premium',
             badge: p['plan'] == 'PREMIUM' ? 'Current plan' : 'Upgrade',
-            price: '${billingMoney(premium['amount'])} / month',
-            description:
-                'Monthly billing. Your subscription renews until you cancel.',
+            price:
+                annual &&
+                    (p['catalog'] as Map<String, dynamic>)['annual'] == null
+                ? 'Unavailable'
+                : '${billingMoney(premium['amount'])} / ${annual ? 'year' : 'month'}',
+            description: annual
+                ? 'Annual billing. Wallet subscriptions renew yearly until cancelled.'
+                : 'Monthly billing. Wallet subscriptions renew until cancelled.',
             accent: true,
             benefits: [
               'Everything in Free',
@@ -80,15 +92,23 @@ class _PlanScreenState extends State<PlanScreen> {
               'Advanced budgeting',
               'Spending trends and analytics',
               'Expanded supported AI purchase and automation workflows',
-              '${creditCount(premium['credits'])} AI credits per monthly billing period',
+              annual
+                  ? '${creditCount(premium['monthlyCredits'] ?? 100)} AI credits each month'
+                  : '${creditCount(premium['credits'])} AI credits per monthly billing period',
               '2% deposit fee unchanged',
             ],
             label: p['plan'] == 'PREMIUM'
                 ? 'Current plan'
                 : 'Upgrade to Premium',
-            onPressed: annual || p['plan'] == 'PREMIUM'
+            onPressed:
+                p['plan'] == 'PREMIUM' ||
+                    (annual &&
+                        (p['catalog'] as Map<String, dynamic>)['annual'] ==
+                            null)
                 ? null
-                : () => context.push('/app/profile/upgrade'),
+                : () => context.push(
+                    '/app/profile/upgrade?interval=${annual ? 'annual' : 'monthly'}',
+                  ),
           ),
           ProfileGroup(
             children: [
@@ -216,7 +236,8 @@ class _PlanCard extends StatelessWidget {
 }
 
 class UpgradeScreen extends StatefulWidget {
-  const UpgradeScreen({super.key});
+  const UpgradeScreen({super.key, this.annual = false});
+  final bool annual;
   @override
   State<UpgradeScreen> createState() => _UpgradeScreenState();
 }
@@ -228,9 +249,12 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
     title: 'Review upgrade',
     load: loadBilling,
     footer: (context, p, r, refresh) {
-      final premium =
-          (p['catalog'] as Map<String, dynamic>)['premium']
-              as Map<String, dynamic>;
+      final product =
+          (p['catalog'] as Map<String, dynamic>)[widget.annual
+              ? 'annual'
+              : 'premium'];
+      if (product is! Map<String, dynamic>) return const SizedBox.shrink();
+      final premium = product;
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -252,16 +276,20 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
       );
     },
     builder: (context, p, r, refresh) {
-      final premium = Map<String, dynamic>.from(
-        (p['catalog'] as Map<String, dynamic>)['premium']
-            as Map<String, dynamic>,
-      );
+      final product =
+          (p['catalog'] as Map<String, dynamic>)[widget.annual
+              ? 'annual'
+              : 'premium'];
+      if (product is! Map<String, dynamic>) {
+        return const ProfileNotice('This plan is currently unavailable.');
+      }
+      final premium = Map<String, dynamic>.from(product);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ProfileNotice(
+          ProfileNotice(
             'A pending upgrade from Free. Your current plan won’t change until payment is confirmed.',
-            title: 'BONDE Premium · Monthly',
+            title: 'BONDE Premium · ${widget.annual ? 'Annual' : 'Monthly'}',
             icon: 'renew',
           ),
           ProfileGroup(
@@ -270,7 +298,7 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
               ProfileTile(
                 'AI credits',
                 subtitle:
-                    '${creditCount(premium['credits'])} AI credits each monthly billing period',
+                    '${creditCount(widget.annual ? premium['monthlyCredits'] : premium['credits'])} AI credits each month. Unused monthly credits expire at month end.',
               ),
               const ProfileTile(
                 'Active cards',
@@ -291,17 +319,18 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
             title: 'Order summary',
             children: [
               ProfileTile(
-                'Proposed monthly price',
-                subtitle: 'Pending final pricing',
-                value: '${billingMoney(premium['amount'])}/month',
+                widget.annual ? 'Annual price' : 'Monthly price',
+                subtitle: 'Charged after confirmation',
+                value:
+                    '${billingMoney(premium['amount'])}/${widget.annual ? 'year' : 'month'}',
               ),
             ],
           ),
           ProfileCopy(
-            'Your first charge is ${billingMoney(premium['amount'])} when you confirm. Premium then renews for ${billingMoney(premium['amount'])} every month on the same billing date until you cancel.',
+            'Your first charge is ${billingMoney(premium['amount'])} when you confirm. Premium then renews for ${billingMoney(premium['amount'])} every ${widget.annual ? 'year' : 'month'} until you cancel when paid by wallet. Bank-transfer payments cover one paid period and require a new checkout to renew.',
           ),
           const ProfileCopy(
-            'Cancel in Subscription & billing before renewal to stop future charges. Paid benefits continue through the paid period subject to final policy.',
+            'Cancel in Subscription & billing before renewal to stop future charges. Paid benefits continue through the paid period.',
           ),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
@@ -309,7 +338,7 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
             value: consent,
             onChanged: (v) => setState(() => consent = v ?? false),
             title: Text(
-              'I agree to recurring monthly billing and the subscription terms.',
+              'I accept the ${widget.annual ? 'annual' : 'monthly'} subscription terms and automatic wallet renewal. Bank transfers cover one paid period.',
               style: TextStyle(fontSize: context.dsSp(12)),
             ),
           ),
