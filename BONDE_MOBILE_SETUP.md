@@ -15,7 +15,7 @@
 
 | Repo | Stack | Role |
 |------|-------|------|
-| `Bonde-Backend` | NestJS 12, Supabase Auth BFF, Prisma 7 + PostgreSQL, Redis, Flutterwave | REST API serving admin + mobile |
+| `Bonde-Backend` | NestJS 12, Supabase Auth BFF, Prisma 7 + PostgreSQL, Redis, Sudo and Safe Haven | REST API serving admin + mobile |
 | `Bonde-Admin` | (TBD) | Admin dashboard |
 | `Bonde-Mobile` | **Bonde** — Flutter 3.44.1 / Dart 3.12.1 | This project |
 
@@ -149,11 +149,18 @@ flutter run --flavor dev
 flutter run --flavor prod
 ```
 
-The API host is **not** a command-line argument. On Android the merge order puts the
-per-flavor `BuildConfig` first, so `--dart-define=API_URL=...` is silently ignored —
-passing it suggests an override that never happens. `dev` targets
-`http://10.0.2.2:3001/api` (QEMU's alias for the host loopback) and `prod` targets
-`https://api.usebonde.com/api`, both declared in `android/app/build.gradle.kts`.
+Android reads the API host from per-flavor `BuildConfig` before Dart defines or `.env`.
+Set the shell environment variable `API_URL` when building or running against the main API:
+
+```sh
+API_URL=https://api.usebonde.com/api flutter build apk --debug --flavor dev
+API_URL=https://api.usebonde.com/api flutter run --flavor dev
+```
+
+`--dart-define=API_URL=...` and a main URL in `.env` do not override Android's
+`BuildConfig`. Without `API_URL`, dev defaults to `http://10.0.2.2:3001/api`
+(or `bonde.devApiUrl` in local properties); prod requires an explicit production
+URL. Check generated `BuildConfig.API_URL` and the actual request URL before live tests.
 
 **Running on a physical device:** `10.0.2.2` only exists inside the emulator, so a dev
 build pointed at it fails with `Connection refused` on real hardware. Either use the

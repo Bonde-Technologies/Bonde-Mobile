@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
@@ -15,6 +17,7 @@ import 'package:bonde/features/wallet/presentation/wallet_screen.dart';
 import 'package:bonde/features/wallet/presentation/widgets/wallet_widgets.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -45,6 +48,11 @@ void main() {
   late MockRepo repo;
   setUp(() {
     repo = MockRepo();
+    when(() => repo.bankingOverview()).thenAnswer(
+      (_) async => {
+        'customer': {'bankStatus': 'PENDING'},
+      },
+    );
     when(repo.withdrawalFee).thenAnswer((_) async => '0.00');
     getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
     when(() => repo.wallet()).thenAnswer((_) async => wallet());
@@ -82,6 +90,80 @@ void main() {
     await completeFinanceConfirmation(tester);
   }
 
+  for (final status in ['PENDING', 'PROCESSING', 'READY']) {
+    testWidgets('wallet banking badge reflects $status from server', (
+      tester,
+    ) async {
+      when(() => repo.bankingOverview()).thenAnswer(
+        (_) async => {
+          'customer': {'bankStatus': status},
+        },
+      );
+      await pump(tester, WalletScreen(repository: repo));
+      expect(find.text('Banking verification'), findsOneWidget);
+      expect(
+        find.text(
+          status == 'READY'
+              ? 'Verified'
+              : status == 'PROCESSING'
+              ? 'Processing'
+              : 'Action required',
+        ),
+        findsOneWidget,
+      );
+    });
+  }
+  testWidgets(
+    'banking status failure leaves wallet available and offers check status',
+    (tester) async {
+      when(() => repo.bankingOverview()).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.network,
+          message: 'Network unavailable',
+        ),
+      );
+      await pump(tester, WalletScreen(repository: repo));
+      expect(find.text('Check status'), findsOneWidget);
+      expect(find.text('Available Wallet Balance'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'bank verification banner opens through loading to setup without layout errors',
+    (tester) async {
+      final api = MockApi();
+      getIt.registerSingleton<ApiClient>(api);
+      FlutterSecureStorage.setMockInitialValues({});
+      final overview = Completer<Response<Map<String, dynamic>>>();
+      when(
+        () => api.get<Map<String, dynamic>>('/finance/overview'),
+      ).thenAnswer((_) => overview.future);
+      when(() => api.get<List<dynamic>>('/finance/operations')).thenAnswer(
+        (_) async => Response(
+          data: <dynamic>[],
+          requestOptions: RequestOptions(path: '/finance/operations'),
+        ),
+      );
+      await pump(tester, WalletScreen(repository: repo));
+      await tester.tap(find.text('Banking verification'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Banking & activity'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      overview.complete(
+        Response(
+          data: {
+            'userId': 'owner',
+            'capabilities': {'configured': true},
+            'customer': {'bankStatus': 'PENDING', 'status': 'PENDING'},
+          },
+          requestOptions: RequestOptions(path: '/finance/overview'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Complete banking verification'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets('amount presets and decimal keypad pass exact money', (
     tester,
   ) async {

@@ -13,6 +13,7 @@ Future<TransactionFilter?> showTransactionFilterSheet(
 ) => showModalBottomSheet<TransactionFilter>(
   context: context,
   isScrollControlled: true,
+  useRootNavigator: true,
   useSafeArea: true,
   constraints: BoxConstraints(
     maxHeight: MediaQuery.sizeOf(context).height * 0.8,
@@ -80,142 +81,163 @@ class _TransactionFilterBottomSheetState
     clipBehavior: Clip.antiAlias,
     child: SafeArea(
       top: false,
-      child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(20),
-          vertical: context.dsH(16),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: SizedBox.square(
-                dimension: context.dsW(36),
-                child: IconButton(
-                  tooltip: 'Close filter',
-                  padding: EdgeInsets.zero,
-                  style: IconButton.styleFrom(
-                    backgroundColor: Brand.surfaceContainer,
-                    foregroundColor: Colors.white,
-                    shape: const CircleBorder(),
-                  ),
-                  onPressed: () => Navigator.pop(context),
-                  icon: Icon(Icons.close, size: context.dsW(18)),
-                ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Flexible(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.dsW(20),
+                vertical: context.dsH(16),
               ),
-            ),
-            SizedBox(height: context.dsH(16)),
-            Text(
-              'Filter',
-              style: TextStyle(
-                fontSize: context.dsSp(20),
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: context.dsH(18)),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _DateField(
-                    label: 'Start date',
-                    date: _start,
-                    onTap: () => _pickDate(start: true),
-                  ),
-                ),
-                SizedBox(width: context.dsW(14)),
-                Expanded(
-                  child: _DateField(
-                    label: 'End date',
-                    date: _end,
-                    onTap: () => _pickDate(start: false),
-                  ),
-                ),
-              ],
-            ),
-            if (_invalidRange)
-              Padding(
-                padding: EdgeInsets.only(top: context.dsH(8)),
-                child: const Text(
-                  'End date must be on or after start date.',
-                  style: TextStyle(color: Brand.error),
-                ),
-              ),
-            SizedBox(height: context.dsH(22)),
-            const _SectionLabel('Transaction Type'),
-            SizedBox(height: context.dsH(12)),
-            _OptionGrid(
-              children: [
-                for (final direction in TransactionDirection.values)
-                  _RadioOption(
-                    label: direction == TransactionDirection.inflow
-                        ? 'Inflow'
-                        : 'Outflow',
-                    selected: _direction == direction,
-                    onTap: () => setState(() => _direction = direction),
-                  ),
-              ],
-            ),
-            SizedBox(height: context.dsH(22)),
-            const _SectionLabel('Transaction Status'),
-            SizedBox(height: context.dsH(12)),
-            _OptionGrid(
-              children: [
-                for (final status in TransactionFilterStatus.values)
-                  _RadioOption(
-                    label: status.label,
-                    selected: _status == status,
-                    onTap: () => setState(() => _status = status),
-                  ),
-              ],
-            ),
-            SizedBox(height: context.dsH(22)),
-            const _SectionLabel('Select categories'),
-            SizedBox(height: context.dsH(12)),
-            _OptionGrid(
-              children: [
-                for (final category in TransactionCategory.values)
-                  _RadioOption(
-                    label: category.label,
-                    selected: _category == category,
-                    onTap: () => setState(() => _category = category),
-                  ),
-              ],
-            ),
-            SizedBox(height: context.dsH(28)),
-            BondeButton.primary(
-              label: 'Apply Filter',
-              onPressed: _invalidRange
-                  ? null
-                  : () => Navigator.pop(
-                      context,
-                      TransactionFilter(
-                        startDate: _start,
-                        endDate: _end,
-                        direction: _direction,
-                        status: _status,
-                        category: _category,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: SizedBox.square(
+                      dimension: context.dsW(36),
+                      child: IconButton(
+                        tooltip: 'Close filter',
+                        padding: EdgeInsets.zero,
+                        style: IconButton.styleFrom(
+                          backgroundColor: Brand.surfaceContainer,
+                          foregroundColor: Colors.white,
+                          shape: const CircleBorder(),
+                        ),
+                        onPressed: () => Navigator.pop(context),
+                        icon: Icon(Icons.close, size: context.dsW(18)),
                       ),
                     ),
-            ),
-            SizedBox(height: context.dsH(12)),
-            Center(
-              child: TextButton(
-                onPressed: _reset,
-                style: TextButton.styleFrom(foregroundColor: Colors.white),
-                child: Text(
-                  'Reset',
-                  style: TextStyle(
-                    fontSize: context.dsSp(15),
-                    fontWeight: FontWeight.bold,
                   ),
-                ),
+                  SizedBox(height: context.dsH(16)),
+                  Text(
+                    'Filter',
+                    style: TextStyle(
+                      fontSize: context.dsSp(20),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: context.dsH(18)),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _DateField(
+                          label: 'Start date',
+                          date: _start,
+                          onTap: () => _pickDate(start: true),
+                        ),
+                      ),
+                      SizedBox(width: context.dsW(14)),
+                      Expanded(
+                        child: _DateField(
+                          label: 'End date',
+                          date: _end,
+                          onTap: () => _pickDate(start: false),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (_invalidRange)
+                    Padding(
+                      padding: EdgeInsets.only(top: context.dsH(8)),
+                      child: const Text(
+                        'End date must be on or after start date.',
+                        style: TextStyle(color: Brand.error),
+                      ),
+                    ),
+                  SizedBox(height: context.dsH(22)),
+                  const _SectionLabel('Transaction Type'),
+                  SizedBox(height: context.dsH(12)),
+                  _OptionGrid(
+                    children: [
+                      for (final direction in TransactionDirection.values)
+                        _RadioOption(
+                          label: direction == TransactionDirection.inflow
+                              ? 'Inflow'
+                              : 'Outflow',
+                          selected: _direction == direction,
+                          onTap: () => setState(() => _direction = direction),
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: context.dsH(22)),
+                  const _SectionLabel('Transaction Status'),
+                  SizedBox(height: context.dsH(12)),
+                  _OptionGrid(
+                    children: [
+                      for (final status in TransactionFilterStatus.values)
+                        _RadioOption(
+                          label: status.label,
+                          selected: _status == status,
+                          onTap: () => setState(() => _status = status),
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: context.dsH(22)),
+                  const _SectionLabel('Select categories'),
+                  SizedBox(height: context.dsH(12)),
+                  _OptionGrid(
+                    children: [
+                      for (final category in TransactionCategory.values)
+                        _RadioOption(
+                          label: category.label,
+                          selected: _category == category,
+                          onTap: () => setState(() => _category = category),
+                        ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              context.dsW(20),
+              context.dsH(12),
+              context.dsW(20),
+              context.dsH(16),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                BondeButton.primary(
+                  label: 'Apply Filter',
+                  onPressed: _invalidRange
+                      ? null
+                      : () => Navigator.pop(
+                          context,
+                          TransactionFilter(
+                            startDate: _start,
+                            endDate: _end,
+                            direction: _direction,
+                            status: _status,
+                            category: _category,
+                          ),
+                        ),
+                ),
+                SizedBox(height: context.dsH(12)),
+                Center(
+                  child: TextButton(
+                    onPressed: _reset,
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    child: Text(
+                      'Reset',
+                      style: TextStyle(
+                        fontSize: context.dsSp(15),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     ),
   );

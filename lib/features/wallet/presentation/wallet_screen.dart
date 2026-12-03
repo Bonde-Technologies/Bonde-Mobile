@@ -8,6 +8,7 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_balance_card.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_status_chip.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../finance/finance_setup_screen.dart';
 import '../../home/data/home_models.dart';
@@ -35,6 +36,7 @@ class _WalletScreenState extends State<WalletScreen>
   String? _budgetError;
   String? _error;
   bool _loading = false;
+  Map<String, dynamic>? _banking;
   @override
   void initState() {
     super.initState();
@@ -66,6 +68,19 @@ class _WalletScreenState extends State<WalletScreen>
         _error = null;
       });
       await Future.wait<void>([
+        () async {
+          try {
+            final overview = await _repo.bankingOverview();
+            if (mounted) {
+              setState(
+                () => _banking =
+                    overview['customer'] as Map<String, dynamic>? ?? {},
+              );
+            }
+          } catch (_) {
+            if (mounted) setState(() => _banking = null);
+          }
+        }(),
         () async {
           try {
             final transactions = await _repo.transactions();
@@ -163,13 +178,63 @@ class _WalletScreenState extends State<WalletScreen>
                   gain: '',
                   tag: null,
                 ),
-                Text(
-                  'Allocated to cards: ${_wallet!['allocated'] ?? '0.00'} · Pending: ${_wallet!['held'] ?? '0.00'}',
-                ),
-                TextButton(
-                  onPressed: () =>
-                      walletPush<void>(context, const FinanceSetupScreen()),
-                  child: const Text('Banking & activity'),
+                const SizedBox(height: 12),
+                Semantics(
+                  button: true,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () async {
+                      await walletPush<void>(
+                        context,
+                        const FinanceSetupScreen(),
+                      );
+                      if (mounted) await _load();
+                    },
+                    child: WalletPanel(
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.verified_user_outlined,
+                            color: Brand.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Banking verification',
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                                const SizedBox(height: 6),
+                                BondeStatusChip(
+                                  label: _banking == null
+                                      ? 'Check status'
+                                      : _banking!['bankStatus'] == 'READY'
+                                      ? 'Verified'
+                                      : _banking!['bankStatus'] == 'PROCESSING'
+                                      ? 'Processing'
+                                      : 'Action required',
+                                  color: _banking?['bankStatus'] == 'READY'
+                                      ? Brand.success
+                                      : Brand.warning,
+                                  compact: true,
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  _banking?['bankStatus'] == 'READY'
+                                      ? 'View bank account and card setup'
+                                      : 'Verify your identity to receive deposits',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Row(

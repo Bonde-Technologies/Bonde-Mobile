@@ -80,7 +80,7 @@ class PhoneVerificationBanner extends StatelessWidget {
                 ),
                 SizedBox(height: dsH(2)),
                 Text(
-                  'Unlock full features',
+                  'Confirm your contact number',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

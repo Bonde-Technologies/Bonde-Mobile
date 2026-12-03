@@ -415,14 +415,20 @@ class _DateTimeTile extends StatelessWidget {
   final ValueChanged<DateTime> onPick;
 
   Future<void> _pick(BuildContext context) async {
+    final initialTime = value ?? fallback;
     final DateTime? date = await showDialog<DateTime>(
       context: context,
-      builder: (_) => BondeCalendarPickerDialog(initialDate: value ?? fallback),
+      builder: (_) => BondeCalendarPickerDialog(initialDate: initialTime),
     );
     if (date == null || !context.mounted) return;
     final BondeTimePickerResult? time = await showDialog<BondeTimePickerResult>(
       context: context,
-      builder: (_) => const BondeTimePickerDialog(),
+      builder: (_) => BondeTimePickerDialog(
+        initialHour: initialTime.hour % 12 == 0 ? 12 : initialTime.hour % 12,
+        initialMinute: initialTime.minute,
+        initialSecond: initialTime.second,
+        initialIsAm: initialTime.hour < 12,
+      ),
     );
     if (time == null) return;
     final TimeOfDay timeOfDay = time.toTimeOfDay();
@@ -433,6 +439,7 @@ class _DateTimeTile extends StatelessWidget {
         date.day,
         timeOfDay.hour,
         timeOfDay.minute,
+        time.second,
       ),
     );
   }

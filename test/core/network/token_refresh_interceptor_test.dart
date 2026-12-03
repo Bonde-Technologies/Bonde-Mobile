@@ -145,6 +145,116 @@ Future<DioException> captureDioError(Future<Response<dynamic>> request) async {
 }
 
 void main() {
+  for (final body in <Map<String, dynamic>>[
+    {
+      'code': 'PASSCODE_INVALID',
+      'message': ['Invalid passcode'],
+    },
+    {
+      'code': 'PASSCODE_LOCKED',
+      'message': ['Too many failed attempts. Passcode locked for 15 minutes'],
+    },
+    {
+      'message': ['Invalid passcode'],
+    },
+    {
+      'message': ['Current passcode is incorrect'],
+    },
+    {
+      'message': [
+        'Too many failed attempts. Passcode locked for 2 more minutes',
+      ],
+    },
+  ]) {
+    test(
+      'passcode rejection is shown once without refreshing or signing out: $body',
+      () async {
+        final storage = _FakeTokenStorage(
+          accessToken: 'access',
+          refreshToken: 'refresh',
+        );
+        var attempts = 0, refreshes = 0, expired = 0;
+        final refresh = Dio()
+          ..httpClientAdapter = MockAdapter((options) {
+            if (options.path.endsWith('/auth/refresh')) {
+              refreshes++;
+              return jsonResponse(_refreshBody);
+            }
+            attempts++;
+            return jsonResponse(body, statusCode: 401);
+          });
+        final api = Dio()
+          ..httpClientAdapter = MockAdapter((_) {
+            attempts++;
+            return jsonResponse(body, statusCode: 401);
+          });
+        api.interceptors.add(
+          TokenRefreshInterceptor(
+            refreshDio: refresh,
+            tokenStorage: storage,
+            onSessionExpired: () async => expired++,
+          ),
+        );
+        addTearDown(() {
+          api.close(force: true);
+          refresh.close(force: true);
+        });
+        final error = await captureDioError(
+          api.post<dynamic>('/billing/orders/test/confirm'),
+        );
+        expect(error.response?.data, body);
+        expect(attempts, 1);
+        expect(refreshes, 0);
+        expect(expired, 0);
+        expect(storage.clearCount, 0);
+      },
+    );
+  }
+  test(
+    'a passcode rejection after an expired-token refresh preserves the new session',
+    () async {
+      final storage = _FakeTokenStorage(
+        accessToken: 'old',
+        refreshToken: 'refresh',
+      );
+      var expired = 0, refreshes = 0, validations = 0;
+      final refresh = Dio()
+        ..httpClientAdapter = MockAdapter((options) {
+          if (options.path.endsWith('/auth/refresh')) {
+            refreshes++;
+            return jsonResponse(_refreshBody);
+          }
+          validations++;
+          return jsonResponse({
+            'code': 'PASSCODE_INVALID',
+            'message': ['Invalid passcode'],
+          }, statusCode: 401);
+        });
+      final api = Dio()
+        ..httpClientAdapter = MockAdapter(
+          (_) => jsonResponse({
+            'message': ['Invalid bearer token'],
+          }, statusCode: 401),
+        );
+      api.interceptors.add(
+        TokenRefreshInterceptor(
+          refreshDio: refresh,
+          tokenStorage: storage,
+          onSessionExpired: () async => expired++,
+        ),
+      );
+      addTearDown(() {
+        api.close(force: true);
+        refresh.close(force: true);
+      });
+      await captureDioError(api.post<dynamic>('/billing/orders/test/confirm'));
+      expect(refreshes, 1);
+      expect(validations, 1);
+      expect(expired, 0);
+      expect(storage.clearCount, 0);
+      expect(storage.accessToken, 'new-access');
+    },
+  );
   test('a 401 refreshes once, then replays the request successfully', () async {
     final h = _Harness.build();
     addTearDown(() => h.api.close(force: true));

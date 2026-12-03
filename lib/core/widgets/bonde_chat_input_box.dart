@@ -19,6 +19,7 @@ class BondeChatInputBox extends StatefulWidget {
     this.onAddPressed,
     this.onMicPressed,
     this.enabled = true,
+    this.hasAttachments = false,
   });
 
   final String hintText;
@@ -28,6 +29,7 @@ class BondeChatInputBox extends StatefulWidget {
   final VoidCallback? onAddPressed;
   final VoidCallback? onMicPressed;
   final bool enabled;
+  final bool hasAttachments;
 
   @override
   State<BondeChatInputBox> createState() => _BondeChatInputBoxState();
@@ -56,14 +58,18 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
 
   void _handleSend() {
     final text = _controller.text.trim();
-    if (text.isEmpty || !widget.enabled || widget.onSendPressed == null) return;
+    if ((text.isEmpty && !widget.hasAttachments) ||
+        !widget.enabled ||
+        widget.onSendPressed == null) {
+      return;
+    }
     widget.onSendPressed?.call(text);
     _controller.clear();
   }
 
   @override
   Widget build(BuildContext context) {
-    final canSend = _controller.text.trim().isNotEmpty;
+    final canSend = _controller.text.trim().isNotEmpty || widget.hasAttachments;
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -77,19 +83,24 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Material(
-            color: Brand.chatActionFill,
-            shape: const CircleBorder(),
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: widget.enabled ? widget.onAddPressed : null,
-              child: SizedBox(
-                width: context.dsR(40),
-                height: context.dsR(40),
-                child: Icon(
-                  Icons.add,
-                  color: Colors.white,
-                  size: context.dsW(22),
+          Semantics(
+            label: 'Add content',
+            button: true,
+            enabled: widget.enabled && widget.onAddPressed != null,
+            child: Material(
+              color: Brand.chatActionFill,
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: widget.enabled ? widget.onAddPressed : null,
+                child: SizedBox(
+                  width: context.dsR(40),
+                  height: context.dsR(40),
+                  child: Icon(
+                    Icons.add,
+                    color: Colors.white,
+                    size: context.dsW(22),
+                  ),
                 ),
               ),
             ),
@@ -122,6 +133,7 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
             ),
           ),
           IconButton(
+            tooltip: 'Voice input',
             onPressed: widget.enabled ? widget.onMicPressed : null,
             splashRadius: context.dsR(20),
             padding: EdgeInsets.all(context.dsW(8)),
@@ -133,31 +145,40 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
               ),
               child: Image.asset(
                 'assets/icons/chat/mic.png',
+                excludeFromSemantics: true,
                 width: context.dsR(20),
                 height: context.dsR(20),
               ),
             ),
           ),
           SizedBox(width: context.dsW(6)),
-          GestureDetector(
-            onTap: canSend && widget.enabled ? _handleSend : null,
-            child: Container(
-              width: context.dsR(40),
-              height: context.dsR(40),
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: Brand.primary,
-                shape: BoxShape.circle,
-              ),
-              child: ColorFiltered(
-                colorFilter: const ColorFilter.mode(
-                  Colors.white,
-                  BlendMode.srcIn,
+          Semantics(
+            label: 'Send message',
+            button: true,
+            enabled: canSend && widget.enabled && widget.onSendPressed != null,
+            child: GestureDetector(
+              onTap: canSend && widget.enabled && widget.onSendPressed != null
+                  ? _handleSend
+                  : null,
+              child: Container(
+                width: context.dsR(40),
+                height: context.dsR(40),
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: Brand.primary,
+                  shape: BoxShape.circle,
                 ),
-                child: Image.asset(
-                  'assets/icons/chat/send.png',
-                  width: context.dsR(20),
-                  height: context.dsR(20),
+                child: ColorFiltered(
+                  colorFilter: const ColorFilter.mode(
+                    Colors.white,
+                    BlendMode.srcIn,
+                  ),
+                  child: Image.asset(
+                    'assets/icons/chat/send.png',
+                    excludeFromSemantics: true,
+                    width: context.dsR(20),
+                    height: context.dsR(20),
+                  ),
                 ),
               ),
             ),

@@ -1,7 +1,7 @@
 # Wallets, banking and programmable cards
 
 The existing screens use Sudo and Safe Haven through the backend finance module.
-There is no alternate finance hub, build flag, Flutterwave client or sample
+There is no alternate finance hub, build flag, alternate payment-provider client or sample
 financial write path. Provider availability comes from server capabilities.
 
 - Home and wallet show the NGN ledger balance. Card allocations and held funds
@@ -45,3 +45,10 @@ onboarding, with BVN or NIN as supported by that programme. The previous standal
 identity verification client is removed. The dashboard cache uses a new namespace
 so sample balances from older app versions cannot be hydrated into this flow.
 Internal card allocations and returns do not count as spending in analytics.
+
+Bank verification uses Safe Haven identity OTP before Sudo cardholder setup. Separate
+Termii SMS verification is not required. An email-verified session and contact phone
+in international format are required. Safe Haven sends the code to the phone linked
+to the BVN/NIN; the app-phone verification flag remains unchanged. A confirmed bank
+account stays visible if card setup needs a retry. Refresh/reconcile an uncertain
+account creation before retrying it.

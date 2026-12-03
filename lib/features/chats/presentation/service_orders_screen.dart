@@ -42,7 +42,11 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
               ServicePurchaseScreen(quote: quote, repository: _repository),
         ),
       );
-      if (mounted) setState(() => _orders = _load());
+      if (mounted) {
+        setState(() {
+          _orders = _load();
+        });
+      }
     } catch (error) {
       if (mounted) {
         setState(
@@ -80,7 +84,10 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
         return RefreshIndicator(
           onRefresh: () async {
             final next = _load();
-            setState(() => _orders = next);
+            setState(() {
+              _orders = next;
+              _error = null;
+            });
             await next;
           },
           child: ListView(

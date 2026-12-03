@@ -91,6 +91,23 @@ String chatMoney(String amount, String currency) => MoneyFormatter.format(
   },
 );
 
+class ChatFile {
+  const ChatFile({
+    required this.id,
+    required this.name,
+    required this.contentType,
+    required this.size,
+  });
+  factory ChatFile.fromJson(Map<String, dynamic> json) => ChatFile(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    contentType: json['contentType'] as String,
+    size: (json['size'] as num).toInt(),
+  );
+  final String id, name, contentType;
+  final int size;
+}
+
 class ChatMessage {
   const ChatMessage({
     required this.id,
@@ -101,6 +118,7 @@ class ChatMessage {
     this.discoveries = const [],
     this.serviceQuotes = const [],
     this.subscriptions = const [],
+    this.files = const [],
   });
   factory ChatMessage.fromJson(Map<String, dynamic> json) {
     final role = json['role'] as String;
@@ -154,6 +172,9 @@ class ChatMessage {
       discoveries: discoveries,
       serviceQuotes: serviceQuotes,
       subscriptions: subscriptions,
+      files: (json['files'] as List? ?? [])
+          .map((f) => ChatFile.fromJson(Map<String, dynamic>.from(f as Map)))
+          .toList(),
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
   }
@@ -165,6 +186,7 @@ class ChatMessage {
     discoveries: discoveries,
     serviceQuotes: serviceQuotes,
     subscriptions: subscriptions,
+    files: files,
     items: items
         .map((item) => item.id == itemId ? item.withDecision(decision) : item)
         .toList(),
@@ -174,6 +196,7 @@ class ChatMessage {
   final List<ChatProduct> items;
   final List<Map<String, dynamic>> discoveries, serviceQuotes;
   final List<ChatSubscription> subscriptions;
+  final List<ChatFile> files;
 }
 
 class ChatSubscription {

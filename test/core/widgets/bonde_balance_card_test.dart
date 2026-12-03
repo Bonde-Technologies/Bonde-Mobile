@@ -13,6 +13,30 @@ double blurSigmaOf(WidgetTester tester, Finder target) {
 }
 
 void main() {
+  testWidgets('hidden balances and gains are excluded from accessibility', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    setDesignSize(tester);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: BondeBalanceCard(
+            balance: '12345.67',
+            gain: '987.65 today',
+            initiallyBlurred: true,
+          ),
+        ),
+      ),
+    );
+    expect(find.bySemanticsLabel('Balance hidden'), findsOneWidget);
+    expect(find.bySemanticsLabel('12345.67'), findsNothing);
+    expect(find.bySemanticsLabel('987.65 today'), findsNothing);
+    await tester.tap(find.byTooltip('Show balance'));
+    await tester.pump();
+    expect(find.bySemanticsLabel('12345.67'), findsOneWidget);
+    semantics.dispose();
+  });
   Widget wrap({bool initiallyBlurred = false}) => MaterialApp(
     home: Scaffold(
       body: Center(

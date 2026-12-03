@@ -116,8 +116,23 @@ class ChatCubit extends Cubit<ChatState> {
   }
 
   Future<void> send(String text) => _send(text);
+  Future<void> sendFiles(String text, List<ChatFile> files) => _send(
+    text.isEmpty ? 'Please review the attached files.' : text,
+    files: files,
+  );
+  Future<String> ensureChat(String title) async {
+    if (state.chatId case final String id) return id;
+    final id = await repository.create(title);
+    if (isClosed) throw StateError('Chat was closed');
+    emit(state.copyWith(chatId: id));
+    return id;
+  }
 
-  Future<void> _send(String text, {ChatMessage? draft}) async {
+  Future<void> _send(
+    String text, {
+    ChatMessage? draft,
+    List<ChatFile> files = const [],
+  }) async {
     text = text.trim();
     if (text.isEmpty || state.sending || state.loading || state.deciding) {
       return;
@@ -135,6 +150,7 @@ class ChatCubit extends Cubit<ChatState> {
           role: 'USER',
           text: text,
           createdAt: DateTime.now(),
+          files: files,
         );
     _unsent[local.id] = local;
     emit(
@@ -164,7 +180,9 @@ class ChatCubit extends Cubit<ChatState> {
       final id = state.chatId ?? await repository.create(text);
       if (isClosed) return;
       emit(state.copyWith(chatId: id));
-      final user = await repository.send(id, text);
+      final user = local.files.isEmpty
+          ? await repository.send(id, text)
+          : await repository.sendFiles(id, text, local.files);
       messageId = user.id;
       if (isClosed) return;
       _unsent.remove(local.id);
