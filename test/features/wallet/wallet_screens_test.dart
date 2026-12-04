@@ -53,7 +53,9 @@ void main() {
         'customer': {'bankStatus': 'PENDING'},
       },
     );
-    when(repo.withdrawalFee).thenAnswer((_) async => '0.00');
+    when(
+      () => repo.withdrawalFee(amount: any(named: 'amount')),
+    ).thenAnswer((_) async => '0.00');
     getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
     when(() => repo.wallet()).thenAnswer((_) async => wallet());
     when(() => repo.transactions()).thenAnswer((_) async => []);

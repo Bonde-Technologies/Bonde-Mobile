@@ -619,7 +619,7 @@ class _WithdrawAmountScreenState extends State<WithdrawAmountScreen> {
     }
     late final String fee;
     try {
-      fee = await widget.repository.withdrawalFee();
+      fee = await widget.repository.withdrawalFee(amount: amount);
     } catch (error) {
       if (mounted) walletError(error);
       return;

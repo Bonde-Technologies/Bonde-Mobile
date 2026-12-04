@@ -1,89 +1,18 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-/// Public provider parameters only: never a Bonde bearer token or banking secret.
-String safeHavenCheckoutHtml(Map<String, dynamic> checkout, String returnHost) {
-  final target = Uri.tryParse('${checkout['redirectUrl']}');
-  final callback = Uri.tryParse('${checkout['webhookUrl']}');
-  final customer = checkout['customer'];
-  final settlement = checkout['settlementAccount'];
-  final environment = checkout['environment'];
-  final amount = checkout['amount'];
-  bool ownUrl(Uri? uri, String path) =>
-      uri != null &&
-      uri.scheme == 'https' &&
-      uri.host == returnHost &&
-      uri.userInfo.isEmpty &&
-      uri.path == path &&
-      !uri.hasQuery &&
-      !uri.hasFragment;
-  if (!ownUrl(target, '/api/billing/checkout/return') ||
-      !ownUrl(callback, '/api/billing/webhooks/safe-haven') ||
-      !['sandbox', 'production'].contains(environment) ||
-      checkout['clientId'] is! String ||
-      (checkout['clientId'] as String).isEmpty ||
-      !RegExp(
-        r'^bonde-billing-[a-f0-9-]{36}$',
-      ).hasMatch('${checkout['referenceCode']}') ||
-      checkout['currency'] != 'NGN' ||
-      amount is! num ||
-      !amount.isFinite ||
-      amount < 100 ||
-      customer is! Map ||
-      ['firstName', 'lastName', 'emailAddress', 'phoneNumber'].any(
-        (key) => customer[key] is! String || (customer[key] as String).isEmpty,
-      ) ||
-      settlement is! Map ||
-      !RegExp(r'^\d{10}$').hasMatch('${settlement['accountNumber']}') ||
-      settlement['bankCode'] !=
-          (environment == 'sandbox' ? '999240' : '090286') ||
-      checkout['feeBearer'] != 'account') {
-    throw const FormatException('Invalid Safe Haven checkout configuration.');
+Uri paystackCheckoutUrl(Map<String, dynamic> checkout) {
+  final uri = Uri.tryParse('${checkout['authorizationUrl']}');
+  if (uri == null ||
+      uri.scheme != 'https' ||
+      uri.host != 'checkout.paystack.com' ||
+      uri.userInfo.isNotEmpty ||
+      uri.hasPort ||
+      uri.path == '/' ||
+      uri.path.isEmpty) {
+    throw const FormatException('Invalid Paystack checkout destination.');
   }
-  final options = <String, dynamic>{
-    for (final key in [
-      'environment',
-      'clientId',
-      'referenceCode',
-      'currency',
-      'amount',
-      'feeBearer',
-      'redirectUrl',
-      'webhookUrl',
-    ])
-      key: checkout[key],
-    'customer': {
-      for (final key in [
-        'firstName',
-        'lastName',
-        'emailAddress',
-        'phoneNumber',
-      ])
-        key: customer[key],
-    },
-    'settlementAccount': {
-      'bankCode': settlement['bankCode'],
-      'accountNumber': settlement['accountNumber'],
-    },
-  };
-  final encoded = jsonEncode(options)
-      .replaceAll('<', r'\u003c')
-      .replaceAll('\u2028', r'\u2028')
-      .replaceAll('\u2029', r'\u2029');
-  return '''<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://checkout.safehavenmfb.com 'nonce-bonde-checkout'; frame-src https://checkout.safehavenmfb.com; style-src 'unsafe-inline'; connect-src https://checkout.safehavenmfb.com https://api.safehavenmfb.com https://api.sandbox.safehavenmfb.com">
-<title>Safe Haven bank transfer</title></head><body>
-<p>Transfer using the details provided by Safe Haven. Your purchase activates after payment verification.</p>
-<button id="pay">Show bank-transfer details</button><p id="error" role="alert"></p>
-<script src="https://checkout.safehavenmfb.com/assets/checkout.min.js"></script>
-<script nonce="bonde-checkout">
-const options = $encoded;
-const finish = () => { window.location.href = options.redirectUrl; };
-options.callback = finish; options.onClose = finish;
-const launch = () => { try { SafeHavenCheckout(options); } catch (_) { document.getElementById('error').textContent = 'Checkout could not load. Return to your purchase to check its status.'; } };
-document.getElementById('pay').addEventListener('click', launch); launch();
-</script></body></html>''';
+  return uri;
 }
 
 class HostedCheckoutScreen extends StatefulWidget {
@@ -105,9 +34,12 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
   @override
   void initState() {
     super.initState();
-    String html;
+    Uri paystackUrl;
     try {
-      html = safeHavenCheckoutHtml(widget.checkout, widget.returnHost);
+      if (widget.checkout['provider'] != 'paystack') {
+        throw const FormatException('Unsupported payment provider.');
+      }
+      paystackUrl = paystackCheckoutUrl(widget.checkout);
     } on FormatException catch (error) {
       _error = error.message;
       return;
@@ -133,7 +65,7 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
               if (mounted) Navigator.pop(context);
               return NavigationDecision.prevent;
             }
-            return target.host == 'checkout.safehavenmfb.com'
+            return target.host == 'checkout.paystack.com' && !target.hasPort
                 ? NavigationDecision.navigate
                 : NavigationDecision.prevent;
           },
@@ -146,13 +78,13 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
             }
           },
         ),
-      )
-      ..loadHtmlString(html, baseUrl: 'https://checkout.safehavenmfb.com/');
+      );
+    _controller!.loadRequest(paystackUrl);
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Safe Haven bank transfer')),
+    appBar: AppBar(title: const Text('Bank transfer')),
     body: _error != null
         ? Center(
             child: Padding(

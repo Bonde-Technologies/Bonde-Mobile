@@ -176,11 +176,13 @@ void main() {
         ),
       );
       await pump(tester, const PurchaseScreen(productId: 'starter-10'));
-      await tester.ensureVisible(find.text('Safe Haven bank transfer'));
-      await tester.tap(find.text('Safe Haven bank transfer'));
+      await tester.ensureVisible(find.text('Bank transfer'));
+      await tester.tap(find.text('Bank transfer'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Transfer from your bank using Safe Haven'),
+        find.text(
+          'Transfer from your bank using the displayed account details',
+        ),
         findsOneWidget,
       );
       expect(find.text('Card Number'), findsNothing);

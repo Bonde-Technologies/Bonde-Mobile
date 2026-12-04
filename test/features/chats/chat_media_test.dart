@@ -176,7 +176,7 @@ void main() {
     },
   );
   testWidgets(
-    'untrusted Safe Haven checkout configuration never initializes a webview',
+    'unsupported checkout configuration never initializes a webview',
     (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
@@ -187,7 +187,7 @@ void main() {
         ),
       );
       expect(
-        find.text('Invalid Safe Haven checkout configuration.'),
+        find.text('Unsupported payment provider.'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);

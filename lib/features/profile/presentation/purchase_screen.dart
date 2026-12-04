@@ -163,7 +163,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             context,
             ProfilePasscode(
               subtitle: method == 'BANK_TRANSFER'
-                  ? 'Enter your passcode to start Safe Haven bank-transfer checkout'
+                  ? 'Enter your passcode to start secure bank-transfer checkout'
                   : 'Enter your passcode to confirm this purchase',
               onSubmit: (pin) async {
                 final paid = await r.post('/billing/orders/$orderId/confirm', {
@@ -305,7 +305,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                     ? 'Choose payment method'
                     : method == 'WALLET'
                     ? 'Bonde wallet'
-                    : 'Safe Haven bank transfer',
+                    : 'Bank transfer',
               ),
               if (!premium)
                 _PurchaseDetail(
@@ -320,13 +320,11 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             children: [
               if (method != null) ...[
                 ProfileTile(
-                  method == 'WALLET'
-                      ? 'Bonde wallet'
-                      : 'Safe Haven bank transfer',
+                  method == 'WALLET' ? 'Bonde wallet' : 'Bank transfer',
                   subtitle: method == 'WALLET'
                       ? 'Pay from your wallet balance'
                       : method == 'BANK_TRANSFER'
-                      ? 'Transfer from your bank using Safe Haven'
+                      ? 'Transfer from your bank using the displayed account details'
                       : 'Selected Agent Card',
                 ),
                 Align(
@@ -338,10 +336,10 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                 ),
               ] else ...[
                 ProfileTile(
-                  'Safe Haven bank transfer',
+                  'Bank transfer',
                   subtitle: methods['bankTransfer'] == true
-                      ? 'Transfer from your bank using Safe Haven.'
-                      : 'Safe Haven bank-transfer checkout is not configured',
+                      ? 'Transfer from your bank using the displayed account details.'
+                      : 'secure bank-transfer checkout is not configured',
                   onTap: methods['bankTransfer'] == true
                       ? () => setState(() {
                           method = 'BANK_TRANSFER';
