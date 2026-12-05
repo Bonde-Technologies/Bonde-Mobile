@@ -15,10 +15,18 @@ import '../wallet/presentation/widgets/wallet_widgets.dart';
 import 'finance_confirmation.dart';
 import 'finance_repository.dart';
 
-Future<bool> ensureFinanceReady(BuildContext context) async {
+Future<bool> ensureFinanceReady(
+  BuildContext context, {
+  bool bankingOnly = false,
+}) async {
   final repository = FinanceRepository(getIt<ApiClient>());
+  bool ready(Map<String, dynamic> value) =>
+      (value['customer'] as Map<String, dynamic>?)?[bankingOnly
+          ? 'bankStatus'
+          : 'status'] ==
+      'READY';
   final overview = await repository.overview();
-  if ((overview['customer'] as Map<String, dynamic>?)?['status'] == 'READY') {
+  if (ready(overview)) {
     return true;
   }
   if (!context.mounted) return false;
@@ -26,7 +34,7 @@ Future<bool> ensureFinanceReady(BuildContext context) async {
     context,
   ).push<void>(MaterialPageRoute(builder: (_) => const FinanceSetupScreen()));
   final updated = await repository.overview();
-  return (updated['customer'] as Map<String, dynamic>?)?['status'] == 'READY';
+  return ready(updated);
 }
 
 class FinanceSetupScreen extends StatefulWidget {
@@ -45,6 +53,12 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
   String? _error;
   Map<String, dynamic> get _customer =>
       (_overview?['customer'] as Map<String, dynamic>?) ?? {};
+  bool get _setupAvailable =>
+      ((_overview?['capabilities'] as Map<String, dynamic>?) ??
+          {})[_customer['bankStatus'] == 'READY'
+          ? 'configured'
+          : 'bankingConfigured'] ==
+      true;
   @override
   void initState() {
     super.initState();
@@ -203,12 +217,7 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                   if (_customer['status'] != 'READY')
                     BondeButton.primary(
                       showProcessing: false,
-                      onPressed:
-                          _busy ||
-                              _provisioning ||
-                              (_overview!['capabilities']
-                                      as Map<String, dynamic>)['configured'] !=
-                                  true
+                      onPressed: _busy || _provisioning || !_setupAvailable
                           ? null
                           : () => _run(_setup),
                       label: _customer['bankStatus'] == 'READY'

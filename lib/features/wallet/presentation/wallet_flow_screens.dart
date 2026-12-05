@@ -74,7 +74,7 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      if (!await ensureFinanceReady(context)) return;
+      if (!await ensureFinanceReady(context, bankingOnly: true)) return;
       final account = await _repo.depositAccount();
       if (!mounted) return;
       if (account['currency'] != _currency) {

@@ -16,7 +16,11 @@ class BankRepository extends FinanceRepository {
   @override
   Future<Map<String, dynamic>> overview() async => {
     'userId': 'test',
-    'capabilities': {'bankingProvider': 'paystack', 'configured': true},
+    'capabilities': {
+      'bankingProvider': 'paystack',
+      'bankingConfigured': true,
+      'configured': false,
+    },
     'customer': {'bankStatus': submitted == null ? 'PENDING' : 'PROCESSING'},
   };
   @override

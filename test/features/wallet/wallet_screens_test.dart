@@ -155,7 +155,7 @@ void main() {
         Response(
           data: {
             'userId': 'owner',
-            'capabilities': {'configured': true},
+            'capabilities': {'configured': true, 'bankingConfigured': true},
             'customer': {'bankStatus': 'PENDING', 'status': 'PENDING'},
           },
           requestOptions: RequestOptions(path: '/finance/overview'),
@@ -193,7 +193,7 @@ void main() {
     expect(result, '100.00');
   });
   testWidgets(
-    'funding uses real deposit details and does not create a deposit',
+    'funding uses verified bank details before cardholder setup and does not create a deposit',
     (tester) async {
       final api = MockApi();
       getIt.registerSingleton<ApiClient>(api);
@@ -201,7 +201,11 @@ void main() {
         (_) async => Response(
           data: {
             'userId': 'owner',
-            'customer': {'status': 'READY'},
+            'customer': {
+              'bankStatus': 'READY',
+              'sudoStatus': 'PENDING',
+              'status': 'PENDING',
+            },
           },
           requestOptions: RequestOptions(path: '/finance/overview'),
         ),
