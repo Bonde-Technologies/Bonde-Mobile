@@ -153,10 +153,12 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
         final uri = Uri.parse(consentUrl);
         if (uri.scheme != 'https' ||
             !(uri.host == 'myflutterwave.com' ||
-                uri.host.endsWith('.myflutterwave.com')))
+                uri.host.endsWith('.myflutterwave.com'))) {
           throw StateError('Invalid consent destination');
-        if (!await launchUrl(uri, mode: LaunchMode.externalApplication))
+        }
+        if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
           throw StateError('Could not open identity consent');
+        }
       }
       return;
     }
