@@ -365,11 +365,13 @@ void main() {
       await pumpScreen(tester);
 
       expect(
-        find.textContaining('Top-ups are disabled for this card.'),
+        find.textContaining('Adding funds is disabled for this card.'),
         findsOneWidget,
       );
       expect(
-        find.textContaining('You can top up the budget if needed.'),
+        find.textContaining(
+          'Adding funds does not increase the spending limit.',
+        ),
         findsNothing,
       );
     });
@@ -401,9 +403,11 @@ void main() {
       await completeFinanceConfirmation(tester);
       await tapContinue(tester);
 
-      expect(find.textContaining('Total Budget Limit'), findsOneWidget);
+      expect(find.textContaining('Monthly Budget Limit'), findsOneWidget);
       expect(
-        find.textContaining('You can top up the budget if needed.'),
+        find.textContaining(
+          'Adding funds does not increase the spending limit.',
+        ),
         findsOneWidget,
       );
       await tap(tester, cta());

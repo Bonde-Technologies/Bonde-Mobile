@@ -532,8 +532,9 @@ class _BudgetRuleState extends State<_BudgetRule> {
       Padding(
         padding: EdgeInsets.only(top: context.dsH(16)),
         child: _RuleCard(
-          title: 'Total Budget Limit',
-          subtitle: 'Set the maximum amount this card can spend.',
+          title: 'Monthly Budget Limit',
+          subtitle:
+              'Set the maximum this card can spend each calendar month, including fees.',
           child: LimitAmountField(
             controller: _limit,
             label: 'Budget Amount',
