@@ -1,5 +1,6 @@
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
+import 'package:bonde/core/config/app_lock_policy.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
@@ -167,6 +168,7 @@ void main() {
       getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
     }
     final harness = _Harness();
+    getIt.registerSingleton<AppConfig>(_kConfig);
     getIt.registerLazySingleton<ApiClient>(() => harness.apiClient);
     getIt.registerLazySingleton<PasscodeRepository>(
       () => PasscodeRepository(harness.apiClient),
@@ -174,6 +176,7 @@ void main() {
     getIt.registerLazySingleton<BiometricService>(() => harness.biometric);
     harness.build();
     addTearDown(() {
+      getIt.unregister<AppConfig>();
       getIt.unregister<ApiClient>();
       getIt.unregister<PasscodeRepository>();
       getIt.unregister<BiometricService>();
@@ -258,6 +261,10 @@ void main() {
     tester,
   ) async {
     final harness = await pumpScreen(tester);
+    expect(
+      sessionLockDisabledForTesting,
+      const bool.fromEnvironment('BONDE_TEST_DISABLE_APP_LOCK'),
+    );
 
     await tapDigits(tester, '1234');
     await tester.pump();

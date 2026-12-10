@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/constants/endpoints.dart';
+import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/storage/token_storage.dart';
@@ -462,6 +464,42 @@ void main() {
   });
 
   group('passcode commands', () {
+    for (final flavor in AppFlavor.values) {
+      test(
+        'QA override only unlocks a dev session: ${flavor.name}',
+        () async {
+          getIt.registerSingleton<AppConfig>(
+            AppConfig(
+              apiBaseUrl: 'https://example.test/api',
+              supabaseUrl: '',
+              socketUrl: '',
+              flavor: flavor,
+              appName: 'Bonde',
+            ),
+          );
+          addTearDown(() => getIt.unregister<AppConfig>());
+          await storeLiveSession();
+          when(() => passcodes.hasPasscode()).thenAnswer((_) async => true);
+          final live = build();
+          await Future<void>.delayed(settle);
+          final expectedUnlocked = flavor == AppFlavor.dev;
+          expect(
+            (live.state as SessionAuthenticated).passcodeUnlocked,
+            expectedUnlocked,
+          );
+          live.lockPasscodeForInactivity();
+          expect(
+            (live.state as SessionAuthenticated).passcodeUnlocked,
+            expectedUnlocked,
+          );
+          verify(() => passcodes.hasPasscode()).called(1);
+          await live.onSessionExpired();
+          expect(live.state, const SessionState.sessionExpired());
+          await live.close();
+        },
+        skip: !const bool.fromEnvironment('BONDE_TEST_DISABLE_APP_LOCK'),
+      );
+    }
     test(
       'inactivity locks an authenticated session without discarding tokens or profile',
       () async {

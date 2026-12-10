@@ -15,7 +15,7 @@
 
 | Repo | Stack | Role |
 |------|-------|------|
-| `Bonde-Backend` | NestJS 12, Supabase Auth BFF, Prisma 7 + PostgreSQL, Redis, Sudo and Safe Haven | REST API serving admin + mobile |
+| `Bonde-Backend` | NestJS 12, Supabase Auth BFF, Prisma 7 + PostgreSQL, Redis, Sudo and Flutterwave | REST API serving admin + mobile |
 | `Bonde-Admin` | (TBD) | Admin dashboard |
 | `Bonde-Mobile` | **Bonde** — Flutter 3.44.1 / Dart 3.12.1 | This project |
 
@@ -161,6 +161,12 @@ API_URL=https://api.usebonde.com/api flutter run --flavor dev
 `BuildConfig`. Without `API_URL`, dev defaults to `http://10.0.2.2:3001/api`
 (or `bonde.devApiUrl` in local properties); prod requires an explicit production
 URL. Check generated `BuildConfig.API_URL` and the actual request URL before live tests.
+
+For supervised emulator QA, add `--dart-define=BONDE_TEST_DISABLE_APP_LOCK=true`
+to a **dev debug** build to skip session unlock and inactivity/background locking.
+Login and server-verified transaction passcodes remain required. Release builds and
+the prod flavor ignore this override. Omit the define and rebuild to restore the
+normal lock behavior; account security preferences are not changed.
 
 **Running on a physical device:** `10.0.2.2` only exists inside the emulator, so a dev
 build pointed at it fails with `Connection refused` on real hardware. Either use the

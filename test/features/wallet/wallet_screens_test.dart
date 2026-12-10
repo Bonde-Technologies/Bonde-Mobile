@@ -53,7 +53,9 @@ void main() {
         'customer': {'bankStatus': 'PENDING'},
       },
     );
-    when(repo.withdrawalFee).thenAnswer((_) async => '0.00');
+    when(
+      () => repo.withdrawalFee(amount: any(named: 'amount')),
+    ).thenAnswer((_) async => '0.00');
     getIt.registerSingleton<UiFeedbackService>(UiFeedbackService());
     when(() => repo.wallet()).thenAnswer((_) async => wallet());
     when(() => repo.transactions()).thenAnswer((_) async => []);
@@ -153,7 +155,7 @@ void main() {
         Response(
           data: {
             'userId': 'owner',
-            'capabilities': {'configured': true},
+            'capabilities': {'configured': true, 'bankingConfigured': true},
             'customer': {'bankStatus': 'PENDING', 'status': 'PENDING'},
           },
           requestOptions: RequestOptions(path: '/finance/overview'),
@@ -191,7 +193,7 @@ void main() {
     expect(result, '100.00');
   });
   testWidgets(
-    'funding uses real deposit details and does not create a deposit',
+    'funding uses verified bank details before cardholder setup and does not create a deposit',
     (tester) async {
       final api = MockApi();
       getIt.registerSingleton<ApiClient>(api);
@@ -199,7 +201,11 @@ void main() {
         (_) async => Response(
           data: {
             'userId': 'owner',
-            'customer': {'status': 'READY'},
+            'customer': {
+              'bankStatus': 'READY',
+              'sudoStatus': 'PENDING',
+              'status': 'PENDING',
+            },
           },
           requestOptions: RequestOptions(path: '/finance/overview'),
         ),

@@ -65,7 +65,7 @@ abstract final class AppRoutes {
   static const cardPlan = '$appShell/card-plan';
   static const approvals = '$appShell/approvals';
 
-  /// Safe Haven banking identity verification (BVN or NIN) reached from the home verification
+  /// Flutterwave BVN and linked-bank verification reached from the home verification
   /// banner.
   static const kycVerification = '$appShell/kyc';
 

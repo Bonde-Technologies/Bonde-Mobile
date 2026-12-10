@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/config/app_lock_policy.dart';
 import '../../../core/di/di.dart';
 import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
@@ -83,7 +84,9 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
       ProfilePreferences.instance.value['autoLockSeconds'] as int? ?? 60;
   void resetTimer() {
     timer?.cancel();
-    if (!mounted || !resumed || seconds == 0) return;
+    if (!mounted || !resumed || seconds == 0 || sessionLockDisabledForTesting) {
+      return;
+    }
     final state = context.read<SessionCubit>().state;
     if (state is SessionAuthenticated &&
         state.passcodeSet == true &&
@@ -108,7 +111,8 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
       resumed = true;
       final since = backgrounded;
       backgrounded = null;
-      if (since != null &&
+      if (!sessionLockDisabledForTesting &&
+          since != null &&
           DateTime.now().difference(since).inSeconds >= seconds) {
         context.read<SessionCubit>().lockPasscodeForInactivity();
       }
