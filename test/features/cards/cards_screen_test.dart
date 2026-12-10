@@ -297,7 +297,7 @@ void main() {
     await tester.tap(filterButton());
     await tester.pumpAndSettle();
     await tester.tap(filterOption('Merchant-Locked', 0));
-    await tester.tap(filterOption('Retired', 1));
+    await tester.tap(filterOption('Destroyed', 1));
     await tester.tap(find.text('Reset'));
     await tester.pump();
     expect(find.text('Filter cards'), findsOneWidget);

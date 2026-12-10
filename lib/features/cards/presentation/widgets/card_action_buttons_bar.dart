@@ -63,7 +63,7 @@ class CardActionButtonsBar extends StatelessWidget {
         Expanded(
           child: _ActionButton(
             iconAsset: CardAssets.selfDestruct,
-            label: 'Retire',
+            label: 'Destroy',
             onTap: destroyed || busy ? null : onDestroy,
             destructive: true,
             dimmed: destroyed,

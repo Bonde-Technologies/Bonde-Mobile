@@ -237,7 +237,7 @@ sealed class CardDto with _$CardDto {
           CardStateStatus.active => 'Active',
           CardStateStatus.paused => 'Paused',
           CardStateStatus.expired => 'Expired',
-          CardStateStatus.destroyed => isRetired ? 'Retired' : 'Closed',
+          CardStateStatus.destroyed => isRetired ? 'Destroyed' : 'Closed',
         };
 
   String get cardTypeLabel =>

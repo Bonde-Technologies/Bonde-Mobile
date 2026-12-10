@@ -148,7 +148,7 @@ void main() {
 
     expect(find.text('Pause'), findsOneWidget);
     expect(find.text('Edit Rules'), findsOneWidget);
-    expect(find.text('Retire'), findsOneWidget);
+    expect(find.text('Destroy'), findsOneWidget);
 
     expect(find.byType(CardVariantDetails), findsNothing);
     expect(find.text('Usage Limit'), findsNothing);
@@ -301,7 +301,13 @@ void main() {
     );
     await pumpScreen(tester);
     expect(find.text('Budget amount'), findsOneWidget);
-    expect(find.text('₦5,000.00'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(CardVariantDetails),
+        matching: find.text('₦5,000.00'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('₦1,250.00 / ₦5,000.00'), findsOneWidget);
     expect(find.text('25%'), findsOneWidget);
     expect(
@@ -491,13 +497,13 @@ void main() {
     );
 
     await pumpScreen(tester);
-    await tester.tap(find.text('Retire'));
+    await tester.tap(find.text('Destroy'));
     await tester.pumpAndSettle();
     await completeFinanceConfirmation(tester);
 
-    expect(find.text('Retire card?'), findsOneWidget);
+    expect(find.text('Destroy card?'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Retire'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Destroy'));
     await tester.pumpAndSettle();
     await completeFinanceConfirmation(tester);
 
@@ -505,7 +511,7 @@ void main() {
     expect((cubit.state as CardDetailLoaded).card.status, CardStatus.cancelled);
   });
 
-  for (final action in ['Pause', 'Retire']) {
+  for (final action in ['Pause', 'Destroy']) {
     testWidgets('cancelling $action leaves the card unchanged', (tester) async {
       stubLoaded(externalReferenceId: 'flw-1');
       await pumpScreen(tester);

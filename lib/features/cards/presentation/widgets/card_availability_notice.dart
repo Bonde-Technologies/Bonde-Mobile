@@ -20,7 +20,7 @@ class CardAvailabilityNotice extends StatelessWidget {
   final VoidCallback onReturn;
   String get title => switch (status.reason) {
     'CONTROL_REVIEW' => 'Your card controls need review',
-    'RETIRED' || 'CLOSED' => 'Your card is permanently retired',
+    'RETIRED' || 'CLOSED' => 'Your card is permanently destroyed',
     'MERCHANT_SETUP' => 'Confirm your merchant before spending',
     'USAGE_RESERVED' => 'Pending purchases reserve the remaining uses',
     'EXPIRED' => 'Your card has expired',
