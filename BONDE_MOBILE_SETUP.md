@@ -15,7 +15,7 @@
 
 | Repo | Stack | Role |
 |------|-------|------|
-| `Bonde-Backend` | NestJS 12, Supabase Auth BFF, Prisma 7 + PostgreSQL, Redis, Sudo and Paystack | REST API serving admin + mobile |
+| `Bonde-Backend` | NestJS 12, Supabase Auth BFF, Prisma 7 + PostgreSQL, Redis, Sudo and Flutterwave | REST API serving admin + mobile |
 | `Bonde-Admin` | (TBD) | Admin dashboard |
 | `Bonde-Mobile` | **Bonde** — Flutter 3.44.1 / Dart 3.12.1 | This project |
 

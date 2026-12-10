@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/di/di.dart';
 import '../../core/errors/api_failure.dart';
@@ -131,8 +132,6 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
   Future<void> _setup() async {
     final profile = await _repo.profile();
     if (!mounted) return;
-    final banks = await _repo.list('banks');
-    if (!mounted) return;
     final data = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
@@ -140,7 +139,7 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
       showDragHandle: true,
       builder: (_) => _IdentityForm(
         initialPhone: profile['phone'] as String? ?? '',
-        banks: banks,
+        banks: const [],
         needsBank: _customer['bankStatus'] != 'READY',
       ),
     );
@@ -148,7 +147,17 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
     final phone = data.remove('phone') as String;
     if (phone != profile['phone']) await _repo.updatePhone(phone);
     if (_customer['bankStatus'] != 'READY') {
-      await _repo.post('identity/bank/paystack', data);
+      final result = await _repo.post('identity/bank/flutterwave', data);
+      final consentUrl = result['consentUrl'] as String?;
+      if (consentUrl != null) {
+        final uri = Uri.parse(consentUrl);
+        if (uri.scheme != 'https' ||
+            !(uri.host == 'myflutterwave.com' ||
+                uri.host.endsWith('.myflutterwave.com')))
+          throw StateError('Invalid consent destination');
+        if (!await launchUrl(uri, mode: LaunchMode.externalApplication))
+          throw StateError('Could not open identity consent');
+      }
       return;
     }
     data.remove('accountNumber');
@@ -231,7 +240,7 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                   if (_customer['bankAccountNumber'] != null)
                     ListTile(
                       title: Text(
-                        '${_customer['bankName'] ?? 'Paystack'} · NGN',
+                        '${_customer['bankName'] ?? 'Flutterwave'} · NGN',
                       ),
                       subtitle: Text(
                         '${_customer['bankAccountName']}\n${_customer['bankAccountNumber']}',
@@ -292,7 +301,6 @@ class _IdentityFormState extends State<_IdentityForm> {
   final _form = GlobalKey<FormState>();
   late final fields = {
     'phone': TextEditingController(text: widget.initialPhone),
-    if (widget.needsBank) 'accountNumber': TextEditingController(),
     for (final field in [
       'firstName',
       'lastName',
@@ -306,7 +314,6 @@ class _IdentityFormState extends State<_IdentityForm> {
       field: TextEditingController(),
   };
   String _type = 'BVN';
-  String? _bankCode;
   bool _consent = false;
   @override
   void dispose() {
@@ -358,7 +365,7 @@ class _IdentityFormState extends State<_IdentityForm> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Use your legal details and BVN. Paystack validates your BVN against an existing bank account belonging to you. No separate Bonde SMS code is needed.',
+                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here and refresh after completing consent.',
               ),
               const SizedBox(height: 20),
               DropdownButtonFormField<String>(
@@ -369,26 +376,6 @@ class _IdentityFormState extends State<_IdentityForm> {
                 ],
                 onChanged: (value) => setState(() => _type = value!),
               ),
-              if (widget.needsBank)
-                DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Your existing bank',
-                  ),
-                  isExpanded: true,
-                  items: widget.banks
-                      .map(
-                        (b) => DropdownMenuItem(
-                          value: b['code'] as String,
-                          child: Text(
-                            b['name'] as String,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => _bankCode = v,
-                  validator: (v) => v == null ? 'Choose your bank' : null,
-                ),
               for (final field in fields.entries)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
@@ -478,7 +465,7 @@ class _IdentityFormState extends State<_IdentityForm> {
                         contentPadding: EdgeInsets.zero,
                         value: _consent,
                         title: const Text(
-                          'I consent to Paystack validating my identity and creating a dedicated deposit account.',
+                          'I consent to Flutterwave validating my identity and creating a dedicated deposit account.',
                         ),
                         onChanged: (v) {
                           setState(() => _consent = v ?? false);
@@ -502,7 +489,6 @@ class _IdentityFormState extends State<_IdentityForm> {
                       for (final field in fields.entries)
                         field.key: field.value.text.trim(),
                       'identityType': _type,
-                      if (widget.needsBank) 'bankCode': _bankCode,
                       if (widget.needsBank) 'consent': _consent,
                     });
                   }

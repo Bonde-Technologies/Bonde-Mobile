@@ -69,23 +69,11 @@ class WalletRepository {
   }
 
   Future<String> withdrawalFee({String? amount}) async {
-    final overview = await FinanceRepository(api).overview();
-    final capabilities = overview['capabilities'] as Map<String, dynamic>;
-    if (capabilities['withdrawalFeeMode'] == 'PAYSTACK_BANDS') {
-      final parts = (amount ?? '0').split('.');
-      final minor =
-          int.parse(parts[0]) * 100 +
-          int.parse((parts.length > 1 ? parts[1] : '').padRight(2, '0'));
-      final fee =
-          (minor <= 500000
-              ? 10
-              : minor <= 5000000
-              ? 25
-              : 50) +
-          (minor >= 1000000 ? 50 : 0);
-      return '$fee.00';
-    }
-    return capabilities['withdrawalFee'] as String;
+    final response = await api.get<Map<String, dynamic>>(
+      '/finance/withdrawal-fee',
+      queryParameters: {'amount': amount ?? '0'},
+    );
+    return response.data!['fee'] as String;
   }
 
   Future<Map<String, dynamic>> withdraw({

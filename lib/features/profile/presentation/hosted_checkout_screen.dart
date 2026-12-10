@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-Uri paystackCheckoutUrl(Map<String, dynamic> checkout) {
+Uri flutterwaveCheckoutUrl(Map<String, dynamic> checkout) {
   final uri = Uri.tryParse('${checkout['authorizationUrl']}');
   if (uri == null ||
       uri.scheme != 'https' ||
-      uri.host != 'checkout.paystack.com' ||
+      uri.host != 'checkout.flutterwave.com' ||
       uri.userInfo.isNotEmpty ||
       uri.hasPort ||
       uri.path == '/' ||
       uri.path.isEmpty) {
-    throw const FormatException('Invalid Paystack checkout destination.');
+    throw const FormatException('Invalid Flutterwave checkout destination.');
   }
   return uri;
 }
@@ -34,12 +34,12 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
   @override
   void initState() {
     super.initState();
-    Uri paystackUrl;
+    Uri flutterwaveUrl;
     try {
-      if (widget.checkout['provider'] != 'paystack') {
+      if (widget.checkout['provider'] != 'flutterwave') {
         throw const FormatException('Unsupported payment provider.');
       }
-      paystackUrl = paystackCheckoutUrl(widget.checkout);
+      flutterwaveUrl = flutterwaveCheckoutUrl(widget.checkout);
     } on FormatException catch (error) {
       _error = error.message;
       return;
@@ -65,7 +65,7 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
               if (mounted) Navigator.pop(context);
               return NavigationDecision.prevent;
             }
-            return target.host == 'checkout.paystack.com' && !target.hasPort
+            return target.host == 'checkout.flutterwave.com' && !target.hasPort
                 ? NavigationDecision.navigate
                 : NavigationDecision.prevent;
           },
@@ -79,7 +79,7 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
           },
         ),
       );
-    _controller!.loadRequest(paystackUrl);
+    _controller!.loadRequest(flutterwaveUrl);
   }
 
   @override
