@@ -10,7 +10,7 @@ class BankTransferPaymentSheet extends StatelessWidget {
     children: [
       ProfileCopy('Bank-transfer payments', heading: true),
       ProfileCopy(
-        'Choose Safe Haven bank transfer when purchasing credits or Premium. Transfer to the account displayed by Safe Haven. Your purchase activates only after the payment is verified.',
+        'Choose Bank transfer when purchasing credits or Premium. Transfer to the account displayed at checkout. Your purchase activates only after the payment is verified.',
       ),
       ProfileCopy(
         'Bank-transfer payments cover one purchase or subscription period. Renew in the app when the paid period ends.',
@@ -56,7 +56,7 @@ class BillingPaymentMethodsScreen extends StatelessWidget {
             title: 'Bank transfer',
             children: [
               ProfileTile(
-                'Safe Haven bank transfer',
+                'Bank transfer',
                 icon: 'renew',
                 subtitle: methods['bankTransfer'] == true
                     ? 'Pay from your bank for Premium or AI credits'

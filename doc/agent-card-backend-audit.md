@@ -1,4 +1,4 @@
-> Historical audit of an earlier implementation. Current financial operations use Sudo and Safe Haven through `/api/finance`; see [live-finance.md](live-finance.md).
+> Historical audit of an earlier implementation. Current financial operations use Sudo and Flutterwave through `/api/finance`; see [live-finance.md](live-finance.md).
 
 # Agent card backend wiring review
 

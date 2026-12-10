@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/di/di.dart';
 import '../../core/errors/api_failure.dart';
@@ -15,10 +16,18 @@ import '../wallet/presentation/widgets/wallet_widgets.dart';
 import 'finance_confirmation.dart';
 import 'finance_repository.dart';
 
-Future<bool> ensureFinanceReady(BuildContext context) async {
+Future<bool> ensureFinanceReady(
+  BuildContext context, {
+  bool bankingOnly = false,
+}) async {
   final repository = FinanceRepository(getIt<ApiClient>());
+  bool ready(Map<String, dynamic> value) =>
+      (value['customer'] as Map<String, dynamic>?)?[bankingOnly
+          ? 'bankStatus'
+          : 'status'] ==
+      'READY';
   final overview = await repository.overview();
-  if ((overview['customer'] as Map<String, dynamic>?)?['status'] == 'READY') {
+  if (ready(overview)) {
     return true;
   }
   if (!context.mounted) return false;
@@ -26,7 +35,7 @@ Future<bool> ensureFinanceReady(BuildContext context) async {
     context,
   ).push<void>(MaterialPageRoute(builder: (_) => const FinanceSetupScreen()));
   final updated = await repository.overview();
-  return (updated['customer'] as Map<String, dynamic>?)?['status'] == 'READY';
+  return ready(updated);
 }
 
 class FinanceSetupScreen extends StatefulWidget {
@@ -45,6 +54,12 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
   String? _error;
   Map<String, dynamic> get _customer =>
       (_overview?['customer'] as Map<String, dynamic>?) ?? {};
+  bool get _setupAvailable =>
+      ((_overview?['capabilities'] as Map<String, dynamic>?) ??
+          {})[_customer['bankStatus'] == 'READY'
+          ? 'configured'
+          : 'bankingConfigured'] ==
+      true;
   @override
   void initState() {
     super.initState();
@@ -122,38 +137,34 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (_) =>
-          _IdentityForm(initialPhone: profile['phone'] as String? ?? ''),
+      builder: (_) => _IdentityForm(
+        initialPhone: profile['phone'] as String? ?? '',
+        banks: const [],
+        needsBank: _customer['bankStatus'] != 'READY',
+      ),
     );
     if (data == null) return;
     final phone = data.remove('phone') as String;
     if (phone != profile['phone']) await _repo.updatePhone(phone);
-    // Safe Haven verifies the bank identity before any Sudo cardholder is created.
-    // The separate Bonde SMS verification flag is not changed by this flow.
-    if (_customer['bankAccountId'] == null ||
-        _customer['bankStatus'] != 'READY') {
-      final identity = {
-        'identityType': data['identityType'],
-        'identityNumber': data['identityNumber'],
-      };
-      final verification = await _repo.post('identity/bank/initiate', identity);
-      if (!mounted) return;
-      final completed = await showDialog<bool>(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => _BankIdentityOtpDialog(
-          onVerify: (otp) async {
-            await _repo.post('identity/bank/complete', {
-              ...identity,
-              'identityId': verification['identityId'],
-              'otp': otp,
-            });
-          },
-        ),
-      );
-      if (completed != true) return;
-      await _load();
+    if (_customer['bankStatus'] != 'READY') {
+      final result = await _repo.post('identity/bank/flutterwave', data);
+      final consentUrl = result['consentUrl'] as String?;
+      if (consentUrl != null) {
+        final uri = Uri.parse(consentUrl);
+        if (uri.scheme != 'https' ||
+            !(uri.host == 'myflutterwave.com' ||
+                uri.host.endsWith('.myflutterwave.com')))
+          throw StateError('Invalid consent destination');
+        if (!await launchUrl(uri, mode: LaunchMode.externalApplication))
+          throw StateError('Could not open identity consent');
+      }
+      return;
     }
+    data.remove('accountNumber');
+    data.remove('bankCode');
+    data.remove('consent');
+    // The selected bank verifies identity before any Sudo cardholder is created.
+    // The separate Bonde SMS verification flag is not changed by this flow.
     if (_customer['sudoStatus'] != 'READY') {
       await _repo.post('identity/cardholder', data);
     }
@@ -190,7 +201,9 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                   ),
                   const SizedBox(height: 12),
                   BondeStatusChip(
-                    label: _customer['bankStatus'] == 'READY'
+                    label: _customer['bankStatus'] == 'REVIEW'
+                        ? 'Verification needs review'
+                        : _customer['bankStatus'] == 'READY'
                         ? 'Bank account verified'
                         : _provisioning
                         ? 'Verification processing'
@@ -201,22 +214,19 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    _customer['status'] == 'READY'
+                    _customer['bankStatus'] == 'REVIEW'
+                        ? 'Your bank setup needs support review. Refresh to check for updates before trying again.'
+                        : _customer['status'] == 'READY'
                         ? 'Your banking verification is complete.'
                         : _customer['bankStatus'] == 'READY'
-                        ? 'Your Safe Haven bank account is ready. Complete card setup to issue cards.'
-                        : 'Verify your identity with Safe Haven to receive bank deposits and issue cards.',
+                        ? 'Your deposit account is ready. Complete card setup using the same verified legal details.'
+                        : 'Verify your identity to receive bank deposits and issue cards. Bank setup may complete asynchronously; use Refresh status to check.',
                   ),
                   const SizedBox(height: 20),
                   if (_customer['status'] != 'READY')
                     BondeButton.primary(
                       showProcessing: false,
-                      onPressed:
-                          _busy ||
-                              _provisioning ||
-                              (_overview!['capabilities']
-                                      as Map<String, dynamic>)['configured'] !=
-                                  true
+                      onPressed: _busy || _provisioning || !_setupAvailable
                           ? null
                           : () => _run(_setup),
                       label: _customer['bankStatus'] == 'READY'
@@ -229,7 +239,9 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                     ),
                   if (_customer['bankAccountNumber'] != null)
                     ListTile(
-                      title: const Text('Safe Haven MFB · NGN'),
+                      title: Text(
+                        '${_customer['bankName'] ?? 'Flutterwave'} · NGN',
+                      ),
                       subtitle: Text(
                         '${_customer['bankAccountName']}\n${_customer['bankAccountNumber']}',
                       ),
@@ -273,7 +285,13 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
 }
 
 class _IdentityForm extends StatefulWidget {
-  const _IdentityForm({required this.initialPhone});
+  const _IdentityForm({
+    required this.initialPhone,
+    this.banks = const [],
+    this.needsBank = true,
+  });
+  final bool needsBank;
+  final List<Map<String, dynamic>> banks;
   final String initialPhone;
   @override
   State<_IdentityForm> createState() => _IdentityFormState();
@@ -296,6 +314,7 @@ class _IdentityFormState extends State<_IdentityForm> {
       field: TextEditingController(),
   };
   String _type = 'BVN';
+  bool _consent = false;
   @override
   void dispose() {
     for (final controller in fields.values) {
@@ -346,15 +365,14 @@ class _IdentityFormState extends State<_IdentityForm> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Use the legal details registered with your bank. Safe Haven sends the identity code to the phone linked to your BVN or NIN. Separate SMS verification is not required.',
+                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here and refresh after completing consent.',
               ),
               const SizedBox(height: 20),
               DropdownButtonFormField<String>(
                 decoration: const InputDecoration(labelText: 'Identity type'),
                 initialValue: _type,
-                items: const [
-                  DropdownMenuItem(value: 'BVN', child: Text('BVN')),
-                  DropdownMenuItem(value: 'NIN', child: Text('NIN')),
+                items: [
+                  const DropdownMenuItem(value: 'BVN', child: Text('BVN')),
                 ],
                 onChanged: (value) => setState(() => _type = value!),
               ),
@@ -363,12 +381,15 @@ class _IdentityFormState extends State<_IdentityForm> {
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: TextFormField(
                     controller: field.value,
-                    obscureText: field.key == 'identityNumber',
+                    obscureText:
+                        field.key == 'identityNumber' ||
+                        field.key == 'accountNumber',
                     keyboardType: field.key == 'phone'
                         ? TextInputType.phone
                         : [
                             'dob',
                             'identityNumber',
+                            'accountNumber',
                             'postalCode',
                           ].contains(field.key)
                         ? TextInputType.number
@@ -400,6 +421,7 @@ class _IdentityFormState extends State<_IdentityForm> {
                         'lastName': 'Legal last name',
                         'dob': 'Date of birth (YYYY-MM-DD)',
                         'identityNumber': 'Identity number',
+                        'accountNumber': 'Your existing bank account number',
                         'line1': 'Residential address',
                         'city': 'City',
                         'state': 'State',
@@ -409,6 +431,10 @@ class _IdentityFormState extends State<_IdentityForm> {
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Required';
+                      }
+                      if (field.key == 'accountNumber' &&
+                          !RegExp(r'^\d{10}$').hasMatch(value.trim())) {
+                        return 'Enter your 10-digit account number';
                       }
                       if (field.key == 'dob' && !validBirthDate(value.trim())) {
                         return 'Enter a valid past date (YYYY-MM-DD)';
@@ -421,13 +447,41 @@ class _IdentityFormState extends State<_IdentityForm> {
                       }
                       if (field.key == 'identityNumber' &&
                           !RegExp(r'^\d{11}$').hasMatch(value.trim())) {
-                        return 'Enter the 11-digit BVN or NIN';
+                        return 'Enter the 11-digit BVN';
                       }
                       return null;
                     },
                   ),
                 ),
               const SizedBox(height: 20),
+              if (widget.needsBank)
+                FormField<bool>(
+                  validator: (_) => _consent
+                      ? null
+                      : 'Consent is required to create your deposit account',
+                  builder: (state) => Column(
+                    children: [
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        value: _consent,
+                        title: const Text(
+                          'I consent to Flutterwave validating my identity and creating a dedicated deposit account.',
+                        ),
+                        onChanged: (v) {
+                          setState(() => _consent = v ?? false);
+                          state.didChange(v);
+                        },
+                      ),
+                      if (state.hasError)
+                        Text(
+                          state.errorText!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               BondeButton.primary(
                 onPressed: () {
                   if (_form.currentState!.validate()) {
@@ -435,6 +489,7 @@ class _IdentityFormState extends State<_IdentityForm> {
                       for (final field in fields.entries)
                         field.key: field.value.text.trim(),
                       'identityType': _type,
+                      if (widget.needsBank) 'consent': _consent,
                     });
                   }
                 },
@@ -448,99 +503,6 @@ class _IdentityFormState extends State<_IdentityForm> {
   );
 }
 
-class _BankIdentityOtpDialog extends StatefulWidget {
-  const _BankIdentityOtpDialog({required this.onVerify});
-  final Future<void> Function(String) onVerify;
-  @override
-  State<_BankIdentityOtpDialog> createState() => _BankIdentityOtpDialogState();
-}
-
-class _BankIdentityOtpDialogState extends State<_BankIdentityOtpDialog> {
-  final _controller = TextEditingController();
-  final _form = GlobalKey<FormState>();
-  bool _busy = false;
-  String? _error;
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  Future<void> _verify() async {
-    if (_busy || !_form.currentState!.validate()) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await widget.onVerify(_controller.text.trim());
-      if (mounted) Navigator.pop(context, true);
-    } catch (error) {
-      if (mounted) {
-        setState(() {
-          _error = error is ApiFailure
-              ? error.message
-              : 'Verification could not be completed. Please try again.';
-        });
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !_busy,
-    child: AlertDialog(
-      title: const Text('Verify your bank identity'),
-      content: Form(
-        key: _form,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Enter the code Safe Haven sent to the phone linked to your BVN or NIN.',
-            ),
-            TextFormField(
-              controller: _controller,
-              enabled: !_busy,
-              obscureText: true,
-              keyboardType: TextInputType.number,
-              autocorrect: false,
-              enableSuggestions: false,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(8),
-              ],
-              decoration: const InputDecoration(
-                labelText: 'Safe Haven verification code',
-              ),
-              validator: (v) => RegExp(r'^\d{4,8}$').hasMatch(v?.trim() ?? '')
-                  ? null
-                  : 'Enter the 4–8 digit code',
-            ),
-            if (_error != null) ErrorView(message: _error!, compact: true),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _busy ? null : () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
-        ),
-        BondeButton.primary(
-          expanded: false,
-          isLoading: _busy,
-          showProcessing: false,
-          onPressed: _busy ? null : _verify,
-          label: 'Verify',
-        ),
-      ],
-    ),
-  );
-}
-
-/// Formats a numeric date without allowing DateTime to silently normalize it.
 class BirthDateInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(

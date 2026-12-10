@@ -73,7 +73,7 @@ class BillingScreen extends StatelessWidget {
               ProfileTile(
                 'Payment methods',
                 icon: 'card',
-                subtitle: 'Wallet and Safe Haven bank-transfer payments',
+                subtitle: 'Wallet and secure bank-transfer payments',
                 onTap: () => context.push('/app/profile/payment-methods'),
               ),
               ProfileTile(

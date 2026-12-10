@@ -68,10 +68,12 @@ class WalletRepository {
     );
   }
 
-  Future<String> withdrawalFee() async {
-    final overview = await FinanceRepository(api).overview();
-    return (overview['capabilities'] as Map<String, dynamic>)['withdrawalFee']
-        as String;
+  Future<String> withdrawalFee({String? amount}) async {
+    final response = await api.get<Map<String, dynamic>>(
+      '/finance/withdrawal-fee',
+      queryParameters: {'amount': amount ?? '0'},
+    );
+    return response.data!['fee'] as String;
   }
 
   Future<Map<String, dynamic>> withdraw({

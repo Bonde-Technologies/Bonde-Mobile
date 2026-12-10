@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/config/app_globals.dart';
+import '../../../core/config/app_lock_policy.dart';
 import '../../../core/constants/endpoints.dart';
 import '../../../core/di/di.dart';
 import '../../../core/models/session_state.dart';
@@ -293,7 +294,7 @@ class SessionCubit extends Cubit<SessionState> {
         SessionState.authenticated(
           session: session,
           isRestoredSession: true,
-          passcodeUnlocked: false,
+          passcodeUnlocked: sessionLockDisabledForTesting,
         ),
       );
 
@@ -316,7 +317,7 @@ class SessionCubit extends Cubit<SessionState> {
           session: session,
           passcodeSet: passcodeSet,
           isRestoredSession: true,
-          passcodeUnlocked: false,
+          passcodeUnlocked: sessionLockDisabledForTesting,
         ),
       )) {
         return;
@@ -396,6 +397,7 @@ class SessionCubit extends Cubit<SessionState> {
   /// the passcode they are being asked for, so asking them for it again on the
   /// next redirect would be absurd.
   void lockPasscodeForInactivity() {
+    if (sessionLockDisabledForTesting) return;
     final current = state;
     if (current is SessionAuthenticated &&
         current.passcodeSet == true &&
