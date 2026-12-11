@@ -163,6 +163,20 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('annual subscriber billing summary uses the annual tariff', (
+    tester,
+  ) async {
+    when(() => api.get<dynamic>('/billing/summary')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(),
+        data: {..._summary, 'plan': 'PREMIUM', 'billingInterval': 'ANNUAL'},
+      ),
+    );
+    await pump(tester, const BillingScreen());
+    expect(find.textContaining('₦72,000.00/year.'), findsOneWidget);
+    expect(find.textContaining('₦6,000.00/month.'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets(
     'bank-transfer selection uses hosted checkout instead of raw card fields',
     (tester) async {
@@ -560,6 +574,99 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('50 credits'), findsWidgets);
       expect(find.text('Credit package purchase'), findsOneWidget);
+      await tester.ensureVisible(find.text('View Receipt'));
+      await tester.tap(find.text('View Receipt'));
+      await tester.pumpAndSettle();
+      expect(find.text('Receipt settled-transaction'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'annual wallet purchase result preserves the annual billing interval',
+    (tester) async {
+      mockImageAssets(tester);
+      final pending = <String, dynamic>{
+        'id': 'order-one',
+        'productId': 'premium-annual',
+        'kind': 'PREMIUM',
+        'amount': '72000.00',
+        'currency': 'NGN',
+        'credits': 1200,
+        'status': 'PENDING',
+        'paymentMethod': 'WALLET',
+        'transactionId': null,
+        'failureReason': null,
+      };
+      when(
+        () => api.post<dynamic>('/billing/orders', data: any(named: 'data')),
+      ).thenAnswer(
+        (_) async => Response(requestOptions: RequestOptions(), data: pending),
+      );
+      when(
+        () => api.post<dynamic>(
+          '/billing/orders/order-one/confirm',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(),
+          data: {
+            ...pending,
+            'status': 'SUCCESS',
+            'transactionId': 'settled-transaction',
+          },
+        ),
+      );
+      when(() => api.get<dynamic>('/billing/orders/order-one')).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(),
+          data: {
+            ...pending,
+            'status': 'SUCCESS',
+            'transactionId': 'settled-transaction',
+          },
+        ),
+      );
+      final router = GoRouter(
+        initialLocation: '/purchase',
+        routes: [
+          GoRoute(
+            path: '/purchase',
+            builder: (_, _) => const PurchaseScreen(
+              productId: 'premium-annual',
+              consent: true,
+            ),
+          ),
+          GoRoute(
+            path: '/app/transactions/:id/receipt',
+            builder: (_, state) =>
+                Scaffold(body: Text('Receipt ${state.pathParameters['id']}')),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Bonde wallet').last);
+      await tester.tap(find.text('Bonde wallet').last);
+      await tester.pump();
+      await tester.ensureVisible(find.text('Pay ₦72,000.00'));
+      await tester.tap(find.text('Pay ₦72,000.00'));
+      await tester.pumpAndSettle();
+      verifyNever(
+        () => api.post<dynamic>(
+          '/billing/orders/order-one/confirm',
+          data: any(named: 'data'),
+        ),
+      );
+      for (final digit in ['1', '2', '3', '4']) {
+        await tester.tap(find.text(digit));
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Premium subscription · Annual'), findsOneWidget);
+      expect(find.text('Premium subscription · Monthly'), findsNothing);
       await tester.ensureVisible(find.text('View Receipt'));
       await tester.tap(find.text('View Receipt'));
       await tester.pumpAndSettle();

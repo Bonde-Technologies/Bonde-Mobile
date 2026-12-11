@@ -503,7 +503,7 @@ class _PurchaseResult extends StatelessWidget {
         Center(
           child: ProfileCopy(
             premium
-                ? 'Premium subscription · Monthly'
+                ? 'Premium subscription · ${order['productId'] == 'premium-annual' ? 'Annual' : 'Monthly'}'
                 : 'Credit package purchase',
           ),
         ),
