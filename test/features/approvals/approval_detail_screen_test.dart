@@ -95,7 +95,7 @@ void main() {
       expect(find.text('Security Review'), findsOneWidget);
       expect(find.text('Purchase approval required'), findsOneWidget);
       expect(
-        find.text("Why does this purchase need approval?"),
+        find.text('Why does this purchase need approval?'),
         findsOneWidget,
       );
       expect(find.text('Verify & Approve'), findsOneWidget);

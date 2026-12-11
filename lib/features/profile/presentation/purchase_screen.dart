@@ -198,6 +198,18 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               }
             }
           }
+          if (result != null &&
+              !['SUCCESS', 'FAIL'].contains(result['status'])) {
+            setState(() => order = result);
+            await refresh();
+            if (context.mounted) {
+              profileMessage(
+                context,
+                'Payment is still pending. Resume this checkout or check its status before making another purchase.',
+              );
+            }
+            return;
+          }
           if (result != null) {
             setState(() {
               order = result;
@@ -379,7 +391,9 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                         methods['bankTransfer'] == true)
                 ? pay
                 : null,
-            label: 'Pay $amount',
+            label: method == 'BANK_TRANSFER' && order?['status'] == 'PENDING'
+                ? 'Resume checkout'
+                : 'Pay $amount',
           ),
           if (orderId != null && method == 'BANK_TRANSFER')
             BondeButton.text(

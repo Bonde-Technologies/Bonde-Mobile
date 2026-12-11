@@ -277,7 +277,7 @@ class _RiskFactorsCard extends StatelessWidget {
             SizedBox(width: context.dsW(8)),
             Flexible(
               child: Text(
-                "Why does this purchase need approval?",
+                'Why does this purchase need approval?',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

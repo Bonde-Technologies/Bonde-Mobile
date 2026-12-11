@@ -263,6 +263,75 @@ void main() {
       );
     },
   );
+  testWidgets(
+    'a pending confirmation never reports failure or offers a new payment',
+    (tester) async {
+      final pending = <String, dynamic>{
+        'id': 'pending-transfer',
+        'productId': 'starter-10',
+        'status': 'PENDING',
+        'paymentMethod': 'BANK_TRANSFER',
+        'amount': '5000.00',
+        'credits': 10,
+      };
+      await ProfilePreferences.instance.local('purchase.starter-10', {
+        'key': 'same-purchase-key',
+        'id': 'pending-transfer',
+        'method': 'BANK_TRANSFER',
+      });
+      when(() => api.get<dynamic>('/billing/catalog')).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(),
+          data: {
+            ..._catalog,
+            'methods': {'wallet': true, 'bankTransfer': true},
+          },
+        ),
+      );
+      when(
+        () => api.get<dynamic>('/billing/orders/pending-transfer'),
+      ).thenAnswer(
+        (_) async =>
+            Response<dynamic>(requestOptions: RequestOptions(), data: pending),
+      );
+      when(
+        () => api.post<dynamic>(
+          '/billing/orders/pending-transfer/confirm',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            Response<dynamic>(requestOptions: RequestOptions(), data: pending),
+      );
+      await pump(tester, const PurchaseScreen(productId: 'starter-10'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Resume checkout'));
+      await tester.tap(find.text('Resume checkout'));
+      await tester.pumpAndSettle();
+      for (final digit in ['1', '2', '3', '4']) {
+        await tester.tap(find.text(digit));
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Payment failed'), findsNothing);
+      expect(find.text('Retry payment'), findsNothing);
+      expect(find.text('Resume checkout'), findsOneWidget);
+      expect(
+        find.text(
+          'Payment is still pending. Resume this checkout or check its status before making another purchase.',
+        ),
+        findsOneWidget,
+      );
+      verifyNever(
+        () => api.post<dynamic>('/billing/orders', data: any(named: 'data')),
+      );
+      expect(
+        (ProfilePreferences.instance.value['purchase.starter-10'] as Map)['id'],
+        'pending-transfer',
+      );
+    },
+  );
+
   for (final size in [
     const Size(320, 568),
     const Size(390, 844),
