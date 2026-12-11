@@ -132,6 +132,43 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets(
+    'confirmed return sends the reviewed amount through the financial command',
+    (tester) async {
+      stubLoaded();
+      getIt.registerSingleton<CardsRepository>(repo);
+      when(
+        () => repo.command(
+          'RETURN',
+          '1234',
+          cardId: 'card_1',
+          currency: 'NGN',
+          amount: '1.00',
+        ),
+      ).thenAnswer((_) async => {'status': 'SUCCEEDED'});
+      await pumpScreen(tester);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Card options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Return funds to wallet'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '1.00');
+      await tester.tap(find.text('Review'));
+      await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
+      verify(
+        () => repo.command(
+          'RETURN',
+          '1234',
+          cardId: 'card_1',
+          currency: 'NGN',
+          amount: '1.00',
+        ),
+      ).called(1);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('renders the card, actions, rules panel and transactions', (
     tester,
   ) async {
