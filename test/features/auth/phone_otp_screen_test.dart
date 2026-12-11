@@ -205,7 +205,7 @@ void main() {
         find.textContaining('+2348•••••••78', findRichText: true),
         findsOneWidget,
       );
-      expect(find.byType(TextField), findsNWidgets(4));
+      expect(find.byType(TextField), findsNWidgets(6));
       expect(find.text('Verify'), findsOneWidget);
       expect(
         find.textContaining('Resend code in 0:59', findRichText: true),
@@ -216,6 +216,19 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  testWidgets('six phone code fields fit a narrow screen with large text', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    tester.view.physicalSize = const Size(320, 700);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pump();
+    expect(find.byType(TextField), findsNWidgets(6));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets('Verify stays disabled until all digits are entered', (
     tester,
@@ -230,7 +243,9 @@ void main() {
     await tester.pump();
     expect(harness.apiClient.postedBodies, isEmpty);
 
-    await fillDigits(tester, '4821');
+    await fillDigits(tester, '48210');
+    expect(verifyButton().enabled, isFalse);
+    await fillDigits(tester, '482103');
     expect(verifyButton().enabled, isTrue);
 
     await tester.pumpWidget(const SizedBox());
@@ -240,7 +255,7 @@ void main() {
     tester,
   ) async {
     final harness = await pumpScreen(tester);
-    await fillDigits(tester, '4821');
+    await fillDigits(tester, '482103');
 
     await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
     await tester.pump();
@@ -252,7 +267,7 @@ void main() {
     expect(harness.apiClient.postedBodies.single, <String, dynamic>{
       'channel': 'PHONE',
       'target': '+2348012345678',
-      'code': '4821',
+      'code': '482103',
     });
     expect(find.text('Home'), findsOneWidget);
   });
@@ -263,7 +278,7 @@ void main() {
       kind: FailureKind.validation,
       message: 'Invalid verification code',
     );
-    await fillDigits(tester, '9999');
+    await fillDigits(tester, '999999');
 
     await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
     await tester.pump();
