@@ -7,6 +7,7 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
+import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/cards/cards_list_cubit.dart';
 import 'package:bonde/features/cards/create_card_cubit.dart';
@@ -180,6 +181,30 @@ void main() {
     ).called(1);
   });
 
+  testWidgets('an unmatched server search shows no matches, then clears', (
+    tester,
+  ) async {
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer((_) async => _page(<CardDto>[sampleCard()]));
+
+    await pumpScreen(tester);
+    await tester.enterText(find.byType(TextField), 'no-such-card');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No cards match'), findsOneWidget);
+    expect(find.text('No cards yet'), findsNothing);
+    expect(find.widgetWithText(BondeButton, 'Create a card'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Weekend spending'), findsOneWidget);
+    expect(find.text('No cards match'), findsNothing);
+  });
+
   testWidgets('the filter sheet applies a status filter server-side', (
     tester,
   ) async {
@@ -297,7 +322,7 @@ void main() {
     await tester.tap(filterButton());
     await tester.pumpAndSettle();
     await tester.tap(filterOption('Merchant-Locked', 0));
-    await tester.tap(filterOption('Retired', 1));
+    await tester.tap(filterOption('Destroyed', 1));
     await tester.tap(find.text('Reset'));
     await tester.pump();
     expect(find.text('Filter cards'), findsOneWidget);

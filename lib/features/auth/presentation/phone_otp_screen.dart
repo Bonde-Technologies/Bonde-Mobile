@@ -16,7 +16,7 @@ import '../../../core/widgets/bonde_snackbar.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
 
-/// Phone-OTP screen: collects the 4-digit SMS code sent to [phone] and submits
+/// Phone-OTP screen: collects the 6-digit SMS code sent to [phone] and submits
 /// it through [AuthVerifyPhoneOtpRequested]. On success the session profile is
 /// refreshed (so the onboarding gate releases) and the user lands on home.
 class PhoneOtpScreen extends StatefulWidget {
@@ -36,10 +36,10 @@ class PhoneOtpScreen extends StatefulWidget {
 
 class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
   final List<TextEditingController> _controllers = List.generate(
-    4,
+    6,
     (_) => TextEditingController(),
   );
-  final List<FocusNode> _focusNodes = List.generate(4, (_) => FocusNode());
+  final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
   late final AuthBloc _bloc;
   late final bool _ownsBloc;
@@ -178,7 +178,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                     ),
                     children: [
                       const TextSpan(
-                        text: 'Enter the 4-digit code we sent to\n',
+                        text: 'Enter the 6-digit code we sent to\n',
                       ),
                       TextSpan(
                         text: _maskedPhone,

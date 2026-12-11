@@ -5,6 +5,7 @@ import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_load_more_indicator.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
@@ -148,6 +149,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     title: 'Notifications',
+    leading: Center(
+      child: BondeBackButton(
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go(AppRoutes.home);
+          }
+        },
+      ),
+    ),
     centerTitle: true,
     background: const BondeBlurBackground(),
     body: BlocProvider<NotificationCubit>.value(

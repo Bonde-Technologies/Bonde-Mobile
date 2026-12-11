@@ -53,12 +53,11 @@ class SessionCubit extends Cubit<SessionState> {
   /// Wall-clock ceiling on the blocking part of the boot: reading tokens plus
   /// the passcode check.
   ///
-  /// Everything upstream of this is bounded by a 30s dio timeout, and each
-  /// attempt re-reads the passcode, so without a budget a cold start on a bad
-  /// connection can sit on `/loading` for minutes. The user asked to be sent
-  /// back to login rather than left waiting, so the boot fails closed instead:
-  /// a session we cannot even confirm is not one we should keep retrying.
-  static const Duration _bootBudget = Duration(seconds: 8);
+  /// Keep startup bounded while allowing a cold API or token-refresh round
+  /// trip to complete. The former eight-second deadline cleared valid sessions
+  /// before a successful cold-start response arrived. Unconfirmed sessions
+  /// still fail closed when this deadline expires.
+  static const Duration _bootBudget = Duration(seconds: 15);
 
   // ---- commands from UI / interceptors ----
 

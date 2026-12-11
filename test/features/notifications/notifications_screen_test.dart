@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
@@ -15,6 +16,7 @@ import 'package:bonde/features/notifications/presentation/notifications_screen.d
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
@@ -136,6 +138,44 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  for (final directEntry in [true, false]) {
+    testWidgets(
+      'back reaches Home after ${directEntry ? 'direct entry' : 'push'}',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester, assets: _iconAssets);
+        final router = GoRouter(
+          initialLocation: directEntry
+              ? AppRoutes.notifications
+              : AppRoutes.home,
+          routes: [
+            GoRoute(
+              path: AppRoutes.home,
+              builder: (_, _) => const Scaffold(body: Text('Home destination')),
+            ),
+            GoRoute(
+              path: AppRoutes.notifications,
+              builder: (_, _) => NotificationsScreen(cubit: cubit),
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+        await tester.pumpWidget(
+          MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        );
+        if (!directEntry) {
+          unawaited(router.push(AppRoutes.notifications));
+        }
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Back'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Home destination'), findsOneWidget);
+        expect(router.routeInformationProvider.value.uri.path, AppRoutes.home);
+      },
+    );
   }
 
   testWidgets('renders the notification cards from the feed', (tester) async {

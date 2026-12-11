@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/profile_preferences.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/theme/theme_cubit.dart';
@@ -12,6 +13,7 @@ import 'package:bonde/features/profile/presentation/profile_screen.dart';
 import 'package:bonde/features/profile/presentation/profile_widgets.dart';
 import 'package:bonde/features/profile/presentation/security_screens.dart';
 import 'package:bonde/features/profile/presentation/settings_screens.dart';
+import 'package:bonde/features/profile/presentation/support_screens.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -123,6 +125,119 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
   }
 
+  Future<void> openSupportForm(WidgetTester tester) async {
+    when(() => api.get<dynamic>('/profile/support')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(path: '/profile/support'),
+        data: <dynamic>[],
+      ),
+    );
+    await pump(tester, const SupportScreen());
+    await tester.ensureVisible(find.text('Contact support'));
+    await tester.tap(find.text('Contact support'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Send request'));
+  }
+
+  testWidgets(
+    'support sheet keeps empty-form validation visible until edited without sending',
+    (tester) async {
+      await openSupportForm(tester);
+      await tester.tap(find.text('Send request'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      expect(
+        find.text('Enter a subject and describe what happened.').hitTestable(),
+        findsOneWidget,
+      );
+      verifyNever(
+        () => api.post<dynamic>('/profile/support', data: any(named: 'data')),
+      );
+      final subject = find.descendant(
+        of: find.byWidgetPredicate(
+          (w) => w is BondeTextField && w.label == 'Subject',
+        ),
+        matching: find.byType(TextField),
+      );
+      await tester.ensureVisible(subject);
+      await tester.enterText(subject, 'Sandbox validation');
+      await tester.pump();
+      expect(
+        find.text('Enter a subject and describe what happened.'),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'support sheet keeps a failed request visible and its draft editable',
+    (tester) async {
+      when(
+        () => api.post<dynamic>('/profile/support', data: any(named: 'data')),
+      ).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.server,
+          message: 'Support is unavailable. Please retry.',
+        ),
+      );
+      await openSupportForm(tester);
+      for (final field in [
+        ('Subject', 'Sandbox validation'),
+        (
+          'How can we help?',
+          'A synthetic request used only in this widget test.',
+        ),
+      ]) {
+        final input = find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is BondeTextField && w.label == field.$1,
+          ),
+          matching: find.byType(TextField),
+        );
+        await tester.ensureVisible(input);
+        await tester.enterText(input, field.$2);
+      }
+      await tester.ensureVisible(find.text('Send request'));
+      await tester.tap(find.text('Send request'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      expect(
+        find.text('Support is unavailable. Please retry.').hitTestable(),
+        findsOneWidget,
+      );
+      expect(find.text('Sandbox validation'), findsOneWidget);
+      expect(find.text('Send request'), findsOneWidget);
+      verify(
+        () => api.post<dynamic>('/profile/support', data: any(named: 'data')),
+      ).called(1);
+    },
+  );
+
+  testWidgets('direct profile entry provides a Home return', (tester) async {
+    mockImageAssets(tester);
+    final router = GoRouter(
+      initialLocation: AppRoutes.profile,
+      routes: [
+        GoRoute(
+          path: AppRoutes.profile,
+          builder: (_, _) => const ProfileScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.home,
+          builder: (_, _) => const Scaffold(body: Text('Home destination')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home destination'), findsOneWidget);
+  });
+
   testWidgets('profile loads actual account and opens the edit flow', (
     tester,
   ) async {
@@ -163,6 +278,20 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('annual subscriber billing summary uses the annual tariff', (
+    tester,
+  ) async {
+    when(() => api.get<dynamic>('/billing/summary')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(),
+        data: {..._summary, 'plan': 'PREMIUM', 'billingInterval': 'ANNUAL'},
+      ),
+    );
+    await pump(tester, const BillingScreen());
+    expect(find.textContaining('₦72,000.00/year.'), findsOneWidget);
+    expect(find.textContaining('₦6,000.00/month.'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets(
     'bank-transfer selection uses hosted checkout instead of raw card fields',
     (tester) async {
@@ -249,6 +378,75 @@ void main() {
       );
     },
   );
+  testWidgets(
+    'a pending confirmation never reports failure or offers a new payment',
+    (tester) async {
+      final pending = <String, dynamic>{
+        'id': 'pending-transfer',
+        'productId': 'starter-10',
+        'status': 'PENDING',
+        'paymentMethod': 'BANK_TRANSFER',
+        'amount': '5000.00',
+        'credits': 10,
+      };
+      await ProfilePreferences.instance.local('purchase.starter-10', {
+        'key': 'same-purchase-key',
+        'id': 'pending-transfer',
+        'method': 'BANK_TRANSFER',
+      });
+      when(() => api.get<dynamic>('/billing/catalog')).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(),
+          data: {
+            ..._catalog,
+            'methods': {'wallet': true, 'bankTransfer': true},
+          },
+        ),
+      );
+      when(
+        () => api.get<dynamic>('/billing/orders/pending-transfer'),
+      ).thenAnswer(
+        (_) async =>
+            Response<dynamic>(requestOptions: RequestOptions(), data: pending),
+      );
+      when(
+        () => api.post<dynamic>(
+          '/billing/orders/pending-transfer/confirm',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            Response<dynamic>(requestOptions: RequestOptions(), data: pending),
+      );
+      await pump(tester, const PurchaseScreen(productId: 'starter-10'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Resume checkout'));
+      await tester.tap(find.text('Resume checkout'));
+      await tester.pumpAndSettle();
+      for (final digit in ['1', '2', '3', '4']) {
+        await tester.tap(find.text(digit));
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Payment failed'), findsNothing);
+      expect(find.text('Retry payment'), findsNothing);
+      expect(find.text('Resume checkout'), findsOneWidget);
+      expect(
+        find.text(
+          'Payment is still pending. Resume this checkout or check its status before making another purchase.',
+        ),
+        findsOneWidget,
+      );
+      verifyNever(
+        () => api.post<dynamic>('/billing/orders', data: any(named: 'data')),
+      );
+      expect(
+        (ProfilePreferences.instance.value['purchase.starter-10'] as Map)['id'],
+        'pending-transfer',
+      );
+    },
+  );
+
   for (final size in [
     const Size(320, 568),
     const Size(390, 844),
@@ -560,6 +758,99 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('50 credits'), findsWidgets);
       expect(find.text('Credit package purchase'), findsOneWidget);
+      await tester.ensureVisible(find.text('View Receipt'));
+      await tester.tap(find.text('View Receipt'));
+      await tester.pumpAndSettle();
+      expect(find.text('Receipt settled-transaction'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'annual wallet purchase result preserves the annual billing interval',
+    (tester) async {
+      mockImageAssets(tester);
+      final pending = <String, dynamic>{
+        'id': 'order-one',
+        'productId': 'premium-annual',
+        'kind': 'PREMIUM',
+        'amount': '72000.00',
+        'currency': 'NGN',
+        'credits': 1200,
+        'status': 'PENDING',
+        'paymentMethod': 'WALLET',
+        'transactionId': null,
+        'failureReason': null,
+      };
+      when(
+        () => api.post<dynamic>('/billing/orders', data: any(named: 'data')),
+      ).thenAnswer(
+        (_) async => Response(requestOptions: RequestOptions(), data: pending),
+      );
+      when(
+        () => api.post<dynamic>(
+          '/billing/orders/order-one/confirm',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(),
+          data: {
+            ...pending,
+            'status': 'SUCCESS',
+            'transactionId': 'settled-transaction',
+          },
+        ),
+      );
+      when(() => api.get<dynamic>('/billing/orders/order-one')).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(),
+          data: {
+            ...pending,
+            'status': 'SUCCESS',
+            'transactionId': 'settled-transaction',
+          },
+        ),
+      );
+      final router = GoRouter(
+        initialLocation: '/purchase',
+        routes: [
+          GoRoute(
+            path: '/purchase',
+            builder: (_, _) => const PurchaseScreen(
+              productId: 'premium-annual',
+              consent: true,
+            ),
+          ),
+          GoRoute(
+            path: '/app/transactions/:id/receipt',
+            builder: (_, state) =>
+                Scaffold(body: Text('Receipt ${state.pathParameters['id']}')),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Bonde wallet').last);
+      await tester.tap(find.text('Bonde wallet').last);
+      await tester.pump();
+      await tester.ensureVisible(find.text('Pay ₦72,000.00'));
+      await tester.tap(find.text('Pay ₦72,000.00'));
+      await tester.pumpAndSettle();
+      verifyNever(
+        () => api.post<dynamic>(
+          '/billing/orders/order-one/confirm',
+          data: any(named: 'data'),
+        ),
+      );
+      for (final digit in ['1', '2', '3', '4']) {
+        await tester.tap(find.text(digit));
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Premium subscription · Annual'), findsOneWidget);
+      expect(find.text('Premium subscription · Monthly'), findsNothing);
       await tester.ensureVisible(find.text('View Receipt'));
       await tester.tap(find.text('View Receipt'));
       await tester.pumpAndSettle();

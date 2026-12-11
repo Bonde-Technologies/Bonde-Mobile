@@ -82,7 +82,7 @@ const Map<CardVariant, String> cardVariantDescriptions = <CardVariant, String>{
   CardVariant.merchantLocked: 'Only works with selected merchants',
   CardVariant.timeLocked: 'Works only during a specific time period',
   CardVariant.categoryLocked: 'Restricts spending to selected categories',
-  CardVariant.budgetLocked: 'Limits total spending to a set amount',
+  CardVariant.budgetLocked: 'Limits monthly spending to a set amount',
   CardVariant.standard:
       'A flexible card for everyday spending with no restrictions',
 };

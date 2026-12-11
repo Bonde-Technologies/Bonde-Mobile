@@ -104,6 +104,9 @@ abstract final class AppRoutes {
       authRoutes.any((r) => location == r || location.startsWith('$r/'));
 }
 
+/// An explicit Home composer action to open after chat initialization.
+enum ChatEntryAction { attachment, voice }
+
 /// Helper builders for parameterized detail routes.
 extension AppRouteArgs on String {
   /// `/app/cards/:id` + id → `/app/cards/123`

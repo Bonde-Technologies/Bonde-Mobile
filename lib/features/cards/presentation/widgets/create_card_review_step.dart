@@ -84,7 +84,7 @@ class CreateCardReviewStep extends StatelessWidget {
                 _divider(context),
                 _ReviewRow(
                   icon: CardAssets.maxLimit,
-                  label: 'Maximum spending limit',
+                  label: 'Per-purchase limit',
                   value: _money(state.maxSpendLimit),
                   onEdit: onEdit == null
                       ? null
@@ -113,7 +113,7 @@ extension on CreateCardReviewStep {
       _divider(context),
       _ReviewRow(
         icon: CardAssets.maxLimit,
-        label: 'Total Budget Limit',
+        label: 'Monthly Budget Limit',
         value: _money(state.monthlyLimit),
         onEdit: onEdit == null ? null : () => onEdit!(CreateCardStep.rules),
       ),
@@ -197,10 +197,10 @@ extension on CreateCardReviewStep {
       'This is a flexible card for everyday spending with no restrictions.',
     CardVariant.budgetLocked =>
       state.allowTopUp
-          ? 'This card will be deactivated once the budget is fully spent. '
-                'You can top up the budget if needed.'
-          : 'This card will be deactivated once the budget is fully spent. '
-                'Top-ups are disabled for this card.',
+          ? 'Purchases are declined when the monthly budget is used. '
+                'Adding funds does not increase the spending limit.'
+          : 'Purchases are declined when the monthly budget is used. '
+                'Adding funds is disabled for this card.',
     CardVariant.selfDestruct =>
       'This card will automatically deactivate and be destroyed after its '
           'configured uses.',

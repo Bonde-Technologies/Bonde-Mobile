@@ -93,31 +93,34 @@ class ProfileScreen extends StatelessWidget {
                     Positioned(
                       right: 0,
                       bottom: 0,
-                      child: InkWell(
-                        onTap: () async {
-                          try {
-                            final image = await ImagePicker().pickImage(
-                              source: ImageSource.gallery,
-                              maxWidth: 1200,
-                              maxHeight: 1200,
-                              imageQuality: 85,
-                            );
-                            if (image == null) return;
-                            await r.avatar('${p['id']}', image);
-                            await refresh();
-                          } catch (e) {
-                            if (context.mounted) {
-                              profileMessage(context, profileError(e));
+                      child: Tooltip(
+                        message: 'Change profile photo',
+                        child: InkWell(
+                          onTap: () async {
+                            try {
+                              final image = await ImagePicker().pickImage(
+                                source: ImageSource.gallery,
+                                maxWidth: 1200,
+                                maxHeight: 1200,
+                                imageQuality: 85,
+                              );
+                              if (image == null) return;
+                              await r.avatar('${p['id']}', image);
+                              await refresh();
+                            } catch (e) {
+                              if (context.mounted) {
+                                profileMessage(context, profileError(e));
+                              }
                             }
-                          }
-                        },
-                        child: CircleAvatar(
-                          radius: context.dsR(13),
-                          backgroundColor: const Color(0xFFFF4500),
-                          foregroundColor: Colors.white,
-                          child: Icon(
-                            Icons.edit_outlined,
-                            size: context.dsR(14),
+                          },
+                          child: CircleAvatar(
+                            radius: context.dsR(13),
+                            backgroundColor: const Color(0xFFFF4500),
+                            foregroundColor: Colors.white,
+                            child: Icon(
+                              Icons.edit_outlined,
+                              size: context.dsR(14),
+                            ),
                           ),
                         ),
                       ),

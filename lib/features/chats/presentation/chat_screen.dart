@@ -36,10 +36,12 @@ class ChatScreen extends StatefulWidget {
     super.key,
     this.chatId,
     this.initialQuery,
+    this.initialAction,
     this.repository,
     this.cubit,
   });
   final String? chatId, initialQuery;
+  final ChatEntryAction? initialAction;
   final ChatsRepository? repository;
   final ChatCubit? cubit;
   @override
@@ -58,6 +60,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _scroll = ScrollController();
   bool _initializing = true;
   bool _mediaBusy = false;
+  bool _initialActionHandled = false;
   final List<ChatFile> _files = [];
   void _mediaError(Object error) {
     if (mounted) {
@@ -220,6 +223,20 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     setState(() => _initializing = false);
     if (query != null && query.isNotEmpty) await _cubit.send(query);
+    if (!_initialActionHandled &&
+        widget.initialAction != null &&
+        _cubit.state.canChat) {
+      _initialActionHandled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        switch (widget.initialAction!) {
+          case ChatEntryAction.attachment:
+            unawaited(_pickFile());
+          case ChatEntryAction.voice:
+            unawaited(_voice());
+        }
+      });
+    }
   }
 
   void _back() {

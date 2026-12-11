@@ -37,7 +37,7 @@ class CardVariantDetails extends StatelessWidget {
         if (variant == CardVariant.budgetLocked)
           _budgetBlock(context)
         else ...<Widget>[
-          _DetailRow(label: 'Limit status', value: _limitStatus),
+          _DetailRow(label: 'Per-purchase limit', value: _limitStatus),
           const Divider(height: 24, color: Brand.background),
           switch (variant) {
             CardVariant.selfDestruct => _DetailRow(
@@ -93,10 +93,8 @@ class CardVariantDetails extends StatelessWidget {
       MoneyFormatter.format(amount, prefix: MoneyFormatter.prefixFor('NGN'));
 
   String get _limitStatus {
-    final limit = card.maxSpendLimit ?? card.monthlyLimit;
-    return limit == null
-        ? 'No spending limit'
-        : '${_money(card.totalSpent)} / ${_money(limit)}';
+    final limit = card.maxSpendLimit;
+    return limit == null ? 'No spending limit' : _money(limit);
   }
 
   String get _usageLimitLabel {

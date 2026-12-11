@@ -88,7 +88,7 @@ enum CardsStatusFilter {
     CardsStatusFilter.active => 'Active',
     CardsStatusFilter.expired => 'Expired',
     CardsStatusFilter.paused => 'Paused',
-    CardsStatusFilter.cancelled => 'Retired',
+    CardsStatusFilter.cancelled => 'Destroyed',
   };
 }
 

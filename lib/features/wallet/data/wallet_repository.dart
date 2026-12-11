@@ -190,4 +190,10 @@ class WalletRepository {
           },
         )).data!,
       );
+
+  Future<void> removeSavedAccount(String id) async {
+    await api.delete<dynamic>(
+      '${Endpoints.walletBankAccounts}/${Uri.encodeComponent(id)}',
+    );
+  }
 }

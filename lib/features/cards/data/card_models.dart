@@ -233,11 +233,16 @@ sealed class CardDto with _$CardDto {
 
   String get stateLabel => effectiveStatus == 'REVIEW'
       ? 'Review required'
+      : status == CardStatus.cancelled &&
+            !isRetired &&
+            externalReferenceId == null &&
+            cardNumberLast4 == '0000'
+      ? 'Not issued'
       : switch (stateStatus) {
           CardStateStatus.active => 'Active',
           CardStateStatus.paused => 'Paused',
           CardStateStatus.expired => 'Expired',
-          CardStateStatus.destroyed => isRetired ? 'Retired' : 'Closed',
+          CardStateStatus.destroyed => isRetired ? 'Destroyed' : 'Closed',
         };
 
   String get cardTypeLabel =>

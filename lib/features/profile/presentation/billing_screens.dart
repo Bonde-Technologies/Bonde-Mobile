@@ -17,6 +17,12 @@ class BillingScreen extends StatelessWidget {
     load: loadBilling,
     builder: (context, p, r, refresh) {
       final c = p['credits'] as Map<String, dynamic>;
+      final annual = p['billingInterval'] == 'ANNUAL';
+      final catalog = p['catalog'] as Map<String, dynamic>;
+      final product = catalog[annual ? 'annual' : 'premium'] as Map?;
+      final price = product == null
+          ? ''
+          : '${billingMoney(product['amount'])}/${annual ? 'year' : 'month'}. ';
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -44,7 +50,7 @@ class BillingScreen extends StatelessWidget {
                     ),
                     ProfileCopy(
                       p['plan'] == 'PREMIUM'
-                          ? '${billingMoney(((p['catalog'] as Map<String, dynamic>)['premium'] as Map<String, dynamic>)['amount'])}/month. Active subscription with AI credits and card allowance.'
+                          ? '${price}Active subscription with AI credits and card allowance.'
                           : 'Basic wallet and cards. ${welcomeCreditsDescription(p)}. No monthly plan charge.',
                     ),
                     BondeButton.primary(

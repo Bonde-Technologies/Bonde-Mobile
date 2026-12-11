@@ -200,7 +200,7 @@ class _PhoneVerificationHeader extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
           child: Text(
-            'We will send you a 4-digit confirmation code\nvia sms',
+            'We will send you a 6-digit confirmation code\nvia sms',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white60,

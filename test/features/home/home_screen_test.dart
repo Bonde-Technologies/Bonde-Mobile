@@ -277,7 +277,11 @@ void main() {
         GoRoute(
           path: AppRoutes.chat,
           builder: (_, state) => _Destination(
-            state.extra is String ? 'Chat: ${state.extra}' : 'Chat welcome',
+            state.extra is String
+                ? 'Chat: ${state.extra}'
+                : state.extra is ChatEntryAction
+                ? 'Chat action: ${(state.extra as ChatEntryAction).name}'
+                : 'Chat welcome',
           ),
         ),
         GoRoute(
@@ -339,6 +343,22 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets('a partial load displays a stale-information notice', (
+    tester,
+  ) async {
+    when(repository.wallet).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'offline'),
+    );
+    await pumpHome(tester);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Some information may be out of date. Pull down to refresh.'),
+      findsOneWidget,
+    );
+    expect(find.text('Total Balance'), findsOneWidget);
+  });
+
   testWidgets('notification bell updates when unread notifications change', (
     tester,
   ) async {
@@ -383,6 +403,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Chat welcome'), findsOneWidget);
   });
+  for (final entry in [
+    ('Add content', ChatEntryAction.attachment),
+    ('Voice input', ChatEntryAction.voice),
+  ]) {
+    testWidgets('Home ${entry.$1} opens its matching chat action', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      final button = entry.$2 == ChatEntryAction.voice
+          ? find.byTooltip(entry.$1)
+          : find.bySemanticsLabel(entry.$1);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.text('Chat action: ${entry.$2.name}'), findsOneWidget);
+    });
+  }
   testWidgets(
     'sending from the home composer carries the initial query into chat',
     (tester) async {
@@ -685,7 +722,8 @@ void main() {
     await pumpHome(tester);
 
     expect(find.text('Bonde Insight'), findsOneWidget);
-    expect(find.textContaining('monthly card limit spent'), findsOneWidget);
+    expect(find.textContaining('Card purchases this month:'), findsOneWidget);
+    expect(find.textContaining('Active monthly card budgets:'), findsOneWidget);
   });
 
   testWidgets('falls back to honest copy when no card limit exists', (
@@ -696,7 +734,7 @@ void main() {
     await pumpHome(tester);
 
     expect(
-      find.textContaining('Add a card to track your spending'),
+      find.textContaining('Set a card budget to manage monthly spending.'),
       findsOneWidget,
     );
   });

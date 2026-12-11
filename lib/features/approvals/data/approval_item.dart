@@ -212,8 +212,8 @@ sealed class ApprovalItem with _$ApprovalItem {
   /// `thresholdWarning` — the backend has no dedicated factor list.
   List<String> get riskFactors => thresholdWarning
       ? <String>[
-          'This transaction is larger than your typical spending, which '
-              'matches the lender threshold review.',
+          'This purchase matches your configured approval rules. '
+              'Review the merchant and amount before approving a retry.',
         ]
       : const <String>[];
 

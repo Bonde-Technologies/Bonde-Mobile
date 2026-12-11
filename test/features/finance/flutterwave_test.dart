@@ -68,6 +68,34 @@ void main() {
       );
     }
   });
+  test('Flutterwave sandbox checkout host requires explicit test mode', () {
+    const sandbox =
+        'https://checkout-v2.dev-flutterwave.com/v3/hosted/pay/test';
+    expect(
+      flutterwaveCheckoutUrl({
+        'authorizationUrl': sandbox,
+        'environment': 'test',
+      }).host,
+      'checkout-v2.dev-flutterwave.com',
+    );
+    for (final mode in [null, 'live']) {
+      expect(
+        () => flutterwaveCheckoutUrl({
+          'authorizationUrl': sandbox,
+          'environment': mode,
+        }),
+        throwsFormatException,
+      );
+    }
+    expect(
+      () => flutterwaveCheckoutUrl({
+        'authorizationUrl':
+            'https://checkout-v2.dev-flutterwave.com.evil.test/pay',
+        'environment': 'test',
+      }),
+      throwsFormatException,
+    );
+  });
   test('withdrawal fees use the server provider quote', () async {
     final api = MockApi();
     when(
