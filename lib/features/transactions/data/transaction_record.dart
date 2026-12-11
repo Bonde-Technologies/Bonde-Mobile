@@ -10,6 +10,7 @@ class TransactionRecord {
        card =
            cardSummary ?? TransactionCardSummary.fromMetadata(json['metadata']),
        type = json['type'] as String,
+       isIncoming = json['isIncoming'] as bool? ?? false,
        status = json['status'] as String,
        approvalStatus = json['approvalStatus'] as String? ?? 'PENDING',
        amount = json['amount'] as String,
@@ -22,6 +23,7 @@ class TransactionRecord {
        );
 
   final String id, type, status, approvalStatus, amount, currency;
+  final bool isIncoming;
   final String? cardId;
   final TransactionCardSummary? card;
   final DateTime createdAt;
@@ -56,7 +58,7 @@ class TransactionRecord {
         : type;
   }
 
-  bool get isCredit => type == 'DEPOSIT';
+  bool get isCredit => isIncoming || type == 'DEPOSIT';
   String get statusLabel {
     if (status == 'FAIL') return 'Failed';
     if (approvalStatus == 'DECLINED') return 'Declined';

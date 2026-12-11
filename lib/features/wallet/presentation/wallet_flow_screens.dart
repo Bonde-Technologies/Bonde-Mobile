@@ -253,6 +253,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
   Map<String, dynamic>? _wallet;
   List<WithdrawalAccount> _accounts = [];
   String? _error;
+  String? _removingId;
   @override
   void initState() {
     super.initState();
@@ -299,6 +300,46 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
     );
     if (account != null && mounted) await _open(account);
     if (mounted) await _load();
+  }
+
+  Future<void> _remove(WithdrawalAccount account) async {
+    if (_removingId != null || account.id == null) return;
+    setState(() => _removingId = account.id);
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Remove bank account?'),
+          content: Text(
+            '${account.bank.name} •${account.number.substring(account.number.length - 4)}\nYou can add it again later.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Remove'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      await _repo.removeSavedAccount(account.id!);
+      if (!mounted) return;
+      await _load();
+      if (mounted) {
+        getIt<UiFeedbackService>().showSnackBar(
+          'Bank account removed',
+          type: FeedbackType.success,
+        );
+      }
+    } catch (error) {
+      if (mounted) walletError(error);
+    } finally {
+      if (mounted) setState(() => _removingId = null);
+    }
   }
 
   @override
@@ -350,8 +391,22 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                       subtitle: Text(
                         '•••• ${account.number.substring(account.number.length - 4)}\n${account.name}',
                       ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => _open(account),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (account.id != null)
+                            IconButton(
+                              tooltip:
+                                  'Remove ${account.bank.name} account ending ${account.number.substring(account.number.length - 4)}',
+                              onPressed: _removingId == null
+                                  ? () => _remove(account)
+                                  : null,
+                              icon: const Icon(Icons.delete_outline),
+                            ),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                      onTap: _removingId == null ? () => _open(account) : null,
                     ),
                   ),
                 ),

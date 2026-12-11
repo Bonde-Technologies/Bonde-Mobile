@@ -258,6 +258,66 @@ void main() {
       );
     },
   );
+  for (final remove in [false, true]) {
+    testWidgets('saved bank removal requires confirmation: $remove', (
+      tester,
+    ) async {
+      const saved = WithdrawalAccount(
+        id: 'saved-account-1',
+        bank: bank,
+        number: '0690000034',
+        name: 'VERIFIED OWNER',
+      );
+      var accounts = <WithdrawalAccount>[saved];
+      when(() => repo.savedAccounts()).thenAnswer((_) async => accounts);
+      when(() => repo.removeSavedAccount(saved.id!)).thenAnswer((_) async {
+        accounts = [];
+      });
+      await pump(tester, WithdrawScreen(repository: repo));
+      await tester.tap(
+        find.byTooltip('Remove Access Bank account ending 0034'),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Remove bank account?'), findsOneWidget);
+      await tester.tap(find.text(remove ? 'Remove' : 'Cancel'));
+      await tester.pumpAndSettle();
+      if (remove) {
+        verify(() => repo.removeSavedAccount(saved.id!)).called(1);
+        expect(find.text('Access Bank'), findsNothing);
+        expect(find.text('Bank account removed'), findsOneWidget);
+      } else {
+        verifyNever(() => repo.removeSavedAccount(any()));
+        expect(find.text('Access Bank'), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+  testWidgets(
+    'failed saved bank removal keeps the account available to retry',
+    (tester) async {
+      const saved = WithdrawalAccount(
+        id: 'saved-account-1',
+        bank: bank,
+        number: '0690000034',
+        name: 'VERIFIED OWNER',
+      );
+      when(() => repo.savedAccounts()).thenAnswer((_) async => [saved]);
+      when(() => repo.removeSavedAccount(saved.id!)).thenThrow(
+        const ApiFailure(kind: FailureKind.network, message: 'Try again'),
+      );
+      await pump(tester, WithdrawScreen(repository: repo));
+      await tester.tap(
+        find.byTooltip('Remove Access Bank account ending 0034'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove'));
+      await tester.pumpAndSettle();
+      expect(find.text('Access Bank'), findsOneWidget);
+      expect(find.text('Bank account removed'), findsNothing);
+      expect(find.text('Try again'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets(
     'save checkbox links a verified account to backend and returns its ID',
     (tester) async {
