@@ -4,6 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../core/widgets/bonde_scaffold.dart';
 
+const _sudoSecureFrameHost = 'proxy-iframe-main.sudoafrica.site';
+
+bool allowSecureCardNavigation(String url, {required bool isMainFrame}) {
+  if (url == 'about:blank') return true;
+  if (isMainFrame) return false;
+  final uri = Uri.tryParse(url);
+  final host = uri?.host ?? '';
+  return uri?.scheme == 'https' &&
+      (host == _sudoSecureFrameHost ||
+          host == 'securepro.xyz' ||
+          host.endsWith('.securepro.xyz') ||
+          host.endsWith('.sudo.cards'));
+}
+
 class SecureCardScreen extends StatefulWidget {
   const SecureCardScreen({
     super.key,
@@ -30,20 +44,13 @@ class _SecureCardScreenState extends State<SecureCardScreen>
       ..setBackgroundColor(const Color(0xff151515))
       ..setNavigationDelegate(
         NavigationDelegate(
-          onNavigationRequest: (request) {
-            final uri = Uri.tryParse(request.url);
-            if (request.url == 'about:blank') {
-              return NavigationDecision.navigate;
-            }
-            if (request.isMainFrame) return NavigationDecision.prevent;
-            final host = uri?.host ?? '';
-            return uri?.scheme == 'https' &&
-                    (host == 'securepro.xyz' ||
-                        host.endsWith('.securepro.xyz') ||
-                        host.endsWith('.sudo.cards'))
-                ? NavigationDecision.navigate
-                : NavigationDecision.prevent;
-          },
+          onNavigationRequest: (request) =>
+              allowSecureCardNavigation(
+                request.url,
+                isMainFrame: request.isMainFrame,
+              )
+              ? NavigationDecision.navigate
+              : NavigationDecision.prevent,
           onWebResourceError: (error) {
             if (error.isForMainFrame == true && mounted) {
               setState(
@@ -95,7 +102,7 @@ class _SecureCardScreenState extends State<SecureCardScreen>
 String secureCardHtml(Map<String, dynamic> session, bool production) {
   String js(Object? value) => jsonEncode(value).replaceAll('<', r'\u003c');
   return '''<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://js.securepro.xyz; style-src 'unsafe-inline'; frame-src https://*.securepro.xyz https://*.sudo.cards; connect-src https://*.securepro.xyz https://*.sudo.cards;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://js.securepro.xyz; style-src 'unsafe-inline'; frame-src https://$_sudoSecureFrameHost https://*.securepro.xyz https://*.sudo.cards; connect-src https://*.securepro.xyz https://*.sudo.cards;">
 <style>body{font:18px sans-serif;color:white;background:#151515;padding:24px}iframe{width:100%;border:0;height:48px}label{display:block;margin-top:24px}</style></head>
 <body><label>Card number</label><div id="number"></div><label>Security code</label><div id="cvv2"></div>
 <script src="https://js.securepro.xyz/sudo-show/1.1/ACiWvWF9tYAez4M498DHs.min.js"></script>

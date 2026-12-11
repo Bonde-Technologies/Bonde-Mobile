@@ -250,9 +250,29 @@ void main() {
       expect(html, contains(r'\u003c/script>'));
       expect(html, isNot(contains('<script>alert(1)')));
       expect(html, contains('Content-Security-Policy'));
+      expect(
+        html,
+        contains('frame-src https://proxy-iframe-main.sudoafrica.site '),
+      );
+      expect(html, isNot(contains('https://*.sudoafrica.site')));
       expect(html, isNot(contains('JavascriptChannel')));
     },
   );
+
+  test('secure provider frames cannot navigate the app to other sites', () {
+    const frame = 'https://proxy-iframe-main.sudoafrica.site/v1.1';
+    expect(allowSecureCardNavigation(frame, isMainFrame: false), isTrue);
+    expect(allowSecureCardNavigation(frame, isMainFrame: true), isFalse);
+    for (final url in [
+      'http://proxy-iframe-main.sudoafrica.site/v1.1',
+      'https://proxy-iframe-main.sudoafrica.site.evil.example/v1.1',
+      'https://other.sudoafrica.site/v1.1',
+      'https://example.com',
+    ]) {
+      expect(allowSecureCardNavigation(url, isMainFrame: false), isFalse);
+    }
+    expect(allowSecureCardNavigation('about:blank', isMainFrame: true), isTrue);
+  });
 
   testWidgets(
     'banking setup respects provider availability and exposes recovery activity',
