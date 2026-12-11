@@ -67,7 +67,6 @@ class _PlanScreenState extends State<PlanScreen> {
               'BONDE AI while credits are available',
               '${welcomeCreditsDescription(p)}; no monthly renewal',
               'Buy more AI credits without upgrading',
-              '2% deposit fee unchanged',
             ],
             label: p['plan'] == 'FREE' ? 'Stay on Free' : 'Manage subscription',
             onPressed: p['plan'] == 'FREE'
@@ -95,7 +94,6 @@ class _PlanScreenState extends State<PlanScreen> {
               annual
                   ? '${creditCount(premium['monthlyCredits'] ?? 100)} AI credits each month'
                   : '${creditCount(premium['credits'])} AI credits per monthly billing period',
-              '2% deposit fee unchanged',
             ],
             label: p['plan'] == 'PREMIUM'
                 ? 'Current plan'
