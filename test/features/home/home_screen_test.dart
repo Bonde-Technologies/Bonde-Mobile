@@ -685,7 +685,8 @@ void main() {
     await pumpHome(tester);
 
     expect(find.text('Bonde Insight'), findsOneWidget);
-    expect(find.textContaining('monthly card limit spent'), findsOneWidget);
+    expect(find.textContaining('Card purchases this month:'), findsOneWidget);
+    expect(find.textContaining('Active monthly card budgets:'), findsOneWidget);
   });
 
   testWidgets('falls back to honest copy when no card limit exists', (
@@ -696,7 +697,7 @@ void main() {
     await pumpHome(tester);
 
     expect(
-      find.textContaining('Add a card to track your spending'),
+      find.textContaining('Set a card budget to manage monthly spending.'),
       findsOneWidget,
     );
   });

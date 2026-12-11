@@ -341,14 +341,16 @@ class _HomeContentState extends State<_HomeContent>
     );
   }
 
-  /// `CardDto.totalSpent` is cumulative rather than period-scoped, so the copy
-  /// deliberately says "spent against" instead of claiming a monthly window.
+  /// Spending covers all cards; budgets cover only active budgeted cards.
+  /// Keep these separate so unrelated purchases do not appear to exceed a cap.
   String _insightBody(CardSpend? spend) {
-    if (spend == null || !spend.hasLimit) {
-      return 'Add a card to track your spending against a monthly limit.';
+    if (spend == null) return 'Add a card to track your spending.';
+    final purchases =
+        'Card purchases this month: ${MoneyFormatter.format(spend.spent)}.';
+    if (!spend.hasLimit) {
+      return '$purchases Set a card budget to manage monthly spending.';
     }
-    return '${MoneyFormatter.format(spend.spent)} of your '
-        '${MoneyFormatter.format(spend.limit)} monthly card limit spent.';
+    return '$purchases Active monthly card budgets: ${MoneyFormatter.format(spend.limit)}.';
   }
 }
 

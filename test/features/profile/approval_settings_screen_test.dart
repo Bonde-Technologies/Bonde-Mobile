@@ -25,7 +25,7 @@ void main() {
     api = _Api();
     finance = _Finance();
     getIt.registerSingleton<ApiClient>(api);
-    getIt.registerSingleton<FinanceRepository>(finance);
+
     registerFinanceConfirmation();
     when(() => api.get<dynamic>('/thresholds?pageSize=100')).thenAnswer(
       (_) async => Response<dynamic>(
@@ -39,13 +39,18 @@ void main() {
   });
   tearDown(() => getIt.reset());
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    bool useDefaultFinance = false,
+  }) async {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
         theme: BondeTheme.dark(),
-        home: const ApprovalSettingsScreen(),
+        home: ApprovalSettingsScreen(
+          finance: useDefaultFinance ? null : finance,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -53,6 +58,26 @@ void main() {
     await tester.tap(find.text('Approval amount'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'default screen creates its finance repository without a DI registration',
+    (tester) async {
+      when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.network,
+          message: 'Overview unavailable',
+        ),
+      );
+      await pump(tester, useDefaultFinance: true);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      await completeFinanceConfirmation(tester);
+      verify(
+        () => api.get<Map<String, dynamic>>('/finance/overview'),
+      ).called(1);
+      expect(find.text('Overview unavailable'), findsOneWidget);
+    },
+  );
 
   testWidgets('invalid amount cannot reach passcode or save', (tester) async {
     await pump(tester);

@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/di/di.dart';
+import '../../../core/network/api_client.dart';
 import '../../finance/finance_confirmation.dart';
 import '../../finance/finance_repository.dart';
 import 'profile_widgets.dart';
 
 /// Approval controls use the same passcode and durable commands as payments.
 class ApprovalSettingsScreen extends StatefulWidget {
-  const ApprovalSettingsScreen({super.key});
+  const ApprovalSettingsScreen({super.key, this.finance});
+  final FinanceRepository? finance;
 
   @override
   State<ApprovalSettingsScreen> createState() => _ApprovalSettingsScreenState();
 }
 
 class _ApprovalSettingsScreenState extends State<ApprovalSettingsScreen> {
+  late final _finance = widget.finance ?? FinanceRepository(getIt<ApiClient>());
   bool _busy = false;
 
   Future<void> _save(
@@ -30,7 +33,7 @@ class _ApprovalSettingsScreenState extends State<ApprovalSettingsScreen> {
         reason: 'Enter your passcode to change purchase approval rules',
       );
       if (passcode == null || !mounted) return;
-      final result = await getIt<FinanceRepository>().execute({
+      final result = await _finance.execute({
         'kind': 'THRESHOLDS',
         'currency': 'NGN',
         'amount': '0.00',
