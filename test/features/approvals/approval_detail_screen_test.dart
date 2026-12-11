@@ -93,9 +93,9 @@ void main() {
       );
 
       expect(find.text('Security Review'), findsOneWidget);
-      expect(find.text('Unusual Activity Detected'), findsOneWidget);
+      expect(find.text('Purchase approval required'), findsOneWidget);
       expect(
-        find.text("What's unusual about this transaction?"),
+        find.text("Why does this purchase need approval?"),
         findsOneWidget,
       );
       expect(find.text('Verify & Approve'), findsOneWidget);

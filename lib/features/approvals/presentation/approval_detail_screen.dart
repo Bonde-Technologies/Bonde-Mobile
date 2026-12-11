@@ -137,7 +137,7 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
         if (item.kind == ApprovalKind.securityReview)
           const ApprovalStatusBanner(
             variant: ApprovalBannerVariant.security,
-            title: 'Unusual Activity Detected',
+            title: 'Purchase approval required',
             subtitle: 'Verification required for approval.',
           ),
         if (item.kind == ApprovalKind.renewal ||
@@ -277,7 +277,7 @@ class _RiskFactorsCard extends StatelessWidget {
             SizedBox(width: context.dsW(8)),
             Flexible(
               child: Text(
-                "What's unusual about this transaction?",
+                "Why does this purchase need approval?",
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

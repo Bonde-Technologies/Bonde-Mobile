@@ -193,6 +193,7 @@ class _ApprovalAmountDialogState extends State<_ApprovalAmountDialog> {
       decoration: InputDecoration(
         labelText: 'Require approval above',
         errorText: _error,
+        errorMaxLines: 3,
       ),
       onSubmitted: (_) => _submit(),
     ),
