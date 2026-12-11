@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/profile_preferences.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/theme/theme_cubit.dart';
@@ -122,6 +123,31 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
   }
+
+  testWidgets('direct profile entry provides a Home return', (tester) async {
+    mockImageAssets(tester);
+    final router = GoRouter(
+      initialLocation: AppRoutes.profile,
+      routes: [
+        GoRoute(
+          path: AppRoutes.profile,
+          builder: (_, _) => const ProfileScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.home,
+          builder: (_, _) => const Scaffold(body: Text('Home destination')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home destination'), findsOneWidget);
+  });
 
   testWidgets('profile loads actual account and opens the edit flow', (
     tester,
