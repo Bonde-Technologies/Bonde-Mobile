@@ -21,6 +21,23 @@ class ChatSubscriptionCard extends StatefulWidget {
 class _ChatSubscriptionCardState extends State<ChatSubscriptionCard> {
   bool _busy = false;
   String? _notice;
+
+  @override
+  void initState() {
+    super.initState();
+    subscriptionReminderRevision.addListener(_reminderChanged);
+  }
+
+  void _reminderChanged() {
+    if (mounted && _notice != null) setState(() => _notice = null);
+  }
+
+  @override
+  void dispose() {
+    subscriptionReminderRevision.removeListener(_reminderChanged);
+    super.dispose();
+  }
+
   Future<void> _remind() async {
     if (_busy) return;
     final now = DateTime.now();
