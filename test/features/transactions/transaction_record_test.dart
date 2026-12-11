@@ -20,6 +20,29 @@ void main() {
     expect(credit.signedAmount, '+\$75.00');
     expect(credit.amount, '75.00');
   });
+  test(
+    'card returns use the server credit direction in details and receipts',
+    () {
+      final returned = TransactionRecord.fromJson({
+        ...transactionJson(type: 'TRANSFER'),
+        'isIncoming': true,
+        'amount': '84.62',
+      });
+      expect(returned.signedAmount, '+₦84.62');
+      expect(
+        returned.details.any((row) => row.label == 'Amount credited'),
+        isTrue,
+      );
+      expect(returned.details.any((row) => row.label == 'Total paid'), isFalse);
+      final allocated = TransactionRecord.fromJson({
+        ...transactionJson(type: 'TRANSFER'),
+        'isIncoming': false,
+        'amount': '100.00',
+      });
+      expect(allocated.signedAmount, '-₦100.00');
+      expect(allocated.details.any((row) => row.label == 'Total paid'), isTrue);
+    },
+  );
   for (final kind in [
     'PAYMENT_REVERSAL',
     'PREMIUM_SUBSCRIPTION',

@@ -1,11 +1,14 @@
 import 'dart:math';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../core/constants/endpoints.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import 'chat_models.dart';
+
+final subscriptionReminderRevision = ValueNotifier<int>(0);
 
 Future<Uint8List> readChatFileBytes(
   Stream<Uint8List> stream, {
@@ -39,6 +42,7 @@ class ChatsRepository {
         'dueAt': dueAt.toUtc().toIso8601String(),
       },
     );
+    subscriptionReminderRevision.value++;
   }
 
   Future<List<Map<String, dynamic>>> subscriptionReminders() async =>
@@ -47,6 +51,7 @@ class ChatsRepository {
           .toList();
   Future<void> cancelSubscriptionReminder(String id) async {
     await api.delete<dynamic>('/subscription-reminders/$id');
+    subscriptionReminderRevision.value++;
   }
 
   final Map<String, Map<String, dynamic>> _turns = {};

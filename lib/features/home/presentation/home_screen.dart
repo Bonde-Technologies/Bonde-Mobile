@@ -252,6 +252,18 @@ class _HomeContentState extends State<_HomeContent>
             },
           ),
           SizedBox(height: context.dsH(24)),
+          if (state.error case final message?) ...[
+            Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: context.dsH(16)),
+                child: Text(
+                  message,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+            ),
+          ],
           BondeBalanceCard(
             label: 'Total Balance',
             balance: state.balance == null
@@ -325,6 +337,10 @@ class _HomeContentState extends State<_HomeContent>
             talkSubtitle:
                 'Ask about your finance, budget management, or subscriptions.',
             onOpenChat: () => _openPage(AppRoutes.chat),
+            onAddPressed: () =>
+                context.push(AppRoutes.chat, extra: ChatEntryAction.attachment),
+            onMicPressed: () =>
+                context.push(AppRoutes.chat, extra: ChatEntryAction.voice),
             onSendPressed: (String query) =>
                 context.push(AppRoutes.chat, extra: query),
           ),
@@ -341,14 +357,16 @@ class _HomeContentState extends State<_HomeContent>
     );
   }
 
-  /// `CardDto.totalSpent` is cumulative rather than period-scoped, so the copy
-  /// deliberately says "spent against" instead of claiming a monthly window.
+  /// Spending covers all cards; budgets cover only active budgeted cards.
+  /// Keep these separate so unrelated purchases do not appear to exceed a cap.
   String _insightBody(CardSpend? spend) {
-    if (spend == null || !spend.hasLimit) {
-      return 'Add a card to track your spending against a monthly limit.';
+    if (spend == null) return 'Add a card to track your spending.';
+    final purchases =
+        'Card purchases this month: ${MoneyFormatter.format(spend.spent)}.';
+    if (!spend.hasLimit) {
+      return '$purchases Set a card budget to manage monthly spending.';
     }
-    return '${MoneyFormatter.format(spend.spent)} of your '
-        '${MoneyFormatter.format(spend.limit)} monthly card limit spent.';
+    return '$purchases Active monthly card budgets: ${MoneyFormatter.format(spend.limit)}.';
   }
 }
 

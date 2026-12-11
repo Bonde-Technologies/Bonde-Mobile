@@ -178,6 +178,7 @@ void main() {
       expect(loaded.profile, _profile);
       expect(loaded.transactions, [_transaction]);
       expect(loaded.isRefreshing, false);
+      expect(loaded.error, contains('may be out of date'));
     },
   );
 
@@ -216,6 +217,7 @@ void main() {
     expect(loaded.balance?.balance, '125000.50');
     expect(loaded.profile?.firstName, 'Ada');
     expect(loaded.transactions, isEmpty);
+    expect(loaded.error, isNotNull);
     verify(() => log.error(any(), any(), any())).called(1);
   });
 
@@ -284,6 +286,26 @@ void main() {
     expect(after.balance?.balance, before.balance?.balance);
     expect(after.isRefreshing, isFalse);
   });
+
+  test(
+    'failed refresh preserves balance and recovery clears stale notice',
+    () async {
+      await cubit.load();
+      const offline = ApiFailure(kind: FailureKind.network, message: 'offline');
+      when(repository.wallet).thenThrow(offline);
+
+      await cubit.refresh();
+      final stale = cubit.state as HomeLoaded;
+      expect(stale.balance, _balance);
+      expect(stale.error, contains('may be out of date'));
+
+      when(repository.wallet).thenAnswer((_) async => _balance);
+      await cubit.refresh();
+      final recovered = cubit.state as HomeLoaded;
+      expect(recovered.balance, _balance);
+      expect(recovered.error, isNull);
+    },
+  );
 
   test('refresh before any successful load falls back to load', () async {
     final expectation = expectLater(

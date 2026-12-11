@@ -5,7 +5,9 @@ Uri flutterwaveCheckoutUrl(Map<String, dynamic> checkout) {
   final uri = Uri.tryParse('${checkout['authorizationUrl']}');
   if (uri == null ||
       uri.scheme != 'https' ||
-      uri.host != 'checkout.flutterwave.com' ||
+      !(uri.host == 'checkout.flutterwave.com' ||
+          (checkout['environment'] == 'test' &&
+              uri.host == 'checkout-v2.dev-flutterwave.com')) ||
       uri.userInfo.isNotEmpty ||
       uri.hasPort ||
       uri.path == '/' ||
@@ -65,7 +67,9 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
               if (mounted) Navigator.pop(context);
               return NavigationDecision.prevent;
             }
-            return target.host == 'checkout.flutterwave.com' && !target.hasPort
+            return (target.host == 'checkout.flutterwave.com' ||
+                        target.host == flutterwaveUrl.host) &&
+                    !target.hasPort
                 ? NavigationDecision.navigate
                 : NavigationDecision.prevent;
           },

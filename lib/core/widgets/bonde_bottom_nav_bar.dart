@@ -118,22 +118,26 @@ class BondeBottomNavBar extends StatelessWidget {
           ),
           Positioned(
             bottom: bottomSpacer + (contentHeight - actionSize) / 2,
-            child: GestureDetector(
-              key: const Key('bonde-nav-action'),
-              onTap: onActionTap,
-              child: Container(
-                width: actionSize,
-                height: actionSize,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: activeBackgroundColor,
-                  border: Border.all(color: _fabBorderColor, width: 4),
-                ),
-                child: Center(
-                  child: Image.asset(
-                    'assets/icons/navbar/logomark.png',
-                    width: context.dsR(32),
-                    height: context.dsR(32),
+            child: Semantics(
+              label: 'Open quick actions',
+              button: true,
+              child: GestureDetector(
+                key: const Key('bonde-nav-action'),
+                onTap: onActionTap,
+                child: Container(
+                  width: actionSize,
+                  height: actionSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: activeBackgroundColor,
+                    border: Border.all(color: _fabBorderColor, width: 4),
+                  ),
+                  child: Center(
+                    child: Image.asset(
+                      'assets/icons/navbar/logomark.png',
+                      width: context.dsR(32),
+                      height: context.dsR(32),
+                    ),
                   ),
                 ),
               ),

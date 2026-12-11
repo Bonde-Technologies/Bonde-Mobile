@@ -335,6 +335,9 @@ final List<RouteBase> _routes = [
     builder: (_, state) => ChatScreen(
       key: state.pageKey,
       initialQuery: state.extra is String ? state.extra as String : null,
+      initialAction: state.extra is ChatEntryAction
+          ? state.extra as ChatEntryAction
+          : null,
     ),
   ),
   GoRoute(

@@ -1,6 +1,8 @@
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/notifications/push_service.dart';
+import 'package:bonde/core/notifications/push_session_sync.dart';
 import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/profile_preferences.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/responsive.dart';
@@ -48,6 +50,9 @@ class _NotificationPermissionScreenState
   Future<void> _continue() async {
     setState(() => _requesting = true);
     final bool granted = await getIt<PushService>().requestPermission();
+    if (granted && ProfilePreferences.instance.value['pushEnabled'] != false) {
+      await getIt<PushSessionSync>().start();
+    }
     if (!mounted) return;
     context.go(AppRoutes.notifications);
     if (!granted) {

@@ -13,36 +13,59 @@ class AgentCardWidget extends StatelessWidget {
     required this.variant,
     this.onTap,
     this.onReveal,
+    this.showStatus = false,
   });
   final CardDto card;
   final CardVariant variant;
   final VoidCallback? onTap;
   final VoidCallback? onReveal;
+  final bool showStatus;
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
     child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(context.dsR(20)),
-      child: BondeVirtualCard(
-        key: ValueKey(card.id),
-        cardColor: CardAssets.variantColor(variant),
-        cardNumber: card.maskedNumber,
-        cardName: card.cardName,
-        brandLabel: card.brand?.toUpperCase() ?? 'CARD',
-        expiryDate: card.expiryLabel,
-        cvv: '—',
-        lockType: variant.label,
-        lockIcon: CardPngIcon(
-          CardAssets.variantIcon(variant),
-          color: Colors.white,
-          size: 12,
-        ),
-        detailsLayout: true,
-        height: 200,
-        onVisibilityToggled: (blurred) {
-          if (!blurred) onReveal?.call();
-        },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          BondeVirtualCard(
+            key: ValueKey(card.id),
+            cardColor: CardAssets.variantColor(variant),
+            cardNumber: card.maskedNumber,
+            cardName: card.cardName,
+            brandLabel: card.brand?.toUpperCase() ?? 'CARD',
+            expiryDate: card.expiryLabel,
+            cvv: '—',
+            lockType: variant.label,
+            lockIcon: CardPngIcon(
+              CardAssets.variantIcon(variant),
+              color: Colors.white,
+              size: 12,
+            ),
+            detailsLayout: true,
+            height: 200,
+            onVisibilityToggled: (blurred) {
+              if (!blurred) onReveal?.call();
+            },
+          ),
+          if (showStatus)
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                context.dsW(12),
+                context.dsH(8),
+                context.dsW(12),
+                context.dsH(4),
+              ),
+              child: Text(
+                card.stateLabel,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+        ],
       ),
     ),
   );

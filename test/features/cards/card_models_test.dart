@@ -42,7 +42,7 @@ void main() {
         expect(card.spendLimitLabel, '₦10.00 / ₦20,000.00');
         expect(card.isRetired, isTrue);
         expect(card.canCancel, isFalse);
-        expect(card.stateLabel, 'Retired');
+        expect(card.stateLabel, 'Destroyed');
       },
     );
 

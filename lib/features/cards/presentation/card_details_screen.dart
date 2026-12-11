@@ -1,8 +1,10 @@
+import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
+import 'package:bonde/core/utils/money_formatter.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
@@ -104,7 +106,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     if (!mounted) return;
     if (ok) {
       getIt<UiFeedbackService>().showSnackBar(
-        'Card closure submitted. Refresh to check its status.',
+        'Card destruction submitted. Refresh to check its status.',
         type: FeedbackType.success,
       );
     }
@@ -129,6 +131,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
         MaterialPageRoute(
           builder: (_) => SecureCardScreen(
             session: session,
+            baseUrl: Uri.parse(getIt<AppConfig>().apiBaseUrl).origin,
             production:
                 (overview['capabilities']
                     as Map<String, dynamic>)['environment'] ==
@@ -155,9 +158,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     final amount = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(
-          allocate ? 'Allocate funds to card' : 'Return funds to wallet',
-        ),
+        title: Text(allocate ? 'Add funds to card' : 'Return funds to wallet'),
         content: TextField(
           controller: controller,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -260,14 +261,34 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
                   ),
                   onSelected: (value) {
                     if (state is! CardDetailLoaded) return;
-                    if (value == 'transactions') {
+                    if (value == 'addFunds') {
+                      _moveFunds(state, allocate: true);
+                    } else if (value == 'returnFunds') {
+                      _moveFunds(state, allocate: false);
+                    } else if (value == 'transactions') {
                       _showTransactions(state);
                     } else {
                       _showHistory(state);
                     }
                   },
-                  itemBuilder: (_) => const <PopupMenuEntry<String>>[
-                    PopupMenuItem(
+                  itemBuilder: (_) => <PopupMenuEntry<String>>[
+                    if (state is CardDetailLoaded &&
+                        state.card.status != CardStatus.cancelled &&
+                        !state.card.isRetired) ...[
+                      PopupMenuItem(
+                        value: 'addFunds',
+                        enabled:
+                            !_busy && state.card.effectiveStatus != 'REVIEW',
+                        child: const Text('Add funds'),
+                      ),
+                      PopupMenuItem(
+                        value: 'returnFunds',
+                        enabled: !_busy,
+                        child: const Text('Return funds to wallet'),
+                      ),
+                      const PopupMenuDivider(),
+                    ],
+                    const PopupMenuItem(
                       value: 'transactions',
                       child: Row(
                         children: <Widget>[
@@ -277,7 +298,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
                         ],
                       ),
                     ),
-                    PopupMenuItem(
+                    const PopupMenuItem(
                       value: 'history',
                       child: Row(
                         children: <Widget>[
@@ -332,28 +353,8 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           variant: state.variant,
           onReveal: _displayCard,
         ),
-        Text('Available on card: ${state.card.balance} ${state.card.currency}'),
-        if (state.card.status != CardStatus.cancelled && !state.card.isRetired)
-          Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: _busy || state.card.effectiveStatus == 'REVIEW'
-                      ? null
-                      : () => _moveFunds(state, allocate: true),
-                  child: const Text('Allocate funds'),
-                ),
-              ),
-              Expanded(
-                child: TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _moveFunds(state, allocate: false),
-                  child: const Text('Return to wallet'),
-                ),
-              ),
-            ],
-          ),
+        SizedBox(height: context.dsH(16)),
+        _CardBalancePanel(card: state.card),
         SizedBox(height: context.dsH(16)),
         if (state.variant == CardVariant.merchantLocked &&
             !state.card.isRetired &&
@@ -371,7 +372,9 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           ),
         if (state.card.isRetired)
           Text(
-            'Permanently retired · ${state.card.retirementStatus ?? 'RETIRING'}. Funds return after provider deactivation and pending purchases resolve.',
+            const ['RETIRED', 'CLOSED'].contains(state.card.retirementStatus)
+                ? 'Permanently destroyed. Your transaction history remains available.'
+                : 'Destruction in progress. Funds return after provider deactivation and pending purchases resolve.',
           ),
         CardActionButtonsBar(
           card: state.card,
@@ -432,6 +435,85 @@ class _NoTransactions extends StatelessWidget {
         color: Brand.onSurfaceVariant,
         fontSize: context.dsSp(14),
       ),
+    ),
+  );
+}
+
+class _CardBalancePanel extends StatelessWidget {
+  const _CardBalancePanel({required this.card});
+
+  final CardDto card;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(context.dsW(20)),
+    decoration: BoxDecoration(
+      color: Brand.surfaceContainer,
+      borderRadius: BorderRadius.circular(context.dsR(20)),
+      border: Border.all(color: Brand.onSurface.withValues(alpha: .08)),
+    ),
+    child: Row(
+      children: [
+        Container(
+          padding: EdgeInsets.all(context.dsW(12)),
+          decoration: BoxDecoration(
+            color: Brand.primary.withValues(alpha: .10),
+            borderRadius: BorderRadius.circular(context.dsR(14)),
+          ),
+          child: Icon(
+            Icons.account_balance_wallet_outlined,
+            color: Brand.primary,
+            size: context.dsSp(24),
+          ),
+        ),
+        SizedBox(width: context.dsW(16)),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Available on card',
+                style: TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: context.dsSp(12),
+                ),
+              ),
+              SizedBox(height: context.dsH(4)),
+              Text(
+                MoneyFormatter.format(
+                  card.balance,
+                  prefix: MoneyFormatter.prefixFor(card.currency),
+                ),
+                style: TextStyle(
+                  color: Brand.onSurface,
+                  fontSize: context.dsSp(26),
+                  fontWeight: FontWeight.w700,
+                  height: 1.15,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(width: context.dsW(12)),
+        Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: context.dsW(10),
+            vertical: context.dsH(6),
+          ),
+          decoration: BoxDecoration(
+            color: Brand.onSurface.withValues(alpha: .06),
+            borderRadius: BorderRadius.circular(context.dsR(8)),
+          ),
+          child: Text(
+            card.currency,
+            style: TextStyle(
+              color: Brand.onSurfaceVariant,
+              fontSize: context.dsSp(11),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

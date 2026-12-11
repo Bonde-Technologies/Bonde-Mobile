@@ -173,7 +173,7 @@ void main() {
 
       expect(find.text('${variant.label} Card'), findsOneWidget);
       expect(
-        find.text('Maximum spending limit'),
+        find.text('Per-purchase limit'),
         cubit.state.requiresMaxSpendLimit ? findsOneWidget : findsNothing,
       );
       expect(
@@ -323,7 +323,9 @@ void main() {
         expect(find.text('2 uses'), findsNothing);
         expect(find.text('₦10,000.00'), findsOneWidget);
         expect(
-          tester.getTopLeft(find.text('Maximum spending limit')).dy,
+          tester
+              .getTopLeft(find.text('Per-purchase limit'))
+              .dy,
           lessThan(tester.getTopLeft(find.text('Usage Limit')).dy),
         );
 
@@ -365,11 +367,13 @@ void main() {
       await pumpScreen(tester);
 
       expect(
-        find.textContaining('Top-ups are disabled for this card.'),
+        find.textContaining('Adding funds is disabled for this card.'),
         findsOneWidget,
       );
       expect(
-        find.textContaining('You can top up the budget if needed.'),
+        find.textContaining(
+          'Adding funds does not increase the spending limit.',
+        ),
         findsNothing,
       );
     });
@@ -401,9 +405,11 @@ void main() {
       await completeFinanceConfirmation(tester);
       await tapContinue(tester);
 
-      expect(find.textContaining('Total Budget Limit'), findsOneWidget);
+      expect(find.textContaining('Monthly Budget Limit'), findsOneWidget);
       expect(
-        find.textContaining('You can top up the budget if needed.'),
+        find.textContaining(
+          'Adding funds does not increase the spending limit.',
+        ),
         findsOneWidget,
       );
       await tap(tester, cta());

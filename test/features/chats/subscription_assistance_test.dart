@@ -1,16 +1,20 @@
 import 'dart:convert';
 
+import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
 import 'package:bonde/features/chats/presentation/merchant_browser_screen.dart';
 import 'package:bonde/features/chats/presentation/service_orders_screen.dart';
 import 'package:bonde/features/chats/presentation/subscription_reminders_screen.dart';
 import 'package:bonde/features/chats/presentation/widgets/chat_subscription_card.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _Repository extends Mock implements ChatsRepository {}
+
+class _ApiClient extends Mock implements ApiClient {}
 
 const expectedServices = <String, List<String>>{
   'microsoft-365': [
@@ -161,6 +165,23 @@ void main() {
       expect(captured.isAfter(DateTime.now()), isTrue);
       expect(captured.hour, 9);
       expect(find.textContaining('Reminder scheduled for'), findsOneWidget);
+
+      final api = _ApiClient();
+      when(
+        () => api.delete<dynamic>('/subscription-reminders/reminder-1'),
+      ).thenAnswer(
+        (_) async => Response<dynamic>(
+          data: {'cancelled': true},
+          requestOptions: RequestOptions(
+            path: '/subscription-reminders/reminder-1',
+          ),
+          statusCode: 200,
+        ),
+      );
+      await ChatsRepository(api).cancelSubscriptionReminder('reminder-1');
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Reminder scheduled for'), findsNothing);
     },
   );
   for (final service in expectedServices.keys) {

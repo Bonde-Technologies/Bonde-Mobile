@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../config/app_config.dart';
 import '../errors/api_failure.dart';
@@ -69,16 +68,9 @@ class DioProvider {
         onTokensRefreshed: () async => onTokensRefreshed?.call(),
       ),
     );
-    if (!_config.isProduction) {
-      dio.interceptors.add(
-        PrettyDioLogger(
-          requestHeader: false,
-          filter: (options, _) =>
-              !options.path.endsWith('/credentials') &&
-              !options.path.contains('/finance/'),
-        ),
-      );
-    }
+    // Development builds also use real sessions and personal data. Do not log
+    // HTTP bodies: auth responses include tokens and profile/chat responses
+    // contain private content. Diagnose requests with server request IDs.
     return dio;
   }
 

@@ -173,7 +173,9 @@ class HomeCubit extends Cubit<HomeState> {
           const <HomeTransaction>[],
       cardSpend: _cast<CardSpend>(results[3]) ?? loaded?.cardSpend,
       isRefreshing: false,
-      error: loaded?.error,
+      error: results.any((result) => result == null)
+          ? 'Some information may be out of date. Pull down to refresh.'
+          : null,
     );
     emit(next);
     if (accountId != null && cache != null) {

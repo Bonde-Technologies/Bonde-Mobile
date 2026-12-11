@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
@@ -139,6 +142,19 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) => BondeScaffold(
     title: widget.showHeader ? widget.title : null,
     showBack: widget.showHeader,
+    leading: widget.showHeader
+        ? Center(
+            child: BondeBackButton(
+              onPressed: () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go(AppRoutes.home);
+                }
+              },
+            ),
+          )
+        : null,
     background:
         widget.background ??
         BondeSolidBackground(
