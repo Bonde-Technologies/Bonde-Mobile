@@ -198,11 +198,13 @@ class _CardsScreenState extends State<CardsScreen> {
         vertical: context.dsH(12),
       ),
       child: visible.isEmpty
-          ? state.items.isEmpty
+          ? state.items.isEmpty &&
+                    _searchController.text.trim().isEmpty &&
+                    _filter.isDefault
                 ? EmptyCardsState(onCreate: _openCreateCard)
                 : const EmptyCardsState(
                     title: 'No cards match',
-                    subtitle: 'Try a different status or rules filter.',
+                    subtitle: 'Try a different search or clear your filters.',
                   )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
