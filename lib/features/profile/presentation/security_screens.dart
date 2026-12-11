@@ -14,6 +14,7 @@ import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_scrollable_body.dart';
 import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/data/passcode_repository.dart';
+import 'approval_settings_screen.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 
@@ -153,6 +154,16 @@ class _SecurityScreenState extends State<SecurityScreen> {
           ProfileGroup(
             title: 'Wallet protection',
             children: [
+              ProfileTile(
+                'Purchase approvals',
+                icon: 'security',
+                subtitle: 'Review large purchases and new merchants',
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => const ApprovalSettingsScreen(),
+                  ),
+                ),
+              ),
               ProfileTile(
                 'Transaction passcode',
                 icon: 'security',

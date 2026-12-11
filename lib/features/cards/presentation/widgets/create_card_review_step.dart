@@ -84,7 +84,7 @@ class CreateCardReviewStep extends StatelessWidget {
                 _divider(context),
                 _ReviewRow(
                   icon: CardAssets.maxLimit,
-                  label: 'Maximum spending limit',
+                  label: 'Per-purchase limit',
                   value: _money(state.maxSpendLimit),
                   onEdit: onEdit == null
                       ? null

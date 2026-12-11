@@ -148,7 +148,7 @@ class _MaxSpendCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _RuleCard(
-    subtitle: 'Maximum spending limit',
+    subtitle: 'Per-purchase limit (including fees)',
     child: LimitAmountField(
       controller: controller,
       emphasized: true,

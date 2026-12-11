@@ -196,7 +196,7 @@ void main() {
       expect(find.text('Self-Destruct'), findsWidgets);
       expect(find.text('Usage Limit'), findsOneWidget);
       expect(find.text('2/5'), findsOneWidget);
-      expect(find.text('₦2,500.00 / ₦10,000.00'), findsOneWidget);
+      expect(find.text('₦10,000.00'), findsOneWidget);
     },
   );
 
@@ -430,7 +430,7 @@ void main() {
       });
       expect(find.text('Card Details'), findsOneWidget);
       expect((cubit.state as CardDetailLoaded).card.maxSpendLimit, '100.00');
-      expect(find.text('₦2,500.00 / ₦100.00'), findsOneWidget);
+      expect(find.text('₦100.00'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
