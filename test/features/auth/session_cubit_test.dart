@@ -168,6 +168,40 @@ void main() {
     },
   );
 
+  testWidgets('a nine-second successful cold start preserves the session', (
+    tester,
+  ) async {
+    await storeLiveSession();
+    when(() => passcodes.hasPasscode()).thenAnswer(
+      (_) => Future<bool>.delayed(const Duration(seconds: 9), () => true),
+    );
+    final cubit = build();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 9));
+    await tester.pump();
+    expect(cubit.state, isA<SessionAuthenticated>());
+    expect((cubit.state as SessionAuthenticated).passcodeSet, isTrue);
+    expect((cubit.state as SessionAuthenticated).user?.email, 'a@b.co');
+    expect(await storage.readAccessToken(), 'access');
+    await cubit.close();
+  });
+  testWidgets(
+    'an unanswered cold start remains bounded and a late reply cannot restore it',
+    (tester) async {
+      await storeLiveSession();
+      final gate = Completer<bool>();
+      when(() => passcodes.hasPasscode()).thenAnswer((_) => gate.future);
+      final cubit = build();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 16));
+      expect(cubit.state, const SessionState.loggedOut());
+      expect(await storage.readAccessToken(), isNull);
+      gate.complete(true);
+      await tester.pump();
+      expect(cubit.state, const SessionState.loggedOut());
+      await cubit.close();
+    },
+  );
   group('restoring a live session', () {
     test('answers the passcode question before the profile', () async {
       await storeLiveSession();
