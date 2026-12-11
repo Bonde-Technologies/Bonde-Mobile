@@ -252,6 +252,18 @@ class _HomeContentState extends State<_HomeContent>
             },
           ),
           SizedBox(height: context.dsH(24)),
+          if (state.error case final message?) ...[
+            Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: context.dsH(16)),
+                child: Text(
+                  message,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+            ),
+          ],
           BondeBalanceCard(
             label: 'Total Balance',
             balance: state.balance == null

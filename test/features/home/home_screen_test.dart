@@ -343,6 +343,22 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets('a partial load displays a stale-information notice', (
+    tester,
+  ) async {
+    when(repository.wallet).thenThrow(
+      const ApiFailure(kind: FailureKind.network, message: 'offline'),
+    );
+    await pumpHome(tester);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Some information may be out of date. Pull down to refresh.'),
+      findsOneWidget,
+    );
+    expect(find.text('Total Balance'), findsOneWidget);
+  });
+
   testWidgets('notification bell updates when unread notifications change', (
     tester,
   ) async {
