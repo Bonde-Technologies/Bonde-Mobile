@@ -1,3 +1,4 @@
+import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
@@ -130,6 +131,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
         MaterialPageRoute(
           builder: (_) => SecureCardScreen(
             session: session,
+            baseUrl: Uri.parse(getIt<AppConfig>().apiBaseUrl).origin,
             production:
                 (overview['capabilities']
                     as Map<String, dynamic>)['environment'] ==
