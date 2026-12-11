@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
@@ -57,6 +58,28 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('Home voice action waits for available chat credits', (
+    tester,
+  ) async {
+    setDesignViewport(tester);
+    mockImageAssets(tester);
+    final credits = Completer<Map<String, dynamic>>();
+    when(repo.credits).thenAnswer((_) => credits.future);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: BondeTheme.dark(),
+        home: ChatScreen(
+          repository: repo,
+          initialAction: ChatEntryAction.voice,
+        ),
+      ),
+    );
+    expect(find.text('Voice request'), findsNothing);
+    credits.complete({'total': 0, 'spendable': 0});
+    await tester.pumpAndSettle();
+    expect(find.text('Voice request'), findsNothing);
+  });
 
   for (final existing in [false, true]) {
     testWidgets(

@@ -325,6 +325,10 @@ class _HomeContentState extends State<_HomeContent>
             talkSubtitle:
                 'Ask about your finance, budget management, or subscriptions.',
             onOpenChat: () => _openPage(AppRoutes.chat),
+            onAddPressed: () =>
+                context.push(AppRoutes.chat, extra: ChatEntryAction.attachment),
+            onMicPressed: () =>
+                context.push(AppRoutes.chat, extra: ChatEntryAction.voice),
             onSendPressed: (String query) =>
                 context.push(AppRoutes.chat, extra: query),
           ),
