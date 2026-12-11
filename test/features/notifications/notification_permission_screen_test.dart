@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/notifications/push_service.dart';
+import 'package:bonde/core/notifications/push_session_sync.dart';
 import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/profile_preferences.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/features/notifications/presentation/notification_permission_screen.dart';
@@ -10,11 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/fake_push_service.dart';
 import '../../helpers/set_design_size.dart';
 
 final GetIt getIt = GetIt.instance;
+
+class _MockPushSessionSync extends Mock implements PushSessionSync {}
 
 class _Stub extends StatelessWidget {
   const _Stub(this.label);
@@ -62,9 +67,15 @@ GoRouter buildRouter(FakePushService pushService) => GoRouter(
 void main() {
   late FakePushService pushService;
   late GoRouter router;
+  late _MockPushSessionSync sync;
 
   setUp(() {
     pushService = FakePushService();
+    sync = _MockPushSessionSync();
+    when(sync.start).thenAnswer((_) async {});
+    getIt.registerSingleton<PushSessionSync>(sync);
+    ProfilePreferences.instance.value = {};
+    addTearDown(() => ProfilePreferences.instance.value = {});
     getIt.registerLazySingleton<PushService>(() => pushService);
     getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
     addTearDown(() => getIt.reset());
@@ -126,6 +137,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('device settings'), findsNothing);
+    verify(sync.start).called(1);
+  });
+
+  testWidgets('permission grant respects disabled device push preference', (
+    tester,
+  ) async {
+    ProfilePreferences.instance.value = {'pushEnabled': false};
+    await pumpAtPrePrompt(tester);
+    pushService.notificationsEnabled = true;
+
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Notifications'), findsOneWidget);
+    verifyNever(sync.start);
   });
 
   testWidgets(
@@ -142,6 +168,7 @@ void main() {
       expect(find.text('Notifications'), findsOneWidget);
       expect(pushService.requestPermissionCalls, 1);
       expect(find.textContaining('device settings'), findsOneWidget);
+      verifyNever(sync.start);
     },
   );
 
