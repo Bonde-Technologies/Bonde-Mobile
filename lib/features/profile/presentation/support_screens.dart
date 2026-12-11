@@ -170,6 +170,12 @@ class _SupportForm extends StatefulWidget {
 class _SupportFormState extends State<_SupportForm> {
   final subject = TextEditingController(), message = TextEditingController();
   bool busy = false;
+  String? error;
+
+  void _clearError(String _) {
+    if (error != null) setState(() => error = null);
+  }
+
   @override
   void dispose() {
     subject.dispose();
@@ -182,27 +188,45 @@ class _SupportFormState extends State<_SupportForm> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const ProfileCopy('Contact support', heading: true),
-      BondeTextField(controller: subject, label: 'Subject'),
+      BondeTextField(
+        controller: subject,
+        label: 'Subject',
+        onChanged: _clearError,
+      ),
       SizedBox(height: context.dsH(16)),
       BondeTextField(
         controller: message,
         label: 'How can we help?',
+        onChanged: _clearError,
         maxLines: 6,
       ),
       SizedBox(height: context.dsH(20)),
+      if (error != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        ),
       BondeButton.primary(
         borderRadius: 28,
         isLoading: busy,
         onPressed: () async {
           if (subject.text.trim().length < 3 ||
               message.text.trim().length < 5) {
-            profileMessage(
-              context,
-              'Enter a subject and describe what happened.',
+            setState(
+              () => error = 'Enter a subject and describe what happened.',
             );
             return;
           }
-          setState(() => busy = true);
+          setState(() {
+            error = null;
+            busy = true;
+          });
           try {
             await widget.submit(subject.text.trim(), message.text.trim());
             if (context.mounted) {
@@ -210,7 +234,7 @@ class _SupportFormState extends State<_SupportForm> {
               profileMessage(context, 'Support request sent.');
             }
           } catch (e) {
-            if (context.mounted) profileMessage(context, profileError(e));
+            if (mounted) setState(() => error = profileError(e));
           } finally {
             if (mounted) setState(() => busy = false);
           }

@@ -13,6 +13,7 @@ import 'package:bonde/features/profile/presentation/profile_screen.dart';
 import 'package:bonde/features/profile/presentation/profile_widgets.dart';
 import 'package:bonde/features/profile/presentation/security_screens.dart';
 import 'package:bonde/features/profile/presentation/settings_screens.dart';
+import 'package:bonde/features/profile/presentation/support_screens.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -123,6 +124,94 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
   }
+
+  Future<void> openSupportForm(WidgetTester tester) async {
+    when(() => api.get<dynamic>('/profile/support')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(path: '/profile/support'),
+        data: <dynamic>[],
+      ),
+    );
+    await pump(tester, const SupportScreen());
+    await tester.ensureVisible(find.text('Contact support'));
+    await tester.tap(find.text('Contact support'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Send request'));
+  }
+
+  testWidgets(
+    'support sheet keeps empty-form validation visible until edited without sending',
+    (tester) async {
+      await openSupportForm(tester);
+      await tester.tap(find.text('Send request'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      expect(
+        find.text('Enter a subject and describe what happened.').hitTestable(),
+        findsOneWidget,
+      );
+      verifyNever(
+        () => api.post<dynamic>('/profile/support', data: any(named: 'data')),
+      );
+      final subject = find.descendant(
+        of: find.byWidgetPredicate(
+          (w) => w is BondeTextField && w.label == 'Subject',
+        ),
+        matching: find.byType(TextField),
+      );
+      await tester.ensureVisible(subject);
+      await tester.enterText(subject, 'Sandbox validation');
+      await tester.pump();
+      expect(
+        find.text('Enter a subject and describe what happened.'),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'support sheet keeps a failed request visible and its draft editable',
+    (tester) async {
+      when(
+        () => api.post<dynamic>('/profile/support', data: any(named: 'data')),
+      ).thenThrow(
+        const ApiFailure(
+          kind: FailureKind.server,
+          message: 'Support is unavailable. Please retry.',
+        ),
+      );
+      await openSupportForm(tester);
+      for (final field in [
+        ('Subject', 'Sandbox validation'),
+        (
+          'How can we help?',
+          'A synthetic request used only in this widget test.',
+        ),
+      ]) {
+        final input = find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is BondeTextField && w.label == field.$1,
+          ),
+          matching: find.byType(TextField),
+        );
+        await tester.ensureVisible(input);
+        await tester.enterText(input, field.$2);
+      }
+      await tester.ensureVisible(find.text('Send request'));
+      await tester.tap(find.text('Send request'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      expect(
+        find.text('Support is unavailable. Please retry.').hitTestable(),
+        findsOneWidget,
+      );
+      expect(find.text('Sandbox validation'), findsOneWidget);
+      expect(find.text('Send request'), findsOneWidget);
+      verify(
+        () => api.post<dynamic>('/profile/support', data: any(named: 'data')),
+      ).called(1);
+    },
+  );
 
   testWidgets('direct profile entry provides a Home return', (tester) async {
     mockImageAssets(tester);
