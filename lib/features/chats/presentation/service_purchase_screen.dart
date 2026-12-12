@@ -172,7 +172,7 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
     final q = widget.quote;
     final status = _order?['status'] as String?;
     return BondeScaffold(
-      title: 'Review subscription',
+      title: 'Review bill payment',
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -186,7 +186,7 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
             Text('Account name: ${q['beneficiaryName']}'),
           Text('Contact phone: ${q['phone']}'),
           const SizedBox(height: 16),
-          Text('Plan: ${chatMoney('${q['amount']}', 'NGN')}'),
+          Text('Amount: ${chatMoney('${q['amount']}', 'NGN')}'),
           Text('Fee: ${chatMoney('${q['fee']}', 'NGN')}'),
           Text(
             'Total: ${chatMoney('${q['total']}', 'NGN')}',
@@ -194,7 +194,7 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
           ),
           const SizedBox(height: 16),
           const Text(
-            'Paid from your wallet. AI credits are separate. Every renewal needs your approval; this does not enable automatic payments.',
+            'Paid from your wallet. AI credits are separate. Every purchase needs your approval; reminders never authorize a payment.',
           ),
           const SizedBox(height: 24),
           if (_error != null)
@@ -222,6 +222,11 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
                 'Awaiting provider confirmation. Funds are reserved. This order will continue if you leave this screen.',
             }),
             Text('Order: ${_order!['id']}'),
+            if (status == 'SUCCEEDED' &&
+                _order!['rechargeToken'] is String) ...[
+              const Text('Prepaid token'),
+              SelectableText(_order!['rechargeToken'] as String),
+            ],
             if (_order!['providerTransactionId'] != null)
               Text('Receipt: ${_order!['providerTransactionId']}'),
             const SizedBox(height: 16),
@@ -235,7 +240,7 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
                 onPressed: _reminded ? null : _remind,
                 label: _reminded
                     ? 'Reminder scheduled'
-                    : 'Set renewal reminder',
+                    : 'Set payment reminder',
               ),
           ],
         ],
