@@ -113,7 +113,7 @@ void main() {
     await tester.pumpAndSettle();
     verify(repo.serviceOrders).called(2);
     expect(tester.takeException(), isNull);
-    expect(find.text('No cable or data purchases yet.'), findsOneWidget);
+    expect(find.text('No bill purchases yet.'), findsOneWidget);
   });
   testWidgets(
     'reminder requires explicit confirmation and saves the chosen time',

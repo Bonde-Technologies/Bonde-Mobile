@@ -98,7 +98,7 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
               if (snapshot.hasError)
                 const Text('Could not load purchases. Pull down to retry.'),
               if (snapshot.hasData && snapshot.data!.isEmpty)
-                const Text('No cable or data purchases yet.'),
+                const Text('No bill purchases yet.'),
               for (final order in snapshot.data ?? <Map<String, dynamic>>[])
                 Card(
                   child: Padding(
@@ -131,7 +131,7 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
                         if (order['status'] == 'SUCCEEDED')
                           TextButton(
                             onPressed: _busy ? null : () => _renew(order),
-                            child: const Text('Review renewal quote'),
+                            child: const Text('Review repeat purchase'),
                           ),
                       ],
                     ),
