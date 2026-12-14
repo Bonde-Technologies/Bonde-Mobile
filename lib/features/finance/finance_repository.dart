@@ -21,6 +21,11 @@ class FinanceRepository {
     return result;
   }
 
+  Future<Map<String, dynamic>> bankConsent() async =>
+      (await api.get<Map<String, dynamic>>(
+        '/finance/identity/bank/consent',
+      )).data!;
+
   Future<Map<String, dynamic>> profile() async =>
       (await api.get<Map<String, dynamic>>('/profile')).data!;
 

@@ -38,20 +38,36 @@ Future<bool> ensureFinanceReady(
   return ready(updated);
 }
 
+Uri flutterwaveConsentUri(String value) {
+  final uri = Uri.parse(value);
+  if (uri.scheme != 'https' ||
+      !(uri.host == 'myflutterwave.com' ||
+          uri.host.endsWith('.myflutterwave.com')) ||
+      uri.userInfo.isNotEmpty ||
+      uri.hasPort) {
+    throw const FormatException('Invalid Flutterwave consent destination');
+  }
+  return uri;
+}
+
 class FinanceSetupScreen extends StatefulWidget {
-  const FinanceSetupScreen({super.key, this.repository});
+  const FinanceSetupScreen({super.key, this.repository, this.openConsent});
+  final Future<bool> Function(Uri)? openConsent;
   final FinanceRepository? repository;
   @override
   State<FinanceSetupScreen> createState() => _FinanceSetupScreenState();
 }
 
-class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
+class _FinanceSetupScreenState extends State<FinanceSetupScreen>
+    with WidgetsBindingObserver {
   late final _repo = widget.repository ?? FinanceRepository(getIt<ApiClient>());
   Map<String, dynamic>? _overview;
   Map<String, dynamic>? _pending;
   List<Map<String, dynamic>> _operations = [];
   bool _busy = false;
   String? _error;
+  String? _consentUrl;
+  bool _resumeRequested = false;
   Map<String, dynamic> get _customer =>
       (_overview?['customer'] as Map<String, dynamic>?) ?? {};
   bool get _setupAvailable =>
@@ -63,18 +79,48 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
   @override
   void initState() {
     super.initState();
-    _load();
+    WidgetsBinding.instance.addObserver(this);
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    await _load();
+    if (mounted && _provisioning) await _run(_refreshStatus);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed ||
+        (!_provisioning && _consentUrl == null)) {
+      return;
+    }
+    if (_busy) {
+      _resumeRequested = true;
+    } else {
+      _run(_refreshStatus);
+    }
   }
 
   Future<void> _load() async {
     try {
       final overview = await _repo.overview();
+      final consent =
+          (overview['customer'] as Map?)?['bankStatus'] == 'PROCESSING'
+          ? await _repo.bankConsent()
+          : null;
       final operations = await _repo.list('operations');
       final pending = await _repo.pending();
       financeRevision.value++;
       if (mounted) {
         setState(() {
           _overview = overview;
+          _consentUrl = consent?['consentUrl'] as String?;
           _operations = operations;
           _pending = pending;
           _error = null;
@@ -106,7 +152,13 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+        if (_resumeRequested) {
+          _resumeRequested = false;
+          if (_provisioning) await _run(_refreshStatus);
+        }
+      }
     }
   }
 
@@ -114,7 +166,9 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
       _customer['bankStatus'] == 'PROCESSING' ||
       _customer['sudoStatus'] == 'PROCESSING';
   Future<void> _refreshStatus() async {
-    if (_provisioning) await _repo.post('identity/reconcile', {});
+    if (_provisioning || _customer['bankStatus'] == 'REVIEW') {
+      await _repo.post('identity/reconcile', {});
+    }
     await _load();
   }
 
@@ -150,15 +204,8 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
       final result = await _repo.post('identity/bank/flutterwave', data);
       final consentUrl = result['consentUrl'] as String?;
       if (consentUrl != null) {
-        final uri = Uri.parse(consentUrl);
-        if (uri.scheme != 'https' ||
-            !(uri.host == 'myflutterwave.com' ||
-                uri.host.endsWith('.myflutterwave.com'))) {
-          throw StateError('Invalid consent destination');
-        }
-        if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-          throw StateError('Could not open identity consent');
-        }
+        _consentUrl = consentUrl;
+        await _openConsent();
       }
       return;
     }
@@ -170,6 +217,14 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
     if (_customer['sudoStatus'] != 'READY') {
       await _repo.post('identity/cardholder', data);
     }
+  }
+
+  Future<void> _openConsent() async {
+    final uri = flutterwaveConsentUri(_consentUrl!);
+    final opened =
+        await (widget.openConsent?.call(uri) ??
+            launchUrl(uri, mode: LaunchMode.externalApplication));
+    if (!opened) throw StateError('Could not open identity consent');
   }
 
   @override
@@ -228,16 +283,26 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                   if (_customer['status'] != 'READY')
                     BondeButton.primary(
                       showProcessing: false,
-                      onPressed: _busy || _provisioning || !_setupAvailable
+                      onPressed:
+                          _busy ||
+                              _provisioning ||
+                              _customer['bankStatus'] == 'REVIEW' ||
+                              !_setupAvailable
                           ? null
                           : () => _run(_setup),
                       label: _customer['bankStatus'] == 'READY'
                           ? 'Complete card setup'
                           : 'Complete banking verification',
                     ),
+                  if (_consentUrl != null &&
+                      _customer['bankStatus'] == 'PROCESSING')
+                    BondeButton.primary(
+                      onPressed: _busy ? null : () => _run(_openConsent),
+                      label: 'Continue Flutterwave consent',
+                    ),
                   if (_provisioning)
                     const Text(
-                      'Setup is processing. Refresh status to recover the existing request before trying again.',
+                      'Complete BVN consent on Flutterwave, then return here. We check your verification when you return. You can also tap Refresh status.',
                     ),
                   if (_customer['bankAccountNumber'] != null)
                     ListTile(
@@ -367,7 +432,7 @@ class _IdentityFormState extends State<_IdentityForm> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here and refresh after completing consent.',
+                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here after completing consent; we will check your verification.',
               ),
               const SizedBox(height: 20),
               DropdownButtonFormField<String>(
@@ -382,6 +447,7 @@ class _IdentityFormState extends State<_IdentityForm> {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: TextFormField(
+                    key: ValueKey('identity-${field.key}'),
                     controller: field.value,
                     obscureText:
                         field.key == 'identityNumber' ||
