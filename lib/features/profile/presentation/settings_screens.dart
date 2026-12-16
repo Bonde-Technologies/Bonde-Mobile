@@ -7,6 +7,7 @@ import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/app_processing.dart';
 import '../../../core/theme/theme_cubit.dart';
+import 'card_funding_limit_screen.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 
@@ -25,6 +26,16 @@ class SettingsScreen extends StatelessWidget {
         ProfileGroup(
           title: 'Your preferences',
           children: [
+            ProfileTile(
+              'Card balance limit',
+              iconData: Icons.credit_card_outlined,
+              subtitle: 'One maximum balance for each virtual card',
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => const CardFundingLimitScreen(),
+                ),
+              ),
+            ),
             ProfileTile(
               'Saved addresses',
               iconData: Icons.place_outlined,
