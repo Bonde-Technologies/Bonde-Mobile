@@ -1,5 +1,6 @@
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/di/di.dart';
+import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
@@ -206,7 +207,9 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     } catch (error) {
       if (mounted) {
         getIt<UiFeedbackService>().showSnackBar(
-          'Could not move funds. Open Banking & activity to check a pending action.',
+          error is ApiFailure
+              ? error.message
+              : 'Could not move funds. Open Banking & activity to check a pending action.',
           type: FeedbackType.error,
         );
       }
