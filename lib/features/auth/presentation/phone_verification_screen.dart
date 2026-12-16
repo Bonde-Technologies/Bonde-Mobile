@@ -11,7 +11,6 @@ import '../../../core/utils/validators.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
-import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
@@ -39,6 +38,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
 
   bool _submitting = false;
   bool _touched = false;
+  String? _sendError;
 
   String? get _phoneError =>
       _touched ? Validators.phone(_phoneController.text.trim()) : null;
@@ -66,7 +66,10 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
 
   void _submit() {
     if (!_canSubmit || _submitting) return;
-    setState(() => _submitting = true);
+    setState(() {
+      _submitting = true;
+      _sendError = null;
+    });
     _bloc.add(AuthUpdatePhoneRequested(phone: _phoneController.text.trim()));
   }
 
@@ -86,11 +89,10 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
       switch (state) {
         case AuthFailure():
           if (!mounted) return;
-          setState(() => _submitting = false);
-          getIt<UiFeedbackService>().showSnackBar(
-            state.message,
-            type: FeedbackType.error,
-          );
+          setState(() {
+            _submitting = false;
+            _sendError = state.message;
+          });
         case AuthNeedsPhoneVerification():
           if (!mounted) return;
           setState(() => _submitting = false);
@@ -134,8 +136,24 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                     errorText: _phoneError,
                     autofillHints: const [AutofillHints.telephoneNumber],
                     onSubmitted: (_) => _submit(),
-                    onChanged: (_) => setState(() => _touched = true),
+                    onChanged: (_) => setState(() {
+                      _touched = true;
+                      _sendError = null;
+                    }),
                   ),
+                  if (_sendError != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          _sendError!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ),
+                    ),
                   SizedBox(height: context.dsH(28)),
                   BondeButton.primary(
                     onPressed: (_submitting || !_canSubmit) ? null : _submit,

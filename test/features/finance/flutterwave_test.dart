@@ -71,13 +71,33 @@ class BankRepository extends FinanceRepository {
   }
 }
 
+Future<void> selectIdentityDob(WidgetTester tester) async {
+  final field = find.byKey(const ValueKey('identity-dob'));
+  await tester.ensureVisible(field);
+  await tester.tap(field);
+  await tester.pumpAndSettle();
+  expect(find.byType(DatePickerDialog), findsOneWidget);
+  await tester.scrollUntilVisible(
+    find.text('1990'),
+    -300,
+    scrollable: find.descendant(
+      of: find.byType(YearPicker),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  await tester.tap(find.text('1990'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('1').last);
+  await tester.tap(find.text('OK'));
+  await tester.pumpAndSettle();
+}
+
 Future<void> submitIdentity(WidgetTester tester) async {
   await tester.tap(find.text('Complete banking verification'));
   await tester.pumpAndSettle();
   for (final entry in {
     'firstName': 'Nibby',
     'lastName': 'Certifier',
-    'dob': '1990-01-01',
     'identityNumber': '22222223883',
     'line1': 'Fixture Street',
     'city': 'Lagos',
@@ -90,6 +110,7 @@ Future<void> submitIdentity(WidgetTester tester) async {
   }
   tester.testTextInput.hide();
   await tester.pumpAndSettle();
+  await selectIdentityDob(tester);
   final consent = find.byType(CheckboxListTile);
   await tester.ensureVisible(consent);
   await tester.tap(consent);
@@ -135,6 +156,7 @@ void main() {
       await tester.pumpAndSettle();
       await submitIdentity(tester);
       expect(repo.submitted?['consent'], true);
+      expect(repo.submitted?['dob'], matches(r'^1990-\d{2}-01$'));
       expect(opened.single.toString(), BankRepository.consentUrl);
       expect(find.text('Verification processing'), findsOneWidget);
       expect(find.text('Continue Flutterwave consent'), findsOneWidget);
@@ -195,6 +217,24 @@ void main() {
       await tester.tap(find.text('Complete banking verification'));
       await tester.pumpAndSettle();
       expect(find.text('Identity & bank setup'), findsOneWidget);
+      expect(
+        tester
+            .widget<TextFormField>(
+              find.byKey(const ValueKey('identity-firstName')),
+            )
+            .controller!
+            .text,
+        'Nibby',
+      );
+      expect(
+        tester
+            .widget<TextFormField>(
+              find.byKey(const ValueKey('identity-identityNumber')),
+            )
+            .controller!
+            .text,
+        '22222223883',
+      );
     },
   );
   testWidgets(
@@ -237,6 +277,35 @@ void main() {
     expect(find.text('Identity & bank setup'), findsNothing);
     expect(repo.starts, 0);
   });
+  testWidgets(
+    'DOB uses a calendar and incomplete BVN explains the digit count',
+    (tester) async {
+      final repo = BankRepository(MockApi());
+      await tester.pumpWidget(
+        MaterialApp(home: FinanceSetupScreen(repository: repo)),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Complete banking verification'));
+      await tester.pumpAndSettle();
+      final dob = tester.widget<TextField>(
+        find.descendant(
+          of: find.byKey(const ValueKey('identity-dob')),
+          matching: find.byType(TextField),
+        ),
+      );
+      expect(dob.readOnly, isTrue);
+      await selectIdentityDob(tester);
+      final bvn = find.byKey(const ValueKey('identity-identityNumber'));
+      await tester.ensureVisible(bvn);
+      await tester.enterText(bvn, '12345678');
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Your BVN must contain exactly 11 digits. You entered 8.'),
+        findsOneWidget,
+      );
+      expect(repo.starts, 0);
+    },
+  );
   test('Flutterwave checkout accepts only the exact HTTPS checkout host', () {
     expect(
       flutterwaveCheckoutUrl({

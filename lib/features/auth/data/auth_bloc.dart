@@ -253,25 +253,44 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   // ---- phone verification ----
 
-  /// Saves the phone on the profile, then dispatches an SMS code to it.
+  /// Confirms that the server accepted a phone-code request.
+  Future<void> _requestPhoneCode(String phone) async {
+    final response = await _api.post<dynamic>(
+      Endpoints.otpSend,
+      data: <String, dynamic>{'channel': 'PHONE', 'target': phone},
+    );
+    if (response.data is! Map || (response.data as Map)['status'] != 'sent') {
+      throw const ApiFailure(
+        kind: FailureKind.server,
+        message:
+            'We could not confirm that a verification code was sent. Please try again.',
+      );
+    }
+  }
+
   Future<void> _onUpdatePhone(
     AuthUpdatePhoneRequested event,
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
+    var phoneSaved = false;
     try {
       await _api.patch<dynamic>(
         Endpoints.profile,
         data: <String, dynamic>{'phone': event.phone},
       );
-      await _api.post<dynamic>(
-        Endpoints.otpSend,
-        data: <String, dynamic>{'channel': 'PHONE', 'target': event.phone},
-      );
+      phoneSaved = true;
+      await _requestPhoneCode(event.phone);
       emit(AuthNeedsPhoneVerification(phone: event.phone));
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
-      emit(AuthFailure(failure.message));
+      emit(
+        AuthFailure(
+          phoneSaved
+              ? 'Your phone number is still unverified.\n${failure.message}\nTap Send Code to try again.'
+              : failure.message,
+        ),
+      );
     }
   }
 
@@ -281,10 +300,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     try {
-      await _api.post<dynamic>(
-        Endpoints.otpSend,
-        data: <String, dynamic>{'channel': 'PHONE', 'target': event.phone},
-      );
+      await _requestPhoneCode(event.phone);
       _feedback?.showToast('OTP resent', type: FeedbackType.info);
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);

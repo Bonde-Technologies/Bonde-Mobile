@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/constants/endpoints.dart';
@@ -75,6 +77,9 @@ class _RecordingApiClient extends ApiClient {
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   final List<String> postedPaths = <String>[];
   Object? nextError;
+  Object? sendError;
+  Completer<void>? sendGate;
+  String sendStatus = 'sent';
 
   @override
   Future<Response<T>> patch<T>(
@@ -113,10 +118,12 @@ class _RecordingApiClient extends ApiClient {
     }
     final error = nextError;
     if (error != null) throw error;
+    if (sendGate != null) await sendGate!.future;
+    if (sendError != null) throw sendError!;
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{'status': 'sent'} as T,
+      data: <String, dynamic>{'status': sendStatus} as T,
     );
     await null;
     return result;
@@ -286,6 +293,67 @@ void main() {
     },
   );
 
+  testWidgets(
+    'saving a number does not advance before code dispatch finishes',
+    (tester) async {
+      final harness = await pumpScreen(tester);
+      harness.apiClient.sendGate = Completer<void>();
+      await enterPhone(tester, '+2348012345678');
+      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(harness.apiClient.patchedPaths, hasLength(1));
+      expect(find.text('Phone OTP'), findsNothing);
+      expect(find.textContaining('updated successfully'), findsNothing);
+      harness.apiClient.sendGate!.complete();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Phone OTP'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'code dispatch failure remains on the form with an unverified warning',
+    (tester) async {
+      final harness = await pumpScreen(tester);
+      harness.apiClient.sendError = const ApiFailure(
+        kind: FailureKind.server,
+        message: 'Unable to send verification code',
+      );
+      await enterPhone(tester, '+2348012345678');
+      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Phone OTP'), findsNothing);
+      expect(
+        find.textContaining('Your phone number is still unverified.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('updated successfully'), findsNothing);
+      expect(harness.apiClient.postedPaths, [Endpoints.otpSend]);
+      harness.apiClient.sendError = null;
+      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Phone OTP'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'an unexpected successful response cannot claim a code was sent',
+    (tester) async {
+      final harness = await pumpScreen(tester);
+      harness.apiClient.sendStatus = 'ok';
+      await enterPhone(tester, '+2348012345678');
+      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Phone OTP'), findsNothing);
+      expect(
+        find.textContaining(
+          'could not confirm that a verification code was sent',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
   testWidgets('Skip routes home without recording anything', (tester) async {
     await pumpScreen(tester);
 
