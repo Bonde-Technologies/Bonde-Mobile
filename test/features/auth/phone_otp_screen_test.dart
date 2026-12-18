@@ -114,7 +114,11 @@ class _RecordingApiClient extends ApiClient {
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: <String, dynamic>{'status': 'verified'} as T,
+      data:
+          <String, dynamic>{
+                'status': path == Endpoints.otpSend ? 'sent' : 'verified',
+              }
+              as T,
     );
     await null;
     return result;

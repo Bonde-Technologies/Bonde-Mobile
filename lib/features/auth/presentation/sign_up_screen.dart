@@ -219,7 +219,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             SizedBox(height: context.dsH(24)),
             AuthFooterLink(
-              prompt: 'Already an account? ',
+              prompt: 'Already have an account? ',
               action: 'Sign In',
               onTap: () => context.go(AppRoutes.login),
             ),

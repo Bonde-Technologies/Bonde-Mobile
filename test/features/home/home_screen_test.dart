@@ -343,6 +343,31 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  testWidgets(
+    'Home refreshes the wallet after returning from an external deposit',
+    (tester) async {
+      await pumpHome(tester);
+      await tester.pumpAndSettle();
+      expect(find.text('₦125,000.50'), findsOneWidget);
+      when(repository.wallet).thenAnswer(
+        (_) async => const WalletBalance(balance: '135000.50', currency: 'NGN'),
+      );
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('₦135,000.50'), findsOneWidget);
+      expect(find.text('₦125,000.50'), findsNothing);
+    },
+  );
+
   testWidgets('a partial load displays a stale-information notice', (
     tester,
   ) async {

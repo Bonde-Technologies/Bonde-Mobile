@@ -69,9 +69,9 @@ void main() {
         'capabilities': {
           'currencies': {
             'NGN': {
-              'issueFee': '2.50',
+              'issueFee': '1000.00',
               'programmes': [
-                {'brand': 'Verve', 'issueFee': '2.50'},
+                {'brand': 'Verve', 'issueFee': '1000.00'},
                 {'brand': 'MasterCard', 'issueFee': '5.00'},
               ],
             },
@@ -80,9 +80,9 @@ void main() {
       }),
     );
     await repo.createCard(
-      const CreateCardRequest(brand: 'MasterCard'),
+      const CreateCardRequest(brand: 'Verve'),
       passcode: '1234',
-      quotedFee: '5.00',
+      quotedFee: '1000.00',
     );
     final payload =
         verify(
@@ -92,8 +92,8 @@ void main() {
               ),
             ).captured.single
             as Map;
-    expect((payload['command'] as Map)['brand'], 'MasterCard');
-    expect((payload['command'] as Map)['fee'], '5.00');
+    expect((payload['command'] as Map)['brand'], 'Verve');
+    expect((payload['command'] as Map)['fee'], '1000.00');
   });
 
   test('rejects a removed network before requesting a proof', () async {

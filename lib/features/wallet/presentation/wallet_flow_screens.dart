@@ -18,6 +18,7 @@ import '../../../core/widgets/bonde_text_field.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../finance/finance_confirmation.dart';
 import '../../finance/finance_setup_screen.dart';
+import '../data/deposit_quote.dart';
 import '../data/wallet_repository.dart';
 import 'widgets/wallet_widgets.dart';
 
@@ -75,6 +76,7 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
     setState(() => _busy = true);
     try {
       if (!await ensureFinanceReady(context, bankingOnly: true)) return;
+      final quote = await _repo.depositQuote(amount);
       final account = await _repo.depositAccount();
       if (!mounted) return;
       if (account['currency'] != _currency) {
@@ -85,7 +87,7 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
       }
       await walletPush<void>(
         context,
-        FundingDetailsScreen(account: account, amount: amount),
+        FundingDetailsScreen(account: account, quote: quote),
       );
     } catch (e) {
       if (mounted) walletError(e);
@@ -103,6 +105,13 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
         ? const BondePageSkeleton()
         : WalletAmountEntry(
             currency: _currency!,
+            label: 'Amount to receive in your wallet',
+            header: const Padding(
+              padding: EdgeInsets.only(bottom: 16),
+              child: Text(
+                'You pay a 2% Bonde deposit fee, Flutterwave’s 2% fee and 7.5% VAT on the Flutterwave fee. We’ll show the total amount to send before you transfer.',
+              ),
+            ),
             busy: _busy,
             onContinue: _continue,
           ),
@@ -113,10 +122,10 @@ class FundingDetailsScreen extends StatelessWidget {
   const FundingDetailsScreen({
     super.key,
     required this.account,
-    required this.amount,
+    required this.quote,
   });
   final Map<String, dynamic> account;
-  final String amount;
+  final DepositQuote quote;
   Future<void> _done(BuildContext context) async {
     walletRevision.value++;
     await showWalletSheet<void>(
@@ -144,8 +153,8 @@ class FundingDetailsScreen extends StatelessWidget {
           const Divider(),
           WalletDetailRow('Bank', account['bankName'] as String),
           WalletDetailRow(
-            'Amount',
-            walletMoney(amount, account['currency'] as String),
+            'Total to send',
+            walletMoney(quote.totalToSend, 'NGN'),
           ),
           const SizedBox(height: 20),
           BondeButton.primary(
@@ -194,10 +203,28 @@ class FundingDetailsScreen extends StatelessWidget {
                           ),
                           const Divider(height: 32),
                           WalletDetailRow(
-                            'Amount',
-                            walletMoney(amount, account['currency'] as String),
+                            'Total to send',
+                            walletMoney(quote.totalToSend, 'NGN'),
                             copy: true,
                           ),
+                          const Divider(),
+                          WalletDetailRow(
+                            'Wallet credit',
+                            walletMoney(quote.walletCredit, 'NGN'),
+                          ),
+                          WalletDetailRow(
+                            'Bonde deposit fee (2%)',
+                            walletMoney(quote.bondeFee, 'NGN'),
+                          ),
+                          WalletDetailRow(
+                            'Flutterwave fee (2%)',
+                            walletMoney(quote.flutterwaveFee, 'NGN'),
+                          ),
+                          WalletDetailRow(
+                            'VAT on Flutterwave fee (7.5%)',
+                            walletMoney(quote.vat, 'NGN'),
+                          ),
+                          const Divider(),
                           WalletDetailRow(
                             'Account number',
                             account['accountNumber'] as String,
@@ -220,7 +247,7 @@ class FundingDetailsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     const Text(
-                      'Transfer this amount to the account above to fund your wallet.',
+                      'Send the total shown above to this permanent account. Fees are deducted before your wallet is credited. Final fees and wallet credit are reconciled from the verified transfer; a different amount sent will change your wallet credit.',
                       style: TextStyle(color: Brand.onSurfaceVariant),
                     ),
                   ],
