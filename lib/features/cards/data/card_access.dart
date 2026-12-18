@@ -15,8 +15,10 @@ class CardCreationAccess {
     this.customerReady = false,
     this.issueFee = '0.00',
     this.defaultBrand,
-    this.programmes = const [],
-  });
+    List<CardProgramme> programmes = const [],
+    // Keep the public constructor name for existing callers while filtering issue choices.
+    // ignore: prefer_initializing_formals
+  }) : _programmes = programmes;
   factory CardCreationAccess.fromJson(Map<String, dynamic> json) {
     final standard = json['standard'] as Map<String, dynamic>;
     final rules = json['ruleBased'] as Map<String, dynamic>;
@@ -33,14 +35,17 @@ class CardCreationAccess {
       configured: json['configured'] == true,
       customerReady: json['customerReady'] == true,
       issueFee: json['issueFee'] as String? ?? '0.00',
-      defaultBrand: json['defaultBrand'] as String?,
+      defaultBrand: json['defaultBrand'] == 'Verve' ? 'Verve' : null,
       programmes: (json['programmes'] as List<dynamic>? ?? [])
           .map((p) => CardProgramme.fromJson(p as Map<String, dynamic>))
+          .where((p) => p.brand == 'Verve')
           .toList(),
     );
   }
   final String? defaultBrand;
-  final List<CardProgramme> programmes;
+  final List<CardProgramme> _programmes;
+  List<CardProgramme> get programmes =>
+      _programmes.where((p) => p.brand == 'Verve').toList(growable: false);
   final String plan;
   final bool configured, customerReady;
   final String issueFee;

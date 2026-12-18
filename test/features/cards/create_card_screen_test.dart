@@ -92,33 +92,32 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
-  testWidgets('network choices update the reviewed issuance fee', (
-    tester,
-  ) async {
-    when(repo.creationAccess).thenAnswer(
-      (_) async => const CardCreationAccess(
-        plan: 'FREE',
-        standardActive: 0,
-        ruleBasedActive: 0,
-        canCreateStandard: true,
-        canCreateRuleBased: true,
-        configured: true,
-        customerReady: true,
-        defaultBrand: 'Verve',
-        programmes: [
-          CardProgramme(brand: 'Verve', issueFee: '2.50'),
-          CardProgramme(brand: 'MasterCard', issueFee: '5.00'),
-        ],
-      ),
-    );
-    await pumpScreen(tester);
-    expect(find.text('Issuance fee: 2.50 NGN'), findsOneWidget);
-    expect(find.text('Visa'), findsNothing);
-    await tester.tap(find.text('Mastercard'));
-    await tester.pumpAndSettle();
-    expect(find.text('Issuance fee: 5.00 NGN'), findsOneWidget);
-    expect(cubit.cardRequest.brand, 'MasterCard');
-  });
+  testWidgets(
+    'only Verve is offered even when stale metadata includes another network',
+    (tester) async {
+      when(repo.creationAccess).thenAnswer(
+        (_) async => const CardCreationAccess(
+          plan: 'FREE',
+          standardActive: 0,
+          ruleBasedActive: 0,
+          canCreateStandard: true,
+          canCreateRuleBased: true,
+          configured: true,
+          customerReady: true,
+          defaultBrand: 'Verve',
+          programmes: [
+            CardProgramme(brand: 'Verve', issueFee: '1000.00'),
+            CardProgramme(brand: 'MasterCard', issueFee: '5.00'),
+          ],
+        ),
+      );
+      await pumpScreen(tester);
+      expect(find.text('Issuance fee: 1000.00 NGN'), findsOneWidget);
+      expect(find.text('Visa'), findsNothing);
+      expect(find.text('Mastercard'), findsNothing);
+      expect(cubit.cardRequest.brand, 'Verve');
+    },
+  );
 
   /// Scrolls [finder] into view (the details step is long) and taps it.
   Future<void> tap(WidgetTester tester, Finder finder) async {
@@ -323,9 +322,7 @@ void main() {
         expect(find.text('2 uses'), findsNothing);
         expect(find.text('₦10,000.00'), findsOneWidget);
         expect(
-          tester
-              .getTopLeft(find.text('Per-purchase limit'))
-              .dy,
+          tester.getTopLeft(find.text('Per-purchase limit')).dy,
           lessThan(tester.getTopLeft(find.text('Usage Limit')).dy),
         );
 

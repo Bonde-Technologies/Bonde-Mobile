@@ -10,6 +10,7 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/home/data/home_models.dart';
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
+import 'package:bonde/features/wallet/data/deposit_quote.dart';
 import 'package:bonde/features/wallet/data/wallet_insights.dart';
 import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:bonde/features/wallet/presentation/wallet_flow_screens.dart';
@@ -210,6 +211,17 @@ void main() {
           requestOptions: RequestOptions(path: '/finance/overview'),
         ),
       );
+      when(() => repo.depositQuote('100.00')).thenAnswer(
+        (_) async => DepositQuote.fromJson({
+          'currency': 'NGN',
+          'feeBearer': 'customer',
+          'walletCredit': '100.00',
+          'bondeFee': '2.00',
+          'flutterwaveFee': '2.08',
+          'vat': '0.16',
+          'totalToSend': '104.24',
+        }),
+      );
       when(() => repo.depositAccount()).thenAnswer(
         (_) async => {
           'bankName': 'Wema Bank',
@@ -228,6 +240,11 @@ void main() {
       expect(find.text('Funding Details'), findsOneWidget);
       expect(find.text('8061234567'), findsOneWidget);
       expect(find.text('BONDE OWNER'), findsOneWidget);
+      expect(find.text('Total to send'), findsOneWidget);
+      expect(find.text('₦104.24'), findsOneWidget);
+      expect(find.text('Wallet credit'), findsOneWidget);
+      expect(find.text('Bonde deposit fee (2%)'), findsOneWidget);
+      expect(find.text('VAT on Flutterwave fee (7.5%)'), findsOneWidget);
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
       await completeFinanceConfirmation(tester);

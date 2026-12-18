@@ -300,6 +300,17 @@ void main() {
           requestOptions: RequestOptions(path: '/billing/catalog'),
           data: {
             ..._catalog,
+            'packs': [
+              {
+                ...(_catalog['packs'] as List).first as Map<String, dynamic>,
+                'bankTransferQuote': {
+                  'productAmount': '5000.00',
+                  'totalToSend': '5109.86',
+                  'flutterwaveFee': '102.20',
+                  'vat': '7.66',
+                },
+              },
+            ],
             'methods': {'wallet': true, 'bankTransfer': true, 'card': false},
           },
         ),
@@ -314,6 +325,11 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.text('Flutterwave fee'), findsOneWidget);
+      expect(find.text('VAT on processing fee'), findsOneWidget);
+      expect(find.text('₦5,109.86'), findsOneWidget);
+      expect(find.text('₦102.20'), findsOneWidget);
+      expect(find.text('₦7.66'), findsOneWidget);
       expect(find.text('Card Number'), findsNothing);
       expect(find.text('CVV'), findsNothing);
       expect(tester.takeException(), isNull);
