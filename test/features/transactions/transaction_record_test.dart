@@ -4,6 +4,67 @@ import 'transaction_design_samples.dart';
 import 'transaction_samples.dart';
 
 void main() {
+  test('card creation receipt shows the inclusive charge as a debit', () {
+    final record = TransactionRecord.fromJson({
+      ...transactionJson(type: 'PAYMENT'),
+      'amount': '1000.00',
+      'metadata': {
+        'transactionType': 'CARD_CREATION',
+        'paymentMethod': 'BONDE Wallet',
+        'fee': '1000.00',
+      },
+    });
+    expect(record.title, 'Card creation');
+    expect(record.typeLabel, 'Card creation');
+    expect(record.signedAmount, '-₦1,000.00');
+    expect(
+      record.details.singleWhere((r) => r.label == 'Total paid').value,
+      '₦1,000.00',
+    );
+  });
+
+  test(
+    'deposit details and receipts distinguish gross transfer, Bonde fee, provider fee, VAT and net credit',
+    () {
+      final record = TransactionRecord.fromJson({
+        ...transactionJson(type: 'DEPOSIT'),
+        'amount': '10000.00',
+        'metadata': {
+          'amountTransferred': '10424.12',
+          'totalPaidBySender': '10424.12',
+          'depositFee': '200.00',
+          'flutterwaveFee': '208.48',
+          'providerVat': '15.64',
+          'additionalProviderFee': '0.00',
+        },
+      });
+      for (final rows in [record.details, record.receiptDetails]) {
+        expect(
+          rows.singleWhere((r) => r.label == 'Amount transferred').value,
+          '₦10,424.12',
+        );
+        expect(
+          rows.singleWhere((r) => r.label == 'Bonde deposit fee (2%)').value,
+          '₦200.00',
+        );
+        expect(
+          rows.singleWhere((r) => r.label == 'Flutterwave fee (2%)').value,
+          '₦208.48',
+        );
+        expect(
+          rows
+              .singleWhere((r) => r.label == 'VAT on Flutterwave fee (7.5%)')
+              .value,
+          '₦15.64',
+        );
+        expect(
+          rows.singleWhere((r) => r.label == 'Amount credited').value,
+          '₦10,000.00',
+        );
+      }
+    },
+  );
+
   test('approval pending cannot produce a successful receipt', () {
     expect(transaction(approval: 'PENDING').statusLabel, 'Pending');
     expect(transaction(status: 'PENDING').statusLabel, 'Pending');

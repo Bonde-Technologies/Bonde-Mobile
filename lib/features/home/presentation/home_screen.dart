@@ -158,7 +158,7 @@ class _HomeContentState extends State<_HomeContent>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      unawaited(_notifications?.refreshUnread());
+      unawaited(_refresh());
     }
   }
 

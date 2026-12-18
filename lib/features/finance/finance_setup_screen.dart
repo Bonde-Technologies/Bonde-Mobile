@@ -38,20 +38,37 @@ Future<bool> ensureFinanceReady(
   return ready(updated);
 }
 
+Uri flutterwaveConsentUri(String value) {
+  final uri = Uri.parse(value);
+  if (uri.scheme != 'https' ||
+      !(uri.host == 'myflutterwave.com' ||
+          uri.host.endsWith('.myflutterwave.com')) ||
+      uri.userInfo.isNotEmpty ||
+      uri.hasPort) {
+    throw const FormatException('Invalid Flutterwave consent destination');
+  }
+  return uri;
+}
+
 class FinanceSetupScreen extends StatefulWidget {
-  const FinanceSetupScreen({super.key, this.repository});
+  const FinanceSetupScreen({super.key, this.repository, this.openConsent});
+  final Future<bool> Function(Uri)? openConsent;
   final FinanceRepository? repository;
   @override
   State<FinanceSetupScreen> createState() => _FinanceSetupScreenState();
 }
 
-class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
+class _FinanceSetupScreenState extends State<FinanceSetupScreen>
+    with WidgetsBindingObserver {
   late final _repo = widget.repository ?? FinanceRepository(getIt<ApiClient>());
   Map<String, dynamic>? _overview;
   Map<String, dynamic>? _pending;
   List<Map<String, dynamic>> _operations = [];
   bool _busy = false;
   String? _error;
+  String? _consentUrl;
+  Map<String, dynamic>? _identityDraft;
+  bool _resumeRequested = false;
   Map<String, dynamic> get _customer =>
       (_overview?['customer'] as Map<String, dynamic>?) ?? {};
   bool get _setupAvailable =>
@@ -63,18 +80,48 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
   @override
   void initState() {
     super.initState();
-    _load();
+    WidgetsBinding.instance.addObserver(this);
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    await _load();
+    if (mounted && _provisioning) await _run(_refreshStatus);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed ||
+        (!_provisioning && _consentUrl == null)) {
+      return;
+    }
+    if (_busy) {
+      _resumeRequested = true;
+    } else {
+      _run(_refreshStatus);
+    }
   }
 
   Future<void> _load() async {
     try {
       final overview = await _repo.overview();
+      final consent =
+          (overview['customer'] as Map?)?['bankStatus'] == 'PROCESSING'
+          ? await _repo.bankConsent()
+          : null;
       final operations = await _repo.list('operations');
       final pending = await _repo.pending();
       financeRevision.value++;
       if (mounted) {
         setState(() {
           _overview = overview;
+          _consentUrl = consent?['consentUrl'] as String?;
           _operations = operations;
           _pending = pending;
           _error = null;
@@ -106,7 +153,13 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+        if (_resumeRequested) {
+          _resumeRequested = false;
+          if (_provisioning) await _run(_refreshStatus);
+        }
+      }
     }
   }
 
@@ -114,7 +167,9 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
       _customer['bankStatus'] == 'PROCESSING' ||
       _customer['sudoStatus'] == 'PROCESSING';
   Future<void> _refreshStatus() async {
-    if (_provisioning) await _repo.post('identity/reconcile', {});
+    if (_provisioning || _customer['bankStatus'] == 'REVIEW') {
+      await _repo.post('identity/reconcile', {});
+    }
     await _load();
   }
 
@@ -139,26 +194,22 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
       showDragHandle: true,
       builder: (_) => _IdentityForm(
         initialPhone: profile['phone'] as String? ?? '',
+        initialValues: _identityDraft,
         banks: const [],
         needsBank: _customer['bankStatus'] != 'READY',
       ),
     );
     if (data == null) return;
+    _identityDraft = Map<String, dynamic>.from(data);
     final phone = data.remove('phone') as String;
     if (phone != profile['phone']) await _repo.updatePhone(phone);
     if (_customer['bankStatus'] != 'READY') {
       final result = await _repo.post('identity/bank/flutterwave', data);
+      _identityDraft = null;
       final consentUrl = result['consentUrl'] as String?;
       if (consentUrl != null) {
-        final uri = Uri.parse(consentUrl);
-        if (uri.scheme != 'https' ||
-            !(uri.host == 'myflutterwave.com' ||
-                uri.host.endsWith('.myflutterwave.com'))) {
-          throw StateError('Invalid consent destination');
-        }
-        if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-          throw StateError('Could not open identity consent');
-        }
+        _consentUrl = consentUrl;
+        await _openConsent();
       }
       return;
     }
@@ -169,7 +220,16 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
     // The separate Bonde SMS verification flag is not changed by this flow.
     if (_customer['sudoStatus'] != 'READY') {
       await _repo.post('identity/cardholder', data);
+      _identityDraft = null;
     }
+  }
+
+  Future<void> _openConsent() async {
+    final uri = flutterwaveConsentUri(_consentUrl!);
+    final opened =
+        await (widget.openConsent?.call(uri) ??
+            launchUrl(uri, mode: LaunchMode.externalApplication));
+    if (!opened) throw StateError('Could not open identity consent');
   }
 
   @override
@@ -228,16 +288,26 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
                   if (_customer['status'] != 'READY')
                     BondeButton.primary(
                       showProcessing: false,
-                      onPressed: _busy || _provisioning || !_setupAvailable
+                      onPressed:
+                          _busy ||
+                              _provisioning ||
+                              _customer['bankStatus'] == 'REVIEW' ||
+                              !_setupAvailable
                           ? null
                           : () => _run(_setup),
                       label: _customer['bankStatus'] == 'READY'
                           ? 'Complete card setup'
                           : 'Complete banking verification',
                     ),
+                  if (_consentUrl != null &&
+                      _customer['bankStatus'] == 'PROCESSING')
+                    BondeButton.primary(
+                      onPressed: _busy ? null : () => _run(_openConsent),
+                      label: 'Continue Flutterwave consent',
+                    ),
                   if (_provisioning)
                     const Text(
-                      'Setup is processing. Refresh status to recover the existing request before trying again.',
+                      'Complete BVN consent on Flutterwave, then return here. We check your verification when you return. You can also tap Refresh status.',
                     ),
                   if (_customer['bankAccountNumber'] != null)
                     ListTile(
@@ -289,9 +359,11 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen> {
 class _IdentityForm extends StatefulWidget {
   const _IdentityForm({
     required this.initialPhone,
+    this.initialValues,
     this.banks = const [],
     this.needsBank = true,
   });
+  final Map<String, dynamic>? initialValues;
   final bool needsBank;
   final List<Map<String, dynamic>> banks;
   final String initialPhone;
@@ -302,7 +374,9 @@ class _IdentityForm extends StatefulWidget {
 class _IdentityFormState extends State<_IdentityForm> {
   final _form = GlobalKey<FormState>();
   late final fields = {
-    'phone': TextEditingController(text: widget.initialPhone),
+    'phone': TextEditingController(
+      text: widget.initialValues?['phone'] as String? ?? widget.initialPhone,
+    ),
     for (final field in [
       'firstName',
       'lastName',
@@ -313,10 +387,12 @@ class _IdentityFormState extends State<_IdentityForm> {
       'state',
       'postalCode',
     ])
-      field: TextEditingController(),
+      field: TextEditingController(
+        text: widget.initialValues?[field] as String? ?? '',
+      ),
   };
   String _type = 'BVN';
-  bool _consent = false;
+  late bool _consent = widget.initialValues?['consent'] == true;
   @override
   void dispose() {
     for (final controller in fields.values) {
@@ -334,7 +410,8 @@ class _IdentityFormState extends State<_IdentityForm> {
           ? initial
           : DateTime(now.year - 18, now.month, now.day),
       firstDate: DateTime(1900),
-      lastDate: now,
+      lastDate: now.subtract(const Duration(days: 1)),
+      initialEntryMode: DatePickerEntryMode.calendarOnly,
       initialDatePickerMode: DatePickerMode.year,
       helpText: 'Select date of birth',
     );
@@ -367,7 +444,7 @@ class _IdentityFormState extends State<_IdentityForm> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here and refresh after completing consent.',
+                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here after completing consent; we will check your verification.',
               ),
               const SizedBox(height: 20),
               DropdownButtonFormField<String>(
@@ -382,7 +459,11 @@ class _IdentityFormState extends State<_IdentityForm> {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: TextFormField(
+                    key: ValueKey('identity-${field.key}'),
                     controller: field.value,
+                    readOnly: field.key == 'dob',
+                    onTap: field.key == 'dob' ? _pickDate : null,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     obscureText:
                         field.key == 'identityNumber' ||
                         field.key == 'accountNumber',
@@ -396,9 +477,7 @@ class _IdentityFormState extends State<_IdentityForm> {
                           ].contains(field.key)
                         ? TextInputType.number
                         : TextInputType.text,
-                    inputFormatters: field.key == 'dob'
-                        ? [BirthDateInputFormatter()]
-                        : field.key == 'identityNumber'
+                    inputFormatters: field.key == 'identityNumber'
                         ? [
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(11),
@@ -409,7 +488,13 @@ class _IdentityFormState extends State<_IdentityForm> {
                     enableSuggestions: false,
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
-                      hintText: field.key == 'dob' ? 'YYYY-MM-DD' : null,
+                      hintText: field.key == 'dob'
+                          ? 'Choose your date of birth'
+                          : null,
+                      helperText: field.key == 'identityNumber'
+                          ? 'Enter all 11 digits of your BVN.'
+                          : null,
+                      errorMaxLines: 3,
                       suffixIcon: field.key == 'dob'
                           ? IconButton(
                               tooltip: 'Choose date of birth',
@@ -421,8 +506,8 @@ class _IdentityFormState extends State<_IdentityForm> {
                         'phone': 'Contact phone (+234...)',
                         'firstName': 'Legal first name',
                         'lastName': 'Legal last name',
-                        'dob': 'Date of birth (YYYY-MM-DD)',
-                        'identityNumber': 'Identity number',
+                        'dob': 'Date of birth',
+                        'identityNumber': 'BVN (11 digits)',
                         'accountNumber': 'Your existing bank account number',
                         'line1': 'Residential address',
                         'city': 'City',
@@ -432,14 +517,18 @@ class _IdentityFormState extends State<_IdentityForm> {
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Required';
+                        return field.key == 'dob'
+                            ? 'Choose your date of birth from the calendar.'
+                            : field.key == 'identityNumber'
+                            ? 'Enter your 11-digit BVN.'
+                            : 'Please complete this field.';
                       }
                       if (field.key == 'accountNumber' &&
                           !RegExp(r'^\d{10}$').hasMatch(value.trim())) {
                         return 'Enter your 10-digit account number';
                       }
                       if (field.key == 'dob' && !validBirthDate(value.trim())) {
-                        return 'Enter a valid past date (YYYY-MM-DD)';
+                        return 'Choose your correct date of birth from the calendar. It must be before today.';
                       }
                       if (field.key == 'phone' &&
                           !RegExp(
@@ -449,7 +538,7 @@ class _IdentityFormState extends State<_IdentityForm> {
                       }
                       if (field.key == 'identityNumber' &&
                           !RegExp(r'^\d{11}$').hasMatch(value.trim())) {
-                        return 'Enter the 11-digit BVN';
+                        return 'Your BVN must contain exactly 11 digits. You entered ${value.trim().length}.';
                       }
                       return null;
                     },
@@ -540,7 +629,9 @@ class BirthDateInputFormatter extends TextInputFormatter {
 bool validBirthDate(String value) {
   if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) return false;
   final date = DateTime.tryParse(value);
-  if (date == null || date.year < 1900 || date.isAfter(DateTime.now())) {
+  if (date == null ||
+      date.year < 1900 ||
+      !date.isBefore(DateUtils.dateOnly(DateTime.now()))) {
     return false;
   }
   return date.year == int.parse(value.substring(0, 4)) &&

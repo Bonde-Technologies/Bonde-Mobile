@@ -85,17 +85,17 @@ void main() {
   const verve = CardProgramme(brand: 'Verve', issueFee: '2.50');
   const mastercard = CardProgramme(brand: 'MasterCard', issueFee: '5.00');
 
-  test('selects an available network and quotes its own fee', () async {
+  test('selects only Verve even if stale metadata offers another network', () async {
     when(
       repo.creationAccess,
     ).thenAnswer((_) async => networkAccess([verve, mastercard]));
     await cubit.checkAccess();
     expect(cubit.state.brand, 'Verve');
     cubit.selectBrand('MasterCard');
-    expect(cubit.state.issueFee, '5.00');
-    expect(cubit.cardRequest.brand, 'MasterCard');
+    expect(cubit.state.issueFee, '2.50');
+    expect(cubit.cardRequest.brand, 'Verve');
     cubit.selectBrand('Visa');
-    expect(cubit.state.brand, 'MasterCard');
+    expect(cubit.state.brand, 'Verve');
   });
 
   test(
@@ -107,9 +107,9 @@ void main() {
       await cubit.checkAccess();
       cubit.selectBrand('MasterCard');
       toReview();
-      when(repo.creationAccess).thenAnswer((_) async => networkAccess([verve]));
-      expect(await cubit.submit(passcode: '1234', quotedFee: '5.00'), false);
-      expect(cubit.state.brand, 'MasterCard');
+      when(repo.creationAccess).thenAnswer((_) async => networkAccess([]));
+      expect(await cubit.submit(passcode: '1234', quotedFee: '2.50'), false);
+      expect(cubit.state.brand, 'Verve');
       expect(cubit.state.error, 'Choose an available card network.');
     },
   );
@@ -123,11 +123,10 @@ void main() {
     toReview();
     when(repo.creationAccess).thenAnswer(
       (_) async => networkAccess([
-        verve,
-        const CardProgramme(brand: 'MasterCard', issueFee: '6.00'),
+        const CardProgramme(brand: 'Verve', issueFee: '6.00'),
       ]),
     );
-    expect(await cubit.submit(passcode: '1234', quotedFee: '5.00'), false);
+    expect(await cubit.submit(passcode: '1234', quotedFee: '2.50'), false);
     expect(cubit.state.error, contains('fee has changed'));
   });
 

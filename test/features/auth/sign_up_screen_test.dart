@@ -181,7 +181,7 @@ void main() {
     expect(find.text('Sign Up'), findsNWidgets(2)); // headline + button label
     expect(find.text("Let's Create your account"), findsOneWidget);
     expect(find.byType(TextField), findsNWidgets(3));
-    expect(find.text('Already an account? '), findsOneWidget);
+    expect(find.text('Already have an account? '), findsOneWidget);
     expect(find.text('Sign In'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
