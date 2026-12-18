@@ -1,4 +1,5 @@
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/features/wallet/data/deposit_quote.dart';
 import 'package:bonde/features/wallet/data/wallet_insights.dart';
 import 'package:bonde/features/wallet/data/wallet_repository.dart';
 import 'package:dio/dio.dart';
@@ -13,6 +14,24 @@ Response<T> json<T>(T data) => Response<T>(
   data: data,
 );
 void main() {
+  test(
+    'deposit quote rejects an inconsistent total before showing transfer instructions',
+    () {
+      expect(
+        () => DepositQuote.fromJson({
+          'currency': 'NGN',
+          'feeBearer': 'customer',
+          'walletCredit': '100.00',
+          'bondeFee': '2.00',
+          'flutterwaveFee': '2.08',
+          'vat': '0.16',
+          'totalToSend': '100.00',
+        }),
+        throwsFormatException,
+      );
+    },
+  );
+
   TestWidgetsFlutterBinding.ensureInitialized();
   late MockApi api;
   late WalletRepository repo;
@@ -51,6 +70,30 @@ void main() {
     ).thenAnswer((_) async => json({'id': 'op', 'status': 'QUEUED'}));
     repo = WalletRepository(api);
   });
+  test(
+    'gets the server deposit quote for the requested wallet credit',
+    () async {
+      when(
+        () => api.get<Map<String, dynamic>>(
+          '/wallet/deposit-quote',
+          queryParameters: {'amount': '10000.00'},
+        ),
+      ).thenAnswer(
+        (_) async => json({
+          'currency': 'NGN',
+          'feeBearer': 'customer',
+          'walletCredit': '10000.00',
+          'bondeFee': '200.00',
+          'flutterwaveFee': '208.48',
+          'vat': '15.64',
+          'totalToSend': '10424.12',
+        }),
+      );
+      final quote = await repo.depositQuote('10000.00');
+      expect(quote.walletCredit, '10000.00');
+      expect(quote.totalToSend, '10424.12');
+    },
+  );
   test(
     'resolves with real bank code and preserves verified account details',
     () async {

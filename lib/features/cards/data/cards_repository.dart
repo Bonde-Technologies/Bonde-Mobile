@@ -88,6 +88,13 @@ class CardsRepository {
     String? enrollmentId,
     String? candidateId,
   }) async {
+    if (kind == 'ISSUE' &&
+        (currency != 'NGN' || (brand != null && brand != 'Verve'))) {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message: 'Only NGN Verve cards are available for creation.',
+      );
+    }
     final overview = await finance.overview();
     final capabilities = overview['capabilities'] as Map<String, dynamic>;
     final currencies = capabilities['currencies'] as Map<String, dynamic>;

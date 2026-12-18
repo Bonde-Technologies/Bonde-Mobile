@@ -87,7 +87,15 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
       }
       final product = matches.first;
       final premium = widget.productId.startsWith('premium-');
-      final amount = billingMoney(product['amount']);
+      final pricing = method == 'BANK_TRANSFER'
+          ? (order != null
+                    ? order!['checkoutPricing']
+                    : product['bankTransferQuote'])
+                as Map?
+          : null;
+      final amount = billingMoney(
+        pricing?['totalToSend'] ?? order?['amount'] ?? product['amount'],
+      );
       final c = p['credits'] as Map<String, dynamic>;
       final methods = catalog['methods'] as Map<String, dynamic>;
       Future<void> changeMethod() async {
@@ -163,11 +171,13 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             context,
             ProfilePasscode(
               subtitle: method == 'BANK_TRANSFER'
-                  ? 'Enter your passcode to start secure bank-transfer checkout'
+                  ? 'Pay ${billingMoney(order!['amount'])} by secure bank transfer${order!['checkoutPricing'] != null ? ' (includes processing fees and VAT)' : ''}'
                   : 'Enter your passcode to confirm this purchase',
               onSubmit: (pin) async {
                 final paid = await r.post('/billing/orders/$orderId/confirm', {
                   'passcode': pin,
+                  if (order!['checkoutPricing'] != null)
+                    'acceptedPaymentAmount': order!['amount'],
                 });
                 if (context.mounted) Navigator.pop(context, paid);
               },
@@ -310,6 +320,20 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                     ? '${p['plan'] == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
                     : '${product['credits']} credits',
               ),
+              if (pricing != null) ...[
+                _PurchaseDetail(
+                  'Product price',
+                  value: billingMoney(pricing['productAmount']),
+                ),
+                _PurchaseDetail(
+                  'Flutterwave fee',
+                  value: billingMoney(pricing['flutterwaveFee']),
+                ),
+                _PurchaseDetail(
+                  'VAT on processing fee',
+                  value: billingMoney(pricing['vat']),
+                ),
+              ],
               _PurchaseDetail('Total', value: amount),
               _PurchaseDetail(
                 'Payment method',

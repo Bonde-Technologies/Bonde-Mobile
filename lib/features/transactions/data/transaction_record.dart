@@ -38,6 +38,7 @@ class TransactionRecord {
   String get kind {
     final value = field('transactionType');
     return const {
+          'CARD_CREATION',
           'PAYMENT_REVERSAL',
           'PREMIUM_SUBSCRIPTION',
           'AI_CREDIT_PURCHASE',
@@ -69,6 +70,7 @@ class TransactionRecord {
   }
 
   String get typeLabel => switch (kind) {
+    'CARD_CREATION' => 'Card creation',
     'PAYMENT_REVERSAL' => 'Payment reversal',
     'PREMIUM_SUBSCRIPTION' => 'Premium subscription',
     'AI_CREDIT_PURCHASE' => 'AI credit purchase',
@@ -85,6 +87,7 @@ class TransactionRecord {
   };
 
   String get title => switch (kind) {
+    'CARD_CREATION' => 'Card creation',
     'PAYMENT_REVERSAL' => 'Payment reversal',
     'PREMIUM_SUBSCRIPTION' => 'BONDE Premium',
     'AI_CREDIT_PURCHASE' => 'AI Credits',
@@ -200,12 +203,31 @@ class TransactionRecord {
         add('Sender', 'sender');
         add('Amount transferred', 'amountTransferred', monetary: true);
         add(
-          field('fundingFeeRate') == null
+          field('depositFee') != null
+              ? 'Bonde deposit fee (2%)'
+              : field('fundingFeeRate') == null
               ? 'Funding fee'
               : 'Funding fee (${field('fundingFeeRate')})',
-          'fundingFee',
+          field('depositFee') != null ? 'depositFee' : 'fundingFee',
           monetary: true,
         );
+        add('Flutterwave fee (2%)', 'flutterwaveFee', monetary: true);
+        add('VAT on Flutterwave fee (7.5%)', 'providerVat', monetary: true);
+        if (field('providerFeePayable') != null &&
+            field('providerFeePayable') != '0.00') {
+          add(
+            'Included provider fees awaiting confirmation',
+            'providerFeePayable',
+            monetary: true,
+          );
+        }
+        if (field('additionalProviderFee') != '0.00') {
+          add(
+            'Additional provider charges',
+            'additionalProviderFee',
+            monetary: true,
+          );
+        }
         add('Total paid by sender', 'totalPaidBySender', monetary: true);
         total('Amount credited');
       case 'PURCHASE_REFUND':
@@ -231,6 +253,8 @@ class TransactionRecord {
         add('Billing frequency', 'billingFrequency');
         add('Plan price', 'planPrice', monetary: true);
         add('Tax', 'tax', monetary: true);
+        add('Flutterwave fee (2%)', 'flutterwaveFee', monetary: true);
+        add('VAT on Flutterwave fee (7.5%)', 'providerVat', monetary: true);
         total('Total charged');
         add('Subscription start date', 'subscriptionStartDate');
         add('Next billing date', 'nextBillingDate');
@@ -240,6 +264,8 @@ class TransactionRecord {
         add('Bonus credits', 'bonusCredits');
         add('Total credits added', 'totalCredits', highlight: true);
         add('Package price', 'packagePrice', monetary: true);
+        add('Flutterwave fee (2%)', 'flutterwaveFee', monetary: true);
+        add('VAT on Flutterwave fee (7.5%)', 'providerVat', monetary: true);
         add('Payment method', 'paymentMethod');
         total('Total charged');
       case 'AI_CREDIT_REFUND':
@@ -266,6 +292,10 @@ class TransactionRecord {
   /// Receipts summarize the transaction, rather than duplicating its activity
   /// breakdown and card panel inside the paper.
   List<TransactionDetail> get receiptDetails {
+    if ((kind == 'WALLET_FUNDING' && field('depositFee') != null) ||
+        field('processingFee') != null) {
+      return details;
+    }
     final rows = <TransactionDetail>[
       TransactionDetail('Transaction type', typeLabel),
     ];

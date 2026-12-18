@@ -3,6 +3,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/state/finance_revision.dart';
 import '../../finance/finance_repository.dart';
 import '../../home/data/home_models.dart';
+import 'deposit_quote.dart';
 import 'wallet_insights.dart';
 
 /// Refresh retained wallet tabs after money movement or returning from funding.
@@ -53,6 +54,14 @@ class WalletRepository {
       (await api.get<Map<String, dynamic>>(
         Endpoints.walletDepositAccount,
       )).data!;
+  Future<DepositQuote> depositQuote(String amount) async =>
+      DepositQuote.fromJson(
+        (await api.get<Map<String, dynamic>>(
+          '/wallet/deposit-quote',
+          queryParameters: {'amount': amount},
+        )).data!,
+      );
+
   Future<List<WalletBank>> banks() async => ((await api.get<List<dynamic>>(
     Endpoints.walletBanks,
   )).data!).map((e) => WalletBank.fromJson(e as Map<String, dynamic>)).toList();
