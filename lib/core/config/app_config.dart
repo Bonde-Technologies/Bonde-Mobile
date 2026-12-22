@@ -42,9 +42,16 @@ class AppConfig {
     const apiUrl = String.fromEnvironment('API_URL');
     const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
     const socketUrl = String.fromEnvironment('SOCKET_URL');
+    const environmentFlavor = String.fromEnvironment('APP_ENV');
 
     final flavor = AppFlavor.fromName(
-      flavorOverride ?? platformConfig.flavor ?? EnvKeys.flavor,
+      _firstNonEmpty([
+        flavorOverride,
+        platformConfig.flavor,
+        appFlavor,
+        environmentFlavor,
+        _fromDotEnv(EnvKeys.flavor, ''),
+      ], 'prod'),
     );
 
     return AppConfig(

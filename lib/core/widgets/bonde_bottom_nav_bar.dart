@@ -119,7 +119,7 @@ class BondeBottomNavBar extends StatelessWidget {
           Positioned(
             bottom: bottomSpacer + (contentHeight - actionSize) / 2,
             child: Semantics(
-              label: 'Open quick actions',
+              label: 'Open chat list',
               button: true,
               child: GestureDetector(
                 key: const Key('bonde-nav-action'),

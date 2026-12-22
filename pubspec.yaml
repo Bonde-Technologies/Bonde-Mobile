@@ -162,7 +162,11 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/icons/favicon.png"
+  image_path: "assets/icons/app-icon.png"
+  adaptive_icon_background: "#FFF8DC"
+  adaptive_icon_foreground: "assets/icons/app-icon.png"
+  adaptive_icon_foreground_inset: 8
+  background_color_ios: "#FFF8DC"
 
 # Native launch surface stays plain; Flutter owns the branded splash animation.
 # Regenerate with `dart run flutter_native_splash:create`.

@@ -75,6 +75,7 @@ class _FakeApiClient extends ApiClient {
       );
 
   static final Map<String, dynamic> _payloads = <String, dynamic>{
+    Endpoints.chats: <String, dynamic>{'items': <dynamic>[], 'total': 0},
     '/notifications': <String, dynamic>{
       'items': <dynamic>[],
       'total': 0,
@@ -222,6 +223,32 @@ void main() {
     // Screens resolve ApiClient from the container, so the override has to
     // happen here rather than on the cubit under test.
     di.registerSingleton<ApiClient>(_FakeApiClient());
+  });
+
+  testWidgets('center navbar button opens the chat list directly', (
+    tester,
+  ) async {
+    setDesignSize(tester);
+    mockImageAssets(tester);
+    final cubit = _ControllableSessionCubit();
+    addTearDown(cubit.close);
+    await tester.pump();
+    cubit.forceState(_authenticated());
+    final router = createRouter(cubit);
+    addTearDown(router.dispose);
+    router.go(AppRoutes.home);
+    await tester.pumpWidget(
+      BlocProvider<SessionCubit>.value(
+        value: cubit,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('bonde-nav-action')));
+    await tester.pumpAndSettle();
+    expect(find.text('Chat History'), findsOneWidget);
+    expect(find.text('Quick actions'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   /// Pumps the real router from [from] with the cubit pre-loaded to [state],
