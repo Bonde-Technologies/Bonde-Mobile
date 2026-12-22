@@ -419,44 +419,28 @@ void main() {
     expect(badge().isLabelVisible, isTrue);
   });
 
-  testWidgets('the home chat component opens the chat welcome screen', (
-    tester,
-  ) async {
+  testWidgets('home chat card and controls stay inactive', (tester) async {
     await pumpHome(tester);
-    await tester.ensureVisible(find.text('Talk to Bonde'));
-    await tester.tap(find.text('Talk to Bonde'));
-    await tester.pumpAndSettle();
-    expect(find.text('Chat welcome'), findsOneWidget);
+    final targets = [
+      find.text('Talk to Bonde'),
+      find.byType(TextField),
+      find.byIcon(Icons.add),
+      find.byTooltip('Voice input'),
+      find.bySemanticsLabel('Send message'),
+    ];
+    for (final target in targets) {
+      await tester.ensureVisible(target);
+      await tester.tap(target, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(
+        router.routerDelegate.currentConfiguration.uri.path,
+        AppRoutes.home,
+      );
+      expect(router.canPop(), isFalse);
+      expect(tester.testTextInput.isVisible, isFalse);
+    }
+    expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
   });
-  for (final entry in [
-    ('Add content', ChatEntryAction.attachment),
-    ('Voice input', ChatEntryAction.voice),
-  ]) {
-    testWidgets('Home ${entry.$1} opens its matching chat action', (
-      tester,
-    ) async {
-      await pumpHome(tester);
-      final button = entry.$2 == ChatEntryAction.voice
-          ? find.byTooltip(entry.$1)
-          : find.bySemanticsLabel(entry.$1);
-      await tester.ensureVisible(button);
-      await tester.tap(button);
-      await tester.pumpAndSettle();
-      expect(find.text('Chat action: ${entry.$2.name}'), findsOneWidget);
-    });
-  }
-  testWidgets(
-    'sending from the home composer carries the initial query into chat',
-    (tester) async {
-      await pumpHome(tester);
-      final input = find.byType(TextField);
-      await tester.ensureVisible(input);
-      await tester.enterText(input, 'Find headphones');
-      await tester.testTextInput.receiveAction(TextInputAction.done);
-      await tester.pumpAndSettle();
-      expect(find.text('Chat: Find headphones'), findsOneWidget);
-    },
-  );
   testWidgets('greets the user and shows the balance and recent activity', (
     tester,
   ) async {

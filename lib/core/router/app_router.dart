@@ -547,7 +547,7 @@ class _AppShell extends StatelessWidget {
           unawaited(getIt<HomeCubit>().load(accountId: session.user!.id));
         }
       },
-      onActionTap: () => showFeatureHub(context),
+      onActionTap: () => context.push(AppRoutes.chatHistory),
     ),
   );
 }
