@@ -76,6 +76,9 @@ class BondeNotificationBanner extends StatelessWidget {
                   SizedBox(width: context.dsW(14)),
                   Expanded(
                     child: Column(
+                      // A banner sits in a full-screen overlay. Shrink-wrap the
+                      // text so the sliding card cannot cover the entire page.
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Row(
