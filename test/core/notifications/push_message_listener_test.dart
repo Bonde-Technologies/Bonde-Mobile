@@ -49,16 +49,19 @@ class _FakePushService implements PushService {
   Future<void> dispose() async {}
 }
 
-Future<void> pumpListener(WidgetTester tester) async {
+Future<void> pumpListener(WidgetTester tester, {Widget? background}) async {
   setDesignSize(tester);
   mockImageAssets(tester);
   await tester.pumpWidget(
-    const MaterialApp(
+    MaterialApp(
       home: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          ColoredBox(color: Color(0xFF141313), child: SizedBox.expand()),
-          PushMessageListener(),
+          ColoredBox(
+            color: const Color(0xFF141313),
+            child: background ?? const SizedBox.expand(),
+          ),
+          const PushMessageListener(),
         ],
       ),
     ),
@@ -105,6 +108,42 @@ void main() {
     await tester.pump(const Duration(milliseconds: 4500));
     await tester.pumpAndSettle();
     expect(find.byType(BondeNotificationBanner), findsNothing);
+  });
+
+  testWidgets('incoming banner stays compact and leaves the page usable', (
+    tester,
+  ) async {
+    var taps = 0;
+    await pumpListener(
+      tester,
+      background: Align(
+        alignment: Alignment.bottomCenter,
+        child: ElevatedButton(
+          onPressed: () => taps++,
+          child: const Text('Continue on current page'),
+        ),
+      ),
+    );
+    fake.messages.add(
+      const NotificationMessage(
+        title: 'Purchase approved',
+        body: 'Your payment completed successfully.',
+        data: {'entityType': 'card', 'entityId': 'card-1'},
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final banner = find.byType(BondeNotificationBanner);
+    expect(tester.getSize(banner).height, lessThan(160));
+    await tester.tap(find.text('Continue on current page'));
+    expect(taps, 1);
+    expect(find.text('Purchase approved'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 4500));
+    await tester.pumpAndSettle();
+    expect(banner, findsNothing);
+    await tester.tap(find.text('Continue on current page'));
+    expect(taps, 2);
   });
 
   testWidgets('auto-dismisses then promotes the next queued message', (
