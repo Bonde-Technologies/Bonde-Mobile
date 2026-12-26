@@ -1,0 +1,289 @@
+{
+  "title": "Splash and Onboarding — implementation review",
+  "status": "implementation_complete_visual_review_ready",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "user_selected_splash": "orange",
+  "scope": [
+    "Splash",
+    "Onboarding01",
+    "Onboarding02",
+    "Onboarding03"
+  ],
+  "finding_ids": [
+    "SPL-001",
+    "SPL-002",
+    "SPL-003",
+    "SPL-004",
+    "SPL-005",
+    "SPL-006",
+    "ONB-001",
+    "ONB-002",
+    "ONB-003",
+    "ONB-004",
+    "ONB-005",
+    "ONB-006",
+    "SPL-007",
+    "ONB-007",
+    "ONB-008",
+    "ONB-009",
+    "ONB-010",
+    "ONB-011",
+    "ONB-012",
+    "ONB-013",
+    "SPL-008"
+  ],
+  "finding_progress": {
+    "SPL-001": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "SPL-002": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "SPL-003": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "SPL-004": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks",
+      "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1–8.10:1 at gradient endpoints."
+    },
+    "SPL-005": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-001": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-002": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-003": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-004": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-005": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-006": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-007": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-009": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-010": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-011": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "SPL-006": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks",
+      "note": "Defined1.2-second entrance after first frame; reduced-motion completes without animation/delay. Completion is deferred safely and fires once, with disposal cancellation tested. Static Figma does not prescribe a duration."
+    },
+    "SPL-007": {
+      "status": "implemented_android_verified_ios_runtime_pending",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks",
+      "note": "Only the OS draws the home indicator. Captured actual Android system bars/insets; iOS native assets checked, but iPhone runtime is not available here."
+    },
+    "ONB-008": {
+      "status": "reference_copy_error_resolved_intentional_difference",
+      "note": "Kept the accurate Approval Center title in the illustration, which shows approval requests and approve/decline buttons. Funding History is treated as a mislabeled reference; no unrelated app feature is renamed and no claim is made that the bitmap was edited."
+    },
+    "ONB-012": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "ONB-013": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "63 current widget/capture checks; Android entry preview7 checks"
+    },
+    "SPL-008": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding",
+      "verification": "Before failure reproduced, after regression and all105 entry/router/gate tests passed; full Android app rebuilt.",
+      "note": "Completed branding remains visible during slow restoration. Auth guards are unchanged; Login/Signup screens have not been edited."
+    }
+  },
+  "additional_review_items": [
+    {
+      "id": "ENTRY-R01",
+      "kind": "design_question",
+      "area": "Orange Splash caption contrast",
+      "status": "implemented_verified",
+      "detail": "White text with subtle orange-brown backing gives5.51:1–8.10:1 endpoint contrast; regression test checks both stops at least4.5:1."
+    },
+    {
+      "id": "ENTRY-R02",
+      "kind": "native_verification",
+      "area": "Native launch and system UI",
+      "status": "android_verified_ios_runtime_pending",
+      "detail": "Native launch uses the same generated gradient for iOS/legacy Android, with orange Android12+ system splash and matching Android NormalTheme fallback. Android emulator verifies cold-start entry flow and system UI. iOS runtime and physical-device startup performance are not certified."
+    }
+  ],
+  "figma_references": {
+    "splash_orange": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=100-3655",
+    "splash_dark": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=162-4904",
+    "onboarding_01": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=297-4854",
+    "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
+    "onboarding_03": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16505"
+  },
+  "viewport_matrix": [
+    {
+      "key": "320x568",
+      "width": 320,
+      "height": 568,
+      "text_scale": 1,
+      "safe_top": 20,
+      "safe_bottom": 0
+    },
+    {
+      "key": "360x640-text150",
+      "width": 360,
+      "height": 640,
+      "text_scale": 1.5,
+      "safe_top": 24,
+      "safe_bottom": 24
+    },
+    {
+      "key": "390x844",
+      "width": 390,
+      "height": 844,
+      "text_scale": 1,
+      "safe_top": 47,
+      "safe_bottom": 34
+    },
+    {
+      "key": "414x896",
+      "width": 414,
+      "height": 896,
+      "text_scale": 1,
+      "safe_top": 44,
+      "safe_bottom": 34
+    },
+    {
+      "key": "430x932-text200",
+      "width": 430,
+      "height": 932,
+      "text_scale": 2,
+      "safe_top": 59,
+      "safe_bottom": 34
+    },
+    {
+      "key": "568x320-landscape",
+      "width": 568,
+      "height": 320,
+      "text_scale": 1,
+      "safe_top": 0,
+      "safe_bottom": 24
+    },
+    {
+      "key": "600x960-foldable",
+      "width": 600,
+      "height": 960,
+      "text_scale": 1.5,
+      "safe_top": 24,
+      "safe_bottom": 24
+    },
+    {
+      "key": "320x568-text200",
+      "width": 320,
+      "height": 568,
+      "text_scale": 2,
+      "safe_top": 20,
+      "safe_bottom": 0
+    },
+    {
+      "key": "844x390-notched",
+      "width": 844,
+      "height": 390,
+      "text_scale": 1,
+      "safe_top": 0,
+      "safe_bottom": 21,
+      "safe_left": 44,
+      "safe_right": 44
+    }
+  ],
+  "changes": [
+    "Orange#FF5500→#C53B00 Splash with100px white logo,14px caption and1.5px tracking",
+    "No synthetic app-drawn home indicator; native launch surfaces regenerated orange",
+    "28px Onboarding headings,16px description copy,358px reference-width/56px pill actions",
+    "Reference surface#141313, revised text/pagination/action spacing and brighter artwork fade",
+    "Skip on first two slides only; final Sign UP and Login destinations retained",
+    "Decorative art shrinks based on measured text; full-size enlarged text and short landscapes can scroll",
+    "No app-wide compact scaling or unrelated feature screens changed",
+    "Caption contrast backing and white text",
+    "1.2-second entrance, safe one-time completion and reduced-motion handling",
+    "Onboarding system Back returns through previous slides; reduced-motion Next/Back are instant",
+    "Explicit system-bar styling and generated native gradient with Android fallback matching",
+    "Reference illustration label resolved as a reference-copy correction; accurate Approval Center retained",
+    "Session-aware completed Splash prevents slow session restoration from skipping Onboarding"
+  ],
+  "verification": {
+    "baseline_cases_passed": 6,
+    "earlier_entry_router_matrix_run_passed": 123,
+    "final_capture_and_entry_run_passed": 46,
+    "latest_responsive_assertions_passed": 14,
+    "static_analysis": "No issues found",
+    "native_generation": "Completed using existing flutter_native_splash package",
+    "limitations": [
+      "Nine representative widget configurations, not all possible devices",
+      "Android emulator entry preview with current launch resources; no real account or backend operations",
+      "Actual full-app restored-session startup is covered by mocked router checks, not native live services",
+      "iOS runtime, physical devices and release-mode startup performance remain unverified",
+      "Historical/overlapping test counts must not be summed"
+    ],
+    "current_widget_and_capture_checks_passed": 63,
+    "current_native_entry_checks_passed": 7,
+    "current_static_analysis": "No issues found",
+    "current_android_build": "Isolated entry preview built successfully",
+    "native_scope": "Isolated native preview compiled with current entry screens and actual Android launch resources; no auth/backend/account actions",
+    "full_app_android_debug_build": "Passed from lib/main.dart after session-aware startup fix",
+    "emulator_cleanup": "Temporary read-only emulator stopped; no saved AVD data changed",
+    "final_entry_router_and_gate_tests_passed": 105,
+    "slow_session_restore": "Reproduced before, regression passes after; original auth guards unchanged"
+  },
+  "review_page": "review.html",
+  "next_segment": "Login & Signup — gap list ready; implementation has not begun",
+  "approval": "not_yet_received",
+  "review_revision": 2,
+  "next_gap_report": "../../next-segment-login-signup.md"
+}

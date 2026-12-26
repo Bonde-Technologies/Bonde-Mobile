@@ -1,0 +1,141 @@
+{
+  "title": "Login and Signup — UI and flow implementation review",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implementation_complete_visual_review_ready",
+  "approval": "pending",
+  "finding_ids": [
+    "AUTH-001",
+    "AUTH-002",
+    "AUTH-003",
+    "AUTH-004",
+    "AUTH-005",
+    "AUTH-006",
+    "AUTH-007",
+    "AUTH-008",
+    "AUTH-009",
+    "AUTH-010",
+    "AUTH-011",
+    "AUTH-012",
+    "AUTH-013",
+    "AUTH-014",
+    "AUTH-015",
+    "AUTH-016"
+  ],
+  "user_decisions": [
+    "Email-only Login",
+    "Terms and Privacy open the public website"
+  ],
+  "website": {
+    "terms": "https://www.usebonde.com/terms",
+    "privacy": "https://www.usebonde.com/privacy",
+    "public_http_checks": "Both canonical pages returned 200; non-www host redirects 308 towww."
+  },
+  "figma": {
+    "file": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE",
+    "login_empty": "165-5292",
+    "signup_empty": "165-5637",
+    "reference_viewport": "390x847.36",
+    "measurements": {
+      "background": "#141313",
+      "logo_width": 130,
+      "logo_top": 144,
+      "logo_form_gap": 56,
+      "content_width": 357.6,
+      "outer_width": 389.6,
+      "field_height": 56,
+      "field_gap": 16,
+      "heading": "30px Geist700",
+      "input_cta": "16px Geist",
+      "subtitle": "14px #C8C8C9",
+      "cta_height": 56,
+      "cta_radius": 28,
+      "enabled_cta": "#FF5500",
+      "disabled_cta": "#732200"
+    }
+  },
+  "changes": [
+    "Scoped Login/Signup components match reference sizing, spacing, Geist typography and pill geometry",
+    "Original-alpha two-bloom artwork replaces the single procedural radial glow",
+    "Password visibility vector and accessible toggle labels",
+    "Consent in Geist, individually tappable website links and explicit launch-failure feedback",
+    "Email-only Login with email keyboard, autofill and inline validation",
+    "Keyboard Next/Done, busy guards, disabled inputs and inline progress",
+    "Missing/malformed registration token yields retryable failure before OTP success feedback",
+    "Small screens, large text and keyboard use scrolling without text shrinking; wide screens cap the form width"
+  ],
+  "intentional_differences": [
+    "Email-only Login overrides the reference Email or Phone Number copy",
+    "Legal links underlined for discoverability",
+    "Recovery/footer/consent hit areas enlarged without moving default text geometry",
+    "Compact vertical spacing on short screens and when the keyboard is open; enlarged text wraps and scrolls"
+  ],
+  "verification": {
+    "targeted_checks": 27,
+    "auth_routing_regression_passed": 172,
+    "existing_skipped_cases": 2,
+    "before_capture_cases": 18,
+    "after_capture_cases": 18,
+    "before_images": 50,
+    "after_images": 50,
+    "responsive_configs": [
+      "390x844 safe47/34,100%",
+      "320x568 safe20/0,100%",
+      "360x640 safe24/24,150%",
+      "414x896 safe44/34,100%",
+      "430x932 safe59/34,200%",
+      "568x320 landscape safe0/24,100%",
+      "600x960 foldable safe24/24,150%",
+      "320x568 safe20/0,200%",
+      "844x390 landscape safe0/21 sides44,100%"
+    ],
+    "keyboard_checks": "320x568,100% and200% text,280px keyboard inset; last field/action/footer scroll into view",
+    "static_analysis": "No issues found",
+    "native": {
+      "platform": "Pixel_7 read-only Android emulator, Android17/API37",
+      "scope": "Isolated offline UI preview with current Login/Signup screens; no API clients, real account submissions or legal consent acceptance",
+      "passed": 7,
+      "checks": [
+        "Native Login shows email/password fields, recovery and Signup actions with actual Android system insets",
+        "Login email keyboard reflows the page; Login and footer remain visible above the settled IME",
+        "Login Sign Up action opens native Signup",
+        "Signup password keyboard focuses an obscured field; page reflows and remains scrollable",
+        "Terms launches ACTION_VIEW https://www.usebonde.com/terms in Chrome",
+        "Privacy launches ACTION_VIEW https://www.usebonde.com/privacy in Chrome",
+        "Returning from each legal link preserves Signup and leaves consent unchecked"
+      ],
+      "evidence": [
+        "login-android.png",
+        "login-keyboard-android.png",
+        "signup-android.png",
+        "signup-keyboard-android.png",
+        "terms-intent.txt",
+        "privacy-intent.txt",
+        "terms-return-ui.xml",
+        "privacy-return-ui.xml"
+      ],
+      "limitations": [
+        "No live account/backend/OTP operations",
+        "External browser handoff URL verified; legal page content availability separately checkedHTTP200 with curl",
+        "Temporary emulator had a System UI boot ANR under host load; Wait restored it before final captures. Not a Bonde app ANR.",
+        "iOS runtime and physical devices unverified"
+      ],
+      "emulator_cleanup": "Temporary read-only emulator stopped with adb emu kill; no saved AVD data changed."
+    },
+    "normal_android_debug_build": "Passed from lib/main.dart"
+  },
+  "limitations": [
+    "Representative configurations, not every mobile device",
+    "Android emulator is an isolated UI preview; no real login, registration, email/OTP delivery or account acceptance",
+    "Real backend/account end-to-end behavior is covered only by mocked auth/routing tests",
+    "iOS runtime and physical-device checks remain pending",
+    "Static Figma does not define request loading/failure states or external legal-page browser UX"
+  ],
+  "original_390_records_preserved": true,
+  "new_findings": [
+    "AUTH-015",
+    "AUTH-016"
+  ],
+  "next_segment": "Forgot Password — review gaps before implementation",
+  "review_page": "review.html"
+}

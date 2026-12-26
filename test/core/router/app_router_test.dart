@@ -443,6 +443,39 @@ void main() {
 
   group('session still restoring', () {
     testWidgets(
+      'slow restore holds the completed splash and then opens onboarding',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(const SessionState.unknown());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 1400));
+        await tester.pump();
+        expect(
+          router.routerDelegate.currentConfiguration.uri.path,
+          AppRoutes.splash,
+        );
+        cubit.forceState(const SessionState.loggedOut());
+        await tester.pumpAndSettle();
+        expect(
+          router.routerDelegate.currentConfiguration.uri.path,
+          AppRoutes.onboarding,
+        );
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+
+    testWidgets(
       'any protected route holds on the loading screen until the state is known',
       (tester) async {
         // The important property: a protected screen must not flash before we

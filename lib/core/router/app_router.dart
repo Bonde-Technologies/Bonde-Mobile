@@ -35,7 +35,7 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/notifications/presentation/notification_permission_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
-import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/onboarding/presentation/session_splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
 import '../../features/profile/presentation/billing_screens.dart';
@@ -225,8 +225,7 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.splash,
-    builder: (context, _) =>
-        SplashScreen(onFinished: () => context.go(AppRoutes.onboarding)),
+    builder: (context, _) => const SessionSplashScreen(),
   ),
   GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
   GoRoute(path: AppRoutes.register, builder: (_, _) => const SignUpScreen()),

@@ -175,8 +175,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           'fullName': event.fullName,
         },
       );
-      final data = (response.data as Map<String, dynamic>?) ?? {};
-      final registrationToken = data['registrationToken'] as String?;
+      final data = response.data;
+      final rawToken = data is Map ? data['registrationToken'] : null;
+      final registrationToken = rawToken is String ? rawToken.trim() : null;
+      if (registrationToken == null || registrationToken.isEmpty) {
+        emit(
+          const AuthFailure(
+            'We could not start verification. Please try again.',
+          ),
+        );
+        return;
+      }
       _feedback?.showToast(
         'Verification OTP sent to your email',
         type: FeedbackType.info,
