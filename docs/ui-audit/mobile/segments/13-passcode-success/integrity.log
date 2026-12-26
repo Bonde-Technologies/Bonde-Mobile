@@ -1,0 +1,4 @@
+PASS: prior425 finding objects preserved;427 unique IDs,group map,classification/segment totals and canonical hash agree.
+PASS: source SHA256,88 original PNGs+3 labelled contact sheets and91 manifest digests verified;all pairs and next-fix link exist.
+PASS:692 regression checks/2existing skips,79 overlapping final Passcode checks,2 baseline reproductions,22before+22after responsive cases;analysis/build success logs verified.
+PASS: same remediation branch;main unchanged. No KYC code changed.

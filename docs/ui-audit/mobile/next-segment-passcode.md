@@ -1,12 +1,12 @@
 # Passcode remediation register
 
-**Current:** [Entry/keypad review](segments/12-passcode-entry/review.html), implemented awaiting visual/native review.
+**Current:** [Success sheet and handoff review](segments/13-passcode-success/review.html), implemented awaiting visual review.
 
-**Earlier:** [Create/Confirm review](segments/11-passcode-create-confirm/review.html).
+**Earlier:** [Create/Confirm](segments/11-passcode-create-confirm/review.html) · [Entry/keypad](segments/12-passcode-entry/review.html).
 
-**Next proposed:** [Success sheet](next-fix-passcode-success.md), not started.
+**Next proposed:** [KYC entry/cards](next-fix-kyc-entry.md), not started.
 
-28 Passcode findings are tracked. Original observations and implementation/visual acceptance remain separate.
+30 Passcode findings tracked. Original observations and implementation/visual acceptance remain separate.
 
 | ID | Area | Progress |
 |---|---|---|
@@ -22,21 +22,23 @@
 | PSC-010 | Heading/subtitle scale and wrapping | entry_implemented_pending_visual_native_review |
 | PSC-011 | Keypad layout and vertical span | entry_implemented_pending_visual_native_review |
 | PSC-012 | Delete icon style | entry_implemented_pending_visual_native_review |
-| PSC-013 | Modal backdrop | pending_success_part |
-| PSC-014 | Result typography and wrapping | pending_success_part |
-| PSC-015 | Result badge scale | pending_success_part |
-| PSC-016 | Sheet surface, corners and placement | pending_success_part |
-| PSC-017 | Continue button geometry | pending_success_part |
+| PSC-013 | Modal backdrop | success_implemented_pending_visual_review |
+| PSC-014 | Result typography and wrapping | success_implemented_pending_visual_review |
+| PSC-015 | Result badge scale | success_implemented_pending_visual_review |
+| PSC-016 | Sheet surface, corners and placement | success_implemented_pending_visual_review |
+| PSC-017 | Continue button geometry | success_implemented_pending_visual_review |
 | PSC-018 | Duplicate keypad digit in Create/Confirm | create_confirm_implemented_pending_visual_review |
-| PSC-019 | Success background step and completion state | pending_success_part |
+| PSC-019 | Success background step and completion state | success_implemented_pending_visual_review |
 | PSC-020 | Mismatch feedback clarity | create_confirm_implemented_pending_visual_review |
-| PSC-021 | Success Continue label font inheritance | pending_success_part |
-| PSC-022 | Background glow construction | create_entry_background_implemented_success_pending |
+| PSC-021 | Success Continue label font inheritance | success_implemented_pending_visual_review |
+| PSC-022 | Background glow construction | success_implemented_pending_visual_review |
 | PSC-023 | Biometric action policy differs by caller | entry_implemented_pending_visual_native_review |
 | PSC-024 | Already-existing passcode response releases the session without verification | create_confirm_implemented_pending_visual_review |
 | PSC-025 | Uncertain saving, input ownership and post-save continuation recovery | create_confirm_implemented_pending_visual_review |
 | PSC-026 | Native fallback ignores enrollment policy and can hand off an empty PIN | entry_implemented_pending_visual_native_review |
 | PSC-027 | Mounted but abandoned Entry results retain unlock/callback authority | entry_implemented_pending_visual_native_review |
 | PSC-028 | PIN validation infers success from HTTP completion without confirmation body | entry_implemented_pending_visual_native_review |
+| PSC-029 | Success dismissal can pop its presenter and completes before reverse transition | success_implemented_pending_visual_review |
+| PSC-030 | Post-save handoff resumes after visibility loss and consumes capability errors | success_implemented_pending_visual_review |
 
-PSC-018 deliberately uses7,8,9. PSC-022 remains partial only for the Success-sheet backdrop. Session and transaction copy differ truthfully. Native/device/live account outcomes are not certified by widget captures.
+PSC-018 keeps7,8,9. PSC-019 retains the confirmed four-dot Confirm background. PSC-022 now includes Success dimming. Physical/native/live validation remains pending.

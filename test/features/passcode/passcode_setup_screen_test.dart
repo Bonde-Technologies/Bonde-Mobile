@@ -150,9 +150,14 @@ class _RecordingApiClient extends ApiClient {
 class _StubBiometricService implements BiometricService {
   /// Flipped directly by the tests that need a device that cannot enrol.
   bool available = true;
+  Completer<bool>? capabilityGate;
+  bool capabilityFails = false;
 
   @override
-  Future<bool> isBiometricAvailable() async => available;
+  Future<bool> isBiometricAvailable() async {
+    if (capabilityFails) throw StateError('Controlled capability failure');
+    return await capabilityGate?.future ?? available;
+  }
 
   @override
   Future<bool> authenticate({required String reason}) async => true;
@@ -169,6 +174,23 @@ class _FailingPrefs extends FakePrefsStorage {
   @override
   Future<void> setBiometricsPrompted(bool value) async {
     if (fail) throw StateError('Simulated offer storage failure');
+    await super.setBiometricsPrompted(value);
+  }
+}
+
+class _DelayedPrefs extends FakePrefsStorage {
+  Completer<void>? readGate, writeGate;
+  bool failRead = false;
+  @override
+  Future<bool> getBiometricsPrompted() async {
+    await readGate?.future;
+    if (failRead) throw StateError('Controlled read failure');
+    return super.getBiometricsPrompted();
+  }
+
+  @override
+  Future<void> setBiometricsPrompted(bool value) async {
+    await writeGate?.future;
     await super.setBiometricsPrompted(value);
   }
 }
@@ -803,6 +825,152 @@ void main() {
     },
   );
 
+  for (final interruption in ['background', 'cover', 'account', 'dispose']) {
+    testWidgets('delayed post-save capability discards $interruption handoff', (
+      t,
+    ) async {
+      final h = await pumpScreen(t);
+      final gate = Completer<bool>();
+      h.biometrics.capabilityGate = gate;
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      await settleSheet(t);
+      await t.tap(find.text('Continue'));
+      await t.pumpAndSettle();
+      if (interruption == 'background') {
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await t.pump();
+      } else if (interruption == 'cover') {
+        unawaited(h.router.push('/cover'));
+        await t.pumpAndSettle();
+      } else if (interruption == 'account') {
+        await h.session.onAuthSuccess(
+          accessToken: 'dummy-new',
+          refreshToken: 'dummy-new',
+          expiry: DateTime.now().add(const Duration(hours: 1)),
+        );
+        await t.pump();
+      } else {
+        await t.pumpWidget(const SizedBox());
+      }
+      gate.complete(true);
+      await t.pumpAndSettle();
+      expect(h.prefs.biometricsPrompted, isFalse);
+      expect(find.text('Biometrics Offer'), findsNothing);
+      if (interruption == 'background') {
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await t.pumpAndSettle();
+      }
+      if (interruption == 'cover') {
+        h.router.pop();
+        await t.pumpAndSettle();
+      }
+      expect(find.text('Biometrics Offer'), findsNothing);
+      if (['background', 'cover'].contains(interruption)) {
+        expect(find.textContaining('Your passcode is saved.'), findsOneWidget);
+        h.biometrics.capabilityGate = null;
+        final retry = find.widgetWithText(TextButton, 'Continue');
+        await t.ensureVisible(retry);
+        await t.tap(retry);
+        await t.pumpAndSettle();
+        expect(find.text('Biometrics Offer'), findsOneWidget);
+      }
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+    });
+  }
+  testWidgets(
+    'capability exception leaves offer unconsumed and saved PIN retryable',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.biometrics.capabilityFails = true;
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      await settleSheet(t);
+      await t.tap(find.text('Continue'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('Your passcode is saved.'), findsOneWidget);
+      expect(h.prefs.biometricsPrompted, isFalse);
+      h.biometrics.capabilityFails = false;
+      final retry = find.widgetWithText(TextButton, 'Continue');
+      await t.ensureVisible(retry);
+      await t.tap(retry);
+      await t.pumpAndSettle();
+      expect(find.text('Biometrics Offer'), findsOneWidget);
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+    },
+  );
+
+  for (final step in ['read', 'write']) {
+    testWidgets(
+      'delayed offer $step cannot navigate after background and retry never recreates PIN',
+      (t) async {
+        final h = await pumpScreen(t);
+        final prefs = _DelayedPrefs();
+        h.prefs = prefs;
+        final gate = Completer<void>();
+        if (step == 'read') {
+          prefs.readGate = gate;
+        } else {
+          prefs.writeGate = gate;
+        }
+        await fillDigits(t, '2468');
+        await fillDigits(t, '2468');
+        await settleSheet(t);
+        await t.tap(find.text('Continue'));
+        await t.pumpAndSettle();
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await t.pump();
+        gate.complete();
+        await t.pump();
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await t.pumpAndSettle();
+        expect(find.text('Biometrics Offer'), findsNothing);
+        expect(find.text('Home'), findsNothing);
+        final retry = find.widgetWithText(TextButton, 'Continue');
+        await t.ensureVisible(retry);
+        await t.tap(retry);
+        await t.pumpAndSettle();
+        expect(
+          find.text(step == 'read' ? 'Biometrics Offer' : 'Home'),
+          findsOneWidget,
+        );
+        expect(
+          h.apiClient.postedPaths.where((p) => p == '/passcode'),
+          hasLength(1),
+        );
+      },
+    );
+  }
+  testWidgets('offer read failure is distinct from saved passcode failure', (
+    t,
+  ) async {
+    final h = await pumpScreen(t);
+    final prefs = _DelayedPrefs()..failRead = true;
+    h.prefs = prefs;
+    await fillDigits(t, '2468');
+    await fillDigits(t, '2468');
+    await settleSheet(t);
+    await t.tap(find.text('Continue'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Your passcode is saved.'), findsOneWidget);
+    prefs.failRead = false;
+    final retry = find.widgetWithText(TextButton, 'Continue');
+    await t.ensureVisible(retry);
+    await t.tap(retry);
+    await t.pumpAndSettle();
+    expect(find.text('Biometrics Offer'), findsOneWidget);
+    expect(
+      h.apiClient.postedPaths.where((p) => p == '/passcode'),
+      hasLength(1),
+    );
+  });
+
   group('the passcode gate state', () {
     testWidgets('is released on success without re-asking the server', (
       tester,
@@ -846,12 +1014,9 @@ void main() {
   });
 }
 
-/// Bounded pumps for the modal sheet animations. `pumpAndSettle` is unusable
-/// here: the setup screen keeps a focused OTP caret blinking behind the sheet,
-/// so frames are scheduled forever.
+/// Include the reverse transition and the subsequent destination transition.
 Future<void> settleSheet(WidgetTester tester) async {
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 350));
+  await tester.pumpAndSettle();
 }
 
 /// Resolves the current [PasscodeRepository] to inspect posted requests.

@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 425,
-  "findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5",
+  "source_finding_count": 427,
+  "findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -40,7 +40,7 @@
     "Passcode - Reference Consistency": 2,
     "Passcode - Confirmation Flow": 1,
     "Passcode - Native Font Verification": 1,
-    "Passcode": 6,
+    "Passcode": 8,
     "Passcode - Entry Contexts": 1,
     "KYC": 17,
     "Home": 26,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 71,
+    "implementation_flow_gap": 73,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1264,6 +1264,30 @@
         "No auto-prompt or stored-PIN replay; errors/lockouts remain visible and server-authoritative",
         "Keypad/feedback/actions reachable at phone, notched, foldable, landscape and large-text sizes"
       ]
+    },
+    {
+      "id": "F19",
+      "title": "Passcode Success settlement and post-save continuation",
+      "purpose": "Protect receipt and handoff ownership without repeating PIN persistence.",
+      "status": "implemented_pending_visual_review",
+      "proposed_order": 7,
+      "finding_ids": [
+        "PSC-029",
+        "PSC-030"
+      ],
+      "finding_count": 2,
+      "related_existing_findings": [
+        "PSC-013",
+        "PSC-019",
+        "PSC-025"
+      ],
+      "acceptance_checks": [
+        "One settlement across Continue,Close,Back,barrier,drag and mixed stale callbacks",
+        "Handoff after reverse animation only",
+        "Abandoned delayed preferences/capability results never navigate",
+        "Explicit saved-PIN retry without new creation POST",
+        "Small/landscape/large-text/keyboard actions remain reachable"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1691,7 +1715,9 @@
     "PSC-025": "F17",
     "PSC-026": "F18",
     "PSC-027": "F18",
-    "PSC-028": "F18"
+    "PSC-028": "F18",
+    "PSC-029": "F19",
+    "PSC-030": "F19"
   },
   "recommended_first_small_batches": [
     {
@@ -2483,10 +2509,10 @@
       "note": "Explicit persistent mismatch guidance and live-region feedback replace a600ms color-only reset. Wrong confirmation clears immediately, keeps the chosen Create PIN only in memory, and accepts a fresh confirmation; stale key callbacks cannot seed the new state."
     },
     "PSC-022": {
-      "status": "create_entry_background_implemented_success_pending",
-      "review_batch": "12-passcode-entry",
-      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
-      "note": "Create/Confirm and Entry now use the measured300px orange ellipse at15% layer opacity \u00d749% fill with80px blur over #141313. Success-sheet backdrop remains for the next part; this shared finding is partial."
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Create/Confirm and Entry glow retained. Success now dims the underlying route instead of hiding it; completes this shared backdrop work."
     },
     "PSC-024": {
       "status": "create_confirm_implemented_pending_visual_review",
@@ -2559,6 +2585,60 @@
       "review_batch": "12-passcode-entry",
       "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
       "note": "Repository validation requires valid==true, not merely an HTTP200. False, missing and null confirmation bodies fail closed; no green state, callback or unlock. Validation requests have cancel tokens and inline progress; malformed/transport results remain retryable without automatic PIN replay."
+    },
+    "PSC-013": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Tinted75% #141313 barrier preserves completed Confirm/keypad/glow underneath; opaque black removed."
+    },
+    "PSC-014": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Explicit Geist28/36 bold heading and15/20 #C8C8C9 body with natural text scaling/wrapping."
+    },
+    "PSC-015": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "88px layered orange badge with52px bordered core and white rounded check; replaces112px shared badge."
+    },
+    "PSC-016": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Dedicated #1B1B1D surface,32px top corners and #1F1F24 top border;16px horizontal inset;600px maximum width. Pinned labelled44px Close and flexible scrollable body respect safe areas/keyboard insets."
+    },
+    "PSC-017": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Full-width56px minimum-height orange pill,16px Geist600 label and24px body-to-action gap; grows with text."
+    },
+    "PSC-019": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Retain truthful confirmed four-dot Confirm state after successful server persistence. Do not recreate the reference three-dot Create progress behind Success."
+    },
+    "PSC-021": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Explicit Geist Continue label avoids dependence on the shared unscoped button text style."
+    },
+    "PSC-029": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "One-shot mounted/current-route settlement guards primary and Close. Back/barrier/drag normalize dismissed. show waits for TransitionRoute.completed; stale callbacks cannot pop presenter/cover. Receipt visibility loss abandons intent."
+    },
+    "PSC-030": {
+      "status": "success_implemented_pending_visual_review",
+      "review_batch": "13-passcode-success",
+      "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "note": "Current route/session/account/visibility epoch gates every post-save async continuation. Background/cover discards late results and requires explicit Continue. Capability/read/write failures preserve saved PIN and retry without another POST. Capability checked before recording offer; a completed preference write remains once-per-device and is not rolled back."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2582,5 +2662,6 @@
   "previous_418_findings_sha256": "3e7c362f7598e2c1f5b8ff6e9a56cbeef998dce4aa42891891bd73566e1313be",
   "previous_419_findings_sha256": "ebe2fa3226fb29cb5e503cc53c884d17b4524e3cb97e1428ef5157b9bd8f0461",
   "previous_420_findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1",
-  "previous_422_findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78"
+  "previous_422_findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78",
+  "previous_425_findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5"
 }

@@ -1,6 +1,6 @@
-# Next proposed fix: Passcode Success sheet
+# Passcode Success sheet — implemented scope
 
-Status: proposed, not started. Review Entry/keypad first. Continue on `feat/mobile-figma-ui-remediation`.
+Status: implemented, awaiting visual review on `feat/mobile-figma-ui-remediation`. Original scoped gaps are retained below; see the implementation review at the end.
 
 ## Recorded design gaps
 
@@ -18,3 +18,8 @@ Status: proposed, not started. Review Entry/keypad first. Continue on `feat/mobi
 - Show before/after at320px, standard/notched phones, foldable/landscape and150%/200% text, with safe areas and keyboard insets. Inspect artwork, text and action reachability.
 
 Entry's native OS prompt timing/cancellation has controlled tests in this batch. Physical Android/iOS, native accessibility and live account/provider outcomes remain separate verification; no real PIN or financial action should be needed for this sheet's UI review.
+
+
+## Implementation available for review
+
+Implemented on the existing branch. [Success review and captures](segments/13-passcode-success/review.html). PSC-029/030 added for reproduced settlement and abandoned-handoff defects. All eight original Success/backdrop findings addressed or truthfully reconciled. Visual acceptance and physical/native/live checks remain separate. Next proposed work is [KYC entry/cards](next-fix-kyc-entry.md); not started.

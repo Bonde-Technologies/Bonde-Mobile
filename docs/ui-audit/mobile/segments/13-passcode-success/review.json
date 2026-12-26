@@ -1,0 +1,113 @@
+{
+  "title": "Passcode Success sheet and post-save continuation",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "8c3c13a",
+  "status": "implemented_pending_visual_native_live_review",
+  "visual_approval": "pending",
+  "master_findings": 427,
+  "prior_425_finding_objects_preserved": true,
+  "finding_ids": [
+    "PSC-013",
+    "PSC-014",
+    "PSC-015",
+    "PSC-016",
+    "PSC-017",
+    "PSC-019",
+    "PSC-021",
+    "PSC-022",
+    "PSC-029",
+    "PSC-030"
+  ],
+  "new_findings": [
+    "PSC-029",
+    "PSC-030"
+  ],
+  "changes": {
+    "PSC-013": "Tinted75% #141313 barrier preserves completed Confirm/keypad/glow underneath; opaque black removed.",
+    "PSC-014": "Explicit Geist28/36 bold heading and15/20 #C8C8C9 body with natural text scaling/wrapping.",
+    "PSC-015": "88px layered orange badge with52px bordered core and white rounded check; replaces112px shared badge.",
+    "PSC-016": "Dedicated #1B1B1D surface,32px top corners and #1F1F24 top border;16px horizontal inset;600px maximum width. Pinned labelled44px Close and flexible scrollable body respect safe areas/keyboard insets.",
+    "PSC-017": "Full-width56px minimum-height orange pill,16px Geist600 label and24px body-to-action gap; grows with text.",
+    "PSC-019": "Retain truthful confirmed four-dot Confirm state after successful server persistence. Do not recreate the reference three-dot Create progress behind Success.",
+    "PSC-021": "Explicit Geist Continue label avoids dependence on the shared unscoped button text style.",
+    "PSC-022": "Create/Confirm and Entry glow retained. Success now dims the underlying route instead of hiding it; completes this shared backdrop work.",
+    "PSC-029": "One-shot mounted/current-route settlement guards primary and Close. Back/barrier/drag normalize dismissed. show waits for TransitionRoute.completed; stale callbacks cannot pop presenter/cover. Receipt visibility loss abandons intent.",
+    "PSC-030": "Current route/session/account/visibility epoch gates every post-save async continuation. Background/cover discards late results and requires explicit Continue. Capability/read/write failures preserve saved PIN and retry without another POST. Capability checked before recording offer; a completed preference write remains once-per-device and is not rolled back."
+  },
+  "figma": {
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=523-15530",
+    "observed": "Read-only selected Create passcode(successful),390\u00d7847.36 canvas. Rounded dark bottom sheet,Close,smaller layered orange check,centered title/body and orange pill over dimmed setup. Reference three-dot Create state intentionally reconciled with actual confirmed server save."
+  },
+  "verification": {
+    "regression": {
+      "passed": 692,
+      "skipped": 2,
+      "log": "regression.log",
+      "note": "Existing QA-only app-lock override skips; no override enabled. Controlled providers. Suite overlaps final Passcode run; counts must not be added."
+    },
+    "final_passcode": {
+      "passed": 79,
+      "log": "final-passcode.log",
+      "note": "Final explicit mounted guards/formatting verified after broader suite."
+    },
+    "baseline_reproductions": {
+      "passed": 2,
+      "log": "baseline-repro.log",
+      "note": "Archived code reproduces repeated primary popping presenter and automatic delayed handoff after cover return."
+    },
+    "responsive": {
+      "before_cases": 22,
+      "after_cases": 22,
+      "configurations": 11,
+      "states": [
+        "success",
+        "handoff-retry"
+      ],
+      "shots": [
+        "top",
+        "action"
+      ],
+      "png_per_phase": 44,
+      "png_total": 88,
+      "checks": "No render exceptions;after Continue hit-testable;Close pinned/hit-testable on all Success cases;CTA above safe area/keyboard. Large text scrolls naturally. Forced150%/200% bypass app-wide clamp."
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "app-build.log"
+    }
+  },
+  "policy": {
+    "settlement": "Continue/Close one-shot mounted/current route;Back,barrier,drag map to dismissed;all normal exits hand off after reverse animation completes.",
+    "ownership": "Current session revision/account and visibility epoch. Receipt cover/background marks intent abandoned;delayed handoff never queues navigation on return. Saved-PIN Continue retry starts fresh handoff only.",
+    "offer": "Capability first,then record once-per-device offered before navigation. Exception leaves retry UI. A preference write already completed after abandonment remains recorded;no rollback or duplicate creation."
+  },
+  "source_files": {
+    "lib/features/passcode/presentation/widgets/passcode_success_sheet.dart": "a6af474204d49fecfe7ed8673a9dd26129a5a15b649aa240bf7d941f8188122c",
+    "lib/features/passcode/presentation/passcode_setup_screen.dart": "ce44f69b27fd9524fb8a44b7e7f48a17ba38f8c3b2b6ce4b924d10915848395f",
+    "test/features/passcode/passcode_success_sheet_test.dart": "f6fb453a4127f6e51d2a076ef043bae9970e555cc2c5beac9ec9faca7decb73f",
+    "test/features/passcode/passcode_setup_screen_test.dart": "b3b7bcdcb7a22453534c7e6eaf08e9589d40ba224e2f1b44be642abc55fe4c13"
+  },
+  "capture_fonts": [
+    "Geist",
+    "Inter",
+    "MaterialIcons",
+    "Roboto (Android fallback normalization in BEFORE capture only)"
+  ],
+  "limitations": [
+    "Widget renders with synthetic PIN,local API/preferences/capability fixtures. No real PIN/account/provider mutation,native authentication or financial action.",
+    "Before capture adapter changes only unscoped button font to Android Roboto and loads SDK font to avoid Flutter-test Ahem block glyphs. Geometry,callbacks,shared sheet and setup layout otherwise archived. Unadapted source retained separately for defect reproductions. This is not evidence of block glyphs on a real phone.",
+    "Representative safe areas/keyboard insets,not native status bars,keyboards or hardware. Native Android/iOS,physical accessibility and live server validation remain pending.",
+    "PSC-019 preserves truthful four-dot Confirm background rather than the inconsistent reference Create/three-dot state. No KYC code changes."
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-kyc-entry.md"
+}

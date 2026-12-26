@@ -42,7 +42,7 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen>
   String? _error;
   bool _busy = false, _failed = false, _saved = false, _sheetOpen = false;
   bool _sessionLost = false;
-  int _inputEpoch = 0, _attempt = 0;
+  int _inputEpoch = 0, _attempt = 0, _handoffEpoch = 0;
 
   bool get _confirm => _step == PasscodeSetupStep.confirm;
   bool get _owned {
@@ -115,6 +115,7 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _notifyVisibility();
+      if (_saved && !_sheetOpen && !_visible && _busy) _pauseHandoff();
       if (!(ModalRoute.of(context)?.isCurrent ?? true) &&
           !_sheetOpen &&
           !_busy &&
@@ -135,6 +136,7 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_saved && state != AppLifecycleState.resumed) _pauseHandoff();
     if (state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
@@ -319,33 +321,45 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen>
     }
     if (!await _waitVisible(version) || !mounted) return;
     _sheetOpen = true;
-    await PasscodeSuccessSheet.show(context);
+    final receiptEpoch = _handoffEpoch;
+    final result = await PasscodeSuccessSheet.show(context);
     _sheetOpen = false;
-    if (!await _waitVisible(version) || !mounted) return;
+    if (!_active(version)) return;
+    if (result == null || receiptEpoch != _handoffEpoch || !_visible) {
+      _pauseHandoff();
+      return;
+    }
     await _continueSafely(version);
   }
 
+  void _pauseHandoff() {
+    _handoffEpoch++;
+    if (!mounted || !_owned) return;
+    setState(() {
+      _busy = false;
+      _error = 'Your passcode is saved. Tap Continue when you are ready.';
+    });
+  }
+
   Future<void> _continueSafely(int version) async {
+    if (!_active(version) || !_visible) return;
+    final lease = ++_handoffEpoch;
+    bool current() => _active(version) && _visible && lease == _handoffEpoch;
     try {
       final prefs = getIt<PrefsStorage>();
       final offered = await prefs.getBiometricsPrompted();
-      if (!await _waitVisible(version) || !mounted) return;
+      if (!mounted || !current()) return;
       if (offered) {
         context.go(AppRoutes.home);
         return;
       }
+      final available = await getIt<BiometricService>().isBiometricAvailable();
+      if (!mounted || !current()) return;
       await prefs.setBiometricsPrompted(true);
-      if (!await _waitVisible(version) || !mounted) return;
-      bool available;
-      try {
-        available = await getIt<BiometricService>().isBiometricAvailable();
-      } catch (_) {
-        available = false;
-      }
-      if (!await _waitVisible(version) || !mounted) return;
+      if (!mounted || !current()) return;
       context.go(available ? AppRoutes.biometrics : AppRoutes.home);
     } catch (_) {
-      if (!_active(version)) return;
+      if (!mounted || !current()) return;
       setState(() {
         _busy = false;
         _error =

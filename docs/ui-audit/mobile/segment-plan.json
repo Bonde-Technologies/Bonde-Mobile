@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "biometrics_prompt_android_native_verified_visual_review_pending",
+  "status": "passcode_implemented_pending_visual_native_live_review",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "Passcode"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
   "sequence": [
     {
       "order": 1,
@@ -368,7 +368,7 @@
       "figma_groups": [
         "Passcode"
       ],
-      "status": "create_entry_implemented_success_pending",
+      "status": "implemented_pending_visual_native_live_review",
       "finding_ids": [
         "PSC-001",
         "PSC-002",
@@ -397,7 +397,9 @@
         "PSC-025",
         "PSC-026",
         "PSC-027",
-        "PSC-028"
+        "PSC-028",
+        "PSC-029",
+        "PSC-030"
       ],
       "ui_content_or_feature_ids": [
         "PSC-001",
@@ -425,7 +427,9 @@
         "PSC-025",
         "PSC-026",
         "PSC-027",
-        "PSC-028"
+        "PSC-028",
+        "PSC-029",
+        "PSC-030"
       ],
       "decision_or_verification_ids": [
         "PSC-018",
@@ -433,9 +437,9 @@
         "PSC-021",
         "PSC-023"
       ],
-      "current_part": "Entry/keypad and verification policy",
-      "next_part": "Success sheet",
-      "part_review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json"
+      "current_part": "Success sheet and post-save handoff",
+      "next_part": "KYC entry and identifier cards",
+      "part_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json"
     },
     {
       "order": 8,
@@ -1373,10 +1377,22 @@
       "kind": "implementation_flow_gap",
       "area": "PIN validation infers success from HTTP completion without confirmation body",
       "status": "entry_implemented_pending_visual_native_review"
+    },
+    {
+      "id": "PSC-029",
+      "segment": "Passcode",
+      "area": "Success dismissal can pop its presenter and completes before reverse transition",
+      "status": "success_implemented_pending_visual_review"
+    },
+    {
+      "id": "PSC-030",
+      "segment": "Passcode",
+      "area": "Post-save handoff resumes after visibility loss and consumes capability errors",
+      "status": "success_implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
-  "total_record_count": 425,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+  "total_record_count": 427,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1386,5 +1402,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-passcode-success.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-kyc-entry.md"
 }
