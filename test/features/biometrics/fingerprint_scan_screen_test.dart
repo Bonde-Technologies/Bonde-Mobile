@@ -97,6 +97,7 @@ class _FakeBiometricService implements BiometricService {
   bool available = true;
   bool allowAuth = true;
   bool enabled = false;
+  bool pending = false;
   int authCalls = 0;
   String? lastReason;
 
@@ -107,6 +108,7 @@ class _FakeBiometricService implements BiometricService {
   Future<bool> authenticate({required String reason}) async {
     authCalls += 1;
     lastReason = reason;
+    if (pending) return Completer<bool>().future;
     return allowAuth;
   }
 
@@ -130,7 +132,12 @@ class _Harness {
 
   /// Start on the scan screen; when [push] is true the scan screen is pushed
   /// on top of the biometrics stub (pop must return to the stub).
-  void build({bool push = false}) {
+  void build({
+    bool push = false,
+    bool allowAuth = true,
+    bool available = true,
+    bool pending = false,
+  }) {
     router = GoRouter(
       initialLocation: push ? AppRoutes.biometrics : AppRoutes.fingerprintScan,
       routes: <RouteBase>[
@@ -154,11 +161,20 @@ class _Harness {
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
-  Future<_Harness> pumpScreen(WidgetTester tester, {bool push = false}) async {
+  Future<_Harness> pumpScreen(
+    WidgetTester tester, {
+    bool push = false,
+    bool allowAuth = true,
+    bool available = true,
+    bool pending = false,
+  }) async {
     setDesignSize(tester);
     mockImageAssets(tester);
 
-    final biometric = _FakeBiometricService();
+    final biometric = _FakeBiometricService()
+      ..allowAuth = allowAuth
+      ..available = available
+      ..pending = pending;
     getIt.registerLazySingleton<BiometricService>(() => biometric);
     getIt.registerLazySingleton<ApiClient>(
       () => _RecordingApiClient(_InMemoryTokenStorage()),
@@ -195,14 +211,17 @@ void main() {
   testWidgets('renders title, subtitle, sensor viewport and instruction', (
     tester,
   ) async {
-    await pumpScreen(tester);
+    await pumpScreen(tester, pending: true);
 
     expect(find.text('Fingerprint Scan'), findsOneWidget);
     expect(
       find.text('Follow your device’s biometric prompt\nto continue.'),
       findsOneWidget,
     );
-    expect(find.text('Preparing secure\ndevice verification.'), findsOneWidget);
+    expect(
+      find.text('Complete verification in\nyour device’s prompt.'),
+      findsOneWidget,
+    );
     expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
     expect(
       find.byKey(const ValueKey('biometric-fingerprint-inner')),
@@ -214,7 +233,7 @@ void main() {
   });
 
   testWidgets(
-    'once the scan completes it prompts, enrolls, shows the success ring + sheet then routes home',
+    'first frame prompts, confirmed verification enrolls and shows success before Home',
     (tester) async {
       final harness = await pumpScreen(tester);
 
@@ -268,8 +287,7 @@ void main() {
   testWidgets(
     'denied fingerprint prompt shows the failure sheet and Retry re-scans',
     (tester) async {
-      final harness = await pumpScreen(tester);
-      harness.binding.allowAuth = false;
+      final harness = await pumpScreen(tester, allowAuth: false);
 
       await tester.pumpAndSettle();
 
@@ -305,8 +323,7 @@ void main() {
   );
 
   testWidgets('unavailable device shows the failure sheet', (tester) async {
-    final harness = await pumpScreen(tester);
-    harness.binding.available = false;
+    final harness = await pumpScreen(tester, available: false);
 
     await tester.pumpAndSettle();
 
@@ -318,7 +335,7 @@ void main() {
   });
 
   testWidgets('back arrow pops to the previous screen', (tester) async {
-    final harness = await pumpScreen(tester, push: true);
+    final harness = await pumpScreen(tester, push: true, allowAuth: false);
     // Don't let the scan finish and navigate home.
     harness.binding.allowAuth = false;
     await tester.pumpAndSettle();

@@ -2,6 +2,8 @@
 
 Status: **capability/error-state implementation complete; visual review pending**. [Review this batch](segments/08-biometrics-capability/review.html). [Next: prompt sequence and cancellation](next-fix-biometrics-prompt.md). Later enrollment consistency and platform/device checks remain pending. Original pre-fix scope below is retained for history. Stay on `feat/mobile-figma-ui-remediation`.
 
+Latest: [Prompt timing/cancellation implementation review](segments/09-biometrics-prompt/review.html). [Next: enrollment consistency/recovery](next-fix-biometrics-enrollment.md). Actual OS-window verification remains pending explicit approval for a disposable emulator enrollment setup.
+
 ## Proposed small parts
 
 1. **Start with capability and error states (BIO-023,024):** typed supported/enrolled/outcome information, honest method choices, unavailable/not-enrolled/cancel/lockout guidance and settings-return refresh. This is the recommended next reviewable fix.

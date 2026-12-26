@@ -75,7 +75,7 @@ extension BiometricIssueGuidance on BiometricIssue {
     BiometricIssue.lockedOut =>
       'Unlock your device using its PIN, pattern or passcode to restore biometrics, then return to Bonde and check again.',
     BiometricIssue.busy =>
-      'Another device verification is still active. Finish or dismiss that prompt before trying again.',
+      'A device verification is active or still closing. Finish or dismiss any open prompt, then try again.',
     BiometricIssue.notRecognized =>
       'Your device did not confirm biometric verification. Follow the guidance in your device’s prompt and try again.',
     BiometricIssue.saveFailed =>

@@ -13,9 +13,9 @@ import 'biometric_result_bottom_sheet.dart';
 
 enum BiometricScanMethod { face, fingerprint, device }
 
-enum _Phase { preparing, checking, authenticating, saving, success, failure }
+enum _Phase { checking, authenticating, saving, success, failure }
 
-/// Shared scan presentation and attempt ownership. Animation is decorative;
+/// Shared scan presentation and attempt ownership. The arc is decorative;
 /// only a successful OS result may reach enrollment persistence.
 class BiometricScanScreen extends StatefulWidget {
   const BiometricScanScreen({
@@ -32,14 +32,14 @@ class BiometricScanScreen extends StatefulWidget {
 }
 
 class _BiometricScanScreenState extends State<BiometricScanScreen>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  late final AnimationController _controller;
+    with WidgetsBindingObserver {
+  BiometricPrompt? _prompt;
   late final BiometricService _service;
   late final ApiClient _api;
   BiometricIssue? _issue;
-  _Phase _phase = _Phase.preparing;
-  bool _running = false, _sheetOpen = false, _retryWhenVisible = false;
-  int _attempt = 0;
+  _Phase _phase = _Phase.checking;
+  bool _running = false, _sheetOpen = false;
+  int _attempt = 0, _visibilityEpoch = 0;
   Completer<void>? _visibilityChanged;
   bool get _face => widget.method == BiometricScanMethod.face;
   bool get _foreground =>
@@ -55,17 +55,6 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     WidgetsBinding.instance.addObserver(this);
     _service = widget.biometricService ?? getIt<BiometricService>();
     _api = widget.apiClient ?? getIt<ApiClient>();
-    _controller =
-        AnimationController(
-          vsync: this,
-          duration: const Duration(milliseconds: 2800),
-        )..addStatusListener((status) {
-          if (status == AnimationStatus.completed &&
-              _running &&
-              _phase == _Phase.preparing) {
-            unawaited(_enroll(_attempt));
-          }
-        });
     WidgetsBinding.instance.addPostFrameCallback((_) => _startScan());
   }
 
@@ -92,53 +81,71 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) =>
-      _resumeVisibleWork();
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Native biometric UI can itself make an app inactive (notably on iOS).
+    // Cancel when the app is actually hidden/paused/detached, not merely inactive.
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _visibilityEpoch++;
+      _interrupt();
+    }
+    _resumeVisibleWork();
+  }
+
+  void _abandon() {
+    _attempt++;
+    final prompt = _prompt;
+    _prompt = null;
+    if (prompt != null) unawaited(prompt.cancel());
+    _notifyVisibility();
+  }
+
+  void _interrupt() {
+    if (!mounted ||
+        !_running ||
+        (_phase != _Phase.checking && _phase != _Phase.authenticating)) {
+      return;
+    }
+    _abandon();
+    setState(() {
+      _running = false;
+      _phase = _Phase.failure;
+      _issue = BiometricIssue.canceled;
+    });
+  }
 
   void _resumeVisibleWork() {
     if (!mounted) return;
     _notifyVisibility();
-    if (!_visible) {
-      if (_phase == _Phase.preparing) _controller.stop(canceled: false);
-      return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true) && !_sheetOpen) {
+      _visibilityEpoch++;
+      _interrupt();
     }
-    if (_retryWhenVisible) {
-      _retryWhenVisible = false;
-      _startScan();
-    } else if (_phase == _Phase.preparing &&
-        _running &&
-        !_controller.isAnimating &&
-        !_controller.isCompleted) {
-      _controller.forward();
-    }
+    // No queued prompt/retry on resume. The user explicitly taps Try Again.
   }
 
   @override
   void dispose() {
-    _attempt++;
+    _abandon();
     WidgetsBinding.instance.removeObserver(this);
-    _notifyVisibility();
-    _controller.dispose();
     super.dispose();
   }
 
   void _startScan() {
     if (!mounted || _running || _sheetOpen || _phase == _Phase.success) return;
-    if (!_visible) {
-      _retryWhenVisible = true;
-      return;
-    }
+    if (!_visible) return;
     _attempt++;
     setState(() {
       _issue = null;
-      _phase = _Phase.preparing;
+      _phase = _Phase.checking;
       _running = true;
     });
-    _controller.forward(from: 0);
+    unawaited(_enroll(_attempt));
   }
 
   Future<void> _enroll(int version) async {
-    if (!_active(version) || _phase != _Phase.preparing) return;
+    if (!_active(version) || _phase != _Phase.checking) return;
     setState(() => _phase = _Phase.checking);
     try {
       if (!await _waitUntilVisible(version)) return;
@@ -160,9 +167,12 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
         return;
       }
       setState(() => _phase = _Phase.authenticating);
-      final outcome = await _service.verification(
+      final prompt = _service.beginVerification(
         reason: 'Confirm biometric sign-in on Bonde using your device prompt.',
       );
+      _prompt = prompt;
+      final outcome = await prompt.result;
+      if (identical(_prompt, prompt)) _prompt = null;
       if (!await _waitUntilVisible(version)) return;
       if (!outcome.succeeded) {
         _issue = outcome.issue;
@@ -199,11 +209,13 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     });
     // Consume the sheet result once after dismissal. Its callback does not
     // start another attempt while the previous sheet is still closing.
+    int? retryIntentEpoch;
     final result = await BiometricResultBottomSheet.show(
       context,
       isSuccess: success,
       issue: success ? null : _issue,
       onPrimaryAction: () {},
+      onPrimaryIntent: () => retryIntentEpoch = _visibilityEpoch,
     );
     if (!_active(version)) return;
     setState(() => _sheetOpen = false);
@@ -216,8 +228,15 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
         _back();
         return;
       }
-      _retryWhenVisible = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _resumeVisibleWork());
+      // A tap predating background/cover is not a fresh retry intent.
+      if (retryIntentEpoch != _visibilityEpoch || !_visible) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_active(version) &&
+            retryIntentEpoch == _visibilityEpoch &&
+            _visible) {
+          _startScan();
+        }
+      });
     }
   }
 
@@ -225,10 +244,8 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     // Do not interrupt the server/local commit halfway through. OS prompt
     // cancellation and earlier exits invalidate any late authentication reply.
     if (_phase == _Phase.saving || _sheetOpen) return;
-    _attempt++;
+    _abandon();
     _running = false;
-    _controller.stop(canceled: false);
-    _notifyVisibility();
     if (context.canPop()) {
       context.pop();
     } else {
@@ -237,7 +254,6 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   }
 
   String get _instruction => switch (_phase) {
-    _Phase.preparing => 'Preparing secure\ndevice verification.',
     _Phase.checking => 'Checking device\navailability…',
     _Phase.authenticating => 'Complete verification in\nyour device’s prompt.',
     _Phase.saving => 'Finishing biometric setup…',
@@ -456,19 +472,12 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                 key: const ValueKey('biometric-scan-ring'),
                 width: _face ? size * 200 / 280 : size,
                 height: _face ? size * 200 / 280 : size,
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (context, _) => CustomPaint(
-                    painter: CircularProgressArcPainter(
-                      progress: result
-                          ? 1
-                          : (_phase == _Phase.preparing
-                                ? _controller.value * .72
-                                : .45),
-                      arcColor: color,
-                      trackColor: result ? color : const Color(0xFF2B1A16),
-                      strokeWidth: 5,
-                    ),
+                child: CustomPaint(
+                  painter: CircularProgressArcPainter(
+                    progress: result ? 1 : .45,
+                    arcColor: color,
+                    trackColor: result ? color : const Color(0xFF2B1A16),
+                    strokeWidth: 5,
                   ),
                 ),
               ),

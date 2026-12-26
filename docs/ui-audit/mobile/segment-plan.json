@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "biometrics_capability_errors_complete_visual_review_pending",
+  "status": "biometrics_prompt_complete_visual_review_and_native_verification_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "Biometrics"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/08-biometrics-capability/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.json",
   "sequence": [
     {
       "order": 1,
@@ -271,7 +271,7 @@
       "figma_groups": [
         "Biometrics"
       ],
-      "status": "setup_scan_results_capability_complete_prompt_enrollment_pending",
+      "status": "setup_scan_results_capability_prompt_complete_enrollment_pending",
       "finding_ids": [
         "BIO-001",
         "BIO-002",
@@ -309,7 +309,8 @@
         "BIO-034",
         "BIO-035",
         "BIO-036",
-        "BIO-037"
+        "BIO-037",
+        "BIO-038"
       ],
       "ui_content_or_feature_ids": [
         "BIO-001",
@@ -345,7 +346,8 @@
         "BIO-034",
         "BIO-035",
         "BIO-036",
-        "BIO-037"
+        "BIO-037",
+        "BIO-038"
       ],
       "decision_or_verification_ids": [
         "BIO-020",
@@ -354,9 +356,9 @@
         "BIO-024",
         "BIO-025"
       ],
-      "current_part": "Native capability and error states",
-      "next_part": "Native prompt sequence and cancellation",
-      "part_review": "docs/ui-audit/mobile/segments/08-biometrics-capability/review.json"
+      "current_part": "Native prompt timing and cancellation",
+      "next_part": "Enrollment consistency and recovery",
+      "part_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.json"
     },
     {
       "order": 7,
@@ -1314,10 +1316,16 @@
       "kind": "implementation_flow_gap",
       "area": "Result callback timing and owner lifetime",
       "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-038",
+      "kind": "implementation_flow_gap",
+      "area": "Native prompt ownership and stale retry intent",
+      "status": "implemented_pending_visual_review_native_prompt_verification"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/08-biometrics-capability/review.json",
-  "total_record_count": 418,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.json",
+  "total_record_count": 419,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1327,5 +1335,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-prompt.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-enrollment.md"
 }

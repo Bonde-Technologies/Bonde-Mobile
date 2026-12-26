@@ -1,0 +1,99 @@
+{
+  "title": "Native Biometrics prompt timing and cancellation",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implementation_complete_visual_review_and_native_prompt_verification_pending",
+  "approval": "pending",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "5f17341",
+  "master_findings": 419,
+  "prior_418_records_preserved": true,
+  "new_findings": [
+    "BIO-038"
+  ],
+  "changes": {
+    "BIO-020": "Remove the 2800ms preparation timer and animation gate. Continue opens the scan host; its first frame checks capability and launches the genuine service promptly. The arc stays decorative/partial until a confirmed result; it no longer schedules authentication.",
+    "BIO-021": "Rechecked Figma plain setup408-18872 and system-dialog356-10011 through the open browser. Keep the reviewed shield/Not Right Now plain variant and OS-owned permission/auth presentation. Do not combine its header with the alternate Skip/footer or draw a fake Allow dialog. The static variant does not establish an app timer or certify platform-specific permission placement; iOS/actual prompt verification remains pending.",
+    "BIO-030": "Each scan owns a cancelable prompt handle. Back/dispose/route replacement invalidates late replies and cancels that handle. A canceled/abandoned native result never begins metadata/preference writes. Already-started saving retains its existing settlement guard; BIO-034 reconciliation remains pending.",
+    "BIO-031": "Paused/hidden/detached or a covering route abandons checking/authentication. Resume/uncover shows canceled guidance and requires explicit Try Again. Mere inactive is tolerated because OS biometric UI may cause it; confirmed replies wait for foreground before persistence. No automatic retry is queued on resume.",
+    "BIO-032": "Capture retry intent at the sheet tap, separately from completed dismissal. Background/cover advances a visibility epoch; a stale primary intent cannot launch authentication after resume or dismissal. Retain one-shot result settlement and accessible inline retry.",
+    "BIO-033": "A static partial arc and actual checking/prompt/saving/result text replace decorative preparation progress. Existing portrait remains labelled Illustration; no app camera or fabricated system UI.",
+    "BIO-038": "Add owned BiometricPrompt result/cancel handles and a native service interface. Cancellation settles the caller once; only its owner invokes stopAuthentication. Hold global ownership until native auth and stop both finish, discard late success, prevent duplicate prompts, and set persistAcrossBackgrounding=false. Busy/settled/stale handles cannot stop a later prompt. OS-window verification awaits approval; source, controlled service/channel, widget lifecycle and Android synthetic checks are separate evidence. Canceled cleanup releases the old processing UI and app-lock exemption immediately while native overlap remains blocked until auth/stop finish. Busy guidance covers an active or closing prompt."
+  },
+  "figma": {
+    "plain_setup": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=408-18872",
+    "permission_variant": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=356-10011",
+    "observed": "Both390\u00d7847.36. Plain has shield and Not Right Now. Alternate has Skip, different footer and an illustrative Face ID Allow/Don\u2019t Allow overlay over dimmed setup. Keep canonical plain; real permission is OS-owned. No timing connection was established from these static frame properties."
+  },
+  "next_fix": "docs/ui-audit/mobile/next-fix-biometrics-enrollment.md",
+  "verification": {
+    "regression": {
+      "passed": 272,
+      "log": "regression.log",
+      "scope": "Biometrics, passcode setup, routers, legacy/typed native service facade, owned cancellation and profile security"
+    },
+    "responsive": {
+      "cases_per_phase": 90,
+      "configurations": 10,
+      "methods": [
+        "face",
+        "fingerprint",
+        "device"
+      ],
+      "scenes": [
+        "launch at300ms",
+        "system-canceled result",
+        "late successful reply after background"
+      ],
+      "png_per_phase": 180,
+      "fonts": [
+        "Geist",
+        "Inter",
+        "MaterialIcons"
+      ],
+      "checks": "No layout exceptions; instruction and retry/action scrolling; controlled timing and no canceled/late enrollment"
+    },
+    "analysis": "No issues found",
+    "Android_preview": {
+      "passed": 7,
+      "log": "native-checks.log",
+      "record": "native/checks.json",
+      "scope": "Actual Android Flutter rendering with synthetic prompt callbacks and a read-only actual native capability gate. No native OS authentication window was exercised.",
+      "synthetic_delay_ms": {
+        "before": 3713,
+        "after": 971
+      },
+      "timing_note": "One emulator run; includes route/rendering and controlled service callback time, not OS-window appearance or a hardware performance claim."
+    },
+    "native_OS_prompt": "Not verified; explicit enrollment-test approval required",
+    "normal_app_build": {
+      "status": "passed",
+      "entry_point": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "app-build.log"
+    },
+    "final_focused_checks": {
+      "passed": 49,
+      "log": "focused.log",
+      "overlap": "Overlaps full272-check suite; verifies final cleanup/app-lock separation and busy guidance."
+    }
+  },
+  "limitations": [
+    "Actual OS prompt timing/cancellation is not certified. Automatic approval review rejected a dummy PIN and virtual fingerprint enrollment in a disposable read-only emulator, citing the retained no-enrollment restriction. No such mutation occurred; explicit user approval is required for that verification.",
+    "Android synthetic-service screenshots/timing checks and controlled local_auth facade/channel tests do not establish native OS-window or physical/iOS behavior.",
+    "Already-started metadata/local preference commits retain the current saving policy. BIO-034 reconciliation remains pending."
+  ],
+  "source_files": {
+    "lib/core/services/biometric_service.dart": "dff6ed15fe13464e99f06f79082dad5204768551e898913a2cdbbf6dac90d323",
+    "lib/core/services/biometric_prompt.dart": "b74d4c93e6b313af89301bd03fafb53cd45e4abb17870d9233b9b21b781f5598",
+    "lib/core/services/biometric_outcome.dart": "2d68664c7b1b168a512b588a76dcafc609837221f1b2d35368e08fc7e4eb8c8e",
+    "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart": "863f157fe8a0826db439ecb2a561e0a0e5e47dde41cb2194c70a89189469fd31",
+    "lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart": "79ac56076d3973401724c20d35aa2b671c685e8bb2cbe5c69772718a920ff1fb"
+  }
+}

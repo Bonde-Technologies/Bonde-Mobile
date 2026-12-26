@@ -6,14 +6,20 @@ import 'package:local_auth/local_auth.dart';
 import '../constants/storage_keys.dart';
 import 'app_processing.dart';
 import 'biometric_outcome.dart';
+import 'biometric_prompt.dart';
 export 'biometric_outcome.dart';
+export 'biometric_prompt.dart';
 
 const _secureOptions = AndroidOptions();
 
 /// Biometric support façade used by UI + app-lock.
 abstract interface class BiometricService {
   static int _activePrompts = 0;
-  static bool get isAuthenticating => _activePrompts > 0;
+  static int _interactivePrompts = 0;
+
+  /// App-lock exemption applies only to an attempt still accepting a result,
+  /// never to canceled native cleanup that might take time to acknowledge.
+  static bool get isAuthenticating => _interactivePrompts > 0;
 
   /// Whether the device is capable AND user has a biometric enrolled.
   Future<bool> isBiometricAvailable();
@@ -36,6 +42,16 @@ abstract interface class DetailedBiometricService {
 }
 
 extension BiometricDetails on BiometricService {
+  /// Legacy implementations can suppress late replies; the native implementation
+  /// additionally stops only the OS prompt owned by this handle.
+  BiometricPrompt beginVerification({required String reason}) {
+    final service = this;
+    if (service is BiometricPromptService) {
+      return (service as BiometricPromptService).beginPrompt(reason: reason);
+    }
+    return BiometricPrompt(operation: () => verification(reason: reason));
+  }
+
   Future<BiometricCapability> capability() async {
     final service = this;
     if (service is DetailedBiometricService) {
@@ -60,7 +76,11 @@ extension BiometricDetails on BiometricService {
 /// [BiometricService] backed by `local_auth`.
 @LazySingleton(as: BiometricService)
 class LocalAuthBiometricService
-    implements BiometricService, DetailedBiometricService {
+    implements
+        BiometricService,
+        DetailedBiometricService,
+        BiometricPromptService {
+  static Object? _owner;
   LocalAuthBiometricService(this._storage) : _auth = LocalAuthentication();
 
   /// Allows deterministic platform-contract tests without a native prompt.
@@ -114,27 +134,58 @@ class LocalAuthBiometricService
       (await verify(reason: reason)).succeeded;
 
   @override
-  Future<BiometricOutcome> verify({required String reason}) async {
-    if (BiometricService.isAuthenticating) {
-      return const BiometricOutcome.failure(BiometricIssue.busy);
-    }
-    BiometricService._activePrompts++;
-    try {
-      final granted = await AppProcessing.instance.run(
-        () => _auth.authenticate(
-          localizedReason: reason,
-          biometricOnly: true,
-          persistAcrossBackgrounding: true,
-        ),
+  Future<BiometricOutcome> verify({required String reason}) =>
+      beginPrompt(reason: reason).result;
+
+  @override
+  BiometricPrompt beginPrompt({required String reason}) {
+    if (BiometricService._activePrompts > 0) {
+      return BiometricPrompt.completed(
+        const BiometricOutcome.failure(BiometricIssue.busy),
       );
-      return granted
-          ? const BiometricOutcome.success()
-          : const BiometricOutcome.failure(BiometricIssue.notRecognized);
-    } catch (error) {
-      return BiometricOutcome.failure(_issue(error));
-    } finally {
-      BiometricService._activePrompts--;
     }
+    final token = Object();
+    _owner = token;
+    BiometricService._activePrompts++;
+    BiometricService._interactivePrompts++;
+    var interactive = true;
+    void finishInteraction() {
+      if (!interactive) return;
+      interactive = false;
+      BiometricService._interactivePrompts--;
+    }
+
+    final finishProcessing = AppProcessing.instance.begin();
+    return BiometricPrompt(
+      operation: () async {
+        try {
+          final granted = await _auth.authenticate(
+            localizedReason: reason,
+            biometricOnly: true,
+            // Resuming must never reopen an abandoned prompt automatically.
+            persistAcrossBackgrounding: false,
+          );
+          return granted
+              ? const BiometricOutcome.success()
+              : const BiometricOutcome.failure(BiometricIssue.notRecognized);
+        } catch (error) {
+          return BiometricOutcome.failure(_issue(error));
+        }
+      },
+      onCancel: () async {
+        // Keep native ownership busy, but do not keep app-lock or the old
+        // screen's processing UI suspended while a canceled prompt cleans up.
+        finishInteraction();
+        finishProcessing();
+        if (identical(_owner, token)) await _auth.stopAuthentication();
+      },
+      onFinished: () {
+        finishInteraction();
+        if (identical(_owner, token)) _owner = null;
+        BiometricService._activePrompts--;
+        finishProcessing();
+      },
+    );
   }
 
   static BiometricIssue _issue(Object error) {

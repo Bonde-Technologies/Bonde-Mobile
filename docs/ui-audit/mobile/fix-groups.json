@@ -4,32 +4,59 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 418,
-  "findings_sha256": "3e7c362f7598e2c1f5b8ff6e9a56cbeef998dce4aa42891891bd73566e1313be",
+  "source_finding_count": 419,
+  "findings_sha256": "ebe2fa3226fb29cb5e503cc53c884d17b4524e3cb97e1428ef5157b9bd8f0461",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
+    "Login & Signup": 13,
+    "Login": 1,
+    "Signup": 2,
     "Splash": 8,
-    "Onboarding": 13,
-    "Login & Signup": 16,
-    "Forgot Password": 22,
-    "Email/Phone Verification": 25,
-    "Biometrics": 37,
-    "Passcode": 23,
+    "Onboarding": 8,
+    "Onboarding 01": 2,
+    "Onboarding 03": 3,
+    "Forgot Password - Request": 1,
+    "Forgot Password": 14,
+    "Forgot Password - Set New Password": 3,
+    "Forgot Password - Enter Code": 4,
+    "Email/Phone Verification": 15,
+    "Email Verification": 2,
+    "Phone Verification": 1,
+    "Phone Verification - Number Entry": 4,
+    "Phone Verification - Enter Code": 3,
+    "Biometrics - Setup": 7,
+    "Biometrics - Setup and Results": 1,
+    "Biometrics - Scanning": 5,
+    "Biometrics - Results": 6,
+    "Biometrics - Native Prompt": 1,
+    "Biometrics - Reference Consistency": 2,
+    "Biometrics - Flow": 1,
+    "Biometrics - Native/Device Verification": 1,
+    "Biometrics - Native/Font Verification": 1,
+    "Biometrics": 13,
+    "Passcode - Create/Confirm": 6,
+    "Passcode - Enter": 6,
+    "Passcode - Success": 5,
+    "Passcode - Reference Consistency": 2,
+    "Passcode - Confirmation Flow": 1,
+    "Passcode - Native Font Verification": 1,
+    "Passcode": 1,
+    "Passcode - Entry Contexts": 1,
     "KYC": 17,
     "Home": 26,
     "AI": 35,
     "Agent Cards": 37,
     "Approval Center": 31,
     "Notifications": 23,
-    "Wallet": 37,
     "Transactions and Receipts": 29,
+    "Wallet": 37,
     "Profile and Settings": 39
   },
   "classification_counts": {
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 64,
+    "implementation_flow_gap": 65,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1147,6 +1174,33 @@
         "Callback occurs once after transition and only for a live/current owner",
         "Failure dismissal retains accessible scan Retry; success retains confirmed Home handoff"
       ]
+    },
+    {
+      "id": "F16",
+      "title": "Native Biometrics prompt ownership",
+      "purpose": "Immediate explicit-intent prompt launch, owned stop and no automatic background/covered-route retry.",
+      "status": "implemented_pending_visual_review_native_prompt_verification",
+      "proposed_order": 6,
+      "gate": "Only confirmed OS success may start enrollment; protect other native prompt owners and preserve session/passcode gates.",
+      "finding_ids": [
+        "BIO-038"
+      ],
+      "finding_count": 1,
+      "related_existing_findings": [
+        "BIO-020",
+        "BIO-021",
+        "BIO-030",
+        "BIO-031",
+        "BIO-032",
+        "BIO-033"
+      ],
+      "acceptance_checks": [
+        "First-frame capability/auth launch without a2800ms gate",
+        "Back/dispose/background/cover cancel once and discard late successful replies",
+        "Inactive native UI is tolerated; no queued retry survives a real visibility loss",
+        "Native auth/stop ownership and busy guards settle exactly once",
+        "Real OS-window verification remains pending explicit test-enrollment approval"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1567,7 +1621,8 @@
     "BIO-034": "F14",
     "BIO-035": "F14",
     "BIO-036": "F15",
-    "BIO-037": "F15"
+    "BIO-037": "F15",
+    "BIO-038": "F16"
   },
   "recommended_first_small_batches": [
     {
@@ -2148,9 +2203,9 @@
       "note": "12px header gaps,18px heading-to-card/card-to-card gaps,46px cards-to-actions gap and10px action gap. Remove Spacer/IntrinsicHeight; scroll content within safe areas."
     },
     "BIO-021": {
-      "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
-      "review_batch": "05-biometrics-setup",
-      "note": "Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review."
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "Rechecked Figma plain setup408-18872 and system-dialog356-10011 through the open browser. Keep the reviewed shield/Not Right Now plain variant and OS-owned permission/auth presentation. Do not combine its header with the alternate Skip/footer or draw a fake Allow dialog. The static variant does not establish an app timer or certify platform-specific permission placement; iOS/actual prompt verification remains pending."
     },
     "BIO-025": {
       "status": "ui_complete_native_usage_capability_checks_pending",
@@ -2203,24 +2258,24 @@
       "note": "Remove Spacers/IntrinsicHeight and global compact sizing. Safe, centered 389.6px content cap; 44px Back; grouped header/viewport/instructions with 18px/32px gaps, scrolling on short/large-text views."
     },
     "BIO-030": {
-      "status": "implemented_pending_visual_review",
-      "review_batch": "06-biometrics-scans",
-      "note": "Shared scan attempts invalidate late replies on exit/disposal, guard each persistence handoff, block Back during the in-flight server/local commit, and provide a safe root fallback to setup."
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "Each scan owns a cancelable prompt handle. Back/dispose/route replacement invalidates late replies and cancels that handle. A canceled/abandoned native result never begins metadata/preference writes. Already-started saving retains its existing settlement guard; BIO-034 reconciliation remains pending."
     },
     "BIO-031": {
-      "status": "implemented_pending_visual_review",
-      "review_batch": "06-biometrics-scans",
-      "note": "Pause preparation off-screen. Wait for foreground/current route before prompting and before starting persistence/outcome UI. Once an authorized commit starts, allow it to settle but defer the result/navigation until visible."
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "Paused/hidden/detached or a covering route abandons checking/authentication. Resume/uncover shows canceled guidance and requires explicit Try Again. Mere inactive is tolerated because OS biometric UI may cause it; confirmed replies wait for foreground before persistence. No automatic retry is queued on resume."
     },
     "BIO-032": {
-      "status": "implemented_pending_visual_review",
-      "review_batch": "06-biometrics-scans",
-      "note": "Consume the result once after dismissal; a running/sheet guard owns retries. Add a visible keyboard/screen-reader-accessible Retry after failure dismissal. Both Back paths retain pushed setup selection."
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "Capture retry intent at the sheet tap, separately from completed dismissal. Background/cover advances a visibility epoch; a stale primary intent cannot launch authentication after resume or dismissal. Retain one-shot result settlement and accessible inline retry."
     },
     "BIO-033": {
-      "status": "implemented_pending_visual_review",
-      "review_batch": "06-biometrics-scans",
-      "note": "Use the exported portrait clearly labelled Illustration, actual device-prompt copy, distinct preparation/availability/prompt/saving states and a partial decorative arc until a confirmed result. No app camera or fake authentication is introduced."
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "A static partial arc and actual checking/prompt/saving/result text replace decorative preparation progress. Existing portrait remains labelled Illustration; no app camera or fabricated system UI."
     },
     "BIO-034": {
       "status": "pending_native_enrollment_part",
@@ -2286,6 +2341,16 @@
       "status": "capability_implemented_pending_visual_review_hardware_pending",
       "review_batch": "08-biometrics-capability",
       "note": "Setup probes enrolled modalities, refreshes on resume and scan return, rechecks Continue, and uses a generic Device Biometrics card/route for strength/iris/unknown modality reports. No automatic Recommended claim or front-camera scanning promise. OS chooses the sensor; all confirmed local metadata is DEVICE because local_auth does not identify the actual successful modality. Existing backend local DTO supports DEVICE."
+    },
+    "BIO-020": {
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "Remove the 2800ms preparation timer and animation gate. Continue opens the scan host; its first frame checks capability and launches the genuine service promptly. The arc stays decorative/partial until a confirmed result; it no longer schedules authentication."
+    },
+    "BIO-038": {
+      "status": "prompt_implemented_pending_visual_review_native_prompt_verification",
+      "review_batch": "09-biometrics-prompt",
+      "note": "Add owned BiometricPrompt result/cancel handles and a native service interface. Cancellation settles the caller once; only its owner invokes stopAuthentication. Hold global ownership until native auth and stop both finish, discard late success, prevent duplicate prompts, and set persistAcrossBackgrounding=false. Busy/settled/stale handles cannot stop a later prompt. OS-window verification awaits approval; source, controlled service/channel, widget lifecycle and Android synthetic checks are separate evidence. Canceled cleanup releases the old processing UI and app-lock exemption immediately while native overlap remains blocked until auth/stop finish. Busy guidance covers an active or closing prompt."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2305,5 +2370,6 @@
   "previous_399_findings_sha256": "9ac1c23d512adf25882a69ca0dda4ba073f99b7bada78cfa82e9d7a6fa16aacf",
   "previous_407_findings_sha256": "e65164d4bdd38341b2e62a5027c313635a03d0a6ce87c3f8ab5648ec011bf326",
   "previous_410_findings_sha256": "24b6278f1eea6b3d0d2b998d4fe879e463a0209565e3668cb7d7d14c55b4f9a2",
-  "previous_416_findings_sha256": "e34ae294e3006633bc1b959b2edcf2580d0aa64f79e57077f0e1c8e2fa2849f9"
+  "previous_416_findings_sha256": "e34ae294e3006633bc1b959b2edcf2580d0aa64f79e57077f0e1c8e2fa2849f9",
+  "previous_418_findings_sha256": "3e7c362f7598e2c1f5b8ff6e9a56cbeef998dce4aa42891891bd73566e1313be"
 }

@@ -15,10 +15,12 @@ class BiometricResultBottomSheet extends StatefulWidget {
     required this.isSuccess,
     required this.onPrimaryAction,
     this.issue,
+    this.onPrimaryIntent,
   });
   final BiometricIssue? issue;
   final bool isSuccess;
   final VoidCallback onPrimaryAction;
+  final VoidCallback? onPrimaryIntent;
 
   /// Completion and the primary callback wait until the dismissal animation
   /// finishes. The callback is discarded if the presenter is disposed or covered.
@@ -27,6 +29,7 @@ class BiometricResultBottomSheet extends StatefulWidget {
     required bool isSuccess,
     required VoidCallback onPrimaryAction,
     BiometricIssue? issue,
+    VoidCallback? onPrimaryIntent,
   }) async {
     final ownerRoute = ModalRoute.of(context);
     TransitionRoute<BiometricSheetResult>? sheetRoute;
@@ -48,6 +51,9 @@ class BiometricResultBottomSheet extends StatefulWidget {
         return BiometricResultBottomSheet(
           isSuccess: isSuccess,
           issue: issue,
+          onPrimaryIntent: () {
+            if (context.mounted) onPrimaryIntent?.call();
+          },
           onPrimaryAction: () {
             if (context.mounted && (ownerRoute?.isCurrent ?? true)) {
               onPrimaryAction();
@@ -75,6 +81,7 @@ class _BiometricResultBottomSheetState
     if (route == null || !route.isCurrent) return;
     final callback = widget.onPrimaryAction;
     setState(() => _settled = true);
+    if (result == BiometricSheetResult.primary) widget.onPrimaryIntent?.call();
     Navigator.of(context).pop(result);
     await route.completed;
     if (result == BiometricSheetResult.primary) callback();

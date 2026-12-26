@@ -1,6 +1,6 @@
 # Next fix: Native Biometrics prompt sequence and cancellation
 
-Status: **proposed, not implemented**. Review capability/error-state before/after first. Continue on `feat/mobile-figma-ui-remediation`.
+Status: **implementation complete; visual review and genuine native OS prompt verification pending**. [Review](segments/09-biometrics-prompt/review.html). [Next: enrollment consistency/recovery](next-fix-biometrics-enrollment.md). Original pre-fix scope below is retained for history. Continue on `feat/mobile-figma-ui-remediation`.
 
 ## Gaps to address next
 

@@ -178,17 +178,21 @@ void main() {
       expect(a.posts, 0);
       expect(s.writes, 0);
     });
-    testWidgets('$name Back before preparation completes never prompts', (
+    testWidgets('$name Back during capability check prevents a prompt', (
       t,
     ) async {
       final s = ScanService();
       final a = ScanApi();
+      final reply = Completer<bool>();
+      s.available = () => reply.future;
       await pump(t, face, s, a);
       await t.tap(find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('SETUP'), findsOneWidget);
-      expect(s.checks, 0);
+      expect(s.checks, 1);
       expect(s.authCalls, 0);
+      reply.complete(true);
+      await t.pump();
       expect(a.posts, 0);
     });
     testWidgets(
@@ -210,18 +214,24 @@ void main() {
         expect(s.writes, 0);
       },
     );
-    testWidgets('$name background pauses preparation until foreground', (
+    testWidgets('$name background during a check requires explicit retry', (
       t,
     ) async {
       final s = ScanService();
       final a = ScanApi();
+      final reply = Completer<bool>();
+      s.available = () => reply.future;
       await pump(t, face, s, a);
       t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      reply.complete(true);
       await t.pump(const Duration(seconds: 10));
-      expect(s.checks, 0);
       expect(s.authCalls, 0);
       await resume(t);
-      await finishAnimation(t);
+      await t.pumpAndSettle();
+      expect(s.authCalls, 0);
+      final retry = find.widgetWithText(TextButton, 'Try Again');
+      await t.ensureVisible(retry);
+      await t.tap(retry);
       await t.pumpAndSettle();
       expect(s.authCalls, 1);
       expect(a.posts, 0);
@@ -242,6 +252,11 @@ void main() {
         expect(s.authCalls, 0);
         expect(find.text('COVER'), findsOneWidget);
         router.pop();
+        await t.pumpAndSettle();
+        expect(s.authCalls, 0);
+        final retry = find.widgetWithText(TextButton, 'Try Again');
+        await t.ensureVisible(retry);
+        await t.tap(retry);
         await t.pumpAndSettle();
         expect(s.authCalls, 1);
         expect(a.posts, 0);
@@ -493,7 +508,12 @@ void main() {
             expect(find.text('HOME'), findsOneWidget);
             expect(service.authCalls, 1);
           } else {
-            expect(find.text('Verification Not Completed'), findsOneWidget);
+            expect(find.text('Verification Not Completed'), findsNothing);
+            expect(service.authCalls, 1);
+            final retry = find.widgetWithText(TextButton, 'Retry');
+            await t.ensureVisible(retry);
+            await t.tap(retry);
+            await t.pumpAndSettle();
             expect(service.authCalls, 2);
           }
         },
