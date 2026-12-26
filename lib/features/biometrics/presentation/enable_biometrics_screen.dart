@@ -2,42 +2,101 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/di/di.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/app_palette.dart';
 
 /// The biometric option the user wants to enroll. Selection alone neither
 /// authenticates nor asserts that the OS supports a particular modality.
-enum BiometricType { face, fingerprint }
+enum BiometricType { face, fingerprint, device }
 
 /// Optional post-passcode offer. The caller records that this device was asked;
 /// selection, Back and Not Right Now never write an enrollment preference.
 /// Scan screens still own the actual OS authentication and enrollment result.
 class EnableBiometricsScreen extends StatefulWidget {
-  const EnableBiometricsScreen({super.key});
+  const EnableBiometricsScreen({super.key, this.biometricService});
+  final BiometricService? biometricService;
 
   @override
   State<EnableBiometricsScreen> createState() => _EnableBiometricsScreenState();
 }
 
-class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
+class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
+    with WidgetsBindingObserver {
+  late final BiometricService _service;
+  BiometricCapability? _capability;
+  int _probe = 0;
+  bool _checking = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _service = widget.biometricService ?? getIt<BiometricService>();
+    WidgetsBinding.instance.addObserver(this);
+    _refresh();
+  }
+
+  @override
+  void dispose() {
+    _probe++;
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_opening) _refresh();
+  }
+
+  Future<bool> _refresh() async {
+    final version = ++_probe;
+    setState(() => _checking = true);
+    BiometricCapability capability;
+    try {
+      capability = await _service.capability();
+    } catch (_) {
+      capability = const BiometricCapability(issue: BiometricIssue.unavailable);
+    }
+    if (!mounted || version != _probe) return false;
+    setState(() {
+      _capability = capability;
+      _checking = false;
+      if (capability.ready &&
+          !capability.modalities.any((m) => m.name == _selected.name)) {
+        _selected = BiometricType.values.firstWhere(
+          (m) => capability.modalities.any((v) => v.name == m.name),
+        );
+      }
+    });
+    return capability.ready;
+  }
+
   BiometricType _selected = BiometricType.face;
   bool _opening = false;
 
   void _select(BiometricType type) {
-    if (!_opening) setState(() => _selected = type);
+    if (!_opening && !_checking) setState(() => _selected = type);
   }
 
   Future<void> _onContinue() async {
     if (_opening) return;
     setState(() => _opening = true);
     try {
+      final selected = _selected;
+      if (!await _refresh() || !mounted || selected != _selected) return;
       await context.push<void>(
         _selected == BiometricType.face
             ? AppRoutes.faceRecognition
-            : AppRoutes.fingerprintScan,
+            : _selected == BiometricType.fingerprint
+            ? AppRoutes.fingerprintScan
+            : AppRoutes.deviceBiometrics,
       );
     } finally {
-      if (mounted) setState(() => _opening = false);
+      if (mounted) {
+        setState(() => _opening = false);
+        await _refresh();
+      }
     }
   }
 
@@ -117,7 +176,7 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
                         ),
                         const SizedBox(height: 12),
                         const Text(
-                          'Choose your preferred method of biometric authentication to secure your account.',
+                          'Use biometrics enrolled on your device to secure your account. Your device controls the verification method.',
                           style: TextStyle(
                             fontFamily: 'Geist',
                             fontSize: 14,
@@ -126,23 +185,86 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
                           ),
                         ),
                         const SizedBox(height: 18),
-                        _card(
-                          type: BiometricType.face,
-                          title: 'Face Recognition',
-                          description:
-                              'Scan your facial features instantly using your front camera setup.',
-                          badge: 'Recommended',
-                        ),
-                        const SizedBox(height: 18),
-                        _card(
-                          type: BiometricType.fingerprint,
-                          title: 'Fingerprint Scan',
-                          description:
-                              "Authenticate using your device's built-in physical fingerprint reader.",
-                        ),
+                        if (_checking)
+                          Semantics(
+                            liveRegion: true,
+                            child: const Text(
+                              'Checking device biometrics…',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'Geist',
+                              ),
+                            ),
+                          )
+                        else if (_capability?.ready != true) ...[
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              (_capability?.issue ?? BiometricIssue.unavailable)
+                                  .title,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'Geist',
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            (_capability?.issue ?? BiometricIssue.unavailable)
+                                .message,
+                            style: const TextStyle(
+                              color: Color(0xFFC8C8C9),
+                              fontFamily: 'Geist',
+                              fontSize: 14,
+                              height: 1.5,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: _opening ? null : _refresh,
+                            child: const Text('Check Again'),
+                          ),
+                        ] else ...[
+                          if (_capability!.modalities.contains(
+                            BiometricModality.face,
+                          )) ...[
+                            _card(
+                              type: BiometricType.face,
+                              title: 'Face Recognition',
+                              description:
+                                  'Use face authentication enrolled in your device settings.',
+                            ),
+                            const SizedBox(height: 18),
+                          ],
+                          if (_capability!.modalities.contains(
+                            BiometricModality.fingerprint,
+                          )) ...[
+                            _card(
+                              type: BiometricType.fingerprint,
+                              title: 'Fingerprint Scan',
+                              description:
+                                  'Use a fingerprint enrolled in your device settings.',
+                            ),
+                          ],
+                          if (_capability!.modalities.contains(
+                            BiometricModality.device,
+                          ))
+                            _card(
+                              type: BiometricType.device,
+                              title: 'Device Biometrics',
+                              description:
+                                  'Verify using your device’s secure biometric prompt. Your device chooses the available sensor.',
+                            ),
+                        ],
                         const SizedBox(height: 46),
                         FilledButton(
-                          onPressed: _opening ? null : _onContinue,
+                          onPressed:
+                              _opening ||
+                                  _checking ||
+                                  _capability?.ready != true
+                              ? null
+                              : _onContinue,
                           style: FilledButton.styleFrom(
                             minimumSize: const Size(double.infinity, 56),
                             padding: const EdgeInsets.symmetric(
@@ -257,7 +379,9 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen> {
                       child: Image.asset(
                         type == BiometricType.face
                             ? 'assets/icons/biometrics/person.png'
-                            : 'assets/icons/biometrics/fingerprint.png',
+                            : type == BiometricType.fingerprint
+                            ? 'assets/icons/biometrics/fingerprint.png'
+                            : 'assets/icons/biometrics/security.png',
                         width: 24,
                         height: 24,
                         excludeFromSemantics: true,

@@ -94,7 +94,19 @@ class _RecordingApiClient extends ApiClient {
   }
 }
 
-class _FakeBiometricService implements BiometricService {
+class _FakeBiometricService
+    implements BiometricService, DetailedBiometricService {
+  @override
+  Future<BiometricCapability> checkCapability() async => available
+      ? const BiometricCapability(
+          modalities: {BiometricModality.face, BiometricModality.fingerprint},
+        )
+      : const BiometricCapability(issue: BiometricIssue.unavailable);
+  @override
+  Future<BiometricOutcome> verify({required String reason}) async =>
+      await authenticate(reason: reason)
+      ? const BiometricOutcome.success()
+      : const BiometricOutcome.failure(BiometricIssue.notRecognized);
   bool available = true;
   bool allowAuth = true;
   bool enabled = false;
@@ -225,13 +237,13 @@ void main() {
     expect(find.text('Enable Biometrics'), findsOneWidget);
     expect(
       find.text(
-        'Choose your preferred method of biometric authentication to secure your account.',
+        'Use biometrics enrolled on your device to secure your account. Your device controls the verification method.',
       ),
       findsOneWidget,
     );
     expect(find.text('Face Recognition'), findsOneWidget);
     expect(find.text('Fingerprint Scan'), findsOneWidget);
-    expect(find.text('Recommended'), findsOneWidget);
+    expect(find.text('Recommended'), findsNothing);
     expect(find.text('Continue'), findsOneWidget);
     expect(find.text('Not Right Now'), findsOneWidget);
     expect(tester.takeException(), isNull);

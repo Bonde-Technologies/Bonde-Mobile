@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "biometrics_results_complete_visual_review_pending",
+  "status": "biometrics_capability_errors_complete_visual_review_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "Biometrics"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/07-biometrics-results/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/08-biometrics-capability/review.json",
   "sequence": [
     {
       "order": 1,
@@ -271,7 +271,7 @@
       "figma_groups": [
         "Biometrics"
       ],
-      "status": "setup_scan_results_complete_native_not_started",
+      "status": "setup_scan_results_capability_complete_prompt_enrollment_pending",
       "finding_ids": [
         "BIO-001",
         "BIO-002",
@@ -354,9 +354,9 @@
         "BIO-024",
         "BIO-025"
       ],
-      "current_part": "Success and failure result sheets",
-      "next_part": "Native capability and error states, then prompt/enrollment flows",
-      "part_review": "docs/ui-audit/mobile/segments/07-biometrics-results/review.json"
+      "current_part": "Native capability and error states",
+      "next_part": "Native prompt sequence and cancellation",
+      "part_review": "docs/ui-audit/mobile/segments/08-biometrics-capability/review.json"
     },
     {
       "order": 7,
@@ -1124,7 +1124,7 @@
       "kind": "design_question",
       "area": "Orange Splash caption contrast",
       "status": "implemented_verified",
-      "detail": "White text with subtle orange-brown backing gives5.51:1–8.10:1 endpoint contrast; regression test checks both stops at least4.5:1."
+      "detail": "White text with subtle orange-brown backing gives5.51:1\u20138.10:1 endpoint contrast; regression test checks both stops at least4.5:1."
     },
     {
       "id": "ENTRY-R02",
@@ -1316,7 +1316,7 @@
       "status": "implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/07-biometrics-results/review.json",
+  "last_implementation_review": "docs/ui-audit/mobile/segments/08-biometrics-capability/review.json",
   "total_record_count": 418,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
@@ -1325,7 +1325,7 @@
     "existing_work_checkpoint": "27bcb20",
     "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
     "audit_canonical_path": "docs/ui-audit/mobile",
-    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-native.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-prompt.md"
 }

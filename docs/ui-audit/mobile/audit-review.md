@@ -16,7 +16,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Biometrics result sheets:** implemented, awaiting visual review. [Before/after gallery](segments/07-biometrics-results/review.html) · [Biometrics register](next-segment-biometrics.md).
 
-**Before the next fix:** [Native capability/error-state gaps and the later prompt/enrollment plan](next-fix-biometrics-native.md). Start with capability and error states, then review before extending scope.
+**Native capability/error states:** implemented, awaiting visual review. [Before/after gallery](segments/08-biometrics-capability/review.html).
+
+**Before the next fix:** [Prompt sequence and cancellation gaps, proposed changes and acceptance](next-fix-biometrics-prompt.md). Later enrollment consistency and platform/device checks remain separate.
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
@@ -25,7 +27,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 3 | Login & Signup | 16 | implementation_complete_visual_review_available |
 | 4 | Forgot Password | 22 | implementation_complete_visual_review_available |
 | 5 | Email/Phone Verification | 25 | implementation_complete_visual_review_available |
-| 6 | Biometrics | 37 | setup_scan_results_complete_native_not_started |
+| 6 | Biometrics | 37 | setup_scan_results_capability_complete_prompt_enrollment_pending |
 | 7 | Passcode | 23 | not_started |
 | 8 | KYC | 17 | not_started |
 | 9 | Home | 26 | not_started |

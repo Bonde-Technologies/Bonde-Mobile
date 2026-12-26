@@ -92,7 +92,7 @@
       "id": "C01",
       "title": "Standalone Figma frame reconciliation",
       "status": "pending",
-      "detail": "Top-level layers include Transaction detail · In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
+      "detail": "Top-level layers include Transaction detail \u00b7 In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
       "evidence": [
         "Figma The UI top-level Layers inspected2026-12-26",
         "outputs/ui-audit/mobile/audit.json#coverage"
@@ -591,7 +591,7 @@
     },
     {
       "id": "S02",
-      "title": "Onboarding — local UI/content",
+      "title": "Onboarding \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 21,
       "status": "partially_implemented_awaiting_segment_review",
@@ -613,7 +613,7 @@
     },
     {
       "id": "S03",
-      "title": "Login & Signup — local UI/content",
+      "title": "Login & Signup \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 22,
       "status": "planned_only_not_started",
@@ -631,7 +631,7 @@
     },
     {
       "id": "S04",
-      "title": "Forgot Password — local UI/content",
+      "title": "Forgot Password \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 23,
       "status": "planned_only_not_started",
@@ -649,7 +649,7 @@
     },
     {
       "id": "S05",
-      "title": "Email/Phone Verification — local UI/content",
+      "title": "Email/Phone Verification \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 24,
       "status": "planned_only_not_started",
@@ -670,7 +670,7 @@
     },
     {
       "id": "S06",
-      "title": "Biometrics — local UI/content",
+      "title": "Biometrics \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 25,
       "status": "planned_only_not_started",
@@ -696,7 +696,7 @@
     },
     {
       "id": "S07",
-      "title": "Passcode — local UI/content",
+      "title": "Passcode \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 26,
       "status": "planned_only_not_started",
@@ -718,7 +718,7 @@
     },
     {
       "id": "S08",
-      "title": "KYC — local UI/content",
+      "title": "KYC \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 27,
       "status": "planned_only_not_started",
@@ -745,7 +745,7 @@
     },
     {
       "id": "S09",
-      "title": "Home — local UI/content",
+      "title": "Home \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 28,
       "status": "planned_only_not_started",
@@ -775,7 +775,7 @@
     },
     {
       "id": "S10",
-      "title": "AI — local UI/content",
+      "title": "AI \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 29,
       "status": "planned_only_not_started",
@@ -811,7 +811,7 @@
     },
     {
       "id": "S11",
-      "title": "Agent Cards — local UI/content",
+      "title": "Agent Cards \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 30,
       "status": "planned_only_not_started",
@@ -845,7 +845,7 @@
     },
     {
       "id": "S12",
-      "title": "Approval Center — local UI/content",
+      "title": "Approval Center \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 31,
       "status": "planned_only_not_started",
@@ -873,7 +873,7 @@
     },
     {
       "id": "S13",
-      "title": "Notifications — local UI/content",
+      "title": "Notifications \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 32,
       "status": "planned_only_not_started",
@@ -900,7 +900,7 @@
     },
     {
       "id": "S14",
-      "title": "Wallet — local UI/content",
+      "title": "Wallet \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 33,
       "status": "planned_only_not_started",
@@ -935,7 +935,7 @@
     },
     {
       "id": "S15",
-      "title": "Transactions and Receipts — local UI/content",
+      "title": "Transactions and Receipts \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 34,
       "status": "planned_only_not_started",
@@ -958,7 +958,7 @@
     },
     {
       "id": "S16",
-      "title": "Profile and Settings — local UI/content",
+      "title": "Profile and Settings \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 35,
       "status": "planned_only_not_started",
@@ -1044,7 +1044,7 @@
         "Failed resend retries immediately; success starts deadline and clears old code",
         "Full paste/autofill, partial-code validation and system Back",
         "Malformed send/token response handling and opaque token routing",
-        "8–128 scalar-character password length and matching confirmation"
+        "8\u2013128 scalar-character password length and matching confirmation"
       ]
     },
     {
@@ -1696,7 +1696,7 @@
       "status": "implemented_pending_visual_review",
       "review_batch": "01-splash-onboarding",
       "verification": "63 current widget/capture checks; Android entry preview7 checks",
-      "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1–8.10:1 at gradient endpoints."
+      "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1\u20138.10:1 at gradient endpoints."
     },
     "SPL-005": {
       "status": "implemented_pending_visual_review",
@@ -1975,7 +1975,7 @@
     "FGP-021": {
       "status": "implemented_pending_visual_review",
       "review_batch": "03-forgot-password",
-      "note": "Recovery enforces the254-character email maximum and8–128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
+      "note": "Recovery enforces the254-character email maximum and8\u2013128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
     },
     "FGP-022": {
       "status": "implemented_pending_visual_review",
@@ -2276,6 +2276,16 @@
       "status": "result_implemented_pending_visual_review",
       "review_batch": "07-biometrics-results",
       "note": "Wait for route dismissal completion, suppress callbacks from disposed/covered owners and normalize non-primary exits to dismissed. The scan coordinator blocks a second Back while its result is settling."
+    },
+    "BIO-023": {
+      "status": "capability_implemented_pending_visual_review_hardware_pending",
+      "review_batch": "08-biometrics-capability",
+      "note": "Typed capability and verification outcomes retain no hardware, no enrollment, unavailable, cancellation, busy, temporary/permanent lockout and unconfirmed responses. Accurate guidance/action replaces generic sensor-cleanliness advice. Cancellation uses neutral information; lockout/enrollment return to setup rather than immediate retry. Saving failures have separate wording. Bool callers remain compatible. Capability probes do not diagnose absent hardware/enrollment from ambiguous bool/empty results: false becomes unavailable, empty becomes neutral notReady guidance for settings/permission/unlock. Definite no-hardware/not-enrolled messages require explicit OS error codes. Native auth outcomes still distinguish cancellation, busy, lockout and unconfirmed response; An unsuccessful OS verification never reaches enrollment writes; save/report partial failures remain BIO-034."
+    },
+    "BIO-024": {
+      "status": "capability_implemented_pending_visual_review_hardware_pending",
+      "review_batch": "08-biometrics-capability",
+      "note": "Setup probes enrolled modalities, refreshes on resume and scan return, rechecks Continue, and uses a generic Device Biometrics card/route for strength/iris/unknown modality reports. No automatic Recommended claim or front-camera scanning promise. OS chooses the sensor; all confirmed local metadata is DEVICE because local_auth does not identify the actual successful modality. Existing backend local DTO supports DEVICE."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2290,7 +2300,7 @@
     "existing_work_checkpoint": "27bcb20",
     "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
     "audit_canonical_path": "docs/ui-audit/mobile",
-    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
   "previous_399_findings_sha256": "9ac1c23d512adf25882a69ca0dda4ba073f99b7bada78cfa82e9d7a6fa16aacf",
   "previous_407_findings_sha256": "e65164d4bdd38341b2e62a5027c313635a03d0a6ce87c3f8ab5648ec011bf326",

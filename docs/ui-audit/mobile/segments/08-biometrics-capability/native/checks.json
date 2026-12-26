@@ -1,0 +1,61 @@
+{
+  "platform": "Android read-only Pixel_7 emulator",
+  "preview": "synthetic service and mock API except read-only capability route",
+  "checks": [
+    {
+      "check": "before-generic",
+      "result": "passed",
+      "expected": "Face Recognition"
+    },
+    {
+      "check": "after-generic",
+      "result": "passed",
+      "expected": "Device Biometrics"
+    },
+    {
+      "check": "before-not-enrolled",
+      "result": "passed",
+      "expected": "Face Recognition"
+    },
+    {
+      "check": "after-not-enrolled",
+      "result": "passed",
+      "expected": "Set Up Device Biometrics"
+    },
+    {
+      "check": "before-locked-out",
+      "result": "passed",
+      "expected": "Biometrics Failed"
+    },
+    {
+      "check": "after-locked-out",
+      "result": "passed",
+      "expected": "Biometrics Locked"
+    },
+    {
+      "check": "fingerprint-only omits unsupported face choice",
+      "result": "passed"
+    },
+    {
+      "check": "not-enrolled refresh and explicit decline",
+      "result": "passed"
+    },
+    {
+      "check": "lockout returns to setup without retry loop",
+      "result": "passed"
+    },
+    {
+      "check": "generic Continue and explicit canceled retry",
+      "result": "passed"
+    },
+    {
+      "check": "real Android plugin capability probe, no authentication or enrollment",
+      "result": "passed",
+      "observed": "NATIVE CAPABILITY: notReady",
+      "meaning": "Empty available-list probe: settings/unlock guidance, not a definite missing-enrollment diagnosis."
+    }
+  ],
+  "physical_ios_authentication": "not tested",
+  "final_capability_probe": "Final preview APK; actual Android plugin query only, no authentication/enrollment.",
+  "emulator_cleanup": "Stopped owned read-only emulator after checks"
+}

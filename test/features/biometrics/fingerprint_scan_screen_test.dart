@@ -229,7 +229,7 @@ void main() {
       );
       expect(
         harness.apiClient.postedBodies.single,
-        containsPair('biometricType', 'FINGERPRINT'),
+        containsPair('biometricType', 'DEVICE'),
       );
       expect(
         harness.apiClient.postedBodies.single,
@@ -242,7 +242,7 @@ void main() {
         isNot(contains('publicKey')),
       );
       // Green ring + check badge over the viewport.
-      expect(find.text('Fingerprint verified successfully'), findsOneWidget);
+      expect(find.text('Device verification successful'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byType(FingerprintScanScreen),
@@ -278,10 +278,7 @@ void main() {
       expect(harness.apiClient.postedPaths, isEmpty);
       expect(find.text('Fingerprint Scan'), findsOneWidget);
       // Red ring + close badge over the viewport.
-      expect(
-        find.text('Verification was not completed. Tap Retry to try again.'),
-        findsOneWidget,
-      );
+      expect(find.text(BiometricIssue.notRecognized.message), findsNWidgets(2));
       expect(
         find.descendant(
           of: find.byType(FingerprintScanScreen),
@@ -289,7 +286,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('Biometrics Failed'), findsOneWidget);
+      expect(find.text('Verification Not Completed'), findsOneWidget);
       expect(find.text('Home'), findsNothing);
 
       await tester.tap(
@@ -301,7 +298,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(harness.binding.authCalls, 2);
-      expect(find.text('Biometrics Failed'), findsOneWidget);
+      expect(find.text('Verification Not Completed'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
     },
@@ -314,7 +311,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(harness.binding.authCalls, 0);
-    expect(find.text('Biometrics Failed'), findsOneWidget);
+    expect(find.text('Biometrics Unavailable'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());

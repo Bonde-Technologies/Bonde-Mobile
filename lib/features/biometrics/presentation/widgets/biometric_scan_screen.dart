@@ -11,7 +11,7 @@ import '../../../../core/services/biometric_service.dart';
 import '../../../../core/theme/app_palette.dart';
 import 'biometric_result_bottom_sheet.dart';
 
-enum BiometricScanMethod { face, fingerprint }
+enum BiometricScanMethod { face, fingerprint, device }
 
 enum _Phase { preparing, checking, authenticating, saving, success, failure }
 
@@ -36,6 +36,7 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   late final AnimationController _controller;
   late final BiometricService _service;
   late final ApiClient _api;
+  BiometricIssue? _issue;
   _Phase _phase = _Phase.preparing;
   bool _running = false, _sheetOpen = false, _retryWhenVisible = false;
   int _attempt = 0;
@@ -129,6 +130,7 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     }
     _attempt++;
     setState(() {
+      _issue = null;
       _phase = _Phase.preparing;
       _running = true;
     });
@@ -140,18 +142,30 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     setState(() => _phase = _Phase.checking);
     try {
       if (!await _waitUntilVisible(version)) return;
-      final available = await _service.isBiometricAvailable();
+      final capability = await _service.capability();
       if (!await _waitUntilVisible(version)) return;
-      if (!available) {
+      if (!capability.ready) {
+        _issue = capability.issue ?? BiometricIssue.unavailable;
+        await _presentResult(version, false);
+        return;
+      }
+      final requested = _face
+          ? BiometricModality.face
+          : BiometricModality.fingerprint;
+      if (widget.method != BiometricScanMethod.device &&
+          !capability.modalities.contains(BiometricModality.device) &&
+          !capability.modalities.contains(requested)) {
+        _issue = BiometricIssue.methodChanged;
         await _presentResult(version, false);
         return;
       }
       setState(() => _phase = _Phase.authenticating);
-      final granted = await _service.authenticate(
+      final outcome = await _service.verification(
         reason: 'Confirm biometric sign-in on Bonde using your device prompt.',
       );
       if (!await _waitUntilVisible(version)) return;
-      if (!granted) {
+      if (!outcome.succeeded) {
+        _issue = outcome.issue;
         await _presentResult(version, false);
         return;
       }
@@ -159,7 +173,8 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
       await recordLocalBiometricEnrollment(
         _api,
         enabled: true,
-        type: _face ? 'FACE' : 'FINGERPRINT',
+        // local_auth does not report which modality actually authenticated.
+        type: 'DEVICE',
       );
       if (!_active(version)) return;
       await _service.setBiometricEnabled(true);
@@ -167,6 +182,9 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
       await _presentResult(version, true);
     } catch (_) {
       if (await _waitUntilVisible(version)) {
+        _issue = _phase == _Phase.saving
+            ? BiometricIssue.saveFailed
+            : BiometricIssue.unavailable;
         await _presentResult(version, false);
       }
     }
@@ -184,6 +202,7 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     final result = await BiometricResultBottomSheet.show(
       context,
       isSuccess: success,
+      issue: success ? null : _issue,
       onPrimaryAction: () {},
     );
     if (!_active(version)) return;
@@ -193,6 +212,10 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
         if (mounted) context.go(AppRoutes.home);
       }
     } else if (result == BiometricSheetResult.primary) {
+      if (_issue?.retryable == false) {
+        _back();
+        return;
+      }
       _retryWhenVisible = true;
       WidgetsBinding.instance.addPostFrameCallback((_) => _resumeVisibleWork());
     }
@@ -218,11 +241,10 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     _Phase.checking => 'Checking device\navailability…',
     _Phase.authenticating => 'Complete verification in\nyour device’s prompt.',
     _Phase.saving => 'Finishing biometric setup…',
-    _Phase.success =>
-      _face
-          ? 'Facial verification successful'
-          : 'Fingerprint verified successfully',
-    _Phase.failure => 'Verification was not completed. Tap Retry to try again.',
+    _Phase.success => 'Device verification successful',
+    _Phase.failure =>
+      _issue?.message ??
+          'Verification was not completed. Tap Retry to try again.',
   };
 
   @override
@@ -288,7 +310,11 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                         Semantics(
                           header: true,
                           child: Text(
-                            _face ? 'Face Recognition' : 'Fingerprint Scan',
+                            _face
+                                ? 'Face Recognition'
+                                : widget.method == BiometricScanMethod.device
+                                ? 'Device Biometrics'
+                                : 'Fingerprint Scan',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontFamily: 'Geist',
@@ -339,7 +365,9 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                           const SizedBox(height: 12),
                           Center(
                             child: TextButton(
-                              onPressed: _startScan,
+                              onPressed: _issue?.retryable == false
+                                  ? _back
+                                  : _startScan,
                               style: TextButton.styleFrom(
                                 minimumSize: const Size(48, 44),
                                 foregroundColor: Brand.primary,
@@ -348,7 +376,7 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                                   fontSize: 16,
                                 ),
                               ),
-                              child: const Text('Retry'),
+                              child: Text(_issue?.action ?? 'Retry'),
                             ),
                           ),
                         ],
@@ -367,13 +395,21 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   Widget _viewport(double size) {
     final result = _phase == _Phase.success || _phase == _Phase.failure;
     final color = result
-        ? (_phase == _Phase.success ? Brand.success : const Color(0xFFE53935))
+        ? (_phase == _Phase.success
+              ? Brand.success
+              : _issue?.neutral == true
+              ? Brand.primary
+              : const Color(0xFFE53935))
         : (_face ? Brand.primary : const Color(0xFFFF6B00));
-    final canRetry = _phase == _Phase.failure && !_sheetOpen && !_running;
+    final canRetry =
+        _phase == _Phase.failure &&
+        !_sheetOpen &&
+        !_running &&
+        _issue?.retryable != false;
     return Semantics(
       label: _face
           ? 'Face illustration. Authentication uses your device prompt.'
-          : 'Fingerprint illustration. Authentication uses your device sensor.',
+          : 'Device illustration. Authentication uses your device prompt.',
       excludeSemantics: true,
       button: canRetry,
       onTap: canRetry ? _startScan : null,
@@ -407,7 +443,9 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                   ),
                   child: Center(
                     child: Image.asset(
-                      'assets/icons/biometrics/scan-fingerprint.png',
+                      widget.method == BiometricScanMethod.device
+                          ? 'assets/icons/biometrics/security.png'
+                          : 'assets/icons/biometrics/scan-fingerprint.png',
                       width: size * 56 / 180,
                       height: size * 56 / 180,
                       excludeFromSemantics: true,
@@ -473,7 +511,11 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                     color: color,
                   ),
                   child: Icon(
-                    _phase == _Phase.success ? Icons.check : Icons.close,
+                    _phase == _Phase.success
+                        ? Icons.check
+                        : _issue?.neutral == true
+                        ? Icons.info_outline
+                        : Icons.close,
                     size: 32,
                     color: Colors.white,
                   ),

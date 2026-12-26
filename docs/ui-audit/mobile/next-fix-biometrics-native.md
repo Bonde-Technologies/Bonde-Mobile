@@ -1,6 +1,6 @@
 # Next fix: Native Biometrics capability, prompt and enrollment flows
 
-Status: **not started**. Review the completed result-sheet images before proceeding. Stay on `feat/mobile-figma-ui-remediation`.
+Status: **capability/error-state implementation complete; visual review pending**. [Review this batch](segments/08-biometrics-capability/review.html). [Next: prompt sequence and cancellation](next-fix-biometrics-prompt.md). Later enrollment consistency and platform/device checks remain pending. Original pre-fix scope below is retained for history. Stay on `feat/mobile-figma-ui-remediation`.
 
 ## Proposed small parts
 
@@ -20,7 +20,7 @@ Status: **not started**. Review the completed result-sheet images before proceed
 | BIO-025 | iOS Face ID usage string is Use Face ID to unlock Bonde and confirm actions on your account. Custom FilledButton text styles omit fontFamily. | Recheck actual OS-owned prompt/usage text (current iOS string: Use Face ID to unlock Bonde and confirm actions on your account). Custom UI font work is complete; platform/native wording and physical/iOS verification remain. |
 | BIO-034 | Before: A successful metadata report followed by a failed local preference write can leave server metadata active while local unlock remains disabled. A forced route disposal during reporting can leave the same split. | Define coherent server/local enrollment ordering and compensation/reconciliation for successful report+failed local write, interruption, re-enrollment and offline/retry. Never hand off success while state is inconsistent; preserve existing gates and actual OS confirmation. |
 
-## Current source facts
+## Source facts before capability remediation
 
 - `BiometricService` exposes bool availability/authentication only. `LocalAuthBiometricService` catches LocalAuth/Platform/MissingPlugin exceptions and returns false, losing the cause.
 - Availability requires some enrolled OS biometric; both setup choices are still offered. A chosen label does not force the OS modality. Current scan metadata records FACE/FINGERPRINT from that preference.

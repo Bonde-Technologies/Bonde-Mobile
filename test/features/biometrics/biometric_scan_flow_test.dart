@@ -360,7 +360,7 @@ void main() {
       await finishAnimation(t);
       await t.pumpAndSettle();
       expect(s.writes, 0);
-      expect(find.text('Biometrics Failed'), findsOneWidget);
+      expect(find.text('Could Not Finish Setup'), findsOneWidget);
       expect(find.text('HOME'), findsNothing);
     });
     testWidgets(
@@ -374,7 +374,7 @@ void main() {
         await t.pumpAndSettle();
         expect(a.posts, 1);
         expect(s.enabled, isFalse);
-        expect(find.text('Biometrics Failed'), findsOneWidget);
+        expect(find.text('Could Not Finish Setup'), findsOneWidget);
         expect(find.text('HOME'), findsNothing);
       },
     );
@@ -431,7 +431,7 @@ void main() {
             expect(service.authCalls, 1);
             expect(api.posts, 1);
           } else {
-            expect(find.text('Biometrics Failed'), findsOneWidget);
+            expect(find.text('Verification Not Completed'), findsOneWidget);
             expect(service.authCalls, 2);
             expect(api.posts, 0);
           }
@@ -493,7 +493,7 @@ void main() {
             expect(find.text('HOME'), findsOneWidget);
             expect(service.authCalls, 1);
           } else {
-            expect(find.text('Biometrics Failed'), findsOneWidget);
+            expect(find.text('Verification Not Completed'), findsOneWidget);
             expect(service.authCalls, 2);
           }
         },

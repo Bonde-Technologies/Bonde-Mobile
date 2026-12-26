@@ -20,6 +20,7 @@ import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
+import '../../features/biometrics/presentation/widgets/biometric_scan_screen.dart';
 import '../../features/cards/presentation/card_activity_screen.dart';
 import '../../features/cards/presentation/card_details_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
@@ -246,6 +247,11 @@ final List<RouteBase> _routes = [
     path: AppRoutes.phoneOtp,
     builder: (_, state) =>
         PhoneOtpScreen(phone: state.uri.queryParameters['phone'] ?? ''),
+  ),
+  GoRoute(
+    path: AppRoutes.deviceBiometrics,
+    builder: (_, _) =>
+        const BiometricScanScreen(method: BiometricScanMethod.device),
   ),
   GoRoute(
     path: AppRoutes.biometrics,

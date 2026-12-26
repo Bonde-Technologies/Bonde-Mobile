@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   // Session-required onboarding (biometrics enrollment)
   static const biometrics = '/biometrics';
   static const faceRecognition = '/face-recognition';
+  static const deviceBiometrics = '/device-biometrics';
   static const fingerprintScan = '/fingerprint-scan';
 
   // Session-required onboarding (passcode)

@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
+import '../../../../core/services/biometric_outcome.dart';
 import '../../../../core/theme/app_palette.dart';
 
 /// A result is settled once, irrespective of primary/close/barrier/Back/drag.
@@ -11,7 +14,9 @@ class BiometricResultBottomSheet extends StatefulWidget {
     super.key,
     required this.isSuccess,
     required this.onPrimaryAction,
+    this.issue,
   });
+  final BiometricIssue? issue;
   final bool isSuccess;
   final VoidCallback onPrimaryAction;
 
@@ -21,6 +26,7 @@ class BiometricResultBottomSheet extends StatefulWidget {
     BuildContext context, {
     required bool isSuccess,
     required VoidCallback onPrimaryAction,
+    BiometricIssue? issue,
   }) async {
     final ownerRoute = ModalRoute.of(context);
     TransitionRoute<BiometricSheetResult>? sheetRoute;
@@ -41,6 +47,7 @@ class BiometricResultBottomSheet extends StatefulWidget {
                 as TransitionRoute<BiometricSheetResult>?;
         return BiometricResultBottomSheet(
           isSuccess: isSuccess,
+          issue: issue,
           onPrimaryAction: () {
             if (context.mounted && (ownerRoute?.isCurrent ?? true)) {
               onPrimaryAction();
@@ -142,7 +149,15 @@ class _BiometricResultBottomSheetState
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Center(child: _ResultBadge(success: success)),
+                      Center(
+                        child: widget.issue?.neutral == true
+                            ? const Icon(
+                                Icons.info_outline,
+                                size: 64,
+                                color: Brand.primary,
+                              )
+                            : _ResultBadge(success: success),
+                      ),
                       const SizedBox(height: 16),
                       ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 140),
@@ -153,9 +168,10 @@ class _BiometricResultBottomSheetState
                               header: true,
                               liveRegion: true,
                               child: Text(
-                                success
-                                    ? 'Biometrics Enabled'
-                                    : 'Biometrics Failed',
+                                widget.issue?.title ??
+                                    (success
+                                        ? 'Biometrics Enabled'
+                                        : 'Biometrics Failed'),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontFamily: 'Geist',
@@ -168,9 +184,10 @@ class _BiometricResultBottomSheetState
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              success
-                                  ? 'Bonde biometric verification setup is complete. You can now use biometric authentication to lock your app, confirm transactions, and verify account security.'
-                                  : "We couldn't recognize your biometric profile. Please make sure your camera or sensors are clear of dirt, and that your scanning area has enough ambient light.",
+                              widget.issue?.message ??
+                                  (success
+                                      ? 'Bonde biometric verification setup is complete. You can now use biometric authentication to lock your app, confirm transactions, and verify account security.'
+                                      : "We couldn't recognize your biometric profile. Please make sure your camera or sensors are clear of dirt, and that your scanning area has enough ambient light."),
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontFamily: 'Geist',
@@ -242,7 +259,10 @@ class _BiometricResultBottomSheetState
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        child: Text(success ? 'Continue' : 'Retry'),
+                        child: Text(
+                          widget.issue?.action ??
+                              (success ? 'Continue' : 'Retry'),
+                        ),
                       ),
                     ],
                   ),

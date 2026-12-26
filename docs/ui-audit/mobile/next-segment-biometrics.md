@@ -2,9 +2,11 @@
 
 Setup/cards, scans and result-sheet UI/settlement are implemented, awaiting visual review. [Setup](segments/05-biometrics-setup/review.html) · [Scans](segments/06-biometrics-scans/review.html) · [Result sheets](segments/07-biometrics-results/review.html).
 
-**Next:** [Native plan, starting with capability and error states](next-fix-biometrics-native.md). No native implementation changes yet.
+**Current:** [Native capability/error-state review](segments/08-biometrics-capability/review.html).
 
-37 Biometrics findings are tracked. Earlier observations remain unchanged; implementation/partial progress and visual approval are separate. Remaining native work: BIO-020,021,023–025,034. No screenshot/mock result certifies OS authentication/enrollment, physical devices or iOS.
+**Next:** [Prompt sequence and cancellation](next-fix-biometrics-prompt.md). No prompt-sequence or enrollment-reconciliation changes yet.
+
+37 Biometrics findings are tracked. Earlier observations remain unchanged; implementation/partial progress and visual approval are separate. Remaining implementation: BIO-020,021,034. BIO-023/024 are implemented pending visual/hardware review; BIO-025 platform wording/device verification remains pending. No screenshot/mock result certifies OS authentication/enrollment, physical devices or iOS.
 
 | ID | Area | Progress | Implementation / next action |
 |---|---|---|---|
@@ -30,8 +32,8 @@ Setup/cards, scans and result-sheet UI/settlement are implemented, awaiting visu
 | BIO-020 | Permission presentation and timing | pending_native_part | See the native capability/prompt/enrollment plan. |
 | BIO-021 | Setup/permission reference variants disagree | setup_partial_implemented_remaining_biometrics_parts_pending | Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review. |
 | BIO-022 | Result background contains unrelated/success content | intentional_reference_inconsistency_alignment_pending_review | Keep the actual corresponding Face/Fingerprint scan and genuine synthetic/OS success/failure state. Do not copy the unrelated Funding History or green-success content from the failure reference. |
-| BIO-023 | Unavailable-device guidance | pending_native_part | See the native capability/prompt/enrollment plan. |
-| BIO-024 | Selected method versus supported/used OS modality | pending_native_part | See the native capability/prompt/enrollment plan. |
+| BIO-023 | Unavailable-device guidance | capability_implemented_pending_visual_review_hardware_pending | Typed availability/auth outcomes, accurate cancellation/enrollment/lockout guidance, meaningful retry/return actions. |
+| BIO-024 | Selected method versus supported/used OS modality | capability_implemented_pending_visual_review_hardware_pending | Evidence-based choices, generic Device Biometrics, settings-return/Continue refresh and DEVICE metadata. |
 | BIO-025 | Native prompt copy and custom CTA font inheritance | ui_complete_native_usage_capability_checks_pending | All setup, scan and result custom UI now uses explicit measured fonts. iOS usage-description and native modality/prompt behavior remain pending. |
 | BIO-026 | Shared glow distribution | result_implemented_pending_visual_review | Reference supplied glow stays visible in the actual scan behind the translucent result overlay; result surfaces/rings match their own Figma layers. Setup/scan/result UI background work is available for visual review. |
 | BIO-027 | Duplicate setup Continue navigation | setup_implemented_pending_visual_review | Continue holds one navigation operation until the selected scan returns; cards/actions are disabled during handoff, then re-enabled with the selected method retained. |
@@ -47,3 +49,12 @@ Setup/cards, scans and result-sheet UI/settlement are implemented, awaiting visu
 | BIO-037 | Result callback timing and owner lifetime | result_implemented_pending_visual_review | Wait for route dismissal completion, suppress callbacks from disposed/covered owners and normalize non-primary exits to dismissed. The scan coordinator blocks a second Back while its result is settling. |
 
 After each part, show matching before/after and detailed next-fix gaps before proceeding.
+
+
+## Native capability/error-state update
+
+BIO-023 and BIO-024 implementation is complete, pending visual review and physical/iOS verification. See [review](segments/08-biometrics-capability/review.html). The typed service now separates capability, cancellation, lockout and errors; setup offers evidenced methods and generic Device Biometrics; successful local metadata uses DEVICE. All418 historical findings are preserved.
+
+[Next fix details: prompt sequence and cancellation](next-fix-biometrics-prompt.md). BIO-020/021, BIO-034 enrollment consistency and BIO-025 native wording/hardware remain pending.
+
+Capability classification note: empty-list/false probes can also represent denied access or lockout. They now use neutral notReady/unavailable guidance; definite missing hardware/enrollment requires an explicit native error.
