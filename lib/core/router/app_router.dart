@@ -238,7 +238,9 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.phoneVerification,
-    builder: (_, _) => const PhoneVerificationScreen(),
+    builder: (_, state) => PhoneVerificationScreen(
+      initialPhone: state.uri.queryParameters['phone'],
+    ),
   ),
   GoRoute(
     path: AppRoutes.phoneOtp,
@@ -279,9 +281,8 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: '${AppRoutes.resetPassword}/:resetToken',
-    builder: (_, state) => SetNewPasswordScreen(
-      resetToken: state.pathParameters['resetToken']!,
-    ),
+    builder: (_, state) =>
+        SetNewPasswordScreen(resetToken: state.pathParameters['resetToken']!),
   ),
   GoRoute(
     path: AppRoutes.onboarding,

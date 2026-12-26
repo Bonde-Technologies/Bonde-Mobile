@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "forgot_password_complete_visual_review_pending",
+  "status": "verification_complete_visual_review_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -9,12 +9,13 @@
     "Implement scoped UI/flow changes",
     "Run targeted navigation, safe-area, screen-size and text-scale checks",
     "Show matching before/after and record remaining gaps",
+    "Show detailed next-segment UI/flow gaps, proposed fixes, open decisions and acceptance checks before proceeding",
     "Wait for user visual review before beginning next segment"
   ],
   "active_segments": [
-    "Forgot Password"
+    "Email/Phone Verification"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/03-forgot-password/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/04-email-phone-verification/review.json",
   "sequence": [
     {
       "order": 1,
@@ -204,7 +205,7 @@
       "figma_groups": [
         "verification"
       ],
-      "status": "not_started",
+      "status": "implementation_complete_visual_review_available",
       "finding_ids": [
         "VFY-001",
         "VFY-002",
@@ -222,7 +223,15 @@
         "VFY-014",
         "VFY-015",
         "VFY-016",
-        "VFY-017"
+        "VFY-017",
+        "VFY-018",
+        "VFY-019",
+        "VFY-020",
+        "VFY-021",
+        "VFY-022",
+        "VFY-023",
+        "VFY-024",
+        "VFY-025"
       ],
       "ui_content_or_feature_ids": [
         "VFY-001",
@@ -238,7 +247,15 @@
         "VFY-017"
       ],
       "functional_ids": [
-        "VFY-015"
+        "VFY-015",
+        "VFY-018",
+        "VFY-019",
+        "VFY-020",
+        "VFY-021",
+        "VFY-022",
+        "VFY-023",
+        "VFY-024",
+        "VFY-025"
       ],
       "decision_or_verification_ids": [
         "VFY-006",
@@ -1158,10 +1175,58 @@
         "lib/features/auth/presentation/sign_up_screen.dart",
         "Bonde-Backend/src/modules/auth/auth.dto.ts"
       ]
+    },
+    {
+      "id": "VFY-018",
+      "kind": "implementation_flow_gap",
+      "area": "Unconfirmed verification replies and outdated test contract",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-019",
+      "kind": "implementation_flow_gap",
+      "area": "Resend races, failed-send cooldown and elapsed background time",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-020",
+      "kind": "implementation_flow_gap",
+      "area": "Full pasted/autofilled codes truncated",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-021",
+      "kind": "implementation_flow_gap",
+      "area": "Spent email code reused after automatic sign-in/MFA failure",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-022",
+      "kind": "implementation_flow_gap",
+      "area": "Recipient correction and safe verification exits",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-023",
+      "kind": "implementation_flow_gap",
+      "area": "Formatted international phone input rejected",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-024",
+      "kind": "implementation_flow_gap",
+      "area": "Invalid recipient deep links and editable pending input",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-025",
+      "kind": "implementation_flow_gap",
+      "area": "Foreground verification could strand a stale session after profile refresh failure",
+      "status": "implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/03-forgot-password/review.json",
-  "total_record_count": 399,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/04-email-phone-verification/review.json",
+  "total_record_count": 407,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1170,5 +1235,6 @@
     "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
-  }
+  },
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-biometrics.md"
 }

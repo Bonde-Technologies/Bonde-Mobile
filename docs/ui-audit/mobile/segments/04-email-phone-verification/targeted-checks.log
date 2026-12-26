@@ -1,0 +1,61 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: phone Skip stays inside the landscape notch safe area at200% text
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: phone Skip stays inside the landscape notch safe area at200% text
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: phone Skip stays inside the landscape notch safe area at200% text
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: renders title, subtitle with email, fields, button and countdown
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: renders title, subtitle with email, fields, button and countdown
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_verification_screen_test.dart: renders title, subtitle, phone field and send button
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: renders title, subtitle with phone, fields, button and countdown
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: renders title, subtitle with phone, fields, button and countdown
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: renders title, subtitle with phone, fields, button and countdown
+00:03 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: renders title, subtitle with phone, fields, button and countdown
+00:03 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: renders title, subtitle with phone, fields, button and countdown
+00:03 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email partial code stays disabled and paste filtering/focus-back remain usable
+00:03 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email partial code stays disabled and paste filtering/focus-back remain usable
+00:03 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: Verify stays disabled until all digits are entered
+00:03 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: Verify stays disabled until all digits are entered
+00:03 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_verification_screen_test.dart: saving a number does not advance before code dispatch finishes
+00:03 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email resend blocks verify and repeats, retries failure, and clears code only after confirmed success
+00:04 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email resend blocks verify and repeats, retries failure, and clears code only after confirmed success
+00:04 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:04 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:04 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:04 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:04 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:04 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:05 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:05 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:05 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: Verify stays disabled until all digits are entered
+00:05 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: invalid code surfaces the server message
+00:05 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms partial code stays disabled and paste filtering/focus-back remain usable
+00:05 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: valid submit posts the phone code then routes to home
+00:05 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: valid submit posts the phone code then routes to home
+00:05 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms resend blocks verify and repeats, retries failure, and clears code only after confirmed success
+00:05 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms resend blocks verify and repeats, retries failure, and clears code only after confirmed success
+00:06 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: invalid code surfaces the server message
+00:06 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: invalid code surfaces the server message
+00:06 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: invalid code surfaces the server message
+00:06 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: invalid code surfaces the server message
+00:06 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: invalid code surfaces the server message
+00:06 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: unconfirmed email verification response does not advance
+00:06 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: unconfirmed email verification response does not advance
+00:06 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: unconfirmed email verification response does not advance
+00:06 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verify_email_screen_test.dart: unconfirmed email verification response does not advance
+00:06 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: unconfirmed phone verification response does not advance
+00:06 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: unconfirmed phone verification response does not advance
+00:07 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: unconfirmed phone verification response does not advance
+00:07 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: failed auto-login returns Login instead of reusing a consumed verification code
+00:07 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/phone_otp_screen_test.dart: unconfirmed SMS resend allows immediate retry without clearing code
+00:07 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: auto-login MFA retains challenge and verifies before phone handoff
+00:08 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: auto-login MFA cancel returns Login
+00:08 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email malformed recipient link cannot send or verify
+00:08 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms malformed recipient link cannot send or verify
+00:08 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email reference geometry has54px artwork and square OTP cells
+00:08 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms reference geometry has54px artwork and square OTP cells
+00:08 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email small phone text1.0 keyboard and long recipient remain scrollable
+00:08 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: email small phone text2.0 keyboard and long recipient remain scrollable
+00:09 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: phone small phone text1.0 keyboard and long recipient remain scrollable
+00:09 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: phone small phone text2.0 keyboard and long recipient remain scrollable
+00:09 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms small phone text1.0 keyboard and long recipient remain scrollable
+00:09 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_flow_test.dart: sms small phone text2.0 keyboard and long recipient remain scrollable
+00:09 +59: All tests passed!

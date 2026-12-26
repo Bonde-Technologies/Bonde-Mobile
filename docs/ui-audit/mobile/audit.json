@@ -3,7 +3,7 @@
   "updated_local_date": "2026-12-26",
   "timezone": "Africa/Lagos",
   "phase": "segmented_remediation",
-  "policy": "Work one Figma mobile segment at a time, including UI and functional gaps. Capture before/after; verify responsiveness and navigation. Keep unresolved decisions explicit and wait for user visual review before starting the next segment.",
+  "policy": "Work one Figma mobile segment at a time, including UI and functional gaps. Capture before/after and verify responsiveness/navigation. After each completed segment show a detailed next-segment gap list, proposed fix order, acceptance checks and open decisions before proceeding. Wait for user review before starting the next segment.",
   "reference": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE",
   "measurement_context": {
     "widget_viewport": "390x844",
@@ -8737,9 +8737,129 @@
         "lib/features/auth/presentation/",
         "test/features/auth/recovery_flow_test.dart"
       ]
+    },
+    {
+      "id": "VFY-018",
+      "segment": "Email/Phone Verification",
+      "area": "Unconfirmed verification replies and outdated test contract",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: The client accepted any successful email/phone verify response; phone/email fixtures used status:verified while both backend routes actually return verified:true.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-019",
+      "segment": "Email/Phone Verification",
+      "area": "Resend races, failed-send cooldown and elapsed background time",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: Resend controls restarted before success, did not share a pending guard with Verify, and decremented a periodic counter without reconciling elapsed background time. Phone resend emitted no success state.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-020",
+      "segment": "Email/Phone Verification",
+      "area": "Full pasted/autofilled codes truncated",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: The one-character input formatters discarded the remaining pasted/autofilled digits.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-021",
+      "segment": "Email/Phone Verification",
+      "area": "Spent email code reused after automatic sign-in/MFA failure",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: An auto-login failure or cancelled MFA returned to the verification form although email verification had already consumed its code; stale pending credentials could remain on exits.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-022",
+      "segment": "Email/Phone Verification",
+      "area": "Recipient correction and safe verification exits",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: Phone OTP had no visible recipient-change/back path; email verification lacked a clear cancellation/sign-out path.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-023",
+      "segment": "Email/Phone Verification",
+      "area": "Formatted international phone input rejected",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: Phone validation rejected spaces/brackets/hyphens even when the underlying number was a valid international identifier, and the UI did not explain the plus/country-code requirement.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-024",
+      "segment": "Email/Phone Verification",
+      "area": "Invalid recipient deep links and editable pending input",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: Verification accepted unchecked route recipients, and pending input could change independently of the in-flight request.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
+    },
+    {
+      "id": "VFY-025",
+      "segment": "Email/Phone Verification",
+      "area": "Foreground verification could strand a stale session after profile refresh failure",
+      "figma": "Static reference does not define this intermediate/error/platform behavior. Preserve actual code-length, verification-token and authorization requirements.",
+      "mobile": "Before: The backend could verify successfully while the subsequent non-fail-closed profile refresh retained stale unverified session flags, leaving a consumed code on a gated screen.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/harness/",
+        "lib/features/auth/data/auth_bloc.dart",
+        "test/features/auth/verification_flow_test.dart",
+        "test/features/auth/verification_profile_refresh_test.dart"
+      ]
     }
   ],
-  "next_review": "Review Forgot Password before/after images and intentional reference corrections. Email/Phone Verification is next, with no implementation in that segment during this task.",
+  "next_review": "Review Email/Phone Verification before/after images. Review the detailed Biometrics gaps, proposed fixes, decisions and checks before starting that segment.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9408,9 +9528,9 @@
   ],
   "remediation_review": {
     "reviewed_local_date": "2026-12-26",
-    "status": "forgot_password_complete_visual_review_pending",
+    "status": "verification_complete_visual_review_pending",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 399,
+    "total_open_findings": 407,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -9471,7 +9591,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/03-forgot-password/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/04-email-phone-verification/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -9777,6 +9897,131 @@
         "status": "implemented_pending_visual_review",
         "review_batch": "03-forgot-password",
         "note": "The builder forwards the already-decoded parameter unchanged. A production-router test covers an opaque ticket with percent escapes, plus and slash characters."
+      },
+      "VFY-001": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "54x54px email/phone header asset boxes; icon/header starts at 144px on reference-height views. Short screens/keyboards use compact top spacing."
+      },
+      "VFY-002": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "30px Geist700 white headings; readable scaled text wraps instead of shrinking."
+      },
+      "VFY-003": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "14px explicit Geist,18px line height and#C8C8C9 supporting copy, with bold white recipient text."
+      },
+      "VFY-004": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "357.6px reference-width fields/actions,56px pill controls,16px labels/inputs, active#FF5500 and disabled#732200. Wide views cap the form; narrow views keep padding."
+      },
+      "VFY-005": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Four painted64x64px email cells,12px gaps,16px corners and24px Geist700 digits; white5.49% fill and orange1.5px populated/focus borders."
+      },
+      "VFY-006": {
+        "status": "intentional_contract_or_existing_flow_alignment_pending_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Phone verification keeps the backend-required six SMS digits, with matching copy. Figma shows four; no server code-length requirement was weakened."
+      },
+      "VFY-007": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Phone entry heading is Verify Your Phone, matching the reference wording and normal single-line layout."
+      },
+      "VFY-008": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Phone OTP heading is Verify Your Phone instead of Enter Code."
+      },
+      "VFY-009": {
+        "status": "intentional_contract_or_existing_flow_alignment_pending_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Explicit international numbers remain required. Formatting separators are accepted and normalized; +country-code guidance is visible. Reference local-number example is not advertised without a country selector."
+      },
+      "VFY-010": {
+        "status": "intentional_contract_or_existing_flow_alignment_pending_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Existing optional Skip/System Back-to-dashboard behavior remains. It does not set a verification/skip flag or make the number verified; pending phone submission blocks this action. The 44px Skip target respects top/right notch insets, including landscape at200% text."
+      },
+      "VFY-011": {
+        "status": "intentional_contract_or_existing_flow_alignment_pending_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "No misleading resend countdown is shown on entry before an SMS was requested. Actual OTP steps have confirmed, retryable resend deadlines."
+      },
+      "VFY-012": {
+        "status": "intentional_contract_or_existing_flow_alignment_pending_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Verify remains disabled for partial codes: all 4 email or 6 SMS digits are required. Bright partial-code reference states are treated as inconsistent static states."
+      },
+      "VFY-013": {
+        "status": "explicit_font_implemented_android_review_ios_runtime_pending",
+        "review_batch": "04-email-phone-verification",
+        "note": "Email/phone recipient spans and counters explicitly use Geist; Android native pairs compare actual platform typography. iOS runtime remains pending."
+      },
+      "VFY-014": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Phone display groups the existing first4/last2 masking with spaces, preserving the true international identifier. Invalid recipients use a generic label rather than exposing an unvalidated value."
+      },
+      "VFY-015": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Email Verify requires a usable token as well as a full code. Startup requests are deferred until listeners attach; failed/malformed preparation disables inputs/Verify and offers immediate Send code retry. Resend invalidates the stale token before requesting its replacement."
+      },
+      "VFY-016": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Six default SMS cells are approximately52.93px squares at 390px width, with8px gaps and16px corners. The row retains64px reference rhythm; cells grow vertically for large text to prevent clipping."
+      },
+      "VFY-017": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Original-alpha supplied two-bloom artwork over#141313, fixed behind the keyboard-resizing Scaffold."
+      },
+      "VFY-018": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Both handlers require verified:true before profile refresh or success. Tests cover false/unconfirmed replies; fixtures now match the documented backend contract."
+      },
+      "VFY-019": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Resend and Verify cannot overlap; a deadline starts only on confirmed resend success, failures allow immediate retry, stale digits clear on success, and resume reconciles time. Phone resend emits AuthPhoneCodeSent."
+      },
+      "VFY-020": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Complete 4/6-digit codes replace the whole code from any cell; partial pastes continue from the selected cell. Digits-only filtering, auto-advance, focus-back on clear and OneTimeCode autofill are retained."
+      },
+      "VFY-021": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Consume in-memory pending credentials once. Failures/cancelled MFA after verified email resume at Login, keeping the existing MFA challenge and registration phone handoff. Matching is account-scoped; exits clear pending credentials."
+      },
+      "VFY-022": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Change phone number/System Back return to the editable actual recipient. Email Back returns signed-out users to Login; authenticated email exit explicitly signs out instead of bypassing its gate. Pending initial code preparation can be cancelled; active submit/handoff remains guarded."
+      },
+      "VFY-023": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Normalize spacing, parentheses, periods and hyphens, then validate the existing explicit international-number contract. Explain the +country-code requirement; do not infer a country or advertise unsupported local-number input."
+      },
+      "VFY-024": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Email recipients obey the API 254-character limit and email validation; phone recipients are normalized/validated before sending or verifying. Invalid-route controls disable with a correction path; in-flight input is locked."
+      },
+      "VFY-025": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "04-email-phone-verification",
+        "note": "Foreground email/phone confirmation explicitly requires failClosed:true profile refresh. Unconfirmed profile hydration releases the session to sign-in rather than trusting stale flags; tests verify this contract and all existing routing gates."
       }
     },
     "additional_review_items": [
@@ -9810,8 +10055,8 @@
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "forgot_password_complete_visual_review_available",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-email-phone-verification.md"
+    "implementation_status": "verification_complete_visual_review_available",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-biometrics.md"
   },
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",

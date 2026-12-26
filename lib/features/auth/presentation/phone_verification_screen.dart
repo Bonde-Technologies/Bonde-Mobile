@@ -1,52 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/utils/validators.dart';
-import '../../../core/widgets/bonde_button.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_screen_background.dart';
-import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/auth_entry_widgets.dart';
+import 'widgets/recovery_widgets.dart';
+import 'widgets/verification_widgets.dart';
 
-/// Collects the user's phone number, saves it to the profile and dispatches a
-/// phone OTP. On success the bloc emits [AuthNeedsPhoneVerification] and the
-/// user is routed to the phone-OTP screen.
+/// Saves an explicit international number and requests its six-digit SMS code.
+/// Skip/Back retain the existing optional phone-verification dashboard path.
 class PhoneVerificationScreen extends StatefulWidget {
-  const PhoneVerificationScreen({super.key, this.bloc});
-
-  /// Optional pre-built [AuthBloc]; defaults to a fresh one wired from the
-  /// service locator + [SessionCubit]. Injected in tests.
+  const PhoneVerificationScreen({super.key, this.bloc, this.initialPhone});
   final AuthBloc? bloc;
-
+  final String? initialPhone;
   @override
   State<PhoneVerificationScreen> createState() =>
       _PhoneVerificationScreenState();
 }
 
 class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
-  final TextEditingController _phoneController = TextEditingController();
-
+  final _phoneController = TextEditingController();
   late final AuthBloc _bloc;
   late final bool _ownsBloc;
-
-  bool _submitting = false;
-  bool _touched = false;
+  bool _submitting = false, _touched = false;
   String? _sendError;
-
-  String? get _phoneError =>
-      _touched ? Validators.phone(_phoneController.text.trim()) : null;
-  bool get _canSubmit => Validators.phone(_phoneController.text.trim()) == null;
-
+  String get _phone => normalizeVerificationPhone(_phoneController.text);
+  String? get _phoneError => _touched ? Validators.phone(_phone) : null;
+  bool get _canSubmit => Validators.phone(_phone) == null;
   @override
   void initState() {
     super.initState();
+    _phoneController.text = widget.initialPhone ?? '';
     _ownsBloc = widget.bloc == null;
     _bloc =
         widget.bloc ??
@@ -65,36 +54,35 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
   }
 
   void _submit() {
-    if (!_canSubmit || _submitting) return;
+    if (_submitting) return;
+    if (!_canSubmit) {
+      setState(() => _touched = true);
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _submitting = true;
       _sendError = null;
     });
-    _bloc.add(AuthUpdatePhoneRequested(phone: _phoneController.text.trim()));
+    _bloc.add(AuthUpdatePhoneRequested(phone: _phone));
   }
 
-  /// Leave verification without verifying. Nothing is remembered: the phone is
-  /// still unverified, so the dashboard banner simply reappears next time.
   void _skip() {
-    if (_submitting) return;
-    context.go(AppRoutes.home);
+    if (!_submitting) context.go(AppRoutes.home);
   }
 
   @override
   Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
     bloc: _bloc,
-    listenWhen: (previous, current) =>
-        previous.runtimeType != current.runtimeType,
     listener: (context, state) {
+      if (!mounted) return;
       switch (state) {
         case AuthFailure():
-          if (!mounted) return;
           setState(() {
             _submitting = false;
             _sendError = state.message;
           });
         case AuthNeedsPhoneVerification():
-          if (!mounted) return;
           setState(() => _submitting = false);
           context.go(
             '${AppRoutes.phoneOtp}?phone=${Uri.encodeQueryComponent(state.phone)}',
@@ -103,162 +91,59 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
           break;
       }
     },
-    child: PopScope(
-      // Cancelling out of verification always lands on the dashboard, whether
-      // the user arrived from the banner (`push`) or from registration (`go`).
-      // The phone stays unverified, so the banner reappears.
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        _skip();
-      },
-      child: BondeScaffold(
-        showBack: false,
-        background: const BondeBlurBackground(),
-        body: Stack(
-          children: [
-            SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: context.dsW(24),
-                vertical: context.dsH(36),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const _PhoneVerificationHeader(),
-                  SizedBox(height: context.dsH(36)),
-                  BondeTextField(
-                    controller: _phoneController,
-                    hint: 'Phone number',
-                    prefixIconAsset: 'assets/icons/verification/phone.png',
-                    keyboardType: TextInputType.phone,
-                    textInputAction: TextInputAction.done,
-                    errorText: _phoneError,
-                    autofillHints: const [AutofillHints.telephoneNumber],
-                    onSubmitted: (_) => _submit(),
-                    onChanged: (_) => setState(() {
-                      _touched = true;
-                      _sendError = null;
-                    }),
-                  ),
-                  if (_sendError != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          _sendError!,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                      ),
-                    ),
-                  SizedBox(height: context.dsH(28)),
-                  BondeButton.primary(
-                    onPressed: (_submitting || !_canSubmit) ? null : _submit,
-                    label: 'Send Code',
-                    isLoading: _submitting,
-                  ),
-                  SizedBox(height: context.dsH(24)),
-                ],
-              ),
-            ),
-            // Skip the onboarding phone gate for now — top-right corner.
-            _SkipButton(onPressed: _skip),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-/// Badge, title and subtitle block used at the top of the phone-verification
-/// screen.
-class _PhoneVerificationHeader extends StatelessWidget {
-  const _PhoneVerificationHeader();
-
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      SizedBox(height: context.dsH(64)),
-      Center(
-        child: Container(
-          width: context.dsW(72),
-          height: context.dsW(72),
-          decoration: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(context.dsR(20)),
-          ),
-          child: Center(
-            child: Container(
-              padding: EdgeInsets.all(context.dsW(12)),
-              child: Image.asset(
-                'assets/icons/verification/phone.png',
-                width: context.dsW(48),
-                height: context.dsW(48),
-              ),
+    child: RecoveryBackScope(
+      onBack: _skip,
+      child: VerificationPage(
+        title: 'Verify Your Phone',
+        icon: 'assets/icons/verification/phone.png',
+        trailing: TextButton(
+          onPressed: _submitting ? null : _skip,
+          style: TextButton.styleFrom(
+            minimumSize: const Size(48, 44),
+            foregroundColor: Colors.white,
+            textStyle: const TextStyle(
+              fontFamily: 'Geist',
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
             ),
           ),
+          child: const Text('Skip'),
         ),
-      ),
-      SizedBox(height: context.dsH(32)),
-      Center(
-        child: Text(
-          'Verify Your Phone Number',
+        subtitle: const Text(
+          'We will send you a 6-digit confirmation code\nvia SMS',
+          style: verificationBody,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            fontSize: context.dsSp(32),
-          ),
         ),
-      ),
-      SizedBox(height: context.dsH(12)),
-      Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
-          child: Text(
-            'We will send you a 6-digit confirmation code\nvia sms',
+        children: [
+          AuthEntryField(
+            controller: _phoneController,
+            hint: 'Phone number (+country code)',
+            iconAsset: 'assets/icons/verification/phone.png',
+            keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.done,
+            autofillHints: const [AutofillHints.telephoneNumber],
+            enabled: !_submitting,
+            errorText: _phoneError,
+            onSubmitted: (_) => _submit(),
+            onChanged: (_) => setState(() {
+              _touched = true;
+              _sendError = null;
+            }),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Include + and your country code.',
+            style: verificationBody,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white60,
-              fontSize: context.dsSp(14),
-              height: 1.4,
-            ),
           ),
-        ),
-      ),
-    ],
-  );
-}
-
-/// Top-right "Skip" text button used on the phone-verification screen.
-class _SkipButton extends StatelessWidget {
-  const _SkipButton({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => Positioned(
-    top: 0,
-    right: context.dsW(4),
-    child: TextButton(
-      onPressed: onPressed,
-      style: TextButton.styleFrom(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(16),
-          vertical: context.dsH(8),
-        ),
-        minimumSize: Size.zero,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      child: Text(
-        'Skip',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: context.dsSp(16),
-          fontWeight: FontWeight.w500,
-        ),
+          const SizedBox(height: 6),
+          if (_sendError != null) VerificationFeedback(_sendError!),
+          AuthEntryButton(
+            label: 'Send Code',
+            onPressed: _canSubmit ? _submit : null,
+            isLoading: _submitting,
+          ),
+        ],
       ),
     ),
   );

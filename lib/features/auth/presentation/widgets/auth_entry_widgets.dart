@@ -15,9 +15,12 @@ class AuthEntryPage extends StatelessWidget {
     required this.subtitle,
     required this.children,
     this.subtitleWidget,
+    this.header,
+    this.headerGap,
   });
   final String title, subtitle;
-  final Widget? subtitleWidget;
+  final Widget? subtitleWidget, header;
+  final double? headerGap;
   final List<Widget> children;
 
   @override
@@ -66,15 +69,16 @@ class AuthEntryPage extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Center(
-                              child: Image.asset(
-                                'assets/logo/logo.png',
-                                width: 130,
-                                height: 130 * 63 / 200,
-                                semanticLabel: 'Bonde',
-                              ),
-                            ),
-                            SizedBox(height: compact ? 32 : 56),
+                            header ??
+                                Center(
+                                  child: Image.asset(
+                                    'assets/logo/logo.png',
+                                    width: 130,
+                                    height: 130 * 63 / 200,
+                                    semanticLabel: 'Bonde',
+                                  ),
+                                ),
+                            SizedBox(height: headerGap ?? (compact ? 32 : 56)),
                             Semantics(
                               header: true,
                               child: Text(
