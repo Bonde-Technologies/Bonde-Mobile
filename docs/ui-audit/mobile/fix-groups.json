@@ -3088,5 +3088,7 @@
   "previous_430_findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278",
   "previous_431_findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05",
   "previous_432_findings_sha256": "f1f8e0ad3e1110b7010ef3cbc8f1378c15f158571027d58ed62e98ac0a557a15",
-  "previous_434_findings_sha256": "7fd6e50b28b4ae259a086cf5c61778b10e4c34daf5bd205e6bd8f615f6d0a8be"
+  "previous_434_findings_sha256": "7fd6e50b28b4ae259a086cf5c61778b10e4c34daf5bd205e6bd8f615f6d0a8be",
+  "review_grouping_policy": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
+  "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

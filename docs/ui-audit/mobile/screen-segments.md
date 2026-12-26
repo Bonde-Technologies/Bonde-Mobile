@@ -1,0 +1,28 @@
+# Consolidated screen segments
+
+One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.
+
+The existing Figma segment order is retained. Each row is one review unit; historical component galleries remain supporting evidence, with their original implementation/validation status. No pending work becomes complete through regrouping.
+
+| Order | Screen / related flow segment | Findings | Existing evidence |
+|---|---|---:|---|
+| 1 | Splash | 8 | [01-splash-onboarding](segments/01-splash-onboarding/review.html) |
+| 2 | Onboarding | 13 | [01-splash-onboarding](segments/01-splash-onboarding/review.html) |
+| 3 | Login & Signup | 16 | [02-login-signup](segments/02-login-signup/review.html) |
+| 4 | Forgot Password | 22 | [03-forgot-password](segments/03-forgot-password/review.html) |
+| 5 | Email/Phone Verification | 25 | [04-email-phone-verification](segments/04-email-phone-verification/review.html) |
+| 6 | Biometrics | 39 | [05-biometrics-setup](segments/05-biometrics-setup/review.html) · [06-biometrics-scans](segments/06-biometrics-scans/review.html) · [07-biometrics-results](segments/07-biometrics-results/review.html) · [08-biometrics-capability](segments/08-biometrics-capability/review.html) · [09-biometrics-prompt](segments/09-biometrics-prompt/review.html) · [10-biometrics-enrollment](segments/10-biometrics-enrollment/review.html) |
+| 7 | Passcode | 30 | [11-passcode-create-confirm](segments/11-passcode-create-confirm/review.html) · [12-passcode-entry](segments/12-passcode-entry/review.html) · [13-passcode-success](segments/13-passcode-success/review.html) |
+| 8 | KYC | 22 | [14-kyc-entry](segments/14-kyc-entry/review.html) · [15-kyc-submission](segments/15-kyc-submission/review.html) · [16-legacy-banking-handoff](segments/16-legacy-banking-handoff/review.html) · [17-unified-banking-details](segments/17-unified-banking-details/review.html) |
+| 9 | [Home](next-segment-home.md) | 30 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) |
+| 10 | AI | 35 | Not started |
+| 11 | Agent Cards | 37 | Not started |
+| 12 | Approval Center | 31 | Not started |
+| 13 | Notifications | 23 | Not started |
+| 14 | Wallet | 37 | Not started |
+| 15 | Transactions and Receipts | 29 | Not started |
+| 16 | Profile and Settings | 39 | Not started |
+
+Home is the active segment. Header, balance, reminders and quick actions have implementation evidence. Insight/Talk and chat entry, recent transactions and bottom navigation belong to the same Home segment and remain pending. The next segment is AI after the Home review.
+
+All436 canonical findings and their IDs remain unchanged. Historical evidence folders and commits are preserved; this consolidation changes the review organization.

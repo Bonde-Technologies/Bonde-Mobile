@@ -1,16 +1,14 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
   "status": "home_parts1_2_implemented_pending_visual_native_live_review",
-  "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
+  "user_instruction": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
   "workflow": [
-    "Inventory all UI and functional gaps in the segment",
-    "Agree design/product ambiguities",
-    "Capture baseline",
-    "Implement scoped UI/flow changes",
-    "Run targeted navigation, safe-area, screen-size and text-scale checks",
-    "Show matching before/after and record remaining gaps",
-    "Show detailed next-segment UI/flow gaps, proposed fixes, open decisions and acceptance checks before proceeding",
-    "Wait for user visual review before beginning next segment"
+    "Inventory all UI and non-UI gaps across the complete screen and its states",
+    "Resolve necessary design/product ambiguities and capture the screen baseline",
+    "Implement the screen scope, including component and navigation tasks",
+    "Check responsiveness, accessibility, loading/empty/error states and route ownership",
+    "Show consolidated screen before/after, checks and explicit remaining decisions",
+    "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
     "Home"
@@ -47,6 +45,10 @@
         "SPL-005",
         "SPL-006",
         "SPL-007"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/01-splash-onboarding/review.html"
       ]
     },
     {
@@ -89,6 +91,10 @@
       ],
       "decision_or_verification_ids": [
         "ONB-006"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/01-splash-onboarding/review.html"
       ]
     },
     {
@@ -137,6 +143,10 @@
       ],
       "decision_or_verification_ids": [
         "AUTH-014"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/02-login-signup/review.html"
       ]
     },
     {
@@ -197,6 +207,10 @@
         "FGP-011",
         "FGP-012",
         "FGP-014"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/03-forgot-password/review.html"
       ]
     },
     {
@@ -263,6 +277,10 @@
         "VFY-011",
         "VFY-012",
         "VFY-013"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/review.html"
       ]
     },
     {
@@ -360,7 +378,16 @@
       ],
       "current_part": "BIO-034 enrollment consistency and recovery",
       "next_part": "Passcode — Create/Confirm",
-      "part_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json"
+      "part_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/05-biometrics-setup/review.html",
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/review.html",
+        "docs/ui-audit/mobile/segments/07-biometrics-results/review.html",
+        "docs/ui-audit/mobile/segments/08-biometrics-capability/review.html",
+        "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.html",
+        "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.html"
+      ]
     },
     {
       "order": 7,
@@ -439,7 +466,13 @@
       ],
       "current_part": "Success sheet and post-save handoff",
       "next_part": "KYC entry and identifier cards",
-      "part_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json"
+      "part_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.html",
+        "docs/ui-audit/mobile/segments/12-passcode-entry/review.html",
+        "docs/ui-audit/mobile/segments/13-passcode-success/review.html"
+      ]
     },
     {
       "order": 8,
@@ -502,7 +535,14 @@
       ],
       "current_part": "Unified BVN journey and shared prefilled required details",
       "next_part": "Home header,balance and verification reminder",
-      "part_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json"
+      "part_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/14-kyc-entry/review.html",
+        "docs/ui-audit/mobile/segments/15-kyc-submission/review.html",
+        "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.html",
+        "docs/ui-audit/mobile/segments/17-unified-banking-details/review.html"
+      ]
     },
     {
       "order": 9,
@@ -580,9 +620,27 @@
         "HOM-025",
         "HOM-026"
       ],
-      "current_part": "Quick-action tiles and destination handoffs",
-      "next_part": "Insight/Talk composition and chat entry",
-      "part_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json"
+      "current_part": "Home screen: all30 findings in one segment; existing component evidence retained",
+      "next_part": "Complete remaining Home work and consolidated review before AI",
+      "part_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/18-home-header-balance/review.html",
+        "docs/ui-audit/mobile/segments/19-home-quick-actions/review.html"
+      ],
+      "consolidated_review": "docs/ui-audit/mobile/next-segment-home.md",
+      "remaining_scope_ids": [
+        "HOM-012",
+        "HOM-013",
+        "HOM-014",
+        "HOM-015",
+        "HOM-016",
+        "HOM-017",
+        "HOM-018",
+        "HOM-019",
+        "HOM-023",
+        "HOM-024"
+      ]
     },
     {
       "order": 10,
@@ -668,7 +726,9 @@
         "AI-033",
         "AI-034",
         "AI-035"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     },
     {
       "order": 11,
@@ -758,7 +818,9 @@
         "CARD-032",
         "CARD-035",
         "CARD-036"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     },
     {
       "order": 12,
@@ -837,7 +899,9 @@
         "APR-029",
         "APR-030",
         "APR-031"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     },
     {
       "order": 13,
@@ -899,7 +963,9 @@
         "NTF-020",
         "NTF-021",
         "NTF-022"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     },
     {
       "order": 14,
@@ -989,7 +1055,9 @@
         "WAL-034",
         "WAL-036",
         "WAL-037"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     },
     {
       "order": 15,
@@ -1064,7 +1132,9 @@
         "TXN-027",
         "TXN-028",
         "TXN-029"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     },
     {
       "order": 16,
@@ -1158,7 +1228,9 @@
         "PRF-037",
         "PRF-038",
         "PRF-039"
-      ]
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": []
     }
   ],
   "global_components": "Change shared widgets only when needed for the active segment, with all affected consumers checked. Cross-cut categories are dependency references, not execution order.",
@@ -1481,5 +1553,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-home-insight-talk.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-home.md",
+  "review_unit": "complete_screen_with_related_states_and_flows",
+  "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

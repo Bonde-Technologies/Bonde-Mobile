@@ -2,6 +2,13 @@
 
 Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The audit and existing/future mobile changes live in this repository.
 
+**Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
+
+**Active consolidated segment:** [Home—all UI and flow gaps](next-segment-home.md). Remaining Insight/Talk, chat entry, recent transactions and bottom navigation are tasks within Home. Complete the screen review before moving to AI. Physical Android/iOS and live verification remain separate.
+
+<details>
+<summary>Historical implementation batches and evidence</summary>
+
 **Splash/Onboarding:** [review](segments/01-splash-onboarding/review.html). Orange Splash retained.
 
 **Login/Signup:** [review](segments/02-login-signup/review.html). Email-only Login and website legal links retained.
@@ -40,7 +47,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Home part2—quick actions:** implemented, awaiting visual/native/live review. [Before/after, responsive and actual-router checks](segments/19-home-quick-actions/review.html).
 
-**Before the next fix:** [Home Insight/Talk and chat entry](next-fix-home-insight-talk.md), not started. Physical Android/iOS and live verification remain separate.
+</details>
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|

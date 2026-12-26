@@ -9269,7 +9269,7 @@
       ]
     }
   ],
-  "next_review": "Review Home quick-action before/after, responsive labels, actual destinations and shell ownership evidence. Next proposed: Insight/Talk/composer layout and owned chat entry. Recent transaction rows and bottom navigation remain later Home parts.",
+  "next_review": "Complete Home as one screen segment: review existing evidence with remaining Insight/Talk,chat entry,recent transactions and bottom navigation gaps. Resolve data/design decisions explicitly;show consolidated screen before/after before moving to AI.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -11197,7 +11197,7 @@
     ],
     "user_visual_approval": "pending",
     "implementation_status": "home_parts1_2_implemented_pending_visual_native_live_review",
-    "next_gap_report": "docs/ui-audit/mobile/next-fix-home-insight-talk.md",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-home.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -11206,7 +11206,9 @@
         "Bonde-Backend/src/modules/finance/flutterwave-banking.service.ts#initiate"
       ],
       "scope": "No backend/provider contract change,no NIN collection. Separate identity journey not introduced."
-    }
+    },
+    "grouping_policy": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
+    "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
   },
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",

@@ -1,12 +1,27 @@
-# Home remediation register
+# Home — consolidated screen segment
 
-**Current:** [Quick-action tiles and destination handoffs](segments/19-home-quick-actions/review.html), implemented awaiting visual/native/live review.
+Home is one segment covering all30 Home findings, including UI, behavior, state handling, accessibility and responsiveness. Component tasks are tracked inside this segment; they do not require moving to a new segment.
 
-**Earlier:** [Header, balance and verification reminder](segments/18-home-header-balance/review.html).
+## Existing implementation evidence
 
-**Next proposed:** [Insight/Talk composition and chat entry](next-fix-home-insight-talk.md), not started.
+- [Header, balance and verification reminders](segments/18-home-header-balance/review.html).
+- [Quick actions and destination handoffs](segments/19-home-quick-actions/review.html).
 
-30 Home findings tracked. Previous canonical observations remain unchanged; implementation progress is separate from visual acceptance.
+These galleries remain historical evidence. User visual approval, native/device and live checks remain pending as recorded.
+
+## Remaining work in this same segment
+
+- HOM-012–017: Insight/Talk proportions, styling, composer activation and owned chat handoffs; remove excess layout space. [Detailed component scope](next-fix-home-insight-talk.md).
+- HOM-018/019: recent transaction presentation and correct positive/negative meaning and icons.
+- HOM-023/024: bottom navigation styling and center-action destination, including the effects on other tabs.
+- Whole-screen acceptance: loading, empty, error/stale states; safe areas, keyboard, narrow/large screens, large text, focus order and return/session ownership. Combine before/after evidence for the entire Home screen.
+- Explicit decisions: authoritative spending metric/period, unavailable daily-change data, and peach-promotion eligibility/deadline. Keep truthful data and existing approved behavior while decisions remain unresolved.
+
+Complete and review this Home scope before moving to AI. No remaining Home implementation is included in this documentation consolidation.
+
+## Full finding register
+
+Canonical observations remain unchanged. Progress below distinguishes implemented work from acceptance and unresolved decisions.
 
 | ID | Area | Progress |
 |---|---|---|
@@ -40,5 +55,3 @@
 | HOM-028 | Disposed Home requests can still publish into the shared feed | home_header_balance_implemented_pending_visual_native_live_review |
 | HOM-029 | Activity bypasses owned navigation and shortcut callbacks can outlive Home | home_quick_actions_implemented_pending_visual_native_live_review |
 | HOM-030 | Labelled quick-action semantics omit the button role | home_quick_actions_implemented_pending_visual_native_live_review |
-
-Only the first two Home parts are implemented. Existing phone-first reminder priority, actual currency and financial/session gates remain. Daily-change data and peach-promotion conditions remain unresolved. Insight/Talk, recent rows and bottom navigation are later parts.
