@@ -343,8 +343,13 @@ final List<RouteBase> _routes = [
     builder: (_, state) => ChatScreen(
       key: state.pageKey,
       initialQuery: state.extra is String ? state.extra as String : null,
-      initialAction: state.extra is ChatEntryAction
+      initialAction: state.extra is ChatEntryRequest
+          ? (state.extra as ChatEntryRequest).action
+          : state.extra is ChatEntryAction
           ? state.extra as ChatEntryAction
+          : null,
+      initialDraft: state.extra is ChatEntryRequest
+          ? (state.extra as ChatEntryRequest).draft
           : null,
     ),
   ),
@@ -534,30 +539,85 @@ class _ErrorScreen extends StatelessWidget {
   );
 }
 
-class _AppShell extends StatelessWidget {
+class _AppShell extends StatefulWidget {
   const _AppShell({required this.navigationShell});
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: navigationShell,
-    bottomNavigationBar: BondeBottomNavBar(
-      currentIndex: navigationShell.currentIndex,
-      onDestinationSelected: (index) {
-        navigationShell.goBranch(index);
-        final session = context.read<SessionCubit>().state;
-        if (index == 0 &&
-            session is SessionAuthenticated &&
-            session.passcodeSet == true &&
-            session.user?.isEmailVerified == true &&
-            (!session.isRestoredSession || session.passcodeUnlocked) &&
-            getIt<HomeCubit>().state is HomeLoaded) {
-          unawaited(getIt<HomeCubit>().load(accountId: session.user!.id));
-        }
-      },
-      onActionTap: () => context.push(AppRoutes.chatHistory),
-    ),
-  );
+  State<_AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<_AppShell> {
+  bool _openingChat = false;
+  bool _tabPending = false;
+  bool _canNavigate(int revision, String? account) {
+    if (!mounted ||
+        _openingChat ||
+        _tabPending ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return false;
+    }
+    final session = context.read<SessionCubit>();
+    final state = session.state;
+    return session.enrollmentRevision == revision &&
+        state is SessionAuthenticated &&
+        state.user?.id == account &&
+        account != null &&
+        state.user?.isEmailVerified == true &&
+        state.passcodeSet == true &&
+        (!state.isRestoredSession || state.passcodeUnlocked) &&
+        (WidgetsBinding.instance.lifecycleState == null ||
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.resumed);
+  }
+
+  Future<void> _openChat(int revision, String? account) async {
+    if (!_canNavigate(revision, account)) return;
+    _openingChat = true;
+    try {
+      await context.push<Object?>(AppRoutes.chat);
+    } finally {
+      if (mounted) _openingChat = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sessionOwner = context.read<SessionCubit>();
+    final revision = sessionOwner.enrollmentRevision;
+    final state = sessionOwner.state;
+    final account = state is SessionAuthenticated ? state.user?.id : null;
+    return Scaffold(
+      body: widget.navigationShell,
+      bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0
+          ? null
+          : BondeBottomNavBar(
+              currentIndex: widget.navigationShell.currentIndex,
+              onDestinationSelected: (index) {
+                if (!_canNavigate(revision, account)) return;
+                FocusManager.instance.primaryFocus?.unfocus();
+                _tabPending = true;
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => _tabPending = false,
+                );
+                WidgetsBinding.instance.scheduleFrame();
+                widget.navigationShell.goBranch(index);
+                final session = context.read<SessionCubit>().state;
+                if (index == 0 &&
+                    session is SessionAuthenticated &&
+                    session.passcodeSet == true &&
+                    session.user?.isEmailVerified == true &&
+                    (!session.isRestoredSession || session.passcodeUnlocked) &&
+                    getIt<HomeCubit>().state is HomeLoaded) {
+                  unawaited(
+                    getIt<HomeCubit>().load(accountId: session.user!.id),
+                  );
+                }
+              },
+              onActionTap: () => _openChat(revision, account),
+            ),
+    );
+  }
 }
 
 /// Central navigation action only exposes destinations implemented in the app.

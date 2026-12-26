@@ -1,3 +1,5 @@
+> Historical component proposal,now implemented inside the consolidated [Home screen review](next-segment-home.md). The authoritative existing wallet-budget contract resolved the ratio/period question;unsupported daily-change/promotion data remains explicit. Original proposal follows for traceability.
+
 # Next proposed fix: Home Insight/Talk composition and chat entry
 
 Status: proposed component task within the consolidated [Home screen segment](next-segment-home.md), not started. Review [Home quick-action before/after](segments/19-home-quick-actions/review.html) first. Continue on `feat/mobile-figma-ui-remediation`.

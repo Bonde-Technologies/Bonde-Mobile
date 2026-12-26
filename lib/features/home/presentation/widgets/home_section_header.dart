@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
 
 /// Section heading with a trailing text action, e.g.
 /// 'Recent transaction' + 'View all'.
@@ -20,44 +19,40 @@ class HomeSectionHeader extends StatelessWidget {
   final VoidCallback? onAction;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: <Widget>[
-      Expanded(
-        child: Text(
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      children: [
+        Text(
           title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
+          style: const TextStyle(
             color: Brand.onSurface,
-            fontSize: context.dsSp(16),
-            fontWeight: FontWeight.bold,
+            fontSize: 16,
+            height: 1.25,
+            fontWeight: FontWeight.w700,
           ),
         ),
-      ),
-      if (actionLabel != null && onAction != null) ...<Widget>[
-        SizedBox(width: context.dsW(12)),
-        InkWell(
-          onTap: onAction,
-          borderRadius: BorderRadius.circular(context.dsR(8)),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.dsW(8),
-              vertical: context.dsH(4),
+        if (actionLabel != null && onAction != null)
+          TextButton(
+            onPressed: onAction,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(44, 44),
+              padding: EdgeInsets.zero,
+              foregroundColor: Brand.primary,
             ),
             child: Text(
               actionLabel!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Brand.primary,
-                fontSize: context.dsSp(14),
+              style: const TextStyle(
+                fontSize: 14,
+                height: 20 / 14,
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
-        ),
       ],
-    ],
+    ),
   );
 }

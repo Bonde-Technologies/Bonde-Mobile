@@ -10,11 +10,15 @@ import 'package:bonde/core/router/app_router.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/storage/offline_cache.dart';
 import 'package:bonde/core/storage/token_storage.dart';
+import 'package:bonde/core/widgets/bonde_bottom_nav_bar.dart';
+import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/features/approvals/presentation/approval_center_screen.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/auth/presentation/set_new_password_screen.dart';
 import 'package:bonde/features/cards/presentation/create_card_screen.dart';
+import 'package:bonde/features/chats/presentation/chat_screen.dart';
 import 'package:bonde/features/finance/kyc_entry_screen.dart';
+import 'package:bonde/features/home/presentation/widgets/home_insight_talk.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/transactions/presentation/transactions_screen.dart';
 import 'package:bonde/features/wallet/presentation/wallet_flow_screens.dart';
@@ -575,7 +579,7 @@ void main() {
     },
   );
 
-  testWidgets('center navbar button opens the chat list directly', (
+  testWidgets('center navbar button opens AI directly without a mutation', (
     tester,
   ) async {
     setDesignSize(tester);
@@ -596,9 +600,116 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('bonde-nav-action')));
     await tester.pumpAndSettle();
-    expect(find.text('Chat History'), findsOneWidget);
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(router.state.uri.path, AppRoutes.chat);
     expect(find.text('Quick actions'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  for (final entry in ['draft', 'send', 'center', 'covered-center']) {
+    testWidgets(
+      'Home $entry uses the real AI route and preserves intended payload',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        installQuickPayloads();
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(AppRoutes.home);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final talk = tester.widget<HomeInsightTalk>(
+          find.byType(HomeInsightTalk),
+        );
+        final center = tester
+            .widget<BondeBottomNavBar>(find.byType(BondeBottomNavBar))
+            .onActionTap!;
+        _FakeApiClient.writes.clear();
+        if (entry == 'covered-center') {
+          unawaited(router.push<Object?>(AppRoutes.approvals));
+          await tester.pumpAndSettle();
+          center();
+          await tester.pumpAndSettle();
+          expect(router.state.uri.path, AppRoutes.approvals);
+          expect(find.byType(ChatScreen), findsNothing);
+          expect(_FakeApiClient.writes, isEmpty);
+        } else {
+          talk.controller.value = const TextEditingValue(
+            text: '  Explain my budget  ',
+            selection: TextSelection(baseOffset: 2, extentOffset: 9),
+          );
+          if (entry == 'center') {
+            center();
+            center();
+            center();
+          } else if (entry == 'send') {
+            talk.onSend();
+            talk.onSend();
+          } else {
+            talk.onOpen();
+            talk.onOpen();
+          }
+          await tester.pumpAndSettle();
+          expect(router.state.uri.path, AppRoutes.chat);
+          expect(find.byType(ChatScreen), findsOneWidget);
+          final chat = tester.widget<ChatScreen>(find.byType(ChatScreen));
+          if (entry == 'draft') {
+            expect(chat.initialDraft?.text, '  Explain my budget  ');
+            expect(
+              chat.initialDraft?.selection,
+              const TextSelection(baseOffset: 2, extentOffset: 9),
+            );
+            expect(chat.initialQuery, isNull);
+          }
+          if (entry == 'send') {
+            expect(chat.initialQuery, 'Explain my budget');
+            expect(
+              _FakeApiClient.writes.where((path) => path == Endpoints.chats),
+              hasLength(1),
+            );
+          } else {
+            expect(_FakeApiClient.writes, isEmpty);
+          }
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump();
+      },
+    );
+  }
+
+  testWidgets('Home shell consumes the bottom safe inset once', (tester) async {
+    setDesignSize(tester);
+    mockImageAssets(tester);
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    installQuickPayloads();
+    final cubit = _ControllableSessionCubit();
+    addTearDown(cubit.close);
+    await tester.pump();
+    cubit.forceState(_authenticated());
+    final router = createRouter(cubit);
+    addTearDown(router.dispose);
+    router.go(AppRoutes.home);
+    await tester.pumpWidget(
+      BlocProvider<SessionCubit>.value(
+        value: cubit,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final home = find.byType(BondeScaffold).first;
+    expect(MediaQuery.paddingOf(tester.element(home)).bottom, 0);
+    final nav = find.byType(BondeBottomNavBar);
+    expect(MediaQuery.paddingOf(tester.element(nav)).bottom, 34);
+    await tester.pumpWidget(const SizedBox());
   });
 
   /// Pumps the real router from [from] with the cubit pre-loaded to [state],

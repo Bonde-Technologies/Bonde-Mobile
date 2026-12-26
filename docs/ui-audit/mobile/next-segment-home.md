@@ -1,57 +1,55 @@
-# Home — consolidated screen segment
+# Home — consolidated screen review
 
-Home is one segment covering all30 Home findings, including UI, behavior, state handling, accessibility and responsiveness. Component tasks are tracked inside this segment; they do not require moving to a new segment.
+Implementation is complete for the supported Home scope, pending user visual/native/live review. [Full-screen before/after and checks](segments/20-home-complete/review.html). No AI segment redesign has started.
 
-## Existing implementation evidence
+The screen combines header/balance/reminders,quick actions,Insight/Talk and active chat entry,recent transactions,navigation,and loading/empty/stale/failure states. [Earlier header evidence](segments/18-home-header-balance/review.html) and [quick-action evidence](segments/19-home-quick-actions/review.html) remain supporting history.
 
-- [Header, balance and verification reminders](segments/18-home-header-balance/review.html).
-- [Quick actions and destination handoffs](segments/19-home-quick-actions/review.html).
+## Explicit upstream exceptions
 
-These galleries remain historical evidence. User visual approval, native/device and live checks remain pending as recorded.
+- HOM-007: no authoritative daily balance-change field;the sample delta remains omitted.
+- HOM-021: no promotion eligibility/deadline contract;the approved compact reminder and phone-first priority remain.
 
-## Remaining work in this same segment
-
-- HOM-012–017: Insight/Talk proportions, styling, composer activation and owned chat handoffs; remove excess layout space. [Detailed component scope](next-fix-home-insight-talk.md).
-- HOM-018/019: recent transaction presentation and correct positive/negative meaning and icons.
-- HOM-023/024: bottom navigation styling and center-action destination, including the effects on other tabs.
-- Whole-screen acceptance: loading, empty, error/stale states; safe areas, keyboard, narrow/large screens, large text, focus order and return/session ownership. Combine before/after evidence for the entire Home screen.
-- Explicit decisions: authoritative spending metric/period, unavailable daily-change data, and peach-promotion eligibility/deadline. Keep truthful data and existing approved behavior while decisions remain unresolved.
-
-Complete and review this Home scope before moving to AI. No remaining Home implementation is included in this documentation consolidation.
+These are not fabricated or marked visually accepted. Physical-device/native typography,keyboard/picker/recorder behavior,live data/provider behavior and user visual approval remain pending. Widget captures include the real app shell but do not render OS status/keyboard chrome.
 
 ## Full finding register
 
-Canonical observations remain unchanged. Progress below distinguishes implemented work from acceptance and unresolved decisions.
+All canonical observations are preserved. Implementation progress and acceptance remain separate.
 
 | ID | Area | Progress |
 |---|---|---|
-| HOM-001 | Profile avatar shape and size | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-002 | Greeting text and typography | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-003 | Home horizontal insets | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-004 | Balance card geometry | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-005 | Balance typography | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-006 | Balance gradient and grain | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-007 | Missing daily balance change | verified_api_delta_unavailable_design_decision_pending |
-| HOM-008 | ACTIVE badge placement and empty state | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-009 | Visibility-toggle icon convention | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-010 | Dashboard currency specification | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-011 | Quick-action scale, fill and border | home_quick_actions_implemented_pending_visual_native_live_review |
-| HOM-012 | Bonde Insight content | not_started |
-| HOM-013 | Insight/Talk composition proportions | not_started |
-| HOM-014 | Talk card styling | not_started |
-| HOM-015 | Home composer shape, outline and typeface | not_started |
-| HOM-016 | Inactive Home chat entry and controls | not_started |
-| HOM-017 | Excess gap before recent transactions | not_started |
-| HOM-018 | Home transaction card visual treatment | not_started |
-| HOM-019 | Transaction icon and positive/negative meaning | not_started |
-| HOM-020 | Compact verification banner | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-021 | Alternate peach KYC promotion | open_design_data_decision |
-| HOM-022 | Multiple verification reminder policy | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-023 | Bottom navigation styling | not_started |
-| HOM-024 | Center navigation action destination | not_started |
-| HOM-025 | Loading, stale data and failure states | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-026 | Meaning of empty Home and below-fold content | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-027 | Header and reminder continuations outlive their original Home intent | home_quick_actions_implemented_pending_visual_native_live_review |
-| HOM-028 | Disposed Home requests can still publish into the shared feed | home_header_balance_implemented_pending_visual_native_live_review |
-| HOM-029 | Activity bypasses owned navigation and shortcut callbacks can outlive Home | home_quick_actions_implemented_pending_visual_native_live_review |
-| HOM-030 | Labelled quick-action semantics omit the button role | home_quick_actions_implemented_pending_visual_native_live_review |
+| HOM-001 | Profile avatar shape and size | home_screen_implemented_pending_visual_native_live_review |
+| HOM-002 | Greeting text and typography | home_screen_implemented_pending_visual_native_live_review |
+| HOM-003 | Home horizontal insets | home_screen_implemented_pending_visual_native_live_review |
+| HOM-004 | Balance card geometry | home_screen_implemented_pending_visual_native_live_review |
+| HOM-005 | Balance typography | home_screen_implemented_pending_visual_native_live_review |
+| HOM-006 | Balance gradient and grain | home_screen_implemented_pending_visual_native_live_review |
+| HOM-007 | Missing daily balance change | upstream_data_exception_daily_delta_omitted |
+| HOM-008 | ACTIVE badge placement and empty state | home_screen_implemented_pending_visual_native_live_review |
+| HOM-009 | Visibility-toggle icon convention | home_screen_implemented_pending_visual_native_live_review |
+| HOM-010 | Dashboard currency specification | home_screen_implemented_pending_visual_native_live_review |
+| HOM-011 | Quick-action scale, fill and border | home_screen_implemented_pending_visual_native_live_review |
+| HOM-012 | Bonde Insight content | home_screen_implemented_pending_visual_native_live_review |
+| HOM-013 | Insight/Talk composition proportions | home_screen_implemented_pending_visual_native_live_review |
+| HOM-014 | Talk card styling | home_screen_implemented_pending_visual_native_live_review |
+| HOM-015 | Home composer shape, outline and typeface | home_screen_implemented_pending_visual_native_live_review |
+| HOM-016 | Inactive Home chat entry and controls | home_screen_implemented_pending_visual_native_live_review |
+| HOM-017 | Excess gap before recent transactions | home_screen_implemented_pending_visual_native_live_review |
+| HOM-018 | Home transaction card visual treatment | home_screen_implemented_pending_visual_native_live_review |
+| HOM-019 | Transaction icon and positive/negative meaning | home_screen_implemented_pending_visual_native_live_review |
+| HOM-020 | Compact verification banner | home_screen_implemented_pending_visual_native_live_review |
+| HOM-021 | Alternate peach KYC promotion | upstream_data_exception_compact_reminder_retained |
+| HOM-022 | Multiple verification reminder policy | home_screen_implemented_pending_visual_native_live_review |
+| HOM-023 | Bottom navigation styling | home_screen_implemented_pending_visual_native_live_review |
+| HOM-024 | Center navigation action destination | home_screen_implemented_pending_visual_native_live_review |
+| HOM-025 | Loading, stale data and failure states | home_screen_implemented_pending_visual_native_live_review |
+| HOM-026 | Meaning of empty Home and below-fold content | home_screen_implemented_pending_visual_native_live_review |
+| HOM-027 | Header and reminder continuations outlive their original Home intent | home_screen_implemented_pending_visual_native_live_review |
+| HOM-028 | Disposed Home requests can still publish into the shared feed | home_screen_implemented_pending_visual_native_live_review |
+| HOM-029 | Activity bypasses owned navigation and shortcut callbacks can outlive Home | home_screen_implemented_pending_visual_native_live_review |
+| HOM-030 | Labelled quick-action semantics omit the button role | home_screen_implemented_pending_visual_native_live_review |
+| HOM-031 | Recent activity handoffs bypass the live Home owner | home_screen_implemented_pending_visual_native_live_review |
+| HOM-032 | Deferred Home media-entry intention lacks route/session ownership | home_screen_implemented_pending_visual_native_live_review |
+
+## Next segment
+
+[AI—all35 recorded findings,proposed scope and decisions](next-segment-ai.md). Review Home before proceeding.

@@ -130,9 +130,9 @@ void main() {
             lessThan(100),
           );
         }
-        await tester.drag(find.byType(PageView), const Offset(-320, 0));
+        await tester.tap(find.byTooltip('Next verification reminder'));
         await tester.pumpAndSettle();
-        expect(find.text('Verify your identity'), findsOneWidget);
+        expect(find.text('Verify your banking details'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

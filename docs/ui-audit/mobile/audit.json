@@ -9267,9 +9267,35 @@
         "test/features/home/home_quick_actions_test.dart",
         "lib/features/home/presentation/widgets/home_quick_actions.dart"
       ]
+    },
+    {
+      "id": "HOM-031",
+      "segment": "Home",
+      "area": "Recent activity handoffs bypass the live Home owner",
+      "figma": "View all selects Transactions and a recent row opens its own details for the originating visible Home intent.",
+      "mobile": "Archived View all calls context.go and rows call context.push directly. Controlled stored callbacks replace a cover with Transactions or push transaction details over it.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/20-home-complete/harness/baseline_repro_test.dart",
+        "test/features/home/home_complete_flow_test.dart"
+      ]
+    },
+    {
+      "id": "HOM-032",
+      "segment": "Home",
+      "area": "Deferred Home media-entry intention lacks route/session ownership",
+      "figma": "Attachment and microphone entry should belong to the live chat handoff; cancellation or abandonment must not launch a later picker.",
+      "mobile": "Legacy ChatScreen initialAction waits for credits and checks mounted only before scheduling media. A controlled legacy attachment entry opens its picker behind a covering page. The archived Home composer itself was inactive: this is a reused Chat-entry risk addressed before enabling Home media handoffs, not a claim that its old disabled button launched a picker.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/20-home-complete/harness/baseline_repro_test.dart",
+        "test/features/chats/home_chat_entry_test.dart"
+      ]
     }
   ],
-  "next_review": "Complete Home as one screen segment: review existing evidence with remaining Insight/Talk,chat entry,recent transactions and bottom navigation gaps. Resolve data/design decisions explicitly;show consolidated screen before/after before moving to AI.",
+  "next_review": "Review the consolidated Home full-screen before/after and controlled checks. Home daily-change data and promotion eligibility/deadline remain explicit upstream exceptions. Next proposed segment: all35 AI findings in one review unit;not started.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10001,7 +10027,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -10949,124 +10975,268 @@
         "note": "Banking & activity now opens KycEntryScreen for BVN banking instead of its duplicate bank form. Both dedicated KYC and the remaining separate cardholder operation use shared Legal identity, Contact details and Residential address cards. The owned profile supplies editable multi-part fullName suggestions and phone; existing edits are preserved. No inferred birth date, BVN, residential/delivery address or preselected consent. Banking entry receipt returns to its original caller after reverse completion; standalone KYC retains Home."
       },
       "HOM-001": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Home avatar now uses a40px rounded square,14px radius and #232225 border with a44px profile target. Uploaded/fallback initials preserve the same container. Names and fixture photos are not design defects."
       },
       "HOM-002": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Greeting now reads Hi, firstName in Geist16/600 with Welcome back12/400. Long names wrap to two lines instead of shrinking;full text remains available to semantics."
       },
       "HOM-003": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-        "note": "Home composition uses fixed16px horizontal insets and a600px maximum readable width. Reference390px viewport produces358px-wide cards. Safe areas remain outside the content."
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
+        "note": "Full populated Figma ScrollContainer259-5517 confirms16px horizontal insets,12px top/20px bottom and18px section gaps. Home retains the600px maximum width and now applies those fixed section gaps. Accessible controls and dynamic content grow naturally."
       },
       "HOM-004": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Home has a dedicated balance presentation so Wallet styling remains untouched. Reference populated card is358×144,radius20,padding16h/24v. Empty/unavailable states omit the footer and compact naturally;large text/amounts grow rather than scale down."
       },
       "HOM-005": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Balance amount uses Geist34/900,zero letter spacing and explicit bundled Inter fallback for currency glyphs such as Naira,which the bundled Geist font lacks. Label14 and natural text growth replace the shrinking fitted amount."
       },
       "HOM-006": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Home uses the measured #FF5500→#C53B00 horizontal gradient,clipped20px corners and deterministic fine grain. Native Figma monotone noise is approximated with the existing procedural painter;exact noise texture remains visual/native review."
       },
       "HOM-008": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "The existing GET /wallet isActive flag is now read and cached as optional metadata. ACTIVE appears only when the response confirms true and the balance is nonzero. Missing/false/zero/unavailable data does not inherit a default badge. The badge follows the amount at the left;no fabricated daily change leaves a spacer."
       },
       "HOM-009": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "The Home toggle uses the reference slashed-eye icon in both states with truthful Show/Hide tooltips and a44px target. Hidden state replaces the real amount with an opaque mask in text and semantics;this deliberately avoids retaining financial text under cosmetic blur."
       },
       "HOM-010": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Home keeps the actual wallet currency and fixed-decimal string formatting. Figma USD sample values are not copied. Explicit Inter glyph fallback supports the actual NGN symbol without changing the remaining Geist typography."
       },
       "HOM-020": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Compact dark verification reminder uses measured #1A1A1E surface,16px corners,subtle border,14h/12v padding,32px icon and14/12px type. Complete your verification is retained;Verify your banking details replaces the broad Unlock all features promise because bank verification does not alone finish card setup. Actions retain at least44px targets,so the normal reminder is taller than the62px reference. Narrow/large-text layouts move the action below and grow naturally."
       },
       "HOM-022": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "Existing phone-first priority is preserved. One reminder renders at natural height. Multiple reminders remain swipeable and add labelled Previous/Next controls instead of a fixed-height PageView. Phone completion is refreshed on return;identity opens the existing single BVN/NIN entry route. Email fallback stays distinct and uses verification-code wording. No invented deadline or new verification gate policy."
       },
       "HOM-025": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-        "note": "Loading/full failure/partial stale-data behavior is retained and rendered in integrated captures. Home now retires outstanding reads on disposal/session loss and keys new authenticated feed owners by account plus session revision. Known navigation waits for reverse removal before refresh;abandoned permission/email/return replies cannot navigate or publish stale UI."
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
+        "note": "Consolidated captures include loading,empty,unavailable-wallet,stale and full-failure states alongside populated and hidden balance. Existing refresh/cache isolation is retained. Unavailable spending no longer claims that a card must be added;expired budget periods request refresh. Tests retain account/session/disposal ownership."
       },
       "HOM-026": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-        "note": "Header/card checks distinguish known zero,unknown status and unavailable wallet values. No daily-change or spending samples are fabricated. Insight/recent-activity empty semantics remain a later Home part;this is not a whole-Home acceptance."
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
+        "note": "Whole Home now distinguishes known zero,unavailable data,empty transactions and loading/failure. Real route captures include actual app-shell navigation,safe-area and keyboard adaptations. A populated wallet does not fabricate a merchant transaction,percentage or daily balance delta."
       },
       "HOM-027": {
-        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
-        "review_batch": "19-home-quick-actions",
-        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json"
+        ],
         "note": "Home ownership now includes all enclosing Navigator routes and their transitions, plus the actual active Home router location. Root overlays and inactive shell branches can no longer be treated as visible just because the nearest Home page remains current. The existing account/session revision, foreground, cancellation and owned-return checks remain; real-router destination/return and shell-boundary tests pass."
       },
       "HOM-028": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
         "note": "HomeScreen detaches the matching shared-cubit owner on disposal/session-gate loss. This increments the request epoch,clears visible data and blocks detached refresh. A previous screen cannot detach a newly attached different account. SessionHomeScreen keys account plus revision;same-account replacement waits for unlock and drops the previous response."
       },
       "HOM-007": {
-        "status": "verified_api_delta_unavailable_design_decision_pending",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-        "note": "GET /wallet has balance,currency and activity metadata but no daily-change field. No percentage/day amount is invented. Add only with an authoritative contract."
+        "status": "upstream_data_exception_daily_delta_omitted",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
+        "note": "Existing wallet response has no authoritative daily-change field. Home omits the sample delta. No invented financial statistic;API/product contract remains an explicit upstream exception."
       },
       "HOM-021": {
-        "status": "open_design_data_decision",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-        "note": "Peach promotion eligibility and a real deadline remain unspecified. The stale July2023 sample is not used;compact banking reminder remains the implemented variant."
+        "status": "upstream_data_exception_compact_reminder_retained",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+        ],
+        "note": "Peach promotion eligibility and a real deadline are unavailable. Keep the approved compact banking reminder and existing phone-first priority. No stale2023 deadline or unsupported all-features promise."
       },
       "HOM-011": {
-        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
-        "review_batch": "19-home-quick-actions",
-        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json"
+        ],
         "note": "Quick-action tiles now use the measured 48×48 geometry, 12px corners, #1B1B1D fill, 1px white10% border and 32px existing artwork. Labels use white Geist12/400 with 16px layout height and 8px gap; the reference row is 72px high at390px. Actual scaled-label measurement selects four, two or one column rather than shrinking icons or ellipsizing labels. The entire icon/label is one focusable control."
       },
       "HOM-029": {
-        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
-        "review_batch": "19-home-quick-actions",
-        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json"
+        ],
         "note": "Activity now uses the owned tab handoff, retaining Transactions-tab replacement semantics. The common opener checks mounted before reading context; all shortcuts reject covered/background/disposed/session-replaced callbacks. Ownership watches root and branch routes and the active Home location. Duplicate activation is fenced through navigation, and tab intent survives through the frame applying the switch. Actual destination tests verify reads only, normal Back/return refresh and existing restored-session passcode gates."
       },
       "HOM-030": {
-        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
-        "review_batch": "19-home-quick-actions",
-        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [
+          "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json"
+        ],
         "note": "Each shortcut now exposes one named enabled button with a single icon/label activation surface and explicit reading/focus order. Keyboard Tab with Enter/Space and public platform semantics tap dispatch each activate once. Disabled callbacks expose no tap action. Focus has visible feedback. This is accessibility behavior beyond the static Figma frame, not a new business availability rule."
+      },
+      "HOM-012": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Existing GET /wallet/budget already supplies spent,monthlyBudget,periodStart and resetAt for the same UTC wallet-spending cohort. Optional model fields now carry that metadata without another request. Home computes an exact-decimal percentage and UTC days remaining only for a valid positive budget in the current period;over-budget values remain truthful. Expired periods request refresh. Missing/invalid budget data retains separate card purchase totals and active card budgets;these mismatched card cohorts are never divided. Source contract: Bonde-Backend/src/modules/funding/wallet-insights.service.ts. No backend change or sample statistics."
+      },
+      "HOM-013": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Home-specific Insight/Talk uses natural document flow instead of60px reserved space and a negative54px translation. Insight uses15px/800 orange heading,12px body,16px padding and a0.5px open-bottom dashed outline with9/9 dashes over #1E120D. Reference combined size357.6×256 is a normal-copy target,not a fixed height that clips large text."
+      },
+      "HOM-014": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Home Talk uses #1B1B1D,1px white8.24% outline,16px top/24px bottom corners,16h/20v total inset,18px heading,14px body and16px composer gap. Shadow is black25.1%,offset0/8,blur16. Shared AI Talk widgets retain their existing styling."
+      },
+      "HOM-015": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Home composer uses #232225,24px corners,white8.24% outline,Inter14 hint #C8C8C9 and54px normal minimum height.44px interaction targets surround34px visible action discs;this slightly adapts raw10px Figma padding to accessible hit areas. Narrow/enlarged-text layouts move the field above its actions;multiline drafts grow. It does not shrink text."
+      },
+      "HOM-016": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Home composer is active. Talk opens Chat with an unsent TextEditingValue including selection. Add/mic forward the existing ChatEntryAction plus draft;Send alone forwards the trimmed initial query once and transfers retry/error ownership to Chat. Open/media cancellation preserves the Home draft;explicit send clears the transferred Home message. Existing credit,permission and payment gates remain;recording requires an explicit Start recording tap. Tests cover duplicate intents,blank sends,Back and abandonment."
+      },
+      "HOM-017": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "No translated layout gap remains. Measured18px outer section rhythm plus the44px View all target replace the phantom~80px gap. Recent heading and rows flow immediately below the compact Talk block. Dynamic content/enlarged text may require scrolling;the actual full-shell capture includes navigation rather than treating its omission as a defect. Home vertical content insets now scroll with the content instead of reserving a fixed20px strip outside its viewport. A duplicate system-inset hypothesis was disproved and the proposed change removed."
+      },
+      "HOM-018": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Home-specific recent preview matches #1B1B1D,16px corners,1px white8.24% outline,14px inset,12px leading gap,36×40 icon container,#232225 and14/12px title/time hierarchy. Amount14/600 uses an explicit Inter glyph fallback. Settled previews omit a redundant success chip like reference Status Nil;Pending/Failed/Declined remain explicit. Long descriptions and amounts wrap or stack without discarded digits. Shared Wallet/list cards are unchanged."
+      },
+      "HOM-019": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Direction is derived from isIncoming/type,not a Netflix fixture or merchant description. Incoming uses+,outgoing uses−;green is reserved for settled incoming credits. Transfer arrows follow direction;payment uses a generic purchase icon because the feed exposes no merchant logo/category contract. Failed/pending amounts do not imply successful credit."
+      },
+      "HOM-023": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Shared shell bar now uses measured #1A1A1A,1px top outline,64px normal row,16px horizontal inset,24px icons and12px labels. Center action is52px with28px existing mark and filled selected Home treatment. Fixed targets and labels retain platform text scaling;when enlarged labels cannot fit, the bar scrolls horizontally with explicit focus order rather than splitting words or scaling text down. Bottom system inset is consumed once;bar hides while the keyboard is open. All tabs remain tested."
+      },
+      "HOM-024": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Live Figma interaction399-16182/I399-16182;502-7856 explicitly navigates to AI. Center action now opens existing AppRoutes.chat,with Chat history still available inside Chat. Opening it makes no chat-create or financial mutation. Shell callbacks enforce current route,foreground,session revision/account and existing passcode/email gates;duplicate openings and duplicate tab-frame intents are fenced."
+      },
+      "HOM-031": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Recent View all and detail callbacks now use the same owned _openTab/_openPage handoffs as shortcuts. Correct transaction IDs are preserved,duplicate activation is rejected,and cover/background/disposal/account/same-account-login tests cannot navigate from stale callbacks."
+      },
+      "HOM-032": {
+        "status": "home_screen_implemented_pending_visual_native_live_review",
+        "review_batch": "20-home-complete",
+        "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+        "prior_reviews": [],
+        "note": "Deferred media launch captures chat route,router location,session revision/account,verification/passcode gates and foreground lifecycle. Cover/return,background/return,disposal or session replacement permanently cancels the queued entry. Credit completion and the scheduled post-frame callback both check ownership. Existing picker/voice UI remains;this does not claim the later AI media-upload/execution flows are fully audited."
       }
     },
     "additional_review_items": [
@@ -11193,11 +11363,23 @@
         "kind": "implementation_flow_gap",
         "area": "Labelled quick-action semantics omit the button role",
         "status": "home_quick_actions_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "HOM-031",
+        "kind": "implementation_flow_gap",
+        "area": "Recent activity handoffs bypass the live Home owner",
+        "status": "home_screen_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "HOM-032",
+        "kind": "implementation_flow_gap",
+        "area": "Deferred Home media-entry intention lacks route/session ownership",
+        "status": "home_screen_implemented_pending_visual_native_live_review"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "home_parts1_2_implemented_pending_visual_native_live_review",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-home.md",
+    "implementation_status": "home_screen_implemented_pending_visual_native_live_review_with_data_exceptions",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-ai.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -11208,7 +11390,11 @@
       "scope": "No backend/provider contract change,no NIN collection. Separate identity journey not introduced."
     },
     "grouping_policy": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
-    "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
+    "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
+    "upstream_data_exceptions": [
+      "HOM-007",
+      "HOM-021"
+    ]
   },
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",

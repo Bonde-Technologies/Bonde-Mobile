@@ -138,6 +138,10 @@ class WalletRepository {
     return CardSpend(
       spent: data['cardSpent'] as String? ?? '0.00',
       limit: limit == '0.00' ? '' : limit,
+      monthlyBudget: data['monthlyBudget'] as String?,
+      monthlySpent: data['spent'] as String?,
+      periodStart: DateTime.tryParse(data['periodStart'] as String? ?? ''),
+      resetAt: DateTime.tryParse(data['resetAt'] as String? ?? ''),
     );
   }
 

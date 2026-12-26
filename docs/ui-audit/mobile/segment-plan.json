@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "home_parts1_2_implemented_pending_visual_native_live_review",
+  "status": "home_screen_implemented_pending_visual_native_live_review_with_data_exceptions",
   "user_instruction": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
   "workflow": [
     "Inventory all UI and non-UI gaps across the complete screen and its states",
@@ -13,7 +13,7 @@
   "active_segments": [
     "Home"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -551,7 +551,7 @@
         "Home",
         "Home(Empty)"
       ],
-      "status": "parts1_2_implemented_remaining_parts_pending",
+      "status": "implemented_pending_visual_native_live_review_with_data_exceptions",
       "finding_ids": [
         "HOM-001",
         "HOM-002",
@@ -582,7 +582,9 @@
         "HOM-027",
         "HOM-028",
         "HOM-029",
-        "HOM-030"
+        "HOM-030",
+        "HOM-031",
+        "HOM-032"
       ],
       "ui_content_or_feature_ids": [
         "HOM-001",
@@ -606,7 +608,9 @@
         "HOM-027",
         "HOM-028",
         "HOM-029",
-        "HOM-030"
+        "HOM-030",
+        "HOM-031",
+        "HOM-032"
       ],
       "decision_or_verification_ids": [
         "HOM-007",
@@ -620,26 +624,20 @@
         "HOM-025",
         "HOM-026"
       ],
-      "current_part": "Home screen: all30 findings in one segment; existing component evidence retained",
-      "next_part": "Complete remaining Home work and consolidated review before AI",
-      "part_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+      "current_part": "Complete Home screen and related states/flows",
+      "next_part": "AI after consolidated Home visual review",
+      "part_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
       "review_unit": "screen_segment",
       "evidence_batches": [
         "docs/ui-audit/mobile/segments/18-home-header-balance/review.html",
-        "docs/ui-audit/mobile/segments/19-home-quick-actions/review.html"
+        "docs/ui-audit/mobile/segments/19-home-quick-actions/review.html",
+        "docs/ui-audit/mobile/segments/20-home-complete/review.html"
       ],
       "consolidated_review": "docs/ui-audit/mobile/next-segment-home.md",
-      "remaining_scope_ids": [
-        "HOM-012",
-        "HOM-013",
-        "HOM-014",
-        "HOM-015",
-        "HOM-016",
-        "HOM-017",
-        "HOM-018",
-        "HOM-019",
-        "HOM-023",
-        "HOM-024"
+      "remaining_scope_ids": [],
+      "upstream_data_exceptions_ids": [
+        "HOM-007",
+        "HOM-021"
       ]
     },
     {
@@ -1540,10 +1538,22 @@
       "kind": "implementation_flow_gap",
       "area": "Labelled quick-action semantics omit the button role",
       "status": "home_quick_actions_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-031",
+      "kind": "implementation_flow_gap",
+      "area": "Recent activity handoffs bypass the live Home owner",
+      "status": "home_screen_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-032",
+      "kind": "implementation_flow_gap",
+      "area": "Deferred Home media-entry intention lacks route/session ownership",
+      "status": "home_screen_implemented_pending_visual_native_live_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
-  "total_record_count": 436,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+  "total_record_count": 438,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1553,7 +1563,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-home.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-ai.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

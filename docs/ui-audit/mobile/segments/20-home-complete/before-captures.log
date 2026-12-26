@@ -1,0 +1,274 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: before full shell filled 390x844
+00:01 +1: before full shell budgeted 390x844
+00:01 +2: before full shell empty 390x844
+00:02 +3: before full shell long-copy 390x844
+00:02 +4: before full shell filled 320x568
+00:03 +5: before full shell budgeted 320x568
+00:03 +6: before full shell empty 320x568
+00:04 +7: before full shell long-copy 320x568
+00:04 +8: before full shell filled 360x640-text150
+00:05 +9: before full shell budgeted 360x640-text150
+00:06 +10: before full shell empty 360x640-text150
+00:06 +11: before full shell long-copy 360x640-text150
+00:07 +12: before full shell filled 414x896
+00:08 +13: before full shell budgeted 414x896
+00:08 +14: before full shell empty 414x896
+00:09 +15: before full shell long-copy 414x896
+00:10 +16: before full shell filled 430x932-text200
+00:10 +17: before full shell budgeted 430x932-text200
+00:11 +18: before full shell empty 430x932-text200
+00:12 +19: before full shell long-copy 430x932-text200
+00:13 +20: before full shell filled 568x320-landscape
+00:13 +21: before full shell budgeted 568x320-landscape
+00:14 +22: before full shell empty 568x320-landscape
+00:14 +23: before full shell long-copy 568x320-landscape
+00:15 +24: before full shell filled 600x960-foldable
+00:16 +25: before full shell budgeted 600x960-foldable
+00:17 +26: before full shell empty 600x960-foldable
+00:17 +27: before full shell long-copy 600x960-foldable
+00:18 +28: before full shell filled 320x568-text200
+00:19 +29: before full shell budgeted 320x568-text200
+00:19 +30: before full shell empty 320x568-text200
+00:20 +31: before full shell long-copy 320x568-text200
+00:20 +32: before full shell filled 844x390-notched
+00:21 +33: before full shell budgeted 844x390-notched
+00:22 +34: before full shell empty 844x390-notched
+00:22 +35: before full shell long-copy 844x390-notched
+00:23 +36: before full shell filled 844x390-notched-text200
+00:23 +37: before full shell budgeted 844x390-notched-text200
+00:24 +38: before full shell empty 844x390-notched-text200
+00:25 +39: before full shell long-copy 844x390-notched-text200
+00:25 +40: before full shell filled 390x844-keyboard
+00:26 +41: before full shell budgeted 390x844-keyboard
+00:26 +42: before full shell empty 390x844-keyboard
+00:27 +43: before full shell long-copy 390x844-keyboard
+00:28 +44: before full shell state loading 390x844
+00:28 +45: before full shell state stale 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:131:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:28 +46: before full shell state failure 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:131:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:28 +47: before full shell state partial 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:29 +48: before full shell state hidden 390x844
+00:29 +49: before full shell state loading 320x568-text200
+00:30 +50: before full shell state stale 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:131:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:30 +51: before full shell state failure 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:131:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:30 +52: before full shell state partial 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/captures_test.dart:138:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:216:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:31 +53: before full shell state hidden 320x568-text200
+00:32 +54: (tearDownAll)
+00:32 +54: All tests passed!

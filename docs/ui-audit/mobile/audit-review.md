@@ -4,7 +4,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Home—all UI and flow gaps](next-segment-home.md). Remaining Insight/Talk, chat entry, recent transactions and bottom navigation are tasks within Home. Complete the screen review before moving to AI. Physical Android/iOS and live verification remain separate.
+**Active consolidated segment:** [Home full-screen review](next-segment-home.md),implemented pending visual/native/live review,with two explicit upstream data exceptions. [Before/after gallery](segments/20-home-complete/review.html).
+
+**Next proposed segment:** [AI—complete screen and related flows](next-segment-ai.md),not started.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>
@@ -59,7 +61,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 6 | Biometrics | 39 | implementation_complete_pending_visual_and_physical_ios_review |
 | 7 | Passcode | 30 | implemented_pending_visual_native_live_review |
 | 8 | KYC | 22 | unified_banking_details_implemented_pending_visual_native_live_review |
-| 9 | Home | 30 | parts1_2_implemented_remaining_parts_pending |
+| 9 | Home | 32 | implemented_pending_visual_native_live_review_with_data_exceptions |
 | 10 | AI | 35 | not_started |
 | 11 | Agent Cards | 37 | not_started |
 | 12 | Approval Center | 31 | not_started |
@@ -68,7 +70,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All434 prior canonical finding objects remain unchanged. HOM-029/030 record reproduced quick-action ownership and labelled-button semantics gaps;436 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
+All436 prior canonical finding objects remain unchanged. HOM-031/032 record recent-activity and deferred media-entry ownership;438 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
 
 Prior genuine Android native prompt verification remains recorded in [native results](segments/09-biometrics-prompt/native-os/review.html). This recovery batch uses controlled native/API/storage outcomes and fresh coordinator instances; it does not certify a real server mutation, process termination, physical secure-storage failure or iOS runtime. Test suites overlap and must not be summed.
 

@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:flutter/semantics.dart';
+
 import '../theme/app_palette.dart';
-import '../utils/responsive.dart';
 
 /// A single destination in a [BondeBottomNavBar].
 class BondeNavItem {
@@ -31,9 +32,8 @@ class BondeBottomNavBar extends StatelessWidget {
     this.activeBackgroundColor = _fabColor,
   });
 
-  static const _barColor = Color(0xFF18181B);
-  static const _fabColor = Color(0xFFFF4500);
-  static const _fabBorderColor = Color(0xFF121214);
+  static const _barColor = Color(0xFF1A1A1A);
+  static const _fabColor = Color(0xFFFF4B00);
 
   static const List<BondeNavItem> defaultItems = <BondeNavItem>[
     BondeNavItem(iconAsset: 'assets/icons/navbar/home.png', label: 'Home'),
@@ -55,98 +55,130 @@ class BondeBottomNavBar extends StatelessWidget {
   final Color activeBackgroundColor;
 
   @override
-  Widget build(BuildContext context) {
-    final double bottomInset = MediaQuery.paddingOf(context).bottom;
-    final double bottomSpacer = math.max(context.dsH(12), bottomInset);
-    // Keep the icon/label row readable at large text sizes and preserve a
-    // full tap target even on short phones. System insets are never scaled.
-    final double contentHeight = math.max(
-      kMinInteractiveDimension,
-      context.dsR(24) +
-          context.dsH(12) +
-          MediaQuery.textScalerOf(context).scale(context.dsSp(12)) * 1.3,
-    );
-    final double overhang = context.dsR(12);
-    final double barHeight = contentHeight + bottomSpacer;
-    final double actionSize = math.max(
-      kMinInteractiveDimension,
-      context.dsR(64),
-    );
-
-    return Container(
-      height: barHeight + overhang,
-      color: Colors.transparent,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,
-        children: <Widget>[
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: barHeight,
-              decoration: BoxDecoration(color: backgroundColor),
-              child: Column(
-                children: <Widget>[
-                  Expanded(
-                    child: Row(
-                      children: <Widget>[
-                        for (int slot = 0; slot < items.length + 1; slot++)
-                          if (slot == 2)
-                            const Expanded(child: SizedBox.shrink())
-                          else
-                            Expanded(
-                              child: _NavItem(
-                                index: slot < 2 ? slot : slot - 1,
-                                item: items[slot < 2 ? slot : slot - 1],
-                                isSelected:
-                                    currentIndex ==
-                                    (slot < 2 ? slot : slot - 1),
-                                activeColor: activeColor,
-                                inactiveColor: inactiveColor,
-                                onTap: onDestinationSelected,
-                              ),
-                            ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: bottomSpacer),
-                ],
-              ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final padding = MediaQuery.paddingOf(context);
+      final width = math.min(600.0, constraints.maxWidth - padding.horizontal);
+      final widths = <double>[];
+      var labelHeight = 16.0;
+      for (final item in items) {
+        final painter = TextPainter(
+          text: TextSpan(
+            text: item.label,
+            style: const TextStyle(
+              fontFamily: 'Geist',
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              height: 1.3,
             ),
           ),
-          Positioned(
-            bottom: bottomSpacer + (contentHeight - actionSize) / 2,
-            child: Semantics(
-              label: 'Open chat list',
-              button: true,
-              child: GestureDetector(
-                key: const Key('bonde-nav-action'),
-                onTap: onActionTap,
-                child: Container(
-                  width: actionSize,
-                  height: actionSize,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: activeBackgroundColor,
-                    border: Border.all(color: _fabBorderColor, width: 4),
-                  ),
-                  child: Center(
-                    child: Image.asset(
-                      'assets/icons/navbar/logomark.png',
-                      width: context.dsR(32),
-                      height: context.dsR(32),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout();
+        widths.add(math.max(48, painter.width + 8));
+        labelHeight = math.max(labelHeight, painter.height);
+        painter.dispose();
+      }
+      final minimumWidth = widths.fold(84.0, (sum, item) => sum + item);
+      final layoutWidth = math.max(width, minimumWidth);
+      final extra = (layoutWidth - minimumWidth) / items.length;
+      final contentHeight = math.max(64.0, 24 + 4 + labelHeight + 16);
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          border: Border(
+            top: BorderSide(color: Colors.white.withValues(alpha: .0824)),
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            padding.left,
+            0,
+            padding.right,
+            math.max(12, padding.bottom),
+          ),
+          child: Align(
+            heightFactor: 1,
+            child: SizedBox(
+              width: width,
+              height: contentHeight,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: SizedBox(
+                  width: layoutWidth,
+                  height: contentHeight,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: FocusTraversalGroup(
+                      policy: OrderedTraversalPolicy(),
+                      child: Row(
+                        children: [
+                          for (var slot = 0; slot < items.length + 1; slot++)
+                            if (slot == 2)
+                              FocusTraversalOrder(
+                                order: const NumericFocusOrder(2),
+                                child: Semantics(
+                                  sortKey: const OrdinalSortKey(2),
+                                  label: 'Talk to Bonde',
+                                  button: true,
+                                  enabled: onActionTap != null,
+                                  child: Tooltip(
+                                    message: 'Talk to Bonde',
+                                    child: Material(
+                                      color: activeBackgroundColor,
+                                      shape: const CircleBorder(),
+                                      child: InkWell(
+                                        key: const Key('bonde-nav-action'),
+                                        onTap: onActionTap,
+                                        customBorder: const CircleBorder(),
+                                        child: SizedBox(
+                                          width: 52,
+                                          height: 52,
+                                          child: Center(
+                                            child: Image.asset(
+                                              'assets/icons/navbar/logomark.png',
+                                              width: 28,
+                                              height: 28,
+                                              excludeFromSemantics: true,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            else
+                              SizedBox(
+                                width:
+                                    widths[slot < 2 ? slot : slot - 1] + extra,
+                                child: FocusTraversalOrder(
+                                  order: NumericFocusOrder(slot.toDouble()),
+                                  child: _NavItem(
+                                    index: slot < 2 ? slot : slot - 1,
+                                    item: items[slot < 2 ? slot : slot - 1],
+                                    isSelected:
+                                        currentIndex ==
+                                        (slot < 2 ? slot : slot - 1),
+                                    activeColor: activeColor,
+                                    inactiveColor: inactiveColor,
+                                    onTap: onDestinationSelected,
+                                    order: slot,
+                                  ),
+                                ),
+                              ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      );
+    },
+  );
 }
 
 class _NavItem extends StatelessWidget {
@@ -157,48 +189,52 @@ class _NavItem extends StatelessWidget {
     required this.activeColor,
     required this.inactiveColor,
     required this.onTap,
+    required this.order,
   });
-
-  final int index;
+  final int index, order;
   final BondeNavItem item;
   final bool isSelected;
-  final Color activeColor;
-  final Color inactiveColor;
+  final Color activeColor, inactiveColor;
   final ValueChanged<int> onTap;
-
   @override
   Widget build(BuildContext context) {
-    final Color color = isSelected ? activeColor : inactiveColor;
-
-    return InkWell(
-      onTap: () => onTap(index),
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      child: Padding(
-        padding: EdgeInsets.only(top: context.dsH(8.0)),
+    final color = isSelected ? activeColor : inactiveColor;
+    return Semantics(
+      sortKey: OrdinalSortKey(order.toDouble()),
+      selected: isSelected,
+      button: true,
+      child: InkWell(
+        onTap: () => onTap(index),
+        borderRadius: BorderRadius.circular(8),
         child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.center,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
+              children: [
                 ColorFiltered(
                   colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-                  child: Image.asset(
-                    item.iconAsset,
-                    width: context.dsR(24),
-                    height: context.dsR(24),
-                  ),
+                  child: index == 0 && isSelected
+                      ? const Icon(
+                          Icons.home_rounded,
+                          size: 24,
+                          color: Colors.white,
+                        )
+                      : Image.asset(
+                          item.iconAsset,
+                          width: 24,
+                          height: 24,
+                          excludeFromSemantics: true,
+                        ),
                 ),
-                SizedBox(height: context.dsH(4)),
+                const SizedBox(height: 4),
                 Text(
                   item.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontSize: 12,
+                    height: 1.3,
                     color: color,
-                    fontSize: context.dsSp(12),
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),

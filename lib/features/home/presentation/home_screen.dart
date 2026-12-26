@@ -9,15 +9,11 @@ import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
-import 'package:bonde/core/utils/date_helpers.dart';
 import 'package:bonde/core/utils/money_formatter.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_insight_overlay.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
-import 'package:bonde/core/widgets/bonde_transaction_card.dart';
-import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
@@ -37,8 +33,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../chats/presentation/chat_screen.dart';
 import 'home_action_owner.dart';
 import 'home_cubit.dart';
+import 'widgets/home_insight_copy.dart';
+import 'widgets/home_insight_talk.dart';
+import 'widgets/home_transaction_card.dart';
 
 /// Home owns the waiting UI while session checks resolve. Dashboard reads and
 /// cached account data are only exposed after the existing gates are satisfied.
@@ -163,6 +163,7 @@ class _HomeContent extends StatefulWidget {
 class _HomeContentState extends State<_HomeContent>
     with WidgetsBindingObserver {
   bool _isVerifying = false;
+  final _draft = TextEditingController();
   NotificationCubit? _notifications;
   HomeActionOwner? _headerIntent;
 
@@ -192,6 +193,7 @@ class _HomeContentState extends State<_HomeContent>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _headerIntent?.dispose();
+    _draft.dispose();
     _notifications?.hasUnread.removeListener(_unreadChanged);
     super.dispose();
   }
@@ -234,6 +236,31 @@ class _HomeContentState extends State<_HomeContent>
       // Hold this intent through the frame that applies the tab change.
       WidgetsBinding.instance.addPostFrameCallback((_) => owner.dispose());
       WidgetsBinding.instance.scheduleFrame();
+    }
+  }
+
+  Future<void> _openChat({bool send = false, ChatEntryAction? action}) async {
+    if (!mounted) return;
+    if (send && _draft.text.trim().isEmpty) return;
+    final owner = _beginAction();
+    if (owner == null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    final text = _draft.text.trim();
+    try {
+      final opened = owner.navigate(
+        () => context.push<Object?>(
+          AppRoutes.chat,
+          extra: send
+              ? text
+              : ChatEntryRequest(draft: _draft.value, action: action),
+        ),
+      );
+      // Explicit send transfers this message to Chat, including retry/error UI.
+      // Merely opening Chat or a media picker retains the Home draft.
+      if (send) _draft.clear();
+      await opened;
+    } finally {
+      owner.dispose();
     }
   }
 
@@ -300,127 +327,118 @@ class _HomeContentState extends State<_HomeContent>
 
     return BondeRefreshable(
       onRefresh: _refresh,
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: context.dsH(12)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          HomeTopBar(
-            hasUnreadNotifications: _notifications?.hasUnread.value ?? false,
-            firstName: profile?.firstName ?? 'there',
-            initials: profile?.initials ?? '?',
-            avatarUrl: profile?.avatarUrl,
-            onNotificationsTap: _openNotifications,
-            onProfileTap: () => _openPage(AppRoutes.profile),
-          ),
-          const SizedBox(height: 24),
-          if (state.error case final message?) ...[
-            Semantics(
-              liveRegion: true,
-              child: Padding(
-                padding: EdgeInsets.only(bottom: context.dsH(16)),
-                child: Text(
-                  message,
-                  style: Theme.of(context).textTheme.bodyMedium,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            HomeTopBar(
+              hasUnreadNotifications: _notifications?.hasUnread.value ?? false,
+              firstName: profile?.firstName ?? 'there',
+              initials: profile?.initials ?? '?',
+              avatarUrl: profile?.avatarUrl,
+              onNotificationsTap: _openNotifications,
+              onProfileTap: () => _openPage(AppRoutes.profile),
+            ),
+            const SizedBox(height: 18),
+            if (state.error case final message?) ...[
+              Semantics(
+                liveRegion: true,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: context.dsH(16)),
+                  child: Text(
+                    message,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
                 ),
               ),
+            ],
+            HomeBalanceCard(
+              balance: state.balance == null
+                  ? '—'
+                  : MoneyFormatter.format(
+                      state.balance!.balance,
+                      prefix: _symbolFor(state.balance!.currency),
+                    ),
+              active:
+                  state.balance?.isActive == true &&
+                  !RegExp(r'^-?0+(?:\.0+)?$').hasMatch(state.balance!.balance),
             ),
-          ],
-          HomeBalanceCard(
-            balance: state.balance == null
-                ? '—'
-                : MoneyFormatter.format(
-                    state.balance!.balance,
-                    prefix: _symbolFor(state.balance!.currency),
-                  ),
-            active:
-                state.balance?.isActive == true &&
-                !RegExp(r'^-?0+(?:\.0+)?$').hasMatch(state.balance!.balance),
-          ),
-          if (profile != null && !profile.emailVerified) ...<Widget>[
-            SizedBox(height: context.dsH(16)),
-            HomeVerifyBanner(
-              isLoading: _isVerifying,
-              onAction: () => _resendVerification(profile.email),
-            ),
-          ],
-          if (profile != null &&
-              (!profile.phoneVerified ||
-                  !profile.identityVerified)) ...<Widget>[
-            const SizedBox(height: 16),
-            VerificationBannerCarousel(
-              banners: <Widget>[
-                if (!profile.phoneVerified)
-                  PhoneVerificationBanner(
-                    isPhoneVerified: profile.phoneVerified,
-                    onVerifyPressed: () =>
-                        _openPage(AppRoutes.phoneVerification),
-                    onSkipPressed: () {},
-                    onCancelPressed: () {},
-                  ),
-                if (!profile.identityVerified)
-                  KycBanner(
-                    onAction: () => _openPage(AppRoutes.kycVerification),
-                  ),
-              ],
-            ),
-          ],
-          SizedBox(height: context.dsH(24)),
-          HomeQuickActions(
-            actions: <HomeQuickAction>[
-              HomeQuickAction(
-                label: 'Fund Wallet',
-                iconAsset: 'assets/icons/home/fund_wallet.png',
-                onTap: () => _openPage(AppRoutes.fundWallet),
-              ),
-              HomeQuickAction(
-                label: 'Create Card',
-                iconAsset: 'assets/icons/home/create_card.png',
-                onTap: () => _openPage(AppRoutes.createCard),
-              ),
-              HomeQuickAction(
-                label: 'Approvals',
-                iconAsset: 'assets/icons/home/approvals.png',
-                onTap: () => _openPage(AppRoutes.approvals),
-              ),
-              HomeQuickAction(
-                label: 'Activity',
-                iconAsset: 'assets/icons/home/activity.png',
-                onTap: () => _openTab(AppRoutes.transactions),
+            if (profile != null && !profile.emailVerified) ...<Widget>[
+              SizedBox(height: context.dsH(16)),
+              HomeVerifyBanner(
+                isLoading: _isVerifying,
+                onAction: () => _resendVerification(profile.email),
               ),
             ],
-          ),
-          SizedBox(height: context.dsH(24)),
-          BondeInsightOverlay(
-            insightTitle: 'Bonde Insight',
-            insightBody: _insightBody(spend),
-            talkTitle: 'Talk to Bonde',
-            talkSubtitle:
-                'Ask about your finance, budget management, or subscriptions.',
-            interactive: false,
-          ),
-          SizedBox(height: context.dsH(28)),
-          _RecentTransactions(
-            transactions: state.transactions,
-            onViewAll: () => context.go(AppRoutes.transactions),
-            onTransactionTap: (transaction) => context.push(
-              AppRoutes.transactionDetail.withArg(transaction.id),
+            if (profile != null &&
+                (!profile.phoneVerified ||
+                    !profile.identityVerified)) ...<Widget>[
+              const SizedBox(height: 16),
+              VerificationBannerCarousel(
+                banners: <Widget>[
+                  if (!profile.phoneVerified)
+                    PhoneVerificationBanner(
+                      isPhoneVerified: profile.phoneVerified,
+                      onVerifyPressed: () =>
+                          _openPage(AppRoutes.phoneVerification),
+                      onSkipPressed: () {},
+                      onCancelPressed: () {},
+                    ),
+                  if (!profile.identityVerified)
+                    KycBanner(
+                      onAction: () => _openPage(AppRoutes.kycVerification),
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 18),
+            HomeQuickActions(
+              actions: <HomeQuickAction>[
+                HomeQuickAction(
+                  label: 'Fund Wallet',
+                  iconAsset: 'assets/icons/home/fund_wallet.png',
+                  onTap: () => _openPage(AppRoutes.fundWallet),
+                ),
+                HomeQuickAction(
+                  label: 'Create Card',
+                  iconAsset: 'assets/icons/home/create_card.png',
+                  onTap: () => _openPage(AppRoutes.createCard),
+                ),
+                HomeQuickAction(
+                  label: 'Approvals',
+                  iconAsset: 'assets/icons/home/approvals.png',
+                  onTap: () => _openPage(AppRoutes.approvals),
+                ),
+                HomeQuickAction(
+                  label: 'Activity',
+                  iconAsset: 'assets/icons/home/activity.png',
+                  onTap: () => _openTab(AppRoutes.transactions),
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 18),
+            HomeInsightTalk(
+              insight: homeInsightBody(spend),
+              controller: _draft,
+              onOpen: () => _openChat(),
+              onSend: () => _openChat(send: true),
+              onAdd: () => _openChat(action: ChatEntryAction.attachment),
+              onMic: () => _openChat(action: ChatEntryAction.voice),
+            ),
+            const SizedBox(height: 18),
+            _RecentTransactions(
+              transactions: state.transactions,
+              onViewAll: () => _openTab(AppRoutes.transactions),
+              onTransactionTap: (transaction) => _openPage(
+                AppRoutes.transactionDetail.withArg(transaction.id),
+              ),
+            ),
+          ],
+        ),
       ),
     );
-  }
-
-  /// Spending covers all cards; budgets cover only active budgeted cards.
-  /// Keep these separate so unrelated purchases do not appear to exceed a cap.
-  String _insightBody(CardSpend? spend) {
-    if (spend == null) return 'Add a card to track your spending.';
-    final purchases =
-        'Card purchases this month: ${MoneyFormatter.format(spend.spent)}.';
-    if (!spend.hasLimit) {
-      return '$purchases Set a card budget to manage monthly spending.';
-    }
-    return '$purchases Active monthly card budgets: ${MoneyFormatter.format(spend.limit)}.';
   }
 }
 
@@ -428,24 +446,6 @@ class _HomeContentState extends State<_HomeContent>
 /// to the code so an unexpected currency is still legible.
 String _symbolFor(String currency) =>
     currency.toUpperCase() == 'NGN' ? '₦' : '$currency ';
-
-IconData _iconFor(HomeTransactionType type) => switch (type) {
-  HomeTransactionType.deposit => Icons.south_west_rounded,
-  HomeTransactionType.withdrawal => Icons.north_east_rounded,
-  HomeTransactionType.payment => Icons.shopping_bag_outlined,
-  HomeTransactionType.transfer => Icons.swap_horiz_rounded,
-};
-
-BondeTransactionStatus? _badgeFor(HomeTransaction transaction) {
-  if (transaction.status == HomeTransactionStatus.fail) {
-    return BondeTransactionStatus.failed;
-  }
-  if (transaction.approvalStatus == HomeApprovalStatus.declined) {
-    return BondeTransactionStatus.declined;
-  }
-  if (!transaction.isSettled) return BondeTransactionStatus.pending;
-  return BondeTransactionStatus.successful;
-}
 
 /// Recent transactions list on the home screen.
 class _RecentTransactions extends StatelessWidget {
@@ -468,24 +468,13 @@ class _RecentTransactions extends StatelessWidget {
         actionLabel: 'View all',
         onAction: onViewAll,
       ),
-      SizedBox(height: context.dsH(16)),
       if (transactions.isNotEmpty)
         for (final HomeTransaction transaction in transactions)
           Padding(
             padding: EdgeInsets.only(bottom: context.dsH(10)),
-            child: BondeTransactionCard(
+            child: HomeTransactionCard(
               key: ValueKey<String>(transaction.id),
-              title: transaction.title,
-              subtitle:
-                  '${DateHelpers.relative(transaction.createdAt)}, '
-                  '${DateHelpers.time(transaction.createdAt)}',
-              amount: MoneyFormatter.format(
-                transaction.amount,
-                prefix: _symbolFor(transaction.currency),
-              ),
-              leadingIcon: _iconFor(transaction.type),
-              isPositive: transaction.isPositive,
-              status: _badgeFor(transaction),
+              transaction: transaction,
               onTap: () => onTransactionTap(transaction),
             ),
           )
@@ -533,7 +522,7 @@ class _HomeSkeleton extends StatelessWidget {
         SkeletonBox(height: context.dsH(60), radius: context.dsR(16)),
         SizedBox(height: context.dsH(24)),
         SkeletonBox(height: context.dsH(180), radius: context.dsR(24)),
-        SizedBox(height: context.dsH(28)),
+        const SizedBox(height: 28),
         SkeletonBox(height: context.dsH(20), radius: context.dsR(8)),
         SizedBox(height: context.dsH(16)),
         for (int i = 0; i < 3; i++) ...<Widget>[

@@ -14,7 +14,7 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 6 | Biometrics | 39 | [05-biometrics-setup](segments/05-biometrics-setup/review.html) · [06-biometrics-scans](segments/06-biometrics-scans/review.html) · [07-biometrics-results](segments/07-biometrics-results/review.html) · [08-biometrics-capability](segments/08-biometrics-capability/review.html) · [09-biometrics-prompt](segments/09-biometrics-prompt/review.html) · [10-biometrics-enrollment](segments/10-biometrics-enrollment/review.html) |
 | 7 | Passcode | 30 | [11-passcode-create-confirm](segments/11-passcode-create-confirm/review.html) · [12-passcode-entry](segments/12-passcode-entry/review.html) · [13-passcode-success](segments/13-passcode-success/review.html) |
 | 8 | KYC | 22 | [14-kyc-entry](segments/14-kyc-entry/review.html) · [15-kyc-submission](segments/15-kyc-submission/review.html) · [16-legacy-banking-handoff](segments/16-legacy-banking-handoff/review.html) · [17-unified-banking-details](segments/17-unified-banking-details/review.html) |
-| 9 | [Home](next-segment-home.md) | 30 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) |
+| 9 | [Home](next-segment-home.md) | 32 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) · [20-home-complete](segments/20-home-complete/review.html) |
 | 10 | AI | 35 | Not started |
 | 11 | Agent Cards | 37 | Not started |
 | 12 | Approval Center | 31 | Not started |
@@ -23,6 +23,6 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 15 | Transactions and Receipts | 29 | Not started |
 | 16 | Profile and Settings | 39 | Not started |
 
-Home is the active segment. Header, balance, reminders and quick actions have implementation evidence. Insight/Talk and chat entry, recent transactions and bottom navigation belong to the same Home segment and remain pending. The next segment is AI after the Home review.
+Home is the active segment,with its supported implementation consolidated and pending visual/native/live review. Daily-change data and promotion eligibility/deadline remain explicit upstream exceptions. The next segment is [AI](next-segment-ai.md) after Home review.
 
-All436 canonical findings and their IDs remain unchanged. Historical evidence folders and commits are preserved; this consolidation changes the review organization.
+All438 canonical findings and their IDs remain unchanged. Historical evidence folders and commits are preserved; this consolidation changes the review organization.

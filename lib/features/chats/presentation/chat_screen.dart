@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
+import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
@@ -18,6 +19,7 @@ import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/presentation/enter_passcode_screen.dart';
 import '../../wallet/data/wallet_repository.dart';
 import '../data/chat_models.dart';
@@ -31,17 +33,27 @@ import 'widgets/chat_discovery_card.dart';
 import 'widgets/chat_product_card.dart';
 import 'widgets/chat_subscription_card.dart';
 
+/// An unsent Home draft plus an optional media-entry intention. Unlike
+/// initialQuery this never submits a message merely by opening Chat.
+class ChatEntryRequest {
+  const ChatEntryRequest({required this.draft, this.action});
+  final TextEditingValue draft;
+  final ChatEntryAction? action;
+}
+
 class ChatScreen extends StatefulWidget {
   const ChatScreen({
     super.key,
     this.chatId,
     this.initialQuery,
     this.initialAction,
+    this.initialDraft,
     this.repository,
     this.cubit,
   });
   final String? chatId, initialQuery;
   final ChatEntryAction? initialAction;
+  final TextEditingValue? initialDraft;
   final ChatsRepository? repository;
   final ChatCubit? cubit;
   @override
@@ -61,6 +73,51 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   bool _initializing = true;
   bool _mediaBusy = false;
   bool _initialActionHandled = false;
+  bool _entryRetired = false;
+  SessionCubit? _entrySession;
+  int? _entryRevision;
+  String? _entryAccount;
+  ModalRoute<dynamic>? _entryRoute;
+  GoRouter? _entryRouter;
+  String? _entryLocation;
+  StreamSubscription<SessionState>? _entryChanges;
+  bool get _entryActive {
+    final state = _entrySession?.state;
+    return mounted &&
+        !_entryRetired &&
+        _entryRoute?.isCurrent == true &&
+        _entrySession?.enrollmentRevision == _entryRevision &&
+        state is SessionAuthenticated &&
+        state.user?.id == _entryAccount &&
+        state.user?.isEmailVerified == true &&
+        state.passcodeSet == true &&
+        (!state.isRestoredSession || state.passcodeUnlocked) &&
+        (WidgetsBinding.instance.lifecycleState == null ||
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.resumed);
+  }
+
+  void _observeEntry() {
+    if ((_entryRoute?.secondaryAnimation?.value ?? 0) > 0 ||
+        (_entryRouter != null &&
+            _entryRouter!.state.uri.toString() != _entryLocation)) {
+      _entryRetired = true;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_entryRoute == null) {
+      _entryRoute = ModalRoute.of(context);
+      _entryRoute?.secondaryAnimation?.addListener(_observeEntry);
+      _entryRouter = GoRouter.maybeOf(context);
+      _entryLocation = _entryRouter?.state.uri.toString();
+      _entryRouter?.routerDelegate.addListener(_observeEntry);
+    }
+    if (_entryRoute?.isCurrent == false) _entryRetired = true;
+  }
+
   final List<ChatFile> _files = [];
   void _mediaError(Object error) {
     if (mounted) {
@@ -198,6 +255,27 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     walletRevision.addListener(_creditsChanged);
+    if (widget.initialAction != null) {
+      try {
+        _entrySession = context.read<SessionCubit>();
+      } on ProviderNotFoundException {
+        _entrySession = null;
+      }
+      _entryRevision = _entrySession?.enrollmentRevision;
+      final state = _entrySession?.state;
+      _entryAccount = state is SessionAuthenticated ? state.user?.id : null;
+      _entryChanges = _entrySession?.stream.listen((state) {
+        if (_entrySession?.enrollmentRevision != _entryRevision ||
+            state is! SessionAuthenticated ||
+            state.user?.id != _entryAccount ||
+            state.user?.isEmailVerified != true ||
+            state.passcodeSet != true ||
+            (state.isRestoredSession && !state.passcodeUnlocked)) {
+          _entryRetired = true;
+        }
+      });
+    }
+    if (widget.initialDraft != null) _input.value = widget.initialDraft!;
     _initialize();
   }
 
@@ -205,6 +283,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if ([
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.detached,
+    ].contains(state)) {
+      _entryRetired = true;
+    }
     if (state == AppLifecycleState.resumed) unawaited(_cubit.refreshCredits());
   }
 
@@ -225,10 +310,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (query != null && query.isNotEmpty) await _cubit.send(query);
     if (!_initialActionHandled &&
         widget.initialAction != null &&
-        _cubit.state.canChat) {
+        _cubit.state.canChat &&
+        _entryActive) {
       _initialActionHandled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
+        if (!_entryActive) return;
         switch (widget.initialAction!) {
           case ChatEntryAction.attachment:
             unawaited(_pickFile());
@@ -257,6 +343,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         unawaited(_cubit.repository.removeFile(id, file.id).catchError((_) {}));
       }
     }
+    _entryChanges?.cancel();
+    _entryRouter?.routerDelegate.removeListener(_observeEntry);
+    _entryRoute?.secondaryAnimation?.removeListener(_observeEntry);
     _input.dispose();
     _focus.dispose();
     _scroll.dispose();

@@ -153,17 +153,21 @@ sealed class UserProfile with _$UserProfile {
 String _initial(String part) =>
     String.fromCharCode(part.runes.first).toUpperCase();
 
-/// Card spend roll-up backing the Bonde Insight copy.
-///
-/// [spent] is `CardDto.totalSpent`, which the backend tracks cumulatively and
-/// does **not** scope to a calendar period — hence the neutral "spent against"
-/// wording rather than "used this month".
+/// Current UTC-month card totals plus optional wallet-budget metadata from the
+/// same existing GET /wallet/budget response. Card spend and active card caps
+/// are separate cohorts; only wallet spent/monthlyBudget form a budget ratio.
 @freezed
 sealed class CardSpend with _$CardSpend {
   const CardSpend._();
 
-  const factory CardSpend({required String spent, required String limit}) =
-      _CardSpend;
+  const factory CardSpend({
+    required String spent,
+    required String limit,
+    String? monthlyBudget,
+    String? monthlySpent,
+    DateTime? periodStart,
+    DateTime? resetAt,
+  }) = _CardSpend;
 
   factory CardSpend.fromJson(Map<String, dynamic> json) =>
       _$CardSpendFromJson(json);

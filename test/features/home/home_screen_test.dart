@@ -14,8 +14,6 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_transaction_card.dart';
-import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/home/data/home_models.dart';
@@ -23,6 +21,7 @@ import 'package:bonde/features/home/data/home_repository.dart';
 import 'package:bonde/features/home/presentation/home_cubit.dart';
 import 'package:bonde/features/home/presentation/home_screen.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
+import 'package:bonde/features/home/presentation/widgets/home_transaction_card.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
@@ -426,28 +425,24 @@ void main() {
     expect(badge().isLabelVisible, isTrue);
   });
 
-  testWidgets('home chat card and controls stay inactive', (tester) async {
-    await pumpHome(tester);
-    final targets = [
-      find.text('Talk to Bonde'),
-      find.byType(TextField),
-      find.byIcon(Icons.add),
-      find.byTooltip('Voice input'),
-      find.bySemanticsLabel('Send message'),
-    ];
-    for (final target in targets) {
-      await tester.ensureVisible(target);
-      await tester.tap(target, warnIfMissed: false);
+  testWidgets(
+    'Home composer accepts a draft and sends only on explicit submission',
+    (tester) async {
+      await pumpHome(tester);
+      final field = find.byKey(const Key('home-chat-draft'));
+      expect(tester.widget<TextField>(field).enabled, isNot(false));
+      await tester.ensureVisible(field);
+      await tester.enterText(field, '  Explain my budget  ');
       await tester.pumpAndSettle();
-      expect(
-        router.routerDelegate.currentConfiguration.uri.path,
-        AppRoutes.home,
-      );
-      expect(router.canPop(), isFalse);
-      expect(tester.testTextInput.isVisible, isFalse);
-    }
-    expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
-  });
+      expect(router.state.uri.path, AppRoutes.home);
+      final send = find.byTooltip('Send message');
+      await tester.ensureVisible(send);
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, AppRoutes.chat);
+      expect(find.text('Chat: Explain my budget'), findsOneWidget);
+    },
+  );
   testWidgets('greets the user and shows the balance and recent activity', (
     tester,
   ) async {
@@ -777,13 +772,12 @@ void main() {
 
     await pumpHome(tester);
 
-    expect(find.byType(BondeTransactionCard), findsNWidgets(4));
-    expect(find.byType(BondeTransactionTile), findsNWidgets(4));
+    expect(find.byType(HomeTransactionCard), findsNWidgets(4));
     expect(find.text('Pending'), findsOneWidget);
     expect(find.text('Failed'), findsOneWidget);
     expect(find.text('Declined'), findsOneWidget);
-    // Home uses the same settled-status badge as the transaction list.
-    expect(find.text('Successful'), findsOneWidget);
+    // The compact settled preview needs no status chip; exceptions remain explicit.
+    expect(find.text('Successful'), findsNothing);
   });
 
   testWidgets('an empty feed renders the empty state, not an error', (
