@@ -1,6 +1,6 @@
 # Next proposed fix: Home header, balance and verification reminder
 
-Status: proposed only. Home implementation has not started. Review the completed [legacy Banking & activity batch](segments/16-legacy-banking-handoff/review.html) first. Keep working on feat/mobile-figma-ui-remediation.
+Status: proposed only. Home implementation has not started. Review the completed [unified banking and shared-details batch](segments/17-unified-banking-details/review.html) first. Keep working on feat/mobile-figma-ui-remediation.
 
 ## Part 1 of Home
 

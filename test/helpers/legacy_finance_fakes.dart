@@ -13,7 +13,7 @@ class LegacyFinanceFixture extends FinanceRepository {
       failLoad = false,
       readyOnRefresh = false;
   Object? startError;
-  Map<String, dynamic>? overviewResult;
+  Map<String, dynamic>? overviewResult, profileResult;
   Completer<void>? profileGate, phoneGate, startGate, loadGate;
   FinanceRequestScope? scope;
   int loads = 0,
@@ -62,7 +62,8 @@ class LegacyFinanceFixture extends FinanceRepository {
   Future<Map<String, dynamic>> profile() async {
     profiles++;
     await profileGate?.future;
-    return {'id': owner, 'emailVerified': true, 'phone': '+2348000000001'};
+    return profileResult ??
+        {'id': owner, 'emailVerified': true, 'phone': '+2348000000001'};
   }
 
   @override

@@ -16,12 +16,21 @@ import '../../core/state/finance_revision.dart';
 import '../../core/theme/app_palette.dart';
 import '../auth/presentation/session_cubit.dart';
 import 'finance_setup_screen.dart';
+import 'identity_details_fields.dart';
 import 'kyc_entry_repository.dart';
 import 'kyc_submission_sheet.dart';
 
 /// Figma's identifier entry, adapted to the supported BVN-only banking contract.
 class KycEntryScreen extends StatefulWidget {
-  const KycEntryScreen({super.key, this.repository, this.openConsent});
+  const KycEntryScreen({
+    super.key,
+    this.repository,
+    this.openConsent,
+    this.returnToBanking = false,
+    this.onAbandoned,
+  });
+  final bool returnToBanking;
+  final VoidCallback? onAbandoned;
   final KycEntryRepository? repository;
   final Future<bool> Function(Uri)? openConsent;
   @override
@@ -96,6 +105,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
       action = await KycSubmissionSheet.show(
         context,
         data: data,
+        homeLabel: widget.returnToBanking ? 'Back to banking' : 'Back to home',
         isOwnerActive: () => _owned && epoch == _epoch,
         ownerChanges: _session.stream,
       );
@@ -106,10 +116,15 @@ class _KycEntryScreenState extends State<KycEntryScreen>
         _sheetOpen = false;
       }
     }
+    if (action == null) widget.onAbandoned?.call();
     if (!mounted || !_current(epoch) || action == null) return;
     switch (action) {
       case KycReceiptAction.home:
-        context.go(AppRoutes.home);
+        if (widget.returnToBanking) {
+          _returnToBanking();
+        } else {
+          context.go(AppRoutes.home);
+        }
       case KycReceiptAction.consent:
         _receiptOnReturn = true;
         await _openConsent();
@@ -209,6 +224,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
   }
 
   void _interrupt({bool sessionLost = false}) {
+    widget.onAbandoned?.call();
     _epoch++;
     _cancel?.cancel('KYC owner left the active entry');
     if (!mounted) return;
@@ -346,6 +362,15 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     }
   }
 
+  void _returnToBanking() {
+    if (!_visible || _busy || _sheetOpen) return;
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    } else {
+      context.go(AppRoutes.bankingActivity);
+    }
+  }
+
   void _back() {
     if (!_visible || _sheetOpen) return;
     if (_details && !_busy) {
@@ -359,8 +384,8 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     }
     if (_busy) return;
     _clear();
-    if (context.canPop()) {
-      context.pop();
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
     } else {
       context.go(AppRoutes.profile);
     }
@@ -384,7 +409,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
       _details = true;
       _reveal = false;
       _error = null;
-      _fields['phone']!.text = _profile?['phone'] as String? ?? '';
+      prefillIdentityProfile(_fields, _profile!);
     });
     _top();
   }
@@ -548,7 +573,8 @@ class _KycEntryScreenState extends State<KycEntryScreen>
   Widget build(BuildContext context) {
     final editable = _editable;
     return PopScope<Object?>(
-      canPop: !_busy && !_details && !_sheetOpen && context.canPop(),
+      canPop:
+          !_busy && !_details && !_sheetOpen && Navigator.of(context).canPop(),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -771,68 +797,11 @@ class _KycEntryScreenState extends State<KycEntryScreen>
                               ),
                             ],
                             if (editable && _details) ...[
-                              const Text(
-                                'Required for your deposit account',
-                                style: _title,
+                              IdentityDetailsFields(
+                                fields: _fields,
+                                enabled: !_busy,
+                                onPickDate: _pickDate,
                               ),
-                              const SizedBox(height: 16),
-                              for (final f in _fields.entries)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 16),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      Text(_labels[f.key]!, style: _body),
-                                      const SizedBox(height: 8),
-                                      TextFormField(
-                                        key: ValueKey('kyc-${f.key}'),
-                                        controller: f.value,
-                                        enabled: !_busy,
-                                        readOnly: f.key == 'dob',
-                                        onTap: f.key == 'dob'
-                                            ? _pickDate
-                                            : null,
-                                        style: _input,
-                                        autocorrect: false,
-                                        enableSuggestions: false,
-                                        textInputAction: TextInputAction.next,
-                                        keyboardType: f.key == 'phone'
-                                            ? TextInputType.phone
-                                            : TextInputType.text,
-                                        maxLength: _limits[f.key],
-                                        buildCounter:
-                                            (
-                                              _, {
-                                              required currentLength,
-                                              required isFocused,
-                                              required maxLength,
-                                            }) => null,
-                                        decoration:
-                                            _decoration(
-                                              f.key == 'dob'
-                                                  ? 'Choose your date of birth'
-                                                  : _labels[f.key]!,
-                                            ).copyWith(
-                                              suffixIcon: f.key == 'dob'
-                                                  ? IconButton(
-                                                      tooltip:
-                                                          'Choose date of birth',
-                                                      onPressed: _busy
-                                                          ? null
-                                                          : _pickDate,
-                                                      icon: const Icon(
-                                                        Icons
-                                                            .calendar_month_outlined,
-                                                      ),
-                                                    )
-                                                  : null,
-                                            ),
-                                        validator: (v) => _validate(f.key, v),
-                                      ),
-                                    ],
-                                  ),
-                                ),
                               CheckboxListTile(
                                 key: const ValueKey('kyc-consent'),
                                 contentPadding: EdgeInsets.zero,
@@ -925,10 +894,16 @@ class _KycEntryScreenState extends State<KycEntryScreen>
                               TextButton(
                                 onPressed: _busy || _lost
                                     ? null
+                                    : widget.returnToBanking
+                                    ? _returnToBanking
                                     : () => context.push(
                                         AppRoutes.bankingActivity,
                                       ),
-                                child: const Text('Banking & activity'),
+                                child: Text(
+                                  widget.returnToBanking
+                                      ? 'Back to banking'
+                                      : 'Banking & activity',
+                                ),
                               ),
                             ],
                           ],
@@ -983,41 +958,6 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     height: 24 / 16,
     color: Colors.white,
   );
-  static const _labels = {
-    'phone': 'Contact phone (+234...)',
-    'firstName': 'Legal first name',
-    'lastName': 'Legal last name',
-    'dob': 'Date of birth',
-    'line1': 'Residential address',
-    'city': 'City',
-    'state': 'State',
-    'postalCode': 'Postal code',
-  };
-  static const _limits = {
-    'phone': 16,
-    'firstName': 100,
-    'lastName': 100,
-    'line1': 200,
-    'city': 100,
-    'state': 100,
-    'postalCode': 20,
-  };
-  String? _validate(String key, String? value) {
-    final v = value?.trim() ?? '';
-    if (v.isEmpty) {
-      return key == 'dob'
-          ? 'Choose your date of birth.'
-          : 'Please complete this field.';
-    }
-    if (key == 'phone' && !RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(v)) {
-      return 'Use international format, for example +234...';
-    }
-    if (key == 'dob' && !validBirthDate(v)) {
-      return 'Choose a valid date of birth before today.';
-    }
-    return null;
-  }
-
   static InputDecoration _decoration(String hint) => InputDecoration(
     hintText: hint,
     hintStyle: _input.copyWith(color: const Color(0xFF8E8E93)),

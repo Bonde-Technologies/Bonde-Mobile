@@ -16,9 +16,12 @@ import '../../core/widgets/bonde_scaffold.dart';
 import '../../core/widgets/bonde_status_chip.dart';
 import '../../core/widgets/error_view.dart';
 import '../wallet/presentation/widgets/wallet_widgets.dart';
+import 'banking_entry_repository.dart';
 import 'finance_confirmation.dart';
 import 'finance_handoff_owner.dart';
 import 'finance_repository.dart';
+import 'identity_details_fields.dart';
+import 'kyc_entry_screen.dart';
 
 Future<bool> ensureFinanceReady(
   BuildContext context, {
@@ -220,13 +223,7 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
       owner.retire();
       return;
     }
-    _repo.bindHandoff(
-      FinanceRequestScope(
-        cancel: owner.cancel,
-        isActive: () => owner.active,
-        owner: owner.account!,
-      ),
-    );
+    _bindRepo(owner);
     setState(() {
       _busy = true;
       _error = null;
@@ -253,6 +250,16 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
         setState(() => _busy = false);
       }
     }
+  }
+
+  void _bindRepo(FinanceHandoffOwner owner) {
+    _repo.bindHandoff(
+      FinanceRequestScope(
+        cancel: owner.cancel,
+        isActive: () => owner.active,
+        owner: owner.account!,
+      ),
+    );
   }
 
   Future<void> _load(FinanceHandoffOwner owner) async {
@@ -329,6 +336,33 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
     await _load(owner);
     owner.check();
     if (!_setupAvailable) return;
+    if (_bankStatus != 'READY') {
+      _formOpen = true;
+      try {
+        await owner.navigate<void>(
+          () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => KycEntryScreen(
+                repository: BankingEntryRepository(_repo, owner),
+                returnToBanking: true,
+                onAbandoned: owner.retire,
+                openConsent: widget.openConsent,
+              ),
+            ),
+          ),
+        );
+      } finally {
+        if (mounted) {
+          setState(() => _formOpen = false);
+        } else {
+          _formOpen = false;
+        }
+      }
+      owner.check();
+      _bindRepo(owner);
+      await _load(owner);
+      return;
+    }
     final profile = await _repo.profile();
     owner.check();
     if (profile['id'] != owner.account || profile['emailVerified'] != true) {
@@ -344,7 +378,13 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
           context: context,
           isScrollControlled: true,
           useSafeArea: true,
-          showDragHandle: true,
+          showDragHandle: false,
+          backgroundColor: const Color(0xFF141313),
+          constraints: const BoxConstraints(maxWidth: 600),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+          ),
+          clipBehavior: Clip.antiAlias,
           builder: (sheetContext) {
             route =
                 ModalRoute.of(sheetContext)
@@ -352,9 +392,8 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
             return _IdentityForm(
               key: _identityKey,
               owner: owner,
-              initialPhone: profile['phone'] as String? ?? '',
+              profile: profile,
               initialValues: _identityDraft,
-              needsBank: _bankStatus != 'READY',
             );
           },
         );
@@ -380,17 +419,8 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
       await _repo.updatePhone(phone);
       owner.check();
     }
-    final bank = _bankStatus != 'READY';
-    if (!bank) {
-      payload.remove('accountNumber');
-      payload.remove('bankCode');
-      payload.remove('consent');
-    }
     _uncertain = true;
-    final result = await _repo.post(
-      bank ? 'identity/bank/flutterwave' : 'identity/cardholder',
-      payload,
-    );
+    final result = await _repo.post('identity/cardholder', payload);
     owner.check();
     if (result['processing'] != true &&
         result['ready'] != true &&
@@ -440,7 +470,9 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
               ErrorView(
                 message: _error!,
                 compact: _overview != null,
-                onRetry: _busy || _sessionLost ? null : () => _run(_refreshStatus),
+                onRetry: _busy || _sessionLost
+                    ? null
+                    : () => _run(_refreshStatus),
               ),
             if (_overview == null && _error == null) const BondePageSkeleton(),
             if (_overview != null) ...[
@@ -562,14 +594,12 @@ class _IdentityForm extends StatefulWidget {
   const _IdentityForm({
     super.key,
     required this.owner,
-    required this.initialPhone,
+    required this.profile,
     this.initialValues,
-    this.needsBank = true,
   });
   final FinanceHandoffOwner owner;
   final Map<String, dynamic>? initialValues;
-  final bool needsBank;
-  final String initialPhone;
+  final Map<String, dynamic> profile;
   @override
   State<_IdentityForm> createState() => _IdentityFormState();
 }
@@ -599,7 +629,6 @@ class _IdentityFormState extends State<_IdentityForm> {
       for (final c in fields.values) {
         c.clear();
       }
-      _consent = false;
     });
     if (!_settled && (ModalRoute.of(context)?.isCurrent ?? false)) {
       _settled = true;
@@ -613,8 +642,7 @@ class _IdentityFormState extends State<_IdentityForm> {
       setState(() => _settled = true);
       Navigator.pop(context, <String, dynamic>{
         for (final field in fields.entries) field.key: field.value.text.trim(),
-        'identityType': _type,
-        if (widget.needsBank) 'consent': _consent,
+        'identityType': 'BVN',
       });
     }
   }
@@ -622,7 +650,7 @@ class _IdentityFormState extends State<_IdentityForm> {
   final _form = GlobalKey<FormState>();
   late final fields = {
     'phone': TextEditingController(
-      text: widget.initialValues?['phone'] as String? ?? widget.initialPhone,
+      text: widget.initialValues?['phone'] as String? ?? '',
     ),
     for (final field in [
       'firstName',
@@ -638,8 +666,12 @@ class _IdentityFormState extends State<_IdentityForm> {
         text: widget.initialValues?[field] as String? ?? '',
       ),
   };
-  String _type = 'BVN';
-  late bool _consent = widget.initialValues?['consent'] == true;
+  @override
+  void initState() {
+    super.initState();
+    prefillIdentityProfile(fields, widget.profile);
+  }
+
   @override
   void dispose() {
     for (final controller in fields.values) {
@@ -681,236 +713,118 @@ class _IdentityFormState extends State<_IdentityForm> {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight:
-            MediaQuery.sizeOf(context).height -
-            MediaQuery.viewInsetsOf(context).bottom -
-            MediaQuery.paddingOf(context).top -
-            24,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: SizedBox(
-                width: 44,
-                height: 44,
-                child: IconButton(
-                  key: const ValueKey('legacy-identity-close'),
-                  tooltip: 'Close identity setup',
-                  onPressed: _settled ? null : _close,
-                  icon: const Icon(Icons.close),
+    child: SafeArea(
+      top: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: 600,
+            maxHeight:
+                MediaQuery.sizeOf(context).height -
+                MediaQuery.viewInsetsOf(context).bottom -
+                MediaQuery.paddingOf(context).top -
+                24,
+          ),
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: Color(0xFF141313),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: IconButton(
+                      key: const ValueKey('legacy-identity-close'),
+                      tooltip: 'Close card setup',
+                      onPressed: _settled ? null : _close,
+                      constraints: const BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 44,
+                      ),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ),
                 ),
-              ),
+                if (_retired)
+                  const Padding(
+                    padding: EdgeInsets.all(20),
+                    child: Text('Setup paused. Close and refresh status.'),
+                  )
+                else
+                  Flexible(
+                    fit: FlexFit.loose,
+                    child: SingleChildScrollView(
+                      key: const ValueKey('legacy-identity-scroll'),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                      child: Form(
+                        key: _form,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Text(
+                              'Complete card setup',
+                              style: TextStyle(
+                                fontFamily: 'Geist',
+                                fontSize: 18,
+                                height: 24 / 18,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Text(
+                              'Your banking verification is complete. Confirm the same details to set up your cardholder account.',
+                              style: IdentityDetailsFields.body,
+                            ),
+                            const SizedBox(height: 20),
+                            IdentityDetailsFields(
+                              fields: fields,
+                              onPickDate: _pickDate,
+                              keyPrefix: 'identity',
+                              cardholder: true,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                if (!_retired)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    child: FilledButton(
+                      key: const ValueKey('legacy-identity-continue'),
+                      onPressed: _settled ? null : _submit,
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 56),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 16,
+                        ),
+                        shape: const StadiumBorder(),
+                        textStyle: const TextStyle(
+                          fontFamily: 'Geist',
+                          fontSize: 16,
+                          height: 1.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      child: const Text(
+                        'Continue card setup',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
-          if (_retired)
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: Text('Setup paused. Close and refresh status.'),
-            )
-          else
-            Flexible(
-              fit: FlexFit.loose,
-              child: SingleChildScrollView(
-                key: const ValueKey('legacy-identity-scroll'),
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                child: Form(
-                  key: _form,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        'Identity & bank setup',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here after completing consent; we will check your verification.',
-                      ),
-                      const SizedBox(height: 20),
-                      DropdownButtonFormField<String>(
-                        decoration: const InputDecoration(
-                          labelText: 'Identity type',
-                        ),
-                        initialValue: _type,
-                        items: [
-                          const DropdownMenuItem(
-                            value: 'BVN',
-                            child: Text('BVN'),
-                          ),
-                        ],
-                        onChanged: (value) => setState(() => _type = value!),
-                      ),
-                      for (final field in fields.entries)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          child: TextFormField(
-                            key: ValueKey('identity-${field.key}'),
-                            controller: field.value,
-                            readOnly: field.key == 'dob',
-                            onTap: field.key == 'dob' ? _pickDate : null,
-                            autovalidateMode:
-                                AutovalidateMode.onUserInteraction,
-                            obscureText:
-                                field.key == 'identityNumber' ||
-                                field.key == 'accountNumber',
-                            keyboardType: field.key == 'phone'
-                                ? TextInputType.phone
-                                : [
-                                    'dob',
-                                    'identityNumber',
-                                    'accountNumber',
-                                    'postalCode',
-                                  ].contains(field.key)
-                                ? TextInputType.number
-                                : TextInputType.text,
-                            inputFormatters: field.key == 'identityNumber'
-                                ? [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(11),
-                                  ]
-                                : null,
-                            textInputAction: TextInputAction.next,
-                            autocorrect: false,
-                            enableSuggestions: false,
-                            decoration: InputDecoration(
-                              floatingLabelBehavior:
-                                  FloatingLabelBehavior.always,
-                              hintText: field.key == 'dob'
-                                  ? 'Choose your date of birth'
-                                  : null,
-                              helperText: field.key == 'identityNumber'
-                                  ? 'Enter all 11 digits of your BVN.'
-                                  : null,
-                              errorMaxLines: 3,
-                              suffixIcon: field.key == 'dob'
-                                  ? IconButton(
-                                      tooltip: 'Choose date of birth',
-                                      icon: const Icon(
-                                        Icons.calendar_month_outlined,
-                                      ),
-                                      onPressed: _pickDate,
-                                    )
-                                  : null,
-                              labelText: const {
-                                'phone': 'Contact phone (+234...)',
-                                'firstName': 'Legal first name',
-                                'lastName': 'Legal last name',
-                                'dob': 'Date of birth',
-                                'identityNumber': 'BVN (11 digits)',
-                                'accountNumber':
-                                    'Your existing bank account number',
-                                'line1': 'Residential address',
-                                'city': 'City',
-                                'state': 'State',
-                                'postalCode': 'Postal code',
-                              }[field.key],
-                            ),
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return field.key == 'dob'
-                                    ? 'Choose your date of birth from the calendar.'
-                                    : field.key == 'identityNumber'
-                                    ? 'Enter your 11-digit BVN.'
-                                    : 'Please complete this field.';
-                              }
-                              if (field.key == 'accountNumber' &&
-                                  !RegExp(r'^\d{10}$').hasMatch(value.trim())) {
-                                return 'Enter your 10-digit account number';
-                              }
-                              if (field.key == 'dob' &&
-                                  !validBirthDate(value.trim())) {
-                                return 'Choose your correct date of birth from the calendar. It must be before today.';
-                              }
-                              if (field.key == 'phone' &&
-                                  !RegExp(
-                                    r'^\+[1-9]\d{7,14}$',
-                                  ).hasMatch(value.trim())) {
-                                return 'Use international format, for example +234...';
-                              }
-                              if (field.key == 'identityNumber' &&
-                                  !RegExp(r'^\d{11}$').hasMatch(value.trim())) {
-                                return 'Your BVN must contain exactly 11 digits. You entered ${value.trim().length}.';
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                      const SizedBox(height: 20),
-                      if (widget.needsBank)
-                        FormField<bool>(
-                          validator: (_) => _consent
-                              ? null
-                              : 'Consent is required to create your deposit account',
-                          builder: (state) => Column(
-                            children: [
-                              CheckboxListTile(
-                                contentPadding: EdgeInsets.zero,
-                                value: _consent,
-                                title: const Text(
-                                  'I consent to Flutterwave validating my identity and creating a dedicated deposit account.',
-                                ),
-                                onChanged: (v) {
-                                  setState(() => _consent = v ?? false);
-                                  state.didChange(v);
-                                },
-                              ),
-                              if (state.hasError)
-                                Text(
-                                  state.errorText!,
-                                  style: TextStyle(
-                                    color: Theme.of(context).colorScheme.error,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          if (!_retired)
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                8,
-                20,
-                16 + MediaQuery.paddingOf(context).bottom,
-              ),
-              child: FilledButton(
-                key: const ValueKey('legacy-identity-continue'),
-                onPressed: _settled ? null : _submit,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 56),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 16,
-                  ),
-                  textStyle: const TextStyle(
-                    fontFamily: 'Geist',
-                    fontSize: 16,
-                    height: 24 / 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  'Continue verification',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
     ),
   );

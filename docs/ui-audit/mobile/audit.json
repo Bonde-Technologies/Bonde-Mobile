@@ -9195,9 +9195,24 @@
         "test/features/cards/create_card_screen_test.dart",
         "test/features/wallet/wallet_screens_test.dart"
       ]
+    },
+    {
+      "id": "KYC-022",
+      "segment": "KYC",
+      "area": "Duplicate banking form and incomplete profile prefilling",
+      "figma": "The identifier entry and supported required-details step should be one consistent banking journey. Reuse the established dark cards, Geist typography and orange actions; known account details should be editable suggestions.",
+      "mobile": "Banking & activity opens a separate Identity & bank setup sheet collecting BVN and all details together, while the dedicated KYC screen submits the same Flutterwave bank endpoint. Both forms prefill phone only even when the owned profile includes fullName. Legal-details layout differs across the two routes.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/17-unified-banking-details/harness/baseline_repro_test.dart",
+        "test/features/finance/unified_banking_details_test.dart",
+        "lib/features/finance/identity_details_fields.dart",
+        "lib/features/finance/banking_entry_repository.dart"
+      ]
     }
   ],
-  "next_review": "Review legacy Banking & activity ownership before/after and recovery evidence;then review Home header,balance and verification reminder scope before implementation. Native hosted consent,physical Android/iOS and live-provider checks remain pending.",
+  "next_review": "Review unified BVN banking, shared required-details design and editable profile suggestions before/after; then review the prepared Home header, balance and verification-reminder scope. Home has not started. Native hosted-browser, physical devices and live provider checks remain pending.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9929,7 +9944,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -10763,10 +10778,10 @@
         "note": "User explicitly chose existing banking flow:active BVN plus explanatory NIN card. No NIN collection or unused identifier payload. NIN card states not required;this is an approved contract adaptation,not a claim of BVN/NIN provider support."
       },
       "KYC-004": {
-        "status": "kyc_entry_implemented_pending_visual_review",
-        "review_batch": "14-kyc-entry",
-        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-        "note": "Required legal names,DOB,international phone,address,city,state,postal code and explicit consent remain in a second legal-details step. First-page Continue only advances and never mutates an account."
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+        "review_batch": "17-unified-banking-details",
+        "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+        "note": "Required legal/contact/address data remains because the supported bank endpoint requires it in addition to BVN and explicit consent. Shared grouped cards scroll naturally with pinned actions. Profile names and phone are editable suggestions; birth date and residential address are not available from GET /profile and remain blank. Saved delivery addresses are not silently treated as residential addresses."
       },
       "KYC-005": {
         "status": "kyc_entry_implemented_pending_visual_review",
@@ -10775,10 +10790,10 @@
         "note": "Reference identity asset,48px icon tile,12px card corners,border,external BVN label and identifier-specific truthful privacy/consent explanations. Explanatory NIN card has no inactive input."
       },
       "KYC-006": {
-        "status": "kyc_entry_implemented_pending_visual_review",
-        "review_batch": "14-kyc-entry",
-        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-        "note": "Scoped #1B1B1D input fill,12px radius,#3B393E border,16px Geist entry text;18px Geist600 title and14px body. Form fields grow/scroll at large text."
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+        "review_batch": "17-unified-banking-details",
+        "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+        "note": "Required-details fields now share Geist typography, dark grouped cards, outlined inputs, orange section icons and the existing orange pill action across banking and cardholder setup. Identifier cards and receipt styling remain intact."
       },
       "KYC-007": {
         "status": "kyc_entry_implemented_pending_visual_review",
@@ -10823,10 +10838,10 @@
         "note": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose."
       },
       "KYC-018": {
-        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
-        "review_batch": "16-legacy-banking-handoff",
-        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
-        "note": "Legacy setup now captures account/session revision and owns each async intent across profile,form reverse transition,phone update,bank/cardholder initiation,recovery PIN and explicit consent. Background,unknown cover,disposal or session change cancels owned transport and discards late continuation. One-shot form settlement,cleared abandoned identity values,pinned labelled Close and naturally growing Continue preserve legal details,eleven-digit BVN and explicit consent. New-route mitigation from batch14 is retained."
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+        "review_batch": "17-unified-banking-details",
+        "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+        "note": "The duplicate legacy bank initiation path has been removed. Its owned intent now opens the existing cancelable KYC journey through BankingEntryRepository. Parent account/session ownership remains anchored; child token and original caller are captured per invocation, background/cover/session abandonment retires continuation. Cardholder still uses one-shot owned form settlement and guarded separate initiation."
       },
       "KYC-019": {
         "status": "kyc_entry_implemented_pending_visual_review",
@@ -10865,10 +10880,16 @@
         "note": "Confirmed-status rules now apply to legacy Banking & activity too:only explicit customer:null permits fresh setup. Incomplete/non-map customer and missing/null/unknown bankStatus stay Check status with disabled setup. Refresh reads before reconcile/retry;unknown acknowledgement/network loss requires authoritative status before another attempt. Batch15 new-route checks remain intact."
       },
       "KYC-021": {
-        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
-        "review_batch": "16-legacy-banking-handoff",
-        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
-        "note": "Shared immutable intent ownership fences ensureFinanceReady and production wallet/banner/card handoffs. Known setup/PIN routes wait for reverse completion;unexpected cover/background/disposal/session replacement cannot request later funding details,submit a card or navigate. Banking-only readiness remains separate from cardholder readiness. Command proof,idempotency and stored recovery keys remain required;retired accepted/rejection-lookup replies retain recovery keys."
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+        "review_batch": "17-unified-banking-details",
+        "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+        "note": "Banking entry is a known child of the original wallet/card intent. Returning from its receipt uses Back to banking, waits for route removal, rebinds the original repository scope and reads authoritative state. It does not send the caller to Home or infer card readiness. Existing wallet/card/server-PIN/idempotency boundaries are retained."
+      },
+      "KYC-022": {
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+        "review_batch": "17-unified-banking-details",
+        "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+        "note": "Banking & activity now opens KycEntryScreen for BVN banking instead of its duplicate bank form. Both dedicated KYC and the remaining separate cardholder operation use shared Legal identity, Contact details and Residential address cards. The owned profile supplies editable multi-part fullName suggestions and phone; existing edits are preserved. No inferred birth date, BVN, residential/delivery address or preselected consent. Banking entry receipt returns to its original caller after reverse completion; standalone KYC retains Home."
       }
     },
     "additional_review_items": [
@@ -10946,7 +10967,7 @@
         "id": "KYC-018",
         "kind": "implementation_flow_gap",
         "area": "KYC initiation can outlive its entry owner",
-        "status": "legacy_handoff_implemented_pending_visual_native_live_review"
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review"
       },
       {
         "id": "KYC-019",
@@ -10964,11 +10985,17 @@
         "id": "KYC-021",
         "kind": "implementation_flow_gap",
         "area": "Readiness and caller continuation outlive their original owner",
-        "status": "legacy_handoff_implemented_pending_visual_native_live_review"
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "KYC-022",
+        "kind": "implementation_flow_gap",
+        "area": "Duplicate banking form and incomplete profile prefilling",
+        "status": "unified_banking_details_implemented_pending_visual_native_live_review"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "kyc_entry_receipt_legacy_implemented_pending_visual_native_live_review",
+    "implementation_status": "kyc_unified_banking_details_implemented_pending_visual_native_live_review",
     "next_gap_report": "docs/ui-audit/mobile/next-fix-home-header-balance.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",

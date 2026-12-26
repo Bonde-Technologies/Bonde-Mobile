@@ -1,0 +1,7 @@
+{
+  "KYC-022": "Removed the second bank-setup form. Banking & activity now opens the existing BVN journey;required details and consent submit the same supported bank endpoint. The remaining cardholder operation uses the same grouped field design.",
+  "KYC-004": "Legal identity, contact and residential-address sections explain required data. Owned profile name and phone are editable suggestions; existing edits survive Back/Continue. Missing birth date,BVN,address and consent are not invented or preselected.",
+  "KYC-006": "Shared Geist typography,dark bordered cards,orange icons,outlined fields and orange pill actions replace inconsistent form styling. Pinned Close/Back/Continue and natural scrolling retain access at small sizes and large text.",
+  "KYC-018": "Original caller ownership remains anchored while child KYC uses its own per-call cancellation. Background,cover,session changes or disposal discard stale continuations. Separate cardholder form retains one-shot settlement and guarded initiation.",
+  "KYC-021": "Banking entry receipt uses Back to banking and returns after reverse completion,then the parent rechecks status. Standalone verification keeps Home. No duplicate bank initiation or inferred card readiness."
+}

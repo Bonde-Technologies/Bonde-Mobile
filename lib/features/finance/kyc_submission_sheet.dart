@@ -40,9 +40,11 @@ class KycSubmissionSheet extends StatefulWidget {
   const KycSubmissionSheet({
     super.key,
     required this.data,
+    this.homeLabel = 'Back to home',
     required this.isOwnerActive,
     required this.ownerChanges,
   });
+  final String homeLabel;
   final KycReceiptData data;
   final bool Function() isOwnerActive;
   final Stream<Object?> ownerChanges;
@@ -51,6 +53,7 @@ class KycSubmissionSheet extends StatefulWidget {
   static Future<KycReceiptAction?> show(
     BuildContext context, {
     required KycReceiptData data,
+    String homeLabel = 'Back to home',
     required bool Function() isOwnerActive,
     required Stream<Object?> ownerChanges,
   }) async {
@@ -72,6 +75,7 @@ class KycSubmissionSheet extends StatefulWidget {
         return KycSubmissionSheet(
           key: key,
           data: data,
+          homeLabel: homeLabel,
           isOwnerActive: isOwnerActive,
           ownerChanges: ownerChanges,
         );
@@ -391,8 +395,8 @@ class _KycSubmissionSheetState extends State<KycSubmissionSheet>
                           shape: const StadiumBorder(),
                           textStyle: _action,
                         ),
-                        child: const Text(
-                          'Back to home',
+                        child: Text(
+                          widget.homeLabel,
                           textAlign: TextAlign.center,
                         ),
                       ),

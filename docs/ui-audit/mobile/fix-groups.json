@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 431,
-  "findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05",
+  "source_finding_count": 432,
+  "findings_sha256": "f1f8e0ad3e1110b7010ef3cbc8f1378c15f158571027d58ed62e98ac0a557a15",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -42,7 +42,7 @@
     "Passcode - Native Font Verification": 1,
     "Passcode": 8,
     "Passcode - Entry Contexts": 1,
-    "KYC": 21,
+    "KYC": 22,
     "Home": 26,
     "AI": 35,
     "Agent Cards": 37,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 77,
+    "implementation_flow_gap": 78,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1364,6 +1364,31 @@
         "Server PIN and financial command idempotency preserved;abandoned replies retain recovery keys",
         "Close and Continue reachable at320px,notched landscape,150%/200% text and keyboard insets"
       ]
+    },
+    {
+      "id": "F23",
+      "title": "One BVN banking journey and shared prefilled details",
+      "purpose": "Remove duplicate bank entry, reuse the established KYC design and safely suggest known profile values.",
+      "status": "implemented_pending_visual_native_live_review",
+      "proposed_order": 8,
+      "finding_ids": [
+        "KYC-022"
+      ],
+      "finding_count": 1,
+      "related_existing_findings": [
+        "KYC-004",
+        "KYC-006",
+        "KYC-018",
+        "KYC-021"
+      ],
+      "acceptance_checks": [
+        "Banking & activity opens existing BVN journey; no second bank form",
+        "Editable profile-name/phone suggestions preserve user edits; no inferred BVN, birth date, address or consent",
+        "Separate cardholder operation preserves same-identity proof and cannot initiate banking",
+        "Banking receipt returns to original caller after reverse completion; standalone KYC retains Home",
+        "Owned transport and foreground/session/caller checks survive consolidation",
+        "Reachable pinned actions and natural scrolling across320px, notched landscape,150%/200% text and keyboard insets"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1797,7 +1822,8 @@
     "KYC-018": "F20",
     "KYC-019": "F20",
     "KYC-020": "F21",
-    "KYC-021": "F22"
+    "KYC-021": "F22",
+    "KYC-022": "F23"
   },
   "recommended_first_small_batches": [
     {
@@ -2739,10 +2765,10 @@
       "note": "User explicitly chose existing banking flow:active BVN plus explanatory NIN card. No NIN collection or unused identifier payload. NIN card states not required;this is an approved contract adaptation,not a claim of BVN/NIN provider support."
     },
     "KYC-004": {
-      "status": "kyc_entry_implemented_pending_visual_review",
-      "review_batch": "14-kyc-entry",
-      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-      "note": "Required legal names,DOB,international phone,address,city,state,postal code and explicit consent remain in a second legal-details step. First-page Continue only advances and never mutates an account."
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+      "review_batch": "17-unified-banking-details",
+      "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "note": "Required legal/contact/address data remains because the supported bank endpoint requires it in addition to BVN and explicit consent. Shared grouped cards scroll naturally with pinned actions. Profile names and phone are editable suggestions; birth date and residential address are not available from GET /profile and remain blank. Saved delivery addresses are not silently treated as residential addresses."
     },
     "KYC-005": {
       "status": "kyc_entry_implemented_pending_visual_review",
@@ -2751,10 +2777,10 @@
       "note": "Reference identity asset,48px icon tile,12px card corners,border,external BVN label and identifier-specific truthful privacy/consent explanations. Explanatory NIN card has no inactive input."
     },
     "KYC-006": {
-      "status": "kyc_entry_implemented_pending_visual_review",
-      "review_batch": "14-kyc-entry",
-      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-      "note": "Scoped #1B1B1D input fill,12px radius,#3B393E border,16px Geist entry text;18px Geist600 title and14px body. Form fields grow/scroll at large text."
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+      "review_batch": "17-unified-banking-details",
+      "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "note": "Required-details fields now share Geist typography, dark grouped cards, outlined inputs, orange section icons and the existing orange pill action across banking and cardholder setup. Identifier cards and receipt styling remain intact."
     },
     "KYC-007": {
       "status": "kyc_entry_implemented_pending_visual_review",
@@ -2799,10 +2825,10 @@
       "note": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose."
     },
     "KYC-018": {
-      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
-      "review_batch": "16-legacy-banking-handoff",
-      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
-      "note": "Legacy setup now captures account/session revision and owns each async intent across profile,form reverse transition,phone update,bank/cardholder initiation,recovery PIN and explicit consent. Background,unknown cover,disposal or session change cancels owned transport and discards late continuation. One-shot form settlement,cleared abandoned identity values,pinned labelled Close and naturally growing Continue preserve legal details,eleven-digit BVN and explicit consent. New-route mitigation from batch14 is retained."
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+      "review_batch": "17-unified-banking-details",
+      "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "note": "The duplicate legacy bank initiation path has been removed. Its owned intent now opens the existing cancelable KYC journey through BankingEntryRepository. Parent account/session ownership remains anchored; child token and original caller are captured per invocation, background/cover/session abandonment retires continuation. Cardholder still uses one-shot owned form settlement and guarded separate initiation."
     },
     "KYC-019": {
       "status": "kyc_entry_implemented_pending_visual_review",
@@ -2841,10 +2867,16 @@
       "note": "Confirmed-status rules now apply to legacy Banking & activity too:only explicit customer:null permits fresh setup. Incomplete/non-map customer and missing/null/unknown bankStatus stay Check status with disabled setup. Refresh reads before reconcile/retry;unknown acknowledgement/network loss requires authoritative status before another attempt. Batch15 new-route checks remain intact."
     },
     "KYC-021": {
-      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
-      "review_batch": "16-legacy-banking-handoff",
-      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
-      "note": "Shared immutable intent ownership fences ensureFinanceReady and production wallet/banner/card handoffs. Known setup/PIN routes wait for reverse completion;unexpected cover/background/disposal/session replacement cannot request later funding details,submit a card or navigate. Banking-only readiness remains separate from cardholder readiness. Command proof,idempotency and stored recovery keys remain required;retired accepted/rejection-lookup replies retain recovery keys."
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+      "review_batch": "17-unified-banking-details",
+      "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "note": "Banking entry is a known child of the original wallet/card intent. Returning from its receipt uses Back to banking, waits for route removal, rebinds the original repository scope and reads authoritative state. It does not send the caller to Home or infer card readiness. Existing wallet/card/server-PIN/idempotency boundaries are retained."
+    },
+    "KYC-022": {
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+      "review_batch": "17-unified-banking-details",
+      "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "note": "Banking & activity now opens KycEntryScreen for BVN banking instead of its duplicate bank form. Both dedicated KYC and the remaining separate cardholder operation use shared Legal identity, Contact details and Residential address cards. The owned profile supplies editable multi-part fullName suggestions and phone; existing edits are preserved. No inferred birth date, BVN, residential/delivery address or preselected consent. Banking entry receipt returns to its original caller after reverse completion; standalone KYC retains Home."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2872,5 +2904,6 @@
   "previous_425_findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5",
   "previous_427_findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359",
   "previous_429_findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3",
-  "previous_430_findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278"
+  "previous_430_findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278",
+  "previous_431_findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05"
 }

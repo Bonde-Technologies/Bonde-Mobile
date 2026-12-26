@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "kyc_entry_receipt_legacy_implemented_pending_visual_native_live_review",
+  "status": "kyc_unified_banking_details_implemented_pending_visual_native_live_review",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "KYC"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
   "sequence": [
     {
       "order": 1,
@@ -447,7 +447,7 @@
       "figma_groups": [
         "KYC"
       ],
-      "status": "entry_receipt_legacy_implemented_pending_visual_native_live_review",
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
       "finding_ids": [
         "KYC-001",
         "KYC-002",
@@ -469,7 +469,8 @@
         "KYC-018",
         "KYC-019",
         "KYC-020",
-        "KYC-021"
+        "KYC-021",
+        "KYC-022"
       ],
       "ui_content_or_feature_ids": [
         "KYC-001",
@@ -488,7 +489,8 @@
         "KYC-018",
         "KYC-019",
         "KYC-020",
-        "KYC-021"
+        "KYC-021",
+        "KYC-022"
       ],
       "decision_or_verification_ids": [
         "KYC-009",
@@ -498,9 +500,9 @@
         "KYC-016",
         "KYC-017"
       ],
-      "current_part": "Legacy Banking & activity handoff ownership",
+      "current_part": "Unified BVN journey and shared prefilled required details",
       "next_part": "Home header,balance and verification reminder",
-      "part_review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json"
+      "part_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json"
     },
     {
       "order": 9,
@@ -1406,7 +1408,7 @@
       "id": "KYC-018",
       "kind": "implementation_flow_gap",
       "area": "KYC initiation can outlive its entry owner",
-      "status": "legacy_handoff_implemented_pending_visual_native_live_review"
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review"
     },
     {
       "id": "KYC-019",
@@ -1424,11 +1426,17 @@
       "id": "KYC-021",
       "kind": "implementation_flow_gap",
       "area": "Readiness and caller continuation outlive their original owner",
-      "status": "legacy_handoff_implemented_pending_visual_native_live_review"
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "KYC-022",
+      "kind": "implementation_flow_gap",
+      "area": "Duplicate banking form and incomplete profile prefilling",
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
-  "total_record_count": 431,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+  "total_record_count": 432,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",

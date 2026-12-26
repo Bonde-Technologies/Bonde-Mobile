@@ -12,16 +12,24 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/legacy_finance_fakes.dart';
 import '../../helpers/passcode_entry_fakes.dart';
 import '../../helpers/set_design_size.dart';
+import 'kyc_entry_screen_test.dart' show enterKycBvn;
 
 Future<void> fillLegacyIdentity(
   WidgetTester t, {
   bool changePhone = false,
 }) async {
+  if (find.byKey(const ValueKey('kyc-bvn')).evaluate().isNotEmpty) {
+    await enterKycBvn(t);
+  }
+  final prefix =
+      find.byKey(const ValueKey('kyc-firstName')).evaluate().isNotEmpty
+      ? 'kyc'
+      : 'identity';
   for (final f in {
     'firstName': 'Fixture',
     'lastName': 'Tester',
     'dob': '1990-01-01',
-    'identityNumber': '00000000001',
+    if (prefix == 'identity') 'identityNumber': '00000000001',
     'line1': 'Fixture Street',
     'city': 'Lagos',
     'state': 'Lagos',
@@ -29,7 +37,7 @@ Future<void> fillLegacyIdentity(
     if (changePhone) 'phone': '+2348000000002',
   }.entries) {
     t
-            .widget<TextFormField>(find.byKey(ValueKey('identity-${f.key}')))
+            .widget<TextFormField>(find.byKey(ValueKey('$prefix-${f.key}')))
             .controller!
             .text =
         f.value;
@@ -41,6 +49,11 @@ Future<void> fillLegacyIdentity(
     await t.pump();
   }
 }
+
+Finder bankingSubmit() =>
+    find.byKey(const ValueKey('kyc-continue')).evaluate().isNotEmpty
+    ? find.byKey(const ValueKey('kyc-continue'))
+    : find.byKey(const ValueKey('legacy-identity-continue'));
 
 void main() {
   Future<(LegacyFinanceFixture, EntrySession, GoRouter, List<Uri>)> pump(
@@ -99,16 +112,14 @@ void main() {
       final (repo, _, _, opened) = await pump(t);
       await open(t);
       await fillLegacyIdentity(t);
-      final cb = t
-          .widget<FilledButton>(
-            find.byKey(const ValueKey('legacy-identity-continue')),
-          )
-          .onPressed!;
+      final cb = t.widget<FilledButton>(bankingSubmit()).onPressed!;
       cb();
       cb();
       await t.pumpAndSettle();
       expect(repo.starts, 1);
       expect(opened, isEmpty);
+      await t.tap(find.text('Back to banking').last);
+      await t.pumpAndSettle();
       expect(repo.bodies.single['identityType'], 'BVN');
       expect(repo.bodies.single['consent'], true);
       await t.ensureVisible(find.text('Continue Flutterwave consent'));
@@ -143,7 +154,7 @@ void main() {
         } else {
           await open(t);
           await fillLegacyIdentity(t, changePhone: stage == 'phone');
-          await t.tap(find.byKey(const ValueKey('legacy-identity-continue')));
+          await t.tap(bankingSubmit());
           await t.pumpAndSettle();
         }
         if (interrupt == 'background') {
@@ -166,6 +177,8 @@ void main() {
         expect(repo.starts, stage == 'initiation' ? 1 : 0);
         expect(repo.cardStarts, 0);
         if (interrupt == 'background') {
+          t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+          t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
           t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
           await t.pumpAndSettle();
           expect(repo.starts, stage == 'initiation' ? 1 : 0);
@@ -180,11 +193,7 @@ void main() {
       final (repo, _, router, _) = await pump(t);
       await open(t);
       await fillLegacyIdentity(t);
-      final cb = t
-          .widget<FilledButton>(
-            find.byKey(const ValueKey('legacy-identity-continue')),
-          )
-          .onPressed!;
+      final cb = t.widget<FilledButton>(bankingSubmit()).onPressed!;
       unawaited(router.push('/cover'));
       await t.pumpAndSettle();
       cb();
@@ -193,7 +202,7 @@ void main() {
       expect(repo.starts, 0);
       router.pop();
       await t.pumpAndSettle();
-      expect(find.textContaining('Setup paused.'), findsOneWidget);
+      expect(find.textContaining('Verification paused.'), findsOneWidget);
     },
   );
   testWidgets(
@@ -201,7 +210,7 @@ void main() {
     (t) async {
       await pump(t);
       await open(t);
-      await t.tap(find.byKey(const ValueKey('legacy-identity-close')));
+      await t.tap(find.byKey(const ValueKey('kyc-back')));
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
       expect(find.text('Banking & activity'), findsOneWidget);
@@ -250,7 +259,7 @@ void main() {
       );
       await open(t);
       await fillLegacyIdentity(t);
-      await t.tap(find.byKey(const ValueKey('legacy-identity-continue')));
+      await t.tap(bankingSubmit());
       await t.pumpAndSettle();
       expect(
         find.textContaining('could not confirm submission'),
@@ -263,7 +272,7 @@ void main() {
       await t.pumpAndSettle();
       expect(repo.reconciles, 1);
       expect(repo.starts, 1);
-      expect(find.text('Verification processing'), findsOneWidget);
+      expect(find.text('Verification processing'), findsWidgets);
     },
   );
   testWidgets(
@@ -275,7 +284,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(Checkbox), findsNothing);
       await fillLegacyIdentity(t);
-      await t.tap(find.byKey(const ValueKey('legacy-identity-continue')));
+      await t.tap(bankingSubmit());
       await t.pumpAndSettle();
       expect(repo.cardStarts, 1);
       expect(repo.starts, 0);

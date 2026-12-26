@@ -34,6 +34,8 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Legacy Banking & activity ownership:** implemented,awaiting visual/native/live review. [Before/after and caller recovery checks](segments/16-legacy-banking-handoff/review.html).
 
+**Unified BVN banking and required details:** implemented, awaiting visual/native/live review. [Before/after, profile suggestions and caller return](segments/17-unified-banking-details/review.html).
+
 **Before the next fix:** [Home header,balance and verification reminder](next-fix-home-header-balance.md),not started. Physical Android/iOS and live verification remain separate.
 
 | Order | Segment | Records | Status |
@@ -45,7 +47,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 5 | Email/Phone Verification | 25 | implementation_complete_visual_review_available |
 | 6 | Biometrics | 39 | implementation_complete_pending_visual_and_physical_ios_review |
 | 7 | Passcode | 30 | implemented_pending_visual_native_live_review |
-| 8 | KYC | 21 | entry_receipt_legacy_implemented_pending_visual_native_live_review |
+| 8 | KYC | 22 | unified_banking_details_implemented_pending_visual_native_live_review |
 | 9 | Home | 26 | not_started |
 | 10 | AI | 35 | not_started |
 | 11 | Agent Cards | 37 | not_started |
@@ -55,7 +57,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All430 prior canonical finding objects remain unchanged. KYC-021 records reproduced stale readiness/caller continuation;431 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
+All431 prior canonical finding objects remain unchanged. KYC-022 records duplicated banking entry and incomplete profile prefilling;432 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
 
 Prior genuine Android native prompt verification remains recorded in [native results](segments/09-biometrics-prompt/native-os/review.html). This recovery batch uses controlled native/API/storage outcomes and fresh coordinator instances; it does not certify a real server mutation, process termination, physical secure-storage failure or iOS runtime. Test suites overlap and must not be summed.
 

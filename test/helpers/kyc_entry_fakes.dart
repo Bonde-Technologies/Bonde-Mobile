@@ -17,7 +17,10 @@ class KycFixture extends KycEntryRepository {
   String? consentUrl =
       'https://nibss-bvn-consent-management.myflutterwave.com/cms/fixture';
   Object? startError;
-  Map<String, dynamic>? overviewResult, consentResult, startResult;
+  Map<String, dynamic>? overviewResult,
+      consentResult,
+      startResult,
+      profileResult;
   Completer<void>? loadGate, profileGate, phoneGate, startGate;
   int loads = 0, profiles = 0, starts = 0, reconciles = 0, phones = 0;
   CancelToken? lastCancel;
@@ -44,7 +47,8 @@ class KycFixture extends KycEntryRepository {
     profiles++;
     lastCancel = cancel;
     await profileGate?.future;
-    return {'id': owner, 'emailVerified': true, 'phone': '+2348000000001'};
+    return profileResult ??
+        {'id': owner, 'emailVerified': true, 'phone': '+2348000000001'};
   }
 
   @override
