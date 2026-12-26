@@ -298,7 +298,7 @@ as bool,
 /// @nodoc
 mixin _$WalletBalance {
 
- String get balance; String get currency;
+ String get balance; String get currency; bool? get isActive;
 /// Create a copy of WalletBalance
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -311,16 +311,16 @@ $WalletBalanceCopyWith<WalletBalance> get copyWith => _$WalletBalanceCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WalletBalance&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.currency, currency) || other.currency == currency));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WalletBalance&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,balance,currency);
+int get hashCode => Object.hash(runtimeType,balance,currency,isActive);
 
 @override
 String toString() {
-  return 'WalletBalance(balance: $balance, currency: $currency)';
+  return 'WalletBalance(balance: $balance, currency: $currency, isActive: $isActive)';
 }
 
 
@@ -331,7 +331,7 @@ abstract mixin class $WalletBalanceCopyWith<$Res>  {
   factory $WalletBalanceCopyWith(WalletBalance value, $Res Function(WalletBalance) _then) = _$WalletBalanceCopyWithImpl;
 @useResult
 $Res call({
- String balance, String currency
+ String balance, String currency, bool? isActive
 });
 
 
@@ -348,11 +348,12 @@ class _$WalletBalanceCopyWithImpl<$Res>
 
 /// Create a copy of WalletBalance
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? balance = null,Object? currency = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? balance = null,Object? currency = null,Object? isActive = freezed,}) {
   return _then(_self.copyWith(
 balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
-as String,
+as String,isActive: freezed == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 
@@ -434,10 +435,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String balance,  String currency)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String balance,  String currency,  bool? isActive)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WalletBalance() when $default != null:
-return $default(_that.balance,_that.currency);case _:
+return $default(_that.balance,_that.currency,_that.isActive);case _:
   return orElse();
 
 }
@@ -455,10 +456,10 @@ return $default(_that.balance,_that.currency);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String balance,  String currency)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String balance,  String currency,  bool? isActive)  $default,) {final _that = this;
 switch (_that) {
 case _WalletBalance():
-return $default(_that.balance,_that.currency);}
+return $default(_that.balance,_that.currency,_that.isActive);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -472,10 +473,10 @@ return $default(_that.balance,_that.currency);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String balance,  String currency)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String balance,  String currency,  bool? isActive)?  $default,) {final _that = this;
 switch (_that) {
 case _WalletBalance() when $default != null:
-return $default(_that.balance,_that.currency);case _:
+return $default(_that.balance,_that.currency,_that.isActive);case _:
   return null;
 
 }
@@ -487,11 +488,12 @@ return $default(_that.balance,_that.currency);case _:
 @JsonSerializable()
 
 class _WalletBalance extends WalletBalance {
-  const _WalletBalance({required this.balance, required this.currency}): super._();
+  const _WalletBalance({required this.balance, required this.currency, this.isActive}): super._();
   factory _WalletBalance.fromJson(Map<String, dynamic> json) => _$WalletBalanceFromJson(json);
 
 @override final  String balance;
 @override final  String currency;
+@override final  bool? isActive;
 
 /// Create a copy of WalletBalance
 /// with the given fields replaced by the non-null parameter values.
@@ -506,16 +508,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WalletBalance&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.currency, currency) || other.currency == currency));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WalletBalance&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,balance,currency);
+int get hashCode => Object.hash(runtimeType,balance,currency,isActive);
 
 @override
 String toString() {
-  return 'WalletBalance(balance: $balance, currency: $currency)';
+  return 'WalletBalance(balance: $balance, currency: $currency, isActive: $isActive)';
 }
 
 
@@ -526,7 +528,7 @@ abstract mixin class _$WalletBalanceCopyWith<$Res> implements $WalletBalanceCopy
   factory _$WalletBalanceCopyWith(_WalletBalance value, $Res Function(_WalletBalance) _then) = __$WalletBalanceCopyWithImpl;
 @override @useResult
 $Res call({
- String balance, String currency
+ String balance, String currency, bool? isActive
 });
 
 
@@ -543,11 +545,12 @@ class __$WalletBalanceCopyWithImpl<$Res>
 
 /// Create a copy of WalletBalance
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? balance = null,Object? currency = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? balance = null,Object? currency = null,Object? isActive = freezed,}) {
   return _then(_WalletBalance(
 balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
-as String,
+as String,isActive: freezed == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

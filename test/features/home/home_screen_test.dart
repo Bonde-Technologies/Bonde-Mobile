@@ -40,6 +40,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/fake_push_service.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -208,6 +209,7 @@ void main() {
     (tester) async {
       mockImageAssets(tester);
       final session = _MockSessionCubit();
+      when(() => session.enrollmentRevision).thenReturn(0);
       final changes = StreamController<SessionState>.broadcast(sync: true);
       addTearDown(changes.close);
       final auth = AuthSessionData(
@@ -332,11 +334,16 @@ void main() {
     );
     addTearDown(router.dispose);
 
+    final owner = EntrySession(unlocked: true);
+    addTearDown(owner.close);
     await tester.pumpWidget(
-      MaterialApp.router(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        routerConfig: router,
+      BlocProvider<SessionCubit>.value(
+        value: owner.cubit,
+        child: MaterialApp.router(
+          theme: BondeTheme.dark(),
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          routerConfig: router,
+        ),
       ),
     );
     await tester.pump();
@@ -447,7 +454,7 @@ void main() {
     await pumpHome(tester);
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
     expect(find.text('Total Balance'), findsOneWidget);
     expect(find.textContaining('125,000'), findsOneWidget);
     expect(find.text('Recent transaction'), findsOneWidget);
@@ -561,7 +568,7 @@ void main() {
     await pumpHome(tester);
 
     expect(find.byType(HomeVerifyBanner), findsOneWidget);
-    expect(find.text('Complete your verification'), findsOneWidget);
+    expect(find.text('Verify your email'), findsOneWidget);
   });
 
   testWidgets('Verify posts the profile email and shows success feedback', (
@@ -576,7 +583,7 @@ void main() {
     expect(apiClient.postedPaths, hasLength(1));
     expect(apiClient.postedBodies.single['email'], 'ada@example.com');
     expect(
-      find.textContaining('Verification link sent to ada@example.com'),
+      find.textContaining('Verification code sent to ada@example.com'),
       findsOneWidget,
     );
   });
@@ -708,7 +715,7 @@ void main() {
       await pumpHome(tester);
 
       expect(find.byType(KycBanner), findsOneWidget);
-      expect(find.text('Verify your identity'), findsOneWidget);
+      expect(find.text('Complete your verification'), findsOneWidget);
     });
 
     testWidgets('Verify opens the identity verification flow', (tester) async {
@@ -812,7 +819,7 @@ void main() {
     await pumpHome(tester);
 
     // Balance and activity survive; the greeting falls back to a neutral word.
-    expect(find.text('there'), findsOneWidget);
+    expect(find.text('Hi, there'), findsOneWidget);
     expect(find.textContaining('125,000'), findsOneWidget);
     expect(find.text('Airtime purchase'), findsOneWidget);
   });
@@ -836,7 +843,7 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
   });
 
   testWidgets('tapping a transaction opens its detail route', (tester) async {
@@ -888,14 +895,14 @@ void main() {
     await pumpHome(tester, size: const Size(320, 568));
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
   });
 
   testWidgets('renders without overflow on a tablet', (tester) async {
     await pumpHome(tester, size: const Size(768, 1024));
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
   });
 }
 

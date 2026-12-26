@@ -1,0 +1,65 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_cubit_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:00 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:01 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:01 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:01 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:01 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:02 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: greets the user and shows the balance and recent activity
+00:02 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after background
+00:02 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after background
+00:02 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after background
+00:02 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after background
+00:02 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: a quick action navigates to its placeholder route
+00:02 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after dispose
+00:02 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the bell goes straight to notifications when permitted
+00:03 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after account
+00:03 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the bell opens the pre-prompt when notifications are off
+00:03 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after same-account-login
+00:03 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: hides the verification banner once email is verified
+00:03 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: duplicate bell taps produce one owned navigation
+00:04 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: duplicate bell taps produce one owned navigation
+00:04 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Verify posts the profile email and shows success feedback
+00:04 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Verify posts the profile email and shows success feedback
+00:04 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Verify posts the profile email and shows success feedback
+00:04 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Verify posts the profile email and shows success feedback
+00:05 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: hidden Home balance removes the real amount from text and semantics
+00:05 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: surfaces an API error when verification resend fails
+00:05 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: both reminders retain phone-first priority and KYC opens the BVN route
+00:05 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner is absent once the phone is verified
+00:05 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner shows when the phone is unverified
+00:06 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner sits above the quick actions
+00:06 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner uses the biometrics security asset for its icon
+00:06 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner Verify opens the phone verification flow
+00:06 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner comes back after the user skips verification
+00:06 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner is not shown alongside the email banner twice over
+00:07 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner is absent once the identity is verified
+00:07 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner shows when the identity is unverified
+00:07 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner Verify opens the identity verification flow
+00:07 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the insight card states the card spend roll-up
+00:07 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: falls back to honest copy when no card limit exists
+00:07 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: transaction badges reflect status and approval
+00:07 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: an empty feed renders the empty state, not an error
+00:08 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: a failing section degrades without blanking the screen
+00:08 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: shows an error view with retry when everything fails
+00:08 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: tapping a transaction opens its detail route
+00:08 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: pull to refresh reloads the feed
+00:08 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the feed is wrapped in a RefreshIndicator
+00:08 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a small phone
+00:08 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a tablet
+00:09 +62: All tests passed!

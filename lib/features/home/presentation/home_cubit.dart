@@ -88,6 +88,7 @@ class HomeCubit extends Cubit<HomeState> {
   final HomeCache? cache;
   String? _accountId;
   int _request = 0;
+  bool _retired = false;
 
   HomeLoaded? get _current {
     final state = this.state;
@@ -95,6 +96,8 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> load({String? accountId}) async {
+    if (isClosed) return;
+    _retired = false;
     final cache = this.cache;
     final request = ++_request;
     if (_accountId != accountId) {
@@ -128,8 +131,19 @@ class HomeCubit extends Cubit<HomeState> {
     await _fetch(request, accountId);
   }
 
+  /// Retire reads from a removed or replaced Home owner without closing the
+  /// shared cubit. An older screen must not retire a newly attached account.
+  void detach({String? accountId}) {
+    if (isClosed || _accountId != accountId) return;
+    ++_request;
+    _retired = true;
+    _accountId = null;
+    emit(const HomeInitial());
+  }
+
   /// Pull-to-refresh. Keeps the current data on screen while it runs.
   Future<void> refresh() async {
+    if (isClosed || _retired) return;
     final current = _current;
     if (current == null) return load(accountId: _accountId);
     emit(current.copyWith(isRefreshing: true, clearError: true));

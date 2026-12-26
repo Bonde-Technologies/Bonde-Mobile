@@ -58,12 +58,14 @@ _WalletBalance _$WalletBalanceFromJson(Map<String, dynamic> json) =>
     _WalletBalance(
       balance: json['balance'] as String,
       currency: json['currency'] as String,
+      isActive: json['isActive'] as bool?,
     );
 
 Map<String, dynamic> _$WalletBalanceToJson(_WalletBalance instance) =>
     <String, dynamic>{
       'balance': instance.balance,
       'currency': instance.currency,
+      'isActive': instance.isActive,
     };
 
 _UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => _UserProfile(

@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "kyc_unified_banking_details_implemented_pending_visual_native_live_review",
+  "status": "home_part1_implemented_pending_visual_native_live_review",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -13,9 +13,9 @@
     "Wait for user visual review before beginning next segment"
   ],
   "active_segments": [
-    "KYC"
+    "Home"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
   "sequence": [
     {
       "order": 1,
@@ -511,7 +511,7 @@
         "Home",
         "Home(Empty)"
       ],
-      "status": "not_started",
+      "status": "part1_implemented_remaining_parts_pending",
       "finding_ids": [
         "HOM-001",
         "HOM-002",
@@ -538,7 +538,9 @@
         "HOM-023",
         "HOM-024",
         "HOM-025",
-        "HOM-026"
+        "HOM-026",
+        "HOM-027",
+        "HOM-028"
       ],
       "ui_content_or_feature_ids": [
         "HOM-001",
@@ -558,7 +560,9 @@
         "HOM-023"
       ],
       "functional_ids": [
-        "HOM-016"
+        "HOM-016",
+        "HOM-027",
+        "HOM-028"
       ],
       "decision_or_verification_ids": [
         "HOM-007",
@@ -571,7 +575,10 @@
         "HOM-024",
         "HOM-025",
         "HOM-026"
-      ]
+      ],
+      "current_part": "Header,balance and verification reminder",
+      "next_part": "Quick-action tiles and destination handoffs",
+      "part_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
     },
     {
       "order": 10,
@@ -1433,10 +1440,22 @@
       "kind": "implementation_flow_gap",
       "area": "Duplicate banking form and incomplete profile prefilling",
       "status": "unified_banking_details_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-027",
+      "kind": "implementation_flow_gap",
+      "area": "Header and reminder continuations outlive their original Home intent",
+      "status": "home_header_balance_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-028",
+      "kind": "implementation_flow_gap",
+      "area": "Disposed Home requests can still publish into the shared feed",
+      "status": "home_header_balance_implemented_pending_visual_native_live_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
-  "total_record_count": 432,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+  "total_record_count": 434,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1446,5 +1465,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-home-header-balance.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-home-quick-actions.md"
 }

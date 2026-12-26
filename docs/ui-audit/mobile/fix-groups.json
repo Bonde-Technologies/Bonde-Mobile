@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 432,
-  "findings_sha256": "f1f8e0ad3e1110b7010ef3cbc8f1378c15f158571027d58ed62e98ac0a557a15",
+  "source_finding_count": 434,
+  "findings_sha256": "7fd6e50b28b4ae259a086cf5c61778b10e4c34daf5bd205e6bd8f615f6d0a8be",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -43,7 +43,7 @@
     "Passcode": 8,
     "Passcode - Entry Contexts": 1,
     "KYC": 22,
-    "Home": 26,
+    "Home": 28,
     "AI": 35,
     "Agent Cards": 37,
     "Approval Center": 31,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 78,
+    "implementation_flow_gap": 80,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1389,6 +1389,39 @@
         "Owned transport and foreground/session/caller checks survive consolidation",
         "Reachable pinned actions and natural scrolling across320px, notched landscape,150%/200% text and keyboard insets"
       ]
+    },
+    {
+      "id": "F24",
+      "title": "Home header/reminder intent and feed ownership",
+      "purpose": "Prevent abandoned Home navigation and disposed/shared-feed replies while applying the first Home design part.",
+      "status": "implemented_pending_visual_native_live_review",
+      "proposed_order": 9,
+      "finding_ids": [
+        "HOM-027",
+        "HOM-028"
+      ],
+      "finding_count": 2,
+      "related_existing_findings": [
+        "HOM-001",
+        "HOM-002",
+        "HOM-003",
+        "HOM-004",
+        "HOM-005",
+        "HOM-006",
+        "HOM-008",
+        "HOM-009",
+        "HOM-010",
+        "HOM-020",
+        "HOM-022",
+        "HOM-025"
+      ],
+      "acceptance_checks": [
+        "Header permission/return/email intents retire on background,cover,disposal or session change",
+        "Disposed reads cannot emit into a shared feed;same-account replacement starts a new owner after existing session gates",
+        "Activity badge uses actual server metadata;zero/unknown/unavailable do not claim ACTIVE",
+        "Actual currency and hidden-balance privacy preserved without invented delta/deadline",
+        "320px–600px,notched landscape,large text,long names/amounts and keyboard insets keep current-part controls reachable"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1823,7 +1856,9 @@
     "KYC-019": "F20",
     "KYC-020": "F21",
     "KYC-021": "F22",
-    "KYC-022": "F23"
+    "KYC-022": "F23",
+    "HOM-027": "F24",
+    "HOM-028": "F24"
   },
   "recommended_first_small_batches": [
     {
@@ -2877,6 +2912,108 @@
       "review_batch": "17-unified-banking-details",
       "review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
       "note": "Banking & activity now opens KycEntryScreen for BVN banking instead of its duplicate bank form. Both dedicated KYC and the remaining separate cardholder operation use shared Legal identity, Contact details and Residential address cards. The owned profile supplies editable multi-part fullName suggestions and phone; existing edits are preserved. No inferred birth date, BVN, residential/delivery address or preselected consent. Banking entry receipt returns to its original caller after reverse completion; standalone KYC retains Home."
+    },
+    "HOM-001": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Home avatar now uses a40px rounded square,14px radius and #232225 border with a44px profile target. Uploaded/fallback initials preserve the same container. Names and fixture photos are not design defects."
+    },
+    "HOM-002": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Greeting now reads Hi, firstName in Geist16/600 with Welcome back12/400. Long names wrap to two lines instead of shrinking;full text remains available to semantics."
+    },
+    "HOM-003": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Home composition uses fixed16px horizontal insets and a600px maximum readable width. Reference390px viewport produces358px-wide cards. Safe areas remain outside the content."
+    },
+    "HOM-004": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Home has a dedicated balance presentation so Wallet styling remains untouched. Reference populated card is358×144,radius20,padding16h/24v. Empty/unavailable states omit the footer and compact naturally;large text/amounts grow rather than scale down."
+    },
+    "HOM-005": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Balance amount uses Geist34/900,zero letter spacing and explicit bundled Inter fallback for currency glyphs such as Naira,which the bundled Geist font lacks. Label14 and natural text growth replace the shrinking fitted amount."
+    },
+    "HOM-006": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Home uses the measured #FF5500→#C53B00 horizontal gradient,clipped20px corners and deterministic fine grain. Native Figma monotone noise is approximated with the existing procedural painter;exact noise texture remains visual/native review."
+    },
+    "HOM-008": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "The existing GET /wallet isActive flag is now read and cached as optional metadata. ACTIVE appears only when the response confirms true and the balance is nonzero. Missing/false/zero/unavailable data does not inherit a default badge. The badge follows the amount at the left;no fabricated daily change leaves a spacer."
+    },
+    "HOM-009": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "The Home toggle uses the reference slashed-eye icon in both states with truthful Show/Hide tooltips and a44px target. Hidden state replaces the real amount with an opaque mask in text and semantics;this deliberately avoids retaining financial text under cosmetic blur."
+    },
+    "HOM-010": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Home keeps the actual wallet currency and fixed-decimal string formatting. Figma USD sample values are not copied. Explicit Inter glyph fallback supports the actual NGN symbol without changing the remaining Geist typography."
+    },
+    "HOM-020": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Compact dark verification reminder uses measured #1A1A1E surface,16px corners,subtle border,14h/12v padding,32px icon and14/12px type. Complete your verification is retained;Verify your banking details replaces the broad Unlock all features promise because bank verification does not alone finish card setup. Actions retain at least44px targets,so the normal reminder is taller than the62px reference. Narrow/large-text layouts move the action below and grow naturally."
+    },
+    "HOM-022": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Existing phone-first priority is preserved. One reminder renders at natural height. Multiple reminders remain swipeable and add labelled Previous/Next controls instead of a fixed-height PageView. Phone completion is refreshed on return;identity opens the existing single BVN/NIN entry route. Email fallback stays distinct and uses verification-code wording. No invented deadline or new verification gate policy."
+    },
+    "HOM-025": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Loading/full failure/partial stale-data behavior is retained and rendered in integrated captures. Home now retires outstanding reads on disposal/session loss and keys new authenticated feed owners by account plus session revision. Known navigation waits for reverse removal before refresh;abandoned permission/email/return replies cannot navigate or publish stale UI."
+    },
+    "HOM-026": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Header/card checks distinguish known zero,unknown status and unavailable wallet values. No daily-change or spending samples are fabricated. Insight/recent-activity empty semantics remain a later Home part;this is not a whole-Home acceptance."
+    },
+    "HOM-027": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Each header/reminder action captures route,foreground,account and session revision. Unknown cover/background/disposal/session replacement retires it irreversibly;missing session fails closed. Owned navigation waits for reverse completion. Duplicate bell/email actions are guarded;email transport is cancelable and feedback is owned."
+    },
+    "HOM-028": {
+      "status": "home_header_balance_implemented_pending_visual_native_live_review",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "HomeScreen detaches the matching shared-cubit owner on disposal/session-gate loss. This increments the request epoch,clears visible data and blocks detached refresh. A previous screen cannot detach a newly attached different account. SessionHomeScreen keys account plus revision;same-account replacement waits for unlock and drops the previous response."
+    },
+    "HOM-007": {
+      "status": "verified_api_delta_unavailable_design_decision_pending",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "GET /wallet has balance,currency and activity metadata but no daily-change field. No percentage/day amount is invented. Add only with an authoritative contract."
+    },
+    "HOM-021": {
+      "status": "open_design_data_decision",
+      "review_batch": "18-home-header-balance",
+      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+      "note": "Peach promotion eligibility and a real deadline remain unspecified. The stale July2023 sample is not used;compact banking reminder remains the implemented variant."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2905,5 +3042,6 @@
   "previous_427_findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359",
   "previous_429_findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3",
   "previous_430_findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278",
-  "previous_431_findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05"
+  "previous_431_findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05",
+  "previous_432_findings_sha256": "f1f8e0ad3e1110b7010ef3cbc8f1378c15f158571027d58ed62e98ac0a557a15"
 }

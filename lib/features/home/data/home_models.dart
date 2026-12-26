@@ -89,6 +89,7 @@ sealed class WalletBalance with _$WalletBalance {
   const factory WalletBalance({
     required String balance,
     required String currency,
+    bool? isActive,
   }) = _WalletBalance;
 
   factory WalletBalance.fromJson(Map<String, dynamic> json) =>

@@ -12,7 +12,6 @@ import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/date_helpers.dart';
 import 'package:bonde/core/utils/money_formatter.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_balance_card.dart';
 import 'package:bonde/core/widgets/bonde_insight_overlay.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
@@ -24,6 +23,7 @@ import 'package:bonde/core/widgets/error_view.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/home/data/home_models.dart';
+import 'package:bonde/features/home/presentation/widgets/home_balance_card.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
 import 'package:bonde/features/home/presentation/widgets/home_top_bar.dart';
@@ -37,6 +37,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'home_action_owner.dart';
 import 'home_cubit.dart';
 
 /// Home owns the waiting UI while session checks resolve. Dashboard reads and
@@ -54,7 +55,9 @@ class SessionHomeScreen extends StatelessWidget {
         return const BondeScaffold(showBack: false, body: _HomeSkeleton());
       }
       return HomeScreen(
-        key: ValueKey(state.user!.id),
+        key: ValueKey(
+          '${state.user!.id}:${context.read<SessionCubit>().enrollmentRevision}',
+        ),
         accountId: state.user!.id,
       );
     },
@@ -82,12 +85,27 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final HomeCubit _cubit;
+  StreamSubscription<SessionState>? _sessionChanges;
 
   @override
   void initState() {
     super.initState();
     _cubit = widget.cubit ?? getIt<HomeCubit>();
     _cubit.load(accountId: widget.accountId);
+    if (widget.accountId != null) {
+      final session = context.read<SessionCubit>();
+      final revision = session.enrollmentRevision;
+      _sessionChanges = session.stream.listen((state) {
+        if (session.enrollmentRevision != revision ||
+            state is! SessionAuthenticated ||
+            state.user?.id != widget.accountId ||
+            state.user?.isEmailVerified != true ||
+            state.passcodeSet != true ||
+            (state.isRestoredSession && !state.passcodeUnlocked)) {
+          _cubit.detach(accountId: widget.accountId);
+        }
+      });
+    }
     walletRevision.addListener(_refresh);
   }
 
@@ -96,6 +114,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     walletRevision.removeListener(_refresh);
+    _sessionChanges?.cancel();
+    _cubit.detach(accountId: widget.accountId);
     super.dispose();
   }
 
@@ -110,18 +130,23 @@ class _HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     showBack: false,
-    body: BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, state) => switch (state) {
-        HomeInitial() || HomeLoading() => const _HomeSkeleton(),
-        HomeFailure(:final failure) => BondeRefreshable(
-          onRefresh: () => context.read<HomeCubit>().refresh(),
-          child: ErrorView(
-            message: failure.message,
-            onRetry: () => context.read<HomeCubit>().refresh(),
-          ),
+    body: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) => switch (state) {
+            HomeInitial() || HomeLoading() => const _HomeSkeleton(),
+            HomeFailure(:final failure) => BondeRefreshable(
+              onRefresh: () => context.read<HomeCubit>().refresh(),
+              child: ErrorView(
+                message: failure.message,
+                onRetry: () => context.read<HomeCubit>().refresh(),
+              ),
+            ),
+            HomeLoaded() => _HomeContent(state: state),
+          },
         ),
-        HomeLoaded() => _HomeContent(state: state),
-      },
+      ),
     ),
   );
 }
@@ -139,6 +164,7 @@ class _HomeContentState extends State<_HomeContent>
     with WidgetsBindingObserver {
   bool _isVerifying = false;
   NotificationCubit? _notifications;
+  HomeActionOwner? _headerIntent;
 
   @override
   void initState() {
@@ -165,6 +191,7 @@ class _HomeContentState extends State<_HomeContent>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _headerIntent?.dispose();
     _notifications?.hasUnread.removeListener(_unreadChanged);
     super.dispose();
   }
@@ -176,32 +203,54 @@ class _HomeContentState extends State<_HomeContent>
     ]);
   }
 
+  HomeActionOwner? _beginAction() {
+    if (_headerIntent?.owned ?? false) return null;
+    _headerIntent?.dispose();
+    final owner = _headerIntent = HomeActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return null;
+    }
+    return owner;
+  }
+
   Future<void> _openPage(String route) async {
-    await context.push(route);
-    if (mounted) await context.read<HomeCubit>().refresh();
+    final owner = _beginAction();
+    if (owner == null) return;
+    try {
+      await owner.navigate(() => context.push<Object?>(route));
+      if (mounted && owner.active) await context.read<HomeCubit>().refresh();
+    } finally {
+      owner.dispose();
+    }
   }
 
   /// `POST /auth/resend-verification-otp` always answers "sent" and is rate
   /// limited, so the button is single-shot and disabled while in flight.
   Future<void> _resendVerification(String email) async {
+    if (_isVerifying) return;
+    final owner = _beginAction();
+    if (owner == null) return;
     setState(() => _isVerifying = true);
     try {
       await getIt<ApiClient>().post<void>(
         Endpoints.authResendVerificationOtp,
         data: <String, dynamic>{'email': email},
+        cancelToken: owner.cancel,
       );
-      if (!mounted) return;
+      if (!mounted || !owner.active) return;
       getIt<UiFeedbackService>().showSnackBar(
-        'Verification link sent to $email',
+        'Verification code sent to $email',
         type: FeedbackType.success,
       );
     } on ApiFailure catch (failure) {
-      if (!mounted) return;
+      if (!mounted || !owner.active) return;
       getIt<UiFeedbackService>().showSnackBar(
         failure.message,
         type: FeedbackType.error,
       );
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _isVerifying = false);
     }
   }
@@ -210,19 +259,25 @@ class _HomeContentState extends State<_HomeContent>
   /// auto-request already ran (see `PushSessionSync.start`), so a granted user
   /// goes straight to the list and only a denied/disabled one meets the prompt.
   Future<void> _openNotifications() async {
-    bool enabled = true;
+    final owner = _beginAction();
+    if (owner == null) return;
     try {
-      enabled = await getIt<PushService>().checkPermission();
-    } catch (_) {
-      // Unknown state reads as "not enabled": the pre-prompt is the safe place
-      // to land, it still reaches the list on either answer.
-      enabled = false;
+      bool enabled;
+      try {
+        enabled = await getIt<PushService>().checkPermission();
+      } catch (_) {
+        enabled = false;
+      }
+      if (!mounted || !owner.active) return;
+      await owner.navigate(
+        () => context.push<Object?>(
+          enabled ? AppRoutes.notifications : AppRoutes.notificationPermission,
+        ),
+      );
+      if (mounted && owner.active) await _notifications?.refreshUnread();
+    } finally {
+      owner.dispose();
     }
-    if (!mounted) return;
-    await context.push(
-      enabled ? AppRoutes.notifications : AppRoutes.notificationPermission,
-    );
-    if (mounted) await _notifications?.refreshUnread();
   }
 
   @override
@@ -233,10 +288,7 @@ class _HomeContentState extends State<_HomeContent>
 
     return BondeRefreshable(
       onRefresh: _refresh,
-      padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(20),
-        vertical: context.dsH(12),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: context.dsH(12)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -246,12 +298,9 @@ class _HomeContentState extends State<_HomeContent>
             initials: profile?.initials ?? '?',
             avatarUrl: profile?.avatarUrl,
             onNotificationsTap: _openNotifications,
-            onProfileTap: () async {
-              await context.push(AppRoutes.profile);
-              if (context.mounted) await context.read<HomeCubit>().refresh();
-            },
+            onProfileTap: () => _openPage(AppRoutes.profile),
           ),
-          SizedBox(height: context.dsH(24)),
+          const SizedBox(height: 24),
           if (state.error case final message?) ...[
             Semantics(
               liveRegion: true,
@@ -264,17 +313,16 @@ class _HomeContentState extends State<_HomeContent>
               ),
             ),
           ],
-          BondeBalanceCard(
-            label: 'Total Balance',
+          HomeBalanceCard(
             balance: state.balance == null
                 ? '—'
                 : MoneyFormatter.format(
                     state.balance!.balance,
                     prefix: _symbolFor(state.balance!.currency),
                   ),
-            // The API exposes no balance delta, so there is nothing honest to
-            // show here and the row is left blank.
-            gain: '',
+            active:
+                state.balance?.isActive == true &&
+                !RegExp(r'^-?0+(?:\.0+)?$').hasMatch(state.balance!.balance),
           ),
           if (profile != null && !profile.emailVerified) ...<Widget>[
             SizedBox(height: context.dsH(16)),
@@ -286,14 +334,14 @@ class _HomeContentState extends State<_HomeContent>
           if (profile != null &&
               (!profile.phoneVerified ||
                   !profile.identityVerified)) ...<Widget>[
-            SizedBox(height: context.dsH(24)),
+            const SizedBox(height: 16),
             VerificationBannerCarousel(
               banners: <Widget>[
                 if (!profile.phoneVerified)
                   PhoneVerificationBanner(
                     isPhoneVerified: profile.phoneVerified,
                     onVerifyPressed: () =>
-                        context.push(AppRoutes.phoneVerification),
+                        _openPage(AppRoutes.phoneVerification),
                     onSkipPressed: () {},
                     onCancelPressed: () {},
                   ),

@@ -1,6 +1,6 @@
 # Next proposed fix: Home header, balance and verification reminder
 
-Status: proposed only. Home implementation has not started. Review the completed [unified banking and shared-details batch](segments/17-unified-banking-details/review.html) first. Keep working on feat/mobile-figma-ui-remediation.
+Status: implemented,awaiting visual/native/live review. [Home part1 before/after and checks](segments/18-home-header-balance/review.html). Original approved scope is retained below. Continue on feat/mobile-figma-ui-remediation.
 
 ## Part 1 of Home
 
@@ -26,4 +26,4 @@ Open design/data decisions:dark compact versus peach promotion conditions; wheth
 
 ## Later Home parts
 
-Quick-action tiles, Insight/Talk composer, recent transactions and bottom navigation remain separate bounded parts. No Home or later-segment code is changed by the legacy banking batch. This first part may exercise header notifications and KYC navigation without redesigning their destination segments.
+Quick-action tiles, Insight/Talk composer, recent transactions and bottom navigation remain separate bounded parts. The current part changes only Home header,balance/reminders and their ownership boundaries. This first part may exercise header notifications and KYC navigation without redesigning their destination segments.
