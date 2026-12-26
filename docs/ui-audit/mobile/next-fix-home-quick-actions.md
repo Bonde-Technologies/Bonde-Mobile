@@ -1,6 +1,6 @@
 # Next proposed fix: Home quick-action tiles and destination handoffs
 
-Status: proposed only. No quick-action widget changes have started. Review [Home part1—header, balance and verification reminder](segments/18-home-header-balance/review.html) first. Continue on feat/mobile-figma-ui-remediation.
+Status: implemented, awaiting visual/native/live review. [Quick-action before/after and checks](segments/19-home-quick-actions/review.html). Original approved scope is retained below. Continue on feat/mobile-figma-ui-remediation.
 
 ## Recorded gap: HOM-011
 

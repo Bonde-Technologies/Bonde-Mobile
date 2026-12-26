@@ -9238,9 +9238,38 @@
         "test/features/home/home_header_flow_test.dart",
         "lib/features/home/presentation/home_cubit.dart"
       ]
+    },
+    {
+      "id": "HOM-029",
+      "segment": "Home",
+      "area": "Activity bypasses owned navigation and shortcut callbacks can outlive Home",
+      "figma": "Each shortcut must open its destination for the live originating Home intent. Activity selects the Transactions tab; it must not replace an unrelated page from an abandoned callback.",
+      "mobile": "Archived Activity calls context.go directly while the other shortcuts use the shared opener. A stored Activity callback replaces a covering route. The shared opener also lacks an initial mounted check, and its original nearest-route ownership cannot detect a root overlay or an inactive Home shell branch. A controlled shell reproduction opens Fund Wallet over a covering root page.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/19-home-quick-actions/harness/baseline_repro_test.dart",
+        "test/features/home/home_quick_actions_test.dart",
+        "test/core/router/app_router_test.dart",
+        "lib/features/home/presentation/home_action_owner.dart"
+      ]
+    },
+    {
+      "id": "HOM-030",
+      "segment": "Home",
+      "area": "Labelled quick-action semantics omit the button role",
+      "figma": "The four shortcuts are named actionable controls. Their icon, label and keyboard/assistive activation should identify one button for each destination.",
+      "mobile": "Archived shortcuts use an outer GestureDetector and a separate icon InkWell. The labelled semantics node has no button role; the label sits outside the icon focus/activation surface. The old icon can still receive keyboard activation, so this finding does not claim all keyboard input is broken.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/19-home-quick-actions/harness/baseline_repro_test.dart",
+        "test/features/home/home_quick_actions_test.dart",
+        "lib/features/home/presentation/widgets/home_quick_actions.dart"
+      ]
     }
   ],
-  "next_review": "Review Home header,balance and verification-reminder before/after and responsive/ownership evidence. Next is the bounded Home quick-action tiles and destination handoff scope;Insight/Talk,recent transactions and bottom navigation remain later parts.",
+  "next_review": "Review Home quick-action before/after, responsive labels, actual destinations and shell ownership evidence. Next proposed: Insight/Talk/composer layout and owned chat entry. Recent transaction rows and bottom navigation remain later Home parts.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9972,7 +10001,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -10998,10 +11027,10 @@
         "note": "Header/card checks distinguish known zero,unknown status and unavailable wallet values. No daily-change or spending samples are fabricated. Insight/recent-activity empty semantics remain a later Home part;this is not a whole-Home acceptance."
       },
       "HOM-027": {
-        "status": "home_header_balance_implemented_pending_visual_native_live_review",
-        "review_batch": "18-home-header-balance",
-        "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-        "note": "Each header/reminder action captures route,foreground,account and session revision. Unknown cover/background/disposal/session replacement retires it irreversibly;missing session fails closed. Owned navigation waits for reverse completion. Duplicate bell/email actions are guarded;email transport is cancelable and feedback is owned."
+        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+        "review_batch": "19-home-quick-actions",
+        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "note": "Home ownership now includes all enclosing Navigator routes and their transitions, plus the actual active Home router location. Root overlays and inactive shell branches can no longer be treated as visible just because the nearest Home page remains current. The existing account/session revision, foreground, cancellation and owned-return checks remain; real-router destination/return and shell-boundary tests pass."
       },
       "HOM-028": {
         "status": "home_header_balance_implemented_pending_visual_native_live_review",
@@ -11020,6 +11049,24 @@
         "review_batch": "18-home-header-balance",
         "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
         "note": "Peach promotion eligibility and a real deadline remain unspecified. The stale July2023 sample is not used;compact banking reminder remains the implemented variant."
+      },
+      "HOM-011": {
+        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+        "review_batch": "19-home-quick-actions",
+        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "note": "Quick-action tiles now use the measured 48×48 geometry, 12px corners, #1B1B1D fill, 1px white10% border and 32px existing artwork. Labels use white Geist12/400 with 16px layout height and 8px gap; the reference row is 72px high at390px. Actual scaled-label measurement selects four, two or one column rather than shrinking icons or ellipsizing labels. The entire icon/label is one focusable control."
+      },
+      "HOM-029": {
+        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+        "review_batch": "19-home-quick-actions",
+        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "note": "Activity now uses the owned tab handoff, retaining Transactions-tab replacement semantics. The common opener checks mounted before reading context; all shortcuts reject covered/background/disposed/session-replaced callbacks. Ownership watches root and branch routes and the active Home location. Duplicate activation is fenced through navigation, and tab intent survives through the frame applying the switch. Actual destination tests verify reads only, normal Back/return refresh and existing restored-session passcode gates."
+      },
+      "HOM-030": {
+        "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+        "review_batch": "19-home-quick-actions",
+        "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+        "note": "Each shortcut now exposes one named enabled button with a single icon/label activation surface and explicit reading/focus order. Keyboard Tab with Enter/Space and public platform semantics tap dispatch each activate once. Disabled callbacks expose no tap action. Focus has visible feedback. This is accessibility behavior beyond the static Figma frame, not a new business availability rule."
       }
     },
     "additional_review_items": [
@@ -11134,11 +11181,23 @@
         "kind": "implementation_flow_gap",
         "area": "Disposed Home requests can still publish into the shared feed",
         "status": "home_header_balance_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "HOM-029",
+        "kind": "implementation_flow_gap",
+        "area": "Activity bypasses owned navigation and shortcut callbacks can outlive Home",
+        "status": "home_quick_actions_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "HOM-030",
+        "kind": "implementation_flow_gap",
+        "area": "Labelled quick-action semantics omit the button role",
+        "status": "home_quick_actions_implemented_pending_visual_native_live_review"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "home_part1_implemented_pending_visual_native_live_review",
-    "next_gap_report": "docs/ui-audit/mobile/next-fix-home-quick-actions.md",
+    "implementation_status": "home_parts1_2_implemented_pending_visual_native_live_review",
+    "next_gap_report": "docs/ui-audit/mobile/next-fix-home-insight-talk.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",

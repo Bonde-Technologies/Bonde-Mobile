@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/models/session_state.dart';
+import '../../../core/router/app_routes.dart';
 import '../../auth/presentation/session_cubit.dart';
 
 /// One explicit intent. Retirement is irreversible, including after uncovering.
@@ -21,9 +23,28 @@ class HomeActionOwner with WidgetsBindingObserver {
     final state = _session?.state;
     _account =
         account ?? (state is SessionAuthenticated ? state.user?.id : null);
-    _route = ModalRoute.of(context);
-    _animation = _route?.secondaryAnimation;
-    _animation?.addListener(observeRoute);
+    // Home is inside a shell branch Navigator. Root overlays and inactive
+    // branches cannot be detected using only the nearest page route.
+    void include(ModalRoute<dynamic>? route) {
+      if (route != null && !_routes.contains(route)) _routes.add(route);
+    }
+
+    include(ModalRoute.of(context));
+    NavigatorState? navigator = Navigator.maybeOf(context);
+    while (navigator != null) {
+      include(ModalRoute.of(navigator.context));
+      navigator = navigator.context.findAncestorStateOfType<NavigatorState>();
+    }
+    _animations.addAll(
+      _routes
+          .map((route) => route.secondaryAnimation)
+          .whereType<Animation<double>>(),
+    );
+    for (final animation in _animations) {
+      animation.addListener(observeRoute);
+    }
+    _router = GoRouter.maybeOf(context);
+    _router?.routerDelegate.addListener(observeRoute);
     _subscription = _session?.stream.listen((_) {
       if (!_sameSession) retire();
     });
@@ -42,8 +63,13 @@ class HomeActionOwner with WidgetsBindingObserver {
   late final SessionCubit? _session;
   late final int? _revision;
   late final String? _account;
-  late final ModalRoute<dynamic>? _route;
-  Animation<double>? _animation;
+  final _routes = <ModalRoute<dynamic>>[];
+  final _animations = <Animation<double>>[];
+  GoRouter? _router;
+  bool get _routesCurrent => _routes.every((route) => route.isCurrent);
+  bool get _atHome => _router?.state.uri.path == AppRoutes.home;
+  bool get _transitioning =>
+      _animations.any((animation) => animation.value > 0);
   StreamSubscription<SessionState>? _subscription;
   final cancel = CancelToken();
   bool _retired = false, _disposed = false;
@@ -72,9 +98,11 @@ class HomeActionOwner with WidgetsBindingObserver {
       _sameSession &&
       (WidgetsBinding.instance.lifecycleState == null ||
           WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed);
-  bool get active => owned && (_route?.isCurrent ?? true);
+  bool get active => owned && _routesCurrent && _atHome;
   void observeRoute() {
-    if (!_disposed && _navigation == 0 && (_animation?.value ?? 0) > 0) {
+    if (!_disposed &&
+        _navigation == 0 &&
+        (!owned || !_routesCurrent || !_atHome || _transitioning)) {
       retire();
     }
   }
@@ -104,33 +132,36 @@ class HomeActionOwner with WidgetsBindingObserver {
     try {
       final result = await open();
       if (!owned) return null;
-      if (!(_route?.isCurrent ?? true)) {
+      if ((!_routesCurrent || !_atHome)) {
         retire();
         return null;
       }
-      if ((_animation?.value ?? 0) > 0) {
+      if (_transitioning) {
         final settled = _settling = Completer<void>();
         void changed() {
-          if (!(_route?.isCurrent ?? true)) retire();
-          if ((!owned || (_animation?.value ?? 0) == 0) &&
-              !settled.isCompleted) {
+          if ((!_routesCurrent || !_atHome)) retire();
+          if ((!owned || !_transitioning) && !settled.isCompleted) {
             settled.complete();
           }
         }
 
-        _animation?.addListener(changed);
+        for (final animation in _animations) {
+          animation.addListener(changed);
+        }
         try {
           changed();
           await settled.future;
         } finally {
-          _animation?.removeListener(changed);
+          for (final animation in _animations) {
+            animation.removeListener(changed);
+          }
           _settling = null;
         }
       }
       return active ? result : null;
     } finally {
       _navigation--;
-      if (!(_route?.isCurrent ?? true)) retire();
+      if ((!_routesCurrent || !_atHome)) retire();
     }
   }
 
@@ -139,7 +170,10 @@ class HomeActionOwner with WidgetsBindingObserver {
     _disposed = true;
     if (!(_settling?.isCompleted ?? true)) _settling!.complete();
     cancel.cancel('Home action owner disposed');
-    _animation?.removeListener(observeRoute);
+    for (final animation in _animations) {
+      animation.removeListener(observeRoute);
+    }
+    _router?.routerDelegate.removeListener(observeRoute);
     _subscription?.cancel();
     WidgetsBinding.instance.removeObserver(this);
   }

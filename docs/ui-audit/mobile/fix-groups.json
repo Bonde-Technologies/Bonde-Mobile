@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 434,
-  "findings_sha256": "7fd6e50b28b4ae259a086cf5c61778b10e4c34daf5bd205e6bd8f615f6d0a8be",
+  "source_finding_count": 436,
+  "findings_sha256": "aa8f0408e4769fcd74d4b5449b61774026ea559e7095875c03d70fb1cd42aedb",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -43,7 +43,7 @@
     "Passcode": 8,
     "Passcode - Entry Contexts": 1,
     "KYC": 22,
-    "Home": 28,
+    "Home": 30,
     "AI": 35,
     "Agent Cards": 37,
     "Approval Center": 31,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 80,
+    "implementation_flow_gap": 82,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1422,6 +1422,30 @@
         "Actual currency and hidden-balance privacy preserved without invented delta/deadline",
         "320px–600px,notched landscape,large text,long names/amounts and keyboard insets keep current-part controls reachable"
       ]
+    },
+    {
+      "id": "F25",
+      "title": "Home quick-action ownership and accessible activation",
+      "purpose": "Match the shortcut design while preserving single, live-owner navigation across shell/root boundaries.",
+      "status": "implemented_pending_visual_native_live_review",
+      "proposed_order": 9,
+      "finding_ids": [
+        "HOM-029",
+        "HOM-030"
+      ],
+      "finding_count": 2,
+      "related_existing_findings": [
+        "HOM-011",
+        "HOM-027"
+      ],
+      "acceptance_checks": [
+        "Measured 48px tiles,32px artwork,12px corners,border and Geist12 labels",
+        "Four/two/one-column natural reflow; no label ellipsis or icon shrinking",
+        "One named button per shortcut; pointer,keyboard and assistive tap activate once",
+        "All four actual destinations open without mutation and retain session/passcode gates",
+        "Covered/offstage/background/disposed/session-replaced callbacks cannot navigate; original-owner return refresh only",
+        "Activity selects the existing Transactions tab without adding a duplicate Home return stack"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1858,7 +1882,9 @@
     "KYC-021": "F22",
     "KYC-022": "F23",
     "HOM-027": "F24",
-    "HOM-028": "F24"
+    "HOM-028": "F24",
+    "HOM-029": "F25",
+    "HOM-030": "F25"
   },
   "recommended_first_small_batches": [
     {
@@ -2992,10 +3018,10 @@
       "note": "Header/card checks distinguish known zero,unknown status and unavailable wallet values. No daily-change or spending samples are fabricated. Insight/recent-activity empty semantics remain a later Home part;this is not a whole-Home acceptance."
     },
     "HOM-027": {
-      "status": "home_header_balance_implemented_pending_visual_native_live_review",
-      "review_batch": "18-home-header-balance",
-      "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-      "note": "Each header/reminder action captures route,foreground,account and session revision. Unknown cover/background/disposal/session replacement retires it irreversibly;missing session fails closed. Owned navigation waits for reverse completion. Duplicate bell/email actions are guarded;email transport is cancelable and feedback is owned."
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+      "review_batch": "19-home-quick-actions",
+      "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+      "note": "Home ownership now includes all enclosing Navigator routes and their transitions, plus the actual active Home router location. Root overlays and inactive shell branches can no longer be treated as visible just because the nearest Home page remains current. The existing account/session revision, foreground, cancellation and owned-return checks remain; real-router destination/return and shell-boundary tests pass."
     },
     "HOM-028": {
       "status": "home_header_balance_implemented_pending_visual_native_live_review",
@@ -3014,6 +3040,24 @@
       "review_batch": "18-home-header-balance",
       "review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
       "note": "Peach promotion eligibility and a real deadline remain unspecified. The stale July2023 sample is not used;compact banking reminder remains the implemented variant."
+    },
+    "HOM-011": {
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+      "review_batch": "19-home-quick-actions",
+      "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+      "note": "Quick-action tiles now use the measured 48×48 geometry, 12px corners, #1B1B1D fill, 1px white10% border and 32px existing artwork. Labels use white Geist12/400 with 16px layout height and 8px gap; the reference row is 72px high at390px. Actual scaled-label measurement selects four, two or one column rather than shrinking icons or ellipsizing labels. The entire icon/label is one focusable control."
+    },
+    "HOM-029": {
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+      "review_batch": "19-home-quick-actions",
+      "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+      "note": "Activity now uses the owned tab handoff, retaining Transactions-tab replacement semantics. The common opener checks mounted before reading context; all shortcuts reject covered/background/disposed/session-replaced callbacks. Ownership watches root and branch routes and the active Home location. Duplicate activation is fenced through navigation, and tab intent survives through the frame applying the switch. Actual destination tests verify reads only, normal Back/return refresh and existing restored-session passcode gates."
+    },
+    "HOM-030": {
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review",
+      "review_batch": "19-home-quick-actions",
+      "review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+      "note": "Each shortcut now exposes one named enabled button with a single icon/label activation surface and explicit reading/focus order. Keyboard Tab with Enter/Space and public platform semantics tap dispatch each activate once. Disabled callbacks expose no tap action. Focus has visible feedback. This is accessibility behavior beyond the static Figma frame, not a new business availability rule."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -3043,5 +3087,6 @@
   "previous_429_findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3",
   "previous_430_findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278",
   "previous_431_findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05",
-  "previous_432_findings_sha256": "f1f8e0ad3e1110b7010ef3cbc8f1378c15f158571027d58ed62e98ac0a557a15"
+  "previous_432_findings_sha256": "f1f8e0ad3e1110b7010ef3cbc8f1378c15f158571027d58ed62e98ac0a557a15",
+  "previous_434_findings_sha256": "7fd6e50b28b4ae259a086cf5c61778b10e4c34daf5bd205e6bd8f615f6d0a8be"
 }

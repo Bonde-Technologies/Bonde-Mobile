@@ -479,12 +479,7 @@ void main() {
 
     final label = tester.getRect(find.text('Fund Wallet'));
     final tile = tester.getRect(
-      find
-          .ancestor(
-            of: find.byType(Image).first,
-            matching: find.byType(Material),
-          )
-          .first,
+      find.byKey(const ValueKey('home-quick-tile-Fund Wallet')),
     );
 
     // The tile is only ever the icon's background; a label rendered inside it
@@ -492,22 +487,17 @@ void main() {
     expect(label.top, greaterThanOrEqualTo(tile.bottom));
   });
 
-  testWidgets('tiles match the notification tile scale', (tester) async {
+  testWidgets('quick-action tiles use the measured Figma dimensions', (
+    tester,
+  ) async {
     await pumpHome(tester);
 
     final tile = tester.getRect(
-      find
-          .ancestor(
-            of: find.byType(Image).first,
-            matching: find.byType(Material),
-          )
-          .first,
+      find.byKey(const ValueKey('home-quick-tile-Fund Wallet')),
     );
 
-    // The notification and action tiles share the compact 42dp baseline; a
-    // mismatch is what made the quick actions read as a different control.
-    expect(tile.size.width, closeTo(37.8, 0.5));
-    expect(tile.size.height, closeTo(37.8, 0.5));
+    expect(tile.size.width, closeTo(48, .01));
+    expect(tile.size.height, closeTo(48, .01));
     expect(
       tile.width,
       closeTo(tile.height, 0.01),

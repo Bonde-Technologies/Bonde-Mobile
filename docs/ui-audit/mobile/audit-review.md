@@ -38,7 +38,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Home part1—header,balance and verification reminder:** implemented,awaiting visual/native/live review. [Before/after and controlled ownership checks](segments/18-home-header-balance/review.html).
 
-**Before the next fix:** [Home quick-action tiles and destinations](next-fix-home-quick-actions.md),not started. Physical Android/iOS and live verification remain separate.
+**Home part2—quick actions:** implemented, awaiting visual/native/live review. [Before/after, responsive and actual-router checks](segments/19-home-quick-actions/review.html).
+
+**Before the next fix:** [Home Insight/Talk and chat entry](next-fix-home-insight-talk.md), not started. Physical Android/iOS and live verification remain separate.
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
@@ -50,7 +52,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 6 | Biometrics | 39 | implementation_complete_pending_visual_and_physical_ios_review |
 | 7 | Passcode | 30 | implemented_pending_visual_native_live_review |
 | 8 | KYC | 22 | unified_banking_details_implemented_pending_visual_native_live_review |
-| 9 | Home | 28 | part1_implemented_remaining_parts_pending |
+| 9 | Home | 30 | parts1_2_implemented_remaining_parts_pending |
 | 10 | AI | 35 | not_started |
 | 11 | Agent Cards | 37 | not_started |
 | 12 | Approval Center | 31 | not_started |
@@ -59,7 +61,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All432 prior canonical finding objects remain unchanged. HOM-027/028 record reproduced abandoned Home handoffs and disposed feed publication;434 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
+All434 prior canonical finding objects remain unchanged. HOM-029/030 record reproduced quick-action ownership and labelled-button semantics gaps;436 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
 
 Prior genuine Android native prompt verification remains recorded in [native results](segments/09-biometrics-prompt/native-os/review.html). This recovery batch uses controlled native/API/storage outcomes and fresh coordinator instances; it does not certify a real server mutation, process termination, physical secure-storage failure or iOS runtime. Test suites overlap and must not be summed.
 

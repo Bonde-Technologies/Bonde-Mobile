@@ -204,7 +204,7 @@ class _HomeContentState extends State<_HomeContent>
   }
 
   HomeActionOwner? _beginAction() {
-    if (_headerIntent?.owned ?? false) return null;
+    if (!mounted || (_headerIntent?.owned ?? false)) return null;
     _headerIntent?.dispose();
     final owner = _headerIntent = HomeActionOwner(context);
     if (!owner.active) {
@@ -222,6 +222,18 @@ class _HomeContentState extends State<_HomeContent>
       if (mounted && owner.active) await context.read<HomeCubit>().refresh();
     } finally {
       owner.dispose();
+    }
+  }
+
+  void _openTab(String route) {
+    final owner = _beginAction();
+    if (owner == null) return;
+    try {
+      if (owner.active) context.go(route);
+    } finally {
+      // Hold this intent through the frame that applies the tab change.
+      WidgetsBinding.instance.addPostFrameCallback((_) => owner.dispose());
+      WidgetsBinding.instance.scheduleFrame();
     }
   }
 
@@ -373,7 +385,7 @@ class _HomeContentState extends State<_HomeContent>
               HomeQuickAction(
                 label: 'Activity',
                 iconAsset: 'assets/icons/home/activity.png',
-                onTap: () => context.go(AppRoutes.transactions),
+                onTap: () => _openTab(AppRoutes.transactions),
               ),
             ],
           ),

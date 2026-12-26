@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "home_part1_implemented_pending_visual_native_live_review",
+  "status": "home_parts1_2_implemented_pending_visual_native_live_review",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "Home"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
   "sequence": [
     {
       "order": 1,
@@ -511,7 +511,7 @@
         "Home",
         "Home(Empty)"
       ],
-      "status": "part1_implemented_remaining_parts_pending",
+      "status": "parts1_2_implemented_remaining_parts_pending",
       "finding_ids": [
         "HOM-001",
         "HOM-002",
@@ -540,7 +540,9 @@
         "HOM-025",
         "HOM-026",
         "HOM-027",
-        "HOM-028"
+        "HOM-028",
+        "HOM-029",
+        "HOM-030"
       ],
       "ui_content_or_feature_ids": [
         "HOM-001",
@@ -562,7 +564,9 @@
       "functional_ids": [
         "HOM-016",
         "HOM-027",
-        "HOM-028"
+        "HOM-028",
+        "HOM-029",
+        "HOM-030"
       ],
       "decision_or_verification_ids": [
         "HOM-007",
@@ -576,9 +580,9 @@
         "HOM-025",
         "HOM-026"
       ],
-      "current_part": "Header,balance and verification reminder",
-      "next_part": "Quick-action tiles and destination handoffs",
-      "part_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json"
+      "current_part": "Quick-action tiles and destination handoffs",
+      "next_part": "Insight/Talk composition and chat entry",
+      "part_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json"
     },
     {
       "order": 10,
@@ -1452,10 +1456,22 @@
       "kind": "implementation_flow_gap",
       "area": "Disposed Home requests can still publish into the shared feed",
       "status": "home_header_balance_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-029",
+      "kind": "implementation_flow_gap",
+      "area": "Activity bypasses owned navigation and shortcut callbacks can outlive Home",
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-030",
+      "kind": "implementation_flow_gap",
+      "area": "Labelled quick-action semantics omit the button role",
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/18-home-header-balance/review.json",
-  "total_record_count": 434,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/19-home-quick-actions/review.json",
+  "total_record_count": 436,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1465,5 +1481,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-home-quick-actions.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-home-insight-talk.md"
 }
