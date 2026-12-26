@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "biometrics_scans_complete_visual_review_pending",
+  "status": "biometrics_results_complete_visual_review_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "Biometrics"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/06-biometrics-scans/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/07-biometrics-results/review.json",
   "sequence": [
     {
       "order": 1,
@@ -271,7 +271,7 @@
       "figma_groups": [
         "Biometrics"
       ],
-      "status": "setup_and_scans_complete_results_native_not_started",
+      "status": "setup_scan_results_complete_native_not_started",
       "finding_ids": [
         "BIO-001",
         "BIO-002",
@@ -307,7 +307,9 @@
         "BIO-032",
         "BIO-033",
         "BIO-034",
-        "BIO-035"
+        "BIO-035",
+        "BIO-036",
+        "BIO-037"
       ],
       "ui_content_or_feature_ids": [
         "BIO-001",
@@ -341,7 +343,9 @@
         "BIO-032",
         "BIO-033",
         "BIO-034",
-        "BIO-035"
+        "BIO-035",
+        "BIO-036",
+        "BIO-037"
       ],
       "decision_or_verification_ids": [
         "BIO-020",
@@ -350,9 +354,9 @@
         "BIO-024",
         "BIO-025"
       ],
-      "current_part": "Face and fingerprint scans",
-      "next_part": "Success and failure result sheets",
-      "part_review": "docs/ui-audit/mobile/segments/06-biometrics-scans/review.json"
+      "current_part": "Success and failure result sheets",
+      "next_part": "Native capability and error states, then prompt/enrollment flows",
+      "part_review": "docs/ui-audit/mobile/segments/07-biometrics-results/review.json"
     },
     {
       "order": 7,
@@ -1297,11 +1301,23 @@
       "id": "BIO-035",
       "kind": "implementation_flow_gap",
       "area": "Result-sheet primary action can pop more than once",
-      "status": "pending_result_sheet_part_source_observation"
+      "status": "confirmed_reproduced_and_implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-036",
+      "kind": "implementation_flow_gap",
+      "area": "Result control accessibility and system insets",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-037",
+      "kind": "implementation_flow_gap",
+      "area": "Result callback timing and owner lifetime",
+      "status": "implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/06-biometrics-scans/review.json",
-  "total_record_count": 416,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/07-biometrics-results/review.json",
+  "total_record_count": 418,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1311,5 +1327,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-results.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-native.md"
 }

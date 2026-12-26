@@ -201,7 +201,7 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   void _back() {
     // Do not interrupt the server/local commit halfway through. OS prompt
     // cancellation and earlier exits invalidate any late authentication reply.
-    if (_phase == _Phase.saving) return;
+    if (_phase == _Phase.saving || _sheetOpen) return;
     _attempt++;
     _running = false;
     _controller.stop(canceled: false);

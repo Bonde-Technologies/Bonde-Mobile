@@ -12,9 +12,11 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Biometrics setup/cards:** [review](segments/05-biometrics-setup/review.html).
 
-**Face/Fingerprint scans:** implemented, awaiting visual review. [Before/after gallery](segments/06-biometrics-scans/review.html) · [Biometrics register](next-segment-biometrics.md).
+**Face/Fingerprint scans:** [review](segments/06-biometrics-scans/review.html).
 
-**Before the next fix:** [Success/failure result sheets: exact gaps and acceptance checks](next-fix-biometrics-results.md). No result-sheet/native-service changes yet.
+**Biometrics result sheets:** implemented, awaiting visual review. [Before/after gallery](segments/07-biometrics-results/review.html) · [Biometrics register](next-segment-biometrics.md).
+
+**Before the next fix:** [Native capability/error-state gaps and the later prompt/enrollment plan](next-fix-biometrics-native.md). Start with capability and error states, then review before extending scope.
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
@@ -23,7 +25,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 3 | Login & Signup | 16 | implementation_complete_visual_review_available |
 | 4 | Forgot Password | 22 | implementation_complete_visual_review_available |
 | 5 | Email/Phone Verification | 25 | implementation_complete_visual_review_available |
-| 6 | Biometrics | 35 | setup_and_scans_complete_results_native_not_started |
+| 6 | Biometrics | 37 | setup_scan_results_complete_native_not_started |
 | 7 | Passcode | 23 | not_started |
 | 8 | KYC | 17 | not_started |
 | 9 | Home | 26 | not_started |
@@ -35,10 +37,10 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All 410 records from the preceding review remain unchanged, including all 387 original findings. Six scan-related observations were added: four implemented flow fixes and two explicit pending result/enrollment follow-ups. There are 416 canonical findings; progress and visual approval remain separate.
+All 416 records from the preceding review remain unchanged, including all 387 original findings. Two new result accessibility/settlement gaps were added; 418 canonical findings are tracked. BIO-035 is now confirmed/reproduced and implemented; BIO-034 remains pending reconciliation. Implementation and visual approval remain separate.
 
-[Exact scan checks and limitations](segments/06-biometrics-scans/review.json): regression/flow checks, ten representative responsive configurations, Android preview, static analysis and Android build. No real OS authentication/account/enrollment operation was performed. iOS/physical-device and provider validation remain pending. Test totals overlap and must not be summed.
+[Exact result checks and limitations](segments/07-biometrics-results/review.json): regressions, the baseline duplicate-action reproduction, ten representative responsive configurations, Android synthetic preview, static analysis and Android build. No real OS authentication/account/enrollment or provider request was performed. iOS/physical-device validation remains pending. Test totals overlap and must not be summed.
 
-AUTH-R01 remains a separate open entry/shared-validator follow-up. BIO-034 remains pending server/local reconciliation; BIO-035 is a source-observed result action follow-up for the next fix.
+AUTH-R01 remains a separate open entry/shared-validator follow-up. Native BIO-020,021,023–025,034 remain pending.
 
 [Master audit](audit.json) · [Segment plan](segment-plan.json) · [Dependency groups](fix-groups.json) · [Original grouped review](audit-review-before-implementation.md)

@@ -1,10 +1,10 @@
 # Biometrics remediation register
 
-Setup/cards and Face/Fingerprint scan UI/lifecycle are implemented, awaiting visual review. [Setup gallery](segments/05-biometrics-setup/review.html) · [Scan gallery](segments/06-biometrics-scans/review.html).
+Setup/cards, scans and result-sheet UI/settlement are implemented, awaiting visual review. [Setup](segments/05-biometrics-setup/review.html) · [Scans](segments/06-biometrics-scans/review.html) · [Result sheets](segments/07-biometrics-results/review.html).
 
-**Next, before proceeding:** [Success/failure result sheets: exact gaps and acceptance checks](next-fix-biometrics-results.md).
+**Next:** [Native plan, starting with capability and error states](next-fix-biometrics-native.md). No native implementation changes yet.
 
-35 Biometrics findings are tracked. All earlier observations remain unchanged; current implementation/partial progress is separate. A chosen Face/Fingerprint label does not establish OS modality support. Result sheets, native capability/prompt flows and server/local reconciliation remain pending.
+37 Biometrics findings are tracked. Earlier observations remain unchanged; implementation/partial progress and visual approval are separate. Remaining native work: BIO-020,021,023–025,034. No screenshot/mock result certifies OS authentication/enrollment, physical devices or iOS.
 
 | ID | Area | Progress | Implementation / next action |
 |---|---|---|---|
@@ -21,19 +21,19 @@ Setup/cards and Face/Fingerprint scan UI/lifecycle are implemented, awaiting vis
 | BIO-011 | Face progress-ring size and layering | scan_implemented_pending_visual_review | Face arc is 200px inside the 280px viewport, starts at the top and remains partial before confirmation. Success/failure rings and badges reflect actual mocked/OS outcomes only. |
 | BIO-012 | Fingerprint viewport, color, and glyph | scan_implemented_pending_visual_review | Fingerprint outer ring 180px, inner 160px #16161F,56px fine-line Figma asset356-8966 exported at 4x; ring uses#FF6B00. Artwork scales proportionally only when constrained by available width. |
 | BIO-013 | Viewport and instruction placement | scan_implemented_pending_visual_review | Remove Spacers/IntrinsicHeight and global compact sizing. Safe, centered 389.6px content cap; 44px Back; grouped header/viewport/instructions with 18px/32px gaps, scrolling on short/large-text views. |
-| BIO-014 | Modal backdrop | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-015 | Result typography | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-016 | Result badge scale and treatment | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-017 | Failure colors | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-018 | Sheet surface, corners and top border | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-019 | Result-sheet vertical layout | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-020 | Permission presentation and timing | pending_later_biometrics_part | See the result-sheet/native fix plans. |
+| BIO-014 | Modal backdrop | result_implemented_pending_visual_review | Reference content opacity is 25%; map it to a 75% base color #141313 scrim instead of opaque black, retaining the relevant live scan state behind the sheet. This is a modal-overlay interpretation of the Figma content-opacity treatment. |
+| BIO-015 | Result typography | result_implemented_pending_visual_review | Explicit 28px Geist700 headings with 36px line boxes; 15px Geist400 body at 150% /#8E8E93. Security card 14px Geist500. System text scaling remains enabled. |
+| BIO-016 | Result badge scale and treatment | result_implemented_pending_visual_review | Both variants use measured 84.96px outer/66.08px inner/51.92px core geometry. Outer/inner glow uses 10.2% / 20% #FF4B00 success and #B03737 failure. White reference check/X paths use 3.54px rounded strokes. |
+| BIO-017 | Failure colors | result_implemented_pending_visual_review | Retry and Continue are #FF4B00; failure core is #CF142B. The failure icon stays visually distinct from successful confirmation. |
+| BIO-018 | Sheet surface, corners and top border | result_implemented_pending_visual_review | Sheet #1B1B1D, 32px top corners and 1px #1F1F24 top border. Pinned accessible Close and real bottom/keyboard insets are explicitly accommodated. |
+| BIO-019 | Result-sheet vertical layout | result_implemented_pending_visual_review | Reference 390px heights are approximately 491.96px success/425.96px failure with 34px home inset. Reference badge/message/card/action spacing is retained; content grows/scrolls on short or large-text views. Width is fluid up to 600px with safe side insets. |
+| BIO-020 | Permission presentation and timing | pending_native_part | See the native capability/prompt/enrollment plan. |
 | BIO-021 | Setup/permission reference variants disagree | setup_partial_implemented_remaining_biometrics_parts_pending | Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review. |
-| BIO-022 | Result background contains unrelated/success content | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-023 | Unavailable-device guidance | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-024 | Selected method versus supported/used OS modality | pending_later_biometrics_part | See the result-sheet/native fix plans. |
-| BIO-025 | Native prompt copy and custom CTA font inheritance | setup_and_scan_partial_implemented_remaining_biometrics_parts_pending | Scan UI and accessible Retry use explicit Geist. Device-prompt copy is generic to avoid promising a particular OS modality; iOS usage-description/native capability work remains pending. |
-| BIO-026 | Shared glow distribution | setup_and_scan_partial_implemented_remaining_biometrics_parts_pending | Both scans now use the supplied original-alpha two-bloom background, as setup does. Result-sheet surface/backdrop remains for the next part. |
+| BIO-022 | Result background contains unrelated/success content | intentional_reference_inconsistency_alignment_pending_review | Keep the actual corresponding Face/Fingerprint scan and genuine synthetic/OS success/failure state. Do not copy the unrelated Funding History or green-success content from the failure reference. |
+| BIO-023 | Unavailable-device guidance | pending_native_part | See the native capability/prompt/enrollment plan. |
+| BIO-024 | Selected method versus supported/used OS modality | pending_native_part | See the native capability/prompt/enrollment plan. |
+| BIO-025 | Native prompt copy and custom CTA font inheritance | ui_complete_native_usage_capability_checks_pending | All setup, scan and result custom UI now uses explicit measured fonts. iOS usage-description and native modality/prompt behavior remain pending. |
+| BIO-026 | Shared glow distribution | result_implemented_pending_visual_review | Reference supplied glow stays visible in the actual scan behind the translucent result overlay; result surfaces/rings match their own Figma layers. Setup/scan/result UI background work is available for visual review. |
 | BIO-027 | Duplicate setup Continue navigation | setup_implemented_pending_visual_review | Continue holds one navigation operation until the selected scan returns; cards/actions are disabled during handoff, then re-enabled with the selected method retained. |
 | BIO-028 | Shrunk card text and inaccessible selection state | setup_implemented_pending_visual_review | Wrap title/badge naturally; keep text sizes and grow cards. Material/InkWell cards support keyboard activation and expose checked, mutually exclusive labels with full descriptions. |
 | BIO-029 | Optional setup system Back exit | setup_implemented_pending_visual_review | System Back follows Not Right Now to Home. Neither path authenticates, enables enrollment, reports metadata or writes preferences; the caller still owns the once-per-device offered flag. |
@@ -42,6 +42,8 @@ Setup/cards and Face/Fingerprint scan UI/lifecycle are implemented, awaiting vis
 | BIO-032 | Retry ownership and accessible dismissed-failure recovery | implemented_pending_visual_review | Consume the result once after dismissal; a running/sheet guard owns retries. Add a visible keyboard/screen-reader-accessible Retry after failure dismissal. Both Back paths retain pushed setup selection. |
 | BIO-033 | Misleading camera/progress and pending-state copy | implemented_pending_visual_review | Use the exported portrait clearly labelled Illustration, actual device-prompt copy, distinct preparation/availability/prompt/saving states and a partial decorative arc until a confirmed result. No app camera or fake authentication is introduced. |
 | BIO-034 | Server/local enrollment reconciliation after partial failure | pending_native_enrollment_part | Track for the native enrollment part: define report/local ordering, compensation or reconciliation, re-enrollment and offline retry. Current failures do not show success or hand off Home, and late replies cannot enable local unlock. |
-| BIO-035 | Result-sheet primary action can pop more than once | pending_result_sheet_part_source_observation | Add/verify a single-settlement guard for primary, close, barrier and system Back in the next result-sheet fix. Shared scan retry already prevents overlapping attempts; the sheet action itself remains a separate follow-up. |
+| BIO-035 | Result-sheet primary action can pop more than once | result_implemented_pending_visual_review | Confirmed baseline reproduction: two primary callbacks invoked the action twice and popped the underlying owner. A one-shot state and current-route guard now settle primary/close once; stale callbacks cannot pop a covering/underlying route. Mixed system Back is guarded by the scan owner until dismissal completes. |
+| BIO-036 | Result control accessibility and system insets | result_implemented_pending_visual_review | Pinned 44px labelled/keyboard Close, a separately scrollable body, natural text/button growth and explicit safe-area/keyboard padding keep actions reachable. |
+| BIO-037 | Result callback timing and owner lifetime | result_implemented_pending_visual_review | Wait for route dismissal completion, suppress callbacks from disposed/covered owners and normalize non-primary exits to dismissed. The scan coordinator blocks a second Back while its result is settling. |
 
-After each part, show matching before/after and detailed next-fix gaps before proceeding. Synthetic evidence does not certify real OS authentication/enrollment, physical devices or iOS.
+After each part, show matching before/after and detailed next-fix gaps before proceeding.

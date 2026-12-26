@@ -401,6 +401,104 @@ void main() {
         expect(a.posts, 0);
       },
     );
+    for (final success in [true, false]) {
+      testWidgets(
+        '$name result primary and mixed Back settle once success=$success',
+        (t) async {
+          final service = ScanService()..auth = () => Future.value(success);
+          final api = ScanApi();
+          await pump(t, face, service, api);
+          await finishAnimation(t);
+          await t.pumpAndSettle();
+          final action = t
+              .widget<FilledButton>(
+                find.byKey(const ValueKey('biometric-result-primary')),
+              )
+              .onPressed!;
+          final close = t
+              .widget<IconButton>(
+                find.byKey(const ValueKey('biometric-sheet-close')),
+              )
+              .onPressed!;
+          action();
+          action();
+          close();
+          await t.binding.handlePopRoute();
+          await t.pumpAndSettle();
+          expect(find.text('SETUP'), findsNothing);
+          if (success) {
+            expect(find.text('HOME'), findsOneWidget);
+            expect(service.authCalls, 1);
+            expect(api.posts, 1);
+          } else {
+            expect(find.text('Biometrics Failed'), findsOneWidget);
+            expect(service.authCalls, 2);
+            expect(api.posts, 0);
+          }
+        },
+      );
+      testWidgets(
+        '$name result close wins and mixed Back preserves scan success=$success',
+        (t) async {
+          final service = ScanService()..auth = () => Future.value(success);
+          final api = ScanApi();
+          await pump(t, face, service, api);
+          await finishAnimation(t);
+          await t.pumpAndSettle();
+          final action = t
+              .widget<FilledButton>(
+                find.byKey(const ValueKey('biometric-result-primary')),
+              )
+              .onPressed!;
+          final close = t
+              .widget<IconButton>(
+                find.byKey(const ValueKey('biometric-sheet-close')),
+              )
+              .onPressed!;
+          close();
+          action();
+          await t.binding.handlePopRoute();
+          await t.pumpAndSettle();
+          expect(find.text('SETUP'), findsNothing);
+          expect(service.authCalls, 1);
+          if (success) {
+            expect(find.text('HOME'), findsOneWidget);
+          } else {
+            expect(find.widgetWithText(TextButton, 'Retry'), findsOneWidget);
+            expect(find.text('HOME'), findsNothing);
+            expect(api.posts, 0);
+          }
+        },
+      );
+      testWidgets(
+        '$name result dismissal waits for foreground success=$success',
+        (t) async {
+          final service = ScanService()..auth = () => Future.value(success);
+          final api = ScanApi();
+          await pump(t, face, service, api);
+          await finishAnimation(t);
+          await t.pumpAndSettle();
+          t
+              .widget<FilledButton>(
+                find.byKey(const ValueKey('biometric-result-primary')),
+              )
+              .onPressed!();
+          t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+          await t.pumpAndSettle();
+          expect(find.text('HOME'), findsNothing);
+          expect(service.authCalls, 1);
+          await resume(t);
+          await t.pumpAndSettle();
+          if (success) {
+            expect(find.text('HOME'), findsOneWidget);
+            expect(service.authCalls, 1);
+          } else {
+            expect(find.text('Biometrics Failed'), findsOneWidget);
+            expect(service.authCalls, 2);
+          }
+        },
+      );
+    }
     for (final config in [
       (const Size(320, 568), 2.0, 0.0),
       (const Size(844, 390), 2.0, 44.0),
