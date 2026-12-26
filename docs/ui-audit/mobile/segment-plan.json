@@ -13,9 +13,9 @@
     "Wait for user visual review before beginning next segment"
   ],
   "active_segments": [
-    "Biometrics"
+    "Passcode"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
   "sequence": [
     {
       "order": 1,
@@ -368,7 +368,7 @@
       "figma_groups": [
         "Passcode"
       ],
-      "status": "not_started",
+      "status": "create_confirm_implemented_entry_success_pending",
       "finding_ids": [
         "PSC-001",
         "PSC-002",
@@ -392,7 +392,9 @@
         "PSC-020",
         "PSC-021",
         "PSC-022",
-        "PSC-023"
+        "PSC-023",
+        "PSC-024",
+        "PSC-025"
       ],
       "ui_content_or_feature_ids": [
         "PSC-001",
@@ -415,14 +417,19 @@
         "PSC-022"
       ],
       "functional_ids": [
-        "PSC-020"
+        "PSC-020",
+        "PSC-024",
+        "PSC-025"
       ],
       "decision_or_verification_ids": [
         "PSC-018",
         "PSC-019",
         "PSC-021",
         "PSC-023"
-      ]
+      ],
+      "current_part": "Create/Confirm",
+      "next_part": "Entry/keypad and caller authorization policy",
+      "part_review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json"
     },
     {
       "order": 8,
@@ -1330,10 +1337,22 @@
       "kind": "implementation_flow_gap",
       "area": "Acknowledged native stop with missing authentication callback",
       "status": "android_native_verified_pending_visual_review_ios_physical_pending"
+    },
+    {
+      "id": "PSC-024",
+      "kind": "implementation_flow_gap",
+      "area": "Already-existing passcode response releases the session without verification",
+      "status": "create_confirm_implemented_pending_visual_review"
+    },
+    {
+      "id": "PSC-025",
+      "kind": "implementation_flow_gap",
+      "area": "Uncertain saving, input ownership and post-save continuation recovery",
+      "status": "create_confirm_implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
-  "total_record_count": 420,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+  "total_record_count": 422,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1343,5 +1362,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-passcode-create-confirm.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-passcode-entry.md"
 }

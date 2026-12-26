@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 420,
-  "findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1",
+  "source_finding_count": 422,
+  "findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -40,7 +40,7 @@
     "Passcode - Reference Consistency": 2,
     "Passcode - Confirmation Flow": 1,
     "Passcode - Native Font Verification": 1,
-    "Passcode": 1,
+    "Passcode": 3,
     "Passcode - Entry Contexts": 1,
     "KYC": 17,
     "Home": 26,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 66,
+    "implementation_flow_gap": 68,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -726,7 +726,7 @@
       "title": "Passcode \u2014 local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 26,
-      "status": "planned_only_not_started",
+      "status": "create_confirm_implemented_pending_visual_review",
       "gate": "Only implement findings whose intended behavior is agreed; content/provider/entitlement differences may require backend/product decisions.",
       "finding_ids": [
         "PSC-001",
@@ -741,6 +741,13 @@
         "Test the segment entry, forward/back and return-refresh path",
         "Re-check empty/loading/error/decided states where designed",
         "Keep financial values, auth gates and actual statuses authoritative"
+      ],
+      "implemented_ids": [
+        "PSC-001",
+        "PSC-002",
+        "PSC-003",
+        "PSC-004",
+        "PSC-006"
       ]
     },
     {
@@ -1202,6 +1209,32 @@
         "Native auth/stop ownership and busy guards settle exactly once",
         "Approved genuine Android OS-window timing/cancellation verified; physical/iOS remain pending"
       ]
+    },
+    {
+      "id": "F17",
+      "title": "Passcode setup persistence and authorization",
+      "purpose": "Separate proof of passcode existence, successful creation, uncertain save and post-save handoff; prevent stale input/results or automatic unlock.",
+      "status": "implemented_pending_visual_review",
+      "proposed_order": 7,
+      "finding_ids": [
+        "PSC-024",
+        "PSC-025"
+      ],
+      "finding_count": 2,
+      "related_existing_findings": [
+        "PSC-001",
+        "PSC-002",
+        "PSC-004",
+        "PSC-020",
+        "PSC-023"
+      ],
+      "acceptance_checks": [
+        "409/existence-positive retry never automatically unlocks",
+        "One request per accepted confirmation; input/Delete/Back blocked while saving",
+        "Foreground/session/account guards discard stale results and clear unsaved input",
+        "Failed/uncertain save checks status before retry; post-save handoff retry never re-creates PIN",
+        "Responsive controls and explicit mismatch/recovery feedback"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1624,7 +1657,9 @@
     "BIO-036": "F15",
     "BIO-037": "F15",
     "BIO-038": "F16",
-    "BIO-039": "F16"
+    "BIO-039": "F16",
+    "PSC-024": "F17",
+    "PSC-025": "F17"
   },
   "recommended_first_small_batches": [
     {
@@ -2366,6 +2401,72 @@
       "review_batch": "09-biometrics-prompt",
       "native_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/native-os/review.html",
       "note": "Fix the reproduced stuck-busy native stop case by treating a positive stop acknowledgement as terminal and releasing owner once. No timeout-based/negative-ack forced release. A late old success/completion cannot alter a newer owner or authorize enrollment. Added positive-ack-with-no-original-reply and negative-ack regression cases, then repeated genuine native checks."
+    },
+    "PSC-001": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Create/Confirm use an in-app numeric keypad and four indicators. No TextField, focusable text client, system keyboard dependency or redundant form-submit action. Hardware digit/backspace keys and screen-reader buttons are supported."
+    },
+    "PSC-002": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Entry is concealed by count-only dots/semantics. Raw PIN strings are not rendered or stored in local recovery state; background/cover clears unfinished entry and disposal clears references. Capture digits are dummy fixture values only."
+    },
+    "PSC-003": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Removed the extra lock badge above the setup heading."
+    },
+    "PSC-004": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Removed ordinary Continue/Confirm buttons. Four Create digits advance once; four matching confirmation digits save once. Explicit recovery/continuation actions appear only in failed-save or failed-handoff states."
+    },
+    "PSC-005": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "24px Geist700 heading and14px #C8C8C9 supporting copy, with natural wrapping and inherited text scaling; no density-scaled setup typography."
+    },
+    "PSC-006": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "High heading,16.08px dots and86px keypad arranged to the390px reference; content is constrained and scrollable rather than vertically shrunk on short/landscape screens. Root Back remains disabled when mandatory setup has no previous route; confirmation Back resets entry and saving blocks Back."
+    },
+    "PSC-018": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Use the functional numeric sequence1\u20139/0. Correct the duplicated7 in the Create/Confirm reference; Entry is unchanged."
+    },
+    "PSC-020": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Explicit persistent mismatch guidance and live-region feedback replace a600ms color-only reset. Wrong confirmation clears immediately, keeps the chosen Create PIN only in memory, and accepts a fresh confirmation; stale key callbacks cannot seed the new state."
+    },
+    "PSC-022": {
+      "status": "create_confirm_background_implemented_entry_success_pending",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Create/Confirm now draw the measured300px orange ellipse with15% layer opacity \u00d749% fill and80px blur over #141313. Entry and the Success backdrop remain for later parts; this is partial scope for the shared background observation."
+    },
+    "PSC-024": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "409 and an existence-positive retry probe mark the passcode as existing and require the existing unlock flow, with protected routes locked. No automatic unlock, success sheet or biometrics offer. Existing Entry biometric/caller policy is separately tracked by PSC-023."
+    },
+    "PSC-025": {
+      "status": "create_confirm_implemented_pending_visual_review",
+      "review_batch": "11-passcode-create-confirm",
+      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
+      "note": "Owned one-shot save with cancel token, captured account/session revision and guarded foreground/result handoff. Saving disables input/delete/Back. Failures clear PIN references and persist visible Retry Setup guidance; retry checks status before new entry, requiring unlock if a passcode exists. Saved passcode/failed offer continuation retries handoff without another creation POST. No real account mutation was performed."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2387,5 +2488,6 @@
   "previous_410_findings_sha256": "24b6278f1eea6b3d0d2b998d4fe879e463a0209565e3668cb7d7d14c55b4f9a2",
   "previous_416_findings_sha256": "e34ae294e3006633bc1b959b2edcf2580d0aa64f79e57077f0e1c8e2fa2849f9",
   "previous_418_findings_sha256": "3e7c362f7598e2c1f5b8ff6e9a56cbeef998dce4aa42891891bd73566e1313be",
-  "previous_419_findings_sha256": "ebe2fa3226fb29cb5e503cc53c884d17b4524e3cb97e1428ef5157b9bd8f0461"
+  "previous_419_findings_sha256": "ebe2fa3226fb29cb5e503cc53c884d17b4524e3cb97e1428ef5157b9bd8f0461",
+  "previous_420_findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1"
 }

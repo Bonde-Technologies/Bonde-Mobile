@@ -834,6 +834,27 @@ void main() {
     });
   });
 
+  testWidgets(
+    'existing-passcode conflict relocks an unlocked setup and blocks protected routes',
+    (tester) async {
+      final cubit = _ControllableSessionCubit();
+      addTearDown(cubit.close);
+      await tester.pump();
+      cubit.forceState(_authenticated(passcodeSet: false));
+      cubit.requireExistingPasscodeUnlock();
+      final locked = cubit.state as SessionAuthenticated;
+      expect(locked.passcodeSet, isTrue);
+      expect(locked.passcodeUnlocked, isFalse);
+      expect(locked.isRestoredSession, isTrue);
+      for (final destination in [AppRoutes.home, AppRoutes.profile]) {
+        expect(
+          await resolve(tester, locked, destination),
+          AppRoutes.enterPasscode,
+        );
+      }
+    },
+  );
+
   group('unhydrated session', () {
     // Home is reachable while hydration runs, but only its skeleton is shown;
     // protected content stays behind the same session checks.

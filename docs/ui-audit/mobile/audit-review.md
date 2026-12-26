@@ -22,7 +22,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Enrollment consistency/recovery (BIO-034):** implemented, awaiting visual review. [Before/after and failure checks](segments/10-biometrics-enrollment/review.html).
 
-**Before the next fix:** [Passcode Create/Confirm scope and acceptance](next-fix-passcode-create-confirm.md). Physical Android/iOS and live persistence verification remain pending.
+**Passcode Create/Confirm:** implemented, awaiting visual review. [Before/after and flow checks](segments/11-passcode-create-confirm/review.html).
+
+**Before the next fix:** [Passcode Entry/keypad scope and acceptance](next-fix-passcode-entry.md). Success-sheet, physical Android/iOS and live verification remain separate.
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
@@ -32,7 +34,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 4 | Forgot Password | 22 | implementation_complete_visual_review_available |
 | 5 | Email/Phone Verification | 25 | implementation_complete_visual_review_available |
 | 6 | Biometrics | 39 | implementation_complete_pending_visual_and_physical_ios_review |
-| 7 | Passcode | 23 | not_started |
+| 7 | Passcode | 25 | create_confirm_implemented_entry_success_pending |
 | 8 | KYC | 17 | not_started |
 | 9 | Home | 26 | not_started |
 | 10 | AI | 35 | not_started |
@@ -43,10 +45,10 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All 420 canonical findings remain unchanged. BIO-034 implementation progress is recorded separately from original observations and visual acceptance. Enrollment now has durable recovery, fresh verification and session guards, with truthful pending-state UI. The full mobile audit is not signed off.
+All420 prior canonical finding objects remain unchanged. PSC-024/025 record the newly identified setup authorization/recovery gaps;422 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
 
 Prior genuine Android native prompt verification remains recorded in [native results](segments/09-biometrics-prompt/native-os/review.html). This recovery batch uses controlled native/API/storage outcomes and fresh coordinator instances; it does not certify a real server mutation, process termination, physical secure-storage failure or iOS runtime. Test suites overlap and must not be summed.
 
-AUTH-R01 remains a separate entry/shared-validator follow-up. BIO-025 platform wording and physical Android/iOS verification remain pending. No Passcode remediation is included in BIO-034.
+AUTH-R01 remains a separate entry/shared-validator follow-up. BIO-025 platform wording and physical Android/iOS verification remain pending. BIO-034 remains recorded in its own review; current Passcode remediation is limited to Create/Confirm.
 
 [Master audit](audit.json) · [Segment plan](segment-plan.json) · [Dependency groups](fix-groups.json) · [Original grouped review](audit-review-before-implementation.md)

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../core/constants/endpoints.dart';
@@ -22,10 +23,13 @@ class PasscodeRepository {
   }
 
   /// One-time setup (`POST /passcode`). 409 when already set.
-  Future<void> create(String passcode) => _api.post<void>(
-    Endpoints.passcode,
-    data: <String, dynamic>{'passcode': passcode},
-  );
+  Future<void> create(String passcode, {CancelToken? cancelToken}) =>
+      _api.post<void>(
+        Endpoints.passcode,
+        data: <String, dynamic>{'passcode': passcode},
+        cancelToken: cancelToken,
+        showProcessing: false,
+      );
 
   /// Change the passcode (`PATCH /passcode`); requires the current one.
   Future<void> update({

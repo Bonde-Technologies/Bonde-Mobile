@@ -427,6 +427,21 @@ class SessionCubit extends Cubit<SessionState> {
     }
   }
 
+  /// A conflict proves a passcode exists, not that this setup entry matches it.
+  /// Keep protected routes locked until the existing unlock flow verifies it.
+  void requireExistingPasscodeUnlock() {
+    final current = state;
+    if (current is SessionAuthenticated) {
+      emit(
+        current.copyWith(
+          passcodeSet: true,
+          passcodeUnlocked: false,
+          isRestoredSession: true,
+        ),
+      );
+    }
+  }
+
   /// Records whether a passcode exists, without a network round trip.
   ///
   /// Used after setup succeeds and on the 409 path, where the server has just

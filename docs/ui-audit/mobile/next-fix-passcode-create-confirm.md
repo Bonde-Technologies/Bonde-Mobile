@@ -1,6 +1,6 @@
 # Next proposed fix: Passcode — Create and Confirm
 
-Status: proposed, not started. Review BIO-034 before proceeding. Stay on `feat/mobile-figma-ui-remediation`.
+Status: implemented, awaiting visual review. [Current results](segments/11-passcode-create-confirm/review.html). Stay on `feat/mobile-figma-ui-remediation`. The original scoped gap list below is retained for traceability.
 
 ## Recorded gaps for this small part
 
@@ -19,3 +19,7 @@ Status: proposed, not started. Review BIO-034 before proceeding. Stay on `feat/m
 - Capture before/after Create, Confirm, mismatch and saving/failure layouts, and update the canonical audit.
 
 Passcode Entry/keypad geometry and the Success sheet are separate later parts (PSC-007–017/019/021/023). Biometrics physical Android/iOS and BIO-025 native wording remain outstanding verification, not certified by the enrollment recovery screenshots.
+
+## Additional flow corrections
+
+PSC-024: an already-existing passcode no longer automatically unlocks the session. PSC-025: saving/uncertain status and post-save offer continuation have separate owned/retryable states. Raw entered values are cleared on failure/background/disposal; they are not a recovery payload. Next proposed part is [Passcode Entry/keypad](next-fix-passcode-entry.md); its existing biometric/caller policy remains separate.

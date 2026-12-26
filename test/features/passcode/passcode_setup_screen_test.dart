@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
@@ -16,6 +18,7 @@ import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:bonde/features/passcode/presentation/passcode_setup_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -74,7 +77,11 @@ class _RecordingApiClient extends ApiClient {
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   final List<String> postedPaths = <String>[];
-  Object? nextError;
+  Object? nextError, getError;
+  Completer<void>? postGate;
+  CancelToken? lastCancel;
+  bool hasPasscodeResponse = false;
+  final getPaths = <String>[];
 
   @override
   Future<Response<T>> get<T>(
@@ -82,6 +89,15 @@ class _RecordingApiClient extends ApiClient {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
   }) async {
+    getPaths.add(path);
+    if (getError != null) throw getError!;
+    if (path == '/passcode') {
+      return Response<T>(
+        requestOptions: RequestOptions(path: path),
+        statusCode: 200,
+        data: <String, dynamic>{'hasPasscode': hasPasscodeResponse} as T,
+      );
+    }
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
@@ -112,8 +128,13 @@ class _RecordingApiClient extends ApiClient {
       postedBodies.add(data);
       postedPaths.add(path);
     }
+    if (path == '/passcode') {
+      lastCancel = cancelToken;
+      await postGate?.future;
+    }
     final error = nextError;
     if (error != null) throw error;
+    if (path == '/passcode') hasPasscodeResponse = true;
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
       statusCode: 201,
@@ -141,6 +162,15 @@ class _StubBiometricService implements BiometricService {
 
   @override
   Future<void> setBiometricEnabled(bool enabled) async {}
+}
+
+class _FailingPrefs extends FakePrefsStorage {
+  bool fail = true;
+  @override
+  Future<void> setBiometricsPrompted(bool value) async {
+    if (fail) throw StateError('Simulated offer storage failure');
+    await super.setBiometricsPrompted(value);
+  }
 }
 
 class _Harness {
@@ -171,6 +201,15 @@ class _Harness {
         GoRoute(
           path: AppRoutes.passcodeSetup,
           builder: (_, _) => const PasscodeSetupScreen(),
+        ),
+        GoRoute(
+          path: '/cover',
+          builder: (_, _) => const Scaffold(body: Text('COVER')),
+        ),
+        GoRoute(
+          path: AppRoutes.enterPasscode,
+          builder: (_, _) =>
+              const Scaffold(body: Text('Existing Passcode Verification')),
         ),
         GoRoute(
           path: AppRoutes.biometrics,
@@ -224,37 +263,42 @@ void main() {
   }
 
   Future<void> fillDigits(WidgetTester tester, String digits) async {
-    for (int i = 0; i < digits.length; i++) {
-      await tester.enterText(find.byType(TextField).at(i), digits[i]);
+    for (final digit in digits.split('')) {
+      final key = find.byKey(ValueKey('passcode-key-$digit'));
+      await tester.ensureVisible(key);
+      await tester.tap(key);
+      await tester.pump();
     }
-    await tester.pump();
   }
 
-  testWidgets('renders the create step with a disabled Continue', (
-    tester,
-  ) async {
-    await pumpScreen(tester);
+  testWidgets(
+    'renders masked indicators and keypad without editable fields or extra CTA',
+    (tester) async {
+      await pumpScreen(tester);
 
-    expect(find.text('Create Passcode'), findsOneWidget);
-    expect(
-      find.text('Choose a 4-digit passcode to secure your account'),
-      findsOneWidget,
-    );
-    expect(find.byType(TextField), findsNWidgets(4));
+      expect(find.text('Create Passcode'), findsOneWidget);
+      expect(
+        find.text('Choose a 4-digit passcode to secure your account'),
+        findsOneWidget,
+      );
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(EditableText), findsNothing);
+      expect(find.text('Continue'), findsNothing);
+      expect(find.byKey(const ValueKey('passcode-key-8')), findsOneWidget);
 
-    await tester.tap(find.text('Continue'));
-    await tester.pump();
-    expect(harnessApiPosts(tester), isEmpty);
-    expect(tester.takeException(), isNull);
-  });
+      await tester.pump();
+      expect(harnessApiPosts(tester), isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('entering 4 digits advances to the confirm step', (tester) async {
     await pumpScreen(tester);
 
     await fillDigits(tester, '1234');
 
-    // Title + the confirm button both read "Confirm Passcode".
-    expect(find.text('Confirm Passcode'), findsNWidgets(2));
+    // Four digits advance once, without a redundant confirmation button.
+    expect(find.text('Confirm Passcode'), findsOneWidget);
     expect(find.text('Re-enter your 4-digit passcode'), findsOneWidget);
     expect(find.text('Create Passcode'), findsNothing);
   });
@@ -265,7 +309,7 @@ void main() {
     await pumpScreen(tester);
 
     await fillDigits(tester, '1234');
-    expect(find.text('Confirm Passcode'), findsNWidgets(2));
+    expect(find.text('Confirm Passcode'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
     await tester.pump();
@@ -281,19 +325,12 @@ void main() {
     await fillDigits(tester, '1234'); // create
     await fillDigits(tester, '5555'); // confirm (mismatch)
 
-    final subtitle = tester.widget<Text>(
-      find.text('Re-enter your 4-digit passcode'),
+    final feedback = find.text(
+      'Passcodes don’t match. Re-enter your passcode.',
     );
-    expect(subtitle.style?.color, Brand.error);
-
+    expect(tester.widget<Text>(feedback).style?.color, Brand.error);
     await tester.pump(const Duration(milliseconds: 700));
-    expect(
-      tester
-          .widget<Text>(find.text('Re-enter your 4-digit passcode'))
-          .style
-          ?.color,
-      isNot(Brand.error),
-    );
+    expect(feedback, findsOneWidget);
     expect(harnessApiPosts(tester), isEmpty);
   });
 
@@ -419,6 +456,353 @@ void main() {
     });
   });
 
+  Future<void> press(WidgetTester t, String digit) async {
+    final f = find.byKey(ValueKey('passcode-key-$digit'));
+    await t.ensureVisible(f);
+    await t.tap(f);
+    await t.pump();
+  }
+
+  Future<void> retry(WidgetTester t) async {
+    final f = find.widgetWithText(TextButton, 'Retry Setup');
+    await t.ensureVisible(f);
+    await t.tap(f);
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('delete edits masked input; correct digits include8 and0', (
+    t,
+  ) async {
+    await pumpScreen(t);
+    await fillDigits(t, '280');
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+      '3 of 4 digits entered',
+    );
+    await press(t, 'delete');
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+      '2 of 4 digits entered',
+    );
+    expect(find.text('280'), findsNothing);
+    expect(find.bySemanticsLabel('Delete last digit'), findsOneWidget);
+  });
+  testWidgets(
+    'hardware keyboard enters and deletes without a system text field',
+    (t) async {
+      await pumpScreen(t);
+      await t.sendKeyEvent(LogicalKeyboardKey.digit2, character: '2');
+      await t.sendKeyEvent(LogicalKeyboardKey.digit4, character: '4');
+      await t.pump();
+      expect(
+        t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+        '2 of 4 digits entered',
+      );
+      await t.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await t.pump();
+      expect(
+        t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+        '1 of 4 digits entered',
+      );
+      expect(find.byType(EditableText), findsNothing);
+    },
+  );
+  testWidgets(
+    'stale key callbacks cannot populate the next step or bypass mismatch reset',
+    (t) async {
+      await pumpScreen(t);
+      final old = t
+          .widget<InkWell>(find.byKey(const ValueKey('passcode-key-2')))
+          .onTap!;
+      old();
+      old();
+      old();
+      old();
+      old();
+      await t.pump();
+      expect(find.text('Confirm Passcode'), findsOneWidget);
+      expect(
+        t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+        '0 of 4 digits entered',
+      );
+      await fillDigits(t, '3333');
+      final error = find.text('Passcodes don’t match. Re-enter your passcode.');
+      expect(error, findsOneWidget);
+      old();
+      await t.pump();
+      expect(error, findsOneWidget);
+      expect(harnessApiPosts(t), isEmpty);
+    },
+  );
+  testWidgets(
+    'mismatch persists until new input then a correct retry saves once',
+    (t) async {
+      final h = await pumpScreen(t);
+      await fillDigits(t, '2468');
+      await fillDigits(t, '1357');
+      await t.pump(const Duration(seconds: 2));
+      expect(
+        find.text('Passcodes don’t match. Re-enter your passcode.'),
+        findsOneWidget,
+      );
+      await press(t, '2');
+      expect(
+        find.text('Passcodes don’t match. Re-enter your passcode.'),
+        findsNothing,
+      );
+      await fillDigits(t, '468');
+      await settleSheet(t);
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+      expect(h.apiClient.postedBodies.last['passcode'], '2468');
+    },
+  );
+  testWidgets('system Back clears confirm; root cannot bypass required setup', (
+    t,
+  ) async {
+    final h = await pumpScreen(t);
+    await fillDigits(t, '2468');
+    await t.binding.handlePopRoute();
+    await t.pump();
+    expect(find.text('Create Passcode'), findsOneWidget);
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+      '0 of 4 digits entered',
+    );
+    await t.binding.handlePopRoute();
+    await t.pump();
+    expect(find.text('Home'), findsNothing);
+    expect(h.apiClient.postedPaths, isEmpty);
+  });
+  testWidgets(
+    'saving rejects duplicate keys, delete and Back until actual server success',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.apiClient.postGate = Completer<void>();
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      expect(find.text('Saving passcode…'), findsOneWidget);
+      expect(find.text("You're All Set"), findsNothing);
+      expect(
+        t.widget<InkWell>(find.byKey(const ValueKey('passcode-key-2'))).onTap,
+        isNull,
+      );
+      await t.binding.handlePopRoute();
+      await t.pump();
+      expect(find.text('Confirm Passcode'), findsOneWidget);
+      h.apiClient.postGate!.complete();
+      await settleSheet(t);
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+      expect(find.text("You're All Set"), findsOneWidget);
+    },
+  );
+  for (final error in <Object>[
+    const ApiFailure(kind: FailureKind.timeout, message: 'Simulated timeout'),
+    const ApiFailure(
+      kind: FailureKind.validation,
+      statusCode: 422,
+      message: 'Simulated rejection',
+    ),
+    StateError('Unexpected test transport error'),
+  ]) {
+    testWidgets(
+      'save failure is recoverable and never releases the gate: ${error.runtimeType} ${error is ApiFailure ? error.kind.name : 'unknown'}',
+      (t) async {
+        final h = await pumpScreen(t);
+        h.apiClient.nextError = error;
+        await fillDigits(t, '2468');
+        await fillDigits(t, '2468');
+        await t.pumpAndSettle();
+        expect(find.text('Retry Setup'), findsOneWidget);
+        expect(find.text("You're All Set"), findsNothing);
+        expect((h.session.state as SessionAuthenticated).passcodeSet, isFalse);
+        expect(h.prefs.biometricsPrompted, isFalse);
+        h.apiClient.nextError = null;
+        h.apiClient.hasPasscodeResponse = false;
+        await retry(t);
+        expect(find.text('Create Passcode'), findsOneWidget);
+        expect(
+          t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+          '0 of 4 digits entered',
+        );
+        await fillDigits(t, '1357');
+        await fillDigits(t, '1357');
+        await settleSheet(t);
+        expect(h.apiClient.postedBodies.last['passcode'], '1357');
+        expect(find.text("You're All Set"), findsOneWidget);
+      },
+    );
+  }
+  testWidgets(
+    'uncertain save retry checks existence and locks instead of blindly resubmitting',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.apiClient.nextError = const ApiFailure(
+        kind: FailureKind.timeout,
+        message: 'Simulated timeout',
+      );
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      await t.pumpAndSettle();
+      h.apiClient.hasPasscodeResponse = true;
+      h.apiClient.nextError = null;
+      await retry(t);
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+      expect(
+        h.apiClient.getPaths.where((p) => p == '/passcode').length,
+        greaterThan(1),
+      );
+      expect(find.text('Existing Passcode Verification'), findsOneWidget);
+      expect(
+        (h.session.state as SessionAuthenticated).passcodeUnlocked,
+        isFalse,
+      );
+      expect(h.prefs.biometricsPrompted, isFalse);
+    },
+  );
+  testWidgets(
+    'offline status retry remains actionable with no new creation request',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.apiClient.nextError = const ApiFailure(
+        kind: FailureKind.network,
+        message: 'Offline',
+      );
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      await t.pumpAndSettle();
+      h.apiClient.getError = StateError('Still offline');
+      await retry(t);
+      expect(find.text('Retry Setup'), findsOneWidget);
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+      expect((h.session.state as SessionAuthenticated).passcodeSet, isFalse);
+    },
+  );
+  testWidgets(
+    'background clears unsaved digits and confirmation; resume does not submit',
+    (t) async {
+      final h = await pumpScreen(t);
+      await fillDigits(t, '2468');
+      await fillDigits(t, '24');
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await t.pump();
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.pump();
+      expect(find.text('Create Passcode'), findsOneWidget);
+      expect(
+        t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+        '0 of 4 digits entered',
+      );
+      expect(h.apiClient.postedPaths, isEmpty);
+    },
+  );
+  testWidgets(
+    'background success waits for resume before releasing session and presenting result',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.apiClient.postGate = Completer<void>();
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await t.pump();
+      h.apiClient.postGate!.complete();
+      await t.pump();
+      expect((h.session.state as SessionAuthenticated).passcodeSet, isFalse);
+      expect(find.text("You're All Set"), findsNothing);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settleSheet(t);
+      expect(find.text("You're All Set"), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'covering setup clears unsaved entry without altering the cover route',
+    (t) async {
+      final h = await pumpScreen(t);
+      await fillDigits(t, '2468');
+      await fillDigits(t, '24');
+      unawaited(h.router.push('/cover'));
+      await t.pumpAndSettle();
+      expect(find.text('COVER'), findsOneWidget);
+      h.router.pop();
+      await t.pumpAndSettle();
+      expect(find.text('Create Passcode'), findsOneWidget);
+      expect(h.apiClient.postedPaths, isEmpty);
+    },
+  );
+  testWidgets(
+    'disposal during save cancels transport and ignores late success',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.apiClient.postGate = Completer<void>();
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      h.router.go(AppRoutes.home);
+      await t.pumpAndSettle();
+      expect(h.apiClient.lastCancel!.isCancelled, isTrue);
+      h.apiClient.postGate!.complete();
+      await t.pumpAndSettle();
+      expect((h.session.state as SessionAuthenticated).passcodeSet, isFalse);
+      expect(h.prefs.biometricsPrompted, isFalse);
+      expect(find.text("You're All Set"), findsNothing);
+    },
+  );
+  testWidgets(
+    'same-account new login invalidates an older in-flight setup result',
+    (t) async {
+      final h = await pumpScreen(t);
+      h.apiClient.postGate = Completer<void>();
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      await h.session.onAuthSuccess(
+        accessToken: 'dummy-new-access',
+        refreshToken: 'dummy-new-refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
+      await t.pump();
+      h.apiClient.postGate!.complete();
+      await t.pumpAndSettle();
+      expect(h.apiClient.lastCancel!.isCancelled, isTrue);
+      expect(find.text("You're All Set"), findsNothing);
+      expect(h.prefs.biometricsPrompted, isFalse);
+    },
+  );
+  testWidgets(
+    'saved passcode with offer-write failure retries handoff without another POST',
+    (t) async {
+      final h = await pumpScreen(t);
+      final prefs = _FailingPrefs();
+      h.prefs = prefs;
+      await fillDigits(t, '2468');
+      await fillDigits(t, '2468');
+      await settleSheet(t);
+      await t.tap(find.text('Continue'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('Your passcode is saved.'), findsOneWidget);
+      prefs.fail = false;
+      final next = find.widgetWithText(TextButton, 'Continue');
+      await t.ensureVisible(next);
+      await t.tap(next);
+      await t.pumpAndSettle();
+      expect(find.text('Biometrics Offer'), findsOneWidget);
+      expect(
+        h.apiClient.postedPaths.where((p) => p == '/passcode'),
+        hasLength(1),
+      );
+      expect(prefs.biometricsPrompted, isTrue);
+    },
+  );
+
   group('the passcode gate state', () {
     testWidgets('is released on success without re-asking the server', (
       tester,
@@ -437,7 +821,9 @@ void main() {
       expect(state.passcodeUnlocked, isTrue);
     });
 
-    testWidgets('is released on the 409 already-set path', (tester) async {
+    testWidgets('requires existing passcode verification on a409 response', (
+      tester,
+    ) async {
       final harness = await pumpScreen(tester);
       harness.apiClient.nextError = const ApiFailure(
         kind: FailureKind.business,
@@ -451,7 +837,11 @@ void main() {
 
       final state = harness.session.state as SessionAuthenticated;
       expect(state.passcodeSet, isTrue);
-      expect(state.passcodeUnlocked, isTrue);
+      expect(state.passcodeUnlocked, isFalse);
+      expect(state.isRestoredSession, isTrue);
+      expect(find.text('Existing Passcode Verification'), findsOneWidget);
+      expect(find.text("You're All Set"), findsNothing);
+      expect(harness.prefs.biometricsPrompted, isFalse);
     });
   });
 }
