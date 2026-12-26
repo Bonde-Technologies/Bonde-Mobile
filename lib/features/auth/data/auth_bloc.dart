@@ -349,11 +349,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try {
-      await _api.post<dynamic>(
+      final response = await _api.post<dynamic>(
         Endpoints.authForgotPassword,
         data: <String, dynamic>{'email': event.email},
       );
-      _feedback?.showToast('Reset OTP sent', type: FeedbackType.info);
+      final data = response.data;
+      if (data is! Map || data['status'] != 'sent') {
+        emit(
+          const AuthFailure(
+            'We could not confirm that a reset code was sent. Please try again.',
+          ),
+        );
+        return;
+      }
+      _feedback?.showToast(
+        'If an account exists, a reset code has been sent.',
+        type: FeedbackType.info,
+      );
       emit(AuthNeedsVerification(email: event.email, isResetFlow: true));
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
@@ -373,11 +385,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         Endpoints.authVerifyResetOtp,
         data: <String, dynamic>{'email': event.email, 'code': event.otp},
       );
-      final resetToken =
-          (response.data as Map<String, dynamic>?)?['resetToken'] as String?;
-      emit(
-        AuthResetTokenReady(email: event.email, resetToken: resetToken ?? ''),
-      );
+      final data = response.data;
+      final rawToken = data is Map ? data['resetToken'] : null;
+      final resetToken = rawToken is String ? rawToken.trim() : null;
+      if (resetToken == null || resetToken.isEmpty) {
+        emit(const AuthFailure('Could not verify the code. Please try again.'));
+        return;
+      }
+      emit(AuthResetTokenReady(email: event.email, resetToken: resetToken));
     } on Exception catch (e) {
       final failure = e is ApiFailure ? e : ApiFailure.unknown(e);
       emit(AuthFailure(failure.message));

@@ -1,17 +1,19 @@
 # Mobile UI and flow remediation
 
-Work follows Figma segments and includes UI, flow, accessibility and native verification.
+Continue on **feat/mobile-figma-ui-remediation**, created from main at 3c33f75. Existing entry and Login/Signup work plus the complete audit were saved in 27bcb20. The audit now lives in the mobile repository; prior workspace links remain available through a compatibility symlink.
 
-**Splash and Onboarding:** implementation complete; [before/after and Android images](segments/01-splash-onboarding/review.html). Orange Splash retained.
+**Splash and Onboarding:** [before/after review](segments/01-splash-onboarding/review.html). Orange Splash retained.
 
-**Login & Signup:** implementation complete, awaiting visual review. [Before/after and responsive gallery](segments/02-login-signup/review.html) · [Fix register](next-segment-login-signup.md).
+**Login & Signup:** [before/after review](segments/02-login-signup/review.html). Email-only Login and public website legal links retained.
+
+**Forgot Password:** implementation complete, awaiting visual review. [Before/after, responsiveness and Android gallery](segments/03-forgot-password/review.html) · [Fix register](next-segment-forgot-password.md).
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
 | 1 | Splash | 8 | implementation_complete_visual_review_available |
 | 2 | Onboarding | 13 | implementation_complete_visual_review_available |
 | 3 | Login & Signup | 16 | implementation_complete_visual_review_available |
-| 4 | Forgot Password | 15 | not_started |
+| 4 | Forgot Password | 22 | implementation_complete_visual_review_available |
 | 5 | Email/Phone Verification | 17 | not_started |
 | 6 | Biometrics | 26 | not_started |
 | 7 | Passcode | 23 | not_started |
@@ -25,10 +27,12 @@ Work follows Figma segments and includes UI, flow, accessibility and native veri
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All 390 records from the previous review are preserved, including all 387 original audit records. Two newly found Signup flow gaps were added and implemented.392 records remain tracked; implementation progress is separate from visual approval and original findings remain as historical evidence.
+All 392 records from the previous review are preserved unchanged, including all 387 original audit findings. Seven new recovery flow gaps were added and implemented. 399 records remain tracked. Historical findings stay intact; implementation progress and visual approval are tracked separately.
 
-Current Login/Signup verification: see [exact results and limitations](segments/02-login-signup/review.json). Real-font captures cover nine configurations, with separate keyboard, 200% text, legal links, duplicate-submit and retry checks. iOS runtime and physical devices remain follow-ups.
+Current recovery verification: [exact checks and limitations](segments/03-forgot-password/review.json). Nine real-font responsive configurations, keyboard/large-text checks, mocked auth/routing regressions, static analysis and Android build evidence are saved with the review. iOS runtime and physical devices remain pending.
 
-**Next:** [Forgot Password gaps](next-segment-forgot-password.md), with no implementation in that segment yet.
+**Additional follow-up AUTH-R01:** entry-form length limits in Login/Signup still need a scoped review; recovery has been aligned with its API limits. This is tracked separately from the399 findings.
+
+**Next:** [Email/Phone Verification gaps](next-segment-email-phone-verification.md), with no implementation there in this task.
 
 [Segment plan](segment-plan.json) · [Master audit](audit.json) · [Dependency groups](fix-groups.json) · [Original grouped review](audit-review-before-implementation.md)

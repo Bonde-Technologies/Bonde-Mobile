@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "login_signup_complete_visual_review_pending",
+  "status": "forgot_password_complete_visual_review_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -12,9 +12,9 @@
     "Wait for user visual review before beginning next segment"
   ],
   "active_segments": [
-    "Login & Signup"
+    "Forgot Password"
   ],
-  "active_review": "outputs/ui-audit/mobile/segments/02-login-signup/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/03-forgot-password/review.json",
   "sequence": [
     {
       "order": 1,
@@ -144,7 +144,7 @@
       "figma_groups": [
         "Forgot Password"
       ],
-      "status": "not_started",
+      "status": "implementation_complete_visual_review_available",
       "finding_ids": [
         "FGP-001",
         "FGP-002",
@@ -160,7 +160,14 @@
         "FGP-012",
         "FGP-013",
         "FGP-014",
-        "FGP-015"
+        "FGP-015",
+        "FGP-016",
+        "FGP-017",
+        "FGP-018",
+        "FGP-019",
+        "FGP-020",
+        "FGP-021",
+        "FGP-022"
       ],
       "ui_content_or_feature_ids": [
         "FGP-001",
@@ -176,7 +183,15 @@
         "FGP-013",
         "FGP-015"
       ],
-      "functional_ids": [],
+      "functional_ids": [
+        "FGP-016",
+        "FGP-017",
+        "FGP-018",
+        "FGP-019",
+        "FGP-020",
+        "FGP-021",
+        "FGP-022"
+      ],
       "decision_or_verification_ids": [
         "FGP-011",
         "FGP-012",
@@ -1087,8 +1102,73 @@
       "kind": "implementation_flow_gap",
       "area": "Missing or malformed registration token leaves Signup stuck",
       "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-016",
+      "kind": "implementation_flow_gap",
+      "area": "Duplicate requests and mutable pending form",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-017",
+      "kind": "implementation_flow_gap",
+      "area": "Resend failure, concurrency and elapsed background time",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-018",
+      "kind": "implementation_flow_gap",
+      "area": "Pasted and autofilled reset codes truncated",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-019",
+      "kind": "implementation_flow_gap",
+      "area": "Recovery back and restart paths",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-020",
+      "kind": "implementation_flow_gap",
+      "area": "Unconfirmed send response and malformed reset ticket",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-021",
+      "kind": "implementation_flow_gap",
+      "area": "New-password length differs from API contract",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-022",
+      "kind": "implementation_flow_gap",
+      "area": "Reset ticket decoded twice by the production route",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "AUTH-R01",
+      "kind": "implementation_follow_up",
+      "segment": "Login & Signup",
+      "area": "API length limits and Unicode lengths in entry forms",
+      "status": "open_outside_current_segment",
+      "detail": "The shared Validators.email/password helpers and entry-screen name validation do not fully enforce backend email254/name255/password128 maxima; Signup minimum length also counts UTF16 code units instead of Unicode scalar characters. Recovery now has scoped contract-aligned checks. Review Login/Signup/shared verification validation in a separate scoped follow-up; do not silently change later segments.",
+      "evidence": [
+        "lib/core/utils/validators.dart",
+        "lib/features/auth/presentation/login_screen.dart",
+        "lib/features/auth/presentation/sign_up_screen.dart",
+        "Bonde-Backend/src/modules/auth/auth.dto.ts"
+      ]
     }
   ],
-  "last_implementation_review": "outputs/ui-audit/mobile/segments/02-login-signup/review.json",
-  "total_record_count": 392
+  "last_implementation_review": "docs/ui-audit/mobile/segments/03-forgot-password/review.json",
+  "total_record_count": 399,
+  "remediation_branch": {
+    "name": "feat/mobile-figma-ui-remediation",
+    "base_ref": "main",
+    "base_commit": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "existing_work_checkpoint": "27bcb20",
+    "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
+    "audit_canonical_path": "docs/ui-audit/mobile",
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  }
 }

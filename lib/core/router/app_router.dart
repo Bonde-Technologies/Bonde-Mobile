@@ -269,7 +269,8 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,
-    builder: (_, _) => const ForgotPasswordScreen(),
+    builder: (_, state) =>
+        ForgotPasswordScreen(initialEmail: state.uri.queryParameters['email']),
   ),
   GoRoute(
     path: '${AppRoutes.verifyResetOtp}/:email',
@@ -279,7 +280,7 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: '${AppRoutes.resetPassword}/:resetToken',
     builder: (_, state) => SetNewPasswordScreen(
-      resetToken: Uri.decodeComponent(state.pathParameters['resetToken']!),
+      resetToken: state.pathParameters['resetToken']!,
     ),
   ),
   GoRoute(

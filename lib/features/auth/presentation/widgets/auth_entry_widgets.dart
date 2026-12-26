@@ -4,8 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Reference-sized components scoped to Login and Signup. Recovery and OTP
-/// screens keep their existing shared components until their own review.
+/// Reference-sized components shared by the reviewed authentication screens.
 const authEntryOrange = Color(0xFFFF5500);
 const authEntryMuted = Color(0xFFC8C8C9);
 
@@ -15,8 +14,10 @@ class AuthEntryPage extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.children,
+    this.subtitleWidget,
   });
   final String title, subtitle;
+  final Widget? subtitleWidget;
   final List<Widget> children;
 
   @override
@@ -89,16 +90,17 @@ class AuthEntryPage extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Text(
-                              subtitle,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontFamily: 'Geist',
-                                fontSize: 14,
-                                height: 1.5,
-                                color: authEntryMuted,
-                              ),
-                            ),
+                            subtitleWidget ??
+                                Text(
+                                  subtitle,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontFamily: 'Geist',
+                                    fontSize: 14,
+                                    height: 1.5,
+                                    color: authEntryMuted,
+                                  ),
+                                ),
                             const SizedBox(height: 32),
                             ...children,
                           ],

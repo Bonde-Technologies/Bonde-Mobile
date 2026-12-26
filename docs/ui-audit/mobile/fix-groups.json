@@ -4,14 +4,14 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 392,
-  "findings_sha256": "572e994069abfeba00848f651ea4ae6c2768639a6adf11aefc41a7596f817231",
+  "source_finding_count": 399,
+  "findings_sha256": "9ac1c23d512adf25882a69ca0dda4ba073f99b7bada78cfa82e9d7a6fa16aacf",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Splash": 8,
     "Onboarding": 13,
     "Login & Signup": 16,
-    "Forgot Password": 15,
+    "Forgot Password": 22,
     "Email/Phone Verification": 17,
     "Biometrics": 26,
     "Passcode": 23,
@@ -29,7 +29,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 38,
+    "implementation_flow_gap": 45,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1021,6 +1021,31 @@
         "Missing or invalid registration token produces retryable failure",
         "Successful retry routes to email verification"
       ]
+    },
+    {
+      "id": "F11",
+      "title": "Forgot Password recovery reliability",
+      "purpose": "Single-flight requests, OTP paste/autofill, usable resend/back/restart paths and validated reset responses.",
+      "status": "implemented_pending_visual_review",
+      "proposed_order": 3,
+      "gate": "No real account/email/password operations; preserve email recovery, four digits and server-issued reset tickets.",
+      "finding_ids": [
+        "FGP-016",
+        "FGP-017",
+        "FGP-018",
+        "FGP-019",
+        "FGP-020",
+        "FGP-021",
+        "FGP-022"
+      ],
+      "finding_count": 7,
+      "acceptance_checks": [
+        "Keyboard and button single-flight guards",
+        "Failed resend retries immediately; success starts deadline and clears old code",
+        "Full paste/autofill, partial-code validation and system Back",
+        "Malformed send/token response handling and opaque token routing",
+        "8–128 scalar-character password length and matching confirmation"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1415,7 +1440,14 @@
     "ONB-013": "F09",
     "SPL-008": "F09",
     "AUTH-015": "F10",
-    "AUTH-016": "F10"
+    "AUTH-016": "F10",
+    "FGP-016": "F11",
+    "FGP-017": "F11",
+    "FGP-018": "F11",
+    "FGP-019": "F11",
+    "FGP-020": "F11",
+    "FGP-021": "F11",
+    "FGP-022": "F11"
   },
   "recommended_first_small_batches": [
     {
@@ -1719,10 +1751,130 @@
       "review_batch": "02-login-signup",
       "verification": "Auth/routing regression suite; real-asset captures across nine configurations; keyboard and legal-link tests. See segment review for exact results and runtime limits.",
       "note": "AuthBloc validates token type/content before success feedback; missing-token UI defense resets busy state. Regression verifies failure then successful retry."
+    },
+    "FGP-001": {
+      "status": "intentional_contract_or_reference_correction_pending_review",
+      "review_batch": "03-forgot-password",
+      "note": "Email-only recovery retained to match the email-only ForgotPasswordDto and current API. Phone recovery is not advertised. This is contract alignment; the user explicitly selected email-only Login earlier, but did not separately request SMS recovery."
+    },
+    "FGP-002": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "130px logo, fixed reference top144px on tall screens; top safe area counted once."
+    },
+    "FGP-003": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "30px Geist700, white#FFFFFF."
+    },
+    "FGP-004": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "14px Geist,18px line height; request#C8C8C9 and new password#8E8E93 remain distinct. Subtitle width capped at316px."
+    },
+    "FGP-005": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "357.6px reference content width with16.2px effective side margins;56px fields and16px input text. Narrow widths remain padded; wide widths cap the form."
+    },
+    "FGP-006": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "56px pill CTA with28px radius,16px text, active#FF5500 and disabled#732200."
+    },
+    "FGP-007": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Reference logo/header/form geometry restored. Short screens, keyboards and enlarged text intentionally compact the top gap and allow scrolling."
+    },
+    "FGP-008": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "32px between new-password fields and32px before Change Password."
+    },
+    "FGP-009": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Painted OTP containers 64x64px,16px radius,12px gaps and24px Geist700 digits. Container geometry verified in a dedicated test; height grows with large text."
+    },
+    "FGP-010": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "OTP fill is white14/255, matching5.49% opacity over the two-bloom background."
+    },
+    "FGP-011": {
+      "status": "intentional_contract_or_reference_correction_pending_review",
+      "review_batch": "03-forgot-password",
+      "note": "Reference appears to repeat the earlier send-code copy. Correct step-specific password instruction is retained: Choose a new password with at least 8 characters."
+    },
+    "FGP-012": {
+      "status": "intentional_contract_or_reference_correction_pending_review",
+      "review_batch": "03-forgot-password",
+      "note": "Verify remains disabled for partial codes. All four digits are required by the backend; the bright three-digit Figma state is treated as an inconsistent reference state."
+    },
+    "FGP-013": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Reuses the reviewed 20px linear password-visibility vector and accessible Show/Hide password labels."
+    },
+    "FGP-014": {
+      "status": "explicit_font_implemented_android_review_ios_runtime_pending",
+      "review_batch": "03-forgot-password",
+      "note": "OTP recipient and resend counter explicitly use Geist. Android native before/after compares actual platform text; iOS runtime remains pending."
+    },
+    "FGP-015": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Supplied two-bloom asset rendered at its original alpha over#141313, fixed behind the keyboard-resizing Scaffold."
+    },
+    "FGP-016": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Busy guards cover keyboard and buttons; request/password/OTP fields lock during pending operations. Tests assert one request and a retryable failure."
+    },
+    "FGP-017": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Resend and Verify share a busy guard. The cooldown starts only on confirmed resend success, failures can retry immediately, successful resend clears stale digits, and resume reconciles the wall-clock deadline."
+    },
+    "FGP-018": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Full four-digit codes populate all cells from any cell; partial paste continues from the selected cell. Digits-only input, auto-advance and focus-back on clear remain supported."
+    },
+    "FGP-019": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Change email preserves the recipient on the request form. Request a new code restarts recovery. System Back explicitly returns request/password to Login and OTP to the request form."
+    },
+    "FGP-020": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Request requires the documented status:sent acknowledgement, with uniform account-neutral feedback. Missing/non-string/blank reset tickets produce retryable errors before navigation; empty tickets cannot submit a new password."
+    },
+    "FGP-021": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "Recovery enforces the254-character email maximum and8–128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
+    },
+    "FGP-022": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "03-forgot-password",
+      "note": "The builder forwards the already-decoded parameter unchanged. A production-router test covers an opaque ticket with percent escapes, plus and slash characters."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
   "previous_390_findings_sha256": "0a7e2c02eb520a8687f4bc774ee2fcdeaa2dd8fe1643982c711022f7b4a70454",
   "findings_hash_format": "SHA256 of UTF-8 JSON findings array, sorted keys, compact separators, unescaped Unicode",
-  "preserved_390_findings_canonical_sha256": "0af96cec01fc21301abf8091ef54e6f906985a30c58b772f939724186bf31341"
+  "preserved_390_findings_canonical_sha256": "0af96cec01fc21301abf8091ef54e6f906985a30c58b772f939724186bf31341",
+  "previous_392_findings_sha256": "572e994069abfeba00848f651ea4ae6c2768639a6adf11aefc41a7596f817231",
+  "remediation_branch": {
+    "name": "feat/mobile-figma-ui-remediation",
+    "base_ref": "main",
+    "base_commit": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "existing_work_checkpoint": "27bcb20",
+    "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
+    "audit_canonical_path": "docs/ui-audit/mobile",
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  }
 }

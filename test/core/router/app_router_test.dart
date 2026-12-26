@@ -9,6 +9,7 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/storage/offline_cache.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
+import 'package:bonde/features/auth/presentation/set_new_password_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -224,6 +225,35 @@ void main() {
     // happen here rather than on the cubit under test.
     di.registerSingleton<ApiClient>(_FakeApiClient());
   });
+
+  testWidgets(
+    'reset route preserves the opaque ticket without decoding it twice',
+    (tester) async {
+      setDesignSize(tester);
+      mockImageAssets(tester);
+      final cubit = _ControllableSessionCubit();
+      addTearDown(cubit.close);
+      cubit.forceState(const SessionState.loggedOut());
+      final router = createRouter(cubit);
+      addTearDown(router.dispose);
+      const ticket = 'opaque%2Fticket+with/slash';
+      router.go('${AppRoutes.resetPassword}/${Uri.encodeComponent(ticket)}');
+      await tester.pumpWidget(
+        BlocProvider<SessionCubit>.value(
+          value: cubit,
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SetNewPasswordScreen>(find.byType(SetNewPasswordScreen))
+            .resetToken,
+        ticket,
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 
   testWidgets('center navbar button opens the chat list directly', (
     tester,

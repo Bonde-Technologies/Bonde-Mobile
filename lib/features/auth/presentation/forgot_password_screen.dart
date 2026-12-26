@@ -2,20 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_globals.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/utils/validators.dart';
-import '../../../core/widgets/bonde_button.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
-import 'widgets/auth_page_header.dart';
+import 'widgets/auth_entry_widgets.dart';
+import 'widgets/recovery_widgets.dart';
 
 /// Forgot-password screen (first step of the reset flow): collects the user's
 /// email and submits an [AuthForgotPasswordRequested] through [AuthBloc].
@@ -24,11 +21,12 @@ import 'widgets/auth_page_header.dart';
 /// [AuthNeedsVerification] (with `isResetFlow`), routing the email on to the
 /// forgot-password OTP verification screen at `/verify-reset-otp/:email`.
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key, this.bloc});
+  const ForgotPasswordScreen({super.key, this.bloc, this.initialEmail});
 
   /// Optional pre-built [AuthBloc]; defaults to a fresh one wired from the
   /// service locator + [SessionCubit]. Injected in tests.
   final AuthBloc? bloc;
+  final String? initialEmail;
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
@@ -44,15 +42,22 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   bool _emailTouched = false;
 
   bool get _emailValid =>
+      _emailController.text.trim().runes.length <= 254 &&
       Validators.email(_emailController.text.trim()) == null;
   bool get _canSubmit => _emailValid;
 
-  String? get _emailError =>
-      _emailTouched ? Validators.email(_emailController.text.trim()) : null;
+  String? get _emailError {
+    if (!_emailTouched) return null;
+    final email = _emailController.text.trim();
+    return email.runes.length > 254
+        ? 'Email must be at most 254 characters'
+        : Validators.email(email);
+  }
 
   @override
   void initState() {
     super.initState();
+    _emailController.text = widget.initialEmail?.trim() ?? '';
     _ownsBloc = widget.bloc == null;
     _bloc =
         widget.bloc ??
@@ -71,7 +76,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   void _submit() {
-    if (!_canSubmit) return;
+    if (_submitting) return;
+    if (!_canSubmit) {
+      setState(() => _emailTouched = true);
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    AppGlobals.pendingAutoLogin = null;
     setState(() => _submitting = true);
     _bloc.add(AuthForgotPasswordRequested(email: _emailController.text.trim()));
   }
@@ -91,6 +102,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             type: FeedbackType.error,
           );
         case AuthNeedsVerification():
+          if (!state.isResetFlow) return;
           if (!mounted) return;
           setState(() => _submitting = false);
           context.go(
@@ -100,57 +112,40 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           break;
       }
     },
-    child: BondeScaffold(
-      showBack: false,
-      background: const BondeBlurBackground(),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(24),
-          vertical: context.dsH(36),
+    child: RecoveryBackScope(
+      onBack: () => context.go(AppRoutes.login),
+      child: AuthEntryPage(
+        title: 'Reset Password',
+        subtitle: '',
+        subtitleWidget: const RecoverySubtitle(
+          'Enter your registered email. We will send you a code to reset your password.',
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AuthPageHeader(
-              title: 'Reset Password',
-              subtitleWidget: Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
-                child: Text(
-                  'Enter your registered email. We will send you a code to reset your password.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white60,
-                    fontSize: context.dsSp(14),
-                    height: 1.4,
-                  ),
-                ),
-              ),
-            ),
-            // Email
-            BondeTextField.emailOrPhone(
-              controller: _emailController,
-              hint: 'Email',
-              errorText: _emailError,
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.email],
-              onSubmitted: (_) => _submit(),
-              onChanged: (_) => setState(() => _emailTouched = true),
-            ),
-            SizedBox(height: context.dsH(32)),
-            BondeButton.primary(
-              onPressed: (_submitting || !_canSubmit) ? null : _submit,
-              label: 'Send Code',
-              isLoading: _submitting,
-            ),
-            SizedBox(height: context.dsH(24)),
-            AuthFooterLink(
-              prompt: 'Back to ',
-              action: 'Login',
-              onTap: () => context.go(AppRoutes.login),
-            ),
-            SizedBox(height: context.dsH(24)),
-          ],
-        ),
+        children: [
+          AuthEntryField(
+            controller: _emailController,
+            hint: 'Email',
+            iconAsset: 'assets/icons/input/email.png',
+            keyboardType: TextInputType.emailAddress,
+            textInputAction: TextInputAction.done,
+            autofillHints: const [AutofillHints.email],
+            enabled: !_submitting,
+            errorText: _emailError,
+            onSubmitted: (_) => _submit(),
+            onChanged: (_) => setState(() => _emailTouched = true),
+          ),
+          const SizedBox(height: 32),
+          AuthEntryButton(
+            label: 'Send Code',
+            onPressed: _canSubmit ? _submit : null,
+            isLoading: _submitting,
+          ),
+          const SizedBox(height: 20),
+          AuthEntryFooter(
+            prompt: 'Back to ',
+            action: 'Login',
+            onTap: () => context.go(AppRoutes.login),
+          ),
+        ],
       ),
     ),
   );

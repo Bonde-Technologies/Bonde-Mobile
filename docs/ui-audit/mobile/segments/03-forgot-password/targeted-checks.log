@@ -1,0 +1,21 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/recovery_flow_test.dart
+00:00 +0: oversized recipient link disables verification and resend without API requests
+00:01 +1: reference OTP boxes paint at64px with12px gaps and a56px Verify action
+00:01 +2: request validates email, blocks duplicate Done, locks input, and retries failure
+00:01 +3: full code paste and autofill from any cell replace all digits
+00:01 +4: three digits stay disabled, partial paste and clear move focus correctly
+00:02 +5: resend waits, blocks verify and repeats, allows immediate failure retry, then clears stale code
+00:02 +6: countdown accounts for elapsed background time
+00:02 +7: missing reset ticket stays on code screen and unlocks Verify for retry
+00:02 +8: expired ticket has restart path and empty ticket never submits
+00:02 +9: password mismatch and maximum length block submission; success returns Login
+00:03 +10: request system back returns to a usable recovery destination
+00:03 +11: code system back returns to a usable recovery destination
+00:03 +12: password system back returns to a usable recovery destination
+00:03 +13: request small phone text 1.0 keyboard and long email remain scrollable
+00:03 +14: request small phone text 2.0 keyboard and long email remain scrollable
+00:03 +15: code small phone text 1.0 keyboard and long email remain scrollable
+00:04 +16: code small phone text 2.0 keyboard and long email remain scrollable
+00:04 +17: password small phone text 1.0 keyboard and long email remain scrollable
+00:04 +18: password small phone text 2.0 keyboard and long email remain scrollable
+00:04 +19: All tests passed!
