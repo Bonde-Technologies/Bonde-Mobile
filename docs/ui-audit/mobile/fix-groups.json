@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 410,
-  "findings_sha256": "24b6278f1eea6b3d0d2b998d4fe879e463a0209565e3668cb7d7d14c55b4f9a2",
+  "source_finding_count": 416,
+  "findings_sha256": "e34ae294e3006633bc1b959b2edcf2580d0aa64f79e57077f0e1c8e2fa2849f9",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Splash": 8,
@@ -13,7 +13,7 @@
     "Login & Signup": 16,
     "Forgot Password": 22,
     "Email/Phone Verification": 25,
-    "Biometrics": 29,
+    "Biometrics": 35,
     "Passcode": 23,
     "KYC": 17,
     "Home": 26,
@@ -29,7 +29,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 56,
+    "implementation_flow_gap": 62,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1093,6 +1093,40 @@
         "Small screens/landscape/notches/200% text remain reachable",
         "Skip and system Back reach Home without persistence or enrollment"
       ]
+    },
+    {
+      "id": "F14",
+      "title": "Biometric scan lifecycle and related follow-ups",
+      "purpose": "Attempt ownership, foreground handling, retry accessibility and truthful state copy; separately track result settlement and enrollment reconciliation.",
+      "status": "four_implemented_two_followups_pending",
+      "proposed_order": 6,
+      "gate": "Real OS confirmation remains required; preview uses synthetic/pending services only.",
+      "finding_ids": [
+        "BIO-030",
+        "BIO-031",
+        "BIO-032",
+        "BIO-033",
+        "BIO-034",
+        "BIO-035"
+      ],
+      "finding_count": 6,
+      "implemented_ids": [
+        "BIO-030",
+        "BIO-031",
+        "BIO-032",
+        "BIO-033"
+      ],
+      "pending_ids": [
+        "BIO-034",
+        "BIO-035"
+      ],
+      "acceptance_checks": [
+        "No prompt/local enable after exit or disposal",
+        "Foreground/route visibility gates prompts and outcome UI",
+        "Retry owns one attempt after actual sheet dismissal",
+        "Partial progress/illustration labelled honestly",
+        "Server/local split failures and one-shot sheet actions remain explicit follow-ups"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1505,7 +1539,13 @@
     "VFY-025": "F12",
     "BIO-027": "F13",
     "BIO-028": "F13",
-    "BIO-029": "F13"
+    "BIO-029": "F13",
+    "BIO-030": "F14",
+    "BIO-031": "F14",
+    "BIO-032": "F14",
+    "BIO-033": "F14",
+    "BIO-034": "F14",
+    "BIO-035": "F14"
   },
   "recommended_first_small_batches": [
     {
@@ -2091,14 +2131,14 @@
       "note": "Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review."
     },
     "BIO-025": {
-      "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
-      "review_batch": "05-biometrics-setup",
-      "note": "Setup primary/secondary CTA fonts are explicit Geist. Scan/result CTA typography and iOS native usage prompt remain for later parts."
+      "status": "setup_and_scan_partial_implemented_remaining_biometrics_parts_pending",
+      "review_batch": "06-biometrics-scans",
+      "note": "Scan UI and accessible Retry use explicit Geist. Device-prompt copy is generic to avoid promising a particular OS modality; iOS usage-description/native capability work remains pending."
     },
     "BIO-026": {
-      "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
-      "review_batch": "05-biometrics-setup",
-      "note": "Setup now uses the supplied original-alpha two-bloom artwork on#141313, behind a transparent Scaffold. Scan/result backgrounds remain pending."
+      "status": "setup_and_scan_partial_implemented_remaining_biometrics_parts_pending",
+      "review_batch": "06-biometrics-scans",
+      "note": "Both scans now use the supplied original-alpha two-bloom background, as setup does. Result-sheet surface/backdrop remains for the next part."
     },
     "BIO-027": {
       "status": "setup_implemented_pending_visual_review",
@@ -2114,6 +2154,61 @@
       "status": "setup_implemented_pending_visual_review",
       "review_batch": "05-biometrics-setup",
       "note": "System Back follows Not Right Now to Home. Neither path authenticates, enables enrollment, reports metadata or writes preferences; the caller still owns the once-per-device offered flag."
+    },
+    "BIO-009": {
+      "status": "scan_implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Both headings are explicit 18px Geist600 with 23px line boxes and normal system scaling. Supporting text is 14px Geist with 18px line boxes."
+    },
+    "BIO-010": {
+      "status": "scan_implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Exported Figma portrait356-8441 is used proportionally in a 280px circular viewport. Visible Illustration label and semantics identify it as artwork; the app does not pretend to show a live feed."
+    },
+    "BIO-011": {
+      "status": "scan_implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Face arc is 200px inside the 280px viewport, starts at the top and remains partial before confirmation. Success/failure rings and badges reflect actual mocked/OS outcomes only."
+    },
+    "BIO-012": {
+      "status": "scan_implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Fingerprint outer ring 180px, inner 160px #16161F,56px fine-line Figma asset356-8966 exported at 4x; ring uses#FF6B00. Artwork scales proportionally only when constrained by available width."
+    },
+    "BIO-013": {
+      "status": "scan_implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Remove Spacers/IntrinsicHeight and global compact sizing. Safe, centered 389.6px content cap; 44px Back; grouped header/viewport/instructions with 18px/32px gaps, scrolling on short/large-text views."
+    },
+    "BIO-030": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Shared scan attempts invalidate late replies on exit/disposal, guard each persistence handoff, block Back during the in-flight server/local commit, and provide a safe root fallback to setup."
+    },
+    "BIO-031": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Pause preparation off-screen. Wait for foreground/current route before prompting and before starting persistence/outcome UI. Once an authorized commit starts, allow it to settle but defer the result/navigation until visible."
+    },
+    "BIO-032": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Consume the result once after dismissal; a running/sheet guard owns retries. Add a visible keyboard/screen-reader-accessible Retry after failure dismissal. Both Back paths retain pushed setup selection."
+    },
+    "BIO-033": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "06-biometrics-scans",
+      "note": "Use the exported portrait clearly labelled Illustration, actual device-prompt copy, distinct preparation/availability/prompt/saving states and a partial decorative arc until a confirmed result. No app camera or fake authentication is introduced."
+    },
+    "BIO-034": {
+      "status": "pending_native_enrollment_part",
+      "review_batch": "06-biometrics-scans",
+      "note": "Track for the native enrollment part: define report/local ordering, compensation or reconciliation, re-enrollment and offline retry. Current failures do not show success or hand off Home, and late replies cannot enable local unlock."
+    },
+    "BIO-035": {
+      "status": "pending_result_sheet_part_source_observation",
+      "review_batch": "06-biometrics-scans",
+      "note": "Add/verify a single-settlement guard for primary, close, barrier and system Back in the next result-sheet fix. Shared scan retry already prevents overlapping attempts; the sheet action itself remains a separate follow-up."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2131,5 +2226,6 @@
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
   "previous_399_findings_sha256": "9ac1c23d512adf25882a69ca0dda4ba073f99b7bada78cfa82e9d7a6fa16aacf",
-  "previous_407_findings_sha256": "e65164d4bdd38341b2e62a5027c313635a03d0a6ce87c3f8ab5648ec011bf326"
+  "previous_407_findings_sha256": "e65164d4bdd38341b2e62a5027c313635a03d0a6ce87c3f8ab5648ec011bf326",
+  "previous_410_findings_sha256": "24b6278f1eea6b3d0d2b998d4fe879e463a0209565e3668cb7d7d14c55b4f9a2"
 }

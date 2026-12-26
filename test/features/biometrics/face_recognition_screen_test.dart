@@ -199,17 +199,10 @@ void main() {
 
     expect(find.text('Face Recognition'), findsOneWidget);
     expect(
-      find.text(
-        'Please look directly into the camera and keep your device steady.',
-      ),
+      find.text('Follow your device’s biometric prompt\nto continue.'),
       findsOneWidget,
     );
-    expect(
-      find.text(
-        'Scanning facial coordinates. Keep head inside the guide brackets.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Preparing secure\ndevice verification.'), findsOneWidget);
     expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -224,7 +217,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(harness.binding.authCalls, 1);
-      expect(harness.binding.lastReason, contains('Scan your face'));
+      expect(harness.binding.lastReason, contains('Confirm biometric sign-in'));
       expect(harness.binding.enabled, isTrue);
       expect(
         harness.apiClient.postedPaths,
@@ -282,7 +275,7 @@ void main() {
     expect(find.text('Face Recognition'), findsOneWidget);
     // Red ring + close badge over the viewport.
     expect(
-      find.text('Facial verification failed. Tap the circle to try again.'),
+      find.text('Verification was not completed. Tap Retry to try again.'),
       findsOneWidget,
     );
     expect(

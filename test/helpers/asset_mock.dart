@@ -58,6 +58,8 @@ const List<String> defaultImageAssets = <String>[
   'assets/icons/agent_card/usage_limit.png',
   'assets/icons/biometrics/security.png',
   'assets/icons/biometrics/person.png',
+  'assets/icons/biometrics/scan-portrait.png',
+  'assets/icons/biometrics/scan-fingerprint.png',
   'assets/icons/biometrics/fingerprint.png',
   'assets/icons/verification/email.png',
   'assets/icons/verification/phone.png',

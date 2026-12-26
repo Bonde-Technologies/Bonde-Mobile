@@ -199,15 +199,15 @@ void main() {
 
     expect(find.text('Fingerprint Scan'), findsOneWidget);
     expect(
-      find.text('Place your finger on the biometric sensor below to continue.'),
+      find.text('Follow your device’s biometric prompt\nto continue.'),
       findsOneWidget,
     );
-    expect(
-      find.text('Press firmly and hold. Keep your finger on the home sensor.'),
-      findsOneWidget,
-    );
+    expect(find.text('Preparing secure\ndevice verification.'), findsOneWidget);
     expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
-    expect(find.byIcon(Icons.fingerprint), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('biometric-fingerprint-inner')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox());
@@ -221,7 +221,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(harness.binding.authCalls, 1);
-      expect(harness.binding.lastReason, contains('Place your finger'));
+      expect(harness.binding.lastReason, contains('Confirm biometric sign-in'));
       expect(harness.binding.enabled, isTrue);
       expect(
         harness.apiClient.postedPaths,
@@ -279,7 +279,7 @@ void main() {
       expect(find.text('Fingerprint Scan'), findsOneWidget);
       // Red ring + close badge over the viewport.
       expect(
-        find.text('Fingerprint not recognized. Tap the circle to try again.'),
+        find.text('Verification was not completed. Tap Retry to try again.'),
         findsOneWidget,
       );
       expect(

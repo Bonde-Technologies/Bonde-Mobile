@@ -8896,9 +8896,93 @@
         "docs/ui-audit/mobile/segments/05-biometrics-setup/harness/enable_biometrics_screen_before.dart",
         "test/features/biometrics/enable_biometrics_screen_test.dart"
       ]
+    },
+    {
+      "id": "BIO-030",
+      "segment": "Biometrics",
+      "area": "Scan attempt ownership and late callbacks",
+      "figma": "Static reference/prototype does not define asynchronous failure, lifecycle, accessibility or persistence settlement. Real device confirmation remains required.",
+      "mobile": "Before: Availability/authentication replies were checked for mounted, but enrollment reporting could finish after disposal and still enable the local preference. Back at root called pop without a fallback.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/harness/",
+        "test/features/biometrics/biometric_scan_flow_test.dart",
+        "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart"
+      ]
+    },
+    {
+      "id": "BIO-031",
+      "segment": "Biometrics",
+      "area": "Background/covered-route prompts and result presentation",
+      "figma": "Static reference/prototype does not define asynchronous failure, lifecycle, accessibility or persistence settlement. Real device confirmation remains required.",
+      "mobile": "Before: Scan completion and async replies had no explicit foreground/current-route guard. A covered/background screen could proceed to a device prompt, persistence or result presentation.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/harness/",
+        "test/features/biometrics/biometric_scan_flow_test.dart",
+        "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart"
+      ]
+    },
+    {
+      "id": "BIO-032",
+      "segment": "Biometrics",
+      "area": "Retry ownership and accessible dismissed-failure recovery",
+      "figma": "Static reference/prototype does not define asynchronous failure, lifecycle, accessibility or persistence settlement. Real device confirmation remains required.",
+      "mobile": "Before: Retry started directly inside the sheet callback, and dismissed failures relied on tapping the artwork. Repeated events could race old sheet/attempt state.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/harness/",
+        "test/features/biometrics/biometric_scan_flow_test.dart",
+        "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart"
+      ]
+    },
+    {
+      "id": "BIO-033",
+      "segment": "Biometrics",
+      "area": "Misleading camera/progress and pending-state copy",
+      "figma": "Static reference/prototype does not define asynchronous failure, lifecycle, accessibility or persistence settlement. Real device confirmation remains required.",
+      "mobile": "Before: The UI claimed live facial-coordinate/sensor scanning, used a stretched account icon instead of the reference portrait, and showed a full orange ring before any successful OS reply. Availability checking had no distinct status.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/harness/",
+        "test/features/biometrics/biometric_scan_flow_test.dart",
+        "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart"
+      ]
+    },
+    {
+      "id": "BIO-034",
+      "segment": "Biometrics",
+      "area": "Server/local enrollment reconciliation after partial failure",
+      "figma": "Static reference/prototype does not define asynchronous failure, lifecycle, accessibility or persistence settlement. Real device confirmation remains required.",
+      "mobile": "Before: A successful metadata report followed by a failed local preference write can leave server metadata active while local unlock remains disabled. A forced route disposal during reporting can leave the same split.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/harness/",
+        "test/features/biometrics/biometric_scan_flow_test.dart",
+        "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart"
+      ]
+    },
+    {
+      "id": "BIO-035",
+      "segment": "Biometrics",
+      "area": "Result-sheet primary action can pop more than once",
+      "figma": "Static reference/prototype does not define asynchronous failure, lifecycle, accessibility or persistence settlement. Real device confirmation remains required.",
+      "mobile": "Before: Source observation: result primary invokes Navigator.pop before its callback and has no one-shot guard. Repeated activation may pop the underlying route after the sheet; reproduce explicitly in the result-sheet part.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/harness/",
+        "test/features/biometrics/biometric_scan_flow_test.dart",
+        "lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart"
+      ]
     }
   ],
-  "next_review": "Review Biometrics setup/card before/after and detailed next fix: Face/Fingerprint scan screens. No scan/result/native-flow changes in this part.",
+  "next_review": "Review Face/Fingerprint scan before/after and the detailed result-sheet gaps before proceeding. Native capability/enrollment reconciliation remains pending.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9567,9 +9651,9 @@
   ],
   "remediation_review": {
     "reviewed_local_date": "2026-12-26",
-    "status": "biometrics_setup_complete_visual_review_pending",
+    "status": "biometrics_scans_complete_visual_review_pending",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 410,
+    "total_open_findings": 416,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -9630,7 +9714,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/05-biometrics-setup/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/06-biometrics-scans/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -10108,14 +10192,14 @@
         "note": "Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review."
       },
       "BIO-025": {
-        "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
-        "review_batch": "05-biometrics-setup",
-        "note": "Setup primary/secondary CTA fonts are explicit Geist. Scan/result CTA typography and iOS native usage prompt remain for later parts."
+        "status": "setup_and_scan_partial_implemented_remaining_biometrics_parts_pending",
+        "review_batch": "06-biometrics-scans",
+        "note": "Scan UI and accessible Retry use explicit Geist. Device-prompt copy is generic to avoid promising a particular OS modality; iOS usage-description/native capability work remains pending."
       },
       "BIO-026": {
-        "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
-        "review_batch": "05-biometrics-setup",
-        "note": "Setup now uses the supplied original-alpha two-bloom artwork on#141313, behind a transparent Scaffold. Scan/result backgrounds remain pending."
+        "status": "setup_and_scan_partial_implemented_remaining_biometrics_parts_pending",
+        "review_batch": "06-biometrics-scans",
+        "note": "Both scans now use the supplied original-alpha two-bloom background, as setup does. Result-sheet surface/backdrop remains for the next part."
       },
       "BIO-027": {
         "status": "setup_implemented_pending_visual_review",
@@ -10131,6 +10215,61 @@
         "status": "setup_implemented_pending_visual_review",
         "review_batch": "05-biometrics-setup",
         "note": "System Back follows Not Right Now to Home. Neither path authenticates, enables enrollment, reports metadata or writes preferences; the caller still owns the once-per-device offered flag."
+      },
+      "BIO-009": {
+        "status": "scan_implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Both headings are explicit 18px Geist600 with 23px line boxes and normal system scaling. Supporting text is 14px Geist with 18px line boxes."
+      },
+      "BIO-010": {
+        "status": "scan_implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Exported Figma portrait356-8441 is used proportionally in a 280px circular viewport. Visible Illustration label and semantics identify it as artwork; the app does not pretend to show a live feed."
+      },
+      "BIO-011": {
+        "status": "scan_implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Face arc is 200px inside the 280px viewport, starts at the top and remains partial before confirmation. Success/failure rings and badges reflect actual mocked/OS outcomes only."
+      },
+      "BIO-012": {
+        "status": "scan_implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Fingerprint outer ring 180px, inner 160px #16161F,56px fine-line Figma asset356-8966 exported at 4x; ring uses#FF6B00. Artwork scales proportionally only when constrained by available width."
+      },
+      "BIO-013": {
+        "status": "scan_implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Remove Spacers/IntrinsicHeight and global compact sizing. Safe, centered 389.6px content cap; 44px Back; grouped header/viewport/instructions with 18px/32px gaps, scrolling on short/large-text views."
+      },
+      "BIO-030": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Shared scan attempts invalidate late replies on exit/disposal, guard each persistence handoff, block Back during the in-flight server/local commit, and provide a safe root fallback to setup."
+      },
+      "BIO-031": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Pause preparation off-screen. Wait for foreground/current route before prompting and before starting persistence/outcome UI. Once an authorized commit starts, allow it to settle but defer the result/navigation until visible."
+      },
+      "BIO-032": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Consume the result once after dismissal; a running/sheet guard owns retries. Add a visible keyboard/screen-reader-accessible Retry after failure dismissal. Both Back paths retain pushed setup selection."
+      },
+      "BIO-033": {
+        "status": "implemented_pending_visual_review",
+        "review_batch": "06-biometrics-scans",
+        "note": "Use the exported portrait clearly labelled Illustration, actual device-prompt copy, distinct preparation/availability/prompt/saving states and a partial decorative arc until a confirmed result. No app camera or fake authentication is introduced."
+      },
+      "BIO-034": {
+        "status": "pending_native_enrollment_part",
+        "review_batch": "06-biometrics-scans",
+        "note": "Track for the native enrollment part: define report/local ordering, compensation or reconciliation, re-enrollment and offline retry. Current failures do not show success or hand off Home, and late replies cannot enable local unlock."
+      },
+      "BIO-035": {
+        "status": "pending_result_sheet_part_source_observation",
+        "review_batch": "06-biometrics-scans",
+        "note": "Add/verify a single-settlement guard for primary, close, barrier and system Back in the next result-sheet fix. Shared scan retry already prevents overlapping attempts; the sheet action itself remains a separate follow-up."
       }
     },
     "additional_review_items": [
@@ -10164,8 +10303,8 @@
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "biometrics_setup_complete_remaining_parts_pending",
-    "next_gap_report": "docs/ui-audit/mobile/next-fix-biometrics-scan.md"
+    "implementation_status": "biometrics_scans_complete_results_native_parts_pending",
+    "next_gap_report": "docs/ui-audit/mobile/next-fix-biometrics-results.md"
   },
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
