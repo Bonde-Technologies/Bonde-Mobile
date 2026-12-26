@@ -18,6 +18,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/biometric_enrollment_fakes.dart';
 import '../../helpers/set_design_size.dart';
 
 class _Api extends Mock implements ApiClient {}
@@ -49,6 +50,7 @@ void main() {
       () => api.post<dynamic>(
         '/biometric-devices/local',
         data: any(named: 'data'),
+        cancelToken: any(named: 'cancelToken'),
       ),
     ).thenAnswer(
       (_) async => Response<dynamic>(
@@ -70,17 +72,16 @@ void main() {
     await ProfilePreferences.instance.bind(null);
   });
 
-  Future<void> pump(
-    WidgetTester tester, [
-    Widget screen = const SecurityScreen(),
-  ]) async {
+  Future<void> pump(WidgetTester tester, [Widget? screen]) async {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
         theme: BondeTheme.dark(),
         builder: (_, child) => BondeProcessingOverlay(child: child!),
-        home: screen,
+        home:
+            screen ??
+            SecurityScreen(enrollment: testEnrollment(biometrics, api)),
       ),
     );
     await tester.pumpAndSettle();

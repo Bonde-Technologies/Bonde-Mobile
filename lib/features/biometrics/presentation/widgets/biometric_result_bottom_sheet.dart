@@ -16,8 +16,11 @@ class BiometricResultBottomSheet extends StatefulWidget {
     required this.onPrimaryAction,
     this.issue,
     this.onPrimaryIntent,
+    this.message,
+    this.action,
   });
   final BiometricIssue? issue;
+  final String? message, action;
   final bool isSuccess;
   final VoidCallback onPrimaryAction;
   final VoidCallback? onPrimaryIntent;
@@ -30,6 +33,8 @@ class BiometricResultBottomSheet extends StatefulWidget {
     required VoidCallback onPrimaryAction,
     BiometricIssue? issue,
     VoidCallback? onPrimaryIntent,
+    String? message,
+    String? action,
   }) async {
     final ownerRoute = ModalRoute.of(context);
     TransitionRoute<BiometricSheetResult>? sheetRoute;
@@ -51,6 +56,8 @@ class BiometricResultBottomSheet extends StatefulWidget {
         return BiometricResultBottomSheet(
           isSuccess: isSuccess,
           issue: issue,
+          message: message,
+          action: action,
           onPrimaryIntent: () {
             if (context.mounted) onPrimaryIntent?.call();
           },
@@ -191,7 +198,8 @@ class _BiometricResultBottomSheetState
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              widget.issue?.message ??
+                              widget.message ??
+                                  widget.issue?.message ??
                                   (success
                                       ? 'Bonde biometric verification setup is complete. You can now use biometric authentication to lock your app, confirm transactions, and verify account security.'
                                       : "We couldn't recognize your biometric profile. Please make sure your camera or sensors are clear of dirt, and that your scanning area has enough ambient light."),
@@ -267,7 +275,8 @@ class _BiometricResultBottomSheetState
                           ),
                         ),
                         child: Text(
-                          widget.issue?.action ??
+                          widget.action ??
+                              widget.issue?.action ??
                               (success ? 'Continue' : 'Retry'),
                         ),
                       ),

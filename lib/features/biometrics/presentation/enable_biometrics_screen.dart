@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/biometric_enrollment_recovery.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/app_palette.dart';
+import 'biometric_enrollment_scope.dart';
 
 /// The biometric option the user wants to enroll. Selection alone neither
 /// authenticates nor asserts that the OS supports a particular modality.
@@ -15,8 +20,13 @@ enum BiometricType { face, fingerprint, device }
 /// selection, Back and Not Right Now never write an enrollment preference.
 /// Scan screens still own the actual OS authentication and enrollment result.
 class EnableBiometricsScreen extends StatefulWidget {
-  const EnableBiometricsScreen({super.key, this.biometricService});
+  const EnableBiometricsScreen({
+    super.key,
+    this.biometricService,
+    this.enrollment,
+  });
   final BiometricService? biometricService;
+  final BiometricEnrollmentRecovery? enrollment;
 
   @override
   State<EnableBiometricsScreen> createState() => _EnableBiometricsScreenState();
@@ -26,6 +36,9 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
     with WidgetsBindingObserver {
   late final BiometricService _service;
   BiometricCapability? _capability;
+  BiometricEnrollmentRecovery? _enrollment;
+  bool _pending = false, _pendingDisable = false;
+  String? _recoveryError;
   int _probe = 0;
   bool _checking = true;
 
@@ -35,6 +48,35 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
     _service = widget.biometricService ?? getIt<BiometricService>();
     WidgetsBinding.instance.addObserver(this);
     _refresh();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _enrollment ??=
+        widget.enrollment ??
+        enrollmentFor(context, _service, getIt<ApiClient>());
+    _readPending();
+  }
+
+  Future<void> _readPending() async {
+    try {
+      final pending = await _enrollment!.pending();
+      if (mounted) {
+        setState(() {
+          _pending = pending != null;
+          _pendingDisable = pending?.enabled == false;
+          _recoveryError = null;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _recoveryError =
+              'Could not read setup progress. Check device storage and try again.',
+        );
+      }
+    }
   }
 
   @override
@@ -51,6 +93,7 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
 
   Future<bool> _refresh() async {
     final version = ++_probe;
+    if (_enrollment != null) unawaited(_readPending());
     setState(() => _checking = true);
     BiometricCapability capability;
     try {
@@ -83,6 +126,11 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
     if (_opening) return;
     setState(() => _opening = true);
     try {
+      if (_pendingDisable) {
+        await _enrollment!.disable();
+        await _readPending();
+        return;
+      }
       final selected = _selected;
       if (!await _refresh() || !mounted || selected != _selected) return;
       await context.push<void>(
@@ -92,6 +140,13 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
             ? AppRoutes.fingerprintScan
             : AppRoutes.deviceBiometrics,
       );
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _recoveryError =
+              'Setup is still unfinished. Your current biometric access has not changed. Try again when your connection and device storage are available.',
+        );
+      }
     } finally {
       if (mounted) {
         setState(() => _opening = false);
@@ -185,6 +240,32 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
                           ),
                         ),
                         const SizedBox(height: 18),
+                        if (_pending || _recoveryError != null) ...[
+                          Semantics(
+                            liveRegion: true,
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF1B1B1D),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: Brand.primary),
+                              ),
+                              child: Text(
+                                _recoveryError ??
+                                    (_pendingDisable
+                                        ? 'Biometric access is off on this device. Finish syncing this change when you are online.'
+                                        : 'Biometric setup is unfinished. Resume setup to verify your device again and finish saving. Your current access has not changed.'),
+                                style: const TextStyle(
+                                  fontFamily: 'Geist',
+                                  fontSize: 14,
+                                  height: 1.4,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                        ],
                         if (_checking)
                           Semantics(
                             liveRegion: true,
@@ -262,7 +343,8 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
                           onPressed:
                               _opening ||
                                   _checking ||
-                                  _capability?.ready != true
+                                  (_capability?.ready != true &&
+                                      !_pendingDisable)
                               ? null
                               : _onContinue,
                           style: FilledButton.styleFrom(
@@ -282,7 +364,13 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          child: const Text('Continue'),
+                          child: Text(
+                            _pendingDisable
+                                ? 'Retry Sync'
+                                : _pending
+                                ? 'Resume Setup'
+                                : 'Continue',
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Center(

@@ -2,11 +2,11 @@
 
 Setup/cards, scans and result-sheet UI/settlement are implemented, awaiting visual review. [Setup](segments/05-biometrics-setup/review.html) · [Scans](segments/06-biometrics-scans/review.html) · [Result sheets](segments/07-biometrics-results/review.html).
 
-**Current:** [Native prompt timing/cancellation review](segments/09-biometrics-prompt/review.html).
+**Current:** [Enrollment consistency/recovery review](segments/10-biometrics-enrollment/review.html).
 
-**Next:** [Enrollment consistency and recovery](next-fix-biometrics-enrollment.md). No enrollment-reconciliation changes yet.
+**Next:** [Passcode — Create/Confirm](next-fix-passcode-create-confirm.md), after visual review.
 
-39 Biometrics findings are tracked. Earlier observations remain unchanged; implementation/partial progress and visual approval are separate. Remaining implementation: BIO-034. BIO-020/021/038/039 are implemented and Android-native verified, pending visual and physical/iOS review. BIO-023/024 are implemented pending visual/hardware review; BIO-025 platform wording/device verification remains pending. No screenshot/mock result certifies OS authentication/enrollment, physical devices or iOS.
+39 Biometrics findings are tracked. Earlier observations remain unchanged; implementation/partial progress and visual approval are separate. BIO-034 is implemented pending visual review and live persistence verification. BIO-020/021/038/039 are implemented and Android-native verified, pending visual and physical/iOS review. BIO-023/024 are implemented pending visual/hardware review; BIO-025 platform wording/device verification remains pending. No screenshot/mock result certifies OS authentication/enrollment, physical devices or iOS.
 
 | ID | Area | Progress | Implementation / next action |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Setup/cards, scans and result-sheet UI/settlement are implemented, awaiting visu
 | BIO-031 | Native Android verification | android_native_verified_pending_visual_review_ios_physical_pending | Genuine native UI makes the app inactive without prematurely canceling it. Home/background dismisses the native window, and resume does not reopen it; explicit Try Again starts one genuine new prompt. No enrollment effects from canceled attempts. |
 | BIO-032 | Native Android verification | android_native_verified_pending_visual_review_ios_physical_pending | Native Cancel/Back and explicit retry verified; one new real OS prompt per intent. Prior widget checks retain stale retry-intent protection across dismissal/background/cover. |
 | BIO-033 | Native prompt timing/cancellation | prompt_implemented_pending_visual_review_native_prompt_verification | A static partial arc and actual checking/prompt/saving/result text replace decorative preparation progress. Existing portrait remains labelled Illustration; no app camera or fabricated system UI. |
-| BIO-034 | Server/local enrollment reconciliation after partial failure | pending_native_enrollment_part | Track for the native enrollment part: define report/local ordering, compensation or reconciliation, re-enrollment and offline retry. Current failures do not show success or hand off Home, and late replies cannot enable local unlock. |
+| BIO-034 | Enrollment consistency and recovery | enrollment_recovery_implemented_pending_visual_review_live_persistence_pending | Account-scoped secure journal records report intent/acknowledgement before local enable. Acknowledged reports resume without another POST; uncertain reports replay the same installation-scoped DEVICE upsert. Fresh OS success and the original unlocked session lease are required on each enable/recovery; no stored authorization replay. Started commits survive UI disposal, while logout/account/lock revokes the lease and cancels transport. Local setting remains unchanged on enable report failure; cleanup failure preserves confirmed enabled state with truthful recovery copy. Startup/Home, setup and Security surface unfinished work; explicit disable removes local access before syncing. Controlled failure-injection and responsive evidence only; live process-kill/backend and physical/iOS persistence remain unverified. |
 | BIO-035 | Result-sheet primary action can pop more than once | result_implemented_pending_visual_review | Confirmed baseline reproduction: two primary callbacks invoked the action twice and popped the underlying owner. A one-shot state and current-route guard now settle primary/close once; stale callbacks cannot pop a covering/underlying route. Mixed system Back is guarded by the scan owner until dismissal completes. |
 | BIO-036 | Result control accessibility and system insets | result_implemented_pending_visual_review | Pinned 44px labelled/keyboard Close, a separately scrollable body, natural text/button growth and explicit safe-area/keyboard padding keep actions reachable. |
 | BIO-037 | Result callback timing and owner lifetime | result_implemented_pending_visual_review | Wait for route dismissal completion, suppress callbacks from disposed/covered owners and normalize non-primary exits to dismissed. The scan coordinator blocks a second Back while its result is settling. |
@@ -70,3 +70,7 @@ Historical pre-approval review: BIO-038 brought the register to419 findings. Nat
 ## Approved genuine Android verification
 
 [Native OS results](segments/09-biometrics-prompt/native-os/review.html):12 scenarios passed with the approved dummy PIN/virtual fingerprint in a disposable read-only emulator. No real account/API/persistent app preference effects. Android secure native-window capture was respected. Added/fixed BIO-039 after reproducing a successful native stop whose missing auth callback retained a busy owner. All419 prior finding objects remain unchanged. Physical Android/iOS remain pending; BIO-034 enrollment consistency is next.
+
+## BIO-034 recovery implementation
+
+[Current gallery and results](segments/10-biometrics-enrollment/review.html). All 420 original finding objects are preserved. No new findings were added. Next proposed part is Passcode Create/Confirm; physical Android/iOS checks remain outstanding.

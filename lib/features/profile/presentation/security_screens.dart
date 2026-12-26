@@ -3,9 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/app_processing.dart';
-import '../../../core/services/biometric_enrollment.dart';
+import '../../../core/services/biometric_enrollment_recovery.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
@@ -13,19 +14,24 @@ import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_scrollable_body.dart';
 import '../../auth/presentation/session_cubit.dart';
+import '../../biometrics/presentation/biometric_enrollment_scope.dart';
 import '../../passcode/data/passcode_repository.dart';
 import 'approval_settings_screen.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 
 class SecurityScreen extends StatefulWidget {
-  const SecurityScreen({super.key});
+  const SecurityScreen({super.key, this.enrollment});
+  final BiometricEnrollmentRecovery? enrollment;
   @override
   State<SecurityScreen> createState() => _SecurityScreenState();
 }
 
 class _SecurityScreenState extends State<SecurityScreen> {
   bool _busy = false;
+  BiometricEnrollmentRecovery _enrollment(BuildContext context) =>
+      widget.enrollment ??
+      enrollmentFor(context, getIt<BiometricService>(), getIt<ApiClient>());
 
   Future<bool> _perform(
     BuildContext context,
@@ -44,26 +50,32 @@ class _SecurityScreenState extends State<SecurityScreen> {
     }
   }
 
-  Future<void> _confirmBiometrics(String reason) async {
+  Future<BiometricOutcome> _confirmBiometrics(String reason) async {
     final service = getIt<BiometricService>();
     if (!await service.isBiometricAvailable()) {
       throw const FormatException(
         'Biometrics are unavailable. Add Face ID or a fingerprint in your device settings, then try again.',
       );
     }
-    if (!await service.authenticate(reason: reason)) {
+    final outcome = await service.verification(reason: reason);
+    if (!outcome.succeeded) {
       throw const FormatException(
         'Biometric confirmation was not completed. Your setting has not changed.',
       );
     }
+    return outcome;
   }
 
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Security',
-    load: (r) async => {
-      ...await r.get('/profile/preferences'),
-      'biometric': await getIt<BiometricService>().isBiometricEnabled(),
+    load: (r) async {
+      final recovery = _enrollment(context);
+      return {
+        ...await r.get('/profile/preferences'),
+        'biometric': await getIt<BiometricService>().isBiometricEnabled(),
+        'biometricPending': await recovery.pending(),
+      };
     },
     builder: (context, p, r, refresh) {
       Future<bool> save(String key, dynamic value) =>
@@ -81,6 +93,42 @@ class _SecurityScreenState extends State<SecurityScreen> {
             title: 'You’re in control',
             icon: 'security_user',
           ),
+          if (p['biometricPending'] != null)
+            ProfileNotice(
+              p['biometric'] == true
+                  ? 'Your existing biometric access is enabled. Finish confirming the saved setup.'
+                  : 'Biometric setup is unfinished. Your passcode remains available.',
+              title: 'Biometric setup needs attention',
+              icon: 'biometric',
+            ),
+          if (p['biometricPending'] != null)
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => _perform(context, () async {
+                      final pending =
+                          p['biometricPending'] as BiometricEnrollmentPending;
+                      final recovery = _enrollment(context);
+                      try {
+                        if (pending.enabled) {
+                          final result = await _confirmBiometrics(
+                            'Resume biometric setup on Bonde',
+                          );
+                          if (!context.mounted) return;
+                          await recovery.enable(result);
+                        } else {
+                          await recovery.disable();
+                        }
+                      } finally {
+                        await refresh();
+                      }
+                    }),
+              child: Text(
+                (p['biometricPending'] as BiometricEnrollmentPending).enabled
+                    ? 'Resume Setup'
+                    : 'Retry Sync',
+              ),
+            ),
           ProfileGroup(
             title: 'App access',
             children: [
@@ -93,19 +141,20 @@ class _SecurityScreenState extends State<SecurityScreen> {
                   onChanged: _busy
                       ? null
                       : (value) => _perform(context, () async {
-                          if (value) {
-                            await _confirmBiometrics(
-                              'Enable biometric access to Bonde',
-                            );
+                          final recovery = _enrollment(context);
+                          try {
+                            if (value) {
+                              final result = await _confirmBiometrics(
+                                'Enable biometric access to Bonde',
+                              );
+                              if (!context.mounted) return;
+                              await recovery.enable(result);
+                            } else {
+                              await recovery.disable();
+                            }
+                          } finally {
+                            await refresh();
                           }
-                          await recordLocalBiometricEnrollment(
-                            r.api,
-                            enabled: value,
-                          );
-                          await getIt<BiometricService>().setBiometricEnabled(
-                            value,
-                          );
-                          await refresh();
                         }),
                 ),
               ),

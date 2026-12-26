@@ -14,6 +14,7 @@ abstract final class StorageKeys {
 
   // Biometric hint (secure)
   static const biometricEnabled = 'biometric.enabled';
+  static const biometricEnrollmentPending = 'biometric.pending_enrollment.v1';
 
   /// Whether this device has been *offered* biometric enrollment.
   ///

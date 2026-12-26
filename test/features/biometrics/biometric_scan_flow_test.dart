@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/biometric_service.dart';
@@ -13,7 +14,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../helpers/asset_mock.dart';
+import '../../helpers/biometric_enrollment_fakes.dart';
 
 class ScanService implements BiometricService {
   Future<bool> Function()? available;
@@ -97,13 +100,19 @@ void main() {
       routes: [
         GoRoute(
           path: AppRoutes.faceRecognition,
-          builder: (_, _) =>
-              FaceRecognitionScreen(biometricService: service, apiClient: api),
+          builder: (_, _) => FaceRecognitionScreen(
+            biometricService: service,
+            apiClient: api,
+            enrollment: testEnrollment(service, api),
+          ),
         ),
         GoRoute(
           path: AppRoutes.fingerprintScan,
-          builder: (_, _) =>
-              FingerprintScanScreen(biometricService: service, apiClient: api),
+          builder: (_, _) => FingerprintScanScreen(
+            biometricService: service,
+            apiClient: api,
+            enrollment: testEnrollment(service, api),
+          ),
         ),
         GoRoute(
           path: AppRoutes.biometrics,
@@ -350,7 +359,7 @@ void main() {
       },
     );
     testWidgets(
-      '$name disposal during a server reply prevents a late local enable',
+      '$name durable commit completes after route disposal without presenting stale success',
       (t) async {
         final s = ScanService()..auth = () => Future.value(true);
         final a = ScanApi();
@@ -362,7 +371,8 @@ void main() {
         await t.pumpAndSettle();
         reply.complete();
         await t.pumpAndSettle();
-        expect(s.writes, 0);
+        expect(s.writes, 1);
+        expect(s.enabled, isTrue);
         expect(find.text('HOME'), findsOneWidget);
       },
     );

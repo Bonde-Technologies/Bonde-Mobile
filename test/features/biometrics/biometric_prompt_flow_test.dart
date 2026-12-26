@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
@@ -7,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../helpers/asset_mock.dart';
+import '../../helpers/biometric_enrollment_fakes.dart';
 import '../../helpers/biometric_prompt_fakes.dart';
 
 void main() {
@@ -32,6 +35,7 @@ void main() {
             method: method,
             biometricService: service,
             apiClient: api,
+            enrollment: testEnrollment(service, api),
           ),
         ),
         GoRoute(

@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/biometric_enrollment_fakes.dart';
 import '../../helpers/set_design_size.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -148,7 +149,12 @@ class _Harness {
         ),
         GoRoute(
           path: AppRoutes.fingerprintScan,
-          builder: (_, _) => const FingerprintScanScreen(),
+          builder: (_, _) => FingerprintScanScreen(
+            enrollment: testEnrollment(
+              getIt<BiometricService>(),
+              getIt<ApiClient>(),
+            ),
+          ),
         ),
         GoRoute(
           path: AppRoutes.home,

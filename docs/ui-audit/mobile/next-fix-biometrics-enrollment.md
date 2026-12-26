@@ -1,6 +1,6 @@
 # Next fix: Biometrics enrollment consistency and recovery
 
-Status: **proposed, not implemented**. Review the prompt/cancellation batch first. Continue on `feat/mobile-figma-ui-remediation`.
+Status: **implemented, awaiting visual review and live persistence verification**. [Current results](segments/10-biometrics-enrollment/review.html). Continue on `feat/mobile-figma-ui-remediation`. The original gap/scope below is retained for traceability.
 
 ## Recorded gap: BIO-034
 
@@ -31,3 +31,9 @@ If the report succeeds but the preference write fails, the server can show activ
 Approved genuine Android OS timing/cancellation and virtual-fingerprint success are now verified; [results](segments/09-biometrics-prompt/native-os/review.html). Verification exposed/fixed BIO-039 (acknowledged stop with no original authentication callback). No enrollment-reconciliation changes are included. App enrollment effects remained mocked.
 
 BIO-025 platform wording, iOS/Face ID runtime and physical-device authentication remain separate. The earlier automatic approval rejection was superseded by explicit user approval for the disposable emulator setup; no other device or account was authorized or used.
+
+## Implementation policy
+
+The local setting is authoritative for device access. A durable account/installation journal records report progress; it never grants authorization. Reporting still precedes a new local enable. An explicit retry requires fresh native success; acknowledged reporting is reused, while uncertain reporting is repeated as an upsert with the same device ID. Pending work is inspected/surfaced at startup/unlock, setup and Security rather than silently enabled. A commit already started continues after screen disposal under its original session lease. Logout/account/lock revokes the lease and clears or prevents new authorization; logout clears the journal. No automatic compensation deactivates a prior confirmed enrollment. Explicit disable writes local off before retryable inactive metadata sync. This is recoverable eventual consistency, not an atomic distributed transaction or exactly-once HTTP delivery.
+
+Next proposed part: [Passcode Create/Confirm](next-fix-passcode-create-confirm.md), not started.

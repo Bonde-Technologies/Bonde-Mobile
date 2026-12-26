@@ -15,7 +15,7 @@
   "active_segments": [
     "Biometrics"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
   "sequence": [
     {
       "order": 1,
@@ -271,7 +271,7 @@
       "figma_groups": [
         "Biometrics"
       ],
-      "status": "setup_scan_results_capability_prompt_android_verified_enrollment_pending",
+      "status": "implementation_complete_pending_visual_and_physical_ios_review",
       "finding_ids": [
         "BIO-001",
         "BIO-002",
@@ -358,9 +358,9 @@
         "BIO-024",
         "BIO-025"
       ],
-      "current_part": "Native prompt timing and cancellation",
-      "next_part": "Enrollment consistency and recovery",
-      "part_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.json"
+      "current_part": "BIO-034 enrollment consistency and recovery",
+      "next_part": "Passcode \u2014 Create/Confirm",
+      "part_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json"
     },
     {
       "order": 7,
@@ -1332,7 +1332,7 @@
       "status": "android_native_verified_pending_visual_review_ios_physical_pending"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.json",
+  "last_implementation_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
   "total_record_count": 420,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
@@ -1343,5 +1343,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-enrollment.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-passcode-create-confirm.md"
 }

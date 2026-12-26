@@ -1,14 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/di/di.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/router/app_routes.dart';
-import '../../../../core/services/biometric_enrollment.dart';
+import '../../../../core/services/biometric_enrollment_recovery.dart';
 import '../../../../core/services/biometric_service.dart';
 import '../../../../core/theme/app_palette.dart';
+import '../biometric_enrollment_scope.dart';
 import 'biometric_result_bottom_sheet.dart';
 
 enum BiometricScanMethod { face, fingerprint, device }
@@ -23,10 +26,12 @@ class BiometricScanScreen extends StatefulWidget {
     required this.method,
     this.biometricService,
     this.apiClient,
+    this.enrollment,
   });
   final BiometricScanMethod method;
   final BiometricService? biometricService;
   final ApiClient? apiClient;
+  final BiometricEnrollmentRecovery? enrollment;
   @override
   State<BiometricScanScreen> createState() => _BiometricScanScreenState();
 }
@@ -36,6 +41,8 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   BiometricPrompt? _prompt;
   late final BiometricService _service;
   late final ApiClient _api;
+  BiometricEnrollmentRecovery? _enrollment;
+  bool _previouslyEnabled = false, _recovering = false, _accessKnown = true;
   BiometricIssue? _issue;
   _Phase _phase = _Phase.checking;
   bool _running = false, _sheetOpen = false;
@@ -61,6 +68,7 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _enrollment ??= widget.enrollment ?? enrollmentFor(context, _service, _api);
     // ModalRoute dependencies notify when another route covers/uncovers us.
     ModalRoute.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) => _resumeVisibleWork());
@@ -149,6 +157,19 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     setState(() => _phase = _Phase.checking);
     try {
       if (!await _waitUntilVisible(version)) return;
+      try {
+        _previouslyEnabled = await _service.isBiometricEnabled();
+        _accessKnown = true;
+        _recovering = await _enrollment!.pending() != null;
+      } catch (_) {
+        _accessKnown = false;
+        _issue = BiometricIssue.saveFailed;
+        if (await _waitUntilVisible(version)) {
+          await _presentResult(version, false);
+        }
+        return;
+      }
+      if (!await _waitUntilVisible(version)) return;
       final capability = await _service.capability();
       if (!await _waitUntilVisible(version)) return;
       if (!capability.ready) {
@@ -180,18 +201,20 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
         return;
       }
       setState(() => _phase = _Phase.saving);
-      await recordLocalBiometricEnrollment(
-        _api,
-        enabled: true,
-        // local_auth does not report which modality actually authenticated.
-        type: 'DEVICE',
-      );
-      if (!_active(version)) return;
-      await _service.setBiometricEnabled(true);
+      // The durable transaction outlives this route. Disposing UI cannot leave
+      // a successfully reported enrollment without its local write.
+      await _enrollment!.enable(outcome);
       if (!await _waitUntilVisible(version)) return;
       await _presentResult(version, true);
     } catch (_) {
       if (await _waitUntilVisible(version)) {
+        if (_phase == _Phase.saving) {
+          try {
+            _previouslyEnabled = await _service.isBiometricEnabled();
+          } catch (_) {
+            _accessKnown = false;
+          }
+        }
         _issue = _phase == _Phase.saving
             ? BiometricIssue.saveFailed
             : BiometricIssue.unavailable;
@@ -214,6 +237,8 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
       context,
       isSuccess: success,
       issue: success ? null : _issue,
+      message: success ? null : _failureMessage,
+      action: _issue == BiometricIssue.saveFailed ? 'Resume Setup' : null,
       onPrimaryAction: () {},
       onPrimaryIntent: () => retryIntentEpoch = _visibilityEpoch,
     );
@@ -253,13 +278,27 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
     }
   }
 
+  String? get _failureMessage => _issue == BiometricIssue.saveFailed
+      ? (!_accessKnown
+            ? 'Setup is unfinished and Bonde could not confirm the saved access setting. Resume setup when device storage is available. Your Bonde passcode remains available.'
+            : _previouslyEnabled
+            ? 'Biometric access is enabled on this device, but setup needs to be confirmed. Resume setup to verify your device and finish syncing. Your existing access has been kept.'
+            : 'Your device was verified, but setup is unfinished. Biometric access is still off. Resume setup to verify again and finish saving. Your Bonde passcode remains available.')
+      : (_previouslyEnabled && _issue == BiometricIssue.canceled
+            ? 'Device verification was canceled. Your existing biometric access has not changed. You can try again or return to setup.'
+            : null);
+
   String get _instruction => switch (_phase) {
     _Phase.checking => 'Checking device\navailability…',
     _Phase.authenticating => 'Complete verification in\nyour device’s prompt.',
-    _Phase.saving => 'Finishing biometric setup…',
+    _Phase.saving =>
+      _recovering
+          ? 'Recovering biometric setup…'
+          : 'Finishing biometric setup…',
     _Phase.success => 'Device verification successful',
     _Phase.failure =>
-      _issue?.message ??
+      _failureMessage ??
+          _issue?.message ??
           'Verification was not completed. Tap Retry to try again.',
   };
 
@@ -392,7 +431,11 @@ class _BiometricScanScreenState extends State<BiometricScanScreen>
                                   fontSize: 16,
                                 ),
                               ),
-                              child: Text(_issue?.action ?? 'Retry'),
+                              child: Text(
+                                _issue == BiometricIssue.saveFailed
+                                    ? 'Resume Setup'
+                                    : _issue?.action ?? 'Retry',
+                              ),
                             ),
                           ),
                         ],

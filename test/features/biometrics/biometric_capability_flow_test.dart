@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/biometric_capability_fakes.dart';
+import '../../helpers/biometric_enrollment_fakes.dart';
 
 class DelayedCapabilities extends SyntheticBiometrics {
   DelayedCapabilities() : super('generic');
@@ -47,8 +48,12 @@ void main() {
                   method: method,
                   biometricService: service,
                   apiClient: api,
+                  enrollment: testEnrollment(service, api),
                 )
-              : EnableBiometricsScreen(biometricService: service),
+              : EnableBiometricsScreen(
+                  biometricService: service,
+                  enrollment: testEnrollment(service, api),
+                ),
         ),
         GoRoute(
           path: AppRoutes.deviceBiometrics,

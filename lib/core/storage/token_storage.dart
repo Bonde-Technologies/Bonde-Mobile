@@ -77,6 +77,7 @@ class SecureTokenStorage implements TokenStorage {
       _delete(StorageKeys.refreshToken),
       _delete(StorageKeys.sessionExpiry),
       _delete(StorageKeys.biometricEnabled),
+      _delete(StorageKeys.biometricEnrollmentPending),
     ]);
   }
 }

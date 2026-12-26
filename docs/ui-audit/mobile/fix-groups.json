@@ -1125,7 +1125,7 @@
       "id": "F14",
       "title": "Biometric scan lifecycle and related follow-ups",
       "purpose": "Attempt ownership, foreground handling, retry accessibility and truthful state copy; separately track result settlement and enrollment reconciliation.",
-      "status": "five_implemented_one_followup_pending",
+      "status": "implemented_pending_visual_review",
       "proposed_order": 6,
       "gate": "Real OS confirmation remains required; preview uses synthetic/pending services only.",
       "finding_ids": [
@@ -1142,17 +1142,17 @@
         "BIO-031",
         "BIO-032",
         "BIO-033",
+        "BIO-034",
         "BIO-035"
       ],
-      "pending_ids": [
-        "BIO-034"
-      ],
+      "pending_ids": [],
       "acceptance_checks": [
-        "No prompt/local enable after exit or disposal",
-        "Foreground/route visibility gates prompts and outcome UI",
+        "Exit/background before commit cannot use a late successful native reply",
+        "Durable saving can finish after route disposal under the same session lease",
         "Retry owns one attempt after actual sheet dismissal",
-        "Partial progress/illustration labelled honestly",
-        "Server/local split failures and one-shot sheet actions remain explicit follow-ups"
+        "Interrupted enrollment is visible, requires fresh OS confirmation and reuses acknowledged progress",
+        "Local/report failures never show premature success; previous enabled state remains accurate",
+        "Physical/live persistence verification remains separate"
       ]
     },
     {
@@ -2264,7 +2264,7 @@
       "status": "android_native_verified_pending_visual_review_ios_physical_pending",
       "review_batch": "09-biometrics-prompt",
       "native_review": "docs/ui-audit/mobile/segments/09-biometrics-prompt/native-os/review.html",
-      "note": "Genuine native route replacement/cover cancels the owned prompt, ignores replies and produces no mocked enrollment effects. A following native prompt works after confirmed stop. Already-started report/local commits retain current policy; BIO-034 reconciliation remains pending."
+      "note": "Genuine native route replacement/cover cancels the owned prompt, ignores replies and produces no mocked enrollment effects. A following native prompt works after confirmed stop. BIO-034 now owns durable started commits after UI disposal; its current recovery review supersedes the earlier enrollment follow-up."
     },
     "BIO-031": {
       "status": "android_native_verified_pending_visual_review_ios_physical_pending",
@@ -2284,9 +2284,10 @@
       "note": "A static partial arc and actual checking/prompt/saving/result text replace decorative preparation progress. Existing portrait remains labelled Illustration; no app camera or fabricated system UI."
     },
     "BIO-034": {
-      "status": "pending_native_enrollment_part",
-      "review_batch": "06-biometrics-scans",
-      "note": "Track for the native enrollment part: define report/local ordering, compensation or reconciliation, re-enrollment and offline retry. Current failures do not show success or hand off Home, and late replies cannot enable local unlock."
+      "status": "enrollment_recovery_implemented_pending_visual_review_live_persistence_pending",
+      "review_batch": "10-biometrics-enrollment",
+      "review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
+      "note": "Account-scoped secure journal records report intent/acknowledgement before local enable. Acknowledged reports resume without another POST; uncertain reports replay the same installation-scoped DEVICE upsert. Fresh OS success and the original unlocked session lease are required on each enable/recovery; no stored authorization replay. Started commits survive UI disposal, while logout/account/lock revokes the lease and cancels transport. Already-enabled access is reused without rewriting its preference. Local setting remains unchanged on enable report failure; cleanup failure preserves confirmed enabled state with truthful recovery copy. Startup/Home, setup and Security surface unfinished work; explicit disable removes local access before syncing. Controlled failure-injection and responsive evidence only; live process-kill/backend and physical/iOS persistence remain unverified."
     },
     "BIO-035": {
       "status": "result_implemented_pending_visual_review",
@@ -2341,7 +2342,7 @@
     "BIO-023": {
       "status": "capability_implemented_pending_visual_review_hardware_pending",
       "review_batch": "08-biometrics-capability",
-      "note": "Typed capability and verification outcomes retain no hardware, no enrollment, unavailable, cancellation, busy, temporary/permanent lockout and unconfirmed responses. Accurate guidance/action replaces generic sensor-cleanliness advice. Cancellation uses neutral information; lockout/enrollment return to setup rather than immediate retry. Saving failures have separate wording. Bool callers remain compatible. Capability probes do not diagnose absent hardware/enrollment from ambiguous bool/empty results: false becomes unavailable, empty becomes neutral notReady guidance for settings/permission/unlock. Definite no-hardware/not-enrolled messages require explicit OS error codes. Native auth outcomes still distinguish cancellation, busy, lockout and unconfirmed response; An unsuccessful OS verification never reaches enrollment writes; save/report partial failures remain BIO-034."
+      "note": "Typed capability and verification outcomes retain no hardware, no enrollment, unavailable, cancellation, busy, temporary/permanent lockout and unconfirmed responses. Accurate guidance/action replaces generic sensor-cleanliness advice. Cancellation uses neutral information; lockout/enrollment return to setup rather than immediate retry. Saving failures have separate wording. Bool callers remain compatible. Capability probes do not diagnose absent hardware/enrollment from ambiguous bool/empty results: false becomes unavailable, empty becomes neutral notReady guidance for settings/permission/unlock. Definite no-hardware/not-enrolled messages require explicit OS error codes. Native auth outcomes still distinguish cancellation, busy, lockout and unconfirmed response; An unsuccessful OS verification never reaches enrollment writes; save/report recovery is implemented under BIO-034, pending visual and live persistence review."
     },
     "BIO-024": {
       "status": "capability_implemented_pending_visual_review_hardware_pending",

@@ -19,6 +19,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/biometric_enrollment_fakes.dart';
 import '../../helpers/fake_prefs_storage.dart';
 import '../../helpers/set_design_size.dart';
 
@@ -149,7 +150,12 @@ class _Harness {
       routes: <RouteBase>[
         GoRoute(
           path: AppRoutes.biometrics,
-          builder: (_, _) => const EnableBiometricsScreen(),
+          builder: (_, _) => EnableBiometricsScreen(
+            enrollment: testEnrollment(
+              getIt<BiometricService>(),
+              getIt<ApiClient>(),
+            ),
+          ),
         ),
         GoRoute(
           path: AppRoutes.faceRecognition,

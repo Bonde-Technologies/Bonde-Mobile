@@ -67,6 +67,21 @@ class SessionCubit extends Cubit<SessionState> {
   bool _bootSettled = false;
   int _generation = 0;
 
+  /// Invalidates an enrollment lease across logout/login, even for the same user.
+  int _enrollmentLockRevision = 0;
+  int get enrollmentRevision => _generation + _enrollmentLockRevision;
+
+  @override
+  void emit(SessionState state) {
+    final previous = this.state;
+    if (previous is SessionAuthenticated &&
+        previous.passcodeUnlocked &&
+        (state is! SessionAuthenticated || !state.passcodeUnlocked)) {
+      _enrollmentLockRevision++;
+    }
+    super.emit(state);
+  }
+
   /// Emits [state] unless the boot already settled while this awaited.
   ///
   /// Returns whether the emit happened, so callers can bail out of any further
