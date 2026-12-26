@@ -1,0 +1,14 @@
+{
+  "authorization": "User explicitly approved dummy PIN and virtual fingerprint only in a disposable read-only emulator.",
+  "device": "Owned Pixel_7 emulator, serial emulator-5554",
+  "launch_flags": [
+    "-read-only",
+    "-no-snapshot",
+    "-no-window",
+    "-memory 3072"
+  ],
+  "credential": "Dummy test PIN; no real credential",
+  "fingerprint": "Emulator console virtual ID1; no physical biometric data",
+  "enrollment": "Android reported Fingerprint added",
+  "app_side_effects": "API mocked; local enrollment preference setter intercepted; SharedPreferences in memory"
+}

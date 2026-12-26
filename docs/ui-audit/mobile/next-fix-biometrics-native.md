@@ -4,6 +4,8 @@ Status: **capability/error-state implementation complete; visual review pending*
 
 Latest: [Prompt timing/cancellation implementation review](segments/09-biometrics-prompt/review.html). [Next: enrollment consistency/recovery](next-fix-biometrics-enrollment.md). Actual OS-window verification remains pending explicit approval for a disposable emulator enrollment setup.
 
+Latest approved status: [Genuine Android timing/cancellation verified, including BIO-039 cleanup fix](segments/09-biometrics-prompt/native-os/review.html). [Next: enrollment consistency/recovery](next-fix-biometrics-enrollment.md). Physical Android/iOS remain pending. Earlier scope notes below are historical.
+
 ## Proposed small parts
 
 1. **Start with capability and error states (BIO-023,024):** typed supported/enrolled/outcome information, honest method choices, unavailable/not-enrolled/cancel/lockout guidance and settings-return refresh. This is the recommended next reviewable fix.
@@ -41,3 +43,7 @@ Latest: [Prompt timing/cancellation implementation review](segments/09-biometric
 - Show before/after plus detailed prompt-sequence gaps before proceeding to the second native part.
 
 No native service, capability selection or enrollment implementation is included in the result-sheet change.
+
+## Approved native verification follow-up
+
+The user approved the disposable dummy-PIN/virtual-fingerprint setup. [Genuine Android results](segments/09-biometrics-prompt/native-os/review.html) now verify timing and cancellation. Initial checks reproduced BIO-039, which was corrected and retested. Previous approval-block notes above describe historical evidence only; that blocker is resolved for this emulator. Physical Android/iOS remain unverified.

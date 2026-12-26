@@ -1,6 +1,6 @@
 # Next fix: Native Biometrics prompt sequence and cancellation
 
-Status: **implementation complete; visual review and genuine native OS prompt verification pending**. [Review](segments/09-biometrics-prompt/review.html). [Next: enrollment consistency/recovery](next-fix-biometrics-enrollment.md). Original pre-fix scope below is retained for history. Continue on `feat/mobile-figma-ui-remediation`.
+Status: **Android native verified; visual review and physical/iOS checks pending**. [Review](segments/09-biometrics-prompt/review.html). [Next: enrollment consistency/recovery](next-fix-biometrics-enrollment.md). Original pre-fix scope below is retained for history. Continue on `feat/mobile-figma-ui-remediation`.
 
 ## Gaps to address next
 
@@ -25,3 +25,7 @@ Status: **implementation complete; visual review and genuine native OS prompt ve
 - **BIO-025, platform wording/device verification:** review iOS usage text and OS-native copy. Verify genuine Face ID/fingerprint behavior on physical Android/iOS hardware. Synthetic outcomes and an emulator capability probe cannot certify these paths.
 
 No next-part implementation is included in the capability/error-state batch.
+
+## Approved native verification follow-up
+
+The user approved the disposable dummy-PIN/virtual-fingerprint setup. [Genuine Android results](segments/09-biometrics-prompt/native-os/review.html) now verify timing and cancellation. Initial checks reproduced BIO-039, which was corrected and retested. Previous approval-block notes above describe historical evidence only; that blocker is resolved for this emulator. Physical Android/iOS remain unverified.

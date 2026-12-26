@@ -99,6 +99,54 @@ void main() {
       expect(BiometricService.isAuthenticating, isFalse);
     },
   );
+  test(
+    'acknowledged stop releases ownership even if old auth never replies; late old success cannot affect the next prompt',
+    () async {
+      final a = ControlledAuth(), b = ControlledAuth();
+      final old = service(a).beginPrompt(reason: 'Old');
+      await old.cancel();
+      expect((await old.result).issue, BiometricIssue.canceled);
+      final nextService = service(b);
+      final next = nextService.beginPrompt(reason: 'Next');
+      expect(b.replies, hasLength(1));
+      expect(BiometricService.isAuthenticating, isTrue);
+      // Some platforms never reply. Also tolerate a reply after the next start.
+      a.replies.single.complete(true);
+      await Future<void>.delayed(Duration.zero);
+      expect(BiometricService.isAuthenticating, isTrue);
+      expect(
+        (await service(a).beginPrompt(reason: 'Duplicate').result).issue,
+        BiometricIssue.busy,
+      );
+      await old.cancel();
+      expect(b.stops, 0);
+      b.replies.single.complete(true);
+      expect((await next.result).succeeded, isTrue);
+      expect(BiometricService.isAuthenticating, isFalse);
+      expect(AppProcessing.instance.isProcessing, isFalse);
+    },
+  );
+  test(
+    'a negative stop acknowledgement retains ownership until auth settles',
+    () async {
+      final a = ControlledAuth()..stopReply = Completer<bool>();
+      final s = service(a);
+      final p = s.beginPrompt(reason: 'Old');
+      final canceled = p.cancel();
+      a.stopReply!.complete(false);
+      await canceled;
+      expect(
+        (await s.beginPrompt(reason: 'Still active').result).issue,
+        BiometricIssue.busy,
+      );
+      a.replies.single.complete(false);
+      await Future<void>.delayed(Duration.zero);
+      final next = s.beginPrompt(reason: 'Next');
+      expect(a.replies, hasLength(2));
+      a.replies.last.complete(true);
+      expect((await next.result).succeeded, isTrue);
+    },
+  );
   test('settled or busy handle never stops a later native prompt', () async {
     final a = ControlledAuth();
     final s = service(a);

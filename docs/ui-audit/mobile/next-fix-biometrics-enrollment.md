@@ -26,8 +26,8 @@ If the report succeeds but the preference write fails, the server can show activ
 - Verify recovery/compensation uses the correct installation and does not weaken app-lock/passcode/session gates.
 - Check saving/recovery/error/success UI at 320px, standard/notched, foldable and landscape widths with 150%/200% text. Show before/after and update the audit before the next part.
 
-## Later verification and approval boundary
+## Later platform verification
 
-BIO-025 platform wording, iOS runtime and physical-device authentication remain separate. Genuine Android prompt timing/cancellation is also pending: automatic approval review rejected creating a dummy PIN/enrolling a virtual fingerprint in a disposable read-only emulator, citing the retained no-enrollment restriction. No credentials or enrollment were changed. That test setup requires explicit user approval; current evidence includes controlled service/channel tests, Android synthetic UI flows and read-only capability checks only.
+Approved genuine Android OS timing/cancellation and virtual-fingerprint success are now verified; [results](segments/09-biometrics-prompt/native-os/review.html). Verification exposed/fixed BIO-039 (acknowledged stop with no original authentication callback). No enrollment-reconciliation changes are included. App enrollment effects remained mocked.
 
-No enrollment reconciliation or device-security mutation is included in the prompt/cancellation batch.
+BIO-025 platform wording, iOS/Face ID runtime and physical-device authentication remain separate. The earlier automatic approval rejection was superseded by explicit user approval for the disposable emulator setup; no other device or account was authorized or used.

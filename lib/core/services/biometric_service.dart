@@ -156,6 +156,16 @@ class LocalAuthBiometricService
     }
 
     final finishProcessing = AppProcessing.instance.begin();
+    var released = false;
+    void releaseOwnership() {
+      if (released) return;
+      released = true;
+      finishInteraction();
+      if (identical(_owner, token)) _owner = null;
+      BiometricService._activePrompts--;
+      finishProcessing();
+    }
+
     return BiometricPrompt(
       operation: () async {
         try {
@@ -177,14 +187,16 @@ class LocalAuthBiometricService
         // screen's processing UI suspended while a canceled prompt cleans up.
         finishInteraction();
         finishProcessing();
-        if (identical(_owner, token)) await _auth.stopAuthentication();
+        if (identical(_owner, token)) {
+          final stopped = await _auth.stopAuthentication();
+          // Android's plugin can acknowledge the stop and suppress the old
+          // authenticate callback. A confirmed stop is terminal evidence;
+          // waiting for that callback would leave every later attempt busy.
+          if (stopped) releaseOwnership();
+        }
       },
-      onFinished: () {
-        finishInteraction();
-        if (identical(_owner, token)) _owner = null;
-        BiometricService._activePrompts--;
-        finishProcessing();
-      },
+      // Idempotent: a late old reply cannot release a newer prompt's owner.
+      onFinished: releaseOwnership,
     );
   }
 

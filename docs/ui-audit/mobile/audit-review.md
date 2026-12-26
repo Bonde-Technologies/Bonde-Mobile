@@ -18,9 +18,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Native capability/error states:** implemented, awaiting visual review. [Before/after gallery](segments/08-biometrics-capability/review.html).
 
-**Native prompt timing/cancellation:** implemented, awaiting visual review and actual OS prompt verification. [Before/after gallery](segments/09-biometrics-prompt/review.html).
+**Native prompt timing/cancellation:** Android native verified, awaiting visual review. [Before/after gallery](segments/09-biometrics-prompt/review.html) · [Approved native OS results](segments/09-biometrics-prompt/native-os/review.html).
 
-**Before the next fix:** [Enrollment consistency/recovery gaps and acceptance](next-fix-biometrics-enrollment.md). Genuine Android OS prompt checks need explicit approval for disposable virtual enrollment; iOS/physical verification remains pending.
+**Before the next fix:** [Enrollment consistency/recovery gaps and acceptance](next-fix-biometrics-enrollment.md). Approved genuine Android checks passed; iOS/physical verification remains pending.
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
@@ -29,7 +29,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 3 | Login & Signup | 16 | implementation_complete_visual_review_available |
 | 4 | Forgot Password | 22 | implementation_complete_visual_review_available |
 | 5 | Email/Phone Verification | 25 | implementation_complete_visual_review_available |
-| 6 | Biometrics | 38 | setup_scan_results_capability_prompt_complete_enrollment_pending |
+| 6 | Biometrics | 39 | setup_scan_results_capability_prompt_android_verified_enrollment_pending |
 | 7 | Passcode | 23 | not_started |
 | 8 | KYC | 17 | not_started |
 | 9 | Home | 26 | not_started |
@@ -41,7 +41,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All418 records from the preceding capability review remain unchanged, including the original387 findings. Native prompt ownership/stale retry intent is added as BIO-038;419 canonical findings are now tracked. BIO-035 is now confirmed/reproduced and implemented; BIO-034 remains pending reconciliation. Implementation and visual approval remain separate.
+All419 records from the preceding prompt review remain unchanged. Approved native verification reproduced/fixed BIO-039 (confirmed stop with no original reply retaining a busy owner);420 canonical findings are now tracked. BIO-034 enrollment consistency remains next; implementation, visual approval and physical/iOS verification are separate.
 
 [Exact result checks and limitations](segments/07-biometrics-results/review.json): regressions, the baseline duplicate-action reproduction, ten representative responsive configurations, Android synthetic preview, static analysis and Android build. No real OS authentication/account/enrollment or provider request was performed. iOS/physical-device validation remains pending. Test totals overlap and must not be summed.
 

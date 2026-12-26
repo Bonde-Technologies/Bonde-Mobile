@@ -1,0 +1,137 @@
+{
+  "source_commit": "4404554",
+  "observed": "Native stop acknowledged and OS window dismissed, but a following attempt returned busy. No enrollment effects.",
+  "opening": {
+    "scenario": "after-exit",
+    "request_delay_ms": 574,
+    "systemui_window_event_delay_ms": 905,
+    "systemui_event": "12-26 17:33:35.744 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1047550; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+    "clock_offset_epoch_ms": 1798301768122,
+    "clock_resolution_ms": 10,
+    "trace": [
+      {
+        "epoch_ms": 1798302814767,
+        "seq": 1,
+        "scenario": "after-exit",
+        "event": "continue",
+        "elapsed_ms": 0
+      },
+      {
+        "epoch_ms": 1798302815338,
+        "seq": 1,
+        "scenario": "after-exit",
+        "event": "capability_ready",
+        "elapsed_ms": 571
+      },
+      {
+        "epoch_ms": 1798302815341,
+        "seq": 1,
+        "scenario": "after-exit",
+        "event": "native_authenticate",
+        "elapsed_ms": 574
+      },
+      {
+        "epoch_ms": 1798302815574,
+        "seq": 1,
+        "scenario": "after-exit",
+        "event": "lifecycle_inactive",
+        "elapsed_ms": 807
+      }
+    ],
+    "secure_capture": true
+  },
+  "trace": [
+    {
+      "epoch_ms": 1798302814767,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "continue",
+      "elapsed_ms": 0
+    },
+    {
+      "epoch_ms": 1798302815338,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "capability_ready",
+      "elapsed_ms": 571
+    },
+    {
+      "epoch_ms": 1798302815341,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "native_authenticate",
+      "elapsed_ms": 574
+    },
+    {
+      "epoch_ms": 1798302815574,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "lifecycle_inactive",
+      "elapsed_ms": 807
+    },
+    {
+      "epoch_ms": 1798302823356,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "controlled_route_change",
+      "elapsed_ms": 8589
+    },
+    {
+      "epoch_ms": 1798302823443,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "native_stop",
+      "elapsed_ms": 8676
+    },
+    {
+      "epoch_ms": 1798302823450,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "native_result_canceled",
+      "elapsed_ms": 8683
+    },
+    {
+      "epoch_ms": 1798302823456,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "native_stop_ack",
+      "elapsed_ms": 8689
+    },
+    {
+      "epoch_ms": 1798302824075,
+      "seq": 1,
+      "scenario": "after-exit",
+      "event": "lifecycle_resumed",
+      "elapsed_ms": 9308
+    },
+    {
+      "epoch_ms": 1798302826672,
+      "seq": 2,
+      "scenario": "after",
+      "event": "continue",
+      "elapsed_ms": 0
+    },
+    {
+      "epoch_ms": 1798302826839,
+      "seq": 2,
+      "scenario": "after",
+      "event": "capability_ready",
+      "elapsed_ms": 167
+    },
+    {
+      "epoch_ms": 1798302826840,
+      "seq": 2,
+      "scenario": "after",
+      "event": "native_authenticate",
+      "elapsed_ms": 168
+    },
+    {
+      "epoch_ms": 1798302826843,
+      "seq": 2,
+      "scenario": "after",
+      "event": "native_result_busy",
+      "elapsed_ms": 171
+    }
+  ],
+  "preview_apk_sha256": "3b8eaf2a9180439a73d959bfab0f36161077edbe74a3ba827ea9fb8b68e7be45"
+}

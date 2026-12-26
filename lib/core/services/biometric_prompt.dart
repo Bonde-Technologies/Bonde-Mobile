@@ -3,8 +3,8 @@ import 'dart:async';
 import 'biometric_outcome.dart';
 
 /// One prompt's result and cancellation, never a global stop command.
-/// Cancel settles the caller immediately; native ownership is released only
-/// after both the underlying operation and its stop request finish.
+/// Cancel settles the caller immediately. The service can release native
+/// ownership on a confirmed stop even when the platform omits the old reply.
 class BiometricPrompt {
   factory BiometricPrompt({
     required Future<BiometricOutcome> Function() operation,
