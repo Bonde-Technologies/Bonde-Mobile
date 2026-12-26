@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/network/api_client.dart';
@@ -11,6 +13,7 @@ import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/features/biometrics/presentation/enable_biometrics_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -157,8 +160,26 @@ class _Harness {
 }
 
 void main() {
-  Future<_Harness> pumpScreen(WidgetTester tester) async {
+  Future<_Harness> pumpScreen(
+    WidgetTester tester, {
+    Size size = const Size(390, 844),
+    double scale = 1,
+    double sideInset = 0,
+  }) async {
     setDesignSize(tester);
+    tester.view.physicalSize = size;
+    tester.view.padding = FakeViewPadding(
+      top: 47,
+      bottom: 34,
+      left: sideInset,
+      right: sideInset,
+    );
+    for (final family in ['Geist', 'Inter']) {
+      final bytes = File('assets/fonts/$family-Variable.ttf').readAsBytesSync();
+      await (FontLoader(
+        family,
+      )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    }
     mockImageAssets(tester);
 
     final biometric = _FakeBiometricService();
@@ -184,6 +205,12 @@ void main() {
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         routerConfig: harness.router,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));
@@ -258,12 +285,153 @@ void main() {
   testWidgets('Not Right Now routes home without enrolling', (tester) async {
     final harness = await pumpScreen(tester);
 
+    await tester.ensureVisible(find.text('Not Right Now'));
     await tester.tap(find.text('Not Right Now'));
     await tester.pumpAndSettle();
 
     expect(harness.binding.authCalls, 0);
     expect(harness.binding.enabled, isFalse);
     expect(find.text('Home'), findsOneWidget);
+  });
+
+  testWidgets(
+    'rapid Continue taps push one scan and return preserves selection',
+    (tester) async {
+      final h = await pumpScreen(tester);
+      await tester.tap(find.text('Fingerprint Scan'));
+      await tester.pump();
+      final callback = tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Continue'))
+          .onPressed!;
+      callback();
+      callback();
+      await tester.pumpAndSettle();
+      expect(find.text('Fingerprint Scan Stub'), findsOneWidget);
+      h.router.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('Enable Biometrics'), findsOneWidget);
+      expect(
+        tester
+            .widget<Semantics>(
+              find.byKey(const ValueKey('biometric-choice-fingerprint')),
+            )
+            .properties
+            .checked,
+        isTrue,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Continue'))
+            .onPressed,
+        isNotNull,
+      );
+      expect(h.binding.authCalls, 0);
+      expect(h.apiClient.postedPaths, isEmpty);
+      expect(h.prefs.writes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'system Back declines the optional offer without enrolling or writing preferences',
+    (tester) async {
+      final h = await pumpScreen(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Home'), findsOneWidget);
+      expect(h.binding.authCalls, 0);
+      expect(h.binding.enabled, isFalse);
+      expect(h.apiClient.postedPaths, isEmpty);
+      expect(h.prefs.writes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'cards expose mutually exclusive selected semantics and keyboard activation',
+    (tester) async {
+      await pumpScreen(tester);
+      final semantics = tester.ensureSemantics();
+      final face = find.byKey(const ValueKey('biometric-choice-face'));
+      final finger = find.byKey(const ValueKey('biometric-choice-fingerprint'));
+      expect(tester.widget<Semantics>(face).properties.checked, isTrue);
+      expect(tester.widget<Semantics>(finger).properties.checked, isFalse);
+      expect(
+        tester.widget<Semantics>(finger).properties.inMutuallyExclusiveGroup,
+        isTrue,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(tester.widget<Semantics>(finger).properties.checked, isTrue);
+      expect(tester.widget<Semantics>(face).properties.checked, isFalse);
+      semantics.dispose();
+    },
+  );
+
+  for (final config in [
+    (const Size(320, 568), 2.0, 0.0),
+    (const Size(844, 390), 2.0, 44.0),
+    (const Size(600, 960), 1.5, 0.0),
+  ]) {
+    testWidgets(
+      'setup controls remain reachable at ${config.$1} text ${config.$2}',
+      (tester) async {
+        final h = await pumpScreen(
+          tester,
+          size: config.$1,
+          scale: config.$2,
+          sideInset: config.$3,
+        );
+        final finger = find.byKey(
+          const ValueKey('biometric-choice-fingerprint'),
+        );
+        await tester.ensureVisible(find.text('Fingerprint Scan'));
+        await tester.tap(find.text('Fingerprint Scan'));
+        await tester.pump();
+        expect(tester.widget<Semantics>(finger).properties.checked, isTrue);
+        expect(find.byType(FittedBox), findsNothing);
+        final rect = tester.getRect(finger);
+        expect(rect.left, greaterThanOrEqualTo(config.$3 + 16));
+        expect(rect.right, lessThanOrEqualTo(config.$1.width - config.$3 - 16));
+        final title = tester.widget<Text>(find.text('Face Recognition'));
+        expect(title.style!.fontSize, 18);
+        await tester.ensureVisible(find.text('Continue'));
+        await tester.pump();
+        expect(
+          tester.getRect(find.widgetWithText(FilledButton, 'Continue')).height,
+          greaterThanOrEqualTo(56),
+        );
+        await tester.ensureVisible(find.text('Not Right Now'));
+        await tester.tap(find.text('Not Right Now'));
+        await tester.pumpAndSettle();
+        expect(find.text('Home'), findsOneWidget);
+        expect(h.binding.authCalls, 0);
+        expect(h.prefs.writes, isEmpty);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('reference geometry matches the setup frame', (tester) async {
+    await pumpScreen(tester);
+    final face = find.byKey(const ValueKey('biometric-choice-face'));
+    final finger = find.byKey(const ValueKey('biometric-choice-fingerprint'));
+    expect(tester.getSize(face).width, closeTo(357.6, .1));
+    expect(tester.getSize(face).height, closeTo(170, 1));
+    expect(tester.getRect(finger).top - tester.getRect(face).bottom, 18);
+    final button = find.widgetWithText(FilledButton, 'Continue');
+    expect(tester.getSize(button).height, 56);
+    expect(tester.getRect(button).top - tester.getRect(finger).bottom, 46);
+    expect(
+      tester.widget<Text>(find.text('Enable Biometrics')).style!.fontSize,
+      28,
+    );
+    expect(
+      tester.widget<Text>(find.text('Face Recognition')).style!.fontFamily,
+      'Inter',
+    );
   });
 
   // The screen writes nothing on the way out, and that is the whole point.
@@ -276,6 +444,7 @@ void main() {
   testWidgets('skipping writes no persistence of its own', (tester) async {
     final harness = await pumpScreen(tester);
 
+    await tester.ensureVisible(find.text('Not Right Now'));
     await tester.tap(find.text('Not Right Now'));
     await tester.pumpAndSettle();
 

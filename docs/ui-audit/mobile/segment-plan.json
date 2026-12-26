@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "verification_complete_visual_review_pending",
+  "status": "biometrics_setup_complete_visual_review_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -13,9 +13,9 @@
     "Wait for user visual review before beginning next segment"
   ],
   "active_segments": [
-    "Email/Phone Verification"
+    "Biometrics"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/04-email-phone-verification/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/05-biometrics-setup/review.json",
   "sequence": [
     {
       "order": 1,
@@ -271,7 +271,7 @@
       "figma_groups": [
         "Biometrics"
       ],
-      "status": "not_started",
+      "status": "setup_complete_remaining_parts_not_started",
       "finding_ids": [
         "BIO-001",
         "BIO-002",
@@ -298,7 +298,10 @@
         "BIO-023",
         "BIO-024",
         "BIO-025",
-        "BIO-026"
+        "BIO-026",
+        "BIO-027",
+        "BIO-028",
+        "BIO-029"
       ],
       "ui_content_or_feature_ids": [
         "BIO-001",
@@ -323,7 +326,10 @@
         "BIO-026"
       ],
       "functional_ids": [
-        "BIO-023"
+        "BIO-023",
+        "BIO-027",
+        "BIO-028",
+        "BIO-029"
       ],
       "decision_or_verification_ids": [
         "BIO-020",
@@ -331,7 +337,10 @@
         "BIO-022",
         "BIO-024",
         "BIO-025"
-      ]
+      ],
+      "current_part": "Setup and modality cards",
+      "next_part": "Face and fingerprint scan screens",
+      "part_review": "docs/ui-audit/mobile/segments/05-biometrics-setup/review.json"
     },
     {
       "order": 7,
@@ -1223,10 +1232,28 @@
       "kind": "implementation_flow_gap",
       "area": "Foreground verification could strand a stale session after profile refresh failure",
       "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-027",
+      "kind": "implementation_flow_gap",
+      "area": "Duplicate setup Continue navigation",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-028",
+      "kind": "implementation_flow_gap",
+      "area": "Shrunk card text and inaccessible selection state",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-029",
+      "kind": "implementation_flow_gap",
+      "area": "Optional setup system Back exit",
+      "status": "implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/04-email-phone-verification/review.json",
-  "total_record_count": 407,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/05-biometrics-setup/review.json",
+  "total_record_count": 410,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1236,5 +1263,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-biometrics.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-biometrics-scan.md"
 }

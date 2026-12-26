@@ -8857,9 +8857,48 @@
         "test/features/auth/verification_flow_test.dart",
         "test/features/auth/verification_profile_refresh_test.dart"
       ]
+    },
+    {
+      "id": "BIO-027",
+      "segment": "Biometrics",
+      "area": "Duplicate setup Continue navigation",
+      "figma": "Static setup reference does not define repeated taps, accessibility selection semantics or Android Back. Preserve the optional offer and actual OS authentication requirement.",
+      "mobile": "Before: Repeated Continue taps could push multiple scan routes before the first route transition completed.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/05-biometrics-setup/harness/enable_biometrics_screen_before.dart",
+        "test/features/biometrics/enable_biometrics_screen_test.dart"
+      ]
+    },
+    {
+      "id": "BIO-028",
+      "segment": "Biometrics",
+      "area": "Shrunk card text and inaccessible selection state",
+      "figma": "Static setup reference does not define repeated taps, accessibility selection semantics or Android Back. Preserve the optional offer and actual OS authentication requirement.",
+      "mobile": "Before: FittedBox reduced the entire title/badge row to fit, defeating larger system text. GestureDetector cards offered no checked, mutually exclusive selection semantics or keyboard activation.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/05-biometrics-setup/harness/enable_biometrics_screen_before.dart",
+        "test/features/biometrics/enable_biometrics_screen_test.dart"
+      ]
+    },
+    {
+      "id": "BIO-029",
+      "segment": "Biometrics",
+      "area": "Optional setup system Back exit",
+      "figma": "Static setup reference does not define repeated taps, accessibility selection semantics or Android Back. Preserve the optional offer and actual OS authentication requirement.",
+      "mobile": "Before: The root setup route had no explicit Back destination; Android Back could leave the app rather than declining the optional offer.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/05-biometrics-setup/harness/enable_biometrics_screen_before.dart",
+        "test/features/biometrics/enable_biometrics_screen_test.dart"
+      ]
     }
   ],
-  "next_review": "Review Email/Phone Verification before/after images. Review the detailed Biometrics gaps, proposed fixes, decisions and checks before starting that segment.",
+  "next_review": "Review Biometrics setup/card before/after and detailed next fix: Face/Fingerprint scan screens. No scan/result/native-flow changes in this part.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9528,9 +9567,9 @@
   ],
   "remediation_review": {
     "reviewed_local_date": "2026-12-26",
-    "status": "verification_complete_visual_review_pending",
+    "status": "biometrics_setup_complete_visual_review_pending",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 407,
+    "total_open_findings": 410,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -9591,7 +9630,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/04-email-phone-verification/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/05-biometrics-setup/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -10022,6 +10061,76 @@
         "status": "implemented_pending_visual_review",
         "review_batch": "04-email-phone-verification",
         "note": "Foreground email/phone confirmation explicitly requires failClosed:true profile refresh. Unconfirmed profile hydration releases the session to sign-in rather than trusting stale flags; tests verify this contract and all existing routing gates."
+      },
+      "BIO-001": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "28px Geist700 heading, 36px line box, with normal system text scaling; no compact global scale."
+      },
+      "BIO-002": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "Setup supporting copy is Geist14,18px line box,#C8C8C9. Reinspection corrected the card font assumption: Figma explicitly uses Inter18/700 titles,14/400 descriptions and11/600 badge. Licensed Inter variable font is bundled and scoped to these cards."
+      },
+      "BIO-003": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "357.6px card width at reference390px;48px icon area;20px vertical/16px horizontal padding and approximately170px reference height. Cards grow with wrapped text; column caps at389.6px including32px padding."
+      },
+      "BIO-004": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "16px top/24px bottom corners,2px selected#FF4B00 border,1px unselected white8.24% border; shadow offset0/8,blur16,black25.1%."
+      },
+      "BIO-005": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "Selected#232225 and unselected#1B1B1D reference surfaces."
+      },
+      "BIO-006": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "Use the existing matching outlined face asset without the filled tile; fingerprint retains its48px rounded tile and24px asset. Shield is56px with28px asset."
+      },
+      "BIO-007": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "56px minimum primary pill,16px explicit Geist600 label,#FF4B00; button grows for system text. Secondary action has at least44px touch height. Global CTAs unchanged."
+      },
+      "BIO-008": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "12px header gaps,18px heading-to-card/card-to-card gaps,46px cards-to-actions gap and10px action gap. Remove Spacer/IntrinsicHeight; scroll content within safe areas."
+      },
+      "BIO-021": {
+        "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
+        "review_batch": "05-biometrics-setup",
+        "note": "Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review."
+      },
+      "BIO-025": {
+        "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
+        "review_batch": "05-biometrics-setup",
+        "note": "Setup primary/secondary CTA fonts are explicit Geist. Scan/result CTA typography and iOS native usage prompt remain for later parts."
+      },
+      "BIO-026": {
+        "status": "setup_partial_implemented_remaining_biometrics_parts_pending",
+        "review_batch": "05-biometrics-setup",
+        "note": "Setup now uses the supplied original-alpha two-bloom artwork on#141313, behind a transparent Scaffold. Scan/result backgrounds remain pending."
+      },
+      "BIO-027": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "Continue holds one navigation operation until the selected scan returns; cards/actions are disabled during handoff, then re-enabled with the selected method retained."
+      },
+      "BIO-028": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "Wrap title/badge naturally; keep text sizes and grow cards. Material/InkWell cards support keyboard activation and expose checked, mutually exclusive labels with full descriptions."
+      },
+      "BIO-029": {
+        "status": "setup_implemented_pending_visual_review",
+        "review_batch": "05-biometrics-setup",
+        "note": "System Back follows Not Right Now to Home. Neither path authenticates, enables enrollment, reports metadata or writes preferences; the caller still owns the once-per-device offered flag."
       }
     },
     "additional_review_items": [
@@ -10055,8 +10164,8 @@
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "verification_complete_visual_review_available",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-biometrics.md"
+    "implementation_status": "biometrics_setup_complete_remaining_parts_pending",
+    "next_gap_report": "docs/ui-audit/mobile/next-fix-biometrics-scan.md"
   },
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",

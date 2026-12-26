@@ -127,6 +127,9 @@ flutter:
     - assets/logo/
 
   fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
     - family: Geist
       fonts:
         - asset: assets/fonts/Geist-Variable.ttf
