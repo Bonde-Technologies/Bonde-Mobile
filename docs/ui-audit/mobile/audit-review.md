@@ -30,7 +30,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **KYC entry/cards and Settings/Profile navigation:** implemented, awaiting visual review. [Before/after and controlled flow checks](segments/14-kyc-entry/review.html).
 
-**Before the next fix:** [KYC submission receipt and status timeline](next-fix-kyc-submission.md). Physical Android/iOS and live verification remain separate.
+**KYC submission receipt/timeline:** implemented,awaiting visual review. [Before/after and owned recovery checks](segments/15-kyc-submission/review.html).
+
+**Before the next fix:** [Legacy Banking & activity handoff ownership](next-fix-kyc-legacy-handoff.md). Physical Android/iOS and live verification remain separate.
 
 | Order | Segment | Records | Status |
 |---:|---|---:|---|
@@ -41,7 +43,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 5 | Email/Phone Verification | 25 | implementation_complete_visual_review_available |
 | 6 | Biometrics | 39 | implementation_complete_pending_visual_and_physical_ios_review |
 | 7 | Passcode | 30 | implemented_pending_visual_native_live_review |
-| 8 | KYC | 19 | entry_implemented_submission_pending |
+| 8 | KYC | 20 | entry_receipt_implemented_legacy_handoff_pending |
 | 9 | Home | 26 | not_started |
 | 10 | AI | 35 | not_started |
 | 11 | Agent Cards | 37 | not_started |
@@ -51,7 +53,7 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All427 prior canonical finding objects remain unchanged. KYC-018/019 record the reproduced owner-loss mutation and missing Settings access;429 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
+All429 prior canonical finding objects remain unchanged. KYC-020 records the reproduced incomplete-customer status inference;430 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
 
 Prior genuine Android native prompt verification remains recorded in [native results](segments/09-biometrics-prompt/native-os/review.html). This recovery batch uses controlled native/API/storage outcomes and fresh coordinator instances; it does not certify a real server mutation, process termination, physical secure-storage failure or iOS runtime. Test suites overlap and must not be summed.
 

@@ -237,6 +237,58 @@ void main() {
     di.registerSingleton<ApiClient>(_FakeApiClient());
   });
 
+  for (final source in [
+    AppRoutes.home,
+    AppRoutes.settings,
+    '${AppRoutes.profile}/edit',
+  ]) {
+    testWidgets(
+      'confirmed KYC receipt from $source returns Home after dismissal',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        final oldOverview = _FakeApiClient._payloads['/finance/overview'];
+        _FakeApiClient._payloads['/finance/overview'] = {
+          'userId': 'u-1',
+          'capabilities': {
+            'bankingProvider': 'flutterwave',
+            'bankingConfigured': true,
+          },
+          'customer': {'bankStatus': 'READY'},
+        };
+        addTearDown(
+          () => _FakeApiClient._payloads['/finance/overview'] = oldOverview,
+        );
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(source);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        unawaited(router.push<void>(AppRoutes.kycVerification));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+        await tester.pumpAndSettle();
+        final home = find.byKey(const ValueKey('kyc-receipt-home'));
+        await tester.ensureVisible(home);
+        await tester.tap(home);
+        await tester.pump();
+        expect(router.state.uri.path, AppRoutes.kycVerification);
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, AppRoutes.home);
+        expect(find.byType(KycEntryScreen), findsNothing);
+      },
+    );
+  }
+
   for (final source in [AppRoutes.settings, AppRoutes.profile]) {
     testWidgets(
       'Identity verification from $source opens KYC entry and Back returns to source',

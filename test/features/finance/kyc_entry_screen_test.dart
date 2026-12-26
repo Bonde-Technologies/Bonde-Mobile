@@ -82,6 +82,10 @@ void main() {
           ),
         ),
         GoRoute(
+          path: '/app/home',
+          builder: (_, _) => const Scaffold(body: Text('HOME')),
+        ),
+        GoRoute(
           path: '/cover',
           builder: (_, _) => const Scaffold(body: Text('COVER')),
         ),
@@ -201,6 +205,9 @@ void main() {
       );
       expect(find.text('Verification processing'), findsOneWidget);
       expect(opened, isEmpty);
+      expect(find.byKey(const ValueKey('kyc-receipt-surface')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('kyc-receipt-close')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('kyc-open-consent')));
       await t.pumpAndSettle();
       expect(opened, hasLength(1));
@@ -377,10 +384,12 @@ void main() {
       ..status = 'PROCESSING'
       ..consentUrl = 'https://untrusted.example.test';
     final (_, _, _, opened) = await pump(t, fixture: repo);
-    await t.tap(find.byKey(const ValueKey('kyc-open-consent')));
-    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('kyc-open-consent')), findsNothing);
     expect(opened, isEmpty);
-    expect(find.textContaining('Could not open'), findsOneWidget);
+    expect(
+      find.textContaining('Could not confirm Flutterwave'),
+      findsOneWidget,
+    );
   });
   for (final stage in ['profile', 'phone']) {
     testWidgets('leaving during delayed $stage never initiates verification', (
@@ -570,6 +579,277 @@ void main() {
       expect(find.textContaining('Re-enter your details'), findsNothing);
     },
   );
+  for (final invalid in [
+    <String, dynamic>{},
+    <String, dynamic>{'processing': false},
+    <String, dynamic>{'processing': null},
+  ]) {
+    testWidgets('unconfirmed initiation $invalid never presents a receipt', (
+      t,
+    ) async {
+      final repo = KycFixture()..startResult = invalid;
+      await pump(t, fixture: repo);
+      await enterKycBvn(t);
+      await fillKycDetails(t);
+      await t.tap(find.byKey(const ValueKey('kyc-continue')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('kyc-receipt-surface')), findsNothing);
+      expect(find.text('Check your submission'), findsOneWidget);
+      expect(repo.starts, 1);
+      await t.tap(find.text('Refresh status'));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      expect(find.text('Details submitted'), findsOneWidget);
+      expect(repo.starts, 1);
+    });
+  }
+  for (final invalid in [
+    <String, dynamic>{},
+    <String, dynamic>{'bankStatus': null},
+    'invalid',
+  ]) {
+    testWidgets(
+      'malformed customer $invalid cannot become pending or produce a receipt',
+      (t) async {
+        final repo = KycFixture()
+          ..overviewResult = {
+            'userId': 'entry-test',
+            'capabilities': {
+              'bankingConfigured': true,
+              'bankingProvider': 'flutterwave',
+            },
+            'customer': invalid,
+          };
+        await pump(t, fixture: repo);
+        expect(find.byKey(const ValueKey('kyc-bvn')), findsNothing);
+        expect(find.byKey(const ValueKey('kyc-view-receipt')), findsNothing);
+        expect(find.text('Verification status unavailable'), findsOneWidget);
+        expect(repo.starts, 0);
+      },
+    );
+  }
+  testWidgets(
+    'receipt Refresh replaces confirmed status with ready without another initiation',
+    (t) async {
+      final repo = KycFixture()
+        ..status = 'PROCESSING'
+        ..completeOnRefresh = true;
+      await pump(t, fixture: repo);
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('kyc-receipt-refresh')));
+      await t.tap(find.byKey(const ValueKey('kyc-receipt-refresh')));
+      await t.pumpAndSettle();
+      expect(find.text('Banking verified'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('kyc-receipt-timeline')),
+        findsOneWidget,
+      );
+      expect(repo.reconciles, 1);
+      expect(repo.starts, 0);
+    },
+  );
+  testWidgets(
+    'failed receipt Refresh leaves cached status explicit and clears stale consent link',
+    (t) async {
+      final repo = KycFixture()..status = 'PROCESSING';
+      await pump(t, fixture: repo);
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      repo.failLoad = true;
+      await t.ensureVisible(find.byKey(const ValueKey('kyc-receipt-refresh')));
+      await t.tap(find.byKey(const ValueKey('kyc-receipt-refresh')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('kyc-receipt-surface')), findsNothing);
+      expect(find.textContaining('last confirmed'), findsOneWidget);
+      expect(find.byKey(const ValueKey('kyc-open-consent')), findsNothing);
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('kyc-receipt-consent')), findsNothing);
+      expect(repo.starts, 0);
+    },
+  );
+  testWidgets(
+    'consent failure keeps confirmed request recoverable without guessing provider completion',
+    (t) async {
+      final repo = KycFixture()
+        ..status = 'PROCESSING'
+        ..failConsent = true;
+      await pump(t, fixture: repo);
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      expect(find.text('Awaiting update'), findsOneWidget);
+      expect(find.byKey(const ValueKey('kyc-receipt-consent')), findsNothing);
+      expect(repo.starts, 0);
+    },
+  );
+  testWidgets(
+    'receipt consent action launches only after dismissal,return reconciles and reopens updated receipt',
+    (t) async {
+      final repo = KycFixture()
+        ..status = 'PROCESSING'
+        ..completeOnRefresh = true;
+      final launcher = Completer<bool>();
+      final (_, _, _, opened) = await pump(
+        t,
+        fixture: repo,
+        launcher: launcher,
+      );
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('kyc-receipt-consent')));
+      await t.tap(find.byKey(const ValueKey('kyc-receipt-consent')));
+      await t.pump();
+      expect(opened, isEmpty);
+      await t.pumpAndSettle();
+      expect(opened, hasLength(1));
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await t.pump();
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.pumpAndSettle();
+      launcher.complete(true);
+      await t.pumpAndSettle();
+      expect(find.text('Banking verified'), findsOneWidget);
+      expect(repo.reconciles, 1);
+      expect(repo.starts, 0);
+    },
+  );
+  testWidgets('failed consent launch reopens receipt with explicit retry', (
+    t,
+  ) async {
+    final repo = KycFixture()..status = 'PROCESSING';
+    final (_, _, _, opened) = await pump(t, fixture: repo, open: false);
+    await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('kyc-receipt-consent')));
+    await t.tap(find.byKey(const ValueKey('kyc-receipt-consent')));
+    await t.pumpAndSettle();
+    expect(opened, hasLength(1));
+    expect(find.byKey(const ValueKey('kyc-receipt-surface')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('kyc-receipt-surface')),
+        matching: find.textContaining('Could not open'),
+      ),
+      findsOneWidget,
+    );
+    expect(repo.starts, 0);
+  });
+  testWidgets('Home waits for dismissal and leaves confirmed KYC recoverable', (
+    t,
+  ) async {
+    final repo = KycFixture()..status = 'PROCESSING';
+    final (_, _, router, _) = await pump(t, fixture: repo);
+    await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('kyc-receipt-home')));
+    await t.tap(find.byKey(const ValueKey('kyc-receipt-home')));
+    await t.pump();
+    expect(find.text('HOME'), findsNothing);
+    await t.pumpAndSettle();
+    expect(find.text('HOME'), findsOneWidget);
+    expect(repo.starts, 0);
+    expect(router.state.uri.path, '/app/home');
+  });
+  testWidgets(
+    'mixed Close and system Back during dismissal cannot exit the KYC presenter',
+    (t) async {
+      final repo = KycFixture()..status = 'PROCESSING';
+      await pump(t, fixture: repo);
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('kyc-receipt-close')));
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(KycEntryScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('kyc-view-receipt')), findsOneWidget);
+      expect(find.text('PROFILE'), findsNothing);
+    },
+  );
+  testWidgets(
+    'explicit absent customer record still allows new supported banking entry',
+    (t) async {
+      final repo = KycFixture()
+        ..overviewResult = {
+          'userId': 'entry-test',
+          'capabilities': {
+            'bankingProvider': 'flutterwave',
+            'bankingConfigured': true,
+          },
+          'customer': null,
+        };
+      await pump(t, fixture: repo);
+      expect(find.byKey(const ValueKey('kyc-bvn')), findsOneWidget);
+      expect(repo.starts, 0);
+    },
+  );
+  for (final interruption in ['background', 'cover', 'account']) {
+    testWidgets('receipt delayed refresh is discarded after $interruption', (
+      t,
+    ) async {
+      final repo = KycFixture()..status = 'PROCESSING';
+      final (_, session, router, _) = await pump(t, fixture: repo);
+      await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+      await t.pumpAndSettle();
+      repo.loadGate = Completer<void>();
+      await t.ensureVisible(find.byKey(const ValueKey('kyc-receipt-refresh')));
+      await t.tap(find.byKey(const ValueKey('kyc-receipt-refresh')));
+      await t.pumpAndSettle();
+      if (interruption == 'background') {
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await t.pump();
+      }
+      if (interruption == 'cover') {
+        unawaited(router.push('/cover'));
+        await t.pumpAndSettle();
+      }
+      if (interruption == 'account') {
+        session.replace(id: 'different');
+        await t.pump();
+      }
+      expect(repo.lastCancel!.isCancelled, isTrue);
+      repo.loadGate!.complete();
+      await t.pumpAndSettle();
+      if (interruption == 'background') {
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await t.pumpAndSettle();
+      }
+      if (interruption == 'cover') {
+        expect(find.text('COVER'), findsOneWidget);
+        router.pop();
+        await t.pumpAndSettle();
+      }
+      expect(find.byKey(const ValueKey('kyc-receipt-surface')), findsNothing);
+      expect(find.text('HOME'), findsNothing);
+      expect(repo.starts, 0);
+    });
+  }
+  for (final invalid in [
+    <String, dynamic>{},
+    <String, dynamic>{
+      'processing': false,
+      'consentUrl': 'https://myflutterwave.com/fixture',
+    },
+    <String, dynamic>{'processing': true, 'consentUrl': 123},
+  ]) {
+    testWidgets(
+      'malformed consent $invalid keeps recorded request with refresh recovery',
+      (t) async {
+        final repo = KycFixture()
+          ..status = 'PROCESSING'
+          ..consentResult = invalid;
+        final (_, _, _, opened) = await pump(t, fixture: repo);
+        await t.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+        await t.pumpAndSettle();
+        expect(find.text('Details submitted'), findsOneWidget);
+        expect(find.text('Awaiting update'), findsOneWidget);
+        expect(find.byKey(const ValueKey('kyc-receipt-consent')), findsNothing);
+        expect(opened, isEmpty);
+        expect(repo.starts, 0);
+      },
+    );
+  }
   testWidgets(
     'Back from details returns to identifiers; root entry Back returns to Profile',
     (t) async {

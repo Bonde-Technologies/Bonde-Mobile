@@ -17,6 +17,7 @@ import '../../core/theme/app_palette.dart';
 import '../auth/presentation/session_cubit.dart';
 import 'finance_setup_screen.dart';
 import 'kyc_entry_repository.dart';
+import 'kyc_submission_sheet.dart';
 
 /// Figma's identifier entry, adapted to the supported BVN-only banking contract.
 class KycEntryScreen extends StatefulWidget {
@@ -58,11 +59,77 @@ class _KycEntryScreenState extends State<KycEntryScreen>
   bool _busy = false, _details = false, _consent = false, _reveal = false;
   bool _uncertain = false, _lost = false, _dateOpen = false, _external = false;
   int _epoch = 0;
-  Map<String, dynamic> get _customer =>
-      Map<String, dynamic>.from((_overview?['customer'] as Map?) ?? {});
-  String get _status => _customer['bankStatus'] as String? ?? 'PENDING';
+  bool _sheetOpen = false, _receiptOnReturn = false;
+  String _readStatus(Map<String, dynamic> value) {
+    if (!value.containsKey('customer')) return 'UNKNOWN';
+    final customer = value['customer'];
+    if (customer == null) return 'PENDING';
+    if (customer is! Map || customer['bankStatus'] is! String) return 'UNKNOWN';
+    return customer['bankStatus'] as String;
+  }
+
+  String get _status => _overview == null ? 'UNKNOWN' : _readStatus(_overview!);
+  KycReceiptData? get _receipt {
+    if (_uncertain || _lost || _overview == null) return null;
+    final stage = switch (_status) {
+      'PROCESSING' => KycReceiptStage.processing,
+      'REVIEW' => KycReceiptStage.review,
+      'READY' => KycReceiptStage.ready,
+      _ => null,
+    };
+    if (stage == null) return null;
+    return KycReceiptData(
+      stage: stage,
+      requiresConsent:
+          stage == KycReceiptStage.processing && _consentUrl != null,
+      warning: _error,
+    );
+  }
+
+  Future<void> _showReceipt() async {
+    final data = _receipt;
+    if (!_visible || _busy || _sheetOpen || data == null) return;
+    final epoch = _epoch;
+    setState(() => _sheetOpen = true);
+    KycReceiptAction? action;
+    try {
+      action = await KycSubmissionSheet.show(
+        context,
+        data: data,
+        isOwnerActive: () => _owned && epoch == _epoch,
+        ownerChanges: _session.stream,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _sheetOpen = false);
+      } else {
+        _sheetOpen = false;
+      }
+    }
+    if (!mounted || !_current(epoch) || action == null) return;
+    switch (action) {
+      case KycReceiptAction.home:
+        context.go(AppRoutes.home);
+      case KycReceiptAction.consent:
+        _receiptOnReturn = true;
+        await _openConsent();
+        if (mounted && _current(epoch) && !_external) {
+          _receiptOnReturn = false;
+          await _showReceipt();
+        }
+      case KycReceiptAction.refresh:
+        final loaded = await _load(
+          reconcile: ['PROCESSING', 'REVIEW'].contains(_status),
+        );
+        if (loaded && mounted && _visible) await _showReceipt();
+      case KycReceiptAction.dismissed:
+        break;
+    }
+  }
+
   bool get _configured {
-    final capabilities = _overview?['capabilities'] as Map?;
+    final value = _overview?['capabilities'];
+    final capabilities = value is Map ? value : null;
     return capabilities?['bankingConfigured'] == true &&
         capabilities?['bankingProvider'] == 'flutterwave';
   }
@@ -124,6 +191,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted &&
           !_dateOpen &&
+          !_sheetOpen &&
           !(ModalRoute.of(context)?.isCurrent ?? true)) {
         _interrupt();
       }
@@ -177,9 +245,16 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     if (state == AppLifecycleState.resumed && _external) {
       _external = false;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _visible && !_busy) unawaited(_load(reconcile: true));
+        if (mounted && _visible && !_busy) unawaited(_resumeConsent());
       });
     }
+  }
+
+  Future<void> _resumeConsent() async {
+    final reopen = _receiptOnReturn;
+    _receiptOnReturn = false;
+    final loaded = await _load(reconcile: true);
+    if (loaded && mounted && _visible && reopen) await _showReceipt();
   }
 
   @override
@@ -197,8 +272,8 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     super.dispose();
   }
 
-  Future<void> _load({bool reconcile = false}) async {
-    if (_busy || !_visible) return;
+  Future<bool> _load({bool reconcile = false}) async {
+    if (_busy || !_visible) return false;
     final epoch = ++_epoch;
     final cancel = _cancel = CancelToken();
     setState(() {
@@ -208,39 +283,60 @@ class _KycEntryScreenState extends State<KycEntryScreen>
     try {
       if (reconcile) {
         await _repo.reconcile(cancel);
-        if (!_current(epoch)) return;
+        if (!_current(epoch)) return false;
       }
       final overview = await _repo.overview(cancel);
-      if (!_current(epoch)) return;
+      if (!_current(epoch)) return false;
       if (overview['userId'] != _owner) {
         _interrupt(sessionLost: true);
-        return;
+        return false;
       }
       final profile = await _repo.profile(cancel);
-      if (!_current(epoch)) return;
+      if (!_current(epoch)) return false;
       if (profile['id'] != _owner || profile['emailVerified'] != true) {
         _interrupt(sessionLost: true);
-        return;
+        return false;
       }
-      final status = (overview['customer'] as Map?)?['bankStatus'];
-      final consent = status == 'PROCESSING'
-          ? await _repo.consent(cancel)
-          : null;
-      if (!_current(epoch)) return;
+      final status = _readStatus(overview);
+      String? url, consentWarning;
+      if (status == 'PROCESSING') {
+        try {
+          final consent = await _repo.consent(cancel);
+          if (!_current(epoch)) return false;
+          final value = consent['consentUrl'];
+          if (consent['processing'] is! bool ||
+              (value != null &&
+                  (value is! String || consent['processing'] != true))) {
+            throw const FormatException('Unconfirmed consent response');
+          }
+          if (value is String) url = flutterwaveConsentUri(value).toString();
+        } catch (_) {
+          if (!_current(epoch)) return false;
+          consentWarning =
+              'Could not confirm Flutterwave consent status. Refresh status to check your next step.';
+        }
+      }
+      if (!_current(epoch)) return false;
       setState(() {
         _overview = overview;
         _profile = profile;
-        _consentUrl = consent?['consentUrl'] as String?;
+        _consentUrl = url;
+        _error = consentWarning;
         _uncertain = false;
         if (_status != 'PENDING') _clear();
       });
       financeRevision.value++;
+      return true;
     } catch (_) {
       if (_current(epoch)) {
         setState(() {
-          _error = 'Could not check verification status. Try again.';
+          _consentUrl = null;
+          _error = _overview == null
+              ? 'Could not check verification status. Try again.'
+              : 'Could not refresh. Showing your last confirmed banking status. Try again.';
         });
       }
+      return false;
     } finally {
       if (_current(epoch)) {
         setState(() {
@@ -251,7 +347,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
   }
 
   void _back() {
-    if (!_visible) return;
+    if (!_visible || _sheetOpen) return;
     if (_details && !_busy) {
       setState(() {
         _details = false;
@@ -350,10 +446,13 @@ class _KycEntryScreenState extends State<KycEntryScreen>
         _interrupt(sessionLost: true);
         return;
       }
-      final customer = overview['customer'] as Map?;
-      final status = customer?['bankStatus'] as String? ?? 'PENDING';
+      final rawCustomer = overview['customer'];
+      final customer = rawCustomer is Map ? rawCustomer : null;
+      final status = _readStatus(overview);
       if (status != 'PENDING' ||
-          (overview['capabilities'] as Map?)?['bankingConfigured'] != true) {
+          (overview['capabilities'] as Map?)?['bankingConfigured'] != true ||
+          (overview['capabilities'] as Map?)?['bankingProvider'] !=
+              'flutterwave') {
         setState(() {
           _overview = overview;
           _busy = false;
@@ -372,9 +471,21 @@ class _KycEntryScreenState extends State<KycEntryScreen>
       if (result['processing'] != true) {
         throw StateError('Unconfirmed verification response');
       }
+      String? acceptedUrl;
+      final consentValue = result['consentUrl'];
+      if (consentValue != null) {
+        try {
+          acceptedUrl = flutterwaveConsentUri(
+            consentValue as String,
+          ).toString();
+        } catch (_) {
+          _error =
+              'Could not confirm Flutterwave consent status. Refresh status to check your next step.';
+        }
+      }
       setState(() {
         _clear();
-        _consentUrl = result['consentUrl'] as String?;
+        _consentUrl = acceptedUrl;
         _overview = {
           ...overview,
           'customer': <String, dynamic>{
@@ -386,8 +497,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
         _busy = false;
       });
       financeRevision.value++;
-      // Hosted consent is an explicit action on the processing state, not a
-      // delayed automatic launch from an API reply.
+      if (mounted && _current(epoch)) await _showReceipt();
     } catch (error) {
       if (!_current(epoch)) return;
       final rejected =
@@ -438,7 +548,7 @@ class _KycEntryScreenState extends State<KycEntryScreen>
   Widget build(BuildContext context) {
     final editable = _editable;
     return PopScope<Object?>(
-      canPop: !_busy && !_details && context.canPop(),
+      canPop: !_busy && !_details && !_sheetOpen && context.canPop(),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -775,10 +885,20 @@ class _KycEntryScreenState extends State<KycEntryScreen>
                                     : _status == 'REVIEW'
                                     ? 'Your setup needs support review. Check for an update before trying again.'
                                     : _status == 'PROCESSING'
-                                    ? 'Complete Flutterwave consent, then return here to check your verification status.'
+                                    ? (_consentUrl != null
+                                          ? 'Complete Flutterwave consent, then return here to check your verification status.'
+                                          : 'Waiting for a provider update. Refresh status to check your next step.')
                                     : 'We could not confirm your verification status. Refresh or contact support.',
                                 style: _body,
                               ),
+                              if (_receipt != null) ...[
+                                const SizedBox(height: 16),
+                                _button(
+                                  'View submission receipt',
+                                  _busy ? null : _showReceipt,
+                                  key: const ValueKey('kyc-view-receipt'),
+                                ),
+                              ],
                               if (_consentUrl != null &&
                                   _status == 'PROCESSING') ...[
                                 const SizedBox(height: 20),

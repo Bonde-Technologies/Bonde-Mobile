@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 429,
-  "findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3",
+  "source_finding_count": 430,
+  "findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -42,7 +42,7 @@
     "Passcode - Native Font Verification": 1,
     "Passcode": 8,
     "Passcode - Entry Contexts": 1,
-    "KYC": 19,
+    "KYC": 20,
     "Home": 26,
     "AI": 35,
     "Agent Cards": 37,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 75,
+    "implementation_flow_gap": 76,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1313,6 +1313,33 @@
         "Uncertain submission reconciled before retry;no duplicate initiation",
         "Natural scrolling and reachable controls across phone,notched landscape,large text and keyboard insets"
       ]
+    },
+    {
+      "id": "F21",
+      "title": "KYC confirmed status and receipt recovery",
+      "purpose": "Fail closed on incomplete banking status;render one truthful receipt and owned navigation/consent recovery.",
+      "status": "implemented_pending_visual_review",
+      "proposed_order": 8,
+      "finding_ids": [
+        "KYC-020"
+      ],
+      "finding_count": 1,
+      "related_existing_findings": [
+        "KYC-010",
+        "KYC-011",
+        "KYC-012",
+        "KYC-013",
+        "KYC-014",
+        "KYC-016"
+      ],
+      "acceptance_checks": [
+        "Explicit processing:true or confirmed existing status before receipt",
+        "One coarse timeline;no NIN receipt/card-ready/time guarantee",
+        "One settlement after route completion;Close/Back cannot pop presenter while dismissing",
+        "Explicit hosted launch and owned return reconciliation without duplicate initiation",
+        "Missing/non-null incomplete customer fails closed;customer:null remains valid absence",
+        "Responsive Close/Home controls across phone,notches,landscape,large text and keyboard"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1744,7 +1771,8 @@
     "PSC-029": "F19",
     "PSC-030": "F19",
     "KYC-018": "F20",
-    "KYC-019": "F20"
+    "KYC-019": "F20",
+    "KYC-020": "F21"
   },
   "recommended_first_small_batches": [
     {
@@ -2722,16 +2750,16 @@
       "note": "Approved redesign retains the current Flutterwave banking contract and explicit deposit-account consent. Accepted initiation shows existing processing status with an explicit hosted-consent action;no API reply automatically opens a URL. HTTPS host validation reused. Resume after that explicit launch reconciles the existing request only."
     },
     "KYC-013": {
-      "status": "kyc_entry_implemented_receipt_pending",
-      "review_batch": "14-kyc-entry",
-      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-      "note": "Bank READY is shown as banking completion only. Cardholder setup remains separately accessible through Banking & activity;no client identity/card-ready flags are fabricated. Result receipt presentation is the next part."
+      "status": "kyc_entry_receipt_implemented_legacy_followup_pending",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "READY receipt states Banking verified with explicit separate card setup in Banking & activity. REVIEW is an attention state,not success. Only server-confirmed coarse states render a receipt. The legacy Banking & activity handoff remains the next scoped KYC follow-up."
     },
     "KYC-014": {
-      "status": "kyc_entry_implemented_receipt_pending",
-      "review_batch": "14-kyc-entry",
-      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-      "note": "Entry includes loading,load retry,validation,unavailable capability,REVIEW,unknown status,explicit rejection and uncertain submission recovery. Server status is checked before mutation;uncertain transport/conflict must refresh/reconcile before another initiation. Receipt-specific states remain next."
+      "status": "kyc_entry_receipt_implemented_legacy_followup_pending",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "Confirmed status survives a consent-lookup failure with an explicit warning,Awaiting update and Refresh recovery. Stale/failed overview refresh clears the old consent launch URL and labels cached status as last confirmed. Malformed/false/missing initiation acknowledgement stays uncertain with no receipt until authoritative refresh. Validated HTTPS consent launches only from explicit intent after dismissal;failed launcher retries and owned return refreshes/reopens the existing request. Unknown/malformed status never becomes editable setup."
     },
     "KYC-015": {
       "status": "kyc_entry_implemented_pending_visual_review",
@@ -2756,6 +2784,36 @@
       "review_batch": "14-kyc-entry",
       "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
       "note": "Settings now has an Identity verification row pointing to AppRoutes.kycVerification. Edit profile uses the same route with corrected BVN banking subtitle. Real createRouter tests tap both links,assert KycEntryScreen/BVN and verify Back to Settings/Edit profile. Deep-link system Back falls back to Profile."
+    },
+    "KYC-010": {
+      "status": "kyc_receipt_implemented_pending_visual_review",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "Dedicated rounded #1B1B1D sheet,32px top corners/border,44px labelled Close,88px layered orange badge,28px Geist700 title,15px body and56px minimum orange Home pill. Opens after acknowledged processing:true initiation;existing confirmed PROCESSING/REVIEW/READY can reopen explicitly. Title is Details submitted because this BVN banking journey uploads no document. No24-hour promise."
+    },
+    "KYC-011": {
+      "status": "kyc_receipt_implemented_pending_visual_review",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "One accessible three-row timeline:Banking request/Recorded;Provider confirmation/Consent required,Awaiting update,Needs review or Confirmed;Banking setup/In progress,Needs review or Verified. Coarse bankStatus and validated hosted-consent availability determine labels. Never invent NIN/ID received,provider sub-step completion or card readiness."
+    },
+    "KYC-012": {
+      "status": "kyc_receipt_implemented_pending_visual_review",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "Continue consent,Refresh status and Back to home settle once and wait for the reverse transition. Close,barrier,drag and system Back retain the KYC recovery page with View submission receipt. Parent Back is blocked during receipt dismissal so mixed Close/Back cannot exit the presenter. Mounted/current route,session revision/account,foreground and epoch guards discard abandoned handoffs."
+    },
+    "KYC-016": {
+      "status": "kyc_receipt_implemented_pending_visual_review",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "The duplicate Figma progress panels are treated as reference variants. Exactly one timeline is rendered per receipt,with truthful state labels and natural text growth."
+    },
+    "KYC-020": {
+      "status": "kyc_receipt_implemented_pending_visual_review",
+      "review_batch": "15-kyc-submission",
+      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+      "note": "Only an explicit customer:null means no banking record and permits supported new entry. A missing customer property,non-map customer,missing/null bankStatus or unknown status fails closed with Refresh recovery and no receipt/new-initiation controls. The preflight uses the same parser and rechecks the selected Flutterwave capability. Existing canonical observations remain unchanged."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2781,5 +2839,6 @@
   "previous_420_findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1",
   "previous_422_findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78",
   "previous_425_findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5",
-  "previous_427_findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359"
+  "previous_427_findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359",
+  "previous_429_findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3"
 }

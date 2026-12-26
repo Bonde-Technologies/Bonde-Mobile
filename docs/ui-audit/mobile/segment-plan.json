@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "kyc_entry_implemented_submission_pending",
+  "status": "kyc_entry_receipt_implemented_legacy_handoff_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -15,7 +15,7 @@
   "active_segments": [
     "KYC"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
   "sequence": [
     {
       "order": 1,
@@ -447,7 +447,7 @@
       "figma_groups": [
         "KYC"
       ],
-      "status": "entry_implemented_submission_pending",
+      "status": "entry_receipt_implemented_legacy_handoff_pending",
       "finding_ids": [
         "KYC-001",
         "KYC-002",
@@ -467,7 +467,8 @@
         "KYC-016",
         "KYC-017",
         "KYC-018",
-        "KYC-019"
+        "KYC-019",
+        "KYC-020"
       ],
       "ui_content_or_feature_ids": [
         "KYC-001",
@@ -484,7 +485,8 @@
       ],
       "functional_ids": [
         "KYC-018",
-        "KYC-019"
+        "KYC-019",
+        "KYC-020"
       ],
       "decision_or_verification_ids": [
         "KYC-009",
@@ -494,9 +496,9 @@
         "KYC-016",
         "KYC-017"
       ],
-      "current_part": "Entry and identifier cards with Settings/Profile navigation",
-      "next_part": "Submission receipt and truthful status timeline",
-      "part_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json"
+      "current_part": "Submission receipt and truthful timeline",
+      "next_part": "Legacy Banking & activity handoff ownership",
+      "part_review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json"
     },
     {
       "order": 9,
@@ -1409,10 +1411,16 @@
       "kind": "implementation_flow_gap",
       "area": "Settings verification entry is missing and Profile copy suggests unsupported NIN banking",
       "status": "kyc_entry_implemented_pending_visual_review"
+    },
+    {
+      "id": "KYC-020",
+      "kind": "implementation_flow_gap",
+      "area": "Incomplete customer data is inferred as a fresh banking setup",
+      "status": "kyc_receipt_implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-  "total_record_count": 429,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+  "total_record_count": 430,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1422,5 +1430,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-kyc-submission.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-kyc-legacy-handoff.md"
 }

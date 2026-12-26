@@ -1,6 +1,6 @@
-# Next proposed fix: KYC submission receipt and status timeline
+# KYC submission receipt and status timeline — implemented scope
 
-Status: proposed only. Review the entry/cards and Settings/Profile navigation before proceeding. No result-sheet or timeline implementation in the entry batch.
+Status: implemented,awaiting visual review. [Receipt review and gallery](segments/15-kyc-submission/review.html). Original scoped gaps remain below. Next proposed is [legacy handoff ownership](next-fix-kyc-legacy-handoff.md);not started.
 
 ## Recorded gaps
 

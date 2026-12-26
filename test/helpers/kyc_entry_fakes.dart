@@ -17,6 +17,7 @@ class KycFixture extends KycEntryRepository {
   String? consentUrl =
       'https://nibss-bvn-consent-management.myflutterwave.com/cms/fixture';
   Object? startError;
+  Map<String, dynamic>? overviewResult, consentResult, startResult;
   Completer<void>? loadGate, profileGate, phoneGate, startGate;
   int loads = 0, profiles = 0, starts = 0, reconciles = 0, phones = 0;
   CancelToken? lastCancel;
@@ -27,14 +28,15 @@ class KycFixture extends KycEntryRepository {
     lastCancel = cancel;
     await loadGate?.future;
     if (failLoad) throw StateError('Controlled load error');
-    return {
-      'userId': owner,
-      'capabilities': {
-        'bankingProvider': 'flutterwave',
-        'bankingConfigured': configured,
-      },
-      'customer': {'bankStatus': status},
-    };
+    return overviewResult ??
+        {
+          'userId': owner,
+          'capabilities': {
+            'bankingProvider': 'flutterwave',
+            'bankingConfigured': configured,
+          },
+          'customer': {'bankStatus': status},
+        };
   }
 
   @override
@@ -49,10 +51,8 @@ class KycFixture extends KycEntryRepository {
   Future<Map<String, dynamic>> consent(CancelToken cancel) async {
     lastCancel = cancel;
     if (failConsent) throw StateError('Controlled consent error');
-    return {
-      'processing': true,
-      if (consentUrl != null) 'consentUrl': consentUrl,
-    };
+    return consentResult ??
+        {'processing': true, if (consentUrl != null) 'consentUrl': consentUrl};
   }
 
   @override
@@ -73,10 +73,8 @@ class KycFixture extends KycEntryRepository {
     await startGate?.future;
     if (startError != null) throw startError!;
     status = 'PROCESSING';
-    return {
-      'processing': true,
-      if (consentUrl != null) 'consentUrl': consentUrl,
-    };
+    return startResult ??
+        {'processing': true, if (consentUrl != null) 'consentUrl': consentUrl};
   }
 
   @override
