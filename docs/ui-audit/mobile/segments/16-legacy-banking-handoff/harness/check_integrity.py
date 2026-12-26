@@ -49,5 +49,5 @@ assert 'No issues found!' in (batch / 'analysis.log').read_text()
 assert '✓ Built' in (batch / 'app-build.log').read_text()
 assert subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() == 'feat/mobile-figma-ui-remediation'
 assert subprocess.check_output(['git', 'rev-parse', 'main'], text=True).strip() == '3c33f75735a644d705025d977ffd6fc90c59d38a'
-subprocess.run(['git', 'diff', '--check'], check=True)
+subprocess.run(['git', 'diff', 'd714497', '--check'], check=True)
 print('PASS regression,analyzer,normal Android build,branch/main and whitespace checks')
