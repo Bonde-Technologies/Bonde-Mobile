@@ -283,6 +283,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     final validated = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => EnterPasscodeScreen(
+          allowBiometrics: false,
           reason: 'Confirm your identity to approve this purchase',
           onValidated: (_) {
             if (completed) return;

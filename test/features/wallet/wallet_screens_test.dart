@@ -472,7 +472,10 @@ void main() {
       final biometric = MockBiometric();
       getIt.registerSingleton<PasscodeRepository>(passcode);
       getIt.registerSingleton<BiometricService>(biometric);
-      when(() => passcode.validate('1234')).thenAnswer((_) async {});
+      registerFallbackValue(CancelToken());
+      when(
+        () => passcode.validate('1234', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
       when(
         () => repo.withdraw(
           account: account,

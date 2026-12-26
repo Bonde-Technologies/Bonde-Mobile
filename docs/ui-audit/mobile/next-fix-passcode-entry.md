@@ -1,6 +1,6 @@
 # Next proposed fix: Passcode Entry and keypad
 
-Status: proposed, not started. Review Create/Confirm first. Stay on `feat/mobile-figma-ui-remediation`.
+Status: implemented, awaiting visual/native review. [Current gallery and checks](segments/12-passcode-entry/review.html). Stay on `feat/mobile-figma-ui-remediation`. Original scope below is retained for traceability.
 
 ## Recorded gaps
 
@@ -17,3 +17,7 @@ Status: proposed, not started. Review Create/Confirm first. Stay on `feat/mobile
 - Compare before/after at 320px, standard/notched phones, landscape/foldable and150%/200% text. All keys, delete, reason/error copy and navigation must remain reachable.
 
 The Passcode Success sheet remains a separate later part: PSC-013–017/019/021 (backdrop, badge, typography, surface/CTA, truthful completed backdrop and one-shot dismissal). No Entry or Success-sheet redesign is included in the current Create/Confirm batch.
+
+## Implementation outcome
+
+Entry now matches the reference geometry and preserves masked, accessible input. Server validation requires valid:true; every PIN callback receives an actual server-confirmed PIN once. Native fallback is restricted to eligible session unlock and never supplies a PIN callback. Owned requests/prompts and route/session checks suppress abandoned results. PSC-026/027/028 record the reproduced baseline gaps and current fix evidence. Next proposed part is the [Success sheet](next-fix-passcode-success.md), not started.

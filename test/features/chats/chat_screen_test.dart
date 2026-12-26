@@ -16,6 +16,7 @@ import 'package:bonde/features/chats/presentation/chat_history_screen.dart';
 import 'package:bonde/features/chats/presentation/chat_screen.dart';
 import 'package:bonde/features/chats/presentation/widgets/chat_product_card.dart';
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -267,7 +268,10 @@ void main() {
       final biometric = Biometrics();
       getIt.registerSingleton<PasscodeRepository>(passcode);
       getIt.registerSingleton<BiometricService>(biometric);
-      when(() => passcode.validate('1234')).thenAnswer((_) async {});
+      registerFallbackValue(CancelToken());
+      when(
+        () => passcode.validate('1234', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
       when(
         () => repo.decide('chat-1', 'assistant-1', 'item-1', approve: true),
       ).thenAnswer((_) async {});

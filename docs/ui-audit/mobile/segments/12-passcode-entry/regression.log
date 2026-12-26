@@ -1,0 +1,1089 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: face starts from the first frame, not an animation timer
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:03 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: local failure offers Resume Setup; retry verifies again without repeating acknowledged report
+00:04 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face animation never grants success or enables enrollment
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face animation never grants success or enables enrollment
+00:04 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face animation never grants success or enables enrollment
+00:04 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face animation never grants success or enables enrollment
+00:04 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face animation never grants success or enables enrollment
+00:04 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:05 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: fingerprint AppLifecycleState.paused cancels and resume requires explicit retry
+00:05 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face late availability reply after system Back cannot prompt
+00:06 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: cleanup failure preserves enabled access and accurately offers recovery
+00:06 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: cleanup failure preserves enabled access and accurately offers recovery
+00:06 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: cleanup failure preserves enabled access and accurately offers recovery
+00:06 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: denied fingerprint prompt shows the failure sheet and Retry re-scans
+00:06 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: denied fingerprint prompt shows the failure sheet and Retry re-scans
+00:06 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face background during a check requires explicit retry
+00:06 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_flow_test.dart: unreadable preference after uncertain write does not falsely claim access is off
+00:06 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: fingerprint covering the route stops once and never auto-reprompts
+00:06 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: unavailable device shows the failure sheet
+00:06 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face availability cannot open a prompt behind another route
+00:06 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face availability cannot open a prompt behind another route
+00:07 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face availability cannot open a prompt behind another route
+00:07 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face availability cannot open a prompt behind another route
+00:07 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: back arrow pops to the previous screen
+00:07 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/fingerprint_scan_screen_test.dart: back arrow pops to the previous screen
+00:07 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face a completed OS reply waits for foreground before persistence
+00:07 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face a completed OS reply waits for foreground before persistence
+00:07 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: device AppLifecycleState.paused cancels and resume requires explicit retry
+00:07 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face an in-flight commit settles in background but shows no result until resume
+00:07 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face an in-flight commit settles in background but shows no result until resume
+00:07 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: device AppLifecycleState.detached cancels and resume requires explicit retry
+00:07 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face late successful OS reply after exit cannot enroll
+00:08 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: device inactive native UI does not cancel; confirmed result waits for resume
+00:08 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face saving blocks Back until the server/local commit settles
+00:08 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_prompt_flow_test.dart: device covering the route stops once and never auto-reprompts
+00:08 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face durable commit completes after route disposal without presenting stale success
+00:08 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face durable commit completes after route disposal without presenting stale success
+00:08 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face report failure does not enable or navigate home
+00:09 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face local storage failure remains a failed enrollment with no Home handoff
+00:09 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: face accessible Retry after dismissal starts exactly one new attempt
+00:09 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:10 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:10 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:10 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:11 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:11 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:11 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:12 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:12 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:12 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:12 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:12 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:13 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:13 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:13 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:13 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:13 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: renders title, subtitle, viewport and instruction
+00:13 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:13 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:13 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:13 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:13 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:13 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:14 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:14 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:14 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:14 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: renders title, subtitle, both options and actions
+00:14 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:14 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:14 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: first frame prompts, confirmed verification enrolls and shows success before Home
+00:14 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: settings return refreshes enrollment and Continue rechecks before routing
+00:14 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: tapping a card only selects the method
+00:14 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: tapping a card only selects the method
+00:14 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: tapping a card only selects the method
+00:15 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: denied face prompt shows the failure sheet and Retry re-scans
+00:15 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: denied face prompt shows the failure sheet and Retry re-scans
+00:15 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: denied face prompt shows the failure sheet and Retry re-scans
+00:15 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: Continue with Fingerprint selected opens the scan screen
+00:15 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: Continue with Fingerprint selected opens the scan screen
+00:15 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: Continue with Fingerprint selected opens the scan screen
+00:15 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: no-hardware is accurate, never enables and follows the appropriate action
+00:15 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: no-hardware is accurate, never enables and follows the appropriate action
+00:15 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: no-hardware is accurate, never enables and follows the appropriate action
+00:15 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: no-hardware is accurate, never enables and follows the appropriate action
+00:15 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/face_recognition_screen_test.dart: back arrow pops to the previous screen
+00:15 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: Not Right Now routes home without enrolling
+00:15 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: fingerprint result close wins and mixed Back preserves scan success=true
+00:16 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-enrolled is accurate, never enables and follows the appropriate action
+00:16 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: rapid Continue taps push one scan and return preserves selection
+00:16 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: fingerprint result dismissal waits for foreground success=true
+00:16 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-ready is accurate, never enables and follows the appropriate action
+00:16 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-ready is accurate, never enables and follows the appropriate action
+00:16 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: fingerprint result primary and mixed Back settle once success=false
+00:16 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: cards expose mutually exclusive selected semantics and keyboard activation
+00:16 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: unavailable is accurate, never enables and follows the appropriate action
+00:16 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: unavailable is accurate, never enables and follows the appropriate action
+00:16 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: setup controls remain reachable at Size(320.0, 568.0) text 2.0
+00:16 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: fingerprint result dismissal waits for foreground success=false
+00:16 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: canceled is accurate, never enables and follows the appropriate action
+00:17 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: canceled is accurate, never enables and follows the appropriate action
+00:17 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: setup controls remain reachable at Size(844.0, 390.0) text 2.0
+00:17 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: fingerprint instructions and Back remain reachable Size(844.0, 390.0) text2.0
+00:17 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: temporary-lockout is accurate, never enables and follows the appropriate action
+00:17 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: temporary-lockout is accurate, never enables and follows the appropriate action
+00:17 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: temporary-lockout is accurate, never enables and follows the appropriate action
+00:17 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/enable_biometrics_screen_test.dart: reference geometry matches the setup frame
+00:17 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart: fingerprint reference viewport, ring and text dimensions
+00:17 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: locked-out is accurate, never enables and follows the appropriate action
+00:17 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: locked-out is accurate, never enables and follows the appropriate action
+00:17 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: busy is accurate, never enables and follows the appropriate action
+00:17 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: native success cannot acquire a new lease after account
+00:17 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: native success cannot acquire a new lease after account
+00:18 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: native success cannot acquire a new lease after account
+00:18 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: native success cannot acquire a new lease after account
+00:18 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: native success cannot acquire a new lease after lock
+00:18 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: native success cannot acquire a new lease after same-account-login
+00:18 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_enrollment_scope_test.dart: locked session cannot consume a durable acknowledged record
+00:18 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_result_bottom_sheet_test.dart: success reference geometry, colors and typography
+00:19 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_result_bottom_sheet_test.dart: success reference geometry, colors and typography
+00:19 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_result_bottom_sheet_test.dart: success reference geometry, colors and typography
+00:20 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: renders masked indicators and keypad without editable fields or extra CTA
+00:20 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:20 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:20 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:20 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:20 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:21 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:21 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: reference geometry, glyphs and masked count semantics without editable input
+00:21 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:21 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:22 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:23 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: an older profile response cannot overwrite a later account login
+00:24 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: mismatch persists until new input then a correct retry saves once
+00:24 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/enter_passcode_screen_test.dart: session native success unlocks once without a PIN callback or validate request
+00:24 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: a nine-second successful cold start preserves the session
+00:25 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: a nine-second successful cold start preserves the session
+00:25 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: a nine-second successful cold start preserves the session
+00:25 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: a nine-second successful cold start preserves the session
+00:25 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: saving rejects duplicate keys, delete and Back until actual server success
+00:25 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: saving rejects duplicate keys, delete and Back until actual server success
+00:25 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: saving rejects duplicate keys, delete and Back until actual server success
+00:25 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:25 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:25 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session answers the passcode question before the profile
+00:26 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: save failure is recoverable and never releases the gate: StateError unknown
+00:26 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: save failure is recoverable and never releases the gate: StateError unknown
+00:27 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: save failure is recoverable and never releases the gate: StateError unknown
+00:27 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:27 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:28 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session emits the passcode answer before the user is known
+00:28 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/passcode/passcode_setup_screen_test.dart: disposal during save cancels transport and ignores late success
+00:28 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:28 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:28 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:28 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:28 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:28 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:28 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:29 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:29 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:29 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a user with no passcode is recorded as passcodeSet false
+00:29 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/ui_feedback_service_test.dart: FeedbackType.success toast uses the global snackbar and preserves severity
+00:29 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:29 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:29 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:30 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a restored session starts locked
+00:31 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/storage/offline_cache_test.dart: concurrent callers wait for the same initialization and box
+00:31 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +294: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +295: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +296: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:31 +297: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session an expired stored token still hydrates
+00:32 +298: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: restoring a live session a token refresh keeps the passcode answer
+00:33 +299: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: fresh sign-in lands in the authenticated state
+00:35 +300: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: fresh sign-in starts unlocked and is never a restore
+00:36 +301: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: fresh sign-in resolves the passcode question from the account, not a guess
+00:38 +302: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed retries a failing profile read and succeeds later
+00:39 +303: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +304: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +305: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +306: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +307: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +308: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +309: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +310: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +311: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +312: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +313: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +314: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +315: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +316: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +317: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +318: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +319: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +320: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +321: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +322: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +323: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +324: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:39 +325: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: reset route preserves the opaque ticket without decoding it twice
+00:40 +326: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed retries an unreadable passcode answer
+00:40 +326: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: center navbar button opens the chat list directly
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:40 +327: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/feature_hub_test.dart: central quick actions open a registered destination and close the sheet
+00:41 +328: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: center navbar button opens the chat list directly
+00:41 +329: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +330: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +331: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +332: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +333: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +334: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +335: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:41 +336: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:42 +337: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:42 +338: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:42 +339: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signs the user out once the passcode retries are exhausted
+00:42 +340: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:42 +341: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:42 +342: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:42 +343: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:42 +343: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: authenticated login is redirected to the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:42 +344: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:42 +344: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: authenticated register is redirected to the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:42 +345: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +345: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: authenticated the password-reset flow is redirected to the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:43 +346: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +346: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: authenticated splash is redirected to the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:43 +347: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +348: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +349: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +349: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: onboarding gates an unverified phone does not trap the user in verification
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:43 +350: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +351: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:43 +352: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:43 +352: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: onboarding gates an unverified phone is never redirected into verification
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:44 +353: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:44 +354: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:44 +355: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:44 +356: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:44 +356: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: onboarding gates biometrics are no longer an onboarding gate
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:44 +357: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:44 +357: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: onboarding gates a fully onboarded user reaches the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:44 +358: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:45 +359: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:45 +360: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed never parks on an unresolved profile
+00:45 +361: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:45 +362: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:45 +363: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:45 +364: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:45 +365: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:45 +366: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:46 +367: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +368: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +369: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +370: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +370: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: onboarding gates a user with a passcode is not sent back to set one up
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:46 +371: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +372: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +373: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +374: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +375: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:46 +376: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +377: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +378: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +379: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +380: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +381: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +382: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +382: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: an unrecoverable session hydration completing releases the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:47 +383: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +384: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +385: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +386: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +387: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +388: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +389: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: hydration fails closed signing in again after a failure hydrates normally
+00:47 +390: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:47 +391: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +392: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +393: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +394: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +394 ~1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +394 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +394 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: the passcode unlock gate unlocking releases the shell
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:48 +395 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +396 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +396 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: the passcode unlock gate a fresh login never asks for the passcode again
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:35:50)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Null check operator used on a null value
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:133:12)
+│ #1   <asynchronous suspension>
+│ #2   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:202:14)
+│ #3   <asynchronous suspension>
+│ #4   Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+00:48 +397 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:48 +398 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:49 +399 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:49 +400 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:49 +401 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands inactivity locks an authenticated session without discarding tokens or profile
+00:49 +402 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: the menu edits an address through the sheet
+00:49 +403 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: invalid amount cannot reach passcode or save
+00:49 +404 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands unlockPasscode only touches a live authenticated session
+00:49 +405 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands unlockPasscode only touches a live authenticated session
+00:50 +406 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands unlockPasscode only touches a live authenticated session
+00:50 +407 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands unlockPasscode only touches a live authenticated session
+00:50 +408 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands unlockPasscode only touches a live authenticated session
+00:50 +409 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:51 +410 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:51 +411 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands setPasscodeSet records a known answer without a round trip
+00:52 +412 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: passcode commands setPasscodeSet records a known answer without a round trip
+00:52 +413 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: cancelled biometric prompt leaves the switch unchanged
+00:52 +414 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout calls POST /auth/logout and clears storage
+00:52 +415 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout calls POST /auth/logout and clears storage
+00:52 +416 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout calls POST /auth/logout and clears storage
+00:52 +417 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout calls POST /auth/logout and clears storage
+00:53 +418 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout calls POST /auth/logout and clears storage
+00:53 +419 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout calls POST /auth/logout and clears storage
+00:53 +420 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:53 +421 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:54 +422 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:54 +423 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout still clears the session when the revoke call fails
+00:55 +424 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/session_cubit_test.dart: logout and expiry logout still clears the session when the revoke call fails
+00:55 +425 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:55 +426 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:55 +427 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:55 +428 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:55 +429 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:56 +430 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: annual Premium shows the yearly price and monthly credit cadence
+00:56 +431 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +432 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +433 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +434 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +435 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +436 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +437 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +438 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +439 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +440 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:56 +441 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:57 +442 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:57 +443 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:57 +444 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:57 +445 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:57 +446 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:57 +447 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet banking badge reflects PENDING from server
+00:58 +448 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:58 +449 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:58 +450 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:58 +451 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sent text appears while the server is still saving it
+00:58 +452 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sent text appears while the server is still saving it
+00:58 +453 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(390.0, 844.0) with accessibility text
+00:58 +454 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(390.0, 844.0) with accessibility text
+00:58 +455 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(390.0, 844.0) with accessibility text
+00:59 +456 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: bank verification banner opens through loading to setup without layout errors
+00:59 +457 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: bank verification banner opens through loading to setup without layout errors
+00:59 +458 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+00:59 +459 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+00:59 +460 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+00:59 +461 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+00:59 +462 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+00:59 +463 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +464 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +465 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +466 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +467 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +468 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +469 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +470 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +471 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +472 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +473 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:00 +474 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +475 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +476 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +477 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +478 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +479 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +480 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +481 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:01 +482 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +483 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +484 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +485 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +486 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +487 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +488 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +489 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +490 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +491 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +492 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: confirmed return sends the reviewed amount through the financial command
+01:02 +493 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: save checkbox links a verified account to backend and returns its ID
+01:02 +494 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: save checkbox links a verified account to backend and returns its ID
+01:03 +495 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: save checkbox links a verified account to backend and returns its ID
+01:03 +496 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: merchant-locked card shows its allowlist rows
+01:03 +497 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: merchant-locked card shows its allowlist rows
+01:03 +498 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: bank details continue remains disabled until provider verifies
+01:03 +499 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: bank details continue remains disabled until provider verifies
+01:03 +500 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a destination-locked card shows the allowed-categories row
+01:03 +501 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: provider lookup failure uses global snackbar and blocks continue
+01:03 +502 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: pause flips the label optimistically and confirms
+01:04 +503 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: pause flips the label optimistically and confirms
+01:04 +504 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +505 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +506 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +507 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +508 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +509 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +510 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +511 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+01:04 +512 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+
+Warning: A call to tap() with finder "Found 1 widget with text "1": [
+  Text("1", inherit: true, size: 20.0, weight: 500, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(74.6, 615.6)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#dd4d5 relayoutBoundary=up21
+The hit test result at that offset is: HitTestResult(RenderPointerListener#1b79e@Offset(50.6, 378.8), RenderSemanticsGestureHandler#78893@Offset(50.6, 378.8), RenderPointerListener#cdcfa@Offset(50.6, 378.8), _RenderScrollSemantics#c2e8d@Offset(50.6, 378.8), RenderClipRect#08c11@Offset(50.6, 378.8), RenderPadding#7c716@Offset(74.6, 402.8), RenderDecoratedBox#5b88a@Offset(74.6, 402.8), RenderPadding#4e2e6@Offset(74.6, 402.8), _RenderInkFeatures#9266c@Offset(74.6, 402.8), RenderCustomPaint#6d876@Offset(74.6, 402.8), RenderPhysicalShape#14761@Offset(74.6, 402.8), RenderConstrainedBox#083eb@Offset(74.6, 402.8), RenderPositionedBox#e0fff@Offset(74.6, 402.8), RenderPointerListener#44165@Offset(74.6, 402.8), _RenderBottomSheetLayoutWithSizeListener#6481e@Offset(74.6, 615.6), RenderClipRect#ea12c@Offset(74.6, 615.6), RenderSemanticsAnnotations#8dd36@Offset(74.6, 615.6), RenderPadding#8f661@Offset(74.6, 615.6), RenderSemanticsAnnotations#34500@Offset(74.6, 615.6), RenderRepaintBoundary#ca5e8@Offset(74.6, 615.6), RenderIgnorePointer#89e96@Offset(74.6, 615.6), RenderRepaintBoundary#35500@Offset(74.6, 615.6), RenderSemanticsAnnotations#2298f@Offset(74.6, 615.6), RenderOffstage#30d63@Offset(74.6, 615.6), RenderSemanticsAnnotations#5ccf0@Offset(74.6, 615.6), _RenderTheater#c94b5@Offset(74.6, 615.6), RenderAbsorbPointer#56063@Offset(74.6, 615.6), RenderPointerListener#dec8a@Offset(74.6, 615.6), RenderSemanticsAnnotations#99132@Offset(74.6, 615.6), RenderCustomPaint#55267@Offset(74.6, 615.6), RenderSemanticsAnnotations#4cea2@Offset(74.6, 615.6), RenderSemanticsAnnotations#02306@Offset(74.6, 615.6), RenderSemanticsAnnotations#155c2@Offset(74.6, 615.6), RenderTapRegionSurface#2e2e1@Offset(74.6, 615.6), RenderSemanticsAnnotations#904fa@Offset(74.6, 615.6), RenderSemanticsAnnotations#542a6@Offset(74.6, 615.6), HitTestEntry<HitTestTarget>#7e8e3(_ReusableRenderView#b4462), HitTestEntry<HitTestTarget>#dc243(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart:513:22)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with text "2": [
+  Text("2", inherit: true, size: 20.0, weight: 500, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(195.0, 611.1)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#8162c relayoutBoundary=up21
+The hit test result at that offset is: HitTestResult(RenderPointerListener#1b79e@Offset(171.0, 374.3), RenderSemanticsGestureHandler#78893@Offset(171.0, 374.3), RenderPointerListener#cdcfa@Offset(171.0, 374.3), _RenderScrollSemantics#c2e8d@Offset(171.0, 374.3), RenderClipRect#08c11@Offset(171.0, 374.3), RenderPadding#7c716@Offset(195.0, 398.3), RenderDecoratedBox#5b88a@Offset(195.0, 398.3), RenderPadding#4e2e6@Offset(195.0, 398.3), _RenderInkFeatures#9266c@Offset(195.0, 398.3), RenderCustomPaint#6d876@Offset(195.0, 398.3), RenderPhysicalShape#14761@Offset(195.0, 398.3), RenderConstrainedBox#083eb@Offset(195.0, 398.3), RenderPositionedBox#e0fff@Offset(195.0, 398.3), RenderPointerListener#44165@Offset(195.0, 398.3), _RenderBottomSheetLayoutWithSizeListener#6481e@Offset(195.0, 611.1), RenderClipRect#ea12c@Offset(195.0, 611.1), RenderSemanticsAnnotations#8dd36@Offset(195.0, 611.1), RenderPadding#8f661@Offset(195.0, 611.1), RenderSemanticsAnnotations#34500@Offset(195.0, 611.1), RenderRepaintBoundary#ca5e8@Offset(195.0, 611.1), RenderIgnorePointer#89e96@Offset(195.0, 611.1), RenderRepaintBoundary#35500@Offset(195.0, 611.1), RenderSemanticsAnnotations#2298f@Offset(195.0, 611.1), RenderOffstage#30d63@Offset(195.0, 611.1), RenderSemanticsAnnotations#5ccf0@Offset(195.0, 611.1), _RenderTheater#c94b5@Offset(195.0, 611.1), RenderAbsorbPointer#56063@Offset(195.0, 611.1), RenderPointerListener#dec8a@Offset(195.0, 611.1), RenderSemanticsAnnotations#99132@Offset(195.0, 611.1), RenderCustomPaint#55267@Offset(195.0, 611.1), RenderSemanticsAnnotations#4cea2@Offset(195.0, 611.1), RenderSemanticsAnnotations#02306@Offset(195.0, 611.1), RenderSemanticsAnnotations#155c2@Offset(195.0, 611.1), RenderTapRegionSurface#2e2e1@Offset(195.0, 611.1), RenderSemanticsAnnotations#904fa@Offset(195.0, 611.1), RenderSemanticsAnnotations#542a6@Offset(195.0, 611.1), HitTestEntry<HitTestTarget>#e3dbd(_ReusableRenderView#b4462), HitTestEntry<HitTestTarget>#55ec1(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart:513:22)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with text "3": [
+  Text("3", inherit: true, size: 20.0, weight: 500, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(315.4, 611.1)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#5ca56 relayoutBoundary=up21
+The hit test result at that offset is: HitTestResult(RenderPointerListener#1b79e@Offset(291.4, 374.3), RenderSemanticsGestureHandler#78893@Offset(291.4, 374.3), RenderPointerListener#cdcfa@Offset(291.4, 374.3), _RenderScrollSemantics#c2e8d@Offset(291.4, 374.3), RenderClipRect#08c11@Offset(291.4, 374.3), RenderPadding#7c716@Offset(315.4, 398.3), RenderDecoratedBox#5b88a@Offset(315.4, 398.3), RenderPadding#4e2e6@Offset(315.4, 398.3), _RenderInkFeatures#9266c@Offset(315.4, 398.3), RenderCustomPaint#6d876@Offset(315.4, 398.3), RenderPhysicalShape#14761@Offset(315.4, 398.3), RenderConstrainedBox#083eb@Offset(315.4, 398.3), RenderPositionedBox#e0fff@Offset(315.4, 398.3), RenderPointerListener#44165@Offset(315.4, 398.3), _RenderBottomSheetLayoutWithSizeListener#6481e@Offset(315.4, 611.1), RenderClipRect#ea12c@Offset(315.4, 611.1), RenderSemanticsAnnotations#8dd36@Offset(315.4, 611.1), RenderPadding#8f661@Offset(315.4, 611.1), RenderSemanticsAnnotations#34500@Offset(315.4, 611.1), RenderRepaintBoundary#ca5e8@Offset(315.4, 611.1), RenderIgnorePointer#89e96@Offset(315.4, 611.1), RenderRepaintBoundary#35500@Offset(315.4, 611.1), RenderSemanticsAnnotations#2298f@Offset(315.4, 611.1), RenderOffstage#30d63@Offset(315.4, 611.1), RenderSemanticsAnnotations#5ccf0@Offset(315.4, 611.1), _RenderTheater#c94b5@Offset(315.4, 611.1), RenderAbsorbPointer#56063@Offset(315.4, 611.1), RenderPointerListener#dec8a@Offset(315.4, 611.1), RenderSemanticsAnnotations#99132@Offset(315.4, 611.1), RenderCustomPaint#55267@Offset(315.4, 611.1), RenderSemanticsAnnotations#4cea2@Offset(315.4, 611.1), RenderSemanticsAnnotations#02306@Offset(315.4, 611.1), RenderSemanticsAnnotations#155c2@Offset(315.4, 611.1), RenderTapRegionSurface#2e2e1@Offset(315.4, 611.1), RenderSemanticsAnnotations#904fa@Offset(315.4, 611.1), RenderSemanticsAnnotations#542a6@Offset(315.4, 611.1), HitTestEntry<HitTestTarget>#dfeff(_ReusableRenderView#b4462), HitTestEntry<HitTestTarget>#ead9b(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart:513:22)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with text "4": [
+  Text("4", inherit: true, size: 20.0, weight: 500, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(74.6, 671.1)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#7fa03 relayoutBoundary=up21
+The hit test result at that offset is: HitTestResult(RenderParagraph#33330@Offset(50.6, 18.3), RenderFlex#d097b@Offset(50.6, 18.3), RenderPadding#d9e5c@Offset(50.6, 25.5), RenderFlex#65c8a@Offset(50.6, 374.3), RenderFlex#09a27@Offset(50.6, 434.3), _RenderSingleChildViewport#d3ee3@Offset(50.6, 434.3), RenderIgnorePointer#19235@Offset(50.6, 434.3), RenderSemanticsAnnotations#8c864@Offset(50.6, 434.3), RenderPointerListener#1b79e@Offset(50.6, 434.3), RenderSemanticsGestureHandler#78893@Offset(50.6, 434.3), RenderPointerListener#cdcfa@Offset(50.6, 434.3), _RenderScrollSemantics#c2e8d@Offset(50.6, 434.3), RenderClipRect#08c11@Offset(50.6, 434.3), RenderPadding#7c716@Offset(74.6, 458.3), RenderDecoratedBox#5b88a@Offset(74.6, 458.3), RenderPadding#4e2e6@Offset(74.6, 458.3), _RenderInkFeatures#9266c@Offset(74.6, 458.3), RenderCustomPaint#6d876@Offset(74.6, 458.3), RenderPhysicalShape#14761@Offset(74.6, 458.3), RenderConstrainedBox#083eb@Offset(74.6, 458.3), RenderPositionedBox#e0fff@Offset(74.6, 458.3), RenderPointerListener#44165@Offset(74.6, 458.3), _RenderBottomSheetLayoutWithSizeListener#6481e@Offset(74.6, 671.1), RenderClipRect#ea12c@Offset(74.6, 671.1), RenderSemanticsAnnotations#8dd36@Offset(74.6, 671.1), RenderPadding#8f661@Offset(74.6, 671.1), RenderSemanticsAnnotations#34500@Offset(74.6, 671.1), RenderRepaintBoundary#ca5e8@Offset(74.6, 671.1), RenderIgnorePointer#89e96@Offset(74.6, 671.1), RenderRepaintBoundary#35500@Offset(74.6, 671.1), RenderSemanticsAnnotations#2298f@Offset(74.6, 671.1), RenderOffstage#30d63@Offset(74.6, 671.1), RenderSemanticsAnnotations#5ccf0@Offset(74.6, 671.1), _RenderTheater#c94b5@Offset(74.6, 671.1), RenderAbsorbPointer#56063@Offset(74.6, 671.1), RenderPointerListener#dec8a@Offset(74.6, 671.1), RenderSemanticsAnnotations#99132@Offset(74.6, 671.1), RenderCustomPaint#55267@Offset(74.6, 671.1), RenderSemanticsAnnotations#4cea2@Offset(74.6, 671.1), RenderSemanticsAnnotations#02306@Offset(74.6, 671.1), RenderSemanticsAnnotations#155c2@Offset(74.6, 671.1), RenderTapRegionSurface#2e2e1@Offset(74.6, 671.1), RenderSemanticsAnnotations#904fa@Offset(74.6, 671.1), RenderSemanticsAnnotations#542a6@Offset(74.6, 671.1), HitTestEntry<HitTestTarget>#9b2db(_ReusableRenderView#b4462), HitTestEntry<HitTestTarget>#0b105(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart:513:22)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+01:05 +513 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +514 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +515 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +516 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +517 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +518 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +519 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +520 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +521 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +522 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:05 +523 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +524 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +525 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +526 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +527 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +528 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +529 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +530 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +531 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:06 +532 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:07 +533 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: search covers transactions beyond the first backend page
+01:07 +534 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +535 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +536 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +537 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +538 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +539 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +540 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +541 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +542 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +543 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +544 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +545 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +546 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +547 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +548 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:07 +549 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:08 +550 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: Edit Rules saves the existing card and refreshes details on return
+01:08 +551 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: history shows real changes and event-specific icons newest first
+01:08 +552 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: history shows real changes and event-specific icons newest first
+01:08 +553 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_activity_screen_test.dart: history shows real changes and event-specific icons newest first
+01:08 +554 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: hamburger activity pages switch and return to card details
+01:08 +555 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: hamburger activity pages switch and return to card details
+01:08 +556 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +557 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +558 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +559 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +560 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +561 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +562 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +563 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +564 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: a failed pause keeps Pause and surfaces the snackbar
+01:09 +565 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:09 +566 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:09 +567 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +568 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +569 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +570 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +571 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +572 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +573 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +574 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +575 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +576 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +577 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +578 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +579 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +580 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +581 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +582 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +583 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +584 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +585 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +586 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +587 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: destroying a provider-issued card confirms then cancels
+01:10 +588 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_cubit_test.dart: atomic submission Merchant-Locked sends its rules with a single creation request
+01:10 +589 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +590 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +591 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +592 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +593 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +594 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +595 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +596 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +597 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +598 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +599 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +600 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Pause leaves the card unchanged
+01:10 +601 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: cancelling Destroy leaves the card unchanged
+01:10 +602 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_details_screen_test.dart: resuming a paused card calls the existing backend action
+01:10 +603 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +604 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +605 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +606 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +607 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +608 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +609 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +610 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:11 +611 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: only Verve is offered even when stale metadata includes another network
+01:12 +612 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/agent_card_widget_test.dart: list distinguishes active, destroyed and unissued cards
+01:12 +613 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/agent_card_widget_test.dart: list distinguishes active, destroyed and unissued cards
+01:12 +614 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/agent_card_widget_test.dart: list distinguishes active, destroyed and unissued cards
+01:12 +615 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:12 +616 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:12 +617 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:13 +618 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:13 +619 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:13 +620 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:13 +621 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:14 +622 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:14 +623 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: limit matches the counts and returns every navigation action
+01:14 +624 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: renders the loaded cards with their variants
+01:15 +625 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: renders the loaded cards with their variants
+01:15 +626 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: renders the loaded cards with their variants
+01:15 +627 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: renders the loaded cards with their variants
+01:15 +628 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: renders the loaded cards with their variants
+01:15 +629 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: renders the loaded cards with their variants
+01:15 +630 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: details step continue advances to the rules step
+01:15 +631 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/card_capacity_sheet_test.dart: sheet scrolls and stays below the top at Size(1024.0, 1366.0) and large text
+01:15 +632 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: shows a skeleton while the list loads
+01:15 +633 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: self-destruct flow rules step counts uses, review summarises, submit wires the lock
+01:16 +634 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: self-destruct flow rules step counts uses, review summarises, submit wires the lock
+01:16 +635 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: self-destruct flow rules step counts uses, review summarises, submit wires the lock
+01:16 +636 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: self-destruct flow rules step counts uses, review summarises, submit wires the lock
+01:16 +637 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/create_card_screen_test.dart: self-destruct flow rules step counts uses, review summarises, submit wires the lock
+01:16 +638 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:16 +639 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:17 +640 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:17 +641 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:17 +642 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:18 +643 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:18 +644 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:18 +645 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +646 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +647 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +648 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +649 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +650 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +651 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +652 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:19 +653 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:20 +654 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:20 +655 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +656 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +657 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +658 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +659 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +660 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +661 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +662 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +663 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +664 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:21 +665 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+01:22 +666 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: banking setup respects provider availability and exposes recovery activity
+01:22 +667 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: returning while the consent launcher is finishing still refreshes
+01:23 +668 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: provider rejection stays visible after the form closes and permits retry
+01:24 +669 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: reopening pending setup restores consent without another initiation
+01:24 +670 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: uncertain setup offers refresh and cannot be resubmitted
+01:24 +671 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: DOB uses a calendar and incomplete BVN explains the digit count
+01:25 +672 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: Flutterwave checkout accepts only the exact HTTPS checkout host
+01:25 +673 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: Flutterwave sandbox checkout host requires explicit test mode
+01:25 +674 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: withdrawal fees use the server provider quote
+01:25 +675 ~2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: Flutterwave setup explains hosted BVN consent
+01:25 +676 ~2: All tests passed!

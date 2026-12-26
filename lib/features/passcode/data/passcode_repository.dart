@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../core/constants/endpoints.dart';
+import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 
 /// Backend passcode (transaction PIN) surface.
@@ -45,8 +46,18 @@ class PasscodeRepository {
 
   /// Re-verify a passcode before a sensitive action (`POST /passcode/validate`);
   /// 401 + lockout on repeated failures.
-  Future<void> validate(String passcode) => _api.post<void>(
-    Endpoints.passcodeValidate,
-    data: <String, dynamic>{'passcode': passcode},
-  );
+  Future<void> validate(String passcode, {CancelToken? cancelToken}) async {
+    final response = await _api.post<Map<String, dynamic>>(
+      Endpoints.passcodeValidate,
+      data: <String, dynamic>{'passcode': passcode},
+      cancelToken: cancelToken,
+      showProcessing: false,
+    );
+    if (response.data?['valid'] != true) {
+      throw const ApiFailure(
+        kind: FailureKind.server,
+        message: 'Could not confirm passcode verification.',
+      );
+    }
+  }
 }

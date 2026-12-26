@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 422,
-  "findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78",
+  "source_finding_count": 425,
+  "findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -40,7 +40,7 @@
     "Passcode - Reference Consistency": 2,
     "Passcode - Confirmation Flow": 1,
     "Passcode - Native Font Verification": 1,
-    "Passcode": 3,
+    "Passcode": 6,
     "Passcode - Entry Contexts": 1,
     "KYC": 17,
     "Home": 26,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 68,
+    "implementation_flow_gap": 71,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1235,6 +1235,35 @@
         "Failed/uncertain save checks status before retry; post-save handoff retry never re-creates PIN",
         "Responsive controls and explicit mismatch/recovery feedback"
       ]
+    },
+    {
+      "id": "F18",
+      "title": "Passcode Entry verification proof and ownership",
+      "purpose": "Distinct server-PIN and device-session authorization; current-route/session attempt ownership and explicit confirmation.",
+      "status": "implemented_pending_visual_native_review",
+      "proposed_order": 7,
+      "finding_ids": [
+        "PSC-026",
+        "PSC-027",
+        "PSC-028"
+      ],
+      "finding_count": 3,
+      "related_existing_findings": [
+        "PSC-007",
+        "PSC-008",
+        "PSC-009",
+        "PSC-010",
+        "PSC-011",
+        "PSC-012",
+        "PSC-023"
+      ],
+      "acceptance_checks": [
+        "PIN callbacks require valid:true and exactly one actual four-digit PIN",
+        "Only an enabled/available/permitted native session prompt can unlock; never a PIN callback",
+        "Background/cover/disposal/account replacement cancel and discard late results",
+        "No auto-prompt or stored-PIN replay; errors/lockouts remain visible and server-authoritative",
+        "Keypad/feedback/actions reachable at phone, notched, foldable, landscape and large-text sizes"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1659,7 +1688,10 @@
     "BIO-038": "F16",
     "BIO-039": "F16",
     "PSC-024": "F17",
-    "PSC-025": "F17"
+    "PSC-025": "F17",
+    "PSC-026": "F18",
+    "PSC-027": "F18",
+    "PSC-028": "F18"
   },
   "recommended_first_small_batches": [
     {
@@ -2451,10 +2483,10 @@
       "note": "Explicit persistent mismatch guidance and live-region feedback replace a600ms color-only reset. Wrong confirmation clears immediately, keeps the chosen Create PIN only in memory, and accepts a fresh confirmation; stale key callbacks cannot seed the new state."
     },
     "PSC-022": {
-      "status": "create_confirm_background_implemented_entry_success_pending",
-      "review_batch": "11-passcode-create-confirm",
-      "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
-      "note": "Create/Confirm now draw the measured300px orange ellipse with15% layer opacity \u00d749% fill and80px blur over #141313. Entry and the Success backdrop remain for later parts; this is partial scope for the shared background observation."
+      "status": "create_entry_background_implemented_success_pending",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Create/Confirm and Entry now use the measured300px orange ellipse at15% layer opacity \u00d749% fill with80px blur over #141313. Success-sheet backdrop remains for the next part; this shared finding is partial."
     },
     "PSC-024": {
       "status": "create_confirm_implemented_pending_visual_review",
@@ -2467,6 +2499,66 @@
       "review_batch": "11-passcode-create-confirm",
       "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
       "note": "Owned one-shot save with cancel token, captured account/session revision and guarded foreground/result handoff. Saving disables input/delete/Back. Failures clear PIN references and persist visible Retry Setup guidance; retry checks status before new entry, requiring unlock if a passcode exists. Saved passcode/failed offer continuation retries handoff without another creation POST. No real account mutation was performed."
+    },
+    "PSC-007": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Entry uses86px #232225 circles within a318px keypad, with natural scroll and width constraints instead of compact-density scaling. Other profile/security keypads are unchanged."
+    },
+    "PSC-008": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Entry numeric keys use34.4px Geist700 with inherited text scaling, matching the reference. No font shrinking to fit a small screen."
+    },
+    "PSC-009": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "16.08px indicator circles with1px #C8C8C9 empty outline; orange entered state, green confirmed state and red error outline. Accessibility exposes only a digit count, not the PIN."
+    },
+    "PSC-010": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "24px Geist700 Entry heading and14px #C8C8C9 reason, constrained/naturally wrapped. Session-unlock and financial-confirmation reasons remain distinct."
+    },
+    "PSC-011": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Four86px keypad rows with27px row gaps follow the reference arrangement. Small, notched, landscape/foldable and large-text screens scroll to preserve full text and controls."
+    },
+    "PSC-012": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Filled white rounded backspace glyph; labelled Delete last digit control with pointer, keyboard and screen-reader actions."
+    },
+    "PSC-023": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Every onValidated PIN callback requires explicit server validation of all four digits; local native success can only unlock a session. Scan is offered only with caller permission, enabled preference and ready capability, rechecked on explicit intent and after native success. Finance stays passcode-only; chat purchase confirmation now explicitly does too. No empty PIN callback or native substitute for server PIN proof."
+    },
+    "PSC-026": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Fix the reproduced native/PIN boundary: opt-in and capability gate the session scan key, callbacks never accept native completion, and preference revocation before result completion fails closed. Unavailable/canceled outcomes offer PIN fallback and explicit checking/retry, without automatic OS prompts on resume."
+    },
+    "PSC-027": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Each PIN/native attempt and success timer is owned by the visible route, current account and session revision. Cancel token and owned native handle stop abandoned work; hidden/paused/covered/disposed/new-session states clear secrets and discard late replies. Native inactive waits for resume. Callback delivery is one-shot; Navigator-only callers can cancel/return normally. Standalone PIN callbacks still depend on their authenticated API/caller scope; session unlock requires SessionCubit."
+    },
+    "PSC-028": {
+      "status": "entry_implemented_pending_visual_native_review",
+      "review_batch": "12-passcode-entry",
+      "review": "docs/ui-audit/mobile/segments/12-passcode-entry/review.json",
+      "note": "Repository validation requires valid==true, not merely an HTTP200. False, missing and null confirmation bodies fail closed; no green state, callback or unlock. Validation requests have cancel tokens and inline progress; malformed/transport results remain retryable without automatic PIN replay."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2489,5 +2581,6 @@
   "previous_416_findings_sha256": "e34ae294e3006633bc1b959b2edcf2580d0aa64f79e57077f0e1c8e2fa2849f9",
   "previous_418_findings_sha256": "3e7c362f7598e2c1f5b8ff6e9a56cbeef998dce4aa42891891bd73566e1313be",
   "previous_419_findings_sha256": "ebe2fa3226fb29cb5e503cc53c884d17b4524e3cb97e1428ef5157b9bd8f0461",
-  "previous_420_findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1"
+  "previous_420_findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1",
+  "previous_422_findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78"
 }
