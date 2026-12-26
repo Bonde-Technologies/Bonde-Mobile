@@ -1,0 +1,7 @@
+{
+  "KYC-018": "Legacy setup now owns account/session revision,current route,lifecycle and transport at each async boundary. One-shot form settlement,reverse-transition waiting and pinned Close/Continue prevent stale dismissal/mutation.",
+  "KYC-020": "Legacy status parser fails closed on malformed/incomplete status. Explicit customer:null permits supported fresh setup;uncertain submission must refresh/reconcile before retry.",
+  "KYC-021": "Readiness and wallet/card callers share immutable intent ownership. Stale readiness/access/quote replies cannot continue;known setup/PIN navigation waits for reverse completion. Financial server-PIN,proof,idempotency and recoverable keys are preserved.",
+  "KYC-013": "Bank READY and cardholder READY remain independent;actual completed:true cardholder acknowledgement is accepted without initiating banking again.",
+  "KYC-014": "Paused/session-changed,unknown/uncertain and unavailable consent states recover via status checks. Hosted consent launches only from explicit action;return refresh does not initiate."
+}

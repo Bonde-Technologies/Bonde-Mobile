@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/di/di.dart';
 import '../../core/errors/api_failure.dart';
+import '../../core/models/session_state.dart';
 import '../../core/network/api_client.dart';
 import '../../core/state/finance_revision.dart';
 import '../../core/theme/app_palette.dart';
@@ -14,28 +17,59 @@ import '../../core/widgets/bonde_status_chip.dart';
 import '../../core/widgets/error_view.dart';
 import '../wallet/presentation/widgets/wallet_widgets.dart';
 import 'finance_confirmation.dart';
+import 'finance_handoff_owner.dart';
 import 'finance_repository.dart';
 
 Future<bool> ensureFinanceReady(
   BuildContext context, {
   bool bankingOnly = false,
+  FinanceHandoffOwner? owner,
+  FinanceRepository? repository,
 }) async {
-  final repository = FinanceRepository(getIt<ApiClient>());
-  bool ready(Map<String, dynamic> value) =>
-      (value['customer'] as Map<String, dynamic>?)?[bankingOnly
-          ? 'bankStatus'
-          : 'status'] ==
-      'READY';
-  final overview = await repository.overview();
-  if (ready(overview)) {
-    return true;
+  final lease = owner ?? FinanceHandoffOwner(context);
+  final repo = repository ?? FinanceRepository(getIt<ApiClient>());
+  try {
+    lease.check();
+    repo.bindHandoff(
+      FinanceRequestScope(
+        cancel: lease.cancel,
+        isActive: () => lease.active,
+        owner: lease.account!,
+      ),
+    );
+    bool ready(Map<String, dynamic> value) =>
+        value['userId'] == lease.account &&
+        value['customer'] is Map &&
+        (value['customer'] as Map)[bankingOnly ? 'bankStatus' : 'status'] ==
+            'READY';
+    final first = await repo.overview();
+    lease.check();
+    if (ready(first)) return true;
+    await lease.navigate<void>(
+      () => Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => FinanceSetupScreen(onAbandoned: lease.retire),
+        ),
+      ),
+    );
+    lease.check();
+    final updated = await repo.overview();
+    lease.check();
+    return ready(updated);
+  } on ApiFailure catch (failure) {
+    if (failure.kind == FailureKind.cancelled) return false;
+    rethrow;
+  } finally {
+    if (owner == null) lease.dispose();
   }
-  if (!context.mounted) return false;
-  await Navigator.of(
-    context,
-  ).push<void>(MaterialPageRoute(builder: (_) => const FinanceSetupScreen()));
-  final updated = await repository.overview();
-  return ready(updated);
+}
+
+String financeBankStatus(Map<String, dynamic>? overview) {
+  if (overview == null || !overview.containsKey('customer')) return 'UNKNOWN';
+  final customer = overview['customer'];
+  if (customer == null) return 'PENDING';
+  if (customer is! Map || customer['bankStatus'] is! String) return 'UNKNOWN';
+  return customer['bankStatus'] as String;
 }
 
 Uri flutterwaveConsentUri(String value) {
@@ -51,7 +85,13 @@ Uri flutterwaveConsentUri(String value) {
 }
 
 class FinanceSetupScreen extends StatefulWidget {
-  const FinanceSetupScreen({super.key, this.repository, this.openConsent});
+  const FinanceSetupScreen({
+    super.key,
+    this.repository,
+    this.openConsent,
+    this.onAbandoned,
+  });
+  final VoidCallback? onAbandoned;
   final Future<bool> Function(Uri)? openConsent;
   final FinanceRepository? repository;
   @override
@@ -61,296 +101,458 @@ class FinanceSetupScreen extends StatefulWidget {
 class _FinanceSetupScreenState extends State<FinanceSetupScreen>
     with WidgetsBindingObserver {
   late final _repo = widget.repository ?? FinanceRepository(getIt<ApiClient>());
-  Map<String, dynamic>? _overview;
-  Map<String, dynamic>? _pending;
+  Map<String, dynamic>? _overview, _pending, _identityDraft;
   List<Map<String, dynamic>> _operations = [];
-  bool _busy = false;
-  String? _error;
-  String? _consentUrl;
-  Map<String, dynamic>? _identityDraft;
-  bool _resumeRequested = false;
-  Map<String, dynamic> get _customer =>
-      (_overview?['customer'] as Map<String, dynamic>?) ?? {};
+  bool _busy = false,
+      _uncertain = false,
+      _fresh = false,
+      _sessionLost = false,
+      _formOpen = false,
+      _external = false;
+  String? _error, _consentUrl;
+  FinanceHandoffOwner? _lease, _anchor;
+  final _identityKey = GlobalKey<_IdentityFormState>();
+  Map<String, dynamic> get _customer => _overview?['customer'] is Map
+      ? Map<String, dynamic>.from(_overview!['customer'] as Map)
+      : {};
+  String get _bankStatus => financeBankStatus(_overview);
+  bool _eligible(Map<String, dynamic> value) {
+    final status = financeBankStatus(value);
+    final caps = value['capabilities'];
+    final customer = value['customer'];
+    if (caps is! Map) return false;
+    if (status == 'PENDING') {
+      return caps['bankingConfigured'] == true &&
+          caps['bankingProvider'] == 'flutterwave';
+    }
+    return status == 'READY' &&
+        customer is Map &&
+        customer['sudoStatus'] == 'PENDING' &&
+        customer['status'] != 'READY' &&
+        caps['configured'] == true;
+  }
+
   bool get _setupAvailable =>
-      ((_overview?['capabilities'] as Map<String, dynamic>?) ??
-          {})[_customer['bankStatus'] == 'READY'
-          ? 'configured'
-          : 'bankingConfigured'] ==
-      true;
+      !_uncertain &&
+      _fresh &&
+      !_sessionLost &&
+      _overview != null &&
+      _eligible(_overview!);
+  bool get _provisioning =>
+      _bankStatus == 'PROCESSING' || _customer['sudoStatus'] == 'PROCESSING';
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _initialize();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_run(_load));
+    });
   }
 
-  Future<void> _initialize() async {
-    await _load();
-    if (mounted && _provisioning) await _run(_refreshStatus);
+  void _retire(FinanceHandoffOwner owner) {
+    widget.onAbandoned?.call();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !identical(_lease, owner)) return;
+      _identityKey.currentState?.retire();
+      final anchor = _anchor;
+      final state = anchor?.session?.state;
+      final changed =
+          anchor?.session == null ||
+          anchor?.session?.enrollmentRevision != anchor?.revision ||
+          state is! SessionAuthenticated ||
+          state.user?.id != anchor?.account;
+      setState(() {
+        _busy = false;
+        _identityDraft = null;
+        _fresh = false;
+        _consentUrl = null;
+        _sessionLost = changed;
+        if (changed) {
+          _overview = null;
+          _operations = [];
+          _pending = null;
+        }
+        _error = changed
+            ? 'Your session changed. Reopen banking from your current account.'
+            : _uncertain
+            ? 'Submission was interrupted. Refresh status before trying again.'
+            : 'Banking setup paused. Refresh status to continue.';
+      });
+    });
   }
 
   @override
   void dispose() {
+    _lease?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed ||
-        (!_provisioning && _consentUrl == null)) {
+    if (state == AppLifecycleState.resumed && _external) {
+      if (_busy && (_lease?.active ?? false)) {
+        _resumeRequested = true;
+        return;
+      }
+      _external = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_busy && !_sessionLost) unawaited(_run(_refreshStatus));
+      });
+      WidgetsBinding.instance.scheduleFrame();
+    }
+  }
+
+  Future<void> _run(Future<void> Function(FinanceHandoffOwner) action) async {
+    if (_busy || _sessionLost || !mounted) return;
+    _lease?.dispose();
+    late FinanceHandoffOwner owner;
+    owner = FinanceHandoffOwner(
+      context,
+      session: _anchor?.session,
+      revision: _anchor?.revision,
+      account: _anchor?.account,
+      onRetired: () => _retire(owner),
+    );
+    _anchor ??= owner;
+    _lease = owner;
+    if (!owner.active) {
+      owner.retire();
       return;
     }
-    if (_busy) {
-      _resumeRequested = true;
-    } else {
-      _run(_refreshStatus);
-    }
-  }
-
-  Future<void> _load() async {
-    try {
-      final overview = await _repo.overview();
-      final consent =
-          (overview['customer'] as Map?)?['bankStatus'] == 'PROCESSING'
-          ? await _repo.bankConsent()
-          : null;
-      final operations = await _repo.list('operations');
-      final pending = await _repo.pending();
-      financeRevision.value++;
-      if (mounted) {
-        setState(() {
-          _overview = overview;
-          _consentUrl = consent?['consentUrl'] as String?;
-          _operations = operations;
-          _pending = pending;
-          _error = null;
-        });
-      }
-    } catch (error) {
-      if (mounted) {
-        setState(
-          () => _error = error is ApiFailure
-              ? error.message
-              : 'Could not load banking details.',
-        );
-      }
-    }
-  }
-
-  Future<void> _run(Future<void> Function() action) async {
-    setState(() => _busy = true);
-    try {
-      await action();
-      await _load();
-    } catch (error) {
-      await _load();
-      if (mounted) {
-        setState(
-          () => _error = error is ApiFailure
-              ? error.message
-              : 'Could not complete this action. Please retry.',
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _busy = false);
-        if (_resumeRequested) {
-          _resumeRequested = false;
-          if (_provisioning) await _run(_refreshStatus);
-        }
-      }
-    }
-  }
-
-  bool get _provisioning =>
-      _customer['bankStatus'] == 'PROCESSING' ||
-      _customer['sudoStatus'] == 'PROCESSING';
-  Future<void> _refreshStatus() async {
-    if (_provisioning || _customer['bankStatus'] == 'REVIEW') {
-      await _repo.post('identity/reconcile', {});
-    }
-    await _load();
-  }
-
-  Future<void> _recover() async {
-    final command = Map<String, dynamic>.from(_pending!['command'] as Map);
-    final passcode = await confirmFinance(
-      context,
-      reason:
-          'Retry ${command['kind']}: ${command['amount']} ${command['currency']}. Fee ${command['fee']}.',
-    );
-    if (passcode == null) return;
-    await _repo.execute(command, passcode);
-  }
-
-  Future<void> _setup() async {
-    final profile = await _repo.profile();
-    if (!mounted) return;
-    final data = await showModalBottomSheet<Map<String, dynamic>>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) => _IdentityForm(
-        initialPhone: profile['phone'] as String? ?? '',
-        initialValues: _identityDraft,
-        banks: const [],
-        needsBank: _customer['bankStatus'] != 'READY',
+    _repo.bindHandoff(
+      FinanceRequestScope(
+        cancel: owner.cancel,
+        isActive: () => owner.active,
+        owner: owner.account!,
       ),
     );
-    if (data == null) return;
-    _identityDraft = Map<String, dynamic>.from(data);
-    final phone = data.remove('phone') as String;
-    if (phone != profile['phone']) await _repo.updatePhone(phone);
-    if (_customer['bankStatus'] != 'READY') {
-      final result = await _repo.post('identity/bank/flutterwave', data);
-      _identityDraft = null;
-      final consentUrl = result['consentUrl'] as String?;
-      if (consentUrl != null) {
-        _consentUrl = consentUrl;
-        await _openConsent();
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await action(owner);
+    } catch (error) {
+      if (owner.active && mounted) {
+        setState(() {
+          _fresh = false;
+          _consentUrl = null;
+          final rejected =
+              error is ApiFailure && [400, 422].contains(error.statusCode);
+          if (rejected) _uncertain = false;
+          _error = _uncertain
+              ? 'We could not confirm submission. Refresh status before trying again.'
+              : error is ApiFailure
+              ? error.message
+              : 'Could not complete this action. Refresh status to retry.';
+        });
       }
-      return;
-    }
-    data.remove('accountNumber');
-    data.remove('bankCode');
-    data.remove('consent');
-    // The selected bank verifies identity before any Sudo cardholder is created.
-    // The separate Bonde SMS verification flag is not changed by this flow.
-    if (_customer['sudoStatus'] != 'READY') {
-      await _repo.post('identity/cardholder', data);
-      _identityDraft = null;
+    } finally {
+      if (mounted && identical(_lease, owner) && owner.active) {
+        setState(() => _busy = false);
+      }
     }
   }
 
-  Future<void> _openConsent() async {
+  Future<void> _load(FinanceHandoffOwner owner) async {
+    owner.check();
+    final overview = await _repo.overview();
+    owner.check();
+    if (overview['userId'] != owner.account) {
+      owner.retire();
+      return;
+    }
+    String? consentUrl, warning;
+    if (financeBankStatus(overview) == 'PROCESSING') {
+      try {
+        final consent = await _repo.bankConsent();
+        owner.check();
+        final value = consent['consentUrl'];
+        if (value != null) {
+          if (consent['processing'] != true || value is! String) {
+            throw const FormatException('Unconfirmed consent');
+          }
+          consentUrl = flutterwaveConsentUri(value).toString();
+        }
+      } catch (_) {
+        owner.check();
+        warning = 'Could not check consent status. Refresh status to retry.';
+      }
+    }
+    final operations = await _repo.list('operations');
+    owner.check();
+    final pending = await _repo.pending();
+    owner.check();
+    setState(() {
+      _overview = overview;
+      _operations = operations;
+      _pending = pending;
+      _consentUrl = consentUrl;
+      _fresh = true;
+      _uncertain = false;
+      _error = warning;
+    });
+    financeRevision.value++;
+  }
+
+  Future<void> _refreshStatus(FinanceHandoffOwner owner) async {
+    // Always read authoritative state before reconciling or allowing a new attempt.
+    await _load(owner);
+    owner.check();
+    if (_provisioning || _bankStatus == 'REVIEW') {
+      await _repo.post('identity/reconcile', {});
+      owner.check();
+      await _load(owner);
+    }
+  }
+
+  Future<void> _recover(FinanceHandoffOwner owner) async {
+    owner.check();
+    if (_pending == null) return;
+    final command = Map<String, dynamic>.from(_pending!['command'] as Map);
+    final passcode = await owner.navigate<String>(
+      () => confirmFinance(
+        context,
+        reason:
+            'Retry ${command['kind']}: ${command['amount']} ${command['currency']}. Fee ${command['fee']}.',
+      ),
+    );
+    owner.check();
+    if (passcode == null) return;
+    await _repo.execute(command, passcode);
+    owner.check();
+    await _load(owner);
+  }
+
+  Future<void> _setup(FinanceHandoffOwner owner) async {
+    await _load(owner);
+    owner.check();
+    if (!_setupAvailable) return;
+    final profile = await _repo.profile();
+    owner.check();
+    if (profile['id'] != owner.account || profile['emailVerified'] != true) {
+      owner.retire();
+      return;
+    }
+    TransitionRoute<Map<String, dynamic>>? route;
+    _formOpen = true;
+    Map<String, dynamic>? data;
+    try {
+      data = await owner.navigate<Map<String, dynamic>>(() async {
+        final result = await showModalBottomSheet<Map<String, dynamic>>(
+          context: context,
+          isScrollControlled: true,
+          useSafeArea: true,
+          showDragHandle: true,
+          builder: (sheetContext) {
+            route =
+                ModalRoute.of(sheetContext)
+                    as TransitionRoute<Map<String, dynamic>>?;
+            return _IdentityForm(
+              key: _identityKey,
+              owner: owner,
+              initialPhone: profile['phone'] as String? ?? '',
+              initialValues: _identityDraft,
+              needsBank: _bankStatus != 'READY',
+            );
+          },
+        );
+        await route?.completed;
+        return result;
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _formOpen = false);
+      } else {
+        _formOpen = false;
+      }
+    }
+    owner.check();
+    if (data == null) return;
+    _identityDraft = Map<String, dynamic>.from(data);
+    await _load(owner);
+    owner.check();
+    if (!_setupAvailable) return;
+    final payload = Map<String, dynamic>.from(data);
+    final phone = payload.remove('phone') as String;
+    if (phone != profile['phone']) {
+      await _repo.updatePhone(phone);
+      owner.check();
+    }
+    final bank = _bankStatus != 'READY';
+    if (!bank) {
+      payload.remove('accountNumber');
+      payload.remove('bankCode');
+      payload.remove('consent');
+    }
+    _uncertain = true;
+    final result = await _repo.post(
+      bank ? 'identity/bank/flutterwave' : 'identity/cardholder',
+      payload,
+    );
+    owner.check();
+    if (result['processing'] != true &&
+        result['ready'] != true &&
+        result['completed'] != true) {
+      throw const FormatException('Unconfirmed setup response');
+    }
+    _identityDraft = null;
+    await _load(owner);
+    owner.check();
+  }
+
+  Future<void> _openConsent(FinanceHandoffOwner owner) async {
+    await _load(owner);
+    owner.check();
+    if (_consentUrl == null) return;
     final uri = flutterwaveConsentUri(_consentUrl!);
+    _external = true;
     final opened =
         await (widget.openConsent?.call(uri) ??
             launchUrl(uri, mode: LaunchMode.externalApplication));
-    if (!opened) throw StateError('Could not open identity consent');
+    if (!owner.active) return;
+    if (!opened) {
+      _external = false;
+      throw StateError('Could not open identity consent');
+    }
+    // An inactive-only launcher return may arrive before its Future completes.
+    if (_resumeRequested) {
+      _resumeRequested = false;
+      _external = false;
+      await _refreshStatus(owner);
+    }
   }
 
+  bool _resumeRequested = false;
+
   @override
-  Widget build(BuildContext context) => BondeScaffold(
-    title: 'Banking & activity',
-    body: RefreshIndicator(
-      onRefresh: () => _run(_refreshStatus),
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          if (_error != null)
-            ErrorView(
-              message: _error!,
-              compact: _overview != null,
-              onRetry: _busy ? null : () => _run(_refreshStatus),
-            ),
-          if (_overview == null && _error == null) const BondePageSkeleton(),
-          if (_overview != null) ...[
-            WalletPanel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.account_balance_outlined,
-                    color: Brand.primary,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Banking verification',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 12),
-                  BondeStatusChip(
-                    label: _customer['bankStatus'] == 'REVIEW'
-                        ? 'Verification needs review'
-                        : _customer['bankStatus'] == 'READY'
-                        ? 'Bank account verified'
-                        : _provisioning
-                        ? 'Verification processing'
-                        : 'Verification required',
-                    color: _customer['bankStatus'] == 'READY'
-                        ? Brand.success
-                        : Brand.warning,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _customer['bankStatus'] == 'REVIEW'
-                        ? 'Your bank setup needs support review. Refresh to check for updates before trying again.'
-                        : _customer['status'] == 'READY'
-                        ? 'Your banking verification is complete.'
-                        : _customer['bankStatus'] == 'READY'
-                        ? 'Your deposit account is ready. Complete card setup using the same verified legal details.'
-                        : 'Verify your identity to receive bank deposits and issue cards. Bank setup may complete asynchronously; use Refresh status to check.',
-                  ),
-                  const SizedBox(height: 20),
-                  if (_customer['status'] != 'READY')
-                    BondeButton.primary(
-                      showProcessing: false,
-                      onPressed:
-                          _busy ||
-                              _provisioning ||
-                              _customer['bankStatus'] == 'REVIEW' ||
-                              !_setupAvailable
-                          ? null
-                          : () => _run(_setup),
-                      label: _customer['bankStatus'] == 'READY'
-                          ? 'Complete card setup'
-                          : 'Complete banking verification',
+  Widget build(BuildContext context) => PopScope<Object?>(
+    canPop: !_formOpen,
+    child: BondeScaffold(
+      title: 'Banking & activity',
+      body: RefreshIndicator(
+        onRefresh: () => _run(_refreshStatus),
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            if (_error != null)
+              ErrorView(
+                message: _error!,
+                compact: _overview != null,
+                onRetry: _busy || _sessionLost ? null : () => _run(_refreshStatus),
+              ),
+            if (_overview == null && _error == null) const BondePageSkeleton(),
+            if (_overview != null) ...[
+              WalletPanel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.account_balance_outlined,
+                      color: Brand.primary,
                     ),
-                  if (_consentUrl != null &&
-                      _customer['bankStatus'] == 'PROCESSING')
-                    BondeButton.primary(
-                      onPressed: _busy ? null : () => _run(_openConsent),
-                      label: 'Continue Flutterwave consent',
+                    const SizedBox(height: 16),
+                    Text(
+                      'Banking verification',
+                      style: Theme.of(context).textTheme.titleLarge,
                     ),
-                  if (_provisioning)
-                    const Text(
-                      'Complete BVN consent on Flutterwave, then return here. We check your verification when you return. You can also tap Refresh status.',
+                    const SizedBox(height: 12),
+                    BondeStatusChip(
+                      label: !_fresh || _bankStatus == 'UNKNOWN'
+                          ? 'Check status'
+                          : _bankStatus == 'REVIEW'
+                          ? 'Verification needs review'
+                          : _bankStatus == 'READY'
+                          ? 'Bank account verified'
+                          : _provisioning
+                          ? 'Verification processing'
+                          : 'Verification required',
+                      color: _bankStatus == 'READY'
+                          ? Brand.success
+                          : Brand.warning,
                     ),
-                  if (_customer['bankAccountNumber'] != null)
-                    ListTile(
-                      title: Text(
-                        '${_customer['bankName'] ?? 'Flutterwave'} · NGN',
+                    const SizedBox(height: 16),
+                    Text(
+                      !_fresh || _bankStatus == 'UNKNOWN'
+                          ? 'Refresh to confirm your banking status before starting setup.'
+                          : _bankStatus == 'REVIEW'
+                          ? 'Your bank setup needs support review. Refresh to check for updates before trying again.'
+                          : _customer['status'] == 'READY'
+                          ? 'Your banking verification is complete.'
+                          : _bankStatus == 'READY'
+                          ? 'Your deposit account is ready. Complete card setup using the same verified legal details.'
+                          : 'Verify your identity to receive bank deposits and issue cards. Bank setup may complete asynchronously; use Refresh status to check.',
+                    ),
+                    const SizedBox(height: 20),
+                    if (_customer['status'] != 'READY')
+                      BondeButton.primary(
+                        showProcessing: false,
+                        onPressed:
+                            _busy ||
+                                _provisioning ||
+                                _bankStatus == 'REVIEW' ||
+                                !_setupAvailable
+                            ? null
+                            : () => _run(_setup),
+                        label: _bankStatus == 'READY'
+                            ? 'Complete card setup'
+                            : 'Complete banking verification',
                       ),
-                      subtitle: Text(
-                        '${_customer['bankAccountName']}\n${_customer['bankAccountNumber']}',
+                    if (_consentUrl != null && _bankStatus == 'PROCESSING')
+                      BondeButton.primary(
+                        onPressed: _busy ? null : () => _run(_openConsent),
+                        label: 'Continue Flutterwave consent',
                       ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-            const Text('USD cards and conversion are currently unavailable.'),
-            if (_pending != null)
-              BondeButton.primary(
-                onPressed: _busy ? null : () => _run(_recover),
-                label: 'Recover pending action',
-              ),
-            const SizedBox(height: 20),
-            Text(
-              'Recent financial actions',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            if (_operations.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
-                child: Text('No financial actions yet.'),
-              ),
-            for (final operation in _operations)
-              ListTile(
-                title: Text('${operation['kind']} · ${operation['status']}'),
-                subtitle: Text(
-                  '${operation['amount']} ${operation['currency']} · Fee ${operation['fee']}\n${operation['id']}',
+                    if (_provisioning)
+                      Text(
+                        _consentUrl == null
+                            ? 'Waiting for a provider update. Refresh status to check your next step.'
+                            : 'Complete BVN consent on Flutterwave, then return here. We check your verification when you return. You can also tap Refresh status.',
+                      ),
+                    if (_customer['bankAccountNumber'] != null)
+                      ListTile(
+                        title: Text(
+                          '${_customer['bankName'] ?? 'Flutterwave'} · NGN',
+                        ),
+                        subtitle: Text(
+                          '${_customer['bankAccountName']}\n${_customer['bankAccountNumber']}',
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            BondeButton.outlined(
-              onPressed: _busy ? null : () => _run(_refreshStatus),
-              label: 'Refresh status',
-            ),
+              const SizedBox(height: 20),
+              const Text('USD cards and conversion are currently unavailable.'),
+              if (_pending != null)
+                BondeButton.primary(
+                  onPressed: _busy ? null : () => _run(_recover),
+                  label: 'Recover pending action',
+                ),
+              const SizedBox(height: 20),
+              Text(
+                'Recent financial actions',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              if (_operations.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  child: Text('No financial actions yet.'),
+                ),
+              for (final operation in _operations)
+                ListTile(
+                  title: Text('${operation['kind']} · ${operation['status']}'),
+                  subtitle: Text(
+                    '${operation['amount']} ${operation['currency']} · Fee ${operation['fee']}\n${operation['id']}',
+                  ),
+                ),
+              BondeButton.outlined(
+                onPressed: _busy ? null : () => _run(_refreshStatus),
+                label: 'Refresh status',
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     ),
   );
@@ -358,20 +560,65 @@ class _FinanceSetupScreenState extends State<FinanceSetupScreen>
 
 class _IdentityForm extends StatefulWidget {
   const _IdentityForm({
+    super.key,
+    required this.owner,
     required this.initialPhone,
     this.initialValues,
-    this.banks = const [],
     this.needsBank = true,
   });
+  final FinanceHandoffOwner owner;
   final Map<String, dynamic>? initialValues;
   final bool needsBank;
-  final List<Map<String, dynamic>> banks;
   final String initialPhone;
   @override
   State<_IdentityForm> createState() => _IdentityFormState();
 }
 
 class _IdentityFormState extends State<_IdentityForm> {
+  bool _settled = false, _retired = false, _dateOpen = false;
+  bool get _active =>
+      mounted &&
+      !_settled &&
+      !_retired &&
+      widget.owner.owned &&
+      (ModalRoute.of(context)?.isCurrent ?? true);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_settled &&
+        !_dateOpen &&
+        !(ModalRoute.of(context)?.isCurrent ?? true)) {
+      widget.owner.retire();
+    }
+  }
+
+  void retire() {
+    if (!mounted) return;
+    setState(() {
+      _retired = true;
+      for (final c in fields.values) {
+        c.clear();
+      }
+      _consent = false;
+    });
+    if (!_settled && (ModalRoute.of(context)?.isCurrent ?? false)) {
+      _settled = true;
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _submit() {
+    if (!_active) return;
+    if (_form.currentState!.validate()) {
+      setState(() => _settled = true);
+      Navigator.pop(context, <String, dynamic>{
+        for (final field in fields.entries) field.key: field.value.text.trim(),
+        'identityType': _type,
+        if (widget.needsBank) 'consent': _consent,
+      });
+    }
+  }
+
   final _form = GlobalKey<FormState>();
   late final fields = {
     'phone': TextEditingController(
@@ -402,6 +649,8 @@ class _IdentityFormState extends State<_IdentityForm> {
   }
 
   Future<void> _pickDate() async {
+    if (!_active) return;
+    _dateOpen = true;
     final now = DateUtils.dateOnly(DateTime.now());
     final initial = DateTime.tryParse(fields['dob']!.text);
     final date = await showDatePicker(
@@ -415,180 +664,253 @@ class _IdentityFormState extends State<_IdentityForm> {
       initialDatePickerMode: DatePickerMode.year,
       helpText: 'Select date of birth',
     );
-    if (date != null && mounted) {
+    _dateOpen = false;
+    if (date != null && _active) {
       fields['dob']!.text =
           '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     }
   }
 
+  void _close() {
+    if (mounted && !_settled && (ModalRoute.of(context)?.isCurrent ?? false)) {
+      setState(() => _settled = true);
+      Navigator.pop(context);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: MediaQuery.sizeOf(context).height * .9,
-    child: Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        20,
-        20,
-        MediaQuery.viewInsetsOf(context).bottom + 20,
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight:
+            MediaQuery.sizeOf(context).height -
+            MediaQuery.viewInsetsOf(context).bottom -
+            MediaQuery.paddingOf(context).top -
+            24,
       ),
-      child: SingleChildScrollView(
-        child: Form(
-          key: _form,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Identity & bank setup',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here after completing consent; we will check your verification.',
-              ),
-              const SizedBox(height: 20),
-              DropdownButtonFormField<String>(
-                decoration: const InputDecoration(labelText: 'Identity type'),
-                initialValue: _type,
-                items: [
-                  const DropdownMenuItem(value: 'BVN', child: Text('BVN')),
-                ],
-                onChanged: (value) => setState(() => _type = value!),
-              ),
-              for (final field in fields.entries)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: TextFormField(
-                    key: ValueKey('identity-${field.key}'),
-                    controller: field.value,
-                    readOnly: field.key == 'dob',
-                    onTap: field.key == 'dob' ? _pickDate : null,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    obscureText:
-                        field.key == 'identityNumber' ||
-                        field.key == 'accountNumber',
-                    keyboardType: field.key == 'phone'
-                        ? TextInputType.phone
-                        : [
-                            'dob',
-                            'identityNumber',
-                            'accountNumber',
-                            'postalCode',
-                          ].contains(field.key)
-                        ? TextInputType.number
-                        : TextInputType.text,
-                    inputFormatters: field.key == 'identityNumber'
-                        ? [
-                            FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(11),
-                          ]
-                        : null,
-                    textInputAction: TextInputAction.next,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    decoration: InputDecoration(
-                      floatingLabelBehavior: FloatingLabelBehavior.always,
-                      hintText: field.key == 'dob'
-                          ? 'Choose your date of birth'
-                          : null,
-                      helperText: field.key == 'identityNumber'
-                          ? 'Enter all 11 digits of your BVN.'
-                          : null,
-                      errorMaxLines: 3,
-                      suffixIcon: field.key == 'dob'
-                          ? IconButton(
-                              tooltip: 'Choose date of birth',
-                              icon: const Icon(Icons.calendar_month_outlined),
-                              onPressed: _pickDate,
-                            )
-                          : null,
-                      labelText: const {
-                        'phone': 'Contact phone (+234...)',
-                        'firstName': 'Legal first name',
-                        'lastName': 'Legal last name',
-                        'dob': 'Date of birth',
-                        'identityNumber': 'BVN (11 digits)',
-                        'accountNumber': 'Your existing bank account number',
-                        'line1': 'Residential address',
-                        'city': 'City',
-                        'state': 'State',
-                        'postalCode': 'Postal code',
-                      }[field.key],
-                    ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return field.key == 'dob'
-                            ? 'Choose your date of birth from the calendar.'
-                            : field.key == 'identityNumber'
-                            ? 'Enter your 11-digit BVN.'
-                            : 'Please complete this field.';
-                      }
-                      if (field.key == 'accountNumber' &&
-                          !RegExp(r'^\d{10}$').hasMatch(value.trim())) {
-                        return 'Enter your 10-digit account number';
-                      }
-                      if (field.key == 'dob' && !validBirthDate(value.trim())) {
-                        return 'Choose your correct date of birth from the calendar. It must be before today.';
-                      }
-                      if (field.key == 'phone' &&
-                          !RegExp(
-                            r'^\+[1-9]\d{7,14}$',
-                          ).hasMatch(value.trim())) {
-                        return 'Use international format, for example +234...';
-                      }
-                      if (field.key == 'identityNumber' &&
-                          !RegExp(r'^\d{11}$').hasMatch(value.trim())) {
-                        return 'Your BVN must contain exactly 11 digits. You entered ${value.trim().length}.';
-                      }
-                      return null;
-                    },
-                  ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: IconButton(
+                  key: const ValueKey('legacy-identity-close'),
+                  tooltip: 'Close identity setup',
+                  onPressed: _settled ? null : _close,
+                  icon: const Icon(Icons.close),
                 ),
-              const SizedBox(height: 20),
-              if (widget.needsBank)
-                FormField<bool>(
-                  validator: (_) => _consent
-                      ? null
-                      : 'Consent is required to create your deposit account',
-                  builder: (state) => Column(
+              ),
+            ),
+          ),
+          if (_retired)
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: Text('Setup paused. Close and refresh status.'),
+            )
+          else
+            Flexible(
+              fit: FlexFit.loose,
+              child: SingleChildScrollView(
+                key: const ValueKey('legacy-identity-scroll'),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                child: Form(
+                  key: _form,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        value: _consent,
-                        title: const Text(
-                          'I consent to Flutterwave validating my identity and creating a dedicated deposit account.',
-                        ),
-                        onChanged: (v) {
-                          setState(() => _consent = v ?? false);
-                          state.didChange(v);
-                        },
+                      Text(
+                        'Identity & bank setup',
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      if (state.hasError)
-                        Text(
-                          state.errorText!,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Use your legal details and BVN. Flutterwave opens a secure consent page to verify your BVN. Return here after completing consent; we will check your verification.',
+                      ),
+                      const SizedBox(height: 20),
+                      DropdownButtonFormField<String>(
+                        decoration: const InputDecoration(
+                          labelText: 'Identity type',
+                        ),
+                        initialValue: _type,
+                        items: [
+                          const DropdownMenuItem(
+                            value: 'BVN',
+                            child: Text('BVN'),
+                          ),
+                        ],
+                        onChanged: (value) => setState(() => _type = value!),
+                      ),
+                      for (final field in fields.entries)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: TextFormField(
+                            key: ValueKey('identity-${field.key}'),
+                            controller: field.value,
+                            readOnly: field.key == 'dob',
+                            onTap: field.key == 'dob' ? _pickDate : null,
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            obscureText:
+                                field.key == 'identityNumber' ||
+                                field.key == 'accountNumber',
+                            keyboardType: field.key == 'phone'
+                                ? TextInputType.phone
+                                : [
+                                    'dob',
+                                    'identityNumber',
+                                    'accountNumber',
+                                    'postalCode',
+                                  ].contains(field.key)
+                                ? TextInputType.number
+                                : TextInputType.text,
+                            inputFormatters: field.key == 'identityNumber'
+                                ? [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(11),
+                                  ]
+                                : null,
+                            textInputAction: TextInputAction.next,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            decoration: InputDecoration(
+                              floatingLabelBehavior:
+                                  FloatingLabelBehavior.always,
+                              hintText: field.key == 'dob'
+                                  ? 'Choose your date of birth'
+                                  : null,
+                              helperText: field.key == 'identityNumber'
+                                  ? 'Enter all 11 digits of your BVN.'
+                                  : null,
+                              errorMaxLines: 3,
+                              suffixIcon: field.key == 'dob'
+                                  ? IconButton(
+                                      tooltip: 'Choose date of birth',
+                                      icon: const Icon(
+                                        Icons.calendar_month_outlined,
+                                      ),
+                                      onPressed: _pickDate,
+                                    )
+                                  : null,
+                              labelText: const {
+                                'phone': 'Contact phone (+234...)',
+                                'firstName': 'Legal first name',
+                                'lastName': 'Legal last name',
+                                'dob': 'Date of birth',
+                                'identityNumber': 'BVN (11 digits)',
+                                'accountNumber':
+                                    'Your existing bank account number',
+                                'line1': 'Residential address',
+                                'city': 'City',
+                                'state': 'State',
+                                'postalCode': 'Postal code',
+                              }[field.key],
+                            ),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return field.key == 'dob'
+                                    ? 'Choose your date of birth from the calendar.'
+                                    : field.key == 'identityNumber'
+                                    ? 'Enter your 11-digit BVN.'
+                                    : 'Please complete this field.';
+                              }
+                              if (field.key == 'accountNumber' &&
+                                  !RegExp(r'^\d{10}$').hasMatch(value.trim())) {
+                                return 'Enter your 10-digit account number';
+                              }
+                              if (field.key == 'dob' &&
+                                  !validBirthDate(value.trim())) {
+                                return 'Choose your correct date of birth from the calendar. It must be before today.';
+                              }
+                              if (field.key == 'phone' &&
+                                  !RegExp(
+                                    r'^\+[1-9]\d{7,14}$',
+                                  ).hasMatch(value.trim())) {
+                                return 'Use international format, for example +234...';
+                              }
+                              if (field.key == 'identityNumber' &&
+                                  !RegExp(r'^\d{11}$').hasMatch(value.trim())) {
+                                return 'Your BVN must contain exactly 11 digits. You entered ${value.trim().length}.';
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                      const SizedBox(height: 20),
+                      if (widget.needsBank)
+                        FormField<bool>(
+                          validator: (_) => _consent
+                              ? null
+                              : 'Consent is required to create your deposit account',
+                          builder: (state) => Column(
+                            children: [
+                              CheckboxListTile(
+                                contentPadding: EdgeInsets.zero,
+                                value: _consent,
+                                title: const Text(
+                                  'I consent to Flutterwave validating my identity and creating a dedicated deposit account.',
+                                ),
+                                onChanged: (v) {
+                                  setState(() => _consent = v ?? false);
+                                  state.didChange(v);
+                                },
+                              ),
+                              if (state.hasError)
+                                Text(
+                                  state.errorText!,
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.error,
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                     ],
                   ),
                 ),
-              BondeButton.primary(
-                onPressed: () {
-                  if (_form.currentState!.validate()) {
-                    Navigator.pop(context, <String, dynamic>{
-                      for (final field in fields.entries)
-                        field.key: field.value.text.trim(),
-                      'identityType': _type,
-                      if (widget.needsBank) 'consent': _consent,
-                    });
-                  }
-                },
-                label: 'Continue verification',
               ),
-            ],
-          ),
-        ),
+            ),
+          if (!_retired)
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                8,
+                20,
+                16 + MediaQuery.paddingOf(context).bottom,
+              ),
+              child: FilledButton(
+                key: const ValueKey('legacy-identity-continue'),
+                onPressed: _settled ? null : _submit,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 56),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
+                  textStyle: const TextStyle(
+                    fontFamily: 'Geist',
+                    fontSize: 16,
+                    height: 24 / 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  'Continue verification',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+        ],
       ),
     ),
   );

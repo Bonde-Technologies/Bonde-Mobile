@@ -14,6 +14,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../finance/finance_confirmation.dart';
+import '../../finance/finance_handoff_owner.dart';
+import '../../finance/finance_repository.dart';
 import '../../finance/finance_setup_screen.dart';
 import '../cards_list_cubit.dart';
 import '../create_card_cubit.dart';
@@ -44,6 +46,9 @@ class CreateCardScreen extends StatefulWidget {
 class _CreateCardScreenState extends State<CreateCardScreen> {
   late final CreateCardCubit _cubit;
   bool _noticeOpen = false;
+  FinanceHandoffOwner? _bankingIntent;
+  bool _handoffBusy = false;
+  bool _handoffPaused = false;
 
   @override
   void initState() {
@@ -56,6 +61,7 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
 
   @override
   void dispose() {
+    _bankingIntent?.dispose();
     if (widget.cubit == null) _cubit.close();
     super.dispose();
   }
@@ -91,40 +97,79 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
   }
 
   Future<void> _submit() async {
-    final access = _cubit.state.access;
-    if (access?.customerReady != true) {
-      await Navigator.of(context).push<void>(
-        MaterialPageRoute(builder: (_) => const FinanceSetupScreen()),
-      );
-      if (!mounted) return;
-      if (!await _cubit.checkAccess()) return;
-      if (!mounted || _cubit.state.access?.customerReady != true) return;
-    }
-    if (_cubit.state.access?.configured != true) {
-      getIt<UiFeedbackService>().showSnackBar(
-        'Card issuance is currently unavailable.',
-        type: FeedbackType.error,
-      );
+    if (_handoffBusy) return;
+    _bankingIntent?.dispose();
+    final owner = _bankingIntent = FinanceHandoffOwner(
+      context,
+      onRetired: () {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _handoffPaused = true);
+        });
+        WidgetsBinding.instance.scheduleFrame();
+      },
+    );
+    if (!owner.active) {
+      owner.dispose();
       return;
     }
-    final quotedFee = _cubit.state.issueFee;
-    final passcode = await confirmFinance(
-      context,
-      reason:
-          'Create an NGN ${_cubit.state.brand ?? 'virtual'} card. Issuance fee: $quotedFee NGN. You can allocate spending funds after issuance.',
-    );
-    if (!mounted || passcode == null) return;
-    final bool created = await _cubit.submit(
-      passcode: passcode,
-      quotedFee: quotedFee,
-    );
-    if (!mounted || !created) return;
-    getIt<UiFeedbackService>().showSnackBar(
-      'Card request submitted. Refresh to check its status.',
-      type: FeedbackType.success,
-    );
-    if (mounted && Navigator.of(context).canPop()) {
-      context.pop(true);
+    _cubit.bindHandoff(() => owner.active);
+    setState(() => _handoffBusy = true);
+    try {
+      if (!await _cubit.checkAccess() || !owner.active) return;
+      final access = _cubit.state.access;
+      if (access?.customerReady != true) {
+        await owner.navigate<void>(
+          () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => FinanceSetupScreen(onAbandoned: owner.retire),
+            ),
+          ),
+        );
+        if (!mounted || !owner.active) return;
+        if (!await _cubit.checkAccess()) return;
+        if (!mounted ||
+            !owner.active ||
+            _cubit.state.access?.customerReady != true) {
+          return;
+        }
+      }
+      if (_cubit.state.access?.configured != true) {
+        getIt<UiFeedbackService>().showSnackBar(
+          'Card issuance is currently unavailable.',
+          type: FeedbackType.error,
+        );
+        return;
+      }
+      final quotedFee = _cubit.state.issueFee;
+      final passcode = await owner.navigate<String>(
+        () => confirmFinance(
+          context,
+          reason:
+              'Create an NGN ${_cubit.state.brand ?? 'virtual'} card. Issuance fee: $quotedFee NGN. You can allocate spending funds after issuance.',
+        ),
+      );
+      if (!mounted || !owner.active || passcode == null) return;
+      _cubit.bindHandoff(() => owner.active);
+      final bool created = await withFinanceHandoff(
+        FinanceRequestScope(
+          cancel: owner.cancel,
+          isActive: () => owner.active,
+          owner: owner.account!,
+        ),
+        () => _cubit.submit(passcode: passcode, quotedFee: quotedFee),
+      );
+      if (!mounted || !owner.active || !created) return;
+      getIt<UiFeedbackService>().showSnackBar(
+        'Card request submitted. Refresh to check its status.',
+        type: FeedbackType.success,
+      );
+      if (mounted && Navigator.of(context).canPop()) {
+        context.pop(true);
+      }
+    } finally {
+      _cubit.bindHandoff(null);
+      owner.dispose();
+      if (mounted) setState(() => _handoffBusy = false);
     }
   }
 
@@ -140,82 +185,109 @@ class _CreateCardScreenState extends State<CreateCardScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider<CreateCardCubit>.value(
-    value: _cubit,
-    child: BlocConsumer<CreateCardCubit, CreateCardState>(
-      listener: (context, state) {
-        if (!state.checkingAccess && state.creationBlocked) {
-          _showLimit();
-        }
-        if (state.error case final String message?) {
-          getIt<UiFeedbackService>().showSnackBar(
-            message,
-            type: FeedbackType.error,
-          );
-        }
-      },
-      builder: (context, state) => BondeScaffold(
-        title: 'Create new card',
-        leading: Center(
-          child: BondeBackButton(onPressed: () => _handleBack(state.step)),
-        ),
-        bottomNavigationBar: SafeArea(
-          top: false,
-          minimum: EdgeInsets.fromLTRB(
-            context.dsW(20),
-            context.dsH(12),
-            context.dsW(20),
-            context.dsH(12),
-          ),
-          child: BondeButton.primary(
-            label: switch (state.step) {
-              CreateCardStep.details => 'Continue',
-              CreateCardStep.rules => 'Continue',
-              CreateCardStep.review => 'Create Card',
-            },
-            isLoading: state.isSubmitting,
-            onPressed: state.isSubmitting || state.checkingAccess
-                ? null
-                : () => _handleCta(state.step),
-          ),
-        ),
-        body: state.checkingAccess && state.access == null
-            ? Padding(
-                padding: EdgeInsets.all(context.dsW(20)),
-                child: Column(
-                  children: [
-                    SkeletonBox(height: context.dsH(24)),
-                    SizedBox(height: context.dsH(24)),
-                    const SkeletonListRow(),
-                    const SkeletonListRow(),
-                    const SkeletonListRow(),
-                  ],
+  Widget build(BuildContext context) => _handoffPaused
+      ? BondeScaffold(
+          title: 'Create new card',
+          body: Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(20),
+                child: Text(
+                  'Card setup paused. Check Banking & activity before starting a new request.',
                 ),
-              )
-            : Column(
-                children: <Widget>[
-                  _StepHeader(step: state.step),
-                  Expanded(
-                    child: switch (state.step) {
-                      CreateCardStep.details => CreateCardDetailsStep(
-                        state: state,
-                        cubit: _cubit,
-                      ),
-                      CreateCardStep.rules => CreateCardRulesStep(
-                        state: state,
-                        cubit: _cubit,
-                      ),
-                      CreateCardStep.review => CreateCardReviewStep(
-                        state: state,
-                        onEdit: _cubit.goTo,
-                      ),
-                    },
-                  ),
-                ],
               ),
-      ),
-    ),
-  );
+              TextButton(
+                onPressed: () {
+                  final router = GoRouter.maybeOf(context);
+                  if (router != null) {
+                    router.go(AppRoutes.cards);
+                  } else {
+                    Navigator.of(context).maybePop();
+                  }
+                },
+                child: const Text('Back to cards'),
+              ),
+            ],
+          ),
+        )
+      : BlocProvider<CreateCardCubit>.value(
+          value: _cubit,
+          child: BlocConsumer<CreateCardCubit, CreateCardState>(
+            listener: (context, state) {
+              if (!state.checkingAccess && state.creationBlocked) {
+                _showLimit();
+              }
+              if (state.error case final String message?) {
+                getIt<UiFeedbackService>().showSnackBar(
+                  message,
+                  type: FeedbackType.error,
+                );
+              }
+            },
+            builder: (context, state) => BondeScaffold(
+              title: 'Create new card',
+              leading: Center(
+                child: BondeBackButton(
+                  onPressed: () => _handleBack(state.step),
+                ),
+              ),
+              bottomNavigationBar: SafeArea(
+                top: false,
+                minimum: EdgeInsets.fromLTRB(
+                  context.dsW(20),
+                  context.dsH(12),
+                  context.dsW(20),
+                  context.dsH(12),
+                ),
+                child: BondeButton.primary(
+                  label: switch (state.step) {
+                    CreateCardStep.details => 'Continue',
+                    CreateCardStep.rules => 'Continue',
+                    CreateCardStep.review => 'Create Card',
+                  },
+                  isLoading: state.isSubmitting || _handoffBusy,
+                  onPressed: state.isSubmitting || state.checkingAccess
+                      ? null
+                      : () => _handleCta(state.step),
+                ),
+              ),
+              body: state.checkingAccess && state.access == null
+                  ? Padding(
+                      padding: EdgeInsets.all(context.dsW(20)),
+                      child: Column(
+                        children: [
+                          SkeletonBox(height: context.dsH(24)),
+                          SizedBox(height: context.dsH(24)),
+                          const SkeletonListRow(),
+                          const SkeletonListRow(),
+                          const SkeletonListRow(),
+                        ],
+                      ),
+                    )
+                  : Column(
+                      children: <Widget>[
+                        _StepHeader(step: state.step),
+                        Expanded(
+                          child: switch (state.step) {
+                            CreateCardStep.details => CreateCardDetailsStep(
+                              state: state,
+                              cubit: _cubit,
+                            ),
+                            CreateCardStep.rules => CreateCardRulesStep(
+                              state: state,
+                              cubit: _cubit,
+                            ),
+                            CreateCardStep.review => CreateCardReviewStep(
+                              state: state,
+                              onEdit: _cubit.goTo,
+                            ),
+                          },
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        );
 }
 
 /// `STEP n OF 3` + caption + three-segment progress bar fixed above the body.

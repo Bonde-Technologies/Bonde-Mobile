@@ -1,14 +1,14 @@
 # KYC remediation register
 
-**Current:** [Submission receipt/timeline review](segments/15-kyc-submission/review.html),implemented awaiting visual review.
+**Current:** [Legacy Banking & activity ownership review](segments/16-legacy-banking-handoff/review.html),implemented awaiting visual/native/live review.
 
-**Earlier:** [Entry/cards and Settings/Profile navigation](segments/14-kyc-entry/review.html).
+**Earlier:** [Entry/cards](segments/14-kyc-entry/review.html) and [Submission receipt/timeline](segments/15-kyc-submission/review.html).
 
 **Approved journey:** existing banking verification. Active BVN,explanatory NIN,required legal details and explicit Flutterwave consent. No NIN collection or new provider contract.
 
-**Next proposed:** [Legacy Banking & activity handoff ownership](next-fix-kyc-legacy-handoff.md),not started.
+**Next proposed:** [Home header,balance and verification reminder](next-fix-home-header-balance.md),not started.
 
-20 KYC findings tracked. Original observations remain unchanged;implementation progress is separate.
+21 KYC findings tracked. Original observations remain unchanged;implementation progress is separate.
 
 | ID | Area | Progress |
 |---|---|---|
@@ -24,13 +24,14 @@
 | KYC-010 | Submitted-state presentation and message | kyc_receipt_implemented_pending_visual_review |
 | KYC-011 | Verification progress timeline | kyc_receipt_implemented_pending_visual_review |
 | KYC-012 | Return action after submission | kyc_receipt_implemented_pending_visual_review |
-| KYC-013 | Bank verification versus cardholder completion | kyc_entry_receipt_implemented_legacy_followup_pending |
-| KYC-014 | Unspecified error, review and unavailable states | kyc_entry_receipt_implemented_legacy_followup_pending |
+| KYC-013 | Bank verification versus cardholder completion | legacy_handoff_implemented_pending_visual_native_live_review |
+| KYC-014 | Unspecified error, review and unavailable states | legacy_handoff_implemented_pending_visual_native_live_review |
 | KYC-015 | Reference BVN example length | kyc_entry_implemented_pending_visual_review |
 | KYC-016 | Repeated submission progress panels | kyc_receipt_implemented_pending_visual_review |
 | KYC-017 | NIN privacy copy wording | kyc_entry_implemented_pending_visual_review |
-| KYC-018 | KYC initiation can outlive its entry owner | kyc_entry_implemented_pending_visual_review |
+| KYC-018 | KYC initiation can outlive its entry owner | legacy_handoff_implemented_pending_visual_native_live_review |
 | KYC-019 | Settings verification entry is missing and Profile copy suggests unsupported NIN banking | kyc_entry_implemented_pending_visual_review |
-| KYC-020 | Incomplete customer data is inferred as a fresh banking setup | kyc_receipt_implemented_pending_visual_review |
+| KYC-020 | Incomplete customer data is inferred as a fresh banking setup | legacy_handoff_implemented_pending_visual_native_live_review |
+| KYC-021 | Readiness and caller continuation outlive their original owner | legacy_handoff_implemented_pending_visual_native_live_review |
 
-KYC-018 is mitigated on the new KYC route;legacy Banking & activity/wallet/card callers remain the next ownership follow-up. Native hosted-browser,physical Android/iOS and live-provider validation remain unverified.
+Legacy wallet/card ownership is now covered by controlled delayed-reply,session/lifecycle/navigation and recovery-key checks. Physical Android/iOS,native hosted-browser and live-provider validation remain unverified.

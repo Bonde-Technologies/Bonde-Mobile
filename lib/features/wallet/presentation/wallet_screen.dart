@@ -10,6 +10,7 @@ import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_status_chip.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../finance/finance_handoff_owner.dart';
 import '../../finance/finance_setup_screen.dart';
 import '../../home/data/home_models.dart';
 import '../data/wallet_insights.dart';
@@ -37,6 +38,7 @@ class _WalletScreenState extends State<WalletScreen>
   String? _error;
   bool _loading = false;
   Map<String, dynamic>? _banking;
+  FinanceHandoffOwner? _bankingIntent;
   @override
   void initState() {
     super.initState();
@@ -47,6 +49,7 @@ class _WalletScreenState extends State<WalletScreen>
 
   @override
   void dispose() {
+    _bankingIntent?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     walletRevision.removeListener(_load);
     super.dispose();
@@ -184,11 +187,26 @@ class _WalletScreenState extends State<WalletScreen>
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () async {
-                      await walletPush<void>(
+                      if (_bankingIntent?.owned ?? false) return;
+                      _bankingIntent?.dispose();
+                      final owner = _bankingIntent = FinanceHandoffOwner(
                         context,
-                        const FinanceSetupScreen(),
                       );
-                      if (mounted) await _load();
+                      if (!owner.active) {
+                        owner.dispose();
+                        return;
+                      }
+                      try {
+                        await owner.navigate<void>(
+                          () => walletPush<void>(
+                            context,
+                            FinanceSetupScreen(onAbandoned: owner.retire),
+                          ),
+                        );
+                        if (mounted && owner.active) await _load();
+                      } finally {
+                        owner.dispose();
+                      }
                     },
                     child: WalletPanel(
                       child: Row(

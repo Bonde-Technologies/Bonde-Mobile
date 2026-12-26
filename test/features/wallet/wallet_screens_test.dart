@@ -24,6 +24,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/viewport.dart';
 
 class MockRepo extends Mock implements WalletRepository {}
@@ -46,6 +47,7 @@ Map<String, dynamic> wallet() => {
   'currency': 'NGN',
 };
 void main() {
+  setUpAll(() => registerFallbackValue(CancelToken()));
   late MockRepo repo;
   setUp(() {
     repo = MockRepo();
@@ -83,10 +85,13 @@ void main() {
     setDesignViewport(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        home: screen,
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          home: screen,
+        ),
+        id: 'owner',
       ),
     );
     await tester.pumpAndSettle();
@@ -138,9 +143,17 @@ void main() {
       FlutterSecureStorage.setMockInitialValues({});
       final overview = Completer<Response<Map<String, dynamic>>>();
       when(
-        () => api.get<Map<String, dynamic>>('/finance/overview'),
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) => overview.future);
-      when(() => api.get<List<dynamic>>('/finance/operations')).thenAnswer(
+      when(
+        () => api.get<List<dynamic>>(
+          '/finance/operations',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => Response(
           data: <dynamic>[],
           requestOptions: RequestOptions(path: '/finance/operations'),
@@ -193,12 +206,77 @@ void main() {
     await tester.tap(find.text('Continue'));
     expect(result, '100.00');
   });
+  for (final interruption in ['background', 'dispose']) {
+    testWidgets(
+      'funding quote reply does not fetch another account or navigate after $interruption',
+      (tester) async {
+        final api = MockApi();
+        getIt.registerSingleton<ApiClient>(api);
+        when(
+          () => api.get<Map<String, dynamic>>(
+            '/finance/overview',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: 'fixture'),
+            data: {
+              'userId': 'owner',
+              'customer': {'bankStatus': 'READY', 'status': 'PENDING'},
+            },
+          ),
+        );
+        final gate = Completer<DepositQuote>();
+        when(() => repo.depositQuote('100.00')).thenAnswer((_) => gate.future);
+        await pump(tester, FundWalletScreen(repository: repo));
+        await tester.tap(find.text('₦100.00'));
+        await tester.pump();
+        await tester.tap(find.text('Continue'));
+        await tester.pump();
+        if (interruption == 'background') {
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.paused,
+          );
+          await tester.pump();
+        } else {
+          await tester.pumpWidget(const SizedBox());
+        }
+        gate.complete(
+          DepositQuote.fromJson({
+            'currency': 'NGN',
+            'feeBearer': 'customer',
+            'walletCredit': '100.00',
+            'bondeFee': '2.00',
+            'flutterwaveFee': '2.08',
+            'vat': '0.16',
+            'totalToSend': '104.24',
+          }),
+        );
+        await tester.pumpAndSettle();
+        verifyNever(() => repo.depositAccount());
+        expect(find.text('Funding Details'), findsNothing);
+        if (interruption == 'background') {
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.resumed,
+          );
+          await tester.pumpAndSettle();
+          expect(find.textContaining('Funding setup paused.'), findsOneWidget);
+        }
+      },
+    );
+  }
+
   testWidgets(
     'funding uses verified bank details before cardholder setup and does not create a deposit',
     (tester) async {
       final api = MockApi();
       getIt.registerSingleton<ApiClient>(api);
-      when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenAnswer(
+      when(
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => Response(
           data: {
             'userId': 'owner',
@@ -544,11 +622,14 @@ void main() {
       setViewport(tester, viewport.size);
       mockImageAssets(tester);
       await tester.pumpWidget(
-        MaterialApp(
-          theme: BondeTheme.dark(),
-          home: Scaffold(
-            body: WalletAmountEntry(currency: 'NGN', onContinue: (_) {}),
+        ownedFinance(
+          MaterialApp(
+            theme: BondeTheme.dark(),
+            home: Scaffold(
+              body: WalletAmountEntry(currency: 'NGN', onContinue: (_) {}),
+            ),
           ),
+          id: 'owner',
         ),
       );
       await tester.pumpAndSettle();

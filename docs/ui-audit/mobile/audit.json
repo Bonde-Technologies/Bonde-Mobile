@@ -161,8 +161,8 @@
       "segment": "KYC",
       "status": "reviewed_with_confirmed_differences_and_design_questions",
       "frames": [
-        "BVN & ID \u2014 Your BVN & NIN Details",
-        "BVN & ID \u2014 Document submitted"
+        "BVN & ID — Your BVN & NIN Details",
+        "BVN & ID — Document submitted"
       ],
       "method": "Read-only Figma frame/component inspection, KYC route/form/repository source review, existing mocked tests and six real-font widget captures.",
       "contexts": [
@@ -233,10 +233,10 @@
         "AI multi option scenerio(details)",
         "Clothing purchase",
         "Flight purchase",
-        "Streaming purchase \u2014 Netflix",
-        "Streaming purchase \u2014 Canva",
+        "Streaming purchase — Netflix",
+        "Streaming purchase — Canva",
         "AI Preparing payment",
-        "Choose existing card \u00b7 Saved cards",
+        "Choose existing card · Saved cards",
         "Enter addresss",
         "Add new addresss",
         "AI Executing purchase",
@@ -247,15 +247,15 @@
         "Permisson request",
         "Account confirmation",
         "Allow access",
-        "AI chat \u2014 Free low credits",
-        "AI chat \u2014 Premium low credits",
-        "AI usage \u2014 Free panel",
-        "AI usage \u2014 Premium panel",
-        "AI chat \u2014 Free exhausted",
-        "AI chat \u2014 Premium exhausted",
-        "Reopened chat \u00b7 Purchase successful",
-        "Reopened chat \u00b7 System error",
-        "Reopened chat \u00b7 Purchase in progress"
+        "AI chat — Free low credits",
+        "AI chat — Premium low credits",
+        "AI usage — Free panel",
+        "AI usage — Premium panel",
+        "AI chat — Free exhausted",
+        "AI chat — Premium exhausted",
+        "Reopened chat · Purchase successful",
+        "Reopened chat · System error",
+        "Reopened chat · Purchase in progress"
       ],
       "reference_frame_inventory": [
         {
@@ -304,12 +304,12 @@
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "Streaming purchase \u2014 Netflix",
+          "name": "Streaming purchase — Netflix",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1344-21572",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "Streaming purchase \u2014 Canva",
+          "name": "Streaming purchase — Canva",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1349-18487",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
@@ -319,7 +319,7 @@
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "Choose existing card \u00b7 Saved cards",
+          "name": "Choose existing card · Saved cards",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1812-29250",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
@@ -374,47 +374,47 @@
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "AI chat \u2014 Free low credits",
+          "name": "AI chat — Free low credits",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1855-43042",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "AI chat \u2014 Premium low credits",
+          "name": "AI chat — Premium low credits",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1864-44055",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "AI usage \u2014 Free panel",
+          "name": "AI usage — Free panel",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1855-43109",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "AI usage \u2014 Premium panel",
+          "name": "AI usage — Premium panel",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1864-44429",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "AI chat \u2014 Free exhausted",
+          "name": "AI chat — Free exhausted",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1866-44710",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "AI chat \u2014 Premium exhausted",
+          "name": "AI chat — Premium exhausted",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1867-44872",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "Reopened chat \u00b7 Purchase successful",
+          "name": "Reopened chat · Purchase successful",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1371-24626",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "Reopened chat \u00b7 System error",
+          "name": "Reopened chat · System error",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1371-24807",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         },
         {
-          "name": "Reopened chat \u00b7 Purchase in progress",
+          "name": "Reopened chat · Purchase in progress",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1371-24989",
           "review": "Figma visual inspection; compared to implementation source and relevant mocked scenarios"
         }
@@ -441,9 +441,9 @@
       "segment": "Agent Cards",
       "status": "reviewed_with_visual_flow_and_provider_policy_findings",
       "frames": [
-        "Cards \u2014 Downgraded above limit",
-        "Cards \u2014 Free active card limit",
-        "Card Detail \u2014 copy feedback",
+        "Cards — Downgraded above limit",
+        "Cards — Free active card limit",
+        "Card Detail — copy feedback",
         "Confrim pause action",
         "Delete",
         "Destroy",
@@ -478,13 +478,13 @@
       ],
       "reference_frame_inventory": [
         {
-          "name": "Cards \u2014 Downgraded above limit",
+          "name": "Cards — Downgraded above limit",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1873-45907",
           "kind": "screen_state",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Cards \u2014 Free active card limit",
+          "name": "Cards — Free active card limit",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1873-45685",
           "kind": "screen_state",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -496,7 +496,7 @@
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Card Detail \u2014 copy feedback",
+          "name": "Card Detail — copy feedback",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1489-15312",
           "kind": "screen_state",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -538,13 +538,13 @@
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Frame1618871349 \u2014 Standard heading",
+          "name": "Frame1618871349 — Standard heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=787-8461",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Frame1618871346 \u2014 Time heading",
+          "name": "Frame1618871346 — Time heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=689-12189",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -574,7 +574,7 @@
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Frame1618871348 \u2014 Budget heading",
+          "name": "Frame1618871348 — Budget heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=703-20899",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -592,7 +592,7 @@
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Frame1618871347 \u2014 Category heading",
+          "name": "Frame1618871347 — Category heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=703-18545",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -616,19 +616,19 @@
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Frame1618871345 \u2014 Merchant heading",
+          "name": "Frame1618871345 — Merchant heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=689-11638",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Frame1618871344 \u2014 Self-destruct heading",
+          "name": "Frame1618871344 — Self-destruct heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=689-9857",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Main card view \u2014 History/Transactions heading",
+          "name": "Main card view — History/Transactions heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=607-48203",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -652,13 +652,13 @@
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Main card view \u2014 Card details heading",
+          "name": "Main card view — Card details heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=607-45858",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
         },
         {
-          "name": "Main card view \u2014 Create new card heading",
+          "name": "Main card view — Create new card heading",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=607-47284",
           "kind": "section_title",
           "review": "Visually inspected in Figma; compared against relevant source and mocked tests"
@@ -856,13 +856,13 @@
           "review": "Visually inspected and compared against source and applicable mocked scenarios"
         },
         {
-          "name": "Bottom Sheet \u2014 Confirm Transfer",
+          "name": "Bottom Sheet — Confirm Transfer",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=513-14755",
           "kind": "standalone_component",
           "review": "Visually inspected; relationship to transaction approvals remains a design question"
         }
       ],
-      "method": "Reviewed both Approval Center sections:11 screen states plus1 standalone confirmation fragment. Inspected full groups in50% canvas views and list/biometric detail at89\u201391%; measured the biometric amount and approval CTA. Compared source,57 existing mocked cases and12 audit cases; saved19 real-font widget captures.",
+      "method": "Reviewed both Approval Center sections:11 screen states plus1 standalone confirmation fragment. Inspected full groups in50% canvas views and list/biometric detail at89–91%; measured the biometric amount and approval CTA. Compared source,57 existing mocked cases and12 audit cases; saved19 real-font widget captures.",
       "not_yet_verified": [
         "Native Face ID/fingerprint prompts or real passcode authorization",
         "Live financial decisions, merchant retries, request expiration or execution outcomes",
@@ -937,18 +937,18 @@
         "Transactions(Empty)",
         "Transactions(Details)",
         "Transactions(Receipt)",
-        "One-time purchase \u00b7 Sony WH-1000XM5",
-        "New subscription \u00b7 Spotify Premium",
-        "External subscription renewal \u00b7 Adobe",
-        "Online service payment \u00b7 Hotel reservation",
-        "Wallet funding \u00b7 Bank transfer",
-        "Refund received \u00b7 Amazon",
-        "Payment reversal \u00b7 Example Store",
-        "Payment reversal \u00b7 Example Store (Sample data)",
-        "BONDE Premium \u00b7 Subscription purchase",
-        "BONDE Premium \u00b7 Subscription purchase (Sample data)",
-        "AI credit purchase \u00b7 Starter Pack",
-        "AI credit refund \u00b7 Starter Pack"
+        "One-time purchase · Sony WH-1000XM5",
+        "New subscription · Spotify Premium",
+        "External subscription renewal · Adobe",
+        "Online service payment · Hotel reservation",
+        "Wallet funding · Bank transfer",
+        "Refund received · Amazon",
+        "Payment reversal · Example Store",
+        "Payment reversal · Example Store (Sample data)",
+        "BONDE Premium · Subscription purchase",
+        "BONDE Premium · Subscription purchase (Sample data)",
+        "AI credit purchase · Starter Pack",
+        "AI credit refund · Starter Pack"
       ],
       "reference_frame_inventory": [
         {
@@ -1000,73 +1000,73 @@
           "review": "Visually inspected"
         },
         {
-          "name": "One-time purchase \u00b7 Sony WH-1000XM5",
+          "name": "One-time purchase · Sony WH-1000XM5",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1818-33810",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "New subscription \u00b7 Spotify Premium",
+          "name": "New subscription · Spotify Premium",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-34045",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "External subscription renewal \u00b7 Adobe",
+          "name": "External subscription renewal · Adobe",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-34204",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Online service payment \u00b7 Hotel reservation",
+          "name": "Online service payment · Hotel reservation",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-34363",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Wallet funding \u00b7 Bank transfer",
+          "name": "Wallet funding · Bank transfer",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-35280",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Refund received \u00b7 Amazon",
+          "name": "Refund received · Amazon",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-35539",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Payment reversal \u00b7 Example Store",
+          "name": "Payment reversal · Example Store",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-35813",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Payment reversal \u00b7 Example Store (Sample data)",
+          "name": "Payment reversal · Example Store (Sample data)",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37240",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "BONDE Premium \u00b7 Subscription purchase",
+          "name": "BONDE Premium · Subscription purchase",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37108",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "BONDE Premium \u00b7 Subscription purchase (Sample data)",
+          "name": "BONDE Premium · Subscription purchase (Sample data)",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-36576",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "AI credit purchase \u00b7 Starter Pack",
+          "name": "AI credit purchase · Starter Pack",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37417",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "AI credit refund \u00b7 Starter Pack",
+          "name": "AI credit refund · Starter Pack",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37637",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1087,28 +1087,28 @@
       "status": "reviewed_dashboard_funding_withdrawal_bank_budget_allocation_analytics_and_categories",
       "frames": [
         "Wallet",
-        "Enter amount \u2014 funding",
+        "Enter amount — funding",
         "Review Funding",
-        "Progress \u2014 funding",
+        "Progress — funding",
         "Status message(Transfer in progress)",
         "Withdraw",
-        "Enter amount \u2014 withdrawal",
-        "Review \u2014 withdrawal",
-        "Confirm \u2014 passcode",
-        "Processing \u2014 withdrawal",
+        "Enter amount — withdrawal",
+        "Review — withdrawal",
+        "Confirm — passcode",
+        "Processing — withdrawal",
         "Status message(withdrawal successful)",
         "Budget",
         "Edit main budget",
         "Status message(budget update)",
         "Marketing Budget / Budget Allocation",
-        "Analytics \u2014 transactions",
-        "Analytics \u2014 Categories",
+        "Analytics — transactions",
+        "Analytics — Categories",
         "Category",
         "Add to category",
-        "Add Bank details \u2014 unresolved",
+        "Add Bank details — unresolved",
         "Select bank",
         "Add Bank details(error)",
-        "Add Bank details \u2014 resolved"
+        "Add Bank details — resolved"
       ],
       "reference_frame_inventory": [
         {
@@ -1118,7 +1118,7 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Enter amount \u2014 funding",
+          "name": "Enter amount — funding",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1009-15444",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1130,7 +1130,7 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Progress \u2014 funding",
+          "name": "Progress — funding",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1160-17359",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1148,25 +1148,25 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Enter amount \u2014 withdrawal",
+          "name": "Enter amount — withdrawal",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19511",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Review \u2014 withdrawal",
+          "name": "Review — withdrawal",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19628",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Confirm \u2014 passcode",
+          "name": "Confirm — passcode",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19918",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Processing \u2014 withdrawal",
+          "name": "Processing — withdrawal",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19951",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1202,13 +1202,13 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Analytics \u2014 transactions",
+          "name": "Analytics — transactions",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1106-12330",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Analytics \u2014 Categories",
+          "name": "Analytics — Categories",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1106-13119",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1226,7 +1226,7 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Add Bank details \u2014 unresolved",
+          "name": "Add Bank details — unresolved",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-18989",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1244,7 +1244,7 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Add Bank details \u2014 resolved",
+          "name": "Add Bank details — resolved",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-21062",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1270,7 +1270,7 @@
         "Settings",
         "Security",
         "Change password",
-        "Auto lock \u2014 duplicate Security",
+        "Auto lock — duplicate Security",
         "Enter old Passcode",
         "Enter new passcode",
         "Confirm new Passcode",
@@ -1282,8 +1282,8 @@
         "Saved Address populated duplicate",
         "Add new address",
         "Edit address",
-        "Delet \u2014 duplicate Edit address",
-        "Add new address \u2014 duplicate Edit address",
+        "Delet — duplicate Edit address",
+        "Add new address — duplicate Edit address",
         "Your plan",
         "Review upgrade",
         "Subscription & billing",
@@ -1343,7 +1343,7 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Auto lock \u2014 duplicate Security",
+          "name": "Auto lock — duplicate Security",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-39567",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1415,13 +1415,13 @@
           "review": "Visually inspected"
         },
         {
-          "name": "Delet \u2014 duplicate Edit address",
+          "name": "Delet — duplicate Edit address",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2051-19454",
           "kind": "screen_state",
           "review": "Visually inspected"
         },
         {
-          "name": "Add new address \u2014 duplicate Edit address",
+          "name": "Add new address — duplicate Edit address",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2051-19607",
           "kind": "screen_state",
           "review": "Visually inspected"
@@ -1547,7 +1547,7 @@
           "review": "Visually inspected"
         },
         {
-          "name": "LogOut \u2014 iOS home screenshot",
+          "name": "LogOut — iOS home screenshot",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1809-27780",
           "kind": "OS screenshot / prototype context",
           "review": "Inspected; not counted as an app screen"
@@ -2335,9 +2335,9 @@
       "platform": "Android emulator, Pixel_7 AVD, Android17 / API37",
       "checks": [
         "Next advances through all three pages; final slide has Sign UP and Login",
-        "Android system Back returns3\u21922\u21921 without exiting",
+        "Android system Back returns3→2→1 without exiting",
         "Skip reaches isolated Login destination",
-        "Cold-start native launch\u2192Flutter Splash\u2192Onboarding succeeds",
+        "Cold-start native launch→Flutter Splash→Onboarding succeeds",
         "One Splash completion callback in the cold-start process",
         "Final Sign UP reaches isolated REGISTER DESTINATION",
         "Final Login reaches isolated LOGIN DESTINATION"
@@ -3290,7 +3290,7 @@
       "id": "VFY-014",
       "segment": "Phone Verification - Enter Code",
       "area": "Masked-phone display formatting",
-      "figma": "Reference groups masked digits with spaces: 0812 \u2022\u2022\u2022\u2022 \u2022\u202289.",
+      "figma": "Reference groups masked digits with spaces: 0812 •••• ••89.",
       "mobile": "App preserves the first four and last two digits with one continuous bullet run; includes + when supplied.",
       "classification": "visual_difference",
       "resolution": "open",
@@ -4916,7 +4916,7 @@
       "segment": "AI",
       "area": "Thinking indicator and bubbles",
       "figma": "The Thinking state uses the compact branded assistant avatar, a muted bubble and orange animated-looking dots next to Searching for the best option.",
-      "mobile": "The app uses a40px favicon, different bubble padding/radius and a14px CircularProgressIndicator beside Searching for the best option\u2026.",
+      "mobile": "The app uses a40px favicon, different bubble padding/radius and a14px CircularProgressIndicator beside Searching for the best option….",
       "classification": "visual_difference",
       "resolution": "open",
       "evidence": [
@@ -5079,7 +5079,7 @@
       "id": "AI-021",
       "segment": "AI",
       "area": "Saved-card selection and commitment",
-      "figma": "The saved-card overlay shows miniature colored cards, used/limit progress, a highlighted selected card and Continue with Visa ending\u2026.",
+      "figma": "The saved-card overlay shows miniature colored cards, used/limit progress, a highlighted selected card and Continue with Visa ending….",
       "mobile": "Eligible cards are basic ListTiles showing Available balance and currency. Tapping one opens its card details; there is no selected-card state or Continue with card action for this purchase.",
       "classification": "confirmed_difference",
       "resolution": "open",
@@ -5173,7 +5173,7 @@
       "id": "AI-027",
       "segment": "AI",
       "area": "Unable-to-complete fallback",
-      "figma": "The fallback says I couldn\u2019t complete this purchase automatically, explains that manual checkout is needed, preserves progress and offers Continue on merchant website.",
+      "figma": "The fallback says I couldn’t complete this purchase automatically, explains that manual checkout is needed, preserves progress and offers Continue on merchant website.",
       "mobile": "Generic purchase preparation is manual from the outset; no distinct failed-automatic-attempt fallback with this badge, progress explanation and transition is implemented.",
       "classification": "implementation_flow_gap",
       "resolution": "open",
@@ -5203,7 +5203,7 @@
       "segment": "AI",
       "area": "Merchant connection, account confirmation and consent",
       "figma": "Permission request, Account confirmation and Allow access depict connecting a merchant account, confirming its identity and granting purchase-scoped item/checkout/order-status permissions, with cancellation/denial paths.",
-      "mobile": "No corresponding Bonde-native merchant connection/consent state machine exists in the generic chat flow. The app offers a generic merchant WebView for the user\u2019s sign-in or verification.",
+      "mobile": "No corresponding Bonde-native merchant connection/consent state machine exists in the generic chat flow. The app offers a generic merchant WebView for the user’s sign-in or verification.",
       "classification": "design_question",
       "resolution": "open",
       "evidence": [
@@ -5221,7 +5221,7 @@
       "segment": "AI",
       "area": "Low-credit header treatment",
       "figma": "Free/Premium low-credit states show a compact tinted assistant-plan strip with remaining credits and a dropdown affordance.",
-      "mobile": "All chat states use a plain row reading N AI credits \u00b7 1 per paid reply with a Buy credits link. The plan label, tinted strip and dropdown are absent.",
+      "mobile": "All chat states use a plain row reading N AI credits · 1 per paid reply with a Buy credits link. The plan label, tinted strip and dropdown are absent.",
       "classification": "confirmed_difference",
       "resolution": "open",
       "evidence": [
@@ -5252,7 +5252,7 @@
       "segment": "AI",
       "area": "Exhausted-credit explanation and composer",
       "figma": "Exhausted states change the input hint to AI credits required and display a nearby explanation that existing cards/wallet/history remain available while new AI operations pause. Free/Premium variants have different calls to action.",
-      "mobile": "At zero credits the composer is disabled, but still says Ask Bonde anything\u2026 and keeps the bright orange send circle. Feedback is limited to the plain zero-credit row, Buy credits and refresh control; the explanatory exhausted-state panel is absent.",
+      "mobile": "At zero credits the composer is disabled, but still says Ask Bonde anything… and keeps the bright orange send circle. Feedback is limited to the plain zero-credit row, Buy credits and refresh control; the explanatory exhausted-state panel is absent.",
       "classification": "confirmed_difference",
       "resolution": "open",
       "evidence": [
@@ -5285,7 +5285,7 @@
       "id": "AI-034",
       "segment": "AI",
       "area": "Reference data inconsistencies",
-      "figma": "The Canva preview shows a $15/month heading while renewal and total examples use other amounts. The Premium low-credit frame still visibly labels its strip Free \u00b7 AI Assistant.",
+      "figma": "The Canva preview shows a $15/month heading while renewal and total examples use other amounts. The Premium low-credit frame still visibly labels its strip Free · AI Assistant.",
       "mobile": "The app derives display amounts from product/preview data and does not implement a Premium header variant.",
       "classification": "design_question",
       "resolution": "open",
@@ -6312,7 +6312,7 @@
       "id": "APR-024",
       "segment": "Approval Center",
       "area": "Reference filter and risk-example inconsistencies",
-      "figma": "The Pending/Approved/Declined examples reuse the same merchant set in different statuses. The unusual-activity example describes $29.99 as exceeding a typical $50\u2013$500 range.",
+      "figma": "The Pending/Approved/Declined examples reuse the same merchant set in different statuses. The unusual-activity example describes $29.99 as exceeding a typical $50–$500 range.",
       "mobile": "The app requests backend status filters and renders actual returned records. Its risk explanation avoids asserting an unsupported amount-range comparison.",
       "classification": "design_question",
       "resolution": "open",
@@ -7034,7 +7034,7 @@
       "id": "TXN-014",
       "segment": "Transactions and Receipts",
       "area": "Detail heading, spacing and visible content",
-      "figma": "Reference heading, amount, success artwork and transaction activity follow the inspected 390px detail frames, some of which are 944\u2013974px tall.",
+      "figma": "Reference heading, amount, success artwork and transaction activity follow the inspected 390px detail frames, some of which are 944–974px tall.",
       "mobile": "Success artwork is reused, but compact typography and spacing change the hero, divider and activity positions. Purchase detail card/footer require scrolling on 844px, and top toolbar/title/back sizing differs.",
       "classification": "visual_difference",
       "resolution": "open",
@@ -7149,7 +7149,7 @@
       "id": "TXN-021",
       "segment": "Transactions and Receipts",
       "area": "Receipt versus selected-record currency",
-      "figma": "Reference purchase detail is-$349.00 while its associated receipt says\u20a635,000.00.",
+      "figma": "Reference purchase detail is-$349.00 while its associated receipt says₦35,000.00.",
       "mobile": "Receipt preserves the selected record currency/amount, so the mocked USD purchase receipt is$349.00 rather than the reference naira sample.",
       "classification": "design_question",
       "resolution": "open",
@@ -7167,7 +7167,7 @@
       "id": "TXN-022",
       "segment": "Transactions and Receipts",
       "area": "Funding currency inconsistency in artwork",
-      "figma": "Wallet funding hero says+$100,000.00 while the activity amounts are\u20a6100,000.00 and related naira fees.",
+      "figma": "Wallet funding hero says+$100,000.00 while the activity amounts are₦100,000.00 and related naira fees.",
       "mobile": "All monetary values use the record currency; an NGN funding fixture renders a naira hero and naira rows.",
       "classification": "design_question",
       "resolution": "open",
@@ -7457,7 +7457,7 @@
       "segment": "Wallet",
       "area": "Currency scope and symbol formatting",
       "figma": "Wallet reference uses dollar amounts throughout most flows.",
-      "mobile": "Funding quote validation requires NGN. MoneyFormatter.prefixFor renders non-NGN currencies as a code (e.g. USD 50.00 with a separating space), while NGN uses \u20a6. USD fixtures therefore differ from the reference dollar glyph.",
+      "mobile": "Funding quote validation requires NGN. MoneyFormatter.prefixFor renders non-NGN currencies as a code (e.g. USD 50.00 with a separating space), while NGN uses ₦. USD fixtures therefore differ from the reference dollar glyph.",
       "classification": "design_question",
       "resolution": "open",
       "evidence": [
@@ -7510,7 +7510,7 @@
       "id": "WAL-013",
       "segment": "Wallet",
       "area": "Funding instructions visual hierarchy and actions",
-      "figma": "Reference title is Review Funding, with bank logo, stacked field labels/values, orange bordered notice and I\u2019ve made the transfer at the bottom.",
+      "figma": "Reference title is Review Funding, with bank logo, stacked field labels/values, orange bordered notice and I’ve made the transfer at the bottom.",
       "mobile": "Title is Funding Details with a menu action; bank logo is absent, fields use horizontal rows, explanatory copy is a plain paragraph and the action is Done. Optional expiry is formatted as a raw local DateTime string.",
       "classification": "confirmed_difference",
       "resolution": "open",
@@ -7761,7 +7761,7 @@
       "segment": "Wallet",
       "area": "Budget editing keyboard and field presentation",
       "figma": "Reference editor shows Current monthly budget, a new-budget field and the illustrated phone keyboard below Continue.",
-      "mobile": "Editor uses a native editable TextField/decimal keyboard rather than WalletAmountEntry\u2019s custom keypad. Panels, field heights and spacing differ; widget capture omits OS keyboard by design.",
+      "mobile": "Editor uses a native editable TextField/decimal keyboard rather than WalletAmountEntry’s custom keypad. Panels, field heights and spacing differ; widget capture omits OS keyboard by design.",
       "classification": "design_question",
       "resolution": "open",
       "evidence": [
@@ -8021,7 +8021,7 @@
       "id": "PRF-008",
       "segment": "Profile and Settings",
       "area": "Settings summaries",
-      "figma": "Language & region shows a current selection summary such as English \u00b7 USD.",
+      "figma": "Language & region shows a current selection summary such as English · USD.",
       "mobile": "Settings displays the static description Language, dates and currencies. Appearance subtitle also promises text size, while the Appearance screen has no text-size setting.",
       "classification": "confirmed_difference",
       "resolution": "open",
@@ -8134,7 +8134,7 @@
       "id": "PRF-015",
       "segment": "Profile and Settings",
       "area": "Device labels",
-      "figma": "Sessions use friendly names such as iPhone \u00b7 iOS and Infinix \u00b7 Android.",
+      "figma": "Sessions use friendly names such as iPhone · iOS and Infinix · Android.",
       "mobile": "Session tiles print userAgent directly, so raw agent strings can appear instead of friendly device labels. Relative activity and per-session/bulk sign-out controls are implemented.",
       "classification": "confirmed_difference",
       "resolution": "open",
@@ -8336,8 +8336,8 @@
       "id": "PRF-027",
       "segment": "Profile and Settings",
       "area": "Credit-pack arithmetic in reference",
-      "figma": "60 credits at\u20a66,500 and70 at\u20a67,000 are both labelled\u20a6120 per credit in Figma.",
-      "mobile": "App computes price/credits: approximately\u20a6108.33 and\u20a6100.00 respectively. The10/\u20a65,000 and50/\u20a66,000 packages agree with500 and120.",
+      "figma": "60 credits at₦6,500 and70 at₦7,000 are both labelled₦120 per credit in Figma.",
+      "mobile": "App computes price/credits: approximately₦108.33 and₦100.00 respectively. The10/₦5,000 and50/₦6,000 packages agree with500 and120.",
       "classification": "design_question",
       "resolution": "open",
       "evidence": [
@@ -8423,7 +8423,7 @@
       "id": "PRF-032",
       "segment": "Profile and Settings",
       "area": "Purchase result reference amounts",
-      "figma": "Credit success combines a\u20a66,000 hero,\u20a65,000 total and500 credits after a50-credit selection; Premium success shows\u20a615,000 after a\u20a66,000 review.",
+      "figma": "Credit success combines a₦6,000 hero,₦5,000 total and500 credits after a50-credit selection; Premium success shows₦15,000 after a₦6,000 review.",
       "mobile": "Result uses the same order amount for hero and total and the order credits/product for details. Synthetic restored successes remain internally consistent.",
       "classification": "design_question",
       "resolution": "open",
@@ -8569,7 +8569,7 @@
       "segment": "Onboarding",
       "area": "System Back across carousel pages",
       "figma": "Visible Back controls move to the previous slide; platform-back behavior is not separately specified.",
-      "mobile": "Before remediation, no PopScope handled platform Back on later carousel pages. It could leave the onboarding route rather than step through pages. Now later pages intercept Back and return3\u21922\u21921; the first page permits normal route exit.",
+      "mobile": "Before remediation, no PopScope handled platform Back on later carousel pages. It could leave the onboarding route rather than step through pages. Now later pages intercept Back and return3→2→1; the first page permits normal route exit.",
       "classification": "implementation_flow_gap",
       "resolution": "open",
       "evidence": [
@@ -9158,7 +9158,7 @@
       "segment": "KYC",
       "area": "Settings verification entry is missing and Profile copy suggests unsupported NIN banking",
       "figma": "Identity-verification navigation must reach the correct KYC journey and return to its originating Settings/Profile page.",
-      "mobile": "Before: Settings has no Identity verification navigation item. Edit profile links to the old Banking & activity KYC destination and says Banking identity \u00b7 BVN or NIN,although its Flutterwave banking endpoint accepts BVN only.",
+      "mobile": "Before: Settings has no Identity verification navigation item. Edit profile links to the old Banking & activity KYC destination and says Banking identity · BVN or NIN,although its Flutterwave banking endpoint accepts BVN only.",
       "classification": "implementation_flow_gap",
       "resolution": "open",
       "evidence": [
@@ -9180,9 +9180,24 @@
         "docs/ui-audit/mobile/segments/15-kyc-submission/harness/kyc_entry_screen_before.dart",
         "test/features/finance/kyc_entry_screen_test.dart"
       ]
+    },
+    {
+      "id": "KYC-021",
+      "segment": "KYC",
+      "area": "Readiness and caller continuation outlive their original owner",
+      "figma": "Readiness must return only to the live originating wallet/card intent. Navigation,confirmation and account setup require their original foreground session.",
+      "mobile": "Archived ensureFinanceReady returns true for a delayed READY overview after its context is disposed. The legacy Fund wallet and Create card callers can continue after abandoned readiness/access/quote replies; mounted alone does not identify the original route,account or session revision.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/harness/baseline_repro_test.dart",
+        "test/features/finance/finance_handoff_owner_test.dart",
+        "test/features/cards/create_card_screen_test.dart",
+        "test/features/wallet/wallet_screens_test.dart"
+      ]
     }
   ],
-  "next_review": "Review KYC submission receipt/timeline before/after and owned recovery checks,then the legacy Banking & activity/wallet/card handoff ownership scope. No legacy handoff changes yet. Physical/native hosted consent and live provider/account validation remain pending.",
+  "next_review": "Review legacy Banking & activity ownership before/after and recovery evidence;then review Home header,balance and verification reminder scope before implementation. Native hosted consent,physical Android/iOS and live-provider checks remain pending.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9314,51 +9329,51 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1814-29565"
         },
         {
-          "name": "One-time purchase \u00b7 Sony WH-1000XM5",
+          "name": "One-time purchase · Sony WH-1000XM5",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1818-33810"
         },
         {
-          "name": "New subscription \u00b7 Spotify Premium",
+          "name": "New subscription · Spotify Premium",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-34045"
         },
         {
-          "name": "External subscription renewal \u00b7 Adobe",
+          "name": "External subscription renewal · Adobe",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-34204"
         },
         {
-          "name": "Online service payment \u00b7 Hotel reservation",
+          "name": "Online service payment · Hotel reservation",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-34363"
         },
         {
-          "name": "Wallet funding \u00b7 Bank transfer",
+          "name": "Wallet funding · Bank transfer",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-35280"
         },
         {
-          "name": "Refund received \u00b7 Amazon",
+          "name": "Refund received · Amazon",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-35539"
         },
         {
-          "name": "Payment reversal \u00b7 Example Store",
+          "name": "Payment reversal · Example Store",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-35813"
         },
         {
-          "name": "Payment reversal \u00b7 Example Store (Sample data)",
+          "name": "Payment reversal · Example Store (Sample data)",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37240"
         },
         {
-          "name": "BONDE Premium \u00b7 Subscription purchase",
+          "name": "BONDE Premium · Subscription purchase",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37108"
         },
         {
-          "name": "BONDE Premium \u00b7 Subscription purchase (Sample data)",
+          "name": "BONDE Premium · Subscription purchase (Sample data)",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-36576"
         },
         {
-          "name": "AI credit purchase \u00b7 Starter Pack",
+          "name": "AI credit purchase · Starter Pack",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37417"
         },
         {
-          "name": "AI credit refund \u00b7 Starter Pack",
+          "name": "AI credit refund · Starter Pack",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37637"
         }
       ]
@@ -9371,7 +9386,7 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=334-13949"
         },
         {
-          "name": "Enter amount \u2014 funding",
+          "name": "Enter amount — funding",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1009-15444"
         },
         {
@@ -9379,7 +9394,7 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1012-15716"
         },
         {
-          "name": "Progress \u2014 funding",
+          "name": "Progress — funding",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1160-17359"
         },
         {
@@ -9391,19 +9406,19 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1120-18413"
         },
         {
-          "name": "Enter amount \u2014 withdrawal",
+          "name": "Enter amount — withdrawal",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19511"
         },
         {
-          "name": "Review \u2014 withdrawal",
+          "name": "Review — withdrawal",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19628"
         },
         {
-          "name": "Confirm \u2014 passcode",
+          "name": "Confirm — passcode",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19918"
         },
         {
-          "name": "Processing \u2014 withdrawal",
+          "name": "Processing — withdrawal",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-19951"
         },
         {
@@ -9427,11 +9442,11 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1176-11564"
         },
         {
-          "name": "Analytics \u2014 transactions",
+          "name": "Analytics — transactions",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1106-12330"
         },
         {
-          "name": "Analytics \u2014 Categories",
+          "name": "Analytics — Categories",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1106-13119"
         },
         {
@@ -9443,7 +9458,7 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1112-14866"
         },
         {
-          "name": "Add Bank details \u2014 unresolved",
+          "name": "Add Bank details — unresolved",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-18989"
         },
         {
@@ -9455,7 +9470,7 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1243-12128"
         },
         {
-          "name": "Add Bank details \u2014 resolved",
+          "name": "Add Bank details — resolved",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1161-21062"
         }
       ]
@@ -9488,7 +9503,7 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-39975"
         },
         {
-          "name": "Auto lock \u2014 duplicate Security",
+          "name": "Auto lock — duplicate Security",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-39567"
         },
         {
@@ -9536,11 +9551,11 @@
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2051-19301"
         },
         {
-          "name": "Delet \u2014 duplicate Edit address",
+          "name": "Delet — duplicate Edit address",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2051-19454"
         },
         {
-          "name": "Add new address \u2014 duplicate Edit address",
+          "name": "Add new address — duplicate Edit address",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2051-19607"
         },
         {
@@ -9862,7 +9877,7 @@
         "id": "C01",
         "title": "Standalone Figma frame reconciliation",
         "status": "pending",
-        "detail": "Top-level layers include Transaction detail \u00b7 In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
+        "detail": "Top-level layers include Transaction detail · In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
         "evidence": [
           "Figma The UI top-level Layers inspected2026-12-26",
           "outputs/ui-audit/mobile/audit.json#coverage"
@@ -9914,7 +9929,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -9935,7 +9950,7 @@
         "status": "implemented_pending_visual_review",
         "review_batch": "01-splash-onboarding",
         "verification": "63 current widget/capture checks; Android entry preview7 checks",
-        "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1\u20138.10:1 at gradient endpoints."
+        "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1–8.10:1 at gradient endpoints."
       },
       "SPL-005": {
         "status": "implemented_pending_visual_review",
@@ -10214,7 +10229,7 @@
       "FGP-021": {
         "status": "implemented_pending_visual_review",
         "review_batch": "03-forgot-password",
-        "note": "Recovery enforces the254-character email maximum and8\u2013128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
+        "note": "Recovery enforces the254-character email maximum and8–128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
       },
       "FGP-022": {
         "status": "implemented_pending_visual_review",
@@ -10589,7 +10604,7 @@
         "status": "create_confirm_implemented_pending_visual_review",
         "review_batch": "11-passcode-create-confirm",
         "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
-        "note": "Use the functional numeric sequence1\u20139/0. Correct the duplicated7 in the Create/Confirm reference; Entry is unchanged."
+        "note": "Use the functional numeric sequence1–9/0. Correct the duplicated7 in the Create/Confirm reference; Entry is unchanged."
       },
       "PSC-020": {
         "status": "create_confirm_implemented_pending_visual_review",
@@ -10784,16 +10799,16 @@
         "note": "Approved redesign retains the current Flutterwave banking contract and explicit deposit-account consent. Accepted initiation shows existing processing status with an explicit hosted-consent action;no API reply automatically opens a URL. HTTPS host validation reused. Resume after that explicit launch reconciles the existing request only."
       },
       "KYC-013": {
-        "status": "kyc_entry_receipt_implemented_legacy_followup_pending",
-        "review_batch": "15-kyc-submission",
-        "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
-        "note": "READY receipt states Banking verified with explicit separate card setup in Banking & activity. REVIEW is an attention state,not success. Only server-confirmed coarse states render a receipt. The legacy Banking & activity handoff remains the next scoped KYC follow-up."
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+        "review_batch": "16-legacy-banking-handoff",
+        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+        "note": "Legacy setup preserves separate bank/cardholder readiness and accepts the actual processing/ready/completed acknowledgement shapes. Confirmed bank READY does not imply cards ready;banking-only funding checks remain independent."
       },
       "KYC-014": {
-        "status": "kyc_entry_receipt_implemented_legacy_followup_pending",
-        "review_batch": "15-kyc-submission",
-        "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
-        "note": "Confirmed status survives a consent-lookup failure with an explicit warning,Awaiting update and Refresh recovery. Stale/failed overview refresh clears the old consent launch URL and labels cached status as last confirmed. Malformed/false/missing initiation acknowledgement stays uncertain with no receipt until authoritative refresh. Validated HTTPS consent launches only from explicit intent after dismissal;failed launcher retries and owned return refreshes/reopens the existing request. Unknown/malformed status never becomes editable setup."
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+        "review_batch": "16-legacy-banking-handoff",
+        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+        "note": "Legacy paused/session-changed,uncertain request,malformed status,consent-unavailable and explicit hosted-consent return recovery are implemented. No automatic browser launch or automatic initiation on resume. Status refresh/reconciliation is required before retry. Native hosted-browser,physical-device and live-provider checks remain pending."
       },
       "KYC-015": {
         "status": "kyc_entry_implemented_pending_visual_review",
@@ -10808,10 +10823,10 @@
         "note": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose."
       },
       "KYC-018": {
-        "status": "kyc_entry_implemented_pending_visual_review",
-        "review_batch": "14-kyc-entry",
-        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-        "note": "Dedicated KYC route owns cancel tokens and session revision/account/email/passcode gates across every async boundary. Background/cover/disposal/session changes clear raw inputs,discard stale results,and prevent later mutation/launch. Duplicate Continue guarded while busy;calendar cover is intentionally owned. Canceled accepted requests are recovered by authoritative refresh,not blindly replayed. The unchanged legacy Banking & activity form remains a separate follow-up."
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+        "review_batch": "16-legacy-banking-handoff",
+        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+        "note": "Legacy setup now captures account/session revision and owns each async intent across profile,form reverse transition,phone update,bank/cardholder initiation,recovery PIN and explicit consent. Background,unknown cover,disposal or session change cancels owned transport and discards late continuation. One-shot form settlement,cleared abandoned identity values,pinned labelled Close and naturally growing Continue preserve legal details,eleven-digit BVN and explicit consent. New-route mitigation from batch14 is retained."
       },
       "KYC-019": {
         "status": "kyc_entry_implemented_pending_visual_review",
@@ -10844,10 +10859,16 @@
         "note": "The duplicate Figma progress panels are treated as reference variants. Exactly one timeline is rendered per receipt,with truthful state labels and natural text growth."
       },
       "KYC-020": {
-        "status": "kyc_receipt_implemented_pending_visual_review",
-        "review_batch": "15-kyc-submission",
-        "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
-        "note": "Only an explicit customer:null means no banking record and permits supported new entry. A missing customer property,non-map customer,missing/null bankStatus or unknown status fails closed with Refresh recovery and no receipt/new-initiation controls. The preflight uses the same parser and rechecks the selected Flutterwave capability. Existing canonical observations remain unchanged."
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+        "review_batch": "16-legacy-banking-handoff",
+        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+        "note": "Confirmed-status rules now apply to legacy Banking & activity too:only explicit customer:null permits fresh setup. Incomplete/non-map customer and missing/null/unknown bankStatus stay Check status with disabled setup. Refresh reads before reconcile/retry;unknown acknowledgement/network loss requires authoritative status before another attempt. Batch15 new-route checks remain intact."
+      },
+      "KYC-021": {
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+        "review_batch": "16-legacy-banking-handoff",
+        "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+        "note": "Shared immutable intent ownership fences ensureFinanceReady and production wallet/banner/card handoffs. Known setup/PIN routes wait for reverse completion;unexpected cover/background/disposal/session replacement cannot request later funding details,submit a card or navigate. Banking-only readiness remains separate from cardholder readiness. Command proof,idempotency and stored recovery keys remain required;retired accepted/rejection-lookup replies retain recovery keys."
       }
     },
     "additional_review_items": [
@@ -10856,7 +10877,7 @@
         "kind": "design_question",
         "area": "Orange Splash caption contrast",
         "status": "implemented_verified",
-        "detail": "White text with subtle orange-brown backing gives5.51:1\u20138.10:1 endpoint contrast; regression test checks both stops at least4.5:1."
+        "detail": "White text with subtle orange-brown backing gives5.51:1–8.10:1 endpoint contrast; regression test checks both stops at least4.5:1."
       },
       {
         "id": "ENTRY-R02",
@@ -10925,7 +10946,7 @@
         "id": "KYC-018",
         "kind": "implementation_flow_gap",
         "area": "KYC initiation can outlive its entry owner",
-        "status": "kyc_entry_implemented_pending_visual_review"
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review"
       },
       {
         "id": "KYC-019",
@@ -10937,12 +10958,18 @@
         "id": "KYC-020",
         "kind": "implementation_flow_gap",
         "area": "Incomplete customer data is inferred as a fresh banking setup",
-        "status": "kyc_receipt_implemented_pending_visual_review"
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "KYC-021",
+        "kind": "implementation_flow_gap",
+        "area": "Readiness and caller continuation outlive their original owner",
+        "status": "legacy_handoff_implemented_pending_visual_native_live_review"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "kyc_entry_receipt_implemented_legacy_handoff_pending",
-    "next_gap_report": "docs/ui-audit/mobile/next-fix-kyc-legacy-handoff.md",
+    "implementation_status": "kyc_entry_receipt_legacy_implemented_pending_visual_native_live_review",
+    "next_gap_report": "docs/ui-audit/mobile/next-fix-home-header-balance.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -10960,6 +10987,6 @@
     "existing_work_checkpoint": "27bcb20",
     "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
     "audit_canonical_path": "docs/ui-audit/mobile",
-    "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   }
 }

@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 430,
-  "findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278",
+  "source_finding_count": 431,
+  "findings_sha256": "b477e410e78e3496a3d9f05f730dbfb58b2b4d3b23e52687c3e61cf8e8d9ec05",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -42,7 +42,7 @@
     "Passcode - Native Font Verification": 1,
     "Passcode": 8,
     "Passcode - Entry Contexts": 1,
-    "KYC": 20,
+    "KYC": 21,
     "Home": 26,
     "AI": 35,
     "Agent Cards": 37,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 76,
+    "implementation_flow_gap": 77,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -119,7 +119,7 @@
       "id": "C01",
       "title": "Standalone Figma frame reconciliation",
       "status": "pending",
-      "detail": "Top-level layers include Transaction detail \u00b7 In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
+      "detail": "Top-level layers include Transaction detail · In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
       "evidence": [
         "Figma The UI top-level Layers inspected2026-12-26",
         "outputs/ui-audit/mobile/audit.json#coverage"
@@ -618,7 +618,7 @@
     },
     {
       "id": "S02",
-      "title": "Onboarding \u2014 local UI/content",
+      "title": "Onboarding — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 21,
       "status": "partially_implemented_awaiting_segment_review",
@@ -640,7 +640,7 @@
     },
     {
       "id": "S03",
-      "title": "Login & Signup \u2014 local UI/content",
+      "title": "Login & Signup — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 22,
       "status": "planned_only_not_started",
@@ -658,7 +658,7 @@
     },
     {
       "id": "S04",
-      "title": "Forgot Password \u2014 local UI/content",
+      "title": "Forgot Password — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 23,
       "status": "planned_only_not_started",
@@ -676,7 +676,7 @@
     },
     {
       "id": "S05",
-      "title": "Email/Phone Verification \u2014 local UI/content",
+      "title": "Email/Phone Verification — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 24,
       "status": "planned_only_not_started",
@@ -697,7 +697,7 @@
     },
     {
       "id": "S06",
-      "title": "Biometrics \u2014 local UI/content",
+      "title": "Biometrics — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 25,
       "status": "planned_only_not_started",
@@ -723,7 +723,7 @@
     },
     {
       "id": "S07",
-      "title": "Passcode \u2014 local UI/content",
+      "title": "Passcode — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 26,
       "status": "create_confirm_implemented_pending_visual_review",
@@ -752,7 +752,7 @@
     },
     {
       "id": "S08",
-      "title": "KYC \u2014 local UI/content",
+      "title": "KYC — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 27,
       "status": "planned_only_not_started",
@@ -779,7 +779,7 @@
     },
     {
       "id": "S09",
-      "title": "Home \u2014 local UI/content",
+      "title": "Home — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 28,
       "status": "planned_only_not_started",
@@ -809,7 +809,7 @@
     },
     {
       "id": "S10",
-      "title": "AI \u2014 local UI/content",
+      "title": "AI — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 29,
       "status": "planned_only_not_started",
@@ -845,7 +845,7 @@
     },
     {
       "id": "S11",
-      "title": "Agent Cards \u2014 local UI/content",
+      "title": "Agent Cards — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 30,
       "status": "planned_only_not_started",
@@ -879,7 +879,7 @@
     },
     {
       "id": "S12",
-      "title": "Approval Center \u2014 local UI/content",
+      "title": "Approval Center — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 31,
       "status": "planned_only_not_started",
@@ -907,7 +907,7 @@
     },
     {
       "id": "S13",
-      "title": "Notifications \u2014 local UI/content",
+      "title": "Notifications — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 32,
       "status": "planned_only_not_started",
@@ -934,7 +934,7 @@
     },
     {
       "id": "S14",
-      "title": "Wallet \u2014 local UI/content",
+      "title": "Wallet — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 33,
       "status": "planned_only_not_started",
@@ -969,7 +969,7 @@
     },
     {
       "id": "S15",
-      "title": "Transactions and Receipts \u2014 local UI/content",
+      "title": "Transactions and Receipts — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 34,
       "status": "planned_only_not_started",
@@ -992,7 +992,7 @@
     },
     {
       "id": "S16",
-      "title": "Profile and Settings \u2014 local UI/content",
+      "title": "Profile and Settings — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 35,
       "status": "planned_only_not_started",
@@ -1078,7 +1078,7 @@
         "Failed resend retries immediately; success starts deadline and clears old code",
         "Full paste/autofill, partial-code validation and system Back",
         "Malformed send/token response handling and opaque token routing",
-        "8\u2013128 scalar-character password length and matching confirmation"
+        "8–128 scalar-character password length and matching confirmation"
       ]
     },
     {
@@ -1293,7 +1293,7 @@
       "id": "F20",
       "title": "KYC entry ownership and verification navigation",
       "purpose": "Supported BVN banking journey with owned mutation and correct Settings/Profile access.",
-      "status": "entry_implemented_pending_visual_review_legacy_form_followup",
+      "status": "entry_and_legacy_implemented_pending_visual_native_live_review",
       "proposed_order": 8,
       "finding_ids": [
         "KYC-018",
@@ -1339,6 +1339,30 @@
         "Explicit hosted launch and owned return reconciliation without duplicate initiation",
         "Missing/non-null incomplete customer fails closed;customer:null remains valid absence",
         "Responsive Close/Home controls across phone,notches,landscape,large text and keyboard"
+      ]
+    },
+    {
+      "id": "F22",
+      "title": "Legacy Banking & activity intent ownership and caller recovery",
+      "purpose": "Prevent abandoned setup/readiness replies from continuing into funding or card creation;preserve recoverable operations.",
+      "status": "implemented_pending_visual_native_live_review",
+      "proposed_order": 8,
+      "finding_ids": [
+        "KYC-021"
+      ],
+      "finding_count": 1,
+      "related_existing_findings": [
+        "KYC-018",
+        "KYC-020",
+        "KYC-013",
+        "KYC-014"
+      ],
+      "acceptance_checks": [
+        "Delayed profile/phone/initiation and readiness/access/quote cannot continue after background,cover,disposal or session change",
+        "Known setup/PIN navigation waits for reverse completion;one-shot Close/Back cannot pop a cover/presenter",
+        "Explicit confirmed status before retry;no automatic external launch or duplicate initiation",
+        "Server PIN and financial command idempotency preserved;abandoned replies retain recovery keys",
+        "Close and Continue reachable at320px,notched landscape,150%/200% text and keyboard insets"
       ]
     }
   ],
@@ -1772,7 +1796,8 @@
     "PSC-030": "F19",
     "KYC-018": "F20",
     "KYC-019": "F20",
-    "KYC-020": "F21"
+    "KYC-020": "F21",
+    "KYC-021": "F22"
   },
   "recommended_first_small_batches": [
     {
@@ -1901,7 +1926,7 @@
       "status": "implemented_pending_visual_review",
       "review_batch": "01-splash-onboarding",
       "verification": "63 current widget/capture checks; Android entry preview7 checks",
-      "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1\u20138.10:1 at gradient endpoints."
+      "note": "White caption on subtle dark backing. This intentionally improves contrast beyond the gray-on-orange reference; measured5.51:1–8.10:1 at gradient endpoints."
     },
     "SPL-005": {
       "status": "implemented_pending_visual_review",
@@ -2180,7 +2205,7 @@
     "FGP-021": {
       "status": "implemented_pending_visual_review",
       "review_batch": "03-forgot-password",
-      "note": "Recovery enforces the254-character email maximum and8\u2013128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
+      "note": "Recovery enforces the254-character email maximum and8–128 Unicode scalar password characters, matching the API length contract, preserves the submitted password and retains confirmation matching."
     },
     "FGP-022": {
       "status": "implemented_pending_visual_review",
@@ -2555,7 +2580,7 @@
       "status": "create_confirm_implemented_pending_visual_review",
       "review_batch": "11-passcode-create-confirm",
       "review": "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.json",
-      "note": "Use the functional numeric sequence1\u20139/0. Correct the duplicated7 in the Create/Confirm reference; Entry is unchanged."
+      "note": "Use the functional numeric sequence1–9/0. Correct the duplicated7 in the Create/Confirm reference; Entry is unchanged."
     },
     "PSC-020": {
       "status": "create_confirm_implemented_pending_visual_review",
@@ -2750,16 +2775,16 @@
       "note": "Approved redesign retains the current Flutterwave banking contract and explicit deposit-account consent. Accepted initiation shows existing processing status with an explicit hosted-consent action;no API reply automatically opens a URL. HTTPS host validation reused. Resume after that explicit launch reconciles the existing request only."
     },
     "KYC-013": {
-      "status": "kyc_entry_receipt_implemented_legacy_followup_pending",
-      "review_batch": "15-kyc-submission",
-      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
-      "note": "READY receipt states Banking verified with explicit separate card setup in Banking & activity. REVIEW is an attention state,not success. Only server-confirmed coarse states render a receipt. The legacy Banking & activity handoff remains the next scoped KYC follow-up."
+      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+      "review_batch": "16-legacy-banking-handoff",
+      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+      "note": "Legacy setup preserves separate bank/cardholder readiness and accepts the actual processing/ready/completed acknowledgement shapes. Confirmed bank READY does not imply cards ready;banking-only funding checks remain independent."
     },
     "KYC-014": {
-      "status": "kyc_entry_receipt_implemented_legacy_followup_pending",
-      "review_batch": "15-kyc-submission",
-      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
-      "note": "Confirmed status survives a consent-lookup failure with an explicit warning,Awaiting update and Refresh recovery. Stale/failed overview refresh clears the old consent launch URL and labels cached status as last confirmed. Malformed/false/missing initiation acknowledgement stays uncertain with no receipt until authoritative refresh. Validated HTTPS consent launches only from explicit intent after dismissal;failed launcher retries and owned return refreshes/reopens the existing request. Unknown/malformed status never becomes editable setup."
+      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+      "review_batch": "16-legacy-banking-handoff",
+      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+      "note": "Legacy paused/session-changed,uncertain request,malformed status,consent-unavailable and explicit hosted-consent return recovery are implemented. No automatic browser launch or automatic initiation on resume. Status refresh/reconciliation is required before retry. Native hosted-browser,physical-device and live-provider checks remain pending."
     },
     "KYC-015": {
       "status": "kyc_entry_implemented_pending_visual_review",
@@ -2774,10 +2799,10 @@
       "note": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose."
     },
     "KYC-018": {
-      "status": "kyc_entry_implemented_pending_visual_review",
-      "review_batch": "14-kyc-entry",
-      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
-      "note": "Dedicated KYC route owns cancel tokens and session revision/account/email/passcode gates across every async boundary. Background/cover/disposal/session changes clear raw inputs,discard stale results,and prevent later mutation/launch. Duplicate Continue guarded while busy;calendar cover is intentionally owned. Canceled accepted requests are recovered by authoritative refresh,not blindly replayed. The unchanged legacy Banking & activity form remains a separate follow-up."
+      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+      "review_batch": "16-legacy-banking-handoff",
+      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+      "note": "Legacy setup now captures account/session revision and owns each async intent across profile,form reverse transition,phone update,bank/cardholder initiation,recovery PIN and explicit consent. Background,unknown cover,disposal or session change cancels owned transport and discards late continuation. One-shot form settlement,cleared abandoned identity values,pinned labelled Close and naturally growing Continue preserve legal details,eleven-digit BVN and explicit consent. New-route mitigation from batch14 is retained."
     },
     "KYC-019": {
       "status": "kyc_entry_implemented_pending_visual_review",
@@ -2810,10 +2835,16 @@
       "note": "The duplicate Figma progress panels are treated as reference variants. Exactly one timeline is rendered per receipt,with truthful state labels and natural text growth."
     },
     "KYC-020": {
-      "status": "kyc_receipt_implemented_pending_visual_review",
-      "review_batch": "15-kyc-submission",
-      "review": "docs/ui-audit/mobile/segments/15-kyc-submission/review.json",
-      "note": "Only an explicit customer:null means no banking record and permits supported new entry. A missing customer property,non-map customer,missing/null bankStatus or unknown status fails closed with Refresh recovery and no receipt/new-initiation controls. The preflight uses the same parser and rechecks the selected Flutterwave capability. Existing canonical observations remain unchanged."
+      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+      "review_batch": "16-legacy-banking-handoff",
+      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+      "note": "Confirmed-status rules now apply to legacy Banking & activity too:only explicit customer:null permits fresh setup. Incomplete/non-map customer and missing/null/unknown bankStatus stay Check status with disabled setup. Refresh reads before reconcile/retry;unknown acknowledgement/network loss requires authoritative status before another attempt. Batch15 new-route checks remain intact."
+    },
+    "KYC-021": {
+      "status": "legacy_handoff_implemented_pending_visual_native_live_review",
+      "review_batch": "16-legacy-banking-handoff",
+      "review": "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.json",
+      "note": "Shared immutable intent ownership fences ensureFinanceReady and production wallet/banner/card handoffs. Known setup/PIN routes wait for reverse completion;unexpected cover/background/disposal/session replacement cannot request later funding details,submit a card or navigate. Banking-only readiness remains separate from cardholder readiness. Command proof,idempotency and stored recovery keys remain required;retired accepted/rejection-lookup replies retain recovery keys."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2828,7 +2859,7 @@
     "existing_work_checkpoint": "27bcb20",
     "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
     "audit_canonical_path": "docs/ui-audit/mobile",
-    "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
   "previous_399_findings_sha256": "9ac1c23d512adf25882a69ca0dda4ba073f99b7bada78cfa82e9d7a6fa16aacf",
   "previous_407_findings_sha256": "e65164d4bdd38341b2e62a5027c313635a03d0a6ce87c3f8ab5648ec011bf326",
@@ -2840,5 +2871,6 @@
   "previous_422_findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78",
   "previous_425_findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5",
   "previous_427_findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359",
-  "previous_429_findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3"
+  "previous_429_findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3",
+  "previous_430_findings_sha256": "490620b7a01a4241e8e5ea4c71769ed96ec651d75f77d5c563652abf6063f278"
 }

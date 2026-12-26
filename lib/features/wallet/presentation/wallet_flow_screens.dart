@@ -17,6 +17,7 @@ import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../finance/finance_confirmation.dart';
+import '../../finance/finance_handoff_owner.dart';
 import '../../finance/finance_setup_screen.dart';
 import '../data/deposit_quote.dart';
 import '../data/wallet_repository.dart';
@@ -46,6 +47,13 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
   String? _currency;
   String? _error;
   bool _busy = false;
+  FinanceHandoffOwner? _bankingIntent;
+  @override
+  void dispose() {
+    _bankingIntent?.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -73,12 +81,36 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
 
   Future<void> _continue(String amount) async {
     if (_busy) return;
+    _bankingIntent?.dispose();
+    final owner = _bankingIntent = FinanceHandoffOwner(
+      context,
+      onRetired: () {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            setState(() {
+              _busy = false;
+              _error =
+                  'Funding setup paused. Reload your wallet before trying again.';
+            });
+          }
+        });
+        WidgetsBinding.instance.scheduleFrame();
+      },
+    );
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() => _busy = true);
     try {
-      if (!await ensureFinanceReady(context, bankingOnly: true)) return;
+      if (!await ensureFinanceReady(context, bankingOnly: true, owner: owner)) {
+        return;
+      }
+      owner.check();
       final quote = await _repo.depositQuote(amount);
+      owner.check();
       final account = await _repo.depositAccount();
-      if (!mounted) return;
+      if (!mounted || !owner.active) return;
       if (account['currency'] != _currency) {
         throw const ApiFailure(
           kind: FailureKind.business,
@@ -90,9 +122,12 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
         FundingDetailsScreen(account: account, quote: quote),
       );
     } catch (e) {
-      if (mounted) walletError(e);
+      if (mounted && owner.active) walletError(e);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      owner.dispose();
+      if (mounted && identical(_bankingIntent, owner)) {
+        setState(() => _busy = false);
+      }
     }
   }
 

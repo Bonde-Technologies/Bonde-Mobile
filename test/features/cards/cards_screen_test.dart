@@ -26,6 +26,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -465,10 +466,12 @@ void main() {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp.router(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        routerConfig: router,
+      ownedFinance(
+        MaterialApp.router(
+          theme: BondeTheme.dark(),
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          routerConfig: router,
+        ),
       ),
     );
     await tester.pumpAndSettle();

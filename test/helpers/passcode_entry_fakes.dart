@@ -139,8 +139,8 @@ class EntryBiometrics
 class EntrySessionMock extends Mock implements SessionCubit {}
 
 class EntrySession {
-  EntrySession({bool unlocked = false}) {
-    state = ready(unlocked: unlocked);
+  EntrySession({bool unlocked = false, String id = 'entry-test'}) {
+    state = ready(unlocked: unlocked, id: id);
     when(() => cubit.state).thenAnswer((_) => state);
     when(() => cubit.stream).thenAnswer((_) => events.stream);
     when(() => cubit.enrollmentRevision).thenAnswer((_) => revision);

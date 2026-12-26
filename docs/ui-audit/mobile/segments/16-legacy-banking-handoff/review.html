@@ -1,0 +1,902 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banking handoff before/after</title><style>body{background:#121212;color:#eee;font:16px system-ui;max-width:1120px;margin:auto;padding:24px}a{color:#ff9050}h1{font-size:28px}img{max-width:100%;height:auto;background:#222}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}figcaption{padding:10px}details{border:1px solid #444;border-radius:12px;padding:14px;margin:12px 0}p,li{line-height:1.6}.contacts{max-width:900px}@media(max-width:650px){.pair{grid-template-columns:1fr}}</style><body><h1>Legacy Banking & activity handoff ownership</h1>
+<p>Implemented on feat/mobile-figma-ui-remediation;visual/native/live review pending. 797 regression checks passed;2 existing skips. All430 prior findings preserved;431 tracked.</p>
+<p>Actual Flutter widget captures;synthetic identity/provider fixtures. Before: d714497 with import paths adjusted for the archived harness. No live account or consent action. System UI is not rendered.</p>
+<p><a href="../../audit.json">Audit</a> · <a href="review.json">Checks and limitations</a> · <a href="../../next-fix-home-header-balance.md">Next proposed Home fix</a></p>
+<h2>Changes</h2><ul>
+<li>KYC-018: Legacy setup now owns account/session revision,current route,lifecycle and transport at each async boundary. One-shot form settlement,reverse-transition waiting and pinned Close/Continue prevent stale dismissal/mutation.</li>
+<li>KYC-020: Legacy status parser fails closed on malformed/incomplete status. Explicit customer:null permits supported fresh setup;uncertain submission must refresh/reconcile before retry.</li>
+<li>KYC-021: Readiness and wallet/card callers share immutable intent ownership. Stale readiness/access/quote replies cannot continue;known setup/PIN navigation waits for reverse completion. Financial server-PIN,proof,idempotency and recoverable keys are preserved.</li>
+<li>KYC-013: Bank READY and cardholder READY remain independent;actual completed:true cardholder acknowledgement is accepted without initiating banking again.</li>
+<li>KYC-014: Paused/session-changed,unknown/uncertain and unavailable consent states recover via status checks. Hosted consent launches only from explicit action;return refresh does not initiate.</li>
+</ul>
+<h2>Pinned Close and Continue</h2><img class="contacts" src="comparison-form.png" alt="Before left,after right: Pinned Close and Continue">
+<h2>Interrupted phone update:late initiation blocked</h2><img class="contacts" src="comparison-interrupted.png" alt="Before left,after right: Interrupted phone update:late initiation blocked">
+<h2>320px and200% text:actions grow and remain reachable</h2><img class="contacts" src="comparison-responsive.png" alt="Before left,after right: 320px and200% text:actions grow and remain reachable">
+<h2>Uncertain submission:refresh before retry</h2><img class="contacts" src="comparison-uncertain.png" alt="Before left,after right: Uncertain submission:refresh before retry">
+<h2>All88 paired scenarios</h2><p>Expand a case for top and action views. The320px200% action capture is intentionally scrolled to the consent/action area.</p>
+<details><summary>banking · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-320x568-text200.png"><img loading="lazy" src="before/banking-top-320x568-text200.png" alt="before banking-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-320x568-text200.png"><img loading="lazy" src="after/banking-top-320x568-text200.png" alt="after banking-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-320x568-text200.png"><img loading="lazy" src="before/banking-action-320x568-text200.png" alt="before banking-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-320x568-text200.png"><img loading="lazy" src="after/banking-action-320x568-text200.png" alt="after banking-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>banking · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-320x568.png"><img loading="lazy" src="before/banking-top-320x568.png" alt="before banking-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-320x568.png"><img loading="lazy" src="after/banking-top-320x568.png" alt="after banking-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-320x568.png"><img loading="lazy" src="before/banking-action-320x568.png" alt="before banking-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-320x568.png"><img loading="lazy" src="after/banking-action-320x568.png" alt="after banking-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>banking · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-360x640-text150.png"><img loading="lazy" src="before/banking-top-360x640-text150.png" alt="before banking-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-360x640-text150.png"><img loading="lazy" src="after/banking-top-360x640-text150.png" alt="after banking-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-360x640-text150.png"><img loading="lazy" src="before/banking-action-360x640-text150.png" alt="before banking-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-360x640-text150.png"><img loading="lazy" src="after/banking-action-360x640-text150.png" alt="after banking-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>banking · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-390x844-keyboard.png"><img loading="lazy" src="before/banking-top-390x844-keyboard.png" alt="before banking-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-390x844-keyboard.png"><img loading="lazy" src="after/banking-top-390x844-keyboard.png" alt="after banking-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-390x844-keyboard.png"><img loading="lazy" src="before/banking-action-390x844-keyboard.png" alt="before banking-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-390x844-keyboard.png"><img loading="lazy" src="after/banking-action-390x844-keyboard.png" alt="after banking-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>banking · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-390x844.png"><img loading="lazy" src="before/banking-top-390x844.png" alt="before banking-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-390x844.png"><img loading="lazy" src="after/banking-top-390x844.png" alt="after banking-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-390x844.png"><img loading="lazy" src="before/banking-action-390x844.png" alt="before banking-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-390x844.png"><img loading="lazy" src="after/banking-action-390x844.png" alt="after banking-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>banking · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-414x896.png"><img loading="lazy" src="before/banking-top-414x896.png" alt="before banking-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-414x896.png"><img loading="lazy" src="after/banking-top-414x896.png" alt="after banking-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-414x896.png"><img loading="lazy" src="before/banking-action-414x896.png" alt="before banking-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-414x896.png"><img loading="lazy" src="after/banking-action-414x896.png" alt="after banking-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>banking · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-430x932-text200.png"><img loading="lazy" src="before/banking-top-430x932-text200.png" alt="before banking-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-430x932-text200.png"><img loading="lazy" src="after/banking-top-430x932-text200.png" alt="after banking-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-430x932-text200.png"><img loading="lazy" src="before/banking-action-430x932-text200.png" alt="before banking-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-430x932-text200.png"><img loading="lazy" src="after/banking-action-430x932-text200.png" alt="after banking-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>banking · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-568x320-landscape.png"><img loading="lazy" src="before/banking-top-568x320-landscape.png" alt="before banking-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-568x320-landscape.png"><img loading="lazy" src="after/banking-top-568x320-landscape.png" alt="after banking-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-568x320-landscape.png"><img loading="lazy" src="before/banking-action-568x320-landscape.png" alt="before banking-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-568x320-landscape.png"><img loading="lazy" src="after/banking-action-568x320-landscape.png" alt="after banking-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>banking · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-600x960-foldable.png"><img loading="lazy" src="before/banking-top-600x960-foldable.png" alt="before banking-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-600x960-foldable.png"><img loading="lazy" src="after/banking-top-600x960-foldable.png" alt="after banking-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-600x960-foldable.png"><img loading="lazy" src="before/banking-action-600x960-foldable.png" alt="before banking-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-600x960-foldable.png"><img loading="lazy" src="after/banking-action-600x960-foldable.png" alt="after banking-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>banking · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-844x390-notched-text200.png"><img loading="lazy" src="before/banking-top-844x390-notched-text200.png" alt="before banking-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-844x390-notched-text200.png"><img loading="lazy" src="after/banking-top-844x390-notched-text200.png" alt="after banking-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-844x390-notched-text200.png"><img loading="lazy" src="before/banking-action-844x390-notched-text200.png" alt="before banking-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-844x390-notched-text200.png"><img loading="lazy" src="after/banking-action-844x390-notched-text200.png" alt="after banking-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>banking · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/banking-top-844x390-notched.png"><img loading="lazy" src="before/banking-top-844x390-notched.png" alt="before banking-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/banking-top-844x390-notched.png"><img loading="lazy" src="after/banking-top-844x390-notched.png" alt="after banking-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/banking-action-844x390-notched.png"><img loading="lazy" src="before/banking-action-844x390-notched.png" alt="before banking-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/banking-action-844x390-notched.png"><img loading="lazy" src="after/banking-action-844x390-notched.png" alt="after banking-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-320x568-text200.png"><img loading="lazy" src="before/form-empty-top-320x568-text200.png" alt="before form-empty-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-320x568-text200.png"><img loading="lazy" src="after/form-empty-top-320x568-text200.png" alt="after form-empty-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-320x568-text200.png"><img loading="lazy" src="before/form-empty-action-320x568-text200.png" alt="before form-empty-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-320x568-text200.png"><img loading="lazy" src="after/form-empty-action-320x568-text200.png" alt="after form-empty-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-320x568.png"><img loading="lazy" src="before/form-empty-top-320x568.png" alt="before form-empty-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-320x568.png"><img loading="lazy" src="after/form-empty-top-320x568.png" alt="after form-empty-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-320x568.png"><img loading="lazy" src="before/form-empty-action-320x568.png" alt="before form-empty-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-320x568.png"><img loading="lazy" src="after/form-empty-action-320x568.png" alt="after form-empty-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-360x640-text150.png"><img loading="lazy" src="before/form-empty-top-360x640-text150.png" alt="before form-empty-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-360x640-text150.png"><img loading="lazy" src="after/form-empty-top-360x640-text150.png" alt="after form-empty-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-360x640-text150.png"><img loading="lazy" src="before/form-empty-action-360x640-text150.png" alt="before form-empty-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-360x640-text150.png"><img loading="lazy" src="after/form-empty-action-360x640-text150.png" alt="after form-empty-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-390x844-keyboard.png"><img loading="lazy" src="before/form-empty-top-390x844-keyboard.png" alt="before form-empty-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-390x844-keyboard.png"><img loading="lazy" src="after/form-empty-top-390x844-keyboard.png" alt="after form-empty-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-390x844-keyboard.png"><img loading="lazy" src="before/form-empty-action-390x844-keyboard.png" alt="before form-empty-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-390x844-keyboard.png"><img loading="lazy" src="after/form-empty-action-390x844-keyboard.png" alt="after form-empty-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-390x844.png"><img loading="lazy" src="before/form-empty-top-390x844.png" alt="before form-empty-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-390x844.png"><img loading="lazy" src="after/form-empty-top-390x844.png" alt="after form-empty-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-390x844.png"><img loading="lazy" src="before/form-empty-action-390x844.png" alt="before form-empty-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-390x844.png"><img loading="lazy" src="after/form-empty-action-390x844.png" alt="after form-empty-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-414x896.png"><img loading="lazy" src="before/form-empty-top-414x896.png" alt="before form-empty-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-414x896.png"><img loading="lazy" src="after/form-empty-top-414x896.png" alt="after form-empty-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-414x896.png"><img loading="lazy" src="before/form-empty-action-414x896.png" alt="before form-empty-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-414x896.png"><img loading="lazy" src="after/form-empty-action-414x896.png" alt="after form-empty-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-430x932-text200.png"><img loading="lazy" src="before/form-empty-top-430x932-text200.png" alt="before form-empty-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-430x932-text200.png"><img loading="lazy" src="after/form-empty-top-430x932-text200.png" alt="after form-empty-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-430x932-text200.png"><img loading="lazy" src="before/form-empty-action-430x932-text200.png" alt="before form-empty-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-430x932-text200.png"><img loading="lazy" src="after/form-empty-action-430x932-text200.png" alt="after form-empty-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-568x320-landscape.png"><img loading="lazy" src="before/form-empty-top-568x320-landscape.png" alt="before form-empty-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-568x320-landscape.png"><img loading="lazy" src="after/form-empty-top-568x320-landscape.png" alt="after form-empty-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-568x320-landscape.png"><img loading="lazy" src="before/form-empty-action-568x320-landscape.png" alt="before form-empty-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-568x320-landscape.png"><img loading="lazy" src="after/form-empty-action-568x320-landscape.png" alt="after form-empty-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-600x960-foldable.png"><img loading="lazy" src="before/form-empty-top-600x960-foldable.png" alt="before form-empty-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-600x960-foldable.png"><img loading="lazy" src="after/form-empty-top-600x960-foldable.png" alt="after form-empty-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-600x960-foldable.png"><img loading="lazy" src="before/form-empty-action-600x960-foldable.png" alt="before form-empty-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-600x960-foldable.png"><img loading="lazy" src="after/form-empty-action-600x960-foldable.png" alt="after form-empty-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-844x390-notched-text200.png"><img loading="lazy" src="before/form-empty-top-844x390-notched-text200.png" alt="before form-empty-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-844x390-notched-text200.png"><img loading="lazy" src="after/form-empty-top-844x390-notched-text200.png" alt="after form-empty-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-844x390-notched-text200.png"><img loading="lazy" src="before/form-empty-action-844x390-notched-text200.png" alt="before form-empty-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-844x390-notched-text200.png"><img loading="lazy" src="after/form-empty-action-844x390-notched-text200.png" alt="after form-empty-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>form-empty · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-empty-top-844x390-notched.png"><img loading="lazy" src="before/form-empty-top-844x390-notched.png" alt="before form-empty-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-empty-top-844x390-notched.png"><img loading="lazy" src="after/form-empty-top-844x390-notched.png" alt="after form-empty-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-empty-action-844x390-notched.png"><img loading="lazy" src="before/form-empty-action-844x390-notched.png" alt="before form-empty-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-empty-action-844x390-notched.png"><img loading="lazy" src="after/form-empty-action-844x390-notched.png" alt="after form-empty-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-320x568-text200.png"><img loading="lazy" src="before/form-filled-top-320x568-text200.png" alt="before form-filled-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-320x568-text200.png"><img loading="lazy" src="after/form-filled-top-320x568-text200.png" alt="after form-filled-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-320x568-text200.png"><img loading="lazy" src="before/form-filled-action-320x568-text200.png" alt="before form-filled-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-320x568-text200.png"><img loading="lazy" src="after/form-filled-action-320x568-text200.png" alt="after form-filled-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-320x568.png"><img loading="lazy" src="before/form-filled-top-320x568.png" alt="before form-filled-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-320x568.png"><img loading="lazy" src="after/form-filled-top-320x568.png" alt="after form-filled-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-320x568.png"><img loading="lazy" src="before/form-filled-action-320x568.png" alt="before form-filled-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-320x568.png"><img loading="lazy" src="after/form-filled-action-320x568.png" alt="after form-filled-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-360x640-text150.png"><img loading="lazy" src="before/form-filled-top-360x640-text150.png" alt="before form-filled-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-360x640-text150.png"><img loading="lazy" src="after/form-filled-top-360x640-text150.png" alt="after form-filled-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-360x640-text150.png"><img loading="lazy" src="before/form-filled-action-360x640-text150.png" alt="before form-filled-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-360x640-text150.png"><img loading="lazy" src="after/form-filled-action-360x640-text150.png" alt="after form-filled-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-390x844-keyboard.png"><img loading="lazy" src="before/form-filled-top-390x844-keyboard.png" alt="before form-filled-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-390x844-keyboard.png"><img loading="lazy" src="after/form-filled-top-390x844-keyboard.png" alt="after form-filled-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-390x844-keyboard.png"><img loading="lazy" src="before/form-filled-action-390x844-keyboard.png" alt="before form-filled-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-390x844-keyboard.png"><img loading="lazy" src="after/form-filled-action-390x844-keyboard.png" alt="after form-filled-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-390x844.png"><img loading="lazy" src="before/form-filled-top-390x844.png" alt="before form-filled-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-390x844.png"><img loading="lazy" src="after/form-filled-top-390x844.png" alt="after form-filled-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-390x844.png"><img loading="lazy" src="before/form-filled-action-390x844.png" alt="before form-filled-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-390x844.png"><img loading="lazy" src="after/form-filled-action-390x844.png" alt="after form-filled-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-414x896.png"><img loading="lazy" src="before/form-filled-top-414x896.png" alt="before form-filled-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-414x896.png"><img loading="lazy" src="after/form-filled-top-414x896.png" alt="after form-filled-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-414x896.png"><img loading="lazy" src="before/form-filled-action-414x896.png" alt="before form-filled-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-414x896.png"><img loading="lazy" src="after/form-filled-action-414x896.png" alt="after form-filled-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-430x932-text200.png"><img loading="lazy" src="before/form-filled-top-430x932-text200.png" alt="before form-filled-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-430x932-text200.png"><img loading="lazy" src="after/form-filled-top-430x932-text200.png" alt="after form-filled-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-430x932-text200.png"><img loading="lazy" src="before/form-filled-action-430x932-text200.png" alt="before form-filled-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-430x932-text200.png"><img loading="lazy" src="after/form-filled-action-430x932-text200.png" alt="after form-filled-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-568x320-landscape.png"><img loading="lazy" src="before/form-filled-top-568x320-landscape.png" alt="before form-filled-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-568x320-landscape.png"><img loading="lazy" src="after/form-filled-top-568x320-landscape.png" alt="after form-filled-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-568x320-landscape.png"><img loading="lazy" src="before/form-filled-action-568x320-landscape.png" alt="before form-filled-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-568x320-landscape.png"><img loading="lazy" src="after/form-filled-action-568x320-landscape.png" alt="after form-filled-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-600x960-foldable.png"><img loading="lazy" src="before/form-filled-top-600x960-foldable.png" alt="before form-filled-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-600x960-foldable.png"><img loading="lazy" src="after/form-filled-top-600x960-foldable.png" alt="after form-filled-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-600x960-foldable.png"><img loading="lazy" src="before/form-filled-action-600x960-foldable.png" alt="before form-filled-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-600x960-foldable.png"><img loading="lazy" src="after/form-filled-action-600x960-foldable.png" alt="after form-filled-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-844x390-notched-text200.png"><img loading="lazy" src="before/form-filled-top-844x390-notched-text200.png" alt="before form-filled-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-844x390-notched-text200.png"><img loading="lazy" src="after/form-filled-top-844x390-notched-text200.png" alt="after form-filled-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-844x390-notched-text200.png"><img loading="lazy" src="before/form-filled-action-844x390-notched-text200.png" alt="before form-filled-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-844x390-notched-text200.png"><img loading="lazy" src="after/form-filled-action-844x390-notched-text200.png" alt="after form-filled-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>form-filled · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/form-filled-top-844x390-notched.png"><img loading="lazy" src="before/form-filled-top-844x390-notched.png" alt="before form-filled-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/form-filled-top-844x390-notched.png"><img loading="lazy" src="after/form-filled-top-844x390-notched.png" alt="after form-filled-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/form-filled-action-844x390-notched.png"><img loading="lazy" src="before/form-filled-action-844x390-notched.png" alt="before form-filled-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/form-filled-action-844x390-notched.png"><img loading="lazy" src="after/form-filled-action-844x390-notched.png" alt="after form-filled-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-320x568-text200.png"><img loading="lazy" src="before/interrupted-top-320x568-text200.png" alt="before interrupted-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-320x568-text200.png"><img loading="lazy" src="after/interrupted-top-320x568-text200.png" alt="after interrupted-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-320x568-text200.png"><img loading="lazy" src="before/interrupted-action-320x568-text200.png" alt="before interrupted-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-320x568-text200.png"><img loading="lazy" src="after/interrupted-action-320x568-text200.png" alt="after interrupted-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-320x568.png"><img loading="lazy" src="before/interrupted-top-320x568.png" alt="before interrupted-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-320x568.png"><img loading="lazy" src="after/interrupted-top-320x568.png" alt="after interrupted-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-320x568.png"><img loading="lazy" src="before/interrupted-action-320x568.png" alt="before interrupted-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-320x568.png"><img loading="lazy" src="after/interrupted-action-320x568.png" alt="after interrupted-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-360x640-text150.png"><img loading="lazy" src="before/interrupted-top-360x640-text150.png" alt="before interrupted-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-360x640-text150.png"><img loading="lazy" src="after/interrupted-top-360x640-text150.png" alt="after interrupted-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-360x640-text150.png"><img loading="lazy" src="before/interrupted-action-360x640-text150.png" alt="before interrupted-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-360x640-text150.png"><img loading="lazy" src="after/interrupted-action-360x640-text150.png" alt="after interrupted-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-390x844-keyboard.png"><img loading="lazy" src="before/interrupted-top-390x844-keyboard.png" alt="before interrupted-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-390x844-keyboard.png"><img loading="lazy" src="after/interrupted-top-390x844-keyboard.png" alt="after interrupted-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-390x844-keyboard.png"><img loading="lazy" src="before/interrupted-action-390x844-keyboard.png" alt="before interrupted-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-390x844-keyboard.png"><img loading="lazy" src="after/interrupted-action-390x844-keyboard.png" alt="after interrupted-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-390x844.png"><img loading="lazy" src="before/interrupted-top-390x844.png" alt="before interrupted-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-390x844.png"><img loading="lazy" src="after/interrupted-top-390x844.png" alt="after interrupted-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-390x844.png"><img loading="lazy" src="before/interrupted-action-390x844.png" alt="before interrupted-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-390x844.png"><img loading="lazy" src="after/interrupted-action-390x844.png" alt="after interrupted-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-414x896.png"><img loading="lazy" src="before/interrupted-top-414x896.png" alt="before interrupted-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-414x896.png"><img loading="lazy" src="after/interrupted-top-414x896.png" alt="after interrupted-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-414x896.png"><img loading="lazy" src="before/interrupted-action-414x896.png" alt="before interrupted-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-414x896.png"><img loading="lazy" src="after/interrupted-action-414x896.png" alt="after interrupted-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-430x932-text200.png"><img loading="lazy" src="before/interrupted-top-430x932-text200.png" alt="before interrupted-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-430x932-text200.png"><img loading="lazy" src="after/interrupted-top-430x932-text200.png" alt="after interrupted-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-430x932-text200.png"><img loading="lazy" src="before/interrupted-action-430x932-text200.png" alt="before interrupted-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-430x932-text200.png"><img loading="lazy" src="after/interrupted-action-430x932-text200.png" alt="after interrupted-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-568x320-landscape.png"><img loading="lazy" src="before/interrupted-top-568x320-landscape.png" alt="before interrupted-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-568x320-landscape.png"><img loading="lazy" src="after/interrupted-top-568x320-landscape.png" alt="after interrupted-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-568x320-landscape.png"><img loading="lazy" src="before/interrupted-action-568x320-landscape.png" alt="before interrupted-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-568x320-landscape.png"><img loading="lazy" src="after/interrupted-action-568x320-landscape.png" alt="after interrupted-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-600x960-foldable.png"><img loading="lazy" src="before/interrupted-top-600x960-foldable.png" alt="before interrupted-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-600x960-foldable.png"><img loading="lazy" src="after/interrupted-top-600x960-foldable.png" alt="after interrupted-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-600x960-foldable.png"><img loading="lazy" src="before/interrupted-action-600x960-foldable.png" alt="before interrupted-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-600x960-foldable.png"><img loading="lazy" src="after/interrupted-action-600x960-foldable.png" alt="after interrupted-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-844x390-notched-text200.png"><img loading="lazy" src="before/interrupted-top-844x390-notched-text200.png" alt="before interrupted-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-844x390-notched-text200.png"><img loading="lazy" src="after/interrupted-top-844x390-notched-text200.png" alt="after interrupted-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-844x390-notched-text200.png"><img loading="lazy" src="before/interrupted-action-844x390-notched-text200.png" alt="before interrupted-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-844x390-notched-text200.png"><img loading="lazy" src="after/interrupted-action-844x390-notched-text200.png" alt="after interrupted-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>interrupted · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/interrupted-top-844x390-notched.png"><img loading="lazy" src="before/interrupted-top-844x390-notched.png" alt="before interrupted-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/interrupted-top-844x390-notched.png"><img loading="lazy" src="after/interrupted-top-844x390-notched.png" alt="after interrupted-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/interrupted-action-844x390-notched.png"><img loading="lazy" src="before/interrupted-action-844x390-notched.png" alt="before interrupted-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/interrupted-action-844x390-notched.png"><img loading="lazy" src="after/interrupted-action-844x390-notched.png" alt="after interrupted-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>pending · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-320x568-text200.png"><img loading="lazy" src="before/pending-top-320x568-text200.png" alt="before pending-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-320x568-text200.png"><img loading="lazy" src="after/pending-top-320x568-text200.png" alt="after pending-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-320x568-text200.png"><img loading="lazy" src="before/pending-action-320x568-text200.png" alt="before pending-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-320x568-text200.png"><img loading="lazy" src="after/pending-action-320x568-text200.png" alt="after pending-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>pending · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-320x568.png"><img loading="lazy" src="before/pending-top-320x568.png" alt="before pending-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-320x568.png"><img loading="lazy" src="after/pending-top-320x568.png" alt="after pending-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-320x568.png"><img loading="lazy" src="before/pending-action-320x568.png" alt="before pending-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-320x568.png"><img loading="lazy" src="after/pending-action-320x568.png" alt="after pending-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>pending · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-360x640-text150.png"><img loading="lazy" src="before/pending-top-360x640-text150.png" alt="before pending-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-360x640-text150.png"><img loading="lazy" src="after/pending-top-360x640-text150.png" alt="after pending-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-360x640-text150.png"><img loading="lazy" src="before/pending-action-360x640-text150.png" alt="before pending-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-360x640-text150.png"><img loading="lazy" src="after/pending-action-360x640-text150.png" alt="after pending-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>pending · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-390x844-keyboard.png"><img loading="lazy" src="before/pending-top-390x844-keyboard.png" alt="before pending-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-390x844-keyboard.png"><img loading="lazy" src="after/pending-top-390x844-keyboard.png" alt="after pending-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-390x844-keyboard.png"><img loading="lazy" src="before/pending-action-390x844-keyboard.png" alt="before pending-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-390x844-keyboard.png"><img loading="lazy" src="after/pending-action-390x844-keyboard.png" alt="after pending-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>pending · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-390x844.png"><img loading="lazy" src="before/pending-top-390x844.png" alt="before pending-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-390x844.png"><img loading="lazy" src="after/pending-top-390x844.png" alt="after pending-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-390x844.png"><img loading="lazy" src="before/pending-action-390x844.png" alt="before pending-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-390x844.png"><img loading="lazy" src="after/pending-action-390x844.png" alt="after pending-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>pending · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-414x896.png"><img loading="lazy" src="before/pending-top-414x896.png" alt="before pending-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-414x896.png"><img loading="lazy" src="after/pending-top-414x896.png" alt="after pending-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-414x896.png"><img loading="lazy" src="before/pending-action-414x896.png" alt="before pending-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-414x896.png"><img loading="lazy" src="after/pending-action-414x896.png" alt="after pending-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>pending · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-430x932-text200.png"><img loading="lazy" src="before/pending-top-430x932-text200.png" alt="before pending-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-430x932-text200.png"><img loading="lazy" src="after/pending-top-430x932-text200.png" alt="after pending-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-430x932-text200.png"><img loading="lazy" src="before/pending-action-430x932-text200.png" alt="before pending-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-430x932-text200.png"><img loading="lazy" src="after/pending-action-430x932-text200.png" alt="after pending-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>pending · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-568x320-landscape.png"><img loading="lazy" src="before/pending-top-568x320-landscape.png" alt="before pending-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-568x320-landscape.png"><img loading="lazy" src="after/pending-top-568x320-landscape.png" alt="after pending-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-568x320-landscape.png"><img loading="lazy" src="before/pending-action-568x320-landscape.png" alt="before pending-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-568x320-landscape.png"><img loading="lazy" src="after/pending-action-568x320-landscape.png" alt="after pending-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>pending · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-600x960-foldable.png"><img loading="lazy" src="before/pending-top-600x960-foldable.png" alt="before pending-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-600x960-foldable.png"><img loading="lazy" src="after/pending-top-600x960-foldable.png" alt="after pending-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-600x960-foldable.png"><img loading="lazy" src="before/pending-action-600x960-foldable.png" alt="before pending-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-600x960-foldable.png"><img loading="lazy" src="after/pending-action-600x960-foldable.png" alt="after pending-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>pending · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-844x390-notched-text200.png"><img loading="lazy" src="before/pending-top-844x390-notched-text200.png" alt="before pending-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-844x390-notched-text200.png"><img loading="lazy" src="after/pending-top-844x390-notched-text200.png" alt="after pending-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-844x390-notched-text200.png"><img loading="lazy" src="before/pending-action-844x390-notched-text200.png" alt="before pending-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-844x390-notched-text200.png"><img loading="lazy" src="after/pending-action-844x390-notched-text200.png" alt="after pending-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>pending · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/pending-top-844x390-notched.png"><img loading="lazy" src="before/pending-top-844x390-notched.png" alt="before pending-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/pending-top-844x390-notched.png"><img loading="lazy" src="after/pending-top-844x390-notched.png" alt="after pending-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/pending-action-844x390-notched.png"><img loading="lazy" src="before/pending-action-844x390-notched.png" alt="before pending-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/pending-action-844x390-notched.png"><img loading="lazy" src="after/pending-action-844x390-notched.png" alt="after pending-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>ready · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-320x568-text200.png"><img loading="lazy" src="before/ready-top-320x568-text200.png" alt="before ready-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-320x568-text200.png"><img loading="lazy" src="after/ready-top-320x568-text200.png" alt="after ready-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-320x568-text200.png"><img loading="lazy" src="before/ready-action-320x568-text200.png" alt="before ready-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-320x568-text200.png"><img loading="lazy" src="after/ready-action-320x568-text200.png" alt="after ready-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>ready · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-320x568.png"><img loading="lazy" src="before/ready-top-320x568.png" alt="before ready-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-320x568.png"><img loading="lazy" src="after/ready-top-320x568.png" alt="after ready-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-320x568.png"><img loading="lazy" src="before/ready-action-320x568.png" alt="before ready-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-320x568.png"><img loading="lazy" src="after/ready-action-320x568.png" alt="after ready-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>ready · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-360x640-text150.png"><img loading="lazy" src="before/ready-top-360x640-text150.png" alt="before ready-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-360x640-text150.png"><img loading="lazy" src="after/ready-top-360x640-text150.png" alt="after ready-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-360x640-text150.png"><img loading="lazy" src="before/ready-action-360x640-text150.png" alt="before ready-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-360x640-text150.png"><img loading="lazy" src="after/ready-action-360x640-text150.png" alt="after ready-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>ready · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-390x844-keyboard.png"><img loading="lazy" src="before/ready-top-390x844-keyboard.png" alt="before ready-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-390x844-keyboard.png"><img loading="lazy" src="after/ready-top-390x844-keyboard.png" alt="after ready-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-390x844-keyboard.png"><img loading="lazy" src="before/ready-action-390x844-keyboard.png" alt="before ready-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-390x844-keyboard.png"><img loading="lazy" src="after/ready-action-390x844-keyboard.png" alt="after ready-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>ready · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-390x844.png"><img loading="lazy" src="before/ready-top-390x844.png" alt="before ready-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-390x844.png"><img loading="lazy" src="after/ready-top-390x844.png" alt="after ready-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-390x844.png"><img loading="lazy" src="before/ready-action-390x844.png" alt="before ready-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-390x844.png"><img loading="lazy" src="after/ready-action-390x844.png" alt="after ready-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>ready · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-414x896.png"><img loading="lazy" src="before/ready-top-414x896.png" alt="before ready-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-414x896.png"><img loading="lazy" src="after/ready-top-414x896.png" alt="after ready-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-414x896.png"><img loading="lazy" src="before/ready-action-414x896.png" alt="before ready-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-414x896.png"><img loading="lazy" src="after/ready-action-414x896.png" alt="after ready-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>ready · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-430x932-text200.png"><img loading="lazy" src="before/ready-top-430x932-text200.png" alt="before ready-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-430x932-text200.png"><img loading="lazy" src="after/ready-top-430x932-text200.png" alt="after ready-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-430x932-text200.png"><img loading="lazy" src="before/ready-action-430x932-text200.png" alt="before ready-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-430x932-text200.png"><img loading="lazy" src="after/ready-action-430x932-text200.png" alt="after ready-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>ready · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-568x320-landscape.png"><img loading="lazy" src="before/ready-top-568x320-landscape.png" alt="before ready-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-568x320-landscape.png"><img loading="lazy" src="after/ready-top-568x320-landscape.png" alt="after ready-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-568x320-landscape.png"><img loading="lazy" src="before/ready-action-568x320-landscape.png" alt="before ready-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-568x320-landscape.png"><img loading="lazy" src="after/ready-action-568x320-landscape.png" alt="after ready-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>ready · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-600x960-foldable.png"><img loading="lazy" src="before/ready-top-600x960-foldable.png" alt="before ready-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-600x960-foldable.png"><img loading="lazy" src="after/ready-top-600x960-foldable.png" alt="after ready-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-600x960-foldable.png"><img loading="lazy" src="before/ready-action-600x960-foldable.png" alt="before ready-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-600x960-foldable.png"><img loading="lazy" src="after/ready-action-600x960-foldable.png" alt="after ready-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>ready · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-844x390-notched-text200.png"><img loading="lazy" src="before/ready-top-844x390-notched-text200.png" alt="before ready-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-844x390-notched-text200.png"><img loading="lazy" src="after/ready-top-844x390-notched-text200.png" alt="after ready-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-844x390-notched-text200.png"><img loading="lazy" src="before/ready-action-844x390-notched-text200.png" alt="before ready-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-844x390-notched-text200.png"><img loading="lazy" src="after/ready-action-844x390-notched-text200.png" alt="after ready-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>ready · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/ready-top-844x390-notched.png"><img loading="lazy" src="before/ready-top-844x390-notched.png" alt="before ready-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/ready-top-844x390-notched.png"><img loading="lazy" src="after/ready-top-844x390-notched.png" alt="after ready-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/ready-action-844x390-notched.png"><img loading="lazy" src="before/ready-action-844x390-notched.png" alt="before ready-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/ready-action-844x390-notched.png"><img loading="lazy" src="after/ready-action-844x390-notched.png" alt="after ready-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-320x568-text200.png"><img loading="lazy" src="before/uncertain-top-320x568-text200.png" alt="before uncertain-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-320x568-text200.png"><img loading="lazy" src="after/uncertain-top-320x568-text200.png" alt="after uncertain-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-320x568-text200.png"><img loading="lazy" src="before/uncertain-action-320x568-text200.png" alt="before uncertain-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-320x568-text200.png"><img loading="lazy" src="after/uncertain-action-320x568-text200.png" alt="after uncertain-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-320x568.png"><img loading="lazy" src="before/uncertain-top-320x568.png" alt="before uncertain-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-320x568.png"><img loading="lazy" src="after/uncertain-top-320x568.png" alt="after uncertain-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-320x568.png"><img loading="lazy" src="before/uncertain-action-320x568.png" alt="before uncertain-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-320x568.png"><img loading="lazy" src="after/uncertain-action-320x568.png" alt="after uncertain-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-360x640-text150.png"><img loading="lazy" src="before/uncertain-top-360x640-text150.png" alt="before uncertain-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-360x640-text150.png"><img loading="lazy" src="after/uncertain-top-360x640-text150.png" alt="after uncertain-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-360x640-text150.png"><img loading="lazy" src="before/uncertain-action-360x640-text150.png" alt="before uncertain-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-360x640-text150.png"><img loading="lazy" src="after/uncertain-action-360x640-text150.png" alt="after uncertain-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-390x844-keyboard.png"><img loading="lazy" src="before/uncertain-top-390x844-keyboard.png" alt="before uncertain-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-390x844-keyboard.png"><img loading="lazy" src="after/uncertain-top-390x844-keyboard.png" alt="after uncertain-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-390x844-keyboard.png"><img loading="lazy" src="before/uncertain-action-390x844-keyboard.png" alt="before uncertain-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-390x844-keyboard.png"><img loading="lazy" src="after/uncertain-action-390x844-keyboard.png" alt="after uncertain-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-390x844.png"><img loading="lazy" src="before/uncertain-top-390x844.png" alt="before uncertain-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-390x844.png"><img loading="lazy" src="after/uncertain-top-390x844.png" alt="after uncertain-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-390x844.png"><img loading="lazy" src="before/uncertain-action-390x844.png" alt="before uncertain-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-390x844.png"><img loading="lazy" src="after/uncertain-action-390x844.png" alt="after uncertain-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-414x896.png"><img loading="lazy" src="before/uncertain-top-414x896.png" alt="before uncertain-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-414x896.png"><img loading="lazy" src="after/uncertain-top-414x896.png" alt="after uncertain-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-414x896.png"><img loading="lazy" src="before/uncertain-action-414x896.png" alt="before uncertain-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-414x896.png"><img loading="lazy" src="after/uncertain-action-414x896.png" alt="after uncertain-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-430x932-text200.png"><img loading="lazy" src="before/uncertain-top-430x932-text200.png" alt="before uncertain-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-430x932-text200.png"><img loading="lazy" src="after/uncertain-top-430x932-text200.png" alt="after uncertain-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-430x932-text200.png"><img loading="lazy" src="before/uncertain-action-430x932-text200.png" alt="before uncertain-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-430x932-text200.png"><img loading="lazy" src="after/uncertain-action-430x932-text200.png" alt="after uncertain-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-568x320-landscape.png"><img loading="lazy" src="before/uncertain-top-568x320-landscape.png" alt="before uncertain-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-568x320-landscape.png"><img loading="lazy" src="after/uncertain-top-568x320-landscape.png" alt="after uncertain-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-568x320-landscape.png"><img loading="lazy" src="before/uncertain-action-568x320-landscape.png" alt="before uncertain-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-568x320-landscape.png"><img loading="lazy" src="after/uncertain-action-568x320-landscape.png" alt="after uncertain-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-600x960-foldable.png"><img loading="lazy" src="before/uncertain-top-600x960-foldable.png" alt="before uncertain-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-600x960-foldable.png"><img loading="lazy" src="after/uncertain-top-600x960-foldable.png" alt="after uncertain-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-600x960-foldable.png"><img loading="lazy" src="before/uncertain-action-600x960-foldable.png" alt="before uncertain-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-600x960-foldable.png"><img loading="lazy" src="after/uncertain-action-600x960-foldable.png" alt="after uncertain-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-844x390-notched-text200.png"><img loading="lazy" src="before/uncertain-top-844x390-notched-text200.png" alt="before uncertain-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-844x390-notched-text200.png"><img loading="lazy" src="after/uncertain-top-844x390-notched-text200.png" alt="after uncertain-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-844x390-notched-text200.png"><img loading="lazy" src="before/uncertain-action-844x390-notched-text200.png" alt="before uncertain-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-844x390-notched-text200.png"><img loading="lazy" src="after/uncertain-action-844x390-notched-text200.png" alt="after uncertain-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>uncertain · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/uncertain-top-844x390-notched.png"><img loading="lazy" src="before/uncertain-top-844x390-notched.png" alt="before uncertain-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/uncertain-top-844x390-notched.png"><img loading="lazy" src="after/uncertain-top-844x390-notched.png" alt="after uncertain-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/uncertain-action-844x390-notched.png"><img loading="lazy" src="before/uncertain-action-844x390-notched.png" alt="before uncertain-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/uncertain-action-844x390-notched.png"><img loading="lazy" src="after/uncertain-action-844x390-notched.png" alt="after uncertain-action-844x390-notched"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 320x568-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-320x568-text200.png"><img loading="lazy" src="before/unknown-status-top-320x568-text200.png" alt="before unknown-status-top-320x568-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-320x568-text200.png"><img loading="lazy" src="after/unknown-status-top-320x568-text200.png" alt="after unknown-status-top-320x568-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-320x568-text200.png"><img loading="lazy" src="before/unknown-status-action-320x568-text200.png" alt="before unknown-status-action-320x568-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-320x568-text200.png"><img loading="lazy" src="after/unknown-status-action-320x568-text200.png" alt="after unknown-status-action-320x568-text200"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 320x568</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-320x568.png"><img loading="lazy" src="before/unknown-status-top-320x568.png" alt="before unknown-status-top-320x568"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-320x568.png"><img loading="lazy" src="after/unknown-status-top-320x568.png" alt="after unknown-status-top-320x568"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-320x568.png"><img loading="lazy" src="before/unknown-status-action-320x568.png" alt="before unknown-status-action-320x568"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-320x568.png"><img loading="lazy" src="after/unknown-status-action-320x568.png" alt="after unknown-status-action-320x568"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 360x640-text150</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-360x640-text150.png"><img loading="lazy" src="before/unknown-status-top-360x640-text150.png" alt="before unknown-status-top-360x640-text150"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-360x640-text150.png"><img loading="lazy" src="after/unknown-status-top-360x640-text150.png" alt="after unknown-status-top-360x640-text150"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-360x640-text150.png"><img loading="lazy" src="before/unknown-status-action-360x640-text150.png" alt="before unknown-status-action-360x640-text150"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-360x640-text150.png"><img loading="lazy" src="after/unknown-status-action-360x640-text150.png" alt="after unknown-status-action-360x640-text150"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 390x844-keyboard</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-390x844-keyboard.png"><img loading="lazy" src="before/unknown-status-top-390x844-keyboard.png" alt="before unknown-status-top-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-390x844-keyboard.png"><img loading="lazy" src="after/unknown-status-top-390x844-keyboard.png" alt="after unknown-status-top-390x844-keyboard"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-390x844-keyboard.png"><img loading="lazy" src="before/unknown-status-action-390x844-keyboard.png" alt="before unknown-status-action-390x844-keyboard"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-390x844-keyboard.png"><img loading="lazy" src="after/unknown-status-action-390x844-keyboard.png" alt="after unknown-status-action-390x844-keyboard"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 390x844</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-390x844.png"><img loading="lazy" src="before/unknown-status-top-390x844.png" alt="before unknown-status-top-390x844"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-390x844.png"><img loading="lazy" src="after/unknown-status-top-390x844.png" alt="after unknown-status-top-390x844"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-390x844.png"><img loading="lazy" src="before/unknown-status-action-390x844.png" alt="before unknown-status-action-390x844"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-390x844.png"><img loading="lazy" src="after/unknown-status-action-390x844.png" alt="after unknown-status-action-390x844"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 414x896</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-414x896.png"><img loading="lazy" src="before/unknown-status-top-414x896.png" alt="before unknown-status-top-414x896"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-414x896.png"><img loading="lazy" src="after/unknown-status-top-414x896.png" alt="after unknown-status-top-414x896"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-414x896.png"><img loading="lazy" src="before/unknown-status-action-414x896.png" alt="before unknown-status-action-414x896"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-414x896.png"><img loading="lazy" src="after/unknown-status-action-414x896.png" alt="after unknown-status-action-414x896"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 430x932-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-430x932-text200.png"><img loading="lazy" src="before/unknown-status-top-430x932-text200.png" alt="before unknown-status-top-430x932-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-430x932-text200.png"><img loading="lazy" src="after/unknown-status-top-430x932-text200.png" alt="after unknown-status-top-430x932-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-430x932-text200.png"><img loading="lazy" src="before/unknown-status-action-430x932-text200.png" alt="before unknown-status-action-430x932-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-430x932-text200.png"><img loading="lazy" src="after/unknown-status-action-430x932-text200.png" alt="after unknown-status-action-430x932-text200"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 568x320-landscape</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-568x320-landscape.png"><img loading="lazy" src="before/unknown-status-top-568x320-landscape.png" alt="before unknown-status-top-568x320-landscape"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-568x320-landscape.png"><img loading="lazy" src="after/unknown-status-top-568x320-landscape.png" alt="after unknown-status-top-568x320-landscape"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-568x320-landscape.png"><img loading="lazy" src="before/unknown-status-action-568x320-landscape.png" alt="before unknown-status-action-568x320-landscape"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-568x320-landscape.png"><img loading="lazy" src="after/unknown-status-action-568x320-landscape.png" alt="after unknown-status-action-568x320-landscape"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 600x960-foldable</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-600x960-foldable.png"><img loading="lazy" src="before/unknown-status-top-600x960-foldable.png" alt="before unknown-status-top-600x960-foldable"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-600x960-foldable.png"><img loading="lazy" src="after/unknown-status-top-600x960-foldable.png" alt="after unknown-status-top-600x960-foldable"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-600x960-foldable.png"><img loading="lazy" src="before/unknown-status-action-600x960-foldable.png" alt="before unknown-status-action-600x960-foldable"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-600x960-foldable.png"><img loading="lazy" src="after/unknown-status-action-600x960-foldable.png" alt="after unknown-status-action-600x960-foldable"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 844x390-notched-text200</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-844x390-notched-text200.png"><img loading="lazy" src="before/unknown-status-top-844x390-notched-text200.png" alt="before unknown-status-top-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-844x390-notched-text200.png"><img loading="lazy" src="after/unknown-status-top-844x390-notched-text200.png" alt="after unknown-status-top-844x390-notched-text200"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-844x390-notched-text200.png"><img loading="lazy" src="before/unknown-status-action-844x390-notched-text200.png" alt="before unknown-status-action-844x390-notched-text200"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-844x390-notched-text200.png"><img loading="lazy" src="after/unknown-status-action-844x390-notched-text200.png" alt="after unknown-status-action-844x390-notched-text200"></a></figure>
+</div>
+</details>
+<details><summary>unknown-status · 844x390-notched</summary>
+<div class="pair">
+<figure><figcaption>Before · Top</figcaption><a href="before/unknown-status-top-844x390-notched.png"><img loading="lazy" src="before/unknown-status-top-844x390-notched.png" alt="before unknown-status-top-844x390-notched"></a></figure>
+<figure><figcaption>After · Top</figcaption><a href="after/unknown-status-top-844x390-notched.png"><img loading="lazy" src="after/unknown-status-top-844x390-notched.png" alt="after unknown-status-top-844x390-notched"></a></figure>
+</div>
+<div class="pair">
+<figure><figcaption>Before · Action</figcaption><a href="before/unknown-status-action-844x390-notched.png"><img loading="lazy" src="before/unknown-status-action-844x390-notched.png" alt="before unknown-status-action-844x390-notched"></a></figure>
+<figure><figcaption>After · Action</figcaption><a href="after/unknown-status-action-844x390-notched.png"><img loading="lazy" src="after/unknown-status-action-844x390-notched.png" alt="after unknown-status-action-844x390-notched"></a></figure>
+</div>
+</details>
+<h2>Still pending</h2><ul>
+<li>All identity,HTTP,session,storage and launcher outcomes are controlled/synthetic. No actual bank/card creation,live consent,identity transmission or funding occurred.</li>
+<li>Responsive checks are real Flutter widget renders with simulated viewport,text,safe-area and keyboard insets. Physical Android/iOS,native hosted-browser return and hardware accessibility remain unverified.</li>
+<li>No claim of exact Figma styling for the whole legacy Banking &amp; activity screen;its existing layout is retained apart from reachable actions and truthful recovery/status copy.</li>
+<li>User visual approval is pending. Home and later segment implementation has not started.</li>
+</ul></body></html>

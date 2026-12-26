@@ -1,12 +1,12 @@
 # Next proposed fix: legacy KYC handoff ownership
 
-Status: proposed only. The new KYC entry and submission receipt are implemented;no legacy Banking & activity code was changed in either batch. Finish this known KYC flow gap before the Home segment.
+Status: implemented on feat/mobile-figma-ui-remediation;awaiting user visual review and native/live validation. [Before/after and verification evidence](segments/16-legacy-banking-handoff/review.html). The original approved scope is retained below. KYC-018/020 now cover legacy setup too;new KYC-021 records reproduced stale caller readiness.
 
 ## Concrete gap
 
 KYC-018 already reproduces a bank initiation after its owner is disposed:the old form returns its values,the phone update waits,the screen is disposed,and completing that update still calls bank initiation. This path remains reachable through Banking & activity and wallet/card setup callers. The new KYC route's guards do not protect that separate implementation.
 
-## Proposed bounded changes
+## Implemented bounded changes
 
 - Give the legacy setup chain a captured account/session revision and current-route/lifecycle owner. Recheck after profile load,form dismissal,phone update,bank/cardholder initiation and consent launch. Cancel owned transport and discard abandoned replies after background,cover,disposal,account switch or app lock.
 - Make form return/dismissal and stale button callbacks settle once without popping a presenter or cover. Keep required fields,eleven-digit BVN validation and explicit deposit-account consent. Do not introduce NIN collection.
@@ -21,4 +21,4 @@ Reproduce the old post-disposal initiation;verify no later mutation for delayed 
 
 ## Following segment
 
-Once legacy handoff ownership is reviewed,prepare the Home segment's detailed gap list before changing Home UI or flows.
+[Home header,balance and verification reminder](next-fix-home-header-balance.md) is prepared for review. No Home implementation has started.
