@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "passcode_implemented_pending_visual_native_live_review",
+  "status": "kyc_entry_implemented_submission_pending",
   "user_instruction": "Fix UI and non-UI gaps within each Figma segment, show before/after, consider responsiveness, review before moving on.",
   "workflow": [
     "Inventory all UI and functional gaps in the segment",
@@ -13,9 +13,9 @@
     "Wait for user visual review before beginning next segment"
   ],
   "active_segments": [
-    "Passcode"
+    "KYC"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
   "sequence": [
     {
       "order": 1,
@@ -447,7 +447,7 @@
       "figma_groups": [
         "KYC"
       ],
-      "status": "not_started",
+      "status": "entry_implemented_submission_pending",
       "finding_ids": [
         "KYC-001",
         "KYC-002",
@@ -465,7 +465,9 @@
         "KYC-014",
         "KYC-015",
         "KYC-016",
-        "KYC-017"
+        "KYC-017",
+        "KYC-018",
+        "KYC-019"
       ],
       "ui_content_or_feature_ids": [
         "KYC-001",
@@ -480,7 +482,10 @@
         "KYC-011",
         "KYC-012"
       ],
-      "functional_ids": [],
+      "functional_ids": [
+        "KYC-018",
+        "KYC-019"
+      ],
       "decision_or_verification_ids": [
         "KYC-009",
         "KYC-013",
@@ -488,7 +493,10 @@
         "KYC-015",
         "KYC-016",
         "KYC-017"
-      ]
+      ],
+      "current_part": "Entry and identifier cards with Settings/Profile navigation",
+      "next_part": "Submission receipt and truthful status timeline",
+      "part_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json"
     },
     {
       "order": 9,
@@ -1389,10 +1397,22 @@
       "segment": "Passcode",
       "area": "Post-save handoff resumes after visibility loss and consumes capability errors",
       "status": "success_implemented_pending_visual_review"
+    },
+    {
+      "id": "KYC-018",
+      "kind": "implementation_flow_gap",
+      "area": "KYC initiation can outlive its entry owner",
+      "status": "kyc_entry_implemented_pending_visual_review"
+    },
+    {
+      "id": "KYC-019",
+      "kind": "implementation_flow_gap",
+      "area": "Settings verification entry is missing and Profile copy suggests unsupported NIN banking",
+      "status": "kyc_entry_implemented_pending_visual_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
-  "total_record_count": 427,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+  "total_record_count": 429,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1402,5 +1422,5 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile \u2192 Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-fix-kyc-entry.md"
+  "next_segment_review": "docs/ui-audit/mobile/next-fix-kyc-submission.md"
 }

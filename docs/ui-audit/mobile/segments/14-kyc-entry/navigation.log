@@ -1,0 +1,6 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: Identity verification from /app/settings opens KYC entry and Back returns to source
+00:01 +1: Identity verification from /app/profile opens KYC entry and Back returns to source
+00:01 +2: (tearDownAll)
+00:01 +2: All tests passed!

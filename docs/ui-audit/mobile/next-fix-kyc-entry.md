@@ -1,6 +1,6 @@
-# Next proposed fix: KYC entry and identifier cards
+# KYC entry and identifier cards — implemented scope
 
-Status: proposed only. No KYC code changed in the Passcode Success batch. Start with the entry frame, then review the submission receipt as a separate part.
+Status: implemented, awaiting visual review. User selected the existing banking journey:active BVN,explanatory NIN,then legal details and consent. [Review and gallery](segments/14-kyc-entry/review.html). The original scoped gaps remain below;the [submission receipt](next-fix-kyc-submission.md) is next and has not started.
 
 ## Differences to address first
 

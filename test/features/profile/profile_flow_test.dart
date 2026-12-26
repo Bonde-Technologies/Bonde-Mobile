@@ -926,7 +926,7 @@ void main() {
       find.byWidgetPredicate((w) => w is ProfileTile && w.personalDetail),
       findsNWidgets(3),
     );
-    expect(find.text('Banking identity · BVN or NIN'), findsOneWidget);
+    expect(find.text('Banking identity · BVN verification'), findsOneWidget);
   });
   testWidgets('credit pack action stays visible while the choices scroll', (
     tester,

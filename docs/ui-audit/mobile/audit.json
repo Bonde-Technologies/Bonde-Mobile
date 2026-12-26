@@ -9138,9 +9138,37 @@
         "test/features/passcode/passcode_success_sheet_test.dart",
         "test/features/passcode/passcode_setup_screen_test.dart"
       ]
+    },
+    {
+      "id": "KYC-018",
+      "segment": "KYC",
+      "area": "KYC initiation can outlive its entry owner",
+      "figma": "Static frames do not authorize a delayed bank-initiation request after its owner is disposed,covered,backgrounded or replaced.",
+      "mobile": "Archived KYC route uses FinanceSetupScreen. A controlled reproduction submits the form,holds the phone PATCH,disposes its presenter,then completes PATCH: the old setup still calls bank initiation. It has mounted-only checks before the form and no session/account ownership around the later mutation chain.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/14-kyc-entry/harness/baseline_repro_test.dart",
+        "test/features/finance/kyc_entry_screen_test.dart",
+        "test/core/router/app_router_test.dart"
+      ]
+    },
+    {
+      "id": "KYC-019",
+      "segment": "KYC",
+      "area": "Settings verification entry is missing and Profile copy suggests unsupported NIN banking",
+      "figma": "Identity-verification navigation must reach the correct KYC journey and return to its originating Settings/Profile page.",
+      "mobile": "Before: Settings has no Identity verification navigation item. Edit profile links to the old Banking & activity KYC destination and says Banking identity \u00b7 BVN or NIN,although its Flutterwave banking endpoint accepts BVN only.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/14-kyc-entry/before/settings-top-390x844.png",
+        "test/features/finance/kyc_entry_screen_test.dart",
+        "test/core/router/app_router_test.dart"
+      ]
     }
   ],
-  "next_review": "Review Passcode Success before/after and interrupted handoff results, then KYC entry/cards scoped proposal. No KYC changes yet. Physical/native and live account/provider validation remain separate.",
+  "next_review": "Review KYC entry/cards and Settings/Profile navigation before/after,then the KYC submission receipt/timeline scope. No receipt changes yet. Physical/native hosted consent and live provider/account verification remain pending.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9809,9 +9837,9 @@
   ],
   "remediation_review": {
     "reviewed_local_date": "2026-12-26",
-    "status": "passcode_success_complete_visual_review_pending",
+    "status": "kyc_entry_complete_visual_review_pending",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 427,
+    "total_open_findings": 429,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -9872,7 +9900,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -10686,6 +10714,120 @@
         "review_batch": "13-passcode-success",
         "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
         "note": "Current route/session/account/visibility epoch gates every post-save async continuation. Background/cover discards late results and requires explicit Continue. Capability/read/write failures preserve saved PIN and retry without another POST. Capability checked before recording offer; a completed preference write remains once-per-device and is not rolled back."
+      },
+      "KYC-001": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "/app/kyc now renders dedicated KycEntryScreen directly. Existing Banking & activity remains its separate route;Home verification links inherit the corrected KYC destination."
+      },
+      "KYC-002": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Full page entry with labelled Back and one scrollable body; no draggable entry sheet. Details are the next in-page step. Back returns to identifiers then the originating page;deep-link root falls back to Profile."
+      },
+      "KYC-003": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "User explicitly chose existing banking flow:active BVN plus explanatory NIN card. No NIN collection or unused identifier payload. NIN card states not required;this is an approved contract adaptation,not a claim of BVN/NIN provider support."
+      },
+      "KYC-004": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Required legal names,DOB,international phone,address,city,state,postal code and explicit consent remain in a second legal-details step. First-page Continue only advances and never mutates an account."
+      },
+      "KYC-005": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Reference identity asset,48px icon tile,12px card corners,border,external BVN label and identifier-specific truthful privacy/consent explanations. Explanatory NIN card has no inactive input."
+      },
+      "KYC-006": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Scoped #1B1B1D input fill,12px radius,#3B393E border,16px Geist entry text;18px Geist600 title and14px body. Form fields grow/scroll at large text."
+      },
+      "KYC-007": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "BVN is private by default with explicit Show/Hide control. Visual reveal never places the identifier in semantics;accessible edit action exposes digit count only and preserves numeric entry. Raw input is cleared on background/cover/disposal/session loss and is never locally persisted."
+      },
+      "KYC-008": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Bottom-anchored56px minimum orange pill with explicit Geist16/24 and natural text growth;safe areas/keyboard resize and scrolling keep Continue and Back reachable."
+      },
+      "KYC-009": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Approved redesign retains the current Flutterwave banking contract and explicit deposit-account consent. Accepted initiation shows existing processing status with an explicit hosted-consent action;no API reply automatically opens a URL. HTTPS host validation reused. Resume after that explicit launch reconciles the existing request only."
+      },
+      "KYC-013": {
+        "status": "kyc_entry_implemented_receipt_pending",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Bank READY is shown as banking completion only. Cardholder setup remains separately accessible through Banking & activity;no client identity/card-ready flags are fabricated. Result receipt presentation is the next part."
+      },
+      "KYC-014": {
+        "status": "kyc_entry_implemented_receipt_pending",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Entry includes loading,load retry,validation,unavailable capability,REVIEW,unknown status,explicit rejection and uncertain submission recovery. Server status is checked before mutation;uncertain transport/conflict must refresh/reconcile before another initiation. Receipt-specific states remain next."
+      },
+      "KYC-015": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Exactly11 digits are required;digits-only formatter caps entry at11. Retains supported validation rather than copying the reference14-digit sample."
+      },
+      "KYC-017": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose."
+      },
+      "KYC-018": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Dedicated KYC route owns cancel tokens and session revision/account/email/passcode gates across every async boundary. Background/cover/disposal/session changes clear raw inputs,discard stale results,and prevent later mutation/launch. Duplicate Continue guarded while busy;calendar cover is intentionally owned. Canceled accepted requests are recovered by authoritative refresh,not blindly replayed. The unchanged legacy Banking & activity form remains a separate follow-up."
+      },
+      "KYC-019": {
+        "status": "kyc_entry_implemented_pending_visual_review",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "Settings now has an Identity verification row pointing to AppRoutes.kycVerification. Edit profile uses the same route with corrected BVN banking subtitle. Real createRouter tests tap both links,assert KycEntryScreen/BVN and verify Back to Settings/Edit profile. Deep-link system Back falls back to Profile."
+      },
+      "KYC-010": {
+        "status": "pending_submission_receipt_part",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "No submission receipt/timeline implementation in entry batch. Preserve truthful current processing,review and bank-ready states until the next scoped part."
+      },
+      "KYC-011": {
+        "status": "pending_submission_receipt_part",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "No submission receipt/timeline implementation in entry batch. Preserve truthful current processing,review and bank-ready states until the next scoped part."
+      },
+      "KYC-012": {
+        "status": "pending_submission_receipt_part",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "No submission receipt/timeline implementation in entry batch. Preserve truthful current processing,review and bank-ready states until the next scoped part."
+      },
+      "KYC-016": {
+        "status": "pending_submission_receipt_part",
+        "review_batch": "14-kyc-entry",
+        "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+        "note": "No submission receipt/timeline implementation in entry batch. Preserve truthful current processing,review and bank-ready states until the next scoped part."
       }
     },
     "additional_review_items": [
@@ -10758,11 +10900,32 @@
         "kind": "implementation_flow_gap",
         "area": "Post-save handoff resumes after visibility loss and consumes capability errors",
         "status": "success_implemented_pending_visual_review"
+      },
+      {
+        "id": "KYC-018",
+        "kind": "implementation_flow_gap",
+        "area": "KYC initiation can outlive its entry owner",
+        "status": "kyc_entry_implemented_pending_visual_review"
+      },
+      {
+        "id": "KYC-019",
+        "kind": "implementation_flow_gap",
+        "area": "Settings verification entry is missing and Profile copy suggests unsupported NIN banking",
+        "status": "kyc_entry_implemented_pending_visual_review"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "passcode_implemented_pending_visual_native_live_review",
-    "next_gap_report": "docs/ui-audit/mobile/next-fix-kyc-entry.md"
+    "implementation_status": "kyc_entry_implemented_submission_pending",
+    "next_gap_report": "docs/ui-audit/mobile/next-fix-kyc-submission.md",
+    "kyc_entry_product_decision": {
+      "source": "User reply in this chat2026-12-26",
+      "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
+      "contract_evidence": [
+        "Bonde-Backend/src/modules/finance/finance.dto.ts#FlutterwaveBankSetupDto",
+        "Bonde-Backend/src/modules/finance/flutterwave-banking.service.ts#initiate"
+      ],
+      "scope": "No backend/provider contract change,no NIN collection. Separate identity journey not introduced."
+    }
   },
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",

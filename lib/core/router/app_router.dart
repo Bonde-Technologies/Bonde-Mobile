@@ -31,6 +31,7 @@ import '../../features/chats/presentation/chat_screen.dart';
 import '../../features/chats/presentation/service_orders_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/finance/finance_setup_screen.dart';
+import '../../features/finance/kyc_entry_screen.dart';
 import '../../features/home/presentation/home_cubit.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/notifications/presentation/notification_permission_screen.dart';
@@ -426,7 +427,7 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.kycVerification,
-    builder: (_, _) => const FinanceSetupScreen(),
+    builder: (_, _) => const KycEntryScreen(),
   ),
   GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
   GoRoute(

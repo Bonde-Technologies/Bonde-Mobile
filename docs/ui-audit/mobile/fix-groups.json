@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 427,
-  "findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359",
+  "source_finding_count": 429,
+  "findings_sha256": "592430bce182fa6fd7dcf7f9a63a8e86755ab128f3a98db2d1fcb70e22ee83d3",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -42,7 +42,7 @@
     "Passcode - Native Font Verification": 1,
     "Passcode": 8,
     "Passcode - Entry Contexts": 1,
-    "KYC": 17,
+    "KYC": 19,
     "Home": 26,
     "AI": 35,
     "Agent Cards": 37,
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 81,
-    "implementation_flow_gap": 73,
+    "implementation_flow_gap": 75,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1288,6 +1288,31 @@
         "Explicit saved-PIN retry without new creation POST",
         "Small/landscape/large-text/keyboard actions remain reachable"
       ]
+    },
+    {
+      "id": "F20",
+      "title": "KYC entry ownership and verification navigation",
+      "purpose": "Supported BVN banking journey with owned mutation and correct Settings/Profile access.",
+      "status": "entry_implemented_pending_visual_review_legacy_form_followup",
+      "proposed_order": 8,
+      "finding_ids": [
+        "KYC-018",
+        "KYC-019"
+      ],
+      "finding_count": 2,
+      "related_existing_findings": [
+        "KYC-001",
+        "KYC-003",
+        "KYC-009",
+        "KYC-014"
+      ],
+      "acceptance_checks": [
+        "Settings and Edit profile open actual KYC entry and Back returns correctly",
+        "No NIN collection;legal details and explicit consent remain required",
+        "Delayed profile/phone/initiation discarded after owner loss",
+        "Uncertain submission reconciled before retry;no duplicate initiation",
+        "Natural scrolling and reachable controls across phone,notched landscape,large text and keyboard insets"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1717,7 +1742,9 @@
     "PSC-027": "F18",
     "PSC-028": "F18",
     "PSC-029": "F19",
-    "PSC-030": "F19"
+    "PSC-030": "F19",
+    "KYC-018": "F20",
+    "KYC-019": "F20"
   },
   "recommended_first_small_batches": [
     {
@@ -2639,6 +2666,96 @@
       "review_batch": "13-passcode-success",
       "review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
       "note": "Current route/session/account/visibility epoch gates every post-save async continuation. Background/cover discards late results and requires explicit Continue. Capability/read/write failures preserve saved PIN and retry without another POST. Capability checked before recording offer; a completed preference write remains once-per-device and is not rolled back."
+    },
+    "KYC-001": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "/app/kyc now renders dedicated KycEntryScreen directly. Existing Banking & activity remains its separate route;Home verification links inherit the corrected KYC destination."
+    },
+    "KYC-002": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Full page entry with labelled Back and one scrollable body; no draggable entry sheet. Details are the next in-page step. Back returns to identifiers then the originating page;deep-link root falls back to Profile."
+    },
+    "KYC-003": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "User explicitly chose existing banking flow:active BVN plus explanatory NIN card. No NIN collection or unused identifier payload. NIN card states not required;this is an approved contract adaptation,not a claim of BVN/NIN provider support."
+    },
+    "KYC-004": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Required legal names,DOB,international phone,address,city,state,postal code and explicit consent remain in a second legal-details step. First-page Continue only advances and never mutates an account."
+    },
+    "KYC-005": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Reference identity asset,48px icon tile,12px card corners,border,external BVN label and identifier-specific truthful privacy/consent explanations. Explanatory NIN card has no inactive input."
+    },
+    "KYC-006": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Scoped #1B1B1D input fill,12px radius,#3B393E border,16px Geist entry text;18px Geist600 title and14px body. Form fields grow/scroll at large text."
+    },
+    "KYC-007": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "BVN is private by default with explicit Show/Hide control. Visual reveal never places the identifier in semantics;accessible edit action exposes digit count only and preserves numeric entry. Raw input is cleared on background/cover/disposal/session loss and is never locally persisted."
+    },
+    "KYC-008": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Bottom-anchored56px minimum orange pill with explicit Geist16/24 and natural text growth;safe areas/keyboard resize and scrolling keep Continue and Back reachable."
+    },
+    "KYC-009": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Approved redesign retains the current Flutterwave banking contract and explicit deposit-account consent. Accepted initiation shows existing processing status with an explicit hosted-consent action;no API reply automatically opens a URL. HTTPS host validation reused. Resume after that explicit launch reconciles the existing request only."
+    },
+    "KYC-013": {
+      "status": "kyc_entry_implemented_receipt_pending",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Bank READY is shown as banking completion only. Cardholder setup remains separately accessible through Banking & activity;no client identity/card-ready flags are fabricated. Result receipt presentation is the next part."
+    },
+    "KYC-014": {
+      "status": "kyc_entry_implemented_receipt_pending",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Entry includes loading,load retry,validation,unavailable capability,REVIEW,unknown status,explicit rejection and uncertain submission recovery. Server status is checked before mutation;uncertain transport/conflict must refresh/reconcile before another initiation. Receipt-specific states remain next."
+    },
+    "KYC-015": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Exactly11 digits are required;digits-only formatter caps entry at11. Retains supported validation rather than copying the reference14-digit sample."
+    },
+    "KYC-017": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose."
+    },
+    "KYC-018": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Dedicated KYC route owns cancel tokens and session revision/account/email/passcode gates across every async boundary. Background/cover/disposal/session changes clear raw inputs,discard stale results,and prevent later mutation/launch. Duplicate Continue guarded while busy;calendar cover is intentionally owned. Canceled accepted requests are recovered by authoritative refresh,not blindly replayed. The unchanged legacy Banking & activity form remains a separate follow-up."
+    },
+    "KYC-019": {
+      "status": "kyc_entry_implemented_pending_visual_review",
+      "review_batch": "14-kyc-entry",
+      "review": "docs/ui-audit/mobile/segments/14-kyc-entry/review.json",
+      "note": "Settings now has an Identity verification row pointing to AppRoutes.kycVerification. Edit profile uses the same route with corrected BVN banking subtitle. Real createRouter tests tap both links,assert KycEntryScreen/BVN and verify Back to Settings/Edit profile. Deep-link system Back falls back to Profile."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -2663,5 +2780,6 @@
   "previous_419_findings_sha256": "ebe2fa3226fb29cb5e503cc53c884d17b4524e3cb97e1428ef5157b9bd8f0461",
   "previous_420_findings_sha256": "2ff500e5e03077a5c6563f5631437c6f2d80cd8c56a36661fde894f4bb95afc1",
   "previous_422_findings_sha256": "55341cb168dae8c97457561a53d9f1fe1a2149aee85156b55da018dd54e94e78",
-  "previous_425_findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5"
+  "previous_425_findings_sha256": "b1614829fdee6f2aadb628382833e69688f48ab0072bde56eee54de1bb0c4bf5",
+  "previous_427_findings_sha256": "e15c88b23a8308811fbe3ab6be0b1d774b47af2a999bfa0c51e0afe67ba64359"
 }

@@ -42,6 +42,13 @@ class SettingsScreen extends StatelessWidget {
               subtitle: 'Manage your delivery address',
               onTap: () => context.push(AppRoutes.savedAddresses),
             ),
+            ProfileTile(
+              'Identity verification',
+              key: const ValueKey('settings-identity-verification'),
+              icon: 'identity',
+              subtitle: 'BVN and banking verification',
+              onTap: () => context.push(AppRoutes.kycVerification),
+            ),
             for (final row in [
               (
                 'Security',

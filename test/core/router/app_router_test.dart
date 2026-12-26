@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
@@ -10,6 +12,7 @@ import 'package:bonde/core/storage/offline_cache.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/auth/presentation/set_new_password_screen.dart';
+import 'package:bonde/features/finance/kyc_entry_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -77,6 +80,14 @@ class _FakeApiClient extends ApiClient {
 
   static final Map<String, dynamic> _payloads = <String, dynamic>{
     Endpoints.chats: <String, dynamic>{'items': <dynamic>[], 'total': 0},
+    '/finance/overview': <String, dynamic>{
+      'userId': 'u-1',
+      'capabilities': {
+        'bankingProvider': 'flutterwave',
+        'bankingConfigured': true,
+      },
+      'customer': {'bankStatus': 'PENDING'},
+    },
     '/notifications': <String, dynamic>{
       'items': <dynamic>[],
       'total': 0,
@@ -225,6 +236,48 @@ void main() {
     // happen here rather than on the cubit under test.
     di.registerSingleton<ApiClient>(_FakeApiClient());
   });
+
+  for (final source in [AppRoutes.settings, AppRoutes.profile]) {
+    testWidgets(
+      'Identity verification from $source opens KYC entry and Back returns to source',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(source);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (source == AppRoutes.profile) {
+          // The verification control is in Edit profile's personal details.
+          unawaited(router.push<void>('${AppRoutes.profile}/edit'));
+          await tester.pumpAndSettle();
+        }
+        final action = find.text('Identity verification');
+        await tester.ensureVisible(action);
+        await tester.tap(action);
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, AppRoutes.kycVerification);
+        expect(find.byType(KycEntryScreen), findsOneWidget);
+        expect(find.byKey(const ValueKey('kyc-bvn')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('kyc-back')));
+        await tester.pumpAndSettle();
+        expect(
+          router.state.uri.path,
+          source == AppRoutes.profile ? '${AppRoutes.profile}/edit' : source,
+        );
+      },
+    );
+  }
 
   testWidgets(
     'reset route preserves the opaque ticket without decoding it twice',

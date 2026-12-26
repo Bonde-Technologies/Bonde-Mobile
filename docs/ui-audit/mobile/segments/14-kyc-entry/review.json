@@ -1,0 +1,149 @@
+{
+  "title": "KYC entry,identifier cards and Settings/Profile navigation",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "ac2cf90",
+  "status": "entry_implemented_pending_visual_native_live_review_submission_receipt_pending",
+  "visual_approval": "pending",
+  "master_findings": 429,
+  "prior_427_finding_objects_preserved": true,
+  "new_findings": [
+    "KYC-018",
+    "KYC-019"
+  ],
+  "finding_ids": [
+    "KYC-001",
+    "KYC-002",
+    "KYC-003",
+    "KYC-004",
+    "KYC-005",
+    "KYC-006",
+    "KYC-007",
+    "KYC-008",
+    "KYC-009",
+    "KYC-013",
+    "KYC-014",
+    "KYC-015",
+    "KYC-017",
+    "KYC-018",
+    "KYC-019"
+  ],
+  "changes": {
+    "KYC-001": "/app/kyc now renders dedicated KycEntryScreen directly. Existing Banking & activity remains its separate route;Home verification links inherit the corrected KYC destination.",
+    "KYC-002": "Full page entry with labelled Back and one scrollable body; no draggable entry sheet. Details are the next in-page step. Back returns to identifiers then the originating page;deep-link root falls back to Profile.",
+    "KYC-003": "User explicitly chose existing banking flow:active BVN plus explanatory NIN card. No NIN collection or unused identifier payload. NIN card states not required;this is an approved contract adaptation,not a claim of BVN/NIN provider support.",
+    "KYC-004": "Required legal names,DOB,international phone,address,city,state,postal code and explicit consent remain in a second legal-details step. First-page Continue only advances and never mutates an account.",
+    "KYC-005": "Reference identity asset,48px icon tile,12px card corners,border,external BVN label and identifier-specific truthful privacy/consent explanations. Explanatory NIN card has no inactive input.",
+    "KYC-006": "Scoped #1B1B1D input fill,12px radius,#3B393E border,16px Geist entry text;18px Geist600 title and14px body. Form fields grow/scroll at large text.",
+    "KYC-007": "BVN is private by default with explicit Show/Hide control. Visual reveal never places the identifier in semantics;accessible edit action exposes digit count only and preserves numeric entry. Raw input is cleared on background/cover/disposal/session loss and is never locally persisted.",
+    "KYC-008": "Bottom-anchored56px minimum orange pill with explicit Geist16/24 and natural text growth;safe areas/keyboard resize and scrolling keep Continue and Back reachable.",
+    "KYC-009": "Approved redesign retains the current Flutterwave banking contract and explicit deposit-account consent. Accepted initiation shows existing processing status with an explicit hosted-consent action;no API reply automatically opens a URL. HTTPS host validation reused. Resume after that explicit launch reconciles the existing request only.",
+    "KYC-013": "Bank READY is shown as banking completion only. Cardholder setup remains separately accessible through Banking & activity;no client identity/card-ready flags are fabricated. Result receipt presentation is the next part.",
+    "KYC-014": "Entry includes loading,load retry,validation,unavailable capability,REVIEW,unknown status,explicit rejection and uncertain submission recovery. Server status is checked before mutation;uncertain transport/conflict must refresh/reconcile before another initiation. Receipt-specific states remain next.",
+    "KYC-015": "Exactly11 digits are required;digits-only formatter caps entry at11. Retains supported validation rather than copying the reference14-digit sample.",
+    "KYC-017": "NIN card says it is not part of this banking setup and asks for no identifier. Removes the unsupported database/mobile-number disclosure;BVN copy explains Flutterwave consent and deposit-account purpose.",
+    "KYC-018": "Dedicated KYC route owns cancel tokens and session revision/account/email/passcode gates across every async boundary. Background/cover/disposal/session changes clear raw inputs,discard stale results,and prevent later mutation/launch. Duplicate Continue guarded while busy;calendar cover is intentionally owned. Canceled accepted requests are recovered by authoritative refresh,not blindly replayed. The unchanged legacy Banking & activity form remains a separate follow-up.",
+    "KYC-019": "Settings now has an Identity verification row pointing to AppRoutes.kycVerification. Edit profile uses the same route with corrected BVN banking subtitle. Real createRouter tests tap both links,assert KycEntryScreen/BVN and verify Back to Settings/Edit profile. Deep-link system Back falls back to Profile."
+  },
+  "figma": {
+    "entry": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=787-8664",
+    "submission_reference_next": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1223-11222",
+    "observed": "Read-only live Figma entry390\u00d7847,#141313 background,Back,18px Geist600 heading,BVN/NIN cards,identity asset,external input labels,12px input corners and bottom56px orange pill. Submission duplicate-timeline panels inspected only for the next part."
+  },
+  "product_decision": {
+    "source": "Explicit user choice in this chat",
+    "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent.",
+    "implementation": "No NIN collection or unsupported verification payload;preserve required legal/contact/address details and explicit Flutterwave deposit-account consent in the next step.",
+    "contract_sources": [
+      "Bonde-Backend/src/modules/finance/finance.dto.ts:FlutterwaveBankSetupDto accepts BVN only",
+      "Bonde-Backend/src/modules/finance/flutterwave-banking.service.ts:initiate requires BVN+consent"
+    ]
+  },
+  "verification": {
+    "regression": {
+      "passed": 721,
+      "skipped": 2,
+      "log": "regression.log",
+      "note": "Existing QA-only app-lock override skips;no override enabled. Includes the first27 KYC tests and two actual createRouter navigation tests. Overlaps final focused run;do not sum."
+    },
+    "final_kyc": {
+      "passed": 29,
+      "log": "final-kyc.log",
+      "note": "Adds real repository request/cancellation boundary and truthful status-only return check. Final status-return copy correction tested after broader suite;captured matrix states are unchanged by that correction."
+    },
+    "navigation": {
+      "passed": 2,
+      "log": "navigation.log",
+      "scope": "Actual app router:Settings/Edit profile \u2192 dedicated KYC/BVN \u2192 Back to source. Deep-link root system Back separately tested in final KYC suite."
+    },
+    "baseline_reproduction": {
+      "passed": 1,
+      "log": "baseline-repro.log",
+      "scope": "Archived form starts bank initiation after owner disposal during delayed phone update."
+    },
+    "responsive": {
+      "configurations": 11,
+      "before_cases": 99,
+      "after_cases": 99,
+      "states": [
+        "entry",
+        "identifiers",
+        "filled",
+        "invalid",
+        "details",
+        "pending",
+        "unavailable",
+        "error",
+        "settings"
+      ],
+      "shots": [
+        "top",
+        "action/bottom"
+      ],
+      "png_per_phase": 198,
+      "png_total": 396,
+      "checks": "No render exceptions or missed-tap warnings;all AFTER actions hit-testable;entry Back reachable;Continue above safe area/keyboard;details consent selected.320\u2013600px,notched landscape,150%/200% text and keyboard inset."
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "app-build.log"
+    }
+  },
+  "policy": {
+    "ownership": "Authenticated email-verified,passcode-set/unlocked owner with captured session revision+account,current route and foreground epoch. Every async boundary checked;cancel token on API calls. Raw fields clear on background/cover/disposal/session loss. Calendar is a known owned modal.",
+    "submission": "First Continue is local navigation only. Final step requires valid legal/contact/date/address details+explicit consent. Check authoritative bank status before mutation;BVN-only setup once while busy. Unknown/uncertain transport/conflict needs refresh/reconciliation before a new initiation.",
+    "consent": "No automatic URL launch from an API reply. Explicit consent CTA validates HTTPS Flutterwave host;launcher failure retry and return reconciliation use the existing request. No invented NIN received/verified or card-ready status.",
+    "navigation": "Settings direct Identity verification row and existing Edit profile control use AppRoutes.kycVerification. Banking activity remains separate. Pushed Back returns to its origin;root Back falls back to Profile.",
+    "privacy": "Synthetic data in all tests/captures. BVN masked by default with explicit visual reveal;custom accessible edit action exposes digit count,not raw identifier. No local persistence or HTTP body logging introduced."
+  },
+  "source_files": {
+    "lib/features/finance/kyc_entry_screen.dart": "635ccc667e1d654a6d298c62b8573475078f9dbc61692eef7f531d557d96f74c",
+    "lib/features/finance/kyc_entry_repository.dart": "82933d2808436c35b2824eef40d1d2ab8c1da92e7bc9b7bc52a12ef232fc3739",
+    "lib/core/router/app_router.dart": "4e5e40d3f9ed4020c1bc80aa004ebaef4294b4c5c05790ffd18ef40aa1780db7",
+    "lib/features/profile/presentation/profile_screen.dart": "d9dc8ea0be025e03dd0f92933d0685b961e7c0426f351a59de0fdc7bcc6c9ec1",
+    "lib/features/profile/presentation/settings_screens.dart": "200fa885b7d1497f3d0ddf2fd5aac0b78c84b6c841e9b3e14c87c8617821c51f",
+    "test/features/finance/kyc_entry_screen_test.dart": "e2f79a48c447d3689b9eabb8f890a25e9d1acfddb9fedb2db68a1b100abc4595",
+    "test/helpers/kyc_entry_fakes.dart": "c0768b83b1eb5729d74c0e81bdf5faa055975980dac247383c339cd53f779fa6",
+    "test/core/router/app_router_test.dart": "a162e9f76f1252fbdd9cf5839247d47eeb1ac9706f4e4e98e6dc51b323714b37",
+    "test/features/profile/profile_flow_test.dart": "5f96f5d6bb65c1501ab507cf9e8b5ca19ed8343811482e11c2fb781e1de7db9f",
+    "assets/icons/kyc/identity.png": "95fa3c40a925c62430e77386361c9b40123007c198d40843b9b455aeeba0254b"
+  },
+  "limitations": [
+    "All HTTP,profile,identifier,provider and URL-launcher outcomes are controlled. No live KYC,account creation,real identifier transmission or provider consent performed.",
+    "Widget renders simulate safe areas/text/keyboard insets. Native browser,physical Android/iOS,hardware accessibility and live-provider outcomes remain unverified.",
+    "Figma two-required-identifier design deliberately adapted per user choice;NIN card is explanatory. Reference14-digit BVN sample and database disclosure are not copied.",
+    "KYC-010/011/012/016 submission receipt/timeline remains proposed next. Current processing/review/ready fallback is truthful but has not received the result-sheet design.",
+    "Legacy Banking & activity form/wallet/card callers remain unchanged. KYC-018 new-route mitigation does not certify their ownership;legacy handoff is an explicitly tracked follow-up.",
+    "Final source hashes identify the reviewed code. One status-return copy-only correction was covered by final focused tests after matrix execution;it does not alter any captured matrix state."
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-kyc-submission.md"
+}
