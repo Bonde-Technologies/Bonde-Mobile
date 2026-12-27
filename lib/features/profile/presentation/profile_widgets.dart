@@ -402,6 +402,9 @@ class ProfileTile extends StatelessWidget {
             else
               Image.asset(
                 'assets/icons/profile/$icon.png',
+                color: Theme.of(context).brightness == Brightness.light
+                    ? Theme.of(context).colorScheme.onSurfaceVariant
+                    : null,
                 width: context.dsR(20),
                 height: context.dsR(20),
               ),

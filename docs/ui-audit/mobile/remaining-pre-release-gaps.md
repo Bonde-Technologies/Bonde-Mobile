@@ -30,9 +30,13 @@ Updated2026-12-27. All481 prior canonical finding objects are retained as histor
 
 [Profile media and avatar handoffs](segments/37-profile-media-avatar/README.md): explicit photo-source selection,reviewed square crop,Save/cancellation,persistent permission/upload/link-read recovery and refreshed matching-account Profile/Home return. PRF-047–049 record new gaps;PRF-040/041 carry scoped ownership follow-ups. All484 prior objects remain exact. Exact Edit profile1761:21684 was inspected;dedicated media-editor states remain related-pattern extensions. No real photo upload or new camera permission was introduced. Physical/iOS gallery,process-restart selection,real format/orientation/crop quality,public storage delivery and orphan cleanup remain acceptance items.
 
-## Next local candidate — C02 Profile appearance and preferences
+## Completed — scoped C02 Profile appearance and preferences
 
-Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started.
+[Profile appearance and preferences](segments/38-profile-appearance-preferences/README.md): serialized saves,persistent confirmation/read-only recovery,changed-field regional drafts,DST-correct supported zones,truthful device-push state,cache/session revision fences and refreshed Settings return. PRF-050–054 add five observations;PRF-007/016/040/041 carry scoped follow-ups. All487 earlier objects remain exact. Exact Appearance1757:41415,Language1757:41645 and Notifications1757:41165 were inspected. English and fixed-NGN limitations remain explicit. No real preference,OS permission or push registration was changed. User visual,physical/iOS settings/permission/background delivery and backend persistence acceptance remain open.
+
+## Next local candidate — C02 Profile billing and plan/credit handoffs
+
+Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started.
 
 ## Local design and visual review — C02/C05
 

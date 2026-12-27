@@ -65,6 +65,9 @@ class ProfileRepository {
     await _request(() => api.patch<dynamic>(path, data: data));
   }
 
+  Future<Map<String, dynamic>> updatePreferences(Map<String, dynamic> data) async =>
+      Map<String, dynamic>.from((await _request(() => api.patch<dynamic>('/profile/preferences', data: data))).data as Map);
+
   Future<List<DeliveryAddress>> addresses() async =>
       ((await _request(() => api.get<dynamic>('/profile/addresses'))).data
               as List)

@@ -1,6 +1,6 @@
 ## Current secure-display reconciliation — 2026-12-27
 
-Profile media and avatar handoffs are implemented on feat/mobile-figma-ui-remediation: explicit crop/review/Save,native-picker-only pause ownership,partial-upload/link read recovery and refreshed Profile/Home return. All484 prior canonical objects remain exact;PRF-047–049 bring the historical ledger to487. [Current review](segments/37-profile-media-avatar/review.html). User visual,dedicated editor designs,physical/iOS and storage acceptance remain open. Next proposed: Profile appearance and preference handoffs;not started. Signing and deployment remain deferred.
+Profile appearance and preferences are implemented on feat/mobile-figma-ui-remediation: persistent save/read recovery,changed-field regional drafts,DST-aware supported zones,permission/registration-aware push,revision/cache fences and refreshed Settings return. All487 prior canonical objects remain exact;PRF-050–054 bring the historical ledger to492. [Current review](segments/38-profile-appearance-preferences/review.html). User visual,native and backend acceptance remain open. Next proposed: Profile billing and plan/credit handoffs;not started. Signing and deployment remain deferred.
 
 ## Current merchant reconciliation — 2026-12-27
 

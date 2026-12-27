@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/di/di.dart';
+import '../../../core/notifications/push_service.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/router/app_routes.dart';
-import '../../../core/services/app_processing.dart';
-import '../../../core/theme/theme_cubit.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
+import '../data/profile_request_scope.dart';
 import 'card_funding_limit_screen.dart';
+import 'preference_editor_state.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 
@@ -56,8 +60,10 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: row.$3 == 'language'
                     ? '${p['language'] == 'en' ? 'English' : p['language'] ?? 'Device language'} · ${p['region'] ?? 'NG'}'
                     : row.$4,
-                onTap: () =>
-                    profilePush<void>(context, '/app/profile/${row.$3}'),
+                onTap: () async {
+                  await profilePush<void>(context, '/app/profile/${row.$3}');
+                  if (context.mounted) await refresh();
+                },
               ),
           ],
         ),
@@ -101,9 +107,18 @@ class SettingsScreen extends StatelessWidget {
   );
 }
 
-class PreferencesScreen extends StatelessWidget {
+class PreferencesScreen extends StatefulWidget {
   const PreferencesScreen({super.key, required this.section});
   final String section;
+  @override
+  State<PreferencesScreen> createState() => _PreferencesScreenState();
+}
+
+class _PreferencesScreenState extends State<PreferencesScreen>
+    with PreferenceEditorState<PreferencesScreen> {
+  String get section => widget.section;
+  bool? pushAllowed;
+  bool pushReady = false;
   @override
   Widget build(BuildContext context) => ProfilePage(
     key: ValueKey('preferences:$section'),
@@ -113,74 +128,123 @@ class PreferencesScreen extends StatelessWidget {
       _ => 'Language & region',
     },
     load: (r) async {
-      final p = await r.get('/profile/preferences');
-      await profilePreferencesUpdate(p);
+      final p = await loadPreferences(r);
       if (section == 'notifications') {
         p['email'] = (await r.get('/profile'))['email'];
+        pushAllowed = null; pushReady = false;
+        try {
+          if (getIt.isRegistered<PushService>()) pushAllowed = await getIt<PushService>().checkPermission();
+          r.checkOwner();
+          if (getIt.isRegistered<PushSessionSync>()) pushReady = getIt<PushSessionSync>().registered;
+        } on ProfileRequestRetired { rethrow; } catch (_) { /* Explicit enable can retry without assuming delivery. */ }
+
       }
       return p;
     },
-    builder: (context, p, r, refresh) {
+    builder: (context, source, r, refresh) {
+      final p = values(source);
       Future<void> save(String key, dynamic value) =>
-          AppProcessing.instance.run(() async {
-            try {
-              await r.patch('/profile/preferences', {key: value});
-              await profilePreferencesUpdate({key: value});
-              if (context.mounted && key == 'theme') {
-                context.read<ThemeCubit>().setMode(value as String);
-              }
-              await refresh();
-            } catch (e) {
-              if (context.mounted) profileMessage(context, profileError(e));
-            }
-          });
-
+          savePreferences(r, p, {key: value});
       Widget toggle(
         String title,
         String key, {
         String? description,
         IconData? icon,
-      }) => ProfileTile(
-        title,
-        iconData: icon,
-        subtitle: description,
-        trailing: ProfileSwitch(
-          value: p[key] == true,
-          onChanged: (value) => save(key, value),
+      }) => MergeSemantics(
+        child: ProfileTile(
+          title,
+          iconData: icon,
+          subtitle: description,
+          trailing: ProfileSwitch(
+            value: p[key] == true,
+            onChanged: editable ? (value) => save(key, value) : null,
+          ),
         ),
       );
       return switch (section) {
         'notifications' => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            feedback(r),
             const ProfileCopy(
               'Stay informed about your wallet without the noise. Preferences save automatically.',
             ),
             ProfileGroup(
               title: 'Delivery channels',
               children: [
-                ValueListenableBuilder<Map<String, dynamic>>(
-                  valueListenable: ProfilePreferences.instance,
-                  builder: (context, local, _) => ProfileTile(
-                    'Push notifications',
-                    subtitle: 'On this device',
-                    trailing: ProfileSwitch(
-                      value: local['pushEnabled'] != false,
-                      onChanged: (value) =>
-                          AppProcessing.instance.run(() async {
-                            try {
-                              if (value) {
-                                await getIt<PushSessionSync>().start();
-                              } else {
-                                await getIt<PushSessionSync>().stop();
-                              }
-                              await profileLocal('pushEnabled', value);
-                            } catch (e) {
-                              if (context.mounted) {
-                                profileMessage(context, profileError(e));
-                              }
-                            }
-                          }),
+                MergeSemantics(
+                  child: ValueListenableBuilder<Map<String, dynamic>>(
+                    valueListenable: ProfilePreferences.instance,
+                    builder: (context, local, _) => ProfileTile(
+                      'Push notifications',
+                      subtitle: 'On this device',
+                      trailing: ProfileSwitch(
+                        value: local['pushEnabled'] != false && pushAllowed == true && pushReady,
+                        onChanged: !editable
+                            ? null
+                            : (value) async {
+                                setState(() {
+                                  busy = true;
+                                  error = notice = null;
+                                });
+                                try {
+                                  final sync = getIt<PushSessionSync>();
+                                  if (value) {
+                                    final allowed = await getIt<PushService>()
+                                        .checkPermission();
+                                    ProfileRequestScope.current?.check();
+                                    if (!allowed) {
+                                      if (mounted) {
+                                        setState(
+                                          () => error =
+                                              'Notifications are blocked or not allowed yet. Enable Bonde notifications in device settings, then try again.',
+                                        );
+                                      }
+                                      return;
+                                    }
+                                    await sync.start();
+                                    ProfileRequestScope.current?.check();
+                                    if (!sync.registered) {
+                                      if (mounted) {
+                                        setState(
+                                          () => error =
+                                              'Push registration could not be confirmed. Try again when connected.',
+                                        );
+                                      }
+                                      return;
+                                    }
+                                  } else {
+                                    await sync.stop();
+                                    ProfileRequestScope.current?.check();
+                                  }
+                                  await profileLocal('pushEnabled', value);
+                                pushAllowed = value ? true : pushAllowed;
+                                pushReady = value && sync.registered;
+                                  if (mounted) {
+                                    setState(
+                                      () => notice =
+                                          !value && sync.removalUnconfirmed
+                                          ? 'Push is off in this app. Server removal could not be confirmed; device notifications may continue until you disable them in device settings.'
+                                          : 'Device push preference saved.',
+                                    );
+                                  }
+                                } on ProfileRequestRetired {
+                                  // A replaced or covered session cannot save this preference.
+                                } catch (_) {
+                                  if (mounted) {
+                                    setState(
+                                      () => error =
+                                          'Unable to update device push. Check device permissions and your connection, then try again.',
+                                    );
+                                  }
+                                } finally {
+                                  if (mounted) {
+                                    setState(() => busy = false);
+                                    revealFeedback();
+                                  }
+                                }
+                              },
+                      ),
                     ),
                   ),
                 ),
@@ -191,6 +255,13 @@ class PreferencesScreen extends StatelessWidget {
                 ),
               ],
             ),
+            ProfileCopy(pushAllowed == false
+                ? 'Device notifications are blocked or not allowed yet. Enable Bonde notifications in device settings, then switch push on here.'
+                : pushAllowed == null
+                ? 'Device permission could not be checked. Switch push on to check again; no permission prompt opens automatically.'
+                : !pushReady
+                ? 'Push registration is not confirmed on this device. Switch push on to retry when connected.'
+                : 'Push registration is confirmed on this device. Delivery also depends on device settings.'),
             ProfileGroup(
               title: 'Wallet activity',
               children: [
@@ -239,6 +310,7 @@ class PreferencesScreen extends StatelessWidget {
         'appearance' => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            feedback(r),
             const ProfileCopy(
               'Choose a comfortable view for your wallet. Changes save automatically.',
             ),
@@ -250,19 +322,15 @@ class PreferencesScreen extends StatelessWidget {
                   'light': 'Light',
                   'dark': 'Dark',
                 }.entries)
-                  ProfileTile(
+                  _PreferenceRadio(
                     e.value,
+                    selected: p['theme'] == e.key,
                     subtitle: e.key == 'system'
                         ? 'Match your device’s appearance'
                         : null,
-                    trailing: Icon(
-                      p['theme'] == e.key
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_off,
-                      color: p['theme'] == e.key ? Colors.deepOrange : null,
-                      size: context.dsR(22),
-                    ),
-                    onTap: () => save('theme', e.key),
+                    onTap: editable && p['theme'] != e.key
+                        ? () => save('theme', e.key)
+                        : null,
                   ),
               ],
             ),
@@ -291,70 +359,73 @@ class LanguageRegionScreen extends StatefulWidget {
   State<LanguageRegionScreen> createState() => _LanguageRegionScreenState();
 }
 
-class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
+class _LanguageRegionScreenState extends State<LanguageRegionScreen>
+    with PreferenceEditorState<LanguageRegionScreen> {
   Map<String, dynamic>? draft;
-  bool busy = false;
+
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Language & region',
-    load: (r) => r.get('/profile/preferences'),
+    load: loadPreferences,
     footer: (context, p, r, refresh) => ProfileButton.primary(
       borderRadius: 28,
+      showProcessing: false,
       isLoading: busy,
-      onPressed: () async {
-        setState(() => busy = true);
-        try {
-          await r.patch('/profile/preferences', draft!);
-          await profilePreferencesUpdate(draft!);
-          await refresh();
-          if (context.mounted) {
-            profileMessage(context, 'Preferences saved.');
-          }
-        } catch (e) {
-          if (context.mounted) profileMessage(context, profileError(e));
-        } finally {
-          if (mounted) setState(() => busy = false);
-        }
-      },
-      label: 'Save preferences',
+      onPressed: !editable || draft == null || draft!.isEmpty
+          ? null
+          : () => savePreferences(
+              r,
+              values(p),
+              Map.from(draft!),
+              onConfirmed: () => draft = {},
+            ),
+      label: busy ? 'Saving preferences…' : 'Save preferences',
     ),
     builder: (context, p, r, refresh) {
-      draft ??= {
-        'language': p['language'] ?? 'en',
-        'region': p['region'] ?? 'NG',
-        'dateFormat': p['dateFormat'] ?? 'd MMM yyyy',
-        'timeZone': p['timeZone'] ?? 'device',
-      };
+      draft ??= {};
+      final current = {...values(p), ...draft!};
+      void choose(String key, String value) {
+        if (!editable) return;
+        setState(() {
+          if (value == values(p)[key]) {
+            draft!.remove(key);
+          } else {
+            draft![key] = value;
+          }
+          notice = error = null;
+        });
+      }
+
       Widget choice(String title, String key, Map<String, String> options) =>
           ProfileTile(
             title,
             icon: key == 'region' ? 'global_search' : null,
-            value: options['${draft![key]}'] ?? '${draft![key]}',
-            onTap: () => profileSheet<void>(
-              context,
-              Column(
-                children: [
-                  ProfileCopy(title, heading: true),
-                  for (final e in options.entries)
-                    ProfileTile(
-                      e.value,
-                      trailing: draft![key] == e.key
-                          ? const Icon(Icons.check, color: Colors.deepOrange)
-                          : null,
-                      onTap: () {
-                        setState(() => draft![key] = e.key);
-                        Navigator.pop(context);
-                      },
-                    ),
-                ],
-              ),
-            ),
+            value: options['${current[key]}'] ?? '${current[key]}',
+            onTap: !editable
+                ? null
+                : () async {
+                    final owner = profileAction;
+                    if (owner == null) return;
+                    final value = await profileSheet<String>(
+                      context,
+                      _PreferenceChoices(
+                        title: title,
+                        selected: '${current[key]}',
+                        options: options,
+                        owner: owner,
+                      ),
+                    );
+                    if (mounted && owner.active && value != null) {
+                      choose(key, value);
+                    }
+                  },
           );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          feedback(r, onConfirmed: () => draft = {}),
           const ProfileCopy(
-            'Set how Bonde displays language, dates and currencies.',
+            'Choose your regional display preferences. Bonde currently displays English and wallet amounts remain in NGN.',
           ),
           ProfileGroup(
             title: 'App language',
@@ -363,20 +434,13 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
                 'en': 'English',
                 'device': 'Use device language',
               }.entries)
-                ProfileTile(
+                _PreferenceRadio(
                   entry.value,
+                  selected: current['language'] == entry.key,
                   subtitle: entry.key == 'en'
                       ? 'Use English throughout Bonde'
-                      : null,
-                  trailing: Icon(
-                    draft!['language'] == entry.key
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_off,
-                    color: draft!['language'] == entry.key
-                        ? Colors.deepOrange
-                        : null,
-                  ),
-                  onTap: () => setState(() => draft!['language'] = entry.key),
+                      : 'English is used when your device language is not supported',
+                  onTap: !editable ? null : () => choose('language', entry.key),
                 ),
             ],
           ),
@@ -399,6 +463,8 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
                 'device': 'Device time zone',
                 'UTC': 'UTC',
                 'Africa/Lagos': 'Africa/Lagos',
+                'Europe/London': 'Europe/London',
+                'America/New_York': 'America/New_York',
               }),
             ],
           ),
@@ -408,5 +474,79 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
         ],
       );
     },
+  );
+}
+
+class _PreferenceRadio extends StatelessWidget {
+  const _PreferenceRadio(
+    this.title, {
+    required this.selected,
+    this.subtitle,
+    this.onTap,
+  });
+  final String title;
+  final String? subtitle;
+  final bool selected;
+  final FutureOr<void> Function()? onTap;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    checked: selected,
+    inMutuallyExclusiveGroup: true,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: ProfileTile(
+        title,
+        subtitle: subtitle,
+        trailing: ExcludeSemantics(
+          child: Icon(
+            selected ? Icons.radio_button_checked : Icons.radio_button_off,
+            color: selected ? Colors.deepOrange : null,
+            size: context.dsR(22),
+          ),
+        ),
+        onTap: onTap,
+      ),
+    ),
+  );
+}
+
+class _PreferenceChoices extends StatelessWidget {
+  const _PreferenceChoices({
+    required this.title,
+    required this.selected,
+    required this.options,
+    required this.owner,
+  });
+  final String title, selected;
+  final Map<String, String> options;
+  final ApprovalActionOwner owner;
+  @override
+  Widget build(BuildContext context) => StreamBuilder(
+    stream: owner.session?.stream,
+    builder: (context, _) => !owner.owned
+        ? Column(
+            children: [
+              const ProfileNotice(
+                'Your session changed. Close this list and reopen Profile.',
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Close'),
+              ),
+            ],
+          )
+        : Column(
+            children: [
+              ProfileCopy(title, heading: true),
+              for (final e in options.entries)
+                _PreferenceRadio(
+                  e.value,
+                  selected: selected == e.key,
+                  onTap: () async {
+                    if (owner.owned) Navigator.of(context).pop(e.key);
+                  },
+                ),
+            ],
+          ),
   );
 }

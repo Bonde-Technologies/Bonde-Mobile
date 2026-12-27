@@ -68,6 +68,34 @@ void main() {
       verify(() => repository.unregisterDevice('rotated-token')).called(1);
     },
   );
+  test('missing token leaves registration retryable', () async {
+    when(push.getToken).thenAnswer((_) async => null);
+    await sync.start();
+    expect(sync.registered, isFalse);
+    when(push.getToken).thenAnswer((_) async => 'retry-token');
+    await sync.start();
+    expect(sync.registered, isTrue);
+    verify(() => repository.registerDevice('retry-token')).called(1);
+  });
+  test('failed registration leaves explicit enable retryable', () async {
+    when(
+      () => repository.registerDevice(any()),
+    ).thenThrow(StateError('offline'));
+    await sync.start();
+    expect(sync.registered, isFalse);
+    when(() => repository.registerDevice(any())).thenAnswer((_) async {});
+    await sync.start();
+    expect(sync.registered, isTrue);
+  });
+  test('failed unregister is reported separately from local stop', () async {
+    await sync.start();
+    when(
+      () => repository.unregisterDevice(any()),
+    ).thenThrow(StateError('offline'));
+    await sync.stop();
+    expect(sync.registered, isFalse);
+    expect(sync.removalUnconfirmed, isTrue);
+  });
   test('permission denial never registers a push token', () async {
     when(push.checkPermission).thenAnswer((_) async => false);
     await sync.start();

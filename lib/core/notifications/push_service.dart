@@ -7,6 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:injectable/injectable.dart';
 
 import '../services/logging_service.dart';
+import '../services/profile_preferences.dart';
 import 'notification_models.dart';
 
 /// FCM push abstraction.
@@ -189,6 +190,7 @@ class FirebasePushService implements PushService {
   void _onForegroundMessage(RemoteMessage message) {
     final safe = _toNotificationMessage(message);
     _foreground.add(safe);
+    if (ProfilePreferences.instance.value['pushEnabled'] == false) return;
     // On iOS the system presents the banner itself via the
     // `setForegroundNotificationPresentationOptions` call in `initialize`;
     // showing a local notification as well would duplicate it. Android has no

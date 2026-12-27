@@ -10242,9 +10242,99 @@
         "docs/ui-audit/mobile/segments/37-profile-media-avatar/checks/baseline-regressions.log"
       ],
       "note": "Historical baseline observation. Keep the Figma rounded avatar/orange badge; make the full image a minimum48px semantic button with one label. Add robust initials fallback and scrollable themed media states. Check eleven configurations including compact/landscape/notches/keyboard and100–200% text. Dedicated design/user visual,physical/iOS gallery and storage acceptance remain open."
+    },
+    {
+      "id": "PRF-050",
+      "segment": "Profile and Settings",
+      "area": "Preference writes lack persistent confirmation and read-only recovery",
+      "figma": "Exact Appearance & display1757:41415,Language & region1757:41645 and Notifications1757:41165 were inspected. All are390px wide,radius16,#141313;minimum847px,Notifications hugs999px. Loading/saved/error/light/native-permission states extend these patterns;dedicated variants were not identified in this scoped inspection.",
+      "mobile": "Atc6ce70d: Appearance/notification writes use transient snackbars and an extra refresh. They do not distinguish an uncertain PATCH from local-cache/read failure or retain a persistent check action. A covered pending action may return to unchanged controls without explaining the unknown result.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "lib/features/profile/presentation/settings_screens.dart",
+        "lib/features/profile/presentation/preference_editor_state.dart",
+        "test/features/profile/appearance_preferences_test.dart",
+        "test/core/notifications/push_session_sync_test.dart",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Serialize writes and disable other choices while pending. Apply the acknowledged API result;show persistent saved/interrupted/uncertain states and read-only Check current settings before another mutation. Never replay a retired action into a replacement session. User visual,native push/persistence and backend acceptance remain open."
+    },
+    {
+      "id": "PRF-051",
+      "segment": "Profile and Settings",
+      "area": "Regional drafts overwrite unchanged fields and Settings return stays stale",
+      "figma": "Exact Appearance & display1757:41415,Language & region1757:41645 and Notifications1757:41165 were inspected. All are390px wide,radius16,#141313;minimum847px,Notifications hugs999px. Loading/saved/error/light/native-permission states extend these patterns;dedicated variants were not identified in this scoped inspection.",
+      "mobile": "Atc6ce70d: Language Save is enabled without edits and submits the full four-field draft. Device-language/currency copy overstates current capabilities. London/New York values accepted by the backend are not offered and DateHelpers falls back to device time. Settings does not refresh its regional summary after returning.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "lib/features/profile/presentation/settings_screens.dart",
+        "lib/features/profile/presentation/preference_editor_state.dart",
+        "test/features/profile/appearance_preferences_test.dart",
+        "test/core/notifications/push_session_sync_test.dart",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Only save changed fields;disable unchanged/pending controls. Explain English fallback and fixed NGN balances. Offer all supported time zones and use existing timezone0.11.1 data for DST-correct display. Refresh the Settings summary on owned return;retire open choice lists on session replacement. User visual,native push/persistence and backend acceptance remain open."
+    },
+    {
+      "id": "PRF-052",
+      "segment": "Profile and Settings",
+      "area": "Device push enable can falsely succeed after permission or registration failure",
+      "figma": "Exact Appearance & display1757:41415,Language & region1757:41645 and Notifications1757:41165 were inspected. All are390px wide,radius16,#141313;minimum847px,Notifications hugs999px. Loading/saved/error/light/native-permission states extend these patterns;dedicated variants were not identified in this scoped inspection.",
+      "mobile": "Atc6ce70d: The push switch calls a best-effort start and then saves pushEnabled=true regardless of denied permission,missing token or swallowed registration failure. Failed initial registration leaves start non-retryable. Unregister failure has no UI distinction. Local disabled push does not explicitly suppress Android foreground banners.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "lib/features/profile/presentation/settings_screens.dart",
+        "lib/features/profile/presentation/preference_editor_state.dart",
+        "test/features/profile/appearance_preferences_test.dart",
+        "test/core/notifications/push_session_sync_test.dart",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Check existing OS permission without automatically prompting. Confirm registration before saving enabled;leave failed/missing-token registration retryable. Distinguish local-off from unconfirmed server removal. Suppress local banners when opted out while retaining foreground feed events. Native/background/token reassignment acceptance stays open. User visual,native push/persistence and backend acceptance remain open. Initial load also distinguishes the install preference from blocked/unknown OS permission and unconfirmed token registration,without implicitly registering or requesting permission."
+    },
+    {
+      "id": "PRF-053",
+      "segment": "Profile and Settings",
+      "area": "Preference bootstrap and cache continuations can replace newer saved settings",
+      "figma": "Exact Appearance & display1757:41415,Language & region1757:41645 and Notifications1757:41165 were inspected. All are390px wide,radius16,#141313;minimum847px,Notifications hugs999px. Loading/saved/error/light/native-permission states extend these patterns;dedicated variants were not identified in this scoped inspection.",
+      "mobile": "Atc6ce70d: Session preference refresh is fenced by account ID but not same-account enrollment revision or a newer preference write. A slow startup read can overwrite a newly saved theme. Cache bind/update has no preference-version fence. The existing Never(0) auto-lock choice previously locked immediately on resume despite suppressing the foreground timer;resume now honors0 while positive durations retain their threshold.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "lib/features/profile/presentation/settings_screens.dart",
+        "lib/features/profile/presentation/preference_editor_state.dart",
+        "test/features/profile/appearance_preferences_test.dart",
+        "test/core/notifications/push_session_sync_test.dart",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Fence bootstrap by opening account/session generation and cache revision. Clear/bind account cache before waiting for push cleanup;stop old registration on session changes. A stale disk bind or write cannot replace a newer cache revision. Preserve existing auto-lock policy and security values. User visual,native push/persistence and backend acceptance remain open."
+    },
+    {
+      "id": "PRF-054",
+      "segment": "Profile and Settings",
+      "area": "Preference selection states and feedback lack accessible targets and persistent hierarchy",
+      "figma": "Exact Appearance & display1757:41415,Language & region1757:41645 and Notifications1757:41165 were inspected. All are390px wide,radius16,#141313;minimum847px,Notifications hugs999px. Loading/saved/error/light/native-permission states extend these patterns;dedicated variants were not identified in this scoped inspection.",
+      "mobile": "Atc6ce70d: Theme rows with no subtitle can be below48px;radio icons do not expose checked state. Ordinary toggles lack merged row labels. Failed save feedback disappears with the snackbar,with no persistent recovery hierarchy. Bundled Settings/regional icons remain pale gray on light surfaces,unlike readable material icons.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "lib/features/profile/presentation/settings_screens.dart",
+        "lib/features/profile/presentation/preference_editor_state.dart",
+        "test/features/profile/appearance_preferences_test.dart",
+        "test/core/notifications/push_session_sync_test.dart",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Retain exact Figma groups while making radio rows minimum48px with checked/mutually-exclusive semantics and merging toggle labels. Add themed live-region status/recovery feedback and bring it into view. Check eleven configurations including light mode,compact/landscape/notches/keyboard and100–200% text. User visual,native push/persistence and backend acceptance remain open. Tint bundled ProfileTile icons with the light theme foreground token while preserving original dark assets. Light-theme bundled Profile row icons use the foreground token for readable contrast while retaining their original dark appearance."
     }
   ],
-  "next_review": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started.",
+  "next_review": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -11249,12 +11339,31 @@
       ],
       "reference_scope": "exact_edit_profile_entry_related_media_editor_states",
       "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started."
+    },
+    "appearance_preferences_reconciliation": {
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+      "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+      "canonical_findings": 492,
+      "all_487_prior_objects_exact": true,
+      "finding_ids": [
+        "PRF-050",
+        "PRF-051",
+        "PRF-052",
+        "PRF-053",
+        "PRF-054",
+        "PRF-007",
+        "PRF-016",
+        "PRF-040",
+        "PRF-041"
+      ],
+      "reference_scope": "exact_appearance_language_notifications_related_feedback_light_native_states",
+      "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started."
     }
   },
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "docs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -13890,7 +13999,12 @@
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
         "review_batch": "27-profile-settings-complete",
         "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-        "note": "Security, Notifications, Appearance and Language are the first Settings group. Card balance limit, Saved addresses and the correct unified Identity verification route follow in Wallet & account."
+        "note": "Security, Notifications, Appearance and Language are the first Settings group. Card balance limit, Saved addresses and the correct unified Identity verification route follow in Wallet & account.",
+        "appearance_preferences_follow_up": {
+          "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+          "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+          "note": "Scoped exact appearance/language/notification references,changed-field writes,persistent recovery,owned Settings return and revision/cache fences. Language/currency limits and native push acceptance remain explicit."
+        }
       },
       "PRF-008": {
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -13944,7 +14058,12 @@
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
         "review_batch": "27-profile-settings-complete",
         "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-        "note": "Language, region, date and time-zone selectors retain actual supported preference values, responsive pickers and API persistence. They do not invent a currency conversion or unsupported translation service."
+        "note": "Language, region, date and time-zone selectors retain actual supported preference values, responsive pickers and API persistence. They do not invent a currency conversion or unsupported translation service.",
+        "appearance_preferences_follow_up": {
+          "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+          "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+          "note": "Scoped exact appearance/language/notification references,changed-field writes,persistent recovery,owned Settings return and revision/cache fences. Language/currency limits and native push acceptance remain explicit."
+        }
       },
       "PRF-017": {
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -14103,6 +14222,11 @@
           "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
           "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
           "note": "Opening media lease and native-picker-only pause allowance retain account/revision/unlock and route ownership. Partial upload/link recovery and matching Home refresh remain scoped to that lease."
+        },
+        "appearance_preferences_follow_up": {
+          "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+          "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+          "note": "Scoped exact appearance/language/notification references,changed-field writes,persistent recovery,owned Settings return and revision/cache fences. Language/currency limits and native push acceptance remain explicit."
         }
       },
       "PRF-041": {
@@ -14119,6 +14243,11 @@
           "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
           "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
           "note": "Opening media lease and native-picker-only pause allowance retain account/revision/unlock and route ownership. Partial upload/link recovery and matching Home refresh remain scoped to that lease."
+        },
+        "appearance_preferences_follow_up": {
+          "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+          "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+          "note": "Scoped exact appearance/language/notification references,changed-field writes,persistent recovery,owned Settings return and revision/cache fences. Language/currency limits and native push acceptance remain explicit."
         }
       },
       "PRF-042": {
@@ -14316,6 +14445,36 @@
         "review_batch": "37-profile-media-avatar",
         "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
         "note": "Keep the Figma rounded avatar/orange badge; make the full image a minimum48px semantic button with one label. Add robust initials fallback and scrollable themed media states. Check eleven configurations including compact/landscape/notches/keyboard and100–200% text."
+      },
+      "PRF-050": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review_batch": "38-profile-appearance-preferences",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "note": "Serialize writes and disable other choices while pending. Apply the acknowledged API result;show persistent saved/interrupted/uncertain states and read-only Check current settings before another mutation. Never replay a retired action into a replacement session."
+      },
+      "PRF-051": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review_batch": "38-profile-appearance-preferences",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "note": "Only save changed fields;disable unchanged/pending controls. Explain English fallback and fixed NGN balances. Offer all supported time zones and use existing timezone0.11.1 data for DST-correct display. Refresh the Settings summary on owned return;retire open choice lists on session replacement."
+      },
+      "PRF-052": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review_batch": "38-profile-appearance-preferences",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "note": "Check existing OS permission without automatically prompting. Confirm registration before saving enabled;leave failed/missing-token registration retryable. Distinguish local-off from unconfirmed server removal. Suppress local banners when opted out while retaining foreground feed events. Native/background/token reassignment acceptance stays open. Initial load also distinguishes the install preference from blocked/unknown OS permission and unconfirmed token registration,without implicitly registering or requesting permission."
+      },
+      "PRF-053": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review_batch": "38-profile-appearance-preferences",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "note": "Fence bootstrap by opening account/session generation and cache revision. Clear/bind account cache before waiting for push cleanup;stop old registration on session changes. A stale disk bind or write cannot replace a newer cache revision. Preserve existing auto-lock policy and security values. Honor the existing Never auto-lock choice on resume,with focused zero/positive-duration regression coverage;default durations and transaction-passcode gates are unchanged."
+      },
+      "PRF-054": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review_batch": "38-profile-appearance-preferences",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "note": "Retain exact Figma groups while making radio rows minimum48px with checked/mutually-exclusive semantics and merging toggle labels. Add themed live-region status/recovery feedback and bring it into view. Check eleven configurations including light mode,compact/landscape/notches/keyboard and100–200% text. Light-theme bundled Profile row icons use the foreground token for readable contrast while retaining their original dark appearance."
       }
     },
     "additional_review_items": [
@@ -14646,10 +14805,40 @@
         "kind": "confirmed_difference",
         "area": "Avatar edit target, image fallback and media state hierarchy are incomplete",
         "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+      },
+      {
+        "id": "PRF-050",
+        "kind": "implementation_flow_gap",
+        "area": "Preference writes lack persistent confirmation and read-only recovery",
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+      },
+      {
+        "id": "PRF-051",
+        "kind": "implementation_flow_gap",
+        "area": "Regional drafts overwrite unchanged fields and Settings return stays stale",
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+      },
+      {
+        "id": "PRF-052",
+        "kind": "implementation_flow_gap",
+        "area": "Device push enable can falsely succeed after permission or registration failure",
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+      },
+      {
+        "id": "PRF-053",
+        "kind": "implementation_flow_gap",
+        "area": "Preference bootstrap and cache continuations can replace newer saved settings",
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+      },
+      {
+        "id": "PRF-054",
+        "kind": "confirmed_difference",
+        "area": "Preference selection states and feedback lack accessible targets and persistent hierarchy",
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+    "implementation_status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
     "next_gap_report": "docs/ui-audit/mobile/remaining-pre-release-gaps.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",

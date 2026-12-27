@@ -13,7 +13,7 @@
   "active_segments": [
     "Profile and Settings"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1458,7 +1458,12 @@
         "PRF-046",
         "PRF-047",
         "PRF-048",
-        "PRF-049"
+        "PRF-049",
+        "PRF-050",
+        "PRF-051",
+        "PRF-052",
+        "PRF-053",
+        "PRF-054"
       ],
       "ui_content_or_feature_ids": [
         "PRF-001",
@@ -1486,7 +1491,8 @@
         "PRF-035",
         "PRF-036",
         "PRF-045",
-        "PRF-049"
+        "PRF-049",
+        "PRF-054"
       ],
       "functional_ids": [
         "PRF-005",
@@ -1499,7 +1505,11 @@
         "PRF-044",
         "PRF-046",
         "PRF-047",
-        "PRF-048"
+        "PRF-048",
+        "PRF-050",
+        "PRF-051",
+        "PRF-052",
+        "PRF-053"
       ],
       "decision_or_verification_ids": [
         "PRF-006",
@@ -1519,11 +1529,12 @@
       "evidence_batches": [
         "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.html",
         "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.html",
-        "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.html"
+        "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.html",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.html"
       ],
-      "part_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
-      "current_part": "Profile media and avatar handoffs",
-      "next_part": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started.",
+      "part_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+      "current_part": "Profile appearance and preferences",
+      "next_part": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started.",
       "contract_exception_ids": [
         "PRF-002",
         "PRF-006",
@@ -1595,6 +1606,25 @@
         ],
         "reference_scope": "exact_edit_profile_entry_related_media_editor_states",
         "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started."
+      },
+      "appearance_preferences_follow_up": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "canonical_findings": 492,
+        "all_487_prior_objects_exact": true,
+        "finding_ids": [
+          "PRF-050",
+          "PRF-051",
+          "PRF-052",
+          "PRF-053",
+          "PRF-054",
+          "PRF-007",
+          "PRF-016",
+          "PRF-040",
+          "PRF-041"
+        ],
+        "reference_scope": "exact_appearance_language_notifications_related_feedback_light_native_states",
+        "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started."
       }
     },
     {
@@ -2258,10 +2288,40 @@
       "kind": "confirmed_difference",
       "area": "Avatar edit target, image fallback and media state hierarchy are incomplete",
       "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-050",
+      "kind": "implementation_flow_gap",
+      "area": "Preference writes lack persistent confirmation and read-only recovery",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-051",
+      "kind": "implementation_flow_gap",
+      "area": "Regional drafts overwrite unchanged fields and Settings return stays stale",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-052",
+      "kind": "implementation_flow_gap",
+      "area": "Device push enable can falsely succeed after permission or registration failure",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-053",
+      "kind": "implementation_flow_gap",
+      "area": "Preference bootstrap and cache continuations can replace newer saved settings",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-054",
+      "kind": "confirmed_difference",
+      "area": "Preference selection states and feedback lack accessible targets and persistent hierarchy",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
-  "total_record_count": 487,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+  "total_record_count": 492,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",

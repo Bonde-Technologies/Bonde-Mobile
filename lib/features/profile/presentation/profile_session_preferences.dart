@@ -28,6 +28,7 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
   Timer? timer;
   DateTime? backgrounded;
   String? userId;
+  int? sessionRevision;
   bool resumed = true;
   int generation = 0;
   @override
@@ -45,20 +46,27 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
 
   Future<void> sessionChanged(SessionState state) async {
     final id = state is SessionAuthenticated ? state.user?.id : null;
-    if (id != userId) {
+    final revision = context.read<SessionCubit>().enrollmentRevision;
+    if (id != userId || sessionRevision != revision) {
+      sessionRevision = revision;
       userId = id;
       final request = ++generation;
       await ProfilePreferences.instance.bind(id);
+      if (!mounted || request != generation) return;
+      await getIt<PushSessionSync>().stop();
       if (!mounted || request != generation) return;
       if (id != null) {
         if (ProfilePreferences.instance.value['pushEnabled'] != false) {
           unawaited(getIt<PushSessionSync>().start());
         }
         try {
+          final cacheRevision = ProfilePreferences.instance.revision;
           final settings = await ProfileRepository(
             getIt<ApiClient>(),
           ).get('/profile/preferences');
-          if (mounted && request == generation) {
+          if (mounted &&
+              request == generation &&
+              cacheRevision == ProfilePreferences.instance.revision) {
             await ProfilePreferences.instance.update(settings);
           }
         } catch (_) {
@@ -112,6 +120,7 @@ class _ProfileSessionPreferencesState extends State<ProfileSessionPreferences>
       final since = backgrounded;
       backgrounded = null;
       if (!sessionLockDisabledForTesting &&
+          seconds > 0 &&
           since != null &&
           DateTime.now().difference(since).inSeconds >= seconds) {
         context.read<SessionCubit>().lockPasscodeForInactivity();
