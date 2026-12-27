@@ -1,0 +1,15 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart
+00:00 +0: free welcome denominator excludes purchased credits
+00:00 +1: premium usage uses the plan cohort rather than all balances
+00:00 +2: unknown allowance and unknown plan do not invent usage or a tier
+00:00 +3: billing failures are unavailable rather than confirmed exhaustion
+00:00 +4: an old session cannot continue from credit check into chat creation
+00:00 +5: successful credit retry clears its outage error and restores chat
+00:00 +6: retail setup never proceeds to another account after a read
+00:01 +7: service proof cannot continue after cover
+00:02 +8: service proof cannot continue after account
+00:03 +9: service proof cannot continue after same-account
+00:03 +10: service proof cannot continue after dispose
+00:03 +11: service proof cannot continue after background
+00:04 +12: service recovery stays single flight before authentication
+00:04 +13: All tests passed!

@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/di.dart';
@@ -17,18 +18,21 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_chat_input_box.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/error_view.dart';
 import '../../auth/presentation/session_cubit.dart';
 import '../../passcode/presentation/enter_passcode_screen.dart';
 import '../../wallet/data/wallet_repository.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
+import 'ai_action_owner.dart';
 import 'chat_cubit.dart';
 import 'chat_payment_screen.dart';
 import 'service_orders_screen.dart';
 import 'service_purchase_screen.dart';
 import 'voice_recording_dialog.dart';
+import 'widgets/ai_credit_panel.dart';
+import 'widgets/ai_failure_view.dart';
 import 'widgets/chat_discovery_card.dart';
 import 'widgets/chat_product_card.dart';
 import 'widgets/chat_subscription_card.dart';
@@ -45,13 +49,14 @@ class ChatScreen extends StatefulWidget {
   const ChatScreen({
     super.key,
     this.chatId,
+    this.conversationTitle,
     this.initialQuery,
     this.initialAction,
     this.initialDraft,
     this.repository,
     this.cubit,
   });
-  final String? chatId, initialQuery;
+  final String? chatId, initialQuery, conversationTitle;
   final ChatEntryAction? initialAction;
   final TextEditingValue? initialDraft;
   final ChatsRepository? repository;
@@ -71,7 +76,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _focus = FocusNode();
   final _scroll = ScrollController();
   bool _initializing = true;
+  String? _conversationTitle;
   bool _mediaBusy = false;
+  bool _voicePrompt = false;
   bool _initialActionHandled = false;
   bool _entryRetired = false;
   SessionCubit? _entrySession;
@@ -81,6 +88,17 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   GoRouter? _entryRouter;
   String? _entryLocation;
   StreamSubscription<SessionState>? _entryChanges;
+  bool get _sameSession {
+    final s = _entrySession?.state;
+    return mounted &&
+        _entrySession?.enrollmentRevision == _entryRevision &&
+        s is SessionAuthenticated &&
+        s.user?.id == _entryAccount &&
+        s.user?.isEmailVerified == true &&
+        s.passcodeSet == true &&
+        (!s.isRestoredSession || s.passcodeUnlocked);
+  }
+
   bool get _entryActive {
     final state = _entrySession?.state;
     return mounted &&
@@ -139,13 +157,18 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       );
       return;
     }
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() => _mediaBusy = true);
     try {
       final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'pdf'],
       );
-      if (result.isEmpty || !mounted) return;
+      if (result.isEmpty || !owner.active) return;
       final picked = result.single;
       if ((picked.lengthSync() ?? 0) > 5 * 1024 * 1024) {
         throw const FormatException('Choose an image or PDF up to 5 MB.');
@@ -160,44 +183,76 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         ),
       };
       final chat = await _cubit.ensureChat(picked.name);
+      if (!owner.active) return;
+      final bytes = await readChatFileBytes(picked.readAsByteStream());
+      if (!owner.active) return;
       final file = await _cubit.repository.uploadFile(
         chat,
         picked.name,
         type,
-        await readChatFileBytes(picked.readAsByteStream()),
+        bytes,
+        mayContinue: () => owner.active,
+        cancelToken: owner.cancel,
       );
-      if (mounted) {
+      if (owner.active) {
         setState(() => _files.add(file));
-      } else {
+      } else if (owner.owned) {
         await _cubit.repository.removeFile(chat, file.id);
       }
     } catch (e) {
-      _mediaError(e);
+      if (owner.active) _mediaError(e);
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _mediaBusy = false);
     }
   }
 
   Future<void> _voice() async {
     if (_mediaBusy) return;
-    final path = await showDialog<String>(
-      context: context,
-      builder: (_) => const VoiceRecordingDialog(),
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() {
+      _mediaBusy = true;
+      _voicePrompt = true;
+    });
+    final path = await owner.navigate(
+      () => showDialog<String>(
+        context: context,
+        builder: (_) => const VoiceRecordingDialog(),
+      ),
     );
-    if (path == null || !mounted) return;
-    setState(() => _mediaBusy = true);
+    if (mounted) setState(() => _voicePrompt = false);
+    if (path == null || !owner.active) {
+      if (path != null) {
+        try {
+          await File(path).delete();
+        } catch (_) {}
+      }
+      owner.dispose();
+      if (mounted) setState(() => _mediaBusy = false);
+      return;
+    }
     ChatFile? audio;
     String? chat;
     try {
       chat = await _cubit.ensureChat('Voice request');
+      if (!owner.active) return;
+      final bytes = await File(path).readAsBytes();
+      if (!owner.active) return;
       audio = await _cubit.repository.uploadFile(
         chat,
         'voice.m4a',
         'audio/mp4',
-        await File(path).readAsBytes(),
+        bytes,
+        mayContinue: () => owner.active,
+        cancelToken: owner.cancel,
       );
+      if (!owner.active) return;
       final text = await _cubit.repository.transcribe(chat, audio.id);
-      if (!mounted) return;
+      if (!owner.active) return;
       if (text.isEmpty) {
         throw const FormatException(
           'No speech was detected. Please try again.',
@@ -209,26 +264,33 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       ].where((s) => s.isNotEmpty).join(' ');
       _focus.requestFocus();
     } catch (e) {
-      _mediaError(e);
+      if (owner.active) _mediaError(e);
     } finally {
       try {
         await File(path).delete();
       } catch (_) {}
-      if (chat != null && audio != null) {
+      if (owner.owned && chat != null && audio != null) {
         try {
           await _cubit.repository.removeFile(chat, audio.id);
         } catch (_) {}
       }
+      owner.dispose();
       if (mounted) setState(() => _mediaBusy = false);
     }
   }
 
   Future<void> _openFile(ChatFile file) async {
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     try {
       final url = await _cubit.repository.fileUrl(
         _cubit.state.chatId!,
         file.id,
       );
+      if (!owner.active) return;
       if (!await launchUrl(
         Uri.parse(url),
         mode: LaunchMode.externalApplication,
@@ -236,7 +298,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         throw const FormatException('This file could not be opened.');
       }
     } catch (e) {
-      _mediaError(e);
+      if (owner.active) _mediaError(e);
+    } finally {
+      owner.dispose();
     }
   }
 
@@ -255,7 +319,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     walletRevision.addListener(_creditsChanged);
-    if (widget.initialAction != null) {
+    {
       try {
         _entrySession = context.read<SessionCubit>();
       } on ProviderNotFoundException {
@@ -275,8 +339,30 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         }
       });
     }
+    _cubit.isSessionActive = () => _sameSession;
+    _focus.addListener(_composerChanged);
+    _input.addListener(_composerChanged);
     if (widget.initialDraft != null) _input.value = widget.initialDraft!;
+    if (widget.chatId != null && widget.conversationTitle == null) {
+      unawaited(_loadTitle());
+    }
     _initialize();
+  }
+
+  Future<void> _loadTitle() async {
+    final lease = AiSessionLease(context);
+    try {
+      final title = await _cubit.repository.title(widget.chatId!);
+      if (lease.active && title?.trim().isNotEmpty == true) {
+        setState(() => _conversationTitle = title!.trim());
+      }
+    } catch (_) {
+      /* Conversation remains usable if optional title metadata is unavailable. */
+    }
+  }
+
+  void _composerChanged() {
+    if (mounted) setState(() {});
   }
 
   void _creditsChanged() => unawaited(_cubit.refreshCredits());
@@ -339,6 +425,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     walletRevision.removeListener(_creditsChanged);
     for (final file in _files) {
+      if (!_sameSession) break;
       if (_cubit.state.chatId case final String id) {
         unawaited(_cubit.repository.removeFile(id, file.id).catchError((_) {}));
       }
@@ -346,6 +433,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _entryChanges?.cancel();
     _entryRouter?.routerDelegate.removeListener(_observeEntry);
     _entryRoute?.secondaryAnimation?.removeListener(_observeEntry);
+    _focus.removeListener(_composerChanged);
+    _input.removeListener(_composerChanged);
     _input.dispose();
     _focus.dispose();
     _scroll.dispose();
@@ -367,113 +456,150 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         product.decision == 'DECLINED') {
       return;
     }
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     _authenticating = true;
-    var completed = false;
-    final validated = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => EnterPasscodeScreen(
+    try {
+      var completed = false;
+      final authRoute = MaterialPageRoute<bool>(
+        builder: (authContext) => EnterPasscodeScreen(
           allowBiometrics: false,
           reason: 'Confirm your identity to approve this purchase',
           onValidated: (_) {
-            if (completed) return;
+            if (completed ||
+                !owner.owned ||
+                ModalRoute.of(authContext)?.isCurrent != true) {
+              return;
+            }
             completed = true;
-            Navigator.pop(context, true);
+            Navigator.pop(authContext, true);
           },
         ),
-      ),
-    );
-    _authenticating = false;
-    if (!mounted || validated != true) return;
-    final approved =
-        product.decision == 'APPROVED' ||
-        await _cubit.decide(message, product, approve: true);
-    if (!mounted || !approved) return;
-    final receipt = await Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        builder: (_) => ChatPaymentScreen(
-          chatId: _cubit.state.chatId!,
-          messageId: message.id,
-          product: product,
-          repository: _cubit.repository,
-        ),
-      ),
-    );
-    if (!mounted) return;
-    await _cubit.load();
-    if (mounted && receipt != null && receipt != 'done') {
-      await context.push(
-        AppRoutes.transactionDetail.replaceFirst(':id', receipt),
       );
+      final validated = await owner.navigate(
+        () => Navigator.of(context).push(authRoute),
+      );
+      if (!owner.active || validated != true) return;
+      final approved =
+          product.decision == 'APPROVED' ||
+          await _cubit.decide(message, product, approve: true);
+      if (!owner.active || !approved) return;
+      await owner.navigate(
+        () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => ChatPaymentScreen(
+              chatId: _cubit.state.chatId!,
+              messageId: message.id,
+              product: product,
+              repository: _cubit.repository,
+            ),
+          ),
+        ),
+      );
+      if (owner.active) await _cubit.load();
+    } finally {
+      _authenticating = false;
+      owner.dispose();
     }
   }
 
   Future<void> _cancel(ChatMessage message, ChatProduct product) async {
-    final cancelled = await _cubit.decide(message, product, approve: false);
-    if (mounted && cancelled) {
-      getIt<UiFeedbackService>().showSnackBar('Purchase suggestion cancelled');
+    final owner = AiActionOwner(context);
+    try {
+      if (!owner.active) return;
+      final cancelled = await _cubit.decide(message, product, approve: false);
+      if (owner.active && cancelled) {
+        getIt<UiFeedbackService>().showSnackBar(
+          'Purchase suggestion cancelled',
+        );
+      }
+    } finally {
+      owner.dispose();
     }
   }
 
   Future<void> _select(ChatMessage message, ChatProduct product) async {
-    final action = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) => SafeArea(
-        child: Container(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(sheetContext).height * .9,
-          ),
-          padding: const EdgeInsets.all(20),
-          decoration: const BoxDecoration(
-            color: Brand.surfaceContainer,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final owner = AiActionOwner(context);
+    try {
+      final action = await owner.navigate(
+        () => showDialog<String>(
+          context: context,
+          builder: (sheetContext) => Dialog(
+            insetPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 16,
+            ),
+            backgroundColor: const Color(0xFF202023),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(color: Color(0xFF2D2D34)),
+            ),
+            child: Container(
+              constraints: BoxConstraints(
+                maxHeight:
+                    (MediaQuery.sizeOf(sheetContext).height -
+                            MediaQuery.paddingOf(sheetContext).vertical -
+                            32)
+                        .clamp(80, 900),
+                maxWidth: 420,
+              ),
+              padding: const EdgeInsets.all(12),
+              decoration: const BoxDecoration(
+                color: Brand.surfaceContainer,
+                borderRadius: BorderRadius.all(Radius.circular(20)),
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      tooltip: 'Close review',
-                      style: IconButton.styleFrom(
-                        backgroundColor: Brand.surfaceContainerHigh,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        IconButton(
+                          tooltip: 'Close review',
+                          style: IconButton.styleFrom(
+                            backgroundColor: Brand.surfaceContainerHigh,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          onPressed: () => Navigator.pop(sheetContext),
+                          icon: const Icon(Icons.close, size: 16),
                         ),
-                      ),
-                      onPressed: () => Navigator.pop(sheetContext),
-                      icon: const Icon(Icons.close, size: 16),
+                        const Text(
+                          'Review purchase',
+                          style: TextStyle(
+                            color: Brand.onSurfaceVariant,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
-                    const Text(
-                      'Review purchase',
-                      style: TextStyle(
-                        color: Brand.onSurfaceVariant,
-                        fontSize: 12,
-                      ),
+                    const SizedBox(height: 16),
+                    ChatProductCard(
+                      product: product,
+                      inSheet: true,
+                      onApprove: () => Navigator.pop(sheetContext, 'approve'),
+                      onModify: () => Navigator.pop(sheetContext, 'modify'),
+                      onCancel: () => Navigator.pop(sheetContext, 'cancel'),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                ChatProductCard(
-                  product: product,
-                  inSheet: true,
-                  onApprove: () => Navigator.pop(sheetContext, 'approve'),
-                  onModify: () => Navigator.pop(sheetContext, 'modify'),
-                  onCancel: () => Navigator.pop(sheetContext, 'cancel'),
-                ),
-              ],
+              ),
             ),
           ),
         ),
-      ),
-    );
-    if (!mounted) return;
-    if (action == 'approve') await _approve(message, product);
-    if (action == 'modify') _modify(product);
-    if (action == 'cancel') await _cancel(message, product);
+      );
+      if (!owner.active) return;
+      if (action == 'approve') await _approve(message, product);
+      if (action == 'modify') _modify(product);
+      if (action == 'cancel') await _cancel(message, product);
+    } finally {
+      owner.dispose();
+    }
   }
 
   @override
@@ -493,15 +619,24 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         }
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && _scroll.hasClients) {
-            _scroll.jumpTo(0);
+            _scroll.jumpTo(_scroll.position.maxScrollExtent);
           }
         });
       },
       builder: (context, state) => BondeScaffold(
-        title: 'Bonde',
+        title: widget.chatId == null
+            ? null
+            : widget.conversationTitle ?? _conversationTitle ?? 'Conversation',
+        background: const BondeBlurBackground(),
         leading: IconButton(
           tooltip: 'Back',
           onPressed: _back,
+          style: IconButton.styleFrom(
+            backgroundColor: Brand.surfaceContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
           icon: const Icon(Icons.arrow_back),
         ),
         actions: [
@@ -538,30 +673,46 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         body: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      state.checkingCredits
-                          ? 'Checking AI credits…'
-                          : '${state.remainingCredits ?? 0} AI credits · 1 per paid reply',
-                    ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => _credits(state),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
                   ),
-                  TextButton(
-                    onPressed: () async {
-                      await context.push('${AppRoutes.profile}/buy-credits');
-                      if (mounted) await _cubit.refreshCredits();
-                    },
-                    child: const Text('Buy credits'),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          state.creditsUnavailable
+                              ? 'Credits unavailable'
+                              : state.checkingCredits
+                              ? 'Checking AI credits…'
+                              : state.creditUsage == null ||
+                                    state.creditUsage!.plan == 'AI Assistant'
+                              ? 'AI Assistant'
+                              : '${state.creditUsage!.plan} · AI Assistant',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Brand.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                      if (!state.creditsUnavailable && !state.checkingCredits)
+                        Text(
+                          '${state.remainingCredits ?? 0} credits left',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Brand.primary,
+                          ),
+                        ),
+                      const SizedBox(width: 4),
+                      const Icon(Icons.keyboard_arrow_down, size: 18),
+                    ],
                   ),
-                  if (!state.canChat && !state.checkingCredits)
-                    IconButton(
-                      tooltip: 'Refresh AI credits',
-                      onPressed: _cubit.refreshCredits,
-                      icon: const Icon(Icons.refresh),
-                    ),
-                ],
+                ),
               ),
             ),
             Expanded(
@@ -571,7 +722,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   ? state.sending
                         ? const Center(child: CircularProgressIndicator())
                         : state.error != null
-                        ? ErrorView(
+                        ? AiFailureView(
                             message: state.error!,
                             onRetry: () async {
                               setState(() => _initializing = true);
@@ -583,7 +734,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                       onRefresh: _cubit.load,
                       child: ListView(
                         controller: _scroll,
-                        reverse: true,
+                        reverse: false,
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.all(16),
                         children: [
@@ -639,6 +790,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                                 fontSize: 14,
                                               ),
                                             ),
+                                            const SizedBox(height: 6),
+                                            Text(
+                                              DateFormat('h:mm a').format(
+                                                message.createdAt.toLocal(),
+                                              ),
+                                              style: const TextStyle(
+                                                fontSize: 10,
+                                                color: Brand.onSurfaceVariant,
+                                              ),
+                                            ),
                                             if (state.unsentMessageIds.contains(
                                               message.id,
                                             )) ...[
@@ -673,7 +834,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        _assistantBubble(message.text),
+                                        _assistantBubble(
+                                          message.text,
+                                          createdAt: message.createdAt,
+                                        ),
                                         if (message.items.isNotEmpty)
                                           const SizedBox(height: 16),
                                         if (message.discoveries.isNotEmpty) ...[
@@ -699,6 +863,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                               title: Text('${quote['name']}'),
                                               subtitle: Text(
                                                 '${quote['beneficiary']} · ${chatMoney('${quote['total']}', 'NGN')}',
+                                                style: const TextStyle(
+                                                  fontFamilyFallback: ['Inter'],
+                                                ),
                                               ),
                                               trailing: const Icon(
                                                 Icons.chevron_right,
@@ -716,23 +883,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                                   ),
                                             ),
                                           ),
-                                        if (message.items.length == 1)
-                                          ChatProductCard(
-                                            product: message.items.single,
-                                            busy:
-                                                state.deciding || state.sending,
-                                            onApprove: () => _approve(
-                                              message,
-                                              message.items.single,
-                                            ),
-                                            onModify: () =>
-                                                _modify(message.items.single),
-                                            onCancel: () => _cancel(
-                                              message,
-                                              message.items.single,
-                                            ),
-                                          )
-                                        else if (message.items.length > 1)
+                                        if (message.items.isNotEmpty)
                                           ChatProductList(
                                             items: message.items,
                                             enabled:
@@ -780,11 +931,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                 ],
                               ),
                             ),
-                        ].reversed.toList(),
+                        ],
                       ),
                     ),
             ),
-            if (_mediaBusy)
+            if (_mediaBusy && !_voicePrompt)
               const LinearProgressIndicator(
                 semanticsLabel: 'Processing attachment or recording',
               ),
@@ -815,6 +966,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
               child: BondeChatInputBox(
+                aiStyle: true,
+                hintText: state.creditsUnavailable
+                    ? 'Credits unavailable'
+                    : !state.canChat && !state.checkingCredits
+                    ? 'AI credits required'
+                    : 'Ask Bonde anything...',
                 controller: _input,
                 focusNode: _focus,
                 hasAttachments: _files.isNotEmpty,
@@ -836,39 +993,100 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       ),
     ),
   );
-  Widget _assistantBubble(String text, {bool loading = false}) => Row(
+  Future<void> _credits(ChatState state) async {
+    final owner = AiActionOwner(context);
+    try {
+      final route = await owner.navigate(
+        () => showModalBottomSheet<String>(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: const Color(0xFF202023),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          builder: (sheet) => AiCreditPanel(
+            usage: state.creditsUnavailable ? null : state.creditUsage,
+            onBuy: () => Navigator.pop(sheet, 'buy-credits'),
+            onPlan: () => Navigator.pop(sheet, 'plan'),
+            onRefresh: () => Navigator.pop(sheet, 'refresh'),
+          ),
+        ),
+      );
+      if (!owner.active || route == null) return;
+      if (route != 'refresh') {
+        await owner.navigate(
+          () => context.push<void>('${AppRoutes.profile}/$route'),
+        );
+      }
+      if (owner.active) await _cubit.refreshCredits();
+    } finally {
+      owner.dispose();
+    }
+  }
+
+  Widget _assistantBubble(
+    String text, {
+    bool loading = false,
+    DateTime? createdAt,
+  }) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Image.asset('assets/icons/favicon.png', width: 40, height: 40),
+        child: Image.asset(
+          'assets/icons/navbar/logomark.png',
+          width: 24,
+          height: 24,
+          color: const Color(0xFFF4E9DC),
+        ),
       ),
       const SizedBox(width: 10),
       Expanded(
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             color: Brand.surfaceContainer,
             borderRadius: BorderRadius.circular(16),
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Text(
-                  text,
-                  style: TextStyle(
-                    color: loading ? Brand.onSurfaceVariant : Colors.white,
-                    fontSize: 13,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      text,
+                      style: TextStyle(
+                        color: loading ? Brand.onSurfaceVariant : Colors.white,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                  if (loading) ...[
+                    const SizedBox(width: 8),
+                    const Text(
+                      '•••',
+                      style: TextStyle(
+                        color: Brand.primary,
+                        letterSpacing: 3,
+                        fontSize: 20,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              if (createdAt != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    DateFormat('h:mm a').format(createdAt.toLocal()),
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: Brand.onSurfaceVariant,
+                    ),
                   ),
                 ),
-              ),
-              if (loading) ...[
-                const SizedBox(width: 8),
-                const SizedBox.square(
-                  dimension: 14,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ],
             ],
           ),
         ),
@@ -876,18 +1094,30 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     ],
   );
   Widget _welcome() => SingleChildScrollView(
-    padding: const EdgeInsets.all(20),
+    padding: const EdgeInsets.fromLTRB(16, 40, 16, 20),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('assets/icons/favicon.png', width: 56, height: 56),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFF252426),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Image.asset(
+            'assets/icons/navbar/logomark.png',
+            width: 32,
+            height: 32,
+            color: Colors.white,
+          ),
+        ),
         const SizedBox(height: 24),
         const Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: 'Hey there, ready to find your '),
+              TextSpan(text: 'Hey there, ready to manage your '),
               TextSpan(
-                text: 'next purchase',
+                text: 'finances',
                 style: TextStyle(color: Brand.primary),
               ),
               TextSpan(text: '?'),
@@ -895,8 +1125,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           ),
           style: TextStyle(
             fontSize: 28,
-            fontWeight: FontWeight.bold,
-            height: 1.3,
+            fontFamily: 'Inter',
+            fontWeight: FontWeight.w500,
+            height: 1.05,
           ),
         ),
         const SizedBox(height: 24),
@@ -905,30 +1136,67 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 13),
         ),
         const SizedBox(height: 14),
-        _suggestion(
-          'schedule',
-          'Renew cable TV',
-          'Compare available cable TV plans',
-          'Help me renew my cable TV subscription',
-        ),
-        _suggestion(
-          'graph',
-          'Find a product',
-          'Compare goods from official merchants',
-          'Help me find headphones within my budget',
-        ),
-        _suggestion(
-          'flight',
-          'Buy a data plan',
-          'Choose a supported mobile data bundle',
-          'Show me mobile data plans',
-        ),
-        _suggestion(
-          'schedule',
-          'Explore subscriptions',
-          'Streaming, music, storage and productivity',
-          'Help me choose a streaming, music, storage or productivity subscription',
-        ),
+        if (_focus.hasFocus || _input.text.isNotEmpty)
+          SizedBox(
+            height: 210 * MediaQuery.textScalerOf(context).scale(1),
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final prompt in [
+                  (
+                    'schedule',
+                    'Renew cable TV',
+                    'Compare available cable TV plans',
+                    'Help me renew my cable TV subscription',
+                  ),
+                  (
+                    'graph',
+                    'Find a product',
+                    'Compare official merchant options',
+                    'Help me find headphones within my budget',
+                  ),
+                  (
+                    'data',
+                    'Buy a data plan',
+                    'Choose a supported data bundle',
+                    'Show me mobile data plans',
+                  ),
+                ])
+                  SizedBox(
+                    width: 245,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: _suggestion(
+                        prompt.$1,
+                        prompt.$2,
+                        prompt.$3,
+                        prompt.$4,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          )
+        else ...[
+          _suggestion(
+            'schedule',
+            'Renew cable TV',
+            'Compare available cable TV plans',
+            'Help me renew my cable TV subscription',
+          ),
+          _suggestion(
+            'graph',
+            'Find a product',
+            'Compare goods from official merchants',
+            'Help me find headphones within my budget',
+          ),
+          _suggestion(
+            'data',
+            'Buy a data plan',
+            'Choose a supported mobile data bundle',
+            'Show me mobile data plans',
+          ),
+        ],
       ],
     ),
   );
@@ -955,12 +1223,18 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   color: Brand.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Image.asset(
-                  'assets/icons/chat/$icon.png',
-                  width: 24,
-                  height: 24,
-                  color: Brand.primary,
-                ),
+                child: icon == 'data'
+                    ? const Icon(
+                        Icons.phone_android,
+                        size: 24,
+                        color: Brand.primary,
+                      )
+                    : Image.asset(
+                        'assets/icons/chat/$icon.png',
+                        width: 24,
+                        height: 24,
+                        color: Brand.primary,
+                      ),
               ),
               const SizedBox(width: 14),
               Expanded(

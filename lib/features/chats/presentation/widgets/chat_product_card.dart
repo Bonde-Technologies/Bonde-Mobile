@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../../data/chat_models.dart';
@@ -20,8 +21,8 @@ class ChatProductHeader extends StatelessWidget {
       ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          width: compact ? 64 : 72,
-          height: compact ? 64 : 72,
+          width: compact ? 48 : 64,
+          height: compact ? 48 : 64,
           color: product.preview?.mode == PaymentPreviewMode.flight
               ? const Color(0xFF0F2547)
               : const Color(0xFFF5F0EB),
@@ -45,6 +46,7 @@ class ChatProductHeader extends StatelessWidget {
             Text(
               product.merchant,
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 color: Brand.onSurfaceVariant,
                 fontSize: compact ? 11 : 12,
               ),
@@ -53,8 +55,9 @@ class ChatProductHeader extends StatelessWidget {
             Text(
               product.title,
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 fontSize: compact ? 14 : 16,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w500,
               ),
             ),
             const SizedBox(height: 4),
@@ -64,8 +67,9 @@ class ChatProductHeader extends StatelessWidget {
                   ? recurringPrice(product)
                   : product.price,
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 fontSize: compact ? 14 : 16,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w500,
               ),
             ),
             if (!compact && product.preview?.subtitle != null) ...[
@@ -73,6 +77,7 @@ class ChatProductHeader extends StatelessWidget {
               Text(
                 product.preview!.subtitle!,
                 style: const TextStyle(
+                  fontFamilyFallback: ['Inter'],
                   color: Brand.onSurfaceVariant,
                   fontSize: 11,
                 ),
@@ -156,6 +161,7 @@ class _ChatProductCardState extends State<ChatProductCard> {
                       product.preview?.renewalTerms ??
                           'This purchase renews automatically.',
                       style: const TextStyle(
+                        fontFamilyFallback: ['Inter'],
                         color: Brand.onSurfaceVariant,
                         fontSize: 11,
                       ),
@@ -168,7 +174,11 @@ class _ChatProductCardState extends State<ChatProductCard> {
         if (product.preview?.breakdown != null) ...[
           Text(
             product.preview!.breakdown!,
-            style: const TextStyle(color: Brand.onSurfaceVariant, fontSize: 11),
+            style: const TextStyle(
+              fontFamilyFallback: ['Inter'],
+              color: Brand.onSurfaceVariant,
+              fontSize: 11,
+            ),
           ),
           const SizedBox(height: 6),
         ],
@@ -182,12 +192,17 @@ class _ChatProductCardState extends State<ChatProductCard> {
         const SizedBox(height: 12),
         if (product.pending) ...[
           const Text(
-            'Nothing will be purchased until you approve.',
-            style: TextStyle(color: Brand.primary, fontSize: 11),
+            'Approval prepares this purchase. Complete checkout yourself on the merchant website.',
+            style: TextStyle(
+              fontFamilyFallback: ['Inter'],
+              color: Brand.primary,
+              fontSize: 11,
+            ),
           ),
           const SizedBox(height: 16),
           BondeButton.primary(
             label: 'Approve purchase',
+            borderRadius: 28,
             isLoading: busy,
             onPressed:
                 busy ||
@@ -200,7 +215,11 @@ class _ChatProductCardState extends State<ChatProductCard> {
             const SizedBox(height: 8),
             const Text(
               'Waiting for a purchase approval request.',
-              style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
+              style: TextStyle(
+                fontFamilyFallback: ['Inter'],
+                color: Brand.onSurfaceVariant,
+                fontSize: 12,
+              ),
             ),
           ],
           const SizedBox(height: 10),
@@ -225,7 +244,8 @@ class _ChatProductCardState extends State<ChatProductCard> {
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.white,
-                    side: const BorderSide(color: Color(0xFF5A1A1A)),
+                    backgroundColor: const Color(0xFF421C1F),
+                    side: BorderSide.none,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -254,6 +274,7 @@ class _ChatProductCardState extends State<ChatProductCard> {
                       ? 'Purchase approval recorded.'
                       : 'This purchase suggestion was cancelled.',
                   style: TextStyle(
+                    fontFamilyFallback: const ['Inter'],
                     color: product.decision == 'APPROVED'
                         ? Brand.success
                         : Brand.onSurfaceVariant,
@@ -300,6 +321,8 @@ class _PreviewIcon extends StatelessWidget {
         );
 }
 
+/// The conversation owns vertical scrolling. Nested constrained lists can hide
+/// a review target above the visible chat viewport on short/large-text screens.
 class ChatProductList extends StatelessWidget {
   const ChatProductList({
     super.key,
@@ -312,35 +335,57 @@ class ChatProductList extends StatelessWidget {
   final bool enabled;
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(vertical: 8),
+    padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: Brand.surfaceContainer,
       borderRadius: BorderRadius.circular(20),
     ),
-    child: ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * .5,
-      ),
-      child: Scrollbar(
-        child: ListView.separated(
-          shrinkWrap: true,
-          padding: const EdgeInsets.all(12),
-          itemCount: items.length,
-          separatorBuilder: (_, _) =>
-              const Divider(color: Brand.outline, height: 24),
-          itemBuilder: (context, index) => Material(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var index = 0; index < items.length; index++) ...[
+          if (index > 0) const Divider(color: Brand.outline, height: 16),
+          Material(
             color: Colors.transparent,
             child: InkWell(
               borderRadius: BorderRadius.circular(12),
               onTap: enabled ? () => onSelected(items[index]) : null,
               child: Padding(
                 padding: const EdgeInsets.all(4),
-                child: ChatProductHeader(product: items[index], compact: true),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ChatProductHeader(product: items[index], compact: true),
+                    if (!items[index].pending)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          items[index].decision == 'APPROVED'
+                              ? 'Purchase approval recorded.'
+                              : 'This purchase suggestion was cancelled.',
+                          style: const TextStyle(
+                            fontFamilyFallback: ['Inter'],
+                            fontSize: 12,
+                            color: Brand.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Review purchase →',
+                      style: TextStyle(
+                        fontFamilyFallback: ['Inter'],
+                        color: Brand.primary,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        ],
+      ],
     ),
   );
 }

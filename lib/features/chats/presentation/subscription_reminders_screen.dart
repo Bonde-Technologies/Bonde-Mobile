@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/errors/api_failure.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../data/chats_repository.dart';
 import '../data/subscription_catalog.dart';
+import 'ai_action_owner.dart';
 
 class SubscriptionRemindersScreen extends StatefulWidget {
   const SubscriptionRemindersScreen({super.key, required this.repository});
@@ -32,15 +34,20 @@ class _SubscriptionRemindersScreenState
 
   Future<void> _cancel(String id) async {
     if (_actingId != null) return;
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() {
       _actingId = id;
       _error = null;
     });
     try {
       await widget.repository.cancelSubscriptionReminder(id);
-      if (mounted) await _refresh();
+      if (owner.active) await _refresh();
     } catch (error) {
-      if (mounted) {
+      if (owner.active) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
@@ -48,6 +55,7 @@ class _SubscriptionRemindersScreenState
         );
       }
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _actingId = null);
     }
   }

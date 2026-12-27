@@ -3,8 +3,10 @@ import 'package:flutter/services.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_dropdown_field.dart';
 import '../../chats/data/chats_repository.dart';
+import '../../chats/presentation/ai_action_owner.dart';
 import '../data/delivery_address.dart';
 import '../data/nigeria_geo.dart';
 import '../data/profile_repository.dart';
@@ -35,7 +37,28 @@ Future<AddressFormResult?> showAddressFormSheet(
   AddressCheckoutContext? checkout,
 }) => profileSheet<AddressFormResult>(
   context,
-  AddressFormSheet(existing: existing, checkout: checkout),
+  checkout == null
+      ? AddressFormSheet(existing: existing)
+      : Theme(
+          data: Theme.of(context).copyWith(
+            inputDecorationTheme: Theme.of(context).inputDecorationTheme
+                .copyWith(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Brand.fieldBorder),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Brand.fieldBorder),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Brand.primary),
+                  ),
+                ),
+          ),
+          child: AddressFormSheet(existing: existing, checkout: checkout),
+        ),
 );
 
 class AddressFormSheet extends StatefulWidget {
@@ -65,6 +88,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
   bool _saveForLater = true;
   Map<String, String> _errors = {};
   bool _busy = false;
+  DeliveryAddress? _savedDuringCheckout;
   late final Future<NigeriaGeo> _geo = NigeriaGeo.load();
 
   static String? _seed(String? value) =>
@@ -119,7 +143,12 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
       postalCode: widget.existing?.postalCode ?? '',
       isDefault: widget.existing?.isDefault ?? false,
     );
+    final owner = widget.checkout == null ? null : AiActionOwner(context);
     try {
+      if (owner != null && !owner.active) {
+        if (mounted) setState(() => _busy = false);
+        return;
+      }
       final checkout = widget.checkout;
       if (checkout != null && !_saveForLater) {
         await ChatsRepository(getIt<ApiClient>()).setItemDeliveryAddress(
@@ -128,23 +157,40 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
           checkout.itemId,
           address.toJson(),
         );
-        if (mounted) {
+        if (mounted && (owner?.active ?? true)) {
           Navigator.pop(context, const AddressFormResult(oneTimeApplied: true));
         }
         return;
       }
       final repository = ProfileRepository(getIt<ApiClient>());
-      final saved = address.id == null
-          ? await repository.createAddress(address)
-          : await repository.updateAddress(address);
-      if (mounted) {
+      final prior = _savedDuringCheckout;
+      final current = prior == null
+          ? address
+          : DeliveryAddress.fromJson({...address.toJson(), 'id': prior.id});
+      final saved = current.id == null
+          ? await repository.createAddress(current)
+          : await repository.updateAddress(current);
+      if (checkout != null) {
+        _savedDuringCheckout = saved;
+        if (owner?.active != true) return;
+        await ChatsRepository(getIt<ApiClient>()).setItemDeliveryAddress(
+          checkout.chatId,
+          checkout.messageId,
+          checkout.itemId,
+          saved.toJson(),
+        );
+      }
+      if (mounted && (owner?.active ?? true)) {
         Navigator.pop(context, AddressFormResult(saved: saved));
       }
     } catch (error) {
-      if (mounted) {
+      if (mounted && (owner?.active ?? true)) {
         setState(() => _busy = false);
         profileMessage(context, profileError(error));
       }
+    } finally {
+      owner?.dispose();
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -165,7 +211,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
             child: Text(
               widget.existing?.id == null ? 'Add new address' : 'Edit address',
               style: TextStyle(
-                fontSize: context.dsSp(26),
+                fontSize: context.dsSp(widget.checkout == null ? 26 : 20),
                 fontWeight: FontWeight.w700,
                 height: 1.2,
               ),
@@ -216,6 +262,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
           if (geo != null) ...[
             BondeDropdownField<String>(
               key: const ValueKey('country'),
+              enabled: !_busy,
               label: 'Country',
               hint: 'Select country',
               value: _country,
@@ -237,6 +284,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
                 Expanded(
                   child: BondeDropdownField<String>(
                     key: ValueKey('region:$_country'),
+                    enabled: !_busy,
                     label: 'State',
                     hint: 'Select state',
                     value: _state,
@@ -272,7 +320,7 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
                           DropdownMenuItem(value: lga, child: Text(lga)),
                     ],
                     onChanged: (value) => setState(() => _lga = value),
-                    enabled: _state != null,
+                    enabled: _state != null && !_busy,
                   ),
                 ),
               ],

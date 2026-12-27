@@ -1,0 +1,4703 @@
+{
+  "renderer": "Flutter widgets;controlled fixtures;bundled fonts/assets",
+  "system_ui": "OS status/navigation bars and actual keyboard omitted;safe areas/viewInsets simulated",
+  "records": [
+    {
+      "path": "before/320x568-1.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "1b581aa93da26817637aeeafc86d00d77f77755940ed2e7a66c6d4790a862acb"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "e074d10770fd429c9a000c4157db2cd24ad0a69ccc4500ecacfc1491fcb4ebea"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "2e8b7ca26daac884739bff84b8469fa390900a45042900532c2e77b280dc8566"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "b4e15a25b8208af0f085f7ac0aa17d4618831230a6bedc85a3ff6bfd08493aee"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "384b6ea5cba1406ae38601777d2df1505d0572599a110b4ba65992c5b6714e18"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "d1aad9c2bd08d172cd022448f04be7c8a7c45a986d55b5fba8789aa8455e2906"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "369d3f8d98ee89d893b7170895b45ab2b71999a69a9e057872aa5f6b042e513d"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "cbfef0a2efe7a8673527b5576b09ec55b7a942e0eb3ef6589bd83b77476e1853"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "03b4f80f2c2cb4d774b98f05ea606a5f010ade46203e8d121ddcbb92ed3ebd79"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "3177a91310d4680642b24e5f3b4096dfdc34856853304069c6bd5915fdd8d376"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ddf7eb10a41f73ac3775d1ed4e7a16d2daf27b6574a39342fecc01287975e50d"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "7d9eb3d95c1f572d21b12d233e710ee114d5a6edf6773c9f11acad6e20723f44"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "99fa9be13b4d53371106c6951ac25009864d0ffb5f43237d52d37039c7321c25"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "0cbffa2283de8ecd0351f35976deeb80e034d97ab6595be0018f689e45a3f763"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "58c7b65356a727da97ea4eb0014115ed18756444ef7188edaba254c9bd76e1f3"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "0aa535c6fd3ecc673655111b0565f1f407c9b1ef2cbbbb4a0d7ecd7488040901"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6279a3511f195d2ae7a85e0af2d01d5c635cfce2ada99ed10486f0a3fa34d3d0"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "2bc9c6afc52e77c0deeba13e71cdeacdad86036f2fc15cc541916b1be84849e8"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "75d6e7b867469178516822efda81da20ddef3f0a03d6e74af8188c431878df0d"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "43eacebc756b9f4d35eff93700643613f486794c3ef807cbc43c4825219a6d63"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ed87786b9d0d90e1519fbfd37d972ab4774ebf45548aba8121c75844578ba970"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "8583419ec8772d7c9a0ad2afbb2e3c46b657dde0589bc14221c73a36bbd61963"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "137c09f0f8fa91a00b290de8972d4861067bc233eba083a25732b2d4b01a4b44"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "daf89cc9c47572bed405b54c92c7f8e63a9040d8d92f64592aca48bb64545f28"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "da1f5c3f889563a686ba665db92e60ecd7a6a28e130dabe33ce9f15519e4296c"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "c1fc9063251c34fd3a7018dfe89c9c1a421096bf0fb21a636f67de0b8fef57be"
+    },
+    {
+      "path": "before/320x568-1.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "c8e6b26f305b8517956a296bf2522235ea9b4a6397d436311ffa60e25af5499b"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6bfd2e998c1987294749c1c45207f7e75671e29b6a029a6b79cf55f4508d3650"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "f7a37ee6dc30bcb16b3a9b4c5495af2678cdd4736215addae859d1649c530c94"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "dc1b903de7d5a5249671f8d585d00b46ed0a55f372a2b3ea7adb0a756a18fd64"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "779c1713dfea37e93fc579b946903e3021b0b13bc38467c7f04b1b9027e5b8bc"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "8881834adea69307673726d0b4e5fbb02c2517c6ac7e19f7ca21982c57fa6a21"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "77330838eeb2f32b02e8f69ac69558ec8696482901069930d7190cbec0176746"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "f8356d1c3c64e8fc7900204b4711e4807a867e761fcace18eb1423991c9a63a7"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "3486046f4a579cd5de9a9db0f42f87de32a5c0f1b3e2cbf1466106231d0e08ea"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "011419c55acb6625e6b8309faef02d3eb62c0816d331caab94ac7ca0dcba6ebc"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9132e868012f7d226c65552008d89ec39263e599dce58c0b15724a6f9a44b344"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "dc0e76b09f05aba33dcaf03ade7c45cadc903a71e7f48ec3f4db121cad73912c"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "06d6e252e37918185a93c7558268be06ad25dc42ed1bbc638aeacdfec1510179"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "8881834adea69307673726d0b4e5fbb02c2517c6ac7e19f7ca21982c57fa6a21"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "bb170f55a0a05a6efb1e5cd97b868cded3e439e883e93d00ff1cf2771e2446ea"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9e5bc77be61875cf14583c8163d64f8ed39b9a8341a8b9898dbac70a2c3c22ea"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9e5bc77be61875cf14583c8163d64f8ed39b9a8341a8b9898dbac70a2c3c22ea"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9e5bc77be61875cf14583c8163d64f8ed39b9a8341a8b9898dbac70a2c3c22ea"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9e5bc77be61875cf14583c8163d64f8ed39b9a8341a8b9898dbac70a2c3c22ea"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ad38847260e61901da23db3f5515eb8ad7a6a87726c86e213d9410298d5bba1c"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "8881834adea69307673726d0b4e5fbb02c2517c6ac7e19f7ca21982c57fa6a21"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "8f2c4ba2f07c3559f41b0b96a20b827619d1be8fd488570ae51a71dad2c2ec66"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6ce5e1560721e84ac271db370e798e9e9d4b06537739961e4201511d9ba81a25"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "e331a6f0f0f83c2f3c5ba70f56f0c4f24bb8f124442790924943d444dee33c09"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "87f447897056cd8ba545850575ab45c1ff2fcf3041e681a23a6b8a7328669553"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "510f21ef159cad90a990281815524b1f17158d967b58ff148f2951fc7b48cbd3"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "072c319d5a61663a8655ac230f19220062e7579e154da06c270cd5729b3e9a50"
+    },
+    {
+      "path": "before/320x568-2.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "f8524bd997739b02c3da7fb93b45c9458422955d5bbe9c3f3a3109b652b320ca"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "8bf88829f9ab5c9df0381f804cd0bcd5155485fe9a5082890315242a70ab348e"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "1e68551e4c105a811b4321c1470f7732a107ba4138eeea39d55efdc94ac3e318"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "2c3f5e1de2564765f839cb48b63d16cf32d73615b954cf4c4f62849b6500ecfa"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "03db539eb933c9294c635647d32975df0e366c1c0b4b55a7ec0d3946235dd402"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "91e87f31eb80a589648656e81a4fb07d787343bc3ca6fe0f325a5d1c7b5919f3"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-history.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "32fd55304e84ce64d9590af8c8a5e488f7daaf2ef61717ec569cbf3804ad8644"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "2d5b572ed64e12b6b5fc269241adec40bdfd76dca321f561cda50802319f1246"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "fbce9a1112ff9a5a543b08ad4a5a1ca7d6bd830cf0caa88633cacbe265867775"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "4dfb7ae678f4a114adc1757a45d9c43a609601fe615521693e36e0cdf841b6fa"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "3e954053b409a0af01fcab3c996c8f9130fa66fb93d77f909374c5ebd19f6dab"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "08d2f5d7c18dd1c4b82292351a75c75361805610b34c2d461cbae2deb484ff0f"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "95bc830ff49f814ea4446ac14392b32de29aeb1961830ac5bb9126d2a888b562"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "e4eaf433cf4aa0c0b06c97c0dc7da57970a3a9f7970618a161b1b521dc74125f"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "6d9750104a2f1b380521e130bdd2d52178b6396e0700dbf0992cc7a985f4200d"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "89d663bd4936da0b31514895827a6e0765e173e2a40e3bca3d20517957dd50b7"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "b676582c17af6e5cf8ec324b96ccfd64104fbed49522d0d55b4f9a25bc74cf47"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "cdf3d130ad04d7dbbaee289b5e5960781a2cacadc1e0327145f8783fb535ea86"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "a912b40455bd036c494d974cf8e6231d07c4f1a720fdfb216047af99f616ad4d"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "6eb2ef75e5d6971cf9535b3e93a4cc68a6cf4263c9fa9a0acf558316cae2a199"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "79d9c146fb04bac32eefd5912a227140473ae1780056a7fbbf1e316868a3fcd8"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "2de6e067a0a8bfc9bb0b20e12f72993dfcfa976796588a48951e1ee21e10863b"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "655b6db49ca0d29a4c9c1be62621b3c0944121fc212269d5ef8f5de65e8e8299"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "afcdcd881763ec92438755b62811c63b1f5a4f87a6eaa6f5aa7070bda3efdb19"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-typing.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "8d4824dd100df97abbbf6e5ab6305a7e13911797662a94416c1f1e2a103605d2"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "d225af95b0d5270d43b6549d24eba75c0c54dfc19b56d2fdd25676205f10c5e5"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "2c2013b460e9d9ff014791aa712978e3819e84cbfdadf51558dfcd061b9d37e2"
+    },
+    {
+      "path": "before/360x640-1.5-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "5bfed3afd305b38c42d195372d9b7d4a89d504b99b201f58ed4f19e08a4f4fd0"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "5fc17c7cb6cdc1fb2872bd59c19ec18fd098a8e61f795ae89bca033781087725"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "e596edc2567cbae0a2c98d1871833211902a14589f6336bfac52c593b5cca0cd"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "28377c58862d515307d6d9803ed6d7dbc4afa43cb7a6134cddff997f3183bb4a"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "f5b0e66f950020191a05c6360863fc3c962435a20d0294402d5d6b81c090d810"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "bab85cb60b88d2eb4c9dcd789c7ed3d610fa349ce8710590f15ec0ffa2a37eb3"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "06421e3fd2be4a95ffd3176214e6929d410595a9af9de496ef5aeecc830e0e46"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c5da5dd597c506bd5f95c1af444539c98552fb1f97b210d0d52ae7e90f96b70d"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "64d9ad092349c3d2e07c5b265262cee8280bfece59091cfdf17ca80e9371f55e"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "3d326e19d806f11d29b8b91e48177964c38ee3e7640131b25b8533a5ab0cbba2"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "3e31aebb5896c6261d87e247f4f0f6386dc9a6971e7c0218e203dd9425f83c29"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "777d73a9815d9ec69a6f9679532bc502d5471e9bf0e306c06cfe6815bde47ad0"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "36e76e5bf31b4c3d93a49f9bf244bd0109252a12568bd93f11df4d8b2294d443"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "be26b2b7ced1c17aacfa7ee78b1d37eef4cae9ae4789072ae579c816a29da062"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4a21d896eae725ce36b57da527d17a9caacd9ec0fd6dbbc639cb9f291a1952d8"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "386770396e86c10dde2167ffd52149b93a0c00a667e33de59ee0c108cdd12f21"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "16f96479bb4612ede2b54284db9d490730a9ec4b4a4e5470f401fa23564c8d07"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "08c54c6539054187bbc7bff59e4d968709577e18f28e4b674176aee1da842e54"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "ae6492446615ac3ee7b8dcece0bc0406a49f632f8fe8369da03c3ea37f60722f"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "af81c354a825e16c71f5f7fe72a7a41e3e0159e18898a3d8df025e3b877b6f12"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "beceb78b8371ee8c1173497157cd51a6cba164f0f561b66276e5a990f242acb3"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "3ddc25e74eaf79f90a17b3a43172a9be38ea7bad796882f7ac84375620ec671d"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "f8b55e75e8f18fec0b6cfb7a3836aae46478086716ac6c78f35e7a1ed0d4909a"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "5863dec0facd1e64b4add23bf5276ad019ba993562fc283a0deaeb60e21ce77c"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a16786a6a59762d2b81e09aba2b53dafb207779bd7bf301b1d2b85b62c029ab0"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a7f1fcca5ab1f3c8aafbb6a32178f22ad86883ecbcf929eded9dfa2840557a72"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4f7d79614e21344c2d5efb027584f67e15e0a7f5f3abc61496c0208752fe0220"
+    },
+    {
+      "path": "before/390x844-1.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "dc855686d0c2aa15afc979ba9e9d66ae77461bc0bc7e6627f5a76123a90f666c"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-address-form.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "70b193beffe2bc789114525978ba549ae4c4fd183892c81ec565645604d292c1"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-credits-0.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "89f3ef387f9be79119967c6833c6fcb5fd45303be215a4fb87e6d1f9757d5512"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-credits-20.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "6af15cd3dbde29132e1bf0336964ab67a3f52a0756a0d712dce8e33a64bc8c10"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-flight-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a29b3b80fe33a051a1c139323aa7efcb15840f2364118c100844d068c6469861"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-flight-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "8f7f741ce9510efef099eb379a906ecefc63f4d6dbc941f2c2867a7cbcb31346"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-history.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "06421e3fd2be4a95ffd3176214e6929d410595a9af9de496ef5aeecc830e0e46"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "284a2eb82b23e6c633438aa8af907b0bc3269681851ae5c028c7e51bd2b5f591"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-multiple-options.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "89a67a226bad719da37f02593e3fffc9a1da6a73fb94b4d38d917a029bd4802d"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "3ca0ec1e588b95d2e2efaaa3860b16a4e563fc8f8c40069cfca60293cc018c37"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c09b2d47bdfa2e9c07edaac57b930784db23d353ee558370240304281027b2d9"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c36c6de2b741090f5500eb96f29e68bacddc6cbe3d166b67b2b3650e7a938e9b"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-retail-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "ca06fa791a470b666891fb14c0e751a8b30b9fec41aa96aaf28f35f69a2e56e0"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-retail-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "201dbbb71b7851fca6d1a0be8fdab00dd1d6445284dd0bbffbc2a1fbffaaf3de"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-selected-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "02d023dcaa8145becf211aed8230e3d80792b18cdb5fc59b89417a6d69a7a15a"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-service-failed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "386770396e86c10dde2167ffd52149b93a0c00a667e33de59ee0c108cdd12f21"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-service-pending.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "892c5af995dc1958546befb106e38301b2567e0f9d732c56d46288de1e5cc642"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-service-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "08c54c6539054187bbc7bff59e4d968709577e18f28e4b674176aee1da842e54"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "ac98cc31a9f25707b1e8bc757a47981e269de53788093ec4a70270119581052c"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-software-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "19c23b051457fa3673ca543328352dfbf02bcbf334a430c4304d683d9bf51474"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-software-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b202f425b0b6229f36fe903002de293dd29004fdf58de3fe4e351de89f9cf461"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "79575fb36540606bd750251d63c9f7f02b06ac4a29828d8d9393ab4db60e2b8e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "bdb5db9d01180eb336aa33f558bf0aaf11eec04c75fd1f11d44c56f590deb1c9"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-thinking.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "2c285b6f334c04a809755cd914cb073f0786774e9b6a8cdcc7fc64bffd8455dd"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-typing.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c6d4d99a19e86cf0ece4a0933986bff700b81bef2b70cc824982564eba6f1569"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "1013278fa2c4a875501f82d215c690ed499c005c5a7c1c1c7c5eb358f22106f7"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-voice-ready.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7eb97958c59cf948036916b1d414a5c245c6e3a7a43c556e2c8c4f6b0b5bea5c"
+    },
+    {
+      "path": "before/390x844-1.0-k300-ai-welcome.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d37d12f1cce1f94e876a4e503754fd133bfbdd285ac84bec9799793f47a79344"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "a77c6b27e21d55ffb17f307b986ea01a36a18325663326c9106f6327b99fb675"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "6022f4fc37732490e9a5bd4421d165e63fbc680a6de273c7b3a256bd59447a28"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "c16956c7cd1be15e77b4b245b8c3eb366ed7ba688b3a35679ce2f183c082c195"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "04d94a07a398ab42d7a596d3796755b8d9cf4d6efcc0bf4d0cab59f27d605ee6"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "d63e2148361f61d0eab22ff9b9d16c81dd793e16ce2556688054a3b638336467"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "89fbe5fecb641015c3c3e59bab60219d464e29c56fe9e6cb7b0b305730e02723"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "75a5aed9933aa5a1a56bd8eb4205e047cda6b702b72be84dae65f2fee511f012"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "7f5b20ebc3880294e54b1d31d2e0000dd525c4d941422b434eee0f321ead77ef"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "46fbeb819da20ef0fa1b420bab8d4bb6ebf50064c666f484684fda73882eaeb8"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "676b3b37f794c3de9087850bf1dda70bcb85a2aa3b6bb855f4107d95fb829dba"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "77e5d142d00e5874eed5788c3f6907324db19a469a646143b835036820b9aff3"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "e81b994f74b9128e8e47de63b9887aa65eeb085493d8b165aea0da43ea2d76ee"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "79c3081d01e459b1a39006f51f2541cb3d4267643ddfbf5a12b3dfa374c0c110"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "d78d0c1751ff4b3b0ea4fc6fbaae29c317f3e330be73afa7cf00384a65de40c4"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "eb0bc29a0e42efe052d6069eda0ae22a089ee4d013f84a868d0a8cf41293d3b2"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "9dd941baf9667dac0e45406026d6fed54f36c11cfd425e052080bafe207eb8ad"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "ae3aa78e97f82d5f2b470ca62c78e002d21f35b062d993a5fd2c74c40b0b466f"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "402d15f04eaa2b24a1d4ca19bbda2b08f273de7b2c354390fe7ba349229053ac"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "d633e4f82a65c4cb1b779ddfbcbb837ba6de615525d51dffc3548408e5817dbb"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "011a00a6d1cdc344ff1606003a5b8f55853aa3b3821c57b1b2002d79a41fd38c"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "ef004c09ade763eb79d074900d6f0993f9e7dd0868a4a881cdedb51d95c4e9b9"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "d42693e94437593a21917aa2e74f9538efa317cc29af37815de95d6668e754e5"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "388634837497e740fbbc7f3a2214ff871aec778451ceacfe94aa349d4b4c6bd9"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1ace64b3c9d190a30a0a98cd759128171a58d8da64b99f7208df785841749bf4"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1851196c32c832daad65e2ce4a7dd4dc10d430282669ed66b1e73417fa5cd4d9"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "6bb87dd083786b611cca971258f1ba48dff39d89d85132023988e0e46f3af2ca"
+    },
+    {
+      "path": "before/414x896-1.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "5ebf9808aa7a9e6fd88e44a5a530bf358e58f14e71b732f2d716f91ffe915ecc"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "9a5eada2c291dce2f211faa7448382ae311d5f63b62427d74d7822cab95faf9f"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "d457f560015e61f1b5ef931ac88caac0c00a58724420cf50e596c5b4fb8678bc"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "971e5a4644655edc1759b845ebff88f80e036c7a8237639f6cbea06b6c11f8b9"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6c01f789a42ae4b109e27b1ca18aa746a747ec2c9b11b2a735395c52eb097b20"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "c0d0a568035a149324b3ae06f0b4edc01393415c5b02e86514e62a16c877e552"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "b45ac5abb497559e84d959422427708fa13158118eddff07747ae5018ba230fa"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "89172d1cf297c7087ff07e3d5e08867b454139e3accfda9bed56b3321161c47b"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a2db0e149404ca0bb6dbe19d399f737f0fe819fa570fa8fbc02e4249f95aa65d"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "52da131b52e4e1da51c4ebab5f3fbd8d00c6b30932c47fd788ea5ca3ad8d96be"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "2200c7edad51f796e0f44b37ed14e3b0e9fe3a1fe5764305bb7dccf9f06b757e"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "96a00538eeb2357d2ad8370e3edf6326d77960feb30156b5ea37ffe8f1d3383b"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "46e7353f3aa0ed39e2cbf2641f6a00fbdc82525a0c002ced0d415b08be947a53"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "16bc3d023dc264eccb4406c06667d06c57e4f8b3f54729a8ed3f479d76925b65"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "aecbb29e4a008d0c31edf93f709cd4843423b39e419e587c46d3b4975ce65972"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a9b961057ed7a2401b5b00d2f6af69c128a9bc0993c183053ce30192ffa38f4e"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "7cdfa936ed1de1e7446f6a45a32ff3cc8f7a356a193594a83e7580bf0b7a3182"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "e3787e753dbe8196f3aff9446f1f04163a62f0fd39dac76778f42add51727865"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "d657516248068370d47347393486f4a5a45752e3cea28c0145b7c3d19bc1de10"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "3ad1fdb01f2e531bcf8ccf6464b2eb70cf3449ebd87d3649ef4839bf000ddbbf"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "0d6e84f68c0a1192416cd34c7c9ba47c4f6f37a74d28ebd3a6e171655863c381"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "65493078641f1a16ac0ab7b55589ecc0faa086c8ad640d5cb4fde74c3b1aaf61"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "655598668d630607f6086d0ee082571c1584757a0a6c234bbe44b717f52c1d89"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "4d6e7e64e22eb7f14a1662194fae1b5559713f39f1a7ac079605158146b0d3ed"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "04b165a40f215a9cbc294da135c3024da27c8474ecfc7c4d1559de19bc077fb2"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "007730f821370bbab1fb7849bd90fb2fbcac58bb87de075f79ac010b64b5a05a"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "373d72aa6265a804659eed2943a77d2bb07f93df538ff6e5a0bb980e33eb931c"
+    },
+    {
+      "path": "before/430x932-2.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "2a3736712dd6c5c282c45f4ad19660dd747f3141db4e119675c21ed4e1de074f"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "a7e767f507e012b8f1ba9196dbb26d93d1b11fe0475162c6d95fd1992e88723a"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "326ce1233e780e5af640a825daa4a4e519e37128d9d30c13f328fa0004691b67"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "56070a2df71a8cdebfa8067d9ee35dd852dba95963389c336a8472b152836362"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "3db3b8850399e61435746275a048c3325bdfaa500469101542075e14a2e4f1af"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e03b2dd01dbd4bf092d3951a77e89afb01757df7884420d3e0e469509361a6ef"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "8122a33b1bc8ce8eca2b850ffb3346e68574795eaee9cca9d761ea3306148e7e"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "35db83aa0bd6c5133d515ca20d0ad2473df61d1f27a682c5c93ea1aece9ec59c"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "4247d32ff1d90cfc49f79c5fce9840f8cc5bf74c05bd4765e4eb5f772924fa8e"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "9412a8293bb558577c0e5df2dbce31690180fd62f5efdbeec7dea4e0914bb3c5"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "a4dd0003fdeaae541a9fadc88b689e38fcb535a3c1d3403329ea418364752526"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0a1c3476bb98b2197433874d9ccd90ee9e51c212f5f244aed25a2ac254a9fd64"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "3db3b8850399e61435746275a048c3325bdfaa500469101542075e14a2e4f1af"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e03b2dd01dbd4bf092d3951a77e89afb01757df7884420d3e0e469509361a6ef"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "4247d32ff1d90cfc49f79c5fce9840f8cc5bf74c05bd4765e4eb5f772924fa8e"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "239d511f8ef60c59c8ee9d68222f24423e83f691ce772e15d3f8aacd3f19d943"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "239d511f8ef60c59c8ee9d68222f24423e83f691ce772e15d3f8aacd3f19d943"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "239d511f8ef60c59c8ee9d68222f24423e83f691ce772e15d3f8aacd3f19d943"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "239d511f8ef60c59c8ee9d68222f24423e83f691ce772e15d3f8aacd3f19d943"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "3db3b8850399e61435746275a048c3325bdfaa500469101542075e14a2e4f1af"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e03b2dd01dbd4bf092d3951a77e89afb01757df7884420d3e0e469509361a6ef"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "65ef1675752b4c87728f094241793342caf7df2ecacca9b8817c89ba413730fa"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e03b2dd01dbd4bf092d3951a77e89afb01757df7884420d3e0e469509361a6ef"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e43b6404e492089b8296b69fafc4bd4765caee3700d3808b57eb6a0ec00610ac"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "60c7e3ae1976b05fff693e130af3f3a5bd73f41e9b1561bcfee3d82f99eeb098"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "de6f9927221738fb2c4fc6cc76864ca83852a8004c0e105b090bda7c2ebac99d"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "ded8d13b6c5ac8033f70ac98f4885d5f82cdf5aefddd63afc8a8aaccf7bb50c8"
+    },
+    {
+      "path": "before/568x320-1.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "c4f85943167ae48425eb2f8751d74927a0c7a50ad50f8c49d8a8b637baac3180"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "25a825fc97914d3c48059bdb1dc078be5522389f7c94caccc3fd78a497ce3263"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "6c3d026d709fd02a90a749c7bb8ce00ff1e0cef7aaba93c62a88d79d56b33b37"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "5bd4ac9553564b5826259473d4e7c6ff58d0867fe654af30c7d15a59f5c4b04f"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "9d178671a6d82323a3cb6c275ba31925ee2e38014b7148d568ba01d40df2bd24"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "77942dfc95812bfa23fac9c79c991baacb50433187ce6a35d2b266f1e16f363b"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-history.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "adb7e07fb593ba0014a05802402bc303b3215e860e008f7bb5e5d24a9d431f36"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "0f9b2947fbedc85e8bb2fa3b7dea51cdd6bee3a61b247d3d0f4a3d74c4ace603"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "69007b15c4634b991c5139c6bd148c431f1993612cb4fd1f13dfd801398351c6"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "fd56e629562793cfdcc1435a5dae41704a9db70ad69cce77f68efc54998495ec"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "11e6fddee4a71c3a498e9bedcf9b089a3c3ffc8c860e46cec687e9368208736a"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "c0f02a746387686e3cd8e35df1d196c96efed82679dc79c56a8308fcdf4783a6"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "33d89c36142a8339352d2a2cf022081672b36322f5511e6bbacc2e280279ef5e"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "f81532dca250195865009e4e10096d445597e0b192a2f85500b8719355e0ef60"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "a6adb670e27f5ea1a5513cc01d686ade2216f60978763d58d93ab9d01584c3d3"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "416e762cf6468fbd7fc4b1f15b03ddc6de2d7483dcff9a4cf4e5884c917ee23d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "6c826a997324bd82b4c667a2aa958570dcf328f5767592e96cff370d035d3f4a"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "d14454834b5ce9f90d7a336f04589356fa30b402340a8542cb75eb8cfcf9328d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "a6ff4b5301f00f593003c94615872f64cb584a5ec9d15c8591c7cbed670edd07"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "31db3d2016e0f299975e2d6d395f1c9dd1e526ef241dbf9eaceaeedd9254fb3e"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "5c128ac6b137408db078b4db0efecc61d2b364783634d72d8612fce0bc47acb9"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "33887f3c38ed3b77a144285884a0861aef155e1d19930e7f9fe3e621d3d21c7d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "06556ed5c24aaac306f32ede976f9c01b869bdac6734f2d3ca75b7b87b243f3f"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "45607b0a8f16c7f1e85082c63e629cd529354b89647170cdf96f9e7c1ead8e30"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-typing.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "57f650363cc27a275c95ebbc82b4d776880ab7a0863e88b9d33c697de93e1164"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "26ae1bd634a32e491f1d633914ab24ba5762ce637f09429bd8d251e6ff4049f4"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "2c7e3342ef0bd6879513591cf56d5eb8759e53cf2e43cafbe55342acc5af4827"
+    },
+    {
+      "path": "before/600x960-1.5-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "7274eed1609668094018838f851ab914784b775781711ec4e3139fe8a8f62ca8"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "da80b1db7b34e5e77e02630520f9f106bbfea38b2798f73a2fe6dde7e3a4688b"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d2c7b2c1f997424bacbb1f7453eedf961faad06f27d10f8b2ce0ea78256c685e"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2197ba7f5725eee6f64fb64f75e8799fa7dd6d45e0de78cf83a1bfe49894539f"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "c8775660a0ecbb2b3e26260aa2cd7c4b10d6be2373b7dfd16580c2f59b48ee87"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "4d8f4e024c705764b131c3ac5d4670f908af94d9603b1b2aac21b768b98f84ca"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b10ecb0d35e4a476c09f3b75b67ed7866f392349ee4f9c5fee68b8e54b53a2d5"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "7d522519d169da159d03399092bf532a16c9e71e6b904c2d4dfe08fdb4571f08"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6bda27a0a2c05a5c75387a4569032a41c95bf4e71a6a47bf396a81fae6f5391d"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b8f9d5558e04582e9b6f71733ab7e8908e5b203bbfa23bbed479162b59f3ec0d"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3e40cbd2f77ed6ccae1f72e590a57e36bdb62e7613340ac06d73d572f1881c4a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "21d7144d99598fc6960311f380c78fae62334c0a63e6c218be41c4a9fd9c9a7f"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "8427d3dcdc93c969766db26533613160e2b73022fdbd02c67dc3b7f7a8748806"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "4d8f4e024c705764b131c3ac5d4670f908af94d9603b1b2aac21b768b98f84ca"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6bda27a0a2c05a5c75387a4569032a41c95bf4e71a6a47bf396a81fae6f5391d"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "faaf51f1191b77317494ee2cccb9ddcc0a8ddaa5716186214d5560bd5161255a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "069a96b68e062d5d60e93395aa2579df7ba556d525878b269e10800b0f2fe4de"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "5c875d66ddd178b524b9f47b2a9313e83a0b46c48eab8287d159bb78d29dc49a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ded48ce84870d892ce8d20400b321c6f17ad8392abd5e96cb6991c4e5ce7fea4"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "8881533908ca6ddc1bde690e5e6598069836590fe833bcaf7124ac4cb70b7e66"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "4d8f4e024c705764b131c3ac5d4670f908af94d9603b1b2aac21b768b98f84ca"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "50f83674e25064eba4beaeed782245b15f53ed7b8f71a906900b1ea54988ea28"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0e40f6b2f87e8e933056691ae238a030b358dc73d1af42a287f6ff685b25ea40"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "1b4c8e1a86f09e155d6d0ba463158930babd86b3335fc9e51a3393c1e21ebc87"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0ee9ec41886cb67e5a2ab3d18ba67f24b953dbfd516e08d2aa0c1e1857a9eb8c"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6eb4f3e6c0b5e1b8b2e06ebde56ca08badfff7aa66e7a1efab085c4f2b723307"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b104a2fd468aa6bc4e14c93f308546e1329c29419fac70b8240ae10071c1bd0a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d538867e99ce21465aa4abc8ab9403bf58e5281d4584db42fa5f073213a5560c"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-address-form.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ab9c034405615da2b5d2978264e8630eb69ee040f83b07660c1236f1e03a6668"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-credits-0.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ea34a4a336a4669c6f4f7b2844ad3f8a56477701593316d95d6be8c9e4dceb71"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-credits-20.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "513695606b37cc63531dbe5527a2407ea6a3763aff94b8f65f3f5937d42d49ba"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-flight-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "342b78adc2ffd0886731d2e5d60eae6ea6dd2fa037058c2dd04a59a1c47a3a2b"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-flight-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0a7bc566253d21bc02254631f4a01f077505b80a1d9bfc6649ef5ad9fead2425"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-history.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6848b07cc3f9bc296406bfa86504a87ea67e6af4047086605547e70eb3487e59"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-merchant-unavailable.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "220a933c941119510a62b8aba1798a7440b3733af7a69d3884ca813074cf625f"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-multiple-options.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "274b5f2af80d6a57bd218aa931ced2c98033dadd77ec9417d198d57af35974c0"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-payment-confirmed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "eb3e7fbf7958dd5881d3e3c8ab1da3302ac5522806ea4c48c92cba96d8794410"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-payment-delivery.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6d93f842e7c451df7ba38a23e1fb6499c5f0de1de5d00c08b8e682162c21469e"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-reopened-approved.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "500a3943a00a4ee0c4b0064998cb4f4474a3c59ddd2dfffce1ae50c1fd905102"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-retail-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "f34b087095b0c9deebdc5b16af5603e247c8e87ca235760360506a7596af38db"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-retail-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0a7bc566253d21bc02254631f4a01f077505b80a1d9bfc6649ef5ad9fead2425"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-selected-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "caaa930709b95c63606b31a76bf58a38b7a25653a6b389ff57066cf93abb4aff"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-service-failed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3159f48b7cc401a7a9b1daf4b0ead04b589e36b4b6b4e32d22f245c28a97f29f"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-service-pending.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3159f48b7cc401a7a9b1daf4b0ead04b589e36b4b6b4e32d22f245c28a97f29f"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-service-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3159f48b7cc401a7a9b1daf4b0ead04b589e36b4b6b4e32d22f245c28a97f29f"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-service-succeeded.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3159f48b7cc401a7a9b1daf4b0ead04b589e36b4b6b4e32d22f245c28a97f29f"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-software-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ba430dc1bef0c6926dc9825e3c1cc634fcad86d9eeddc9cf6aa1aef0b778c8d7"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-software-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0a7bc566253d21bc02254631f4a01f077505b80a1d9bfc6649ef5ad9fead2425"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-subscription-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6f044a5632c0fb506385831ffcb806b563bcf76586584a3d450aa920bf72675f"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-subscription-inline.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a24f351d8f6125d9f47ac6a31f368aa2b4f618e864e6e4a22e3b01a580e56590"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-thinking.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b3d3990b37dad07903ead32b47588e4c98c130b5ac88322f77871d4e772fc939"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-typing.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d2dc5bb934a4102aa0bd9953dd8477514732223f5c8d7eedc7392b3a648e6e80"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-voice-permission-denied.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0a2cc6d01c7e7e02de1786c5118353235035b5dbf6c785787c729d77b41d2008"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-voice-ready.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "e42ceea4002dd35c48f9d33600459db762ea0c9f284504e7b56735db4ffe866d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-ai-welcome.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "be331f3d08cc77a400e37eb89dfa81e047a3dfbc7715fe3e23aac4f595e96bd7"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "0d6002caf46163171ecbca14c0ec962ec9f415f5b9ef9dea56388a4c11794012"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "73c3c53f462f2c23e031c3060fc36058e59858cdf60d9339ca2edf7b1066e462"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9df710169b55a3f85486f06b1cd811c1a91286ae71c849af6da5cd671e635d71"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "7bf880e70fabbaf7543f2624c72ec12620278b5bf30fada61f9d9720ed0e6f1c"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "67a6916e61887eaba14a8a860abbb2fa808548d05c9b982f8d44fcfb8099bb5f"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b7dded2142cad1f02abbb042be9a9c703069ea90059a355b9d758106ed8c4d14"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "986d976288fc0940e6d0477f6e64eddd53e16bd203f1e6e4af05597dae96a86e"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3476f2fea2193b7bdfac4e04a0ba1cedf4c2446e0e6b5b04137de0f2a615d1ba"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "216e170b6bca2f1ceb8c7fb9f70c08c91a8c3ed872d17162b8f2f1f0175d035c"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "013ee1b1a3ae2eaa17e32c6e284516408bdc46cb53bb6f97f44015b1548fb8a4"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "982fcf9dd6da700d8b7e4cedecf695af671e4d19709fc40b781481c2f7d7369f"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "93ec85776a13c2b0a160c07f9636817a90097031e5677727da1d9918943873f8"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8ef1bd0335e55fb2383525daa845a1bb7101248b7324dc1f6e3285b5fc96d373"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "cc4fd83858bb349589c829d9f4ac39a19906a6a611424bafd5773e5b746b685a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "31a2c0e89a2a2f6b7aa0d1e662f99f0433340a3452523cca0765e52658e58e0f"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "f8dae3596ec63696d304e74e8379458b802608ffc65e061d6191372e0f5ea67b"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b2dd60eb67828517e6bca07146d8a21e934bcb31d0d9231b091ef92243b5b1d3"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b38fedd67c33e2646c8c351d8a9a0a252562c2cd35d710bcdbf248c9036f23db"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b16672d64d4566f9fc81763aeae91cc0fcd2bcc0b8668c9b7e9139c1e45f9a60"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "c0b491c9b43e6fbd338f009c0448ca57bfcf544aa85f58f7111d280ef005ce93"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "15824de2ccd654d1a8af5b698da15c0433011f8bed54440cd84bf180c8629af8"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "91388c13256ed8f2fd9a3b00eb18644d604d53139df44a6f6d34e7965831ee45"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "df13e9c63c035c8ea4ee199a55db1ed7bde4fde1c2c56234530af8a3035739c0"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "5983ed87a7a169ab15de3f0599b5ea1fb9f7077dcd31861228ccb1317e99270a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "00e67271e15724b13e92996b161cf66793f7b1d2fac5c256aa62d8d8df636390"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "7eadcffc61c2f53df2d5d076e38076b1779ff2579181ddf0dcd0340802dbf1c7"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a87eb912fcce55b4992f6edcf22a9d03197ed71102f5a0daa5d1af59edef806f"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "29578e4ee42046b8c1c7de19c66cc0642bf4ea977a2831ac49e0f3d0ac4711f6"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b5a38a0e13ee5d97a427ba2f79b77db5bd86a13537a194000eb393ae119829c8"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "abbb74a26d60650eeafe047c6e108c82439152f85f8f5419087541a2a206125b"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "fe038f304b48527e72346378715c5d32e28efdec117d9bf795a9a6ac99713def"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3f1346b0ed6cb2f508b579ea44675691d8f423a0a72c02dce87effd4dd904ab4"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "871a3e35c9bcdf61fe1b9461976769ace64716263cc8647452a70efedb5bb5ea"
+    },
+    {
+      "path": "after/320x568-1.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3c47a6461304bc19667b26b5aeb0a9cb7d0be653d17d2833a226a74e170431ec"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "dc8c7e2123a110b9aed9d11bf9252205517fb3d5eba6850849d0e738b04c8665"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "db71ee16e1f9347fc54721c2fb073ca55fb6933ea8d7b9137940c657ca741d36"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "34d6bc4028829d819437b98cc28003e123134f51d945a09ceb38ec58cd582bdd"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "f65f0176d5e55c0402de95746b4a852d43d418f3e444f36fe8531833a170e425"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a50ac8d05806601e65ff145793e96d94b21777cb7d1023f9a1732443d4e7612b"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8528ed22a6488e870f14266d0b94022620109317ce3eb0d0222a746328141fec"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5295a28d5f04f25e2753d2d2f722aded598c770a3bacd9351de9af56294a354"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d6257ecc6a32b1ddcc22925600b6210e5255457ab516aaba75a966cf78d38224"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "18a00ac6412339759d75a99d9ed3e6cdacc457d5fd853aae1a365be471d44666"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d49ea060316c222fa6eea0782d12b585e7d62c33ada103bf929d73395ce0a9a2"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9f2222006789f4dcb5d5ce19ab54809aa6b4aca392725271804b48b5bfbedfb1"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "372568f21a9c288185a945b00f674a35347675fb8b2073bc8f8ff064650b3e1e"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e9eebd896c55bc815f71bf80fd10ddd6fc1a66b0a85937b5c40113ad10ded5c3"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "74c0912283d9fa15378a9c11f55167bbbbdd19cf44f4aeb460b8d1e662fa97e6"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "23ab27c76250158fb123bf2542309ec37dc0fbbd053d74c2afd803a86c38c405"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9bf624ed4d1390bf4d752305f2ff24f3e92a973ed0f3641d96e7cb57fc8c568a"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "21e87a86fa14c4a706f58eb25e3ed636386af425abff156a644cd7b6bd9e118a"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "f1731f46bdc3db777a5a17f7d25288669e8c95ea2041b26a9f3c8c19b229d24a"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3b8f48d2462fd1fcc9a014c883fb4215fea5dbad652b8a7287278445e72287b8"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "0d85c13d0f5bcd067ff89a693244d239b3168962367b72df38972fbeca3ff68d"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "0cd1b2c5ecf88c79f7548ec06e567a08d09b8d5445018031bdf2d194f764c0e3"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "61f3b35dd26eedc0717bd00163379b02b6ce0bee4d96b4684133fe3e3a637e7a"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "4a4da3966fabd143d42614fdfd88cdbe73022b8e2758e161e9ba845799561f17"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b8bd886ee964a30e99c9335fc5d85b66f16d26b1f2a28b06f412fed8639dbddc"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1ecd7ef43bbd29fabe36016649e055824d443398bd75d7544cc0989474e48480"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3f2ded096eff9c13b8e753b156c36b054be5bbb8b99936de9f14408c6f5f97ea"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "dee03704dc326a494b0f8ad2798c7215d299c3a7fe4de801921cfaa7a918698e"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8eea5efccddf14a6fbb36e47deb956f9004bece73a8ea6b1ffcd6565c291ef5c"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "4715d2fec0f72f2f2eccdbcbaeb3a03eac1854f0925ecc07b4e90ec1320ca8cc"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "2bddad00321e497728c1351e10f817075295502a97a01af1346f0559cdd6cbf5"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3f0f17f61c04d583db9a571602bca80e4c9264e01a6548cd3d9c2a2f18bfc26b"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d3c55ab1b80501925dc5e07645071422695cccddfc649938c2e0373c9b747d44"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "82f4373bfd47a34d06d875839144e6d6f06e0295859dc9f5afc5a1b6fa85cc27"
+    },
+    {
+      "path": "after/320x568-2.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8446505988285b0b301379e8bbd02dedca8fc839cb99e872ff3bd64209a80f29"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "6cfdf7ebf99800d992f352c7612a66fc13409437672a8ed657521935026c9635"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7a23fc961ea456aaebf4447005d381a8c86f1d5d8583891f021111d240694d6c"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "77dc4a19b46988cca022628f070fef372346008a356b340ceaeb14f94154cb7d"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "e74c26f2f6a2f225098ef20a61a08d6911062fc3c39d005431fa919c34e03848"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "51c2c3da38e79869f13d398c2ba6484c9ea1c08a8a86336b0e40f69175a7c56c"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "9f61bea85d7c25d75301a9d8a6b15244a8192a8beb52889b9a1eec9b436d3d2b"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "884a6cfedb9eb466351f1832992e6dae7e21ccc1c3dd0016cbc3b892c1594249"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "f09c603710c1611286c01cb5d72538fbb205ac60047f2d786b0f34779f621e4f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "87f85358bd2966dcb14288112e28c13650bde99143a2db7eac37111579f69a3c"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "45f8ea1caedf76d761fdbf1181d5ef15a552e8c748709e4b79b44fec92cfe685"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-history.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "419ad6253c3d5ad0c398face3c9e94019ec8f5584615b25a7e807568947fa1a7"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "6e7b8fafd0069bb8a39fa39a10257238aa024a1d5348cf8e52a03c86305278fd"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "f47f7bba5a5d6e317fe8f056e687ff6a0cb69b8e437fb6018cd7ef6b24975a1c"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "c05220a89600255e5d2d55b081e5bcc7a3ba1f55d0ec94f4fa2374a3b397a8c3"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7e5e23eaf88df22b3f861ac41f8ef77b8ab7d8ec5069008916571263baa03421"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "d768ace250f38391655f5e1b359865ff59d7791adc3a28083b9cc2c65b87d081"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "f5bbdbaed0c9ace636ae48028eb092b353aabff5263d65270b652105be83bbdf"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "985a562e97417b568ab3099852a57959fce6cb0010d75e41f035f0556c2e345d"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "bfd8092758dcc06473f1b4642ad40b830335fae69f5f06c004e57dac8ec687ef"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "911b1631bc5e9735dfa747f86c22e72882edc92ea064ab7852d34eb31a29f887"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "d2c0b55c75a7c8efa8745cd40588eec01f183c55b23058eb56705c51c033a065"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "f76f8613f4fb89cb47f98d385916f2ce8db6d7b34f22276c29f368a097b6bad9"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "251631664c4d316228a3143404f474cfb5927fc5b3367bfabb34dc30a6f6cf33"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7453f89eef464187061d7eaaac794bbaebdd5ee2d4be9da4888ab6c07a133727"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "d95b66123699c540166f0cd1726f0816d94bfa9b3a788fcd3570c1c4fc862a47"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a4a90a4b1210a5716568ab394a2ed7c8345fcb9837ed35d39cd9d8f0aa568c45"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "40598fe3dacf8378d80bf4de17e67bc30624d19e357374ec83c1596b44c04e13"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "3d060ba3dc522b597bb1ee29f9ad86ec47d7975ee4c161493545a72b238e4326"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "6bc9a4a6ebf1f4372a3f65544ab50a88479018c0e3ec70370e1d88d007a2554f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "88cdd1195f0d34cfc4b4e840c34273a7fdfa91a200263a59ee4ed7024c9bf80d"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-typing.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "31d7b25270e6b802a6d6c496e99f907d0ea596750cfddfca379a1c55a8b63765"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "ad0fec1f83b9b45242600342258625ba46f9093a3b227d4fd5692637015c9e90"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "49b319e0a9ac9f572769b869f52d0cd17f9d80b1e452ef707e799815e083eab8"
+    },
+    {
+      "path": "after/360x640-1.5-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "940907f046aa9629d48640b064c9d713e48ce0d5c5e2d33a2015d06b020441b0"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ae93271394d4e81b1202fc4cfabdc70e8bd78d58a162f5cd0003e2a0a5df6951"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2908e99c5b2afaa8132f36d2923c9e1272df3cc7c07784295c552e85921139af"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "dfd15ffc99b22e9938052248b5592365b64a45e9f0a2c126c777c2dfb32b05c3"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fb8e6cd0e546bf3fed58ae8245eb59f87397c88a1ee3d93f88d8a5f4a655e72f"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "89ee5f5c3018e8f7c3aedf159a70511a03f623fd850081399fff53d33e77a9c2"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7ea82100f7eb225388b79302d0b1b0b0a531c2b1f7ca9f3f448611733c661ab5"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "13810ddca46fe46b065cd0ac1bc544f4a922275c0cec97b0a48ee8756151d71f"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "22286413bc3876b6b749699490cb2bff11deb951810620a06c95245a8cc97408"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "454b8e1cc964906731a4ff0c0585bce8e2c9cd57407db821778307763eedc374"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "79caa5d4ec936cbe45320aa02b5fcf862ff700dc13e92f50bd8d1d4982b314e6"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "175373878f9399f9551b78538b7c74a73ae81853b0a5d2b4690d1c87789f5d89"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "f200441d79e90d554ab537945b5153e3cfbc9edcc9ae84037d8fd5893ebe5825"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ab6b73f8f5a8e11ed091f599bafee7913b0b8d622fdac3c5f09022010ba01668"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "d5f03b577e65ce7618cb8745ab116048de0fbdab1b1db05826d327078525808b"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2342a757393049cfc8c626d5fdeaece30cb444628d7d739e31d4686926255d73"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e649fa9bfc10fcdebdc865e00b6a6cc701a3a7a1a0458ea153961aa58916ed27"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "0e15432e82e9d752fbad647addbba9c869c7e4baadeefb09fbeee3356001873d"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "9857ac3ef3814199aeaada046261cccfab7544677ec3009773e29244d4d1dfaf"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "f00d55965d12b66d9a555a9ec597bc84ded81f79b6e2e129c847bbfd6aa9fa59"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "5f140cdbc0656503d50bceba322dc38c3b4a98612e7783432fa648ed59802b51"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "f8df13df6c3a3f147425a30bdff9ad86809f65912ddc466957ad9befea6d7624"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "93aaee955605ba55154dc971e234b0d9b60a4e9e7e99ff9f572f20ccad229856"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "8b52bb8c52f870160df98751939f6dc2e128248f7336b5f3c4ce97b09b486ca1"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b42a8f8dbe11f4f61a8ad0bf8dc636ae8bb4fd70da59e836535a5a013c0d4dde"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "1547241d865285a76562c42146a355f145d8652f964b20cef2d9dd0d165a9249"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b6aa20a870e0ad2dfd278b807c311c5aaa2b02f3990e26319f092d9d4ca0e1f1"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "658138245f7333d7df0197abf5fa8113cd4e45ba54f0a200db3b369c524b9308"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "12f17950ea0b431fc005394fdd997099d8016e3a8d51dc58e0e435182cace6c7"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "8792bb145e6509241fbaaf473c4ddaf393c88c400cf9f4bde893a49a60628000"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "63ec29a297647b7ab7ef9da656df66fa3497c08ee7411b952ff34e95dcb7aa7f"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "a34e97f0d2f88e10d6bb47916449cc477d17ae0af3c143f45701aa5288539732"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c9a644e85f88232c658922021c68f23088309b2849672675c7fe49d12fc8948d"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e8df114eca178d83e71040e4890f475e46e9f6da56d29752cab2cb73f264e741"
+    },
+    {
+      "path": "after/390x844-1.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2f57599e2551acbc6d6e8d7af695b4edd725665e3a4a44d006e962db7431c180"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-address-chooser.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ae93271394d4e81b1202fc4cfabdc70e8bd78d58a162f5cd0003e2a0a5df6951"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-address-form.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7f56d156b2c232000140ed4231ff46e2648abfaa5763209afd36346b67b258d9"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-card-selected.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7fc8f6acfdcf6aca8401ce5c27668edcbac203227c30c3ba1b1a98fcc0e7e865"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c039c5e44b283821a8d34765ecfe15dd46caf4495f5df41a4fe37a786ed90193"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "8004dea9c2137b76368c657a1d0a139c4af1ae7971f16c709b21a870db7c9525"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-credits-0.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "21c1a446e25eee582fb22feb0ae4015268014ff405a7d3e56a6058c5a3f95eb7"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-credits-20.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6e54535bf8bb3fbc97345996d8dc281ed6e907356b0a2362246d308b5e70c48d"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6297188ea58e29507d4dc8f7cfe29e1ba92fdb6d38112e218286f5657b3a1405"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-flight-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "0d6bd36872a294e9bc9c78daffc307ad5c5b13f2bb7b125a54d3f244d03cf5f3"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-flight-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "1095604451fd6d2ebf61a30cc4862a05aa2d171d0c2cac86ac360dae157186f4"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-history.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "d651041f25511ed26bdfa8404286992032c68fef194c8937168fe963e4e0bff1"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "1135a2603249abce7afd6aa35cfec81a7692c25c82e6835a7f5a82190199d291"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-multiple-options.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "f49ea791056597ebf212bff428dd92ca64858dc18a007f83849ce9e26bad3b00"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "5cac239fc3a5fd8966670fa09fe8aee106a3a2cc3ad07edabbee3bc70fae728c"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fb5f82f02442dc4d49d4a907ca1f9f5c0b5e359a0f272ec741e02dc63a78c900"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-premium-panel.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "863578af4f45687b06785d860da81bbd03240a135f57028f945ffba90c58c36e"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-premium-strip.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "cfde07f0bed01b950f705055e256e7b17e62a2f03e6d912517a75fe2f5548395"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "356720d002c6811bd5caf96764c3e5023cf297da15a3a7290b23f4a45da29e33"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-retail-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "24942642105d9c54e2b7023746631724f05e00b916c1284e0f34d19605309400"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-retail-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "57e94e6c86f653bd3283171762558a277ec4970ccfe172f9cab4e628776ee5a1"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-selected-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "a4aae930b7d73fae146f3892ad958b9a4fa3bf18cd8db8403b2837d5487820ba"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-service-failed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "f850df445e5c9e33ae669445da6154740702e889f317c9be32d07b8616d58720"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-service-pending.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ce54c1a7bd3c501339bc81e1b0f979e9aa3323aef82a33c7fb491acc98cef15f"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-service-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b42a8f8dbe11f4f61a8ad0bf8dc636ae8bb4fd70da59e836535a5a013c0d4dde"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "51818c28326660e557c0e1cc2fb1eafbbc4014aa7b01493f145bd380472a13fd"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-software-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "62e6a52e106464def2fea2ad6ce76b63dd5eaef52c9853226609b6c9262f11a0"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-software-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fa1f850caee75b81c5b2b35c7d2905fad453711290e6c696db8d4742ea8ee99f"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b4648b30384edb4d0cf73d5b209ac4fcf707cfe5fdd9f696cd0cde4af70e6d26"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6d2e52a98255a9b73e0eaf3473e78d68d864449d0c28bd2c29e272eee4d5b9e1"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-thinking.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "291e22fda7b9188060427c02ce0487b821ec38f7f0bc93a52382857603fe5cf1"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-typing.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "1c78fc73dad4fa69c1b1c712f552b417bfc1bb9320eb0237ef231b54692803ad"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "aabe23fe7d8784c42695743257f166000300a04fe7a4509363c22f4b31e8dffc"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-voice-ready.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6d1121be5aceba43a5484d2434e6cd2cddebfb074f7b74d2ba157cfbc3e29f46"
+    },
+    {
+      "path": "after/390x844-1.0-k300-ai-welcome.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7170636543eb79a8101d2b28b9b22adb45d7d0d17268627afd4664f7a52f66c0"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "e767a7d57a26b58bb3bfe401c9ae572eb3ec10032e33056acef93ff4c9d1b6dc"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "18c25b6366d4e9dd18ef2442fc067fa625ee6b26c62b605c3ef92dc35e23c3fa"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "30fd5e947ab72e1d9f2ee5da41235971763b58caf2584dfd5809470f39256378"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "fe1b51dc88b18dfbe80dba2b08324dd724d783a79f0556da53d896dc139353d7"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "c7ba7176d8351cc3875b5fe92f4fb8b35c0f4e5ddad3ee99d787385ac7337775"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "f11eecfa2a3f982ace00e2d30afd47a0e8fdb2e1af8759d5c44e7e9ac9f6e26e"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "a7be1a71b752fa79852d075e73bceda20541ee429ef78f3b6df7697f8a486527"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "38c59586be30d09452736a7986d15b552884d95d22c3af253eb49c71c1e77df0"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "7cb2a26f8dabe1274943536bb7b4c611c7958384712e261ad0ed9962cc60e414"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "07e69d064f019b2dd62c69845fbbeb4ac7ab899c3b77eb60b4d7eecbe3318bc2"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "6c8e13bba557c9b140e10914336ddcc0064bfb3ef8ebe57c72d88405f569d701"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "95b859e50194ac37eaea943fb3fd2eb2c1a1159933bed661fb7c380841602ad9"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "df864a1ecc66cc3058508538fdbcb78d69872c7e81876bc0b101bd48a9c328d7"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "6dcffbec81715e7a8c4858deccf7ddcd006afaa5d3bbd451ee9e9257314d617d"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "f72239647c10458a6d26503c9a5779a1a8b3f44bd0c1dc23e2a2919a8c6d363e"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "464a1c8be592c1ca187602d973e1c15126f061a5b9ee51d986ac6b0668bd9114"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "508324d26053843539d79be897106ed5f64ef4e6b3ceb20106cc97d03a94c3dc"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2c3815625cad27da473d4cd4a8eed99bc25aae89813ec9297be0a0ef83318f69"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "40e151670e053cdac3b7ed190417bcaf5098a4fab368740d2b04d6b3487a6c9d"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "dc59ff76856aefb21b6fe25508556af9b3243b2a9cfaa7b70a92c383628a59ae"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "29eb6656de96820ad896785cbbba5d5d5b8847107150063022941e83a6a3c805"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "54bbf15406518dfc62152d35062ffdc2fa6ec2951061da4a641cbcf365d80487"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "3fd7bb8c470c3ae1eb60690f5931e6b75ca861cf19402daff15838c26bcf5a0e"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "dc8fa89ebab57b6a974fc74941ca8a0d004699596f92355c8d4f20d749257b75"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "915617fb318f195b544c850c23339393070fe3658059f97508ae1065e717765d"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "8f4def34790639a8343b516c3c8262997e21578a512bbdafc30b28ab40ce00ed"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "7a4da2c81642437baee642fc741f61d303740d1c5e347069199a9dc228581364"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "d4d616c9e7d693b145ae02e8f30db0889b6a659e7b6d32ac2b71ffb159f8810a"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "b0855a4094d4ac99328408600513b3c7935669a3c5fa371e7a8b6a2eaa65c16f"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "1991aaae7cd2e47b5867d0c92776ce1da316821cb33975ab596905213c299db4"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "7a513fc63f722c56776dd11e28125b12e7212dd331793e00c7054b0a7edec6eb"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "a56345cf421c3c9646e5bdfa458e5607b88d9a87e6a6edfe41706195cb42a145"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "f45871390cc30effc1d8e6d8ce0dcb1bc52a3bce3fa105b900a7893034bfdf2c"
+    },
+    {
+      "path": "after/414x896-1.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "350513e352a63ac4d3082a3f0b25dc83574f6cf3b3430db24127121a0824bbc1"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "f82e13e8b09adbfc21cb3b0f100232f8530329a05f923be373ab102cac6957e8"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "4c1573dffceaa3b6f8638261cac3c0a3a9d009369c14f19d50808ce386ca18a8"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "8525109eb7816d65abd2a0532dc987113dd90ca094ba456b5252847062559fe7"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "7cf051e78d5d8aedce945d34c659636c53706e9fd80a14d777d4810acb8b200e"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "f03e43087789239c672cd73178bf2138d3b4633a99231d1374e29e62168c2c0f"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "690fb231d3ccf0b2cf23eab33a2863d50ae0636bb1c6dd19621b94c11209ba68"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "40feb0ba537d0b7e644c7735126d348a431a51012a4268a013fce106805f1772"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "e3b7be98b503bbd2da4f12c54e647a1d0254d18b28b7366bbf6c56ce08cd4a96"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "86e0d273559fe7e03ef9de54c6c176dac84eebe47e42212189596ef157c83f7c"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "7df5245f43551cef16b454f04d4938919f04920725a996cca9a84b53fc7ea910"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "13f4d5b4a25cdacad79093558df89db4ececc87b02d1b46db39e4955839a1eed"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "18a4c5488c7cfce08825f6601b93bfa86273a153f8fc8d71f5f65cdeacb5ffce"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "bf5027717b4846f6f90a30ce657879ce7686ffdc244fdfd1d578cf188ae8e5b0"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "0ebf65dbcd899727b2403630b7d6b47acd458b6148754480c67faece73536cfe"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "3cddb54fb7c2d0c9bc770a4558b4be50b6971a4677e38750baa49bf701901134"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "07ac94eb832a71246013af94a34f6ddd14c5487fc1f4432a16f2233f36b73f7f"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "86c18489a55fc95bb953805dd33e75d981e6e5c81be7f2d60c84229ac00f0811"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "e55566961e9ea047cd00d48ba643d07aeb078114ad9064792853657aca0ce5b9"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "259c09f36a33a62489e59c1389a8dedaed8d582056b76ef793582500d8605255"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "c3698b9269551b6a610a1413f1da126d4b7b18fbce252823c6c00cbd44e63983"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "781498cf4e3cf5886b1c1f60b492156b3bece6ba4f5bf09b3bc8f0e914092d22"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "feb23eec99f00c04eeedd0e7c9e4473fae788f73f58a0df0471a243aa48e219f"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "6b7c0566f1811baddf61d28918ba2ac3f428879204f743c60455c67c19e15122"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "a1f30ccdcf1e36837306affd86b1eafc2e4bfbcb166b590bbc367dcfe99c7940"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "e6ccc4b429eb229b21b9bb4fd160be128aad4721bc92132a11e781cd5177e7b7"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "24f5ee00d56dcf315351c56153b9937283eba19d6ca76965344224e8af6ebfb6"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "cf00b501a46082d5b5f90bc8f90367e30b5c0f6ccb5b0407254dfa8e612d8473"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "3aa2113b5f0440aa2fc4f9770381a43505c768e163fcf237c5b2b6d4576c6564"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "7d51f56ed141e5d48d5fe405b12a5b52dc7d8759cd1d26db30b90be278a8258d"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "a3873eaccfb1bbd8d907e7d3e63f4b2627235f8d112ddf164116ea1c36d30752"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "eb304018f09be8dece19208cf0f91466594079e19748eaab083d514e84072f74"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "d4eeeeda673718b5e4275601c8e78c3327550abc808d333a6aed15120a313dbf"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "81fceb4d6bdf5faeb505e397770fe546bcd7278a379c045339045a9f4c48b8a5"
+    },
+    {
+      "path": "after/430x932-2.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "d393412f5ed6f456f784935e7375c76db26c760677ca2d986e7b6c2f8a7bea3e"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "cc71cefa43d19aab754e6d07a6347d31db5f31341c0b4ad4f4f11bb809aab240"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "9479a0cc522f39b826060323c63eebc30c703b08878cde7b9dfcc31e2ac0d1bf"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "122769ae2d06a3cd1b5a54a60577ac32c3c5a3706bde5397231bf2356c29f9f8"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "efda14118393e5efc8f171c694aa428bca928255b3a93809e428a81d7523c7d5"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "49d38a97b09e56f1a27822db216176c3ca535ee17b7f26b72e0a82d29e806323"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "de7e9eb4504430712142687ff768fb4d8c1b6f41ce0de30b19281f39da7e7bcd"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "f370f7aa08ce1d45d5303bdf3aeaafc56957dffe077e3361e1c77612ea49ea58"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "bb73ac00412e76fa987b03eed56daeb0995ad324f58844e72ead4b802cad889f"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "1df580e799c6f2c4c6e5586949e890eaf9c7b347e0ab5dd03c498a2d7a36ce88"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "1f11cb0772edda16b64ffd3c21f10840e9dfd3995d0a1c830f3b5482ba4b62f3"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "db1bd0f5c8ca92e83ce7302da4d54d8525213ca8f7790b8d5dff494bdaf5b7ae"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "e8177ef1d4cc6ab184be56e837d2c58721f54a11731273d7f600ac7d95d5ac67"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "4f9772bbc888b4a8dce9a14e903ce55d587a52b7022a67a6e93ca3af202615e6"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "8375cd07f00c2156c2a68e024e65e0a04200161e9308e59ed9ba9d1e47465d42"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "eee6e58fd1b89219073a59d5ab77060a1809818a330b2ada3740654e4402fc05"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "6b57989d5529e5ce88db124422e9a9aa843f0bf0aa37f0adfc236ffb63e6560c"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "be8898018b606b2d7b7bde8196c31f6659dd97f91a0dab4387f2176555c928b4"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "938f62eea34935c1b9e51c6f6bd1a5aff12cc5cd50803b52d3ae7003d9aa6617"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "c63b1e1ce330b030e83bdd6e1fb7a809a98384a267b12f6ff89fc70f29562999"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "354804fe85f6f996a3242641686ebcd40d45aa6d37ccf5bcd3ba5d9fe9fc8333"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "f78632273e8e2ca35315e57ba9a5207a1faaff67b9642ef20af9ff86d69b2c7a"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "e7b1eaf8406b181e9f98c091363b6bbb5cead82c0b00893ceea01419eb72ab68"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "91cb03eaca0df17bd1b3c2637b362caa2d3c0e51acdba751df78345cafdbf0ba"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "399b6e5e7483f0329bdf4ce7d1eb50a483f49c408670b59c06c12fde3e069ef2"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "2d8e404f29c256ea4b0ce5647e2c217652dfedb1b2575bc947ed46a8f260af83"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "053a5e204abfc6f921b84dff00db3c8ea24872d854073f1c7dcb42f74292dbdc"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "c22b848061149b5f02f3904706c1292313eea7d967be4dcc67d9b7bc1172138c"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "95a22ef982c6894fc8420028edf591e36c0e6d4ee416f942a85be9140f23b89e"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "6b2f494bd208d0a3f5491a0b78ded942d5052b0d0dc5bf0505a872535aef2c6b"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "caa98870ac818b974609206af63e02b393d9dab53f2771384ad2820ebf1b5aa2"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "b7c9981de0da5888e5f56a7233cb677ce23411801b7b2b594ec00abc1d05d657"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "5385a83b9233e11cb1c7b35d45f30e57e52250f509e7e06e47301c3bdb3e6eb8"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "a33109befb97266f5d90534277e98eaed995d4447b1d08d6ccce6205eed46319"
+    },
+    {
+      "path": "after/568x320-1.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "327544b31058a4de12707e30037df45b62354060cb2837fcc8aa24405d61cbf2"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "21af6f7752ad46b81c0e1b1dd6816040dc2470ca342aa83ef49164aa9ddf2034"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "e8889a1ef8ed9c7bad606d8ee52794fff8a948d3c0ce421e7a395484a05078a4"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "28a89680148cd6eb610052655bb20f2a70ec8b327de005ad73a03c971a27bd17"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "73c554f224b71c9a7cfa0208540090c3a988b721e90810ea41aa5d5d459e9d64"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "9742add3855e9225d4bcee8794de79e1a70bd86547d7dcfceb1d10cc5a144fd1"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "808ba4c60e054cd786ef6b315b76f4759af7787855700b85852422152ff841bf"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "3a58b71a234f7fb94933133643ba7614921b80f882e9a9fd36f175081ecd5787"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "bd0e514b850071cf16c480a0ea6231242cab5fb23145caac1544f30c841df97f"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "fc8468ccd045243c990609665308e14ba1806b95b1849d7caced9048befd92fe"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "67b8532d8fb9e36fdd782491ad1ebc1c4de76550e656fb892da9ed12a8794e01"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-history.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "ec8275a65ff0262f395d4183acb7d224c2874fa6749616bedf232229616b1501"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "bea976aeb9e6c1c1b8b181a003aa338a123f7605796643ab02ae448eed654782"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "1813e5d8d33bb3c07656de4588abacff7a07375fe3e065c4b0901e17bf7f3da8"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "917d9c7d16300fafbfe3ce7285297566a6bc1b6ad83b8702659072cf4f9e02bb"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "be27c99b67ffcf3d89e6c454e72e7119cf600c797ebf5f8edb986b5153e89f06"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "9771f6bc0e120ac4e2f6fc9a94c9265556796659464678b81cb5f8abccb6566f"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "fdb753d716318f25be794d0350574fb00cdf98f0fbe3f12152a1c8744e6643a9"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "e856189617913c68a0141915287c54ad2d557cb04ff39f46a1242e611b84a3be"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "e9f05b7a8fa4c75252c829701d598f572eeeaa25034d99b5bb34dc08a2654aeb"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "aaf1ee807561ee9bfbfee9c4c87ea815c7c1f7660202464050c490e4475f15f7"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "5c3eb7ac9684050f26bb7293f2cbe16b5e8880cc10168d99d6d4e520c04725c4"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "d61cd743df5e102962336006663e864eaa5f8b8e6ddbe78fce0a14de53cbe1c1"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "f1f9eaf61ce0d5a2778372e5eba3bb733f4c31d730ecde203684114b877499cd"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "169e30ad900327269efafc2f97e1482e1b7171941546530df44e0178621e1754"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b74089c27d20c72a21fb85a14fe0ee1c002b41118414d6b77ad4640ef2007041"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "cbe0d7eb5ad603d67d2e357c75766684bb3c918d11bb8a599154e249d619fe7e"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "68c6f974bef8d0a0cdb5132bc1f61ee880502ae3a077580c439c1f2bde0c8d07"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "4cc8590e4c7a89de212b5ff3df7fba6d58302e7ec6e1d2b5ecf7b3a74d964ce2"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "2c6fab4b3ac4395e37af5819c3c486b3c137b9ba3815843df76cd7125d9464f2"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "16a36e0daee29906516d27436ae1c68710e554bdce506c274779abcc115fa366"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-typing.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "5da0ca7df8b0080f3dfe77fe3e18be8a0e6e006a9249e2faf1cdf3bff3d436fa"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "3bec753fea991ef303f8679abfbb19c21aea0adbcfa413933520ef7272e24256"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "e947209b505fd81910cc5a6ebcf780cb1f95ba6a43b02b99a8f8b662aea407af"
+    },
+    {
+      "path": "after/600x960-1.5-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b98dee638baf60d1dcc5130afe2b1f96ed0526e20746bb9fc88e45d5eeb2c209"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9157c672af538ad3e99d06c7d20ed7a7f39e1177863c68833f64ae646b6860b5"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "3eec2d26b4588f45de94dfd2b353743d8841f90987e5bbe37813a42a3177d7b6"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e21947d1a04ec28631fb4b32c5b3f184fdb8562651d549d634409d9ff8f8fd7d"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e9c735faf32ccac122c38b3a7e6727b85c33fc7c03221938da9e79110ffea471"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e5cd2b075e9b5c2cf26d5e5a401e2769efd3c12a492e974e9344d886cf01ad92"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "5b97f67bb44d5c34fce917d4fa8fee3fd23d2b6d1468373bdfc2260cbc974fc2"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "4f9fcf1472d841ab54c99592ab691ff6c428dbc6a07a49b6825b100ec64dd49a"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "25a522726ac083c21f96988f319bc0a16b895639af1a5bfff41da99e6d36b2d0"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d070a116bae47d58bf288eae8dc7703c1797a6b1705db1bb096e564b88340c4c"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "97a6fab3de91891041d5375f29dd285f2afefe70169eb9d914feeefd11abdf02"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f307dcbc58e26de488a891036c4aefcadb4b1d634e649fa42fb5b09494b10353"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d4dd95d3383010294d07ea01386987d2d42dcbaaf3f010ad67894735b6db476e"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bd9784a125db139344570c0c4308efca0941427a302fbe74a42ce03e8d180320"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f671b56a68c910b6dde427e98fbd1c7df28318dc218f7f8c46f68d3c24fdc691"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "cdb25b79b2279547bb2c3bf353fcac0b52005b1dd9b43f075df68e031e395e86"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "edb3c43446b9a035d22a44ebcd87523c3362bff89b5f0a7fbe4395950b3e5180"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "1874c836f38e0412de943e3caf3b6b9605115aec8ae27fbe0ea69a1167fc2980"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "c968d8eb413a20a309046f77261854d509912640fedf04803b4cff7f0bbedcf4"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "a022b15f02ebe3c3428af04791d084b999b0378bf41dd92fce035cb2010a5489"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7813fb21dadcae0f0b726f04b3a52fade2b91b85678d6edd01157951a594d926"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "986a915b9db7726f76392797f3646c1c2db4bb0982813c2ede7ca4a8a67a4316"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d67ee4760e59a2dbf4d7c1dc28261dd78d751d1686cd099519e42f51fe3a9057"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ac015bf42c18420c3272548997975adea3542fe0d6dddffe0fa756d718015431"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "8fde3f0c8ed5fe499cdad52685d5ba9a795bba339d2ffd8068fb2b3c7bd9faa5"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "101d3ab036ca6520bd27aeffa3876b340ee81c208bb097cf8a6b64f11205f23b"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "50eb0475fe57bcd4b0fffd491c49c7d932e0416d6c83f99771e366d8a9e4842a"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7ffa56ff021aac7af1a481f62fcf43523b58944d8c2b6b6a603473d4c56c5c0d"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0b4c7a270afeb4f3ac7f161697e6fcf3f7d27c7078462356165a28f3ab749d91"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "2222461df9e217d46f3cce5261f6997ca63ed9d982380196cde5ccdd47c06841"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e87a64020f5640a546a0d17303803448dc9f81af7b679c8342547b8d3ce196c5"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bb0b5a744a8d6ebfda0b92458730ea0ec2355d636e8b66e0d6501e8b73f2cec0"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7a0a89a0200cf422825ce8ea66c901909cd67913a3ed30235d23e2264a7e6df4"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bab90973c02413dee424855e3ccb5d8c7f4b7d041b36d676b3d3d9dcaeb4461b"
+    },
+    {
+      "path": "after/844x390-1.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "1aad213b97e72b0ea05be93ae968b45421cbc70e653f49da716e8fb8b58bd96b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-address-chooser.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "19e105fe78847091c4467b15b945aaa9e6eabe2ee0854f26ece7e97c27226abc"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-address-form.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "66e79aa5272ceffd0e989788e2d74d6677c18341a8d23d3f55f523a242b1d142"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-card-selected.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d35997765972f33c1a1c0804b5b1b4c1c53ae2bf01a8f9bbae11151064890bc2"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-credit-panel-0.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9ac7e35c240c0305675093b26be32c082d8e7c80cffb1837c98fea40afde5470"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-credit-panel-20.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bb34f8c0e16162a61898bfed19be2605c3972609b76ad2e47555afcda0e4054a"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-credits-0.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "18c63c72a0dd0b72a53cf9d1279c4de2c341afeca0fe8bcd2c7a8a4aa7caa149"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-credits-20.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "02fa540da4c66092ad87ee414e92f874ffd6a60ef4d2c10ac79e9d769a76de1e"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-credits-unavailable.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e0419dcdb71079d2977fcc19e1798e2deaa2ceb922b64124827e57af3cd1881b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-flight-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "39d0b52c25761402ca0de5b0951078fa993a84d86c5bf68d56c5ec3efdc4ae72"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-flight-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7f1aea14b7061b64c85db99f9d720f420d6f21aba0a23b643207e0e2b66e9c7d"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-history.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d4431aa1465ddeb71678e3e7f76f5683e8e7233a4ebc20733af19eccba724370"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-merchant-unavailable.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "99d4aa917cff42d7b38adc50c9cd78d709787e61a0639679718a8c3efc8ab6ba"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-multiple-options.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f26eb1f3e344bf9d73c2f0e16ff72e22122b4e63a38083c7592b5bd36235e30c"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-payment-confirmed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9d47b5eba282a01b7c322ceeec565c5ef5a28c9f64a52be205198e7719766d46"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-payment-delivery.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "6ea5cd583efa7a3954a579e2f861c3aced01c2856e7c9acb92d132b567bec010"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-premium-panel.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e9629480bdb3e157d7c93501118c47b995eb29114419700d72d8d00d65cecd9a"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-premium-strip.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "027a815baa55f7e7f7f4aa20ebb6ce6e747c9f5215e49a7a1ea495603ed98e07"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-reopened-approved.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7c22fad940773ed9289dcf8e2025f47ad4c615d3b22ec0fec8a0f5fa52ed9fc6"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-retail-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e3b9c38315bb88f0439bd7d9ec6d2f3254291e75b2da0676ac4f8a91e923bae3"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-retail-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "3320814a15342582755781b929b577fd4fe48a8c63f84517badd9d4e2074e0c1"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-selected-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7a4e2b3dda647b4861ae64b7601b67fd8ca6babad4bdb347a0f3152ef62618be"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-service-failed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7f8ede62862a064101bb5d85f1846fa8df886d043c6cab40bd76dd28adb217d1"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-service-pending.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "c548a0ba7fdf743602ba8bab1b46ea03ce6750fa92a3848ce4f7376c8b12cb58"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-service-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "98cf4f7f45fa67f9de493d5e4e8167384f28948e068e366265a7299fa80e66f2"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-service-succeeded.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f0149fcdee178d218a9ae757f29478105b24effb3a9bda1c0eb43475103210ff"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-software-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d2c3f959fd6b2ec6e6a590c6be4f9a67208c1138261597568dcfe2621aa6b137"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-software-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "c2cfea4f6490ec88543eb2e3db2d7cf7a314674963bfff2a6182878dcc94605e"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-subscription-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "74136821c144b0797f774d12c1227fb881657de6e41845e32e93e9f08c013fed"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-subscription-inline.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "275bd4c93e41a3c146ff802ef7be08200ec465e2ea960cc8042675dfae453588"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-thinking.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "fb62ebe6158e896e47269fbe22596c2cf1551362842fd28efd4587f7d8970a26"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-typing.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "04cc08f77546591436a06c802ea2bba204e065bfa03f3c4e1f9d9e408e78153b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-voice-permission-denied.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7a50b63b887d3457dbdd8c7c74d645459be7d698f4baba55e37a47ec43f48269"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-voice-ready.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "027744a0bfb881e6d45141408a5e3a19b5bfbd27939bf7930f08b64791f4604f"
+    },
+    {
+      "path": "after/844x390-2.0-k0-ai-welcome.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "655a2134bc1434b4e02f3ca5ac735cb9497507b6c62d87586e4cf12ee65932c2"
+    }
+  ]
+}

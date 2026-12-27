@@ -1,20 +1,25 @@
-# Next proposed segment: AI
+# AI — complete segment implementation review
 
-Status: not started. Continue on feat/mobile-figma-ui-remediation after the consolidated [Home review](next-segment-home.md). Treat this entire screen and its related states/flows as one segment,not separate approvals for each component.
+Supported assisted implementation complete on `feat/mobile-figma-ui-remediation`;user visual approval and native/live validation are pending. [Full-screen before/after gallery](segments/21-ai-complete/review.html) · [All39 finding updates](segments/21-ai-complete/changes.json) · [Review metadata](segments/21-ai-complete/review.json).
 
-## Proposed complete scope
+## Approved choices
 
-- AI-001–011: welcome copy/type/branding,real supported suggestions,typing state,toolbar/title,background,composer,bubble alignment,timestamps and thinking/error indicators.
-- AI-012–018: history metadata/layout,multiple options,single-item previews,review/detail surfaces,available fare/specification information and existing approval authentication.
-- AI-019–029: assisted versus automatic checkout,payment methods/saved cards,delivery addresses,execution timeline,outcomes/reopened cards,unable-to-complete recovery,and merchant browser/connection/consent. Preserve server authorization,real fees,explicit commitment and current financial gates. A visual fix must not imply an unsupported purchase capability.
-- AI-030–035: low/exhausted credits,usage panel,real Free/Premium entitlements and navigation,reference-data inconsistencies,and media/billing/error states without dedicated Figma designs.
-- Reinspect Figma and current contracts before implementing. Home now forwards drafts and media entry safely;continue auditing ongoing picker/upload/record/transcript lifetimes,permission denials,cancellation,session changes and route return in the complete AI flow. Home handoff tests are not sign-off for all AI behavior.
+The user selected supported assisted merchant checkout with missing integrations recorded,and bundled Inter Medium for the welcome heading. Four additional reproduced flow findings,AI-036–039,were appended;all438 earlier audit objects are preserved,total442.
 
-## Decisions and checks before acceptance
+## Complete implementation
 
-Use authoritative catalogue,price,fare rules,merchant integration,payment/approval status and plan data. Resolve product-scope,authentication and merchant-consent ambiguities;record supported fallbacks where a reference capability is absent. Never copy conflicting sample amounts or imply completion from an HTTP response alone.
+Welcome/typing,composer,conversation/history,product lists and uniform review,credits/usage/plan routes,assisted preparation/card choice/delivery address,provider bill results,merchant browser and ongoing media/reminder/payment ownership are reviewed together. Actual financial data and authentication remain authoritative.
 
-Capture the entire screen/flow at320–600px,foldable/notched landscape,large text and keyboard states. Verify suggestion/send/media intent,Back and cancellation,loading/thinking/retry,credit gating,duplicate submission,and session/route ownership using controlled APIs and permissions. Show consolidated before/after and the following Agent Cards segment scope before moving on. Native/provider/live validation remains explicitly separate.
+## Explicit exceptions
+
+- PP Neue York is absent;Inter Medium is the approved fallback.
+- History Completed/Draft status and flight fare-change/refund policies are absent upstream.
+- Automatic retail checkout,merchant account linking,automatic card closure,generic retail execution/receipt outcomes and verified retail checkout URLs are not supplied by the current contracts. The supported interface explains manual checkout and never equates approval with completion.
+- Widget captures do not prove native WebView/keyboard,microphone,picker,screen-reader or live issuer/provider behavior. No live financial action or recording was performed.
+
+## Next segment
+
+[Agent Cards: complete37-finding scope](next-segment-agent-cards.md),proposed only and not started. Review the AI images before proceeding.
 
 ## All35 canonical AI findings
 

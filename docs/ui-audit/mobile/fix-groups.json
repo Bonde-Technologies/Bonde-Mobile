@@ -1,11 +1,11 @@
 {
   "title": "Mobile audit review and proposed fix batches",
-  "reviewed_local_date": "2026-12-26",
+  "reviewed_local_date": "2026-12-27",
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 438,
-  "findings_sha256": "24daeb8076aef064acd9658ca638514bc79bbab52a590ed29725989f9cc827e7",
+  "source_finding_count": 442,
+  "findings_sha256": "9c52757115ebc19e57bdfde70031f72a57f1de75b323b1e94ade69c154ecd76c",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -44,7 +44,7 @@
     "Passcode - Entry Contexts": 1,
     "KYC": 22,
     "Home": 32,
-    "AI": 35,
+    "AI": 39,
     "Agent Cards": 37,
     "Approval Center": 31,
     "Notifications": 23,
@@ -55,8 +55,8 @@
   "classification_counts": {
     "confirmed_difference": 150,
     "visual_estimate": 11,
-    "visual_difference": 81,
-    "implementation_flow_gap": 84,
+    "visual_difference": 82,
+    "implementation_flow_gap": 87,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1480,6 +1480,65 @@
         "Actual app shell,one bottom safe inset,keyboard and text-scale navigation checks",
         "Consolidated full-screen review and next AI scope;upstream data exceptions explicit"
       ]
+    },
+    {
+      "id": "F27",
+      "title": "Complete AI screen and owned assisted purchase flows",
+      "purpose": "Complete AI as one screen/flow segment with truthful backend boundaries.",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions",
+      "proposed_order": 10,
+      "finding_ids": [
+        "AI-036",
+        "AI-037",
+        "AI-038",
+        "AI-039"
+      ],
+      "finding_count": 4,
+      "related_existing_findings": [
+        "AI-001",
+        "AI-002",
+        "AI-003",
+        "AI-004",
+        "AI-005",
+        "AI-006",
+        "AI-007",
+        "AI-008",
+        "AI-009",
+        "AI-010",
+        "AI-011",
+        "AI-012",
+        "AI-013",
+        "AI-014",
+        "AI-015",
+        "AI-016",
+        "AI-017",
+        "AI-018",
+        "AI-019",
+        "AI-020",
+        "AI-021",
+        "AI-022",
+        "AI-023",
+        "AI-024",
+        "AI-025",
+        "AI-026",
+        "AI-027",
+        "AI-028",
+        "AI-029",
+        "AI-030",
+        "AI-031",
+        "AI-032",
+        "AI-033",
+        "AI-034",
+        "AI-035"
+      ],
+      "acceptance_checks": [
+        "Complete-screen before/after and responsive matrix",
+        "Correct cohort-based billing and unavailable/exhausted distinction",
+        "Explicit review,passcode,card/address choice and manual handoff",
+        "Provider-authoritative bill outcomes and idempotent recovery",
+        "Route/session/foreground cancellation and single-flight behavior",
+        "Next Agent Cards scope before starting it"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -1920,7 +1979,11 @@
     "HOM-029": "F25",
     "HOM-030": "F25",
     "HOM-031": "F26",
-    "HOM-032": "F26"
+    "HOM-032": "F26",
+    "AI-036": "F27",
+    "AI-037": "F27",
+    "AI-038": "F27",
+    "AI-039": "F27"
   },
   "recommended_first_small_batches": [
     {
@@ -3238,6 +3301,240 @@
       "review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
       "prior_reviews": [],
       "note": "Deferred media launch captures chat route,router location,session revision/account,verification/passcode gates and foreground lifecycle. Cover/return,background/return,disposal or session replacement permanently cancels the queued entry. Credit completion and the scheduled post-frame callback both check ownership. Existing picker/voice UI remains;this does not claim the later AI media-upload/execution flows are fully audited."
+    },
+    "AI-001": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Finance welcome copy matches Figma, with finances highlighted orange."
+    },
+    "AI-002": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "User-approved bundled Inter Medium replaces unavailable PP Neue York at 28px, weight500 and1.05 line-height. Exact raster/font equivalence is a visual-review exception."
+    },
+    "AI-003": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "White welcome mark in a dark56px tile and compact24px cream assistant mark replace the oversized favicon."
+    },
+    "AI-004": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "User approved supported assisted scope. Three suggestions cover cable TV, product discovery and data plans. Subscription assistance stays reachable. Automatic flight booking/scheduled transfers are not promised."
+    },
+    "AI-005": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Typing/focus changes suggestions to horizontal scrolling cards. Cards grow with text scale and the welcome region scrolls on short screens."
+    },
+    "AI-006": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Corner toolbar retains history and supported purchase management. New chat has no centered Bonde title; reopened chats receive their real history title or fetch the existing chat metadata endpoint, with Conversation as a truthful fallback."
+    },
+    "AI-007": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Shared procedural warm radial glow restores the Figma welcome treatment."
+    },
+    "AI-008": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "AI-only composer uses #232225,24px corners,subtle1px border,Inter14 and44px controls. Narrow/large-text layouts stack field and actions;send is muted when disabled. Four-line input and4000-character bound preserve drafts. Other screens retain their shared default style."
+    },
+    "AI-009": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Chronological top-aligned conversation replaces the reversed bottom-aligned list. New messages still scroll into view."
+    },
+    "AI-010": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "User and assistant bubbles display their actual local createdAt timestamps."
+    },
+    "AI-011": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Compact assistant bubble/avatar and orange dots replace oversized avatar and spinner. Sending/retry states remain explicit."
+    },
+    "AI-012": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "History shows real relative age and date grouping. Completed/Draft metadata does not exist in the API/schema and is omitted; no synthetic status is inferred."
+    },
+    "AI-013": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Compact rectangular search and lighter14px history rows follow the reference structure with natural large-text wrapping."
+    },
+    "AI-014": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Compact48px product thumbnails,denser separators and explicit review entry replace oversized inline product cards. Images are only sourced server URLs with generic fallback icons. The conversation owns vertical scrolling;removing nested constrained scrolling keeps every review target reachable on short and large-text screens."
+    },
+    "AI-015": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Centered scrollable purchase dialog uses20px corners,12px padding,dark nested specifications,pill primary action and red-tinted Cancel."
+    },
+    "AI-016": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Single and multiple suggestions share the same explicit Review purchase modal. A reply/reopened conversation does not automatically open or approve a modal."
+    },
+    "AI-017": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Existing retail/flight/subscription/software fields remain structured and sourced. Fare-change/refund policies absent from the payload are not invented. Flight booking/provider fare integration remains unavailable."
+    },
+    "AI-018": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Passcode approval remains mandatory. The owning auth route alone may pop; a covered or stale validation cannot approve or navigate."
+    },
+    "AI-019": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Approved assisted flow distinguishes suggestion approval,card preparation,manual merchant checkout and provider-confirmed charge. No automatic retail execution is claimed."
+    },
+    "AI-020": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Preparing payment has a product summary,explicit create-card/existing-card choice,Continue and Back to chat. Creating a card enters the established funded-card flow and makes no automatic-closure promise."
+    },
+    "AI-021": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Eligible saved cards show actual name,last four,balance and currency,selected state and explicit Continue. Inactive,expired,retired,review or wrong-currency cards are excluded. Selection does not charge or bind the card to an order."
+    },
+    "AI-022": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Saved-address chooser applies the selected address to the approved item using the existing delivery-address PUT; profile default is never changed implicitly."
+    },
+    "AI-023": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Checkout form has a smaller20px heading,rectangular12px fields and explicit optional Save for later. Required contact/location validation and prefills remain. Saved addresses are also attached to the purchase snapshot."
+    },
+    "AI-024": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Assisted stage list uses truthful approval/address/manual-checkout/provider-confirmation stages. Bill payments show only real recorded/pending/terminal provider status; no fabricated automatic timestamps."
+    },
+    "AI-025": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Service success/failure/pending presentation uses authoritative order state and token/receipt fields. Generic retail success cannot be inferred and remains a missing integration."
+    },
+    "AI-026": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Reopened generic suggestions show approval/cancellation,not completion. Real bill receipts remain reachable through Subscriptions and purchases. Generic order outcome/receipt integration is absent."
+    },
+    "AI-027": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Manual checkout guidance is the supported path,not a fabricated failed automatic attempt. Missing verified retail URL is explained; no merchant URL is guessed."
+    },
+    "AI-028": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Merchant browser retains validated HTTPS navigation,real host,Back,reload,explicit external-browser action and Return to Bonde. Notice explains that the user controls login and checkout. Native WebView behavior remains device review."
+    },
+    "AI-029": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Merchant account linking,connection permissions and consent integration are absent and remain recorded exceptions; no simulated connected account or consent screen was added."
+    },
+    "AI-030": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Compact strip uses actual Free/Premium plan metadata,available balance and usage-panel entry; unknown plan is labelled AI Assistant."
+    },
+    "AI-031": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Credit panel shows welcome/plan/purchased/available balances and usage with a matching denominator: Free welcome allowance,Premium plan granted/used. Purchased credits never inflate the percentage denominator."
+    },
+    "AI-032": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Confirmed zero disables composer/new AI actions with AI credits required. An unavailable check has a distinct retry state. Existing cards,bills,history and wallet flows remain accessible."
+    },
+    "AI-033": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Usage panel links to existing Plan and Buy credits routes;return refresh is owned. Actual plan policy and entitlements are read from billing,not copied from sample Free/Premium artwork."
+    },
+    "AI-034": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Financial totals,limits,beneficiary data and credit allowances remain server/fixture sourced. Conflicting Figma sample amounts and tier labels are not treated as financial rules."
+    },
+    "AI-035": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Supported media,permission denial,retry,skeleton,error,service and reminder states remain. Ongoing actions own their route/session/foreground lifetime and keep single-flight locks through date/auth/proof/navigation steps. Native/live validation remains pending. AI failure views scroll above short landscape viewports/keyboard insets. Strict hit-test failures are enabled in after-capture review actions."
+    },
+    "AI-036": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Shared AI action owner fences route,account,enrollment revision,verified/passcode gates and foreground. Known modal/navigation returns settle before continuation. Five service-proof interruption tests prevent a later purchase;authenticated read leases prevent cross-account payment/card data publication. Upload stages accept cancellation/ownership checks and tokenless signed storage requests."
+    },
+    "AI-037": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Billing failures set creditsUnavailable without manufacturing a zero balance; confirmed exhaustion is separate. Typed usage retains root plan and allowance. Recovery of already accepted pending turns remains available after spending the final credit. A successful credit retry clears only its own outage error and restores chat."
+    },
+    "AI-038": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Both one-time and saved checkout addresses attach to the item. If attachment fails after saving,the next attempt updates the saved record rather than creating a duplicate; profile default is untouched."
+    },
+    "AI-039": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "AI quote,product review,bill total and purchase-history monetary text explicitly uses bundled Inter as a fallback for the Naira glyph while preserving actual financial values. Final image inspection also corrected direct FilledButton font inheritance with a scoped Geist14/pill/min48px AI style;labels remain readable and naturally grow with text scale."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -3271,5 +3568,6 @@
   "previous_434_findings_sha256": "7fd6e50b28b4ae259a086cf5c61778b10e4c34daf5bd205e6bd8f615f6d0a8be",
   "review_grouping_policy": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
-  "previous_436_findings_sha256": "aa8f0408e4769fcd74d4b5449b61774026ea559e7095875c03d70fb1cd42aedb"
+  "previous_436_findings_sha256": "aa8f0408e4769fcd74d4b5449b61774026ea559e7095875c03d70fb1cd42aedb",
+  "previous_438_findings_sha256": "24daeb8076aef064acd9658ca638514bc79bbab52a590ed29725989f9cc827e7"
 }

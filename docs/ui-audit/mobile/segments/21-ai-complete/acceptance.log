@@ -1,0 +1,373 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: bill review shows recipient and fees without paying on open
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: PENDING
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: SUCCEEDED
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: free welcome denominator excludes purchased credits
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: premium usage uses the plan cohort rather than all balances
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: unknown allowance and unknown plan do not invent usage or a tier
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: billing failures are unavailable rather than confirmed exhaustion
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: an old session cannot continue from credit check into chat creation
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: successful credit retry clears its outage error and restores chat
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: retail setup never proceeds to another account after a read
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after cover
+00:03 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after account
+00:03 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:03 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after dispose
+00:03 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after background
+00:04 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service recovery stays single flight before authentication
+00:08 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: (setUpAll)
+00:08 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:10 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: physical purchases require confirmation before card handoff
+00:11 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_payment_screen_test.dart: approved chat proposals hand off to funded cards without fabricating a purchase
+00:11 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:11 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:11 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:12 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:12 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:13 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:13 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:13 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: retail separates selection, specifications, delivery and payable total
+00:13 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:13 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:13 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: a one-time address saves to the purchase item only
+00:14 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: youtube-premium NEW opens its own official page inside Bonde
+00:15 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:15 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:15 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:15 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:15 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:15 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: apple-music card shows official checkout and user-controlled reminder actions
+00:15 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: prime-video NEW opens its own official page inside Bonde
+00:15 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: prime-video RENEW opens its own official page inside Bonde
+00:15 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: prime-video card shows official checkout and user-controlled reminder actions
+00:15 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one NEW opens its own official page inside Bonde
+00:15 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one RENEW opens its own official page inside Bonde
+00:15 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one card shows official checkout and user-controlled reminder actions
+00:16 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled microsoft-365 reminders can be managed without AI credits
+00:16 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled canva-pro reminders can be managed without AI credits
+00:16 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled adobe-creative-cloud reminders can be managed without AI credits
+00:16 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled netflix reminders can be managed without AI credits
+00:16 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled spotify reminders can be managed without AI credits
+00:16 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:16 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled apple-music reminders can be managed without AI credits
+00:16 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled prime-video reminders can be managed without AI credits
+00:16 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled google-one reminders can be managed without AI credits
+00:16 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: (tearDownAll)
+00:23 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: (setUpAll)
+00:23 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: attachments are uploaded separately and bound using server-issued IDs
+00:23 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: retired upload cannot start storage or finalize with another account
+00:23 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: oversized uploads fail before any API or storage call
+00:23 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: cloud file streams are bounded without requiring a local path
+00:23 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:23 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:23 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:23 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:23 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:23 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:23 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:24 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: unsupported checkout configuration never initializes a webview
+00:24 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: (tearDownAll)
+00:26 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:30 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:30 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:31 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:32 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:33 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:33 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:33 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:34 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:34 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:34 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:34 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:34 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:34 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:35 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:36 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:36 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:36 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI welcome and typed composer captures
+00:36 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:36 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: deferred voice does not launch after same-account
+00:36 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI pending response capture
+00:37 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI pending response capture
+00:38 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: RETAIL single result opens its payment review
+00:38 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI single preview and approved item captures
+00:39 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI single preview and approved item captures
+00:40 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI single preview and approved item captures
+00:40 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: SOFTWARE single result opens its payment review
+00:40 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI multi-result review sheet capture
+00:41 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: a flight selected from mixed results opens the flight review
+00:41 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:42 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:42 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:42 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:43 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:44 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:45 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:45 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:46 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:46 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:46 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:46 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:46 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:47 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:47 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:47 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:48 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:48 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 390 assisted preparation, cards and address capture
+00:48 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI item preview SOFTWARE capture
+00:48 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI item preview SOFTWARE capture
+00:48 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI item preview SOFTWARE capture
+00:49 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 390 AI item preview SOFTWARE capture
+00:49 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: 430200 merchant unavailable and voice permission states
+00:49 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: 430200 merchant unavailable and voice permission states
+00:49 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: 430200 merchant unavailable and voice permission states
+00:50 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: 430200 merchant unavailable and voice permission states
+00:50 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320 assisted preparation, cards and address capture
+00:50 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320 assisted preparation, cards and address capture
+00:51 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320 assisted preparation, cards and address capture
+00:51 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320 assisted preparation, cards and address capture
+00:51 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: foldable merchant unavailable and voice permission states
+00:51 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI welcome and typed composer captures
+00:51 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI welcome and typed composer captures
+00:52 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI welcome and typed composer captures
+00:52 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: 320200 merchant unavailable and voice permission states
+00:52 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320 service SUCCEEDED capture
+00:52 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI pending response capture
+00:52 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI pending response capture
+00:53 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: notched merchant unavailable and voice permission states
+00:53 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 360150 assisted preparation, cards and address capture
+00:54 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 360150 assisted preparation, cards and address capture
+00:54 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 360150 assisted preparation, cards and address capture
+00:54 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/extras_after_test.dart: keyboard merchant unavailable and voice permission states
+00:54 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI multi-result review sheet capture
+00:54 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI multi-result review sheet capture
+00:55 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 360150 service PENDING capture
+00:55 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI reopened approved item capture
+00:55 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI reopened approved item capture
+00:55 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 360150 service FAILED capture
+00:55 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI remaining credits 20 capture
+00:56 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 414 assisted preparation, cards and address capture
+00:57 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI remaining credits 0 capture
+00:57 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 414 service REVIEW capture
+00:57 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI item preview FLIGHT capture
+00:58 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI item preview FLIGHT capture
+00:58 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 414 service SUCCEEDED capture
+00:58 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI item preview SUBSCRIPTION capture
+00:58 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI item preview SUBSCRIPTION capture
+00:59 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 430200 assisted preparation, cards and address capture
+01:00 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 430200 assisted preparation, cards and address capture
+01:00 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI credits unavailable capture
+01:00 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 430200 service REVIEW capture
+01:00 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI Premium usage capture
+01:00 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI Premium usage capture
+01:01 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI Premium usage capture
+01:01 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 430200 service FAILED capture
+01:01 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320 AI chat history captures
+01:01 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: landscape assisted preparation, cards and address capture
+01:02 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: landscape assisted preparation, cards and address capture
+01:03 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI pending response capture
+01:03 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: landscape service REVIEW capture
+01:03 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI single preview and approved item captures
+01:03 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI single preview and approved item captures
+01:04 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI single preview and approved item captures
+01:04 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI single preview and approved item captures
+01:04 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: foldable assisted preparation, cards and address capture
+01:05 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: foldable assisted preparation, cards and address capture
+01:06 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: foldable assisted preparation, cards and address capture
+01:07 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI remaining credits 20 capture
+01:07 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI remaining credits 20 capture
+01:07 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: foldable service PENDING capture
+01:08 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI remaining credits 0 capture
+01:08 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI remaining credits 0 capture
+01:08 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: foldable service FAILED capture
+01:09 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI item preview FLIGHT capture
+01:09 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320200 assisted preparation, cards and address capture
+01:10 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320200 assisted preparation, cards and address capture
+01:11 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI item preview SOFTWARE capture
+01:11 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI item preview SOFTWARE capture
+01:11 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI item preview SOFTWARE capture
+01:12 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: 320200 service SUCCEEDED capture
+01:12 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI credits unavailable capture
+01:12 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 360150 AI credits unavailable capture
+01:13 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched assisted preparation, cards and address capture
+01:14 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched assisted preparation, cards and address capture
+01:15 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched assisted preparation, cards and address capture
+01:15 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI welcome and typed composer captures
+01:15 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI welcome and typed composer captures
+01:16 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI welcome and typed composer captures
+01:16 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched service SUCCEEDED capture
+01:16 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI pending response capture
+01:17 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI pending response capture
+01:17 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched200 assisted preparation, cards and address capture
+01:18 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched200 assisted preparation, cards and address capture
+01:19 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI multi-result review sheet capture
+01:19 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI multi-result review sheet capture
+01:20 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI multi-result review sheet capture
+01:20 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: notched200 service SUCCEEDED capture
+01:20 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI reopened approved item capture
+01:21 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI reopened approved item capture
+01:21 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: keyboard assisted preparation, cards and address capture
+01:22 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: keyboard assisted preparation, cards and address capture
+01:23 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI remaining credits 0 capture
+01:23 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI remaining credits 0 capture
+01:23 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/payment_after_test.dart: keyboard service PENDING capture
+01:23 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI item preview FLIGHT capture
+01:24 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI item preview FLIGHT capture
+01:24 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI item preview FLIGHT capture
+01:24 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI item preview SUBSCRIPTION capture
+01:25 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI item preview SOFTWARE capture
+01:26 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI credits unavailable capture
+01:26 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI Premium usage capture
+01:27 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 414 AI chat history captures
+01:27 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI welcome and typed composer captures
+01:28 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI pending response capture
+01:29 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI single preview and approved item captures
+01:30 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI multi-result review sheet capture
+01:30 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI reopened approved item capture
+01:31 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI remaining credits 20 capture
+01:33 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI remaining credits 0 capture
+01:33 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI item preview FLIGHT capture
+01:34 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI item preview SUBSCRIPTION capture
+01:35 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI item preview SOFTWARE capture
+01:35 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI credits unavailable capture
+01:36 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI Premium usage capture
+01:36 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 430200 AI chat history captures
+01:37 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI welcome and typed composer captures
+01:37 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI pending response capture
+01:38 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI single preview and approved item captures
+01:38 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI multi-result review sheet capture
+01:39 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI reopened approved item capture
+01:39 +294: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI remaining credits 20 capture
+01:40 +295: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI remaining credits 0 capture
+01:40 +296: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI item preview FLIGHT capture
+01:43 +297: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI item preview SUBSCRIPTION capture
+01:43 +298: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI item preview SOFTWARE capture
+01:43 +299: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI credits unavailable capture
+01:44 +300: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI Premium usage capture
+01:45 +301: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: landscape AI chat history captures
+01:45 +302: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI welcome and typed composer captures
+01:46 +303: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI pending response capture
+01:47 +304: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI single preview and approved item captures
+01:48 +305: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI multi-result review sheet capture
+01:48 +306: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI reopened approved item capture
+01:49 +307: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI remaining credits 20 capture
+01:50 +308: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI remaining credits 0 capture
+01:51 +309: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI item preview FLIGHT capture
+01:52 +310: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI item preview SUBSCRIPTION capture
+01:53 +311: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI item preview SOFTWARE capture
+01:54 +312: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI credits unavailable capture
+01:54 +313: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI Premium usage capture
+01:55 +314: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: foldable AI chat history captures
+01:55 +315: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI welcome and typed composer captures
+01:56 +316: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI pending response capture
+01:57 +317: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI single preview and approved item captures
+01:57 +318: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI multi-result review sheet capture
+01:58 +319: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI reopened approved item capture
+01:59 +320: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI remaining credits 20 capture
+02:02 +321: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI remaining credits 0 capture
+02:07 +322: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI item preview FLIGHT capture
+02:08 +323: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI item preview SUBSCRIPTION capture
+02:08 +324: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI item preview SOFTWARE capture
+02:12 +325: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI credits unavailable capture
+02:13 +326: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI Premium usage capture
+02:15 +327: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: 320200 AI chat history captures
+02:15 +328: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI welcome and typed composer captures
+02:16 +329: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI pending response capture
+02:17 +330: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI single preview and approved item captures
+02:18 +331: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI multi-result review sheet capture
+02:19 +332: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI reopened approved item capture
+02:20 +333: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI remaining credits 20 capture
+02:21 +334: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI remaining credits 0 capture
+02:22 +335: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI item preview FLIGHT capture
+02:23 +336: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI item preview SUBSCRIPTION capture
+02:24 +337: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI item preview SOFTWARE capture
+02:26 +338: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI credits unavailable capture
+02:27 +339: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI Premium usage capture
+02:28 +340: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched AI chat history captures
+02:28 +341: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI welcome and typed composer captures
+02:29 +342: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI pending response capture
+02:30 +343: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI single preview and approved item captures
+02:31 +344: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI multi-result review sheet capture
+02:32 +345: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI reopened approved item capture
+02:32 +346: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI remaining credits 20 capture
+02:33 +347: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI remaining credits 0 capture
+02:34 +348: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI item preview FLIGHT capture
+02:34 +349: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI item preview SUBSCRIPTION capture
+02:35 +350: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI item preview SOFTWARE capture
+02:35 +351: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI credits unavailable capture
+02:36 +352: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI Premium usage capture
+02:36 +353: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: notched200 AI chat history captures
+02:37 +354: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI welcome and typed composer captures
+02:38 +355: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI pending response capture
+02:38 +356: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI single preview and approved item captures
+02:39 +357: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI multi-result review sheet capture
+02:40 +358: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI reopened approved item capture
+02:40 +359: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI remaining credits 20 capture
+02:41 +360: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI remaining credits 0 capture
+02:42 +361: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI item preview FLIGHT capture
+02:43 +362: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI item preview SUBSCRIPTION capture
+02:43 +363: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI item preview SOFTWARE capture
+02:44 +364: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI credits unavailable capture
+02:45 +365: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI Premium usage capture
+02:45 +366: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_after_test.dart: keyboard AI chat history captures
+02:46 +367: All tests passed!

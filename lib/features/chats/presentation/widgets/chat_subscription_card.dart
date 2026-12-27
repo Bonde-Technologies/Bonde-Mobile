@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/errors/api_failure.dart';
 import '../../data/chat_models.dart';
 import '../../data/chats_repository.dart';
+import '../ai_action_owner.dart';
 import '../merchant_browser_screen.dart';
+import 'ai_checkout_widgets.dart';
 
 class ChatSubscriptionCard extends StatefulWidget {
   const ChatSubscriptionCard({
@@ -40,66 +43,81 @@ class _ChatSubscriptionCardState extends State<ChatSubscriptionCard> {
 
   Future<void> _remind() async {
     if (_busy) return;
-    final now = DateTime.now();
-    final date = await showDatePicker(
-      context: context,
-      initialDate: now.add(const Duration(days: 30)),
-      firstDate: now,
-      lastDate: now.add(const Duration(days: 365)),
-      helpText: 'Choose your reminder date',
-    );
-    if (date == null || !mounted) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: const TimeOfDay(hour: 9, minute: 0),
-    );
-    if (time == null || !mounted) return;
-    final due = DateTime(
-      date.year,
-      date.month,
-      date.day,
-      time.hour,
-      time.minute,
-    );
-    if (!due.isAfter(DateTime.now())) {
-      setState(() => _notice = 'Choose a date and time in the future.');
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
       return;
     }
-    final label =
-        '${MaterialLocalizations.of(context).formatMediumDate(due)} at ${time.format(context)}';
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Schedule reminder?'),
-        content: Text(
-          'Remind you about ${widget.subscription.name} on $label. This will not renew, charge or cancel the subscription, and does not confirm activation.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Schedule'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !mounted) return;
-    setState(() {
-      _busy = true;
-      _notice = null;
-    });
+    setState(() => _busy = true);
     try {
+      final now = DateTime.now();
+      final date = await owner.navigate(
+        () => showDatePicker(
+          context: context,
+          initialDate: now.add(const Duration(days: 30)),
+          firstDate: now,
+          lastDate: now.add(const Duration(days: 365)),
+          helpText: 'Choose your reminder date',
+        ),
+      );
+      if (date == null || !mounted || !owner.active) return;
+      final time = await owner.navigate(
+        () => showTimePicker(
+          context: context,
+          initialTime: const TimeOfDay(hour: 9, minute: 0),
+        ),
+      );
+      if (time == null || !mounted || !owner.active) return;
+      final due = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      );
+      if (!due.isAfter(DateTime.now())) {
+        setState(() => _notice = 'Choose a date and time in the future.');
+        return;
+      }
+      final label =
+          '${MaterialLocalizations.of(context).formatMediumDate(due)} at ${time.format(context)}';
+      final confirmed = await owner.navigate(
+        () => showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Schedule reminder?'),
+            content: Text(
+              'Remind you about ${widget.subscription.name} on $label. This will not renew, charge or cancel the subscription, and does not confirm activation.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                style: aiPrimaryStyle(),
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Schedule'),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (confirmed != true || !owner.active) return;
+      setState(() {
+        _busy = true;
+        _notice = null;
+      });
       await widget.repository.scheduleSubscriptionReminder(
         widget.messageId,
         widget.subscription.id,
         due,
       );
-      if (mounted) setState(() => _notice = 'Reminder scheduled for $label.');
+      if (owner.active) {
+        setState(() => _notice = 'Reminder scheduled for $label.');
+      }
     } catch (error) {
-      if (mounted) {
+      if (owner.active) {
         setState(
           () => _notice = error is ApiFailure
               ? error.message
@@ -107,6 +125,7 @@ class _ChatSubscriptionCardState extends State<ChatSubscriptionCard> {
         );
       }
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -170,6 +189,7 @@ class _ChatSubscriptionCardState extends State<ChatSubscriptionCard> {
             ],
             const SizedBox(height: 12),
             FilledButton(
+              style: aiPrimaryStyle(),
               onPressed: () => Navigator.of(context).push<void>(
                 MaterialPageRoute(
                   settings: RouteSettings(

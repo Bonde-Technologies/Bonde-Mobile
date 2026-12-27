@@ -52,4 +52,4 @@ All canonical observations are preserved. Implementation progress and acceptance
 
 ## Next segment
 
-[AI—all35 recorded findings,proposed scope and decisions](next-segment-ai.md). Review Home before proceeding.
+[AI—complete supported implementation and39 finding updates](next-segment-ai.md) is now implemented. Its full review is the current review unit;[Agent Cards](next-segment-agent-cards.md) is next and not started.

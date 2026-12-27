@@ -1,3 +1,7 @@
+## Current implementation review — complete AI segment (2026-12-27)
+
+The approved assisted AI scope is implemented on feat/mobile-figma-ui-remediation. [Full review and before/after](segments/21-ai-complete/review.html),[finding progress](segments/21-ai-complete/changes.json),[next Agent Cards scope](next-segment-agent-cards.md). All438 prior finding objects are preserved;AI-036–039 bring the audit to442. User visual approval and native/provider validation remain pending. Automatic retail checkout,merchant linking,generic retail outcomes,history statuses and absent fare terms remain integration exceptions.
+
 # Mobile UI and flow remediation
 
 Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The audit and existing/future mobile changes live in this repository.

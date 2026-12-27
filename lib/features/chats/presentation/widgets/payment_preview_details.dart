@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_palette.dart';
 import '../../data/chat_models.dart';
 import '../../data/payment_preview.dart';
@@ -18,7 +19,7 @@ class PaymentPreviewDetails extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Brand.surfaceContainerHigh,
+        color: const Color(0xFF171719),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -155,6 +156,7 @@ class PaymentPreviewDetails extends StatelessWidget {
                           Text(
                             'Next renewal • ${preview.renewalDate}',
                             style: const TextStyle(
+                              fontFamilyFallback: ['Inter'],
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
@@ -206,7 +208,11 @@ class _Airport extends StatelessWidget {
       const SizedBox(height: 2),
       Text(
         endpoint.code,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        style: const TextStyle(
+          fontFamilyFallback: ['Inter'],
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
       ),
       _Caption(
         endpoint.airport,
@@ -216,7 +222,11 @@ class _Airport extends StatelessWidget {
       Text(
         endpoint.time,
         textAlign: arrival ? TextAlign.end : TextAlign.start,
-        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+        style: const TextStyle(
+          fontFamilyFallback: ['Inter'],
+          fontSize: 11,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     ],
   );
@@ -230,7 +240,11 @@ class _Heading extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 8),
     child: Text(
       text,
-      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+      style: const TextStyle(
+        fontFamilyFallback: ['Inter'],
+        fontSize: 13,
+        fontWeight: FontWeight.bold,
+      ),
     ),
   );
 }
@@ -244,6 +258,7 @@ class _Caption extends StatelessWidget {
     text,
     textAlign: align,
     style: const TextStyle(
+      fontFamilyFallback: ['Inter'],
       color: Brand.onSurfaceVariant,
       fontSize: 11,
       height: 1.4,
@@ -270,6 +285,7 @@ class PaymentDetailRow extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
+              fontFamilyFallback: const ['Inter'],
               color: total ? Colors.white : Brand.onSurfaceVariant,
               fontSize: total ? 14 : 12,
               fontWeight: total ? FontWeight.bold : FontWeight.normal,
@@ -282,6 +298,7 @@ class PaymentDetailRow extends StatelessWidget {
             value,
             textAlign: TextAlign.end,
             style: TextStyle(
+              fontFamilyFallback: const ['Inter'],
               color: Colors.white,
               fontSize: total ? 16 : 12,
               fontWeight: total ? FontWeight.bold : FontWeight.w500,

@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Home"
+    "AI"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -646,7 +646,7 @@
       "figma_groups": [
         "AI"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions",
       "finding_ids": [
         "AI-001",
         "AI-002",
@@ -682,7 +682,11 @@
         "AI-032",
         "AI-033",
         "AI-034",
-        "AI-035"
+        "AI-035",
+        "AI-036",
+        "AI-037",
+        "AI-038",
+        "AI-039"
       ],
       "ui_content_or_feature_ids": [
         "AI-001",
@@ -706,7 +710,8 @@
         "AI-023",
         "AI-028",
         "AI-030",
-        "AI-032"
+        "AI-032",
+        "AI-039"
       ],
       "functional_ids": [
         "AI-019",
@@ -714,7 +719,10 @@
         "AI-025",
         "AI-026",
         "AI-027",
-        "AI-031"
+        "AI-031",
+        "AI-036",
+        "AI-037",
+        "AI-038"
       ],
       "decision_or_verification_ids": [
         "AI-004",
@@ -726,7 +734,24 @@
         "AI-035"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/21-ai-complete/review.html"
+      ],
+      "current_part": "Complete AI screen and related states/flows",
+      "next_part": "Agent Cards after AI review",
+      "part_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "upstream_integration_exceptions_ids": [
+        "AI-002",
+        "AI-012",
+        "AI-017",
+        "AI-019",
+        "AI-024",
+        "AI-025",
+        "AI-026",
+        "AI-027",
+        "AI-029"
+      ],
+      "remaining_scope_ids": []
     },
     {
       "order": 11,
@@ -1550,10 +1575,34 @@
       "kind": "implementation_flow_gap",
       "area": "Deferred Home media-entry intention lacks route/session ownership",
       "status": "home_screen_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "AI-036",
+      "kind": "implementation_flow_gap",
+      "area": "Ongoing assistant actions continue after route/session abandonment",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions"
+    },
+    {
+      "id": "AI-037",
+      "kind": "implementation_flow_gap",
+      "area": "Billing failure is presented as exhausted AI credits",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions"
+    },
+    {
+      "id": "AI-038",
+      "kind": "implementation_flow_gap",
+      "area": "Saving a checkout address does not attach its purchase snapshot",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions"
+    },
+    {
+      "id": "AI-039",
+      "kind": "visual_difference",
+      "area": "Missing Naira glyph in AI quotes and bill totals",
+      "status": "implemented_pending_visual_native_live_review"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
-  "total_record_count": 438,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+  "total_record_count": 442,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1563,7 +1612,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-ai.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-agent-cards.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

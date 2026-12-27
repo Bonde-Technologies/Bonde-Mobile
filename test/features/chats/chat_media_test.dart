@@ -1,13 +1,18 @@
 import 'dart:typed_data';
+
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
 import 'package:bonde/features/chats/presentation/voice_recording_dialog.dart';
 import 'package:bonde/features/profile/presentation/hosted_checkout_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:record/record.dart';
+
+import '../../helpers/passcode_entry_fakes.dart';
 
 class _Api extends Mock implements ApiClient {}
 
@@ -20,6 +25,13 @@ Response<Map<String, dynamic>> _response(Map<String, dynamic> data) => Response(
   data: data,
 );
 void main() {
+  late EntrySession aiSession;
+  setUp(() {
+    aiSession = EntrySession(unlocked: true);
+  });
+  tearDown(() async {
+    await aiSession.close();
+  });
   setUpAll(() => registerFallbackValue(Options()));
   test(
     'attachments are uploaded separately and bound using server-issued IDs',
@@ -120,6 +132,44 @@ void main() {
       expect(payload.containsKey('uploadUrl'), isFalse);
     },
   );
+  test(
+    'retired upload cannot start storage or finalize with another account',
+    () async {
+      final api = _Api(), upload = _Upload();
+      var current = true;
+      when(
+        () => api.post<Map<String, dynamic>>(
+          '/chats/chat/files/upload-url',
+          data: any(named: 'data'),
+          showProcessing: false,
+        ),
+      ).thenAnswer((_) async {
+        current = false;
+        return _response({
+          'id': 'file',
+          'uploadUrl': 'https://storage.example/signed',
+        });
+      });
+      await expectLater(
+        ChatsRepository(api, uploadClient: upload).uploadFile(
+          'chat',
+          'receipt.pdf',
+          'application/pdf',
+          Uint8List.fromList([1]),
+          mayContinue: () => current,
+        ),
+        throwsStateError,
+      );
+      verifyZeroInteractions(upload);
+      verifyNever(
+        () => api.post<Map<String, dynamic>>(
+          '/chats/chat/files/file/complete',
+          showProcessing: false,
+        ),
+      );
+      verifyNever(() => api.delete<dynamic>(any()));
+    },
+  );
   test('oversized uploads fail before any API or storage call', () async {
     final api = _Api();
     await expectLater(
@@ -161,6 +211,10 @@ void main() {
       when(recorder.dispose).thenAnswer((_) async {});
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: aiSession.cubit,
+            child: child!,
+          ),
           home: Scaffold(body: VoiceRecordingDialog(recorder: recorder)),
         ),
       );
@@ -179,17 +233,18 @@ void main() {
     'unsupported checkout configuration never initializes a webview',
     (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: HostedCheckoutScreen(
+        MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: aiSession.cubit,
+            child: child!,
+          ),
+          home: const HostedCheckoutScreen(
             checkout: {'redirectUrl': 'https://attacker.example/checkout'},
             returnHost: 'api.example.test',
           ),
         ),
       );
-      expect(
-        find.text('Unsupported payment provider.'),
-        findsOneWidget,
-      );
+      expect(find.text('Unsupported payment provider.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

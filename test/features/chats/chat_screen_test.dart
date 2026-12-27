@@ -8,6 +8,7 @@ import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/bonde_page_skeleton.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
@@ -18,10 +19,12 @@ import 'package:bonde/features/chats/presentation/widgets/chat_product_card.dart
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 import '../../helpers/viewport.dart';
 import 'chat_samples.dart';
 import 'payment_preview_samples.dart';
@@ -35,6 +38,13 @@ class Passcode extends Mock implements PasscodeRepository {}
 class Biometrics extends Mock implements BiometricService {}
 
 void main() {
+  late EntrySession aiSession;
+  setUp(() {
+    aiSession = EntrySession(unlocked: true);
+  });
+  tearDown(() async {
+    await aiSession.close();
+  });
   late Repo repo;
   setUp(() {
     repo = Repo();
@@ -52,6 +62,10 @@ void main() {
     ).thenAnswer((_) async => [user(), assistant(items: items)]);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: aiSession.cubit,
+          child: child!,
+        ),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: ChatScreen(chatId: 'chat-1', repository: repo),
@@ -69,6 +83,10 @@ void main() {
     when(repo.credits).thenAnswer((_) => credits.future);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: aiSession.cubit,
+          child: child!,
+        ),
         theme: BondeTheme.dark(),
         home: ChatScreen(
           repository: repo,
@@ -94,6 +112,10 @@ void main() {
         when(() => repo.messages('chat-1')).thenAnswer((_) => history.future);
         await tester.pumpWidget(
           MaterialApp(
+            builder: (_, child) => BlocProvider<SessionCubit>.value(
+              value: aiSession.cubit,
+              child: child!,
+            ),
             theme: BondeTheme.dark(),
             home: ChatScreen(
               chatId: existing ? 'chat-1' : null,
@@ -132,6 +154,10 @@ void main() {
       ).thenAnswer((_) async => assistant(items: []));
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: aiSession.cubit,
+            child: child!,
+          ),
           theme: BondeTheme.dark(),
           home: ChatScreen(initialQuery: 'Find shoes now', repository: repo),
         ),
@@ -143,7 +169,7 @@ void main() {
           .widgetList<Image>(find.byType(Image))
           .where((image) => image.image is AssetImage)
           .map((image) => (image.image as AssetImage).assetName);
-      expect(avatar, contains('assets/icons/favicon.png'));
+      expect(avatar, contains('assets/icons/navbar/logomark.png'));
       credits.complete({'total': 100});
       await tester.pumpAndSettle();
     },
@@ -167,6 +193,10 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: aiSession.cubit,
+          child: child!,
+        ),
         theme: BondeTheme.dark(),
         home: ChatScreen(chatId: 'chat-1', repository: repo),
       ),
@@ -211,14 +241,14 @@ void main() {
     expect(find.text('Sending…'), findsNothing);
   });
   for (final mode in previewSamples.keys) {
-    testWidgets('$mode single result uses its payment preview inline', (
-      tester,
-    ) async {
+    testWidgets('$mode single result opens its payment review', (tester) async {
       final item = previewProduct(mode);
       await pump(tester, [item]);
-      expect(find.byType(ChatProductCard), findsOneWidget);
-      expect(find.byType(ChatProductList), findsNothing);
-      expect(find.text('Review purchase'), findsNothing);
+      expect(find.byType(ChatProductList), findsOneWidget);
+      expect(find.byType(ChatProductCard), findsNothing);
+      await tester.tap(find.text(item.title));
+      await tester.pumpAndSettle();
+      expect(find.text('Review purchase'), findsOneWidget);
       expect(find.text(item.preview!.subtitle!), findsOneWidget);
     });
   }
@@ -234,15 +264,18 @@ void main() {
     expect(find.text('Your selection'), findsNothing);
   });
 
-  testWidgets('one result is a full inline item with no review modal', (
-    tester,
-  ) async {
-    await pump(tester, [product()]);
-    expect(find.byType(ChatProductCard), findsOneWidget);
-    expect(find.byType(ChatProductList), findsNothing);
-    expect(find.text('Product specifications'), findsOneWidget);
-    expect(find.text('Review purchase'), findsNothing);
-  });
+  testWidgets(
+    'one result has the same explicit review entry as multiple results',
+    (tester) async {
+      await pump(tester, [product()]);
+      expect(find.byType(ChatProductList), findsOneWidget);
+      expect(find.byType(ChatProductCard), findsNothing);
+      await tester.tap(find.text('Sony WH-1000XM5'));
+      await tester.pumpAndSettle();
+      expect(find.text('Product specifications'), findsOneWidget);
+      expect(find.text('Review purchase'), findsOneWidget);
+    },
+  );
   testWidgets(
     'multiple results show a list and the selected item opens its own review',
     (tester) async {
@@ -262,7 +295,7 @@ void main() {
     },
   );
   testWidgets(
-    'a single item approves inline after passcode without opening a review modal',
+    'a single item requires review and passcode before card preparation',
     (tester) async {
       final passcode = Passcode();
       final biometric = Biometrics();
@@ -300,6 +333,8 @@ void main() {
         },
       );
       await pump(tester, [product()]);
+      await tester.tap(find.text('Sony WH-1000XM5'));
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Approve purchase'));
       await tester.tap(find.text('Approve purchase'));
       await tester.pumpAndSettle();
@@ -311,7 +346,7 @@ void main() {
       }
       await tester.pump(const Duration(milliseconds: 650));
       await tester.pumpAndSettle();
-      expect(find.text('Prepare your card'), findsOneWidget);
+      expect(find.text('Preparing payment'), findsOneWidget);
       expect(
         find.text('Prepare a funded card and complete merchant checkout.'),
         findsOneWidget,
@@ -325,6 +360,8 @@ void main() {
     tester,
   ) async {
     await pump(tester, [product()]);
+    await tester.tap(find.text('Sony WH-1000XM5'));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Modify'));
     await tester.tap(find.text('Modify'));
     await tester.pumpAndSettle();
@@ -347,6 +384,8 @@ void main() {
           assistant(items: [product(decision: 'DECLINED')]),
         ],
       );
+      await tester.tap(find.text('Sony WH-1000XM5'));
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Cancel'));
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
@@ -384,6 +423,10 @@ void main() {
       );
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: aiSession.cubit,
+            child: child!,
+          ),
           theme: BondeTheme.dark(),
           home: ChatHistoryScreen(repository: repo),
         ),
@@ -403,6 +446,10 @@ void main() {
       mockImageAssets(tester);
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: aiSession.cubit,
+            child: child!,
+          ),
           theme: BondeTheme.dark(),
           home: Scaffold(
             body: SingleChildScrollView(

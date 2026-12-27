@@ -6,6 +6,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
+import 'ai_action_owner.dart';
 import 'service_purchase_screen.dart';
 import 'subscription_reminders_screen.dart';
 
@@ -29,26 +30,33 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
       : [await _repository.serviceOrder(widget.orderId!)];
   Future<void> _renew(Map<String, dynamic> order) async {
     if (_busy) return;
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       final quote = await _repository.renewalQuote(order['id'] as String);
-      if (!mounted) return;
-      await Navigator.of(context).push<void>(
-        MaterialPageRoute(
-          builder: (_) =>
-              ServicePurchaseScreen(quote: quote, repository: _repository),
+      if (!owner.active) return;
+      await owner.navigate(
+        () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) =>
+                ServicePurchaseScreen(quote: quote, repository: _repository),
+          ),
         ),
       );
-      if (mounted) {
+      if (owner.active) {
         setState(() {
           _orders = _load();
         });
       }
     } catch (error) {
-      if (mounted) {
+      if (owner.active) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
@@ -56,6 +64,7 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
         );
       }
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -113,6 +122,7 @@ class _ServiceOrdersScreenState extends State<ServiceOrdersScreen> {
                         Text('${(order['quote'] as Map)['beneficiary']}'),
                         Text(
                           '${order['status']} · ${chatMoney('${(order['quote'] as Map)['total']}', 'NGN')}',
+                          style: const TextStyle(fontFamilyFallback: ['Inter']),
                         ),
                         TextButton(
                           onPressed: () => Navigator.of(context).push<void>(

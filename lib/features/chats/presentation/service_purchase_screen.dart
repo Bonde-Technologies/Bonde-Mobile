@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../core/errors/api_failure.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
-import '../../finance/finance_confirmation.dart';
+import '../../passcode/presentation/enter_passcode_screen.dart';
 import '../../wallet/data/wallet_repository.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
+import 'ai_action_owner.dart';
+import 'widgets/ai_checkout_widgets.dart';
 
 class ServicePurchaseScreen extends StatefulWidget {
   const ServicePurchaseScreen({
@@ -27,13 +30,17 @@ class ServicePurchaseScreen extends StatefulWidget {
 class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
   Map<String, dynamic>? _order;
   String? _error;
-  bool _busy = false, _refreshing = false, _reminded = false;
+  bool _busy = false,
+      _refreshing = false,
+      _reminded = false,
+      _reminding = false;
   Timer? _timer;
   @override
   void initState() {
     super.initState();
     _order = widget.existingOrder;
-    if (_order != null) {
+    if (_order != null &&
+        !['SUCCEEDED', 'FAILED'].contains(_order?['status'])) {
       _timer = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
     }
   }
@@ -46,65 +53,68 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
 
   Future<void> _buy() async {
     if (_busy || _order != null) return;
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      final recovered = await widget.repository.recoverServiceOrder(
-        widget.quote['id'] as String,
-      );
-      if (!mounted) return;
+      final id = widget.quote['id'] as String;
+      final recovered = await widget.repository.recoverServiceOrder(id);
+      if (!owner.active) return;
       if (recovered != null) {
         setState(() => _order = recovered);
-        _timer = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
+        _watch();
         await _refresh();
         return;
       }
-    } catch (error) {
-      if (mounted) {
+      final expiry = DateTime.tryParse('${widget.quote['expiresAt']}');
+      if (expiry == null || !expiry.isAfter(DateTime.now())) {
         setState(
-          () => _error = error is ApiFailure
-              ? error.message
-              : 'Could not check the purchase status. Please retry.',
+          () => _error =
+              'This quote has expired. Request a fresh quote before paying.',
         );
+        return;
       }
-      return;
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-    final expiry = DateTime.tryParse('${widget.quote['expiresAt']}');
-    if (expiry == null || !expiry.isAfter(DateTime.now())) {
-      setState(
-        () => _error =
-            'This quote has expired. Request a fresh quote before paying.',
+      var completed = false;
+      final code = await owner.navigate(
+        () => Navigator.of(context).push<String>(
+          MaterialPageRoute(
+            builder: (auth) => EnterPasscodeScreen(
+              allowBiometrics: false,
+              reason: 'Confirm this service, beneficiary and total',
+              onValidated: (code) {
+                if (completed ||
+                    !owner.owned ||
+                    ModalRoute.of(auth)?.isCurrent != true) {
+                  return;
+                }
+                completed = true;
+                Navigator.of(auth).pop(code);
+              },
+            ),
+          ),
+        ),
       );
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      final code = await confirmFinance(
-        context,
-        reason: 'Confirm this service, beneficiary and total',
-      );
-      if (!mounted || code == null) return;
-      final id = widget.quote['id'] as String;
+      if (!owner.active || code == null) return;
       final proof = await widget.repository.serviceProof(id, code);
+      if (!owner.active) return;
       final order = await widget.repository.purchaseService(
         id,
         proof['proof'] as String,
         'service_${id.replaceAll('-', '')}',
       );
-      if (!mounted) return;
+      if (!owner.active) return;
       setState(() => _order = order);
       walletRevision.value++;
-      _timer = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
+      _watch();
       await _refresh();
     } catch (error) {
-      if (mounted) {
+      if (owner.active) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
@@ -112,18 +122,31 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
         );
       }
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _watch() {
+    _timer?.cancel();
+    if (!['SUCCEEDED', 'FAILED'].contains(_order?['status'])) {
+      _timer = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
     }
   }
 
   Future<void> _refresh() async {
     if (_order == null || _refreshing) return;
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     _refreshing = true;
     try {
       final order = await widget.repository.serviceOrder(
         _order!['id'] as String,
       );
-      if (!mounted) return;
+      if (!owner.active) return;
       if (_order?['status'] != order['status']) walletRevision.value++;
       setState(() {
         _order = order;
@@ -131,7 +154,7 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
       });
       if (['SUCCEEDED', 'FAILED'].contains(order['status'])) _timer?.cancel();
     } catch (error) {
-      if (mounted) {
+      if (owner.active) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
@@ -139,31 +162,44 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
         );
       }
     } finally {
+      owner.dispose();
       _refreshing = false;
     }
   }
 
   Future<void> _remind() async {
-    final date = await showDatePicker(
-      context: context,
-      firstDate: DateTime.now().add(const Duration(days: 1)),
-      lastDate: DateTime.now().add(const Duration(days: 730)),
-    );
-    if (date == null || !mounted) return;
+    if (_reminding || _reminded || _order?['status'] != 'SUCCEEDED') return;
+    final owner = AiActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _reminding = true);
     try {
+      final date = await owner.navigate(
+        () => showDatePicker(
+          context: context,
+          firstDate: DateTime.now().add(const Duration(days: 1)),
+          lastDate: DateTime.now().add(const Duration(days: 730)),
+        ),
+      );
+      if (!owner.active || date == null) return;
       await widget.repository.remindService(
         _order!['id'] as String,
         date.add(const Duration(hours: 9)),
       );
-      if (mounted) setState(() => _reminded = true);
+      if (owner.active) setState(() => _reminded = true);
     } catch (error) {
-      if (mounted) {
+      if (owner.active) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
               : 'Could not save this reminder.',
         );
       }
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _reminding = false);
     }
   }
 
@@ -172,78 +208,137 @@ class _ServicePurchaseScreenState extends State<ServicePurchaseScreen> {
     final q = widget.quote;
     final status = _order?['status'] as String?;
     return BondeScaffold(
-      title: 'Review bill payment',
-      body: ListView(
+      title: status == null ? 'Review bill payment' : 'Payment status',
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            '${q['name']}',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 20),
-          Text('Beneficiary: ${q['beneficiary']}'),
-          if (q['beneficiaryName'] != null)
-            Text('Account name: ${q['beneficiaryName']}'),
-          Text('Contact phone: ${q['phone']}'),
-          const SizedBox(height: 16),
-          Text('Amount: ${chatMoney('${q['amount']}', 'NGN')}'),
-          Text('Fee: ${chatMoney('${q['fee']}', 'NGN')}'),
-          Text(
-            'Total: ${chatMoney('${q['total']}', 'NGN')}',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Paid from your wallet. AI credits are separate. Every purchase needs your approval; reminders never authorize a payment.',
-          ),
-          const SizedBox(height: 24),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_order != null) ...[
+              Icon(
+                status == 'SUCCEEDED'
+                    ? Icons.check_circle_outline
+                    : status == 'FAILED'
+                    ? Icons.error_outline
+                    : Icons.hourglass_top,
+                color: status == 'FAILED' ? Brand.error : Brand.primary,
+                size: 48,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                status == 'SUCCEEDED'
+                    ? 'Payment completed'
+                    : status == 'FAILED'
+                    ? 'Payment unsuccessful'
+                    : 'Payment in progress',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 20),
+              AiPanel(
+                child: Column(
+                  children: [
+                    const AiStage(
+                      'Order recorded',
+                      'Your order is tracked by Bonde.',
+                      complete: true,
+                    ),
+                    AiStage(
+                      'Provider confirmation',
+                      status == 'SUCCEEDED'
+                          ? 'Delivery confirmed by the provider.'
+                          : status == 'FAILED'
+                          ? 'The provider did not complete this payment.'
+                          : 'Waiting for the provider. Leaving this screen will not cancel the order.',
+                      complete: status == 'SUCCEEDED',
+                      failed: status == 'FAILED',
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            Text(
+              '${q['name']}',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 20),
+            Text('Beneficiary: ${q['beneficiary']}'),
+            if (q['beneficiaryName'] != null)
+              Text('Account name: ${q['beneficiaryName']}'),
+            Text('Contact phone: ${q['phone']}'),
+            const SizedBox(height: 16),
+            Text(
+              'Amount: ${chatMoney('${q['amount']}', 'NGN')}',
+              style: const TextStyle(fontFamilyFallback: ['Inter']),
+            ),
+            Text(
+              'Fee: ${chatMoney('${q['fee']}', 'NGN')}',
+              style: const TextStyle(fontFamilyFallback: ['Inter']),
+            ),
+            Text(
+              'Total: ${chatMoney('${q['total']}', 'NGN')}',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontFamilyFallback: const ['Inter'],
               ),
             ),
-          if (_order == null)
-            BondeButton.primary(
-              onPressed: _busy ? null : _buy,
-              label: 'Approve and pay',
-              isLoading: _busy,
-              showProcessing: false,
-            )
-          else ...[
-            Text(switch (status) {
-              'SUCCEEDED' =>
-                'Purchase successful. The provider confirmed delivery.',
-              'FAILED' =>
-                'Purchase failed. Your reserved funds have been returned.',
-              _ =>
-                'Awaiting provider confirmation. Funds are reserved. This order will continue if you leave this screen.',
-            }),
-            Text('Order: ${_order!['id']}'),
-            if (status == 'SUCCEEDED' &&
-                _order!['rechargeToken'] is String) ...[
-              const Text('Prepaid token'),
-              SelectableText(_order!['rechargeToken'] as String),
-            ],
-            if (_order!['providerTransactionId'] != null)
-              Text('Receipt: ${_order!['providerTransactionId']}'),
             const SizedBox(height: 16),
-            if (!['SUCCEEDED', 'FAILED'].contains(status))
-              BondeButton.outlined(
-                onPressed: _refresh,
-                label: 'Refresh status',
+            const Text(
+              'Paid from your wallet. AI credits are separate. Every purchase needs your approval; reminders never authorize a payment.',
+            ),
+            const SizedBox(height: 24),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
               ),
-            if (status == 'SUCCEEDED')
-              BondeButton.outlined(
-                onPressed: _reminded ? null : _remind,
-                label: _reminded
-                    ? 'Reminder scheduled'
-                    : 'Set payment reminder',
-              ),
+            if (_order == null)
+              BondeButton.primary(
+                onPressed: _busy ? null : _buy,
+                label: 'Approve and pay',
+                isLoading: _busy,
+                showProcessing: false,
+              )
+            else ...[
+              Text(switch (status) {
+                'SUCCEEDED' =>
+                  'Purchase successful. The provider confirmed delivery.',
+                'FAILED' =>
+                  'Purchase failed. Your reserved funds have been returned.',
+                _ =>
+                  'Awaiting provider confirmation. Funds are reserved. This order will continue if you leave this screen.',
+              }),
+              Text('Order: ${_order!['id']}'),
+              if (status == 'SUCCEEDED' &&
+                  _order!['rechargeToken'] is String) ...[
+                const Text('Prepaid token'),
+                SelectableText(_order!['rechargeToken'] as String),
+              ],
+              if (_order!['providerTransactionId'] != null)
+                Text('Receipt: ${_order!['providerTransactionId']}'),
+              const SizedBox(height: 16),
+              if (!['SUCCEEDED', 'FAILED'].contains(status))
+                BondeButton.outlined(
+                  onPressed: _refresh,
+                  label: 'Refresh status',
+                ),
+              if (status == 'SUCCEEDED')
+                BondeButton.outlined(
+                  onPressed: _reminded || _reminding ? null : _remind,
+                  label: _reminding
+                      ? 'Saving reminder…'
+                      : _reminded
+                      ? 'Reminder scheduled'
+                      : 'Set payment reminder',
+                ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
