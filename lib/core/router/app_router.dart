@@ -222,8 +222,10 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 final List<RouteBase> _routes = [
   GoRoute(
     path: '/app/services/:orderId',
-    builder: (_, state) =>
-        ServiceOrdersScreen(orderId: state.pathParameters['orderId']),
+    builder: (_, state) => ServiceOrdersScreen(
+      key: ValueKey(state.pathParameters['orderId']),
+      orderId: state.pathParameters['orderId'],
+    ),
   ),
   GoRoute(
     path: AppRoutes.splash,
@@ -360,7 +362,7 @@ final List<RouteBase> _routes = [
   GoRoute(
     path: AppRoutes.chatDetail,
     builder: (_, state) => ChatScreen(
-      key: state.pageKey,
+      key: ValueKey(state.pathParameters['chatId']),
       chatId: state.pathParameters['chatId']!,
       conversationTitle: state.extra is String ? state.extra as String : null,
     ),
@@ -382,8 +384,10 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.cardDetail,
-    builder: (_, state) =>
-        CardDetailsScreen(cardId: state.pathParameters['id']!),
+    builder: (_, state) => CardDetailsScreen(
+      key: ValueKey(state.pathParameters['id']),
+      cardId: state.pathParameters['id']!,
+    ),
   ),
   GoRoute(
     path: AppRoutes.transactionReceipt,
@@ -430,8 +434,10 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.approvalDetail,
-    builder: (_, state) =>
-        ApprovalDetailScreen(approvalId: state.pathParameters['id']!),
+    builder: (_, state) => ApprovalDetailScreen(
+      key: ValueKey(state.pathParameters['id']),
+      approvalId: state.pathParameters['id']!,
+    ),
   ),
   GoRoute(
     path: AppRoutes.kycVerification,
@@ -475,8 +481,10 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: '${AppRoutes.profile}/support/:ticketId',
-    builder: (_, state) =>
-        SupportTicketScreen(id: state.pathParameters['ticketId']!),
+    builder: (_, state) => SupportTicketScreen(
+      key: ValueKey(state.pathParameters['ticketId']),
+      id: state.pathParameters['ticketId']!,
+    ),
   ),
   GoRoute(
     path: '${AppRoutes.profile}/about',

@@ -8,7 +8,7 @@ import 'push_service.dart';
 
 /// Binds the session lifecycle to push token registration.
 ///
-/// On start (session authenticated): initialize messaging, request
+/// On start (session authenticated): initialize messaging, check existing
 /// permission, upload the current FCM token and keep it fresh on refresh.
 /// On stop (logout/expiry): cancel the refresh listener and best-effort
 /// unregister the token so the server stops pushing to this install.
@@ -34,7 +34,7 @@ class PushSessionSync {
     try {
       await _push.initialize();
       if (generation != _generation) return;
-      final allowed = await _push.requestPermission();
+      final allowed = await _push.checkPermission();
       if (generation != _generation) return;
       if (!allowed) {
         _started = false;

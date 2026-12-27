@@ -23,7 +23,7 @@ void main() {
     repository = _Repository();
     tokens = StreamController.broadcast();
     when(push.initialize).thenAnswer((_) async {});
-    when(push.requestPermission).thenAnswer((_) async => true);
+    when(push.checkPermission).thenAnswer((_) async => true);
     when(push.getToken).thenAnswer((_) async => 'original-token');
     when(() => push.onTokenRefresh).thenAnswer((_) => tokens.stream);
     when(() => repository.registerDevice(any())).thenAnswer((_) async {});
@@ -69,8 +69,9 @@ void main() {
     },
   );
   test('permission denial never registers a push token', () async {
-    when(push.requestPermission).thenAnswer((_) async => false);
+    when(push.checkPermission).thenAnswer((_) async => false);
     await sync.start();
+    verifyNever(push.requestPermission);
     verifyNever(() => repository.registerDevice(any()));
   });
 }

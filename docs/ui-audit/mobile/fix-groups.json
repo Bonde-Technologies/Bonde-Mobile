@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 448,
-  "findings_sha256": "ab36a1debb45bbc7db580c9c48eafb19a5c8b3259272c808c774152ac2e4482b",
+  "source_finding_count": 451,
+  "findings_sha256": "c05372be244de9635e383b46957b5c05188030173acaa71e03fb17444d961990",
   "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -47,7 +47,7 @@
     "AI": 39,
     "Agent Cards": 40,
     "Approval Center": 34,
-    "Notifications": 23,
+    "Notifications": 26,
     "Transactions and Receipts": 29,
     "Wallet": 37,
     "Profile and Settings": 39
@@ -56,7 +56,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 93,
+    "implementation_flow_gap": 96,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -1654,6 +1654,52 @@
         "Affected regressions,static analysis and dev APK build",
         "Next Notifications23 scope before starting it"
       ]
+    },
+    {
+      "id": "F30",
+      "title": "Complete Notifications UI,permission and owned destination flows",
+      "purpose": "One complete Notifications segment;native/system and financial boundaries explicit.",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "proposed_order": 13,
+      "finding_ids": [
+        "NTF-024",
+        "NTF-025",
+        "NTF-026"
+      ],
+      "finding_count": 3,
+      "related_existing_findings": [
+        "NTF-001",
+        "NTF-002",
+        "NTF-003",
+        "NTF-004",
+        "NTF-005",
+        "NTF-006",
+        "NTF-007",
+        "NTF-008",
+        "NTF-009",
+        "NTF-010",
+        "NTF-011",
+        "NTF-012",
+        "NTF-013",
+        "NTF-014",
+        "NTF-015",
+        "NTF-016",
+        "NTF-017",
+        "NTF-018",
+        "NTF-019",
+        "NTF-020",
+        "NTF-021",
+        "NTF-022",
+        "NTF-023"
+      ],
+      "acceptance_checks": [
+        "Archived/current real Flutter full-screen captures across eleven configurations",
+        "Permission timing,exceptions,cover/account cancellation",
+        "Confirmed read,authoritative count,filter/paging errors and duplicate writes",
+        "Owned approval handoff,safe push routing and record replacement",
+        "Affected regressions,analysis and dev APK",
+        "Wallet37 scope before starting it"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2104,7 +2150,10 @@
     "CARD-040": "F28",
     "APR-032": "F29",
     "APR-033": "F29",
-    "APR-034": "F29"
+    "APR-034": "F29",
+    "NTF-024": "F30",
+    "NTF-025": "F30",
+    "NTF-026": "F30"
   },
   "recommended_first_small_batches": [
     {
@@ -4100,6 +4149,162 @@
       "review_batch": "23-approval-center-complete",
       "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
       "note": "Fail closed for missing/invalid amount,currency,status or frequency. Preserve card reference and retry-window timestamp for supported rules navigation and server-status refresh. No zero-value/NGN/pending financial defaults are manufactured."
+    },
+    "NTF-001": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Removed the enclosing brown panel and top Skip. Left-aligned introduction and scrollable phone illustration match the inspected composition."
+    },
+    "NTF-002": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Uses Get Notified, measured Geist28/700 and the exact explanatory reference sentence."
+    },
+    "NTF-003": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Small orange outline bell in a dark circular tile; preview built with code-native widgets and existing icon system."
+    },
+    "NTF-004": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Full-width56px pill Continue and separate minimum48px Not Right Now; natural height and scrolling at large text."
+    },
+    "NTF-005": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Login/session sync checks permission without prompting. Darwin initialization explicitly disables all permission requests. Only Continue requests the native permission."
+    },
+    "NTF-006": {
+      "status": "native_runtime_verification_pending_app_support_implemented",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Intentional OS boundary: system permission text and buttons remain platform-owned. No imitation financial-authorization dialog. Android/iOS runtime appearance pending."
+    },
+    "NTF-007": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Denied Continue opens the in-app feed with a device-settings explanation. Later bell entry rechecks permission. Exceptions retain Retry via Continue and optional exit; no permanent-denial status is invented. Feed entry/resume rechecks existing consent through PushSessionSync so a grant in device settings can resume token sync without another prompt."
+    },
+    "NTF-008": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Feed heading changed to singular Notification."
+    },
+    "NTF-009": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Rectangular segmented tabs with subtle selected fill,44px minimum touch targets,wrapping labels and independent server total. Unknown count has retry. Bulk read is available from the toolbar Notification actions menu,keeping the feed’s vertical geometry aligned with the reference."
+    },
+    "NTF-010": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Cards use16px radius/padding,orange8% unread fill,neutral read surface and12px spacing; content grows for text scaling."
+    },
+    "NTF-011": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Removed top-right orange unread dot; card surface indicates unread state."
+    },
+    "NTF-012": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Circular icon containers. Added conservative completion,price and security mappings; failure mapping keeps priority. No user avatars or verified merchant logos are invented."
+    },
+    "NTF-013": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Uses minute/hour precision,Yesterday and date fallback through existing timeAgo utility."
+    },
+    "NTF-014": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Title14px/600,line height1.3;body12px,#C8C8C9,line height1.5. Full title/content wrap without fixed line truncation. Full generic alert opens in a scrollable message sheet."
+    },
+    "NTF-015": {
+      "status": "implemented_review_handoff_intentional_reference_difference",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Intentional flow exception: replaced both inline decision buttons with Review request. Current server emits flagged one-time card authorizations; both decisions stay inside the audited Approval Center with fresh status,passcode and outcome checks."
+    },
+    "NTF-016": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Unread badge reads server total from an independent pageSize1 request. Partial-page42 scenario is captured; count failure is unknown rather than zero."
+    },
+    "NTF-017": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Read status no longer removes approval review. Read alerts retain Review request; metadata does not claim that an approval is still pending."
+    },
+    "NTF-018": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Read writes wait for confirmation. Allowed destinations are validated; generic alerts show complete content. Exact owner/session checks fence delayed navigation and refresh on owned return; failed read remains unread."
+    },
+    "NTF-019": {
+      "status": "implemented_review_handoff_intentional_reference_difference",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Notification alert cannot approve or decline money movement directly. Approval Center owns current-status review and passcode-bound decisions; a retry grant is never described as completed payment."
+    },
+    "NTF-020": {
+      "status": "native_runtime_verification_pending_app_support_implemented",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Android foreground local notifications now carry safe destination payload,receive tap callbacks and handle launch details. FCM/local cold taps are retained until subscription; root navigation waits for authenticated verified unlocked session. Native delivery,lock-screen appearance and actual cold-start/full-shell device behavior remain unverified."
+    },
+    "NTF-021": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Distinct loading,empty,error,count-outage,read-error and pending-write states are implemented/tested. Landscape failure is scrollable. Figma has no dedicated references for these recovery states."
+    },
+    "NTF-022": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Kept runtime server text. Controlled before/after fixture uses a consistent Apple card purchase; reference Netflix/MacBook mismatch is not copied. Introduction bubbles are labelled as an illustrative example via semantics."
+    },
+    "NTF-023": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Removed warm radial glow from the feed and introduction in favor of the inspected solid dark surface."
+    },
+    "NTF-024": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Single-flight explicit Continue uses existing session/route owner. Covers,account replacement,disposal and background retire the intent; failures leave recoverable controls. Native inactive-only prompt lifecycle is not treated as abandonment."
+    },
+    "NTF-025": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Record-keyed approval/card routes force fresh screen state on new ID. Root banners/queues clear on account/revision changes and background. Locked sessions suppress private foreground content; allowed tap destinations are deferred through restoration/unlock. No token/payload logging. Native tap delivery still needs device validation. All entity destinations (approval,card,chat,service and support) are keyed by their record ID;the actual router regression reproduces the baseline approval replacement failure. Root account/revision changes also reset shared unread reads."
+    },
+    "NTF-026": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "24-notifications-complete",
+      "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
+      "note": "Server-confirmed,deduplicated read/read-all; stale page responses are fenced; Unread offset pagination restarts after removal; latest items are deduplicated by ID. Filter switches clear old results and errors are not empty success. Read-all rechecks server total for concurrent arrivals. Pagination now exposes Loading more,Load more and Refresh notifications controls instead of an idle/error spinner."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -4136,5 +4341,6 @@
   "previous_436_findings_sha256": "aa8f0408e4769fcd74d4b5449b61774026ea559e7095875c03d70fb1cd42aedb",
   "previous_438_findings_sha256": "24daeb8076aef064acd9658ca638514bc79bbab52a590ed29725989f9cc827e7",
   "previous_442_findings_sha256": "9c52757115ebc19e57bdfde70031f72a57f1de75b323b1e94ade69c154ecd76c",
-  "previous_445_findings_sha256": "32da58355e4f6de92c9e4e3a39cc05b05d9ee1e96413a50557a64ddeb26d3014"
+  "previous_445_findings_sha256": "32da58355e4f6de92c9e4e3a39cc05b05d9ee1e96413a50557a64ddeb26d3014",
+  "previous_448_findings_sha256": "ab36a1debb45bbc7db580c9c48eafb19a5c8b3259272c808c774152ac2e4482b"
 }

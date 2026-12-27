@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Approval Center"
+    "Notifications"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -992,7 +992,7 @@
       "figma_groups": [
         "Notification"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "finding_ids": [
         "NTF-001",
         "NTF-002",
@@ -1016,7 +1016,10 @@
         "NTF-020",
         "NTF-021",
         "NTF-022",
-        "NTF-023"
+        "NTF-023",
+        "NTF-024",
+        "NTF-025",
+        "NTF-026"
       ],
       "ui_content_or_feature_ids": [
         "NTF-001",
@@ -1036,7 +1039,10 @@
       "functional_ids": [
         "NTF-005",
         "NTF-016",
-        "NTF-017"
+        "NTF-017",
+        "NTF-024",
+        "NTF-025",
+        "NTF-026"
       ],
       "decision_or_verification_ids": [
         "NTF-006",
@@ -1048,7 +1054,21 @@
         "NTF-022"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/24-notifications-complete/review.html"
+      ],
+      "current_part": "Complete permission introduction,feed,read/count/recovery and owned notification destination flows",
+      "next_part": "Wallet after Notifications review",
+      "part_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
+      "contract_exception_ids": [
+        "NTF-006",
+        "NTF-015",
+        "NTF-019",
+        "NTF-020",
+        "NTF-021",
+        "NTF-022"
+      ],
+      "remaining_scope_ids": []
     },
     {
       "order": 14,
@@ -1695,10 +1715,28 @@
       "kind": "implementation_flow_gap",
       "area": "Incomplete approval payloads manufacture actionable defaults",
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "NTF-024",
+      "kind": "implementation_flow_gap",
+      "area": "Permission callbacks outlive their route and account intent",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "NTF-025",
+      "kind": "implementation_flow_gap",
+      "area": "Push destinations and private feedback lack complete lifecycle ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "NTF-026",
+      "kind": "implementation_flow_gap",
+      "area": "Concurrent reads, paging and filter failures can misrepresent server state",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
-  "total_record_count": 448,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
+  "total_record_count": 451,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1708,7 +1746,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-notifications.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-wallet.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

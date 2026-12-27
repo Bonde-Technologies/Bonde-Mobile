@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/bonde_notification_banner.dart';
+import '../../features/auth/presentation/session_cubit.dart';
 import '../../features/notifications/notification_cubit.dart';
 import '../config/app_globals.dart';
 import '../di/di.dart';
+import '../models/session_state.dart';
 import 'notification_models.dart';
 import 'push_service.dart';
 
@@ -25,7 +28,7 @@ class PushMessageListener extends StatefulWidget {
 }
 
 class _PushMessageListenerState extends State<PushMessageListener>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   /// How long a banner stays visible before sliding away.
   static const Duration _hold = Duration(milliseconds: 4200);
 
@@ -43,10 +46,75 @@ class _PushMessageListenerState extends State<PushMessageListener>
 
   NotificationMessage? _current;
   Timer? _dismissTimer;
+  SessionCubit? _session;
+  StreamSubscription<SessionState>? _sessionSub;
+  String? _account;
+  int? _revision;
+  NotificationDeepLink? _pending;
+  bool get _ready {
+    final s = _session?.state;
+    return (WidgetsBinding.instance.lifecycleState == null ||
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.resumed) &&
+        s is SessionAuthenticated &&
+        s.user?.id != null &&
+        s.user!.isEmailVerified &&
+        s.passcodeSet == true &&
+        (!s.isRestoredSession || s.passcodeUnlocked);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_session != null) return;
+    try {
+      _session = context.read<SessionCubit>();
+    } on ProviderNotFoundException {
+      return;
+    }
+    _sessionChanged(_session!.state);
+    _sessionSub = _session!.stream.listen(_sessionChanged);
+  }
+
+  void _sessionChanged(SessionState state) {
+    final next = state is SessionAuthenticated ? state.user?.id : null;
+    final revision = _session?.enrollmentRevision;
+    if (next != _account ||
+        revision != _revision ||
+        state is SessionLoggedOut ||
+        state is SessionExpired) {
+      if (_account != null && getIt.isRegistered<NotificationCubit>()) {
+        getIt<NotificationCubit>().reset();
+      }
+      // Unknown cold-start links may bind only to restoration of an existing session.
+      final restore =
+          _account == null &&
+          _pending != null &&
+          state is SessionAuthenticated &&
+          state.isRestoredSession;
+      if (!restore) _pending = null;
+      _dismissTimer?.cancel();
+      _queue.clear();
+      _slideController.stop();
+      if (mounted && _current != null) setState(() => _current = null);
+      _account = next;
+      _revision = revision;
+    }
+    if (_ready && _pending != null) {
+      final link = _pending!;
+      _pending = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _ready && _account == next && _revision == revision) {
+          _navigate(link);
+        }
+      });
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _slideController = AnimationController(
       vsync: this,
       duration: _enter,
@@ -66,7 +134,23 @@ class _PushMessageListenerState extends State<PushMessageListener>
     _openedSub = push.onNotificationOpened.listen(_navigate);
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      final session = _session;
+      if (session != null) _sessionChanged(session.state);
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _dismissTimer?.cancel();
+      _queue.clear();
+      _slideController.stop();
+      if (mounted && _current != null) setState(() => _current = null);
+    }
+  }
+
   void _enqueue(NotificationMessage message) {
+    if (!_ready) return;
     if (getIt.isRegistered<NotificationCubit>()) {
       unawaited(getIt<NotificationCubit>().refreshUnread());
     }
@@ -93,8 +177,9 @@ class _PushMessageListenerState extends State<PushMessageListener>
     if (_current == null) return;
     _dismissTimer?.cancel();
     _dismissTimer = null;
+    final dismissed = _current;
     _slideController.reverse().whenComplete(() {
-      if (!mounted) return;
+      if (!mounted || !identical(_current, dismissed)) return;
       setState(() => _current = null);
       if (showNext) {
         _showNext();
@@ -105,6 +190,7 @@ class _PushMessageListenerState extends State<PushMessageListener>
   }
 
   void _onBannerTap(NotificationMessage message) {
+    if (!identical(_current, message) || !_ready) return;
     if (message.data.isNotEmpty) {
       _navigate(NotificationDeepLink.fromData(message.data));
     }
@@ -113,6 +199,11 @@ class _PushMessageListenerState extends State<PushMessageListener>
 
   void _navigate(NotificationDeepLink link) {
     if (!mounted) return;
+    if (!_ready) {
+      final s = _session?.state;
+      if (s is SessionUnknown || s is SessionAuthenticated) _pending = link;
+      return;
+    }
     final context = AppGlobals.navigatorKey.currentContext;
     if (context == null) return;
     GoRouter.of(context).go(link.resolveRoute());
@@ -120,7 +211,9 @@ class _PushMessageListenerState extends State<PushMessageListener>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _dismissTimer?.cancel();
+    unawaited(_sessionSub?.cancel());
     unawaited(_foregroundSub?.cancel());
     unawaited(_openedSub?.cancel());
     _slideController.dispose();

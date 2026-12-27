@@ -1,4 +1,8 @@
-## Current implementation review — complete Approval Center (2026-12-27)
+## Current implementation review — complete Notifications (2026-12-27)
+
+Notifications is implemented on `feat/mobile-figma-ui-remediation`,pending visual/native/live review. [Full before/after](segments/24-notifications-complete/review.html),[all26 finding updates](segments/24-notifications-complete/changes.json),[next Wallet37 scope](next-segment-wallet.md). All448 earlier finding objects remain unchanged;NTF-024–026 bring the audit to451. Review request uses the current Approval Center;native prompts,lock-screen delivery and full-shell cold-start behavior require device validation.
+
+## Prior implementation review — complete Approval Center (2026-12-27)
 
 Approval Center is implemented on `feat/mobile-figma-ui-remediation`,pending visual/native/live review. [Full before/after](segments/23-approval-center-complete/review.html),[all34 finding updates](segments/23-approval-center-complete/changes.json),[next Notifications23 scope](next-segment-notifications.md). All445 prior finding objects are unchanged;APR-032–034 bring the audit to448. Actual passcode/retry semantics remain;AI advice,specific fraud factors,direct pending-request edits and biometric-only proof are not fabricated.
 
@@ -6,7 +10,7 @@ Approval Center is implemented on `feat/mobile-figma-ui-remediation`,pending vis
 
 Agent Cards is implemented on `feat/mobile-figma-ui-remediation`, pending visual/native/live review. [Full before/after](segments/22-agent-cards-complete/review.html), [all40 finding updates](segments/22-agent-cards-complete/changes.json), [next Approval Center31 scope](next-segment-approval-center.md). All442 prior finding objects are unchanged; CARD-038–040 bring the audit to445. Secure clipboard automation, unsupported permanent deletion and differing issuer/budget policies remain explicit contract exceptions.
 
-## Current implementation review — complete AI segment (2026-12-27)
+## Prior implementation review — complete AI segment (2026-12-27)
 
 The approved assisted AI scope is implemented on feat/mobile-figma-ui-remediation. [Full review and before/after](segments/21-ai-complete/review.html),[finding progress](segments/21-ai-complete/changes.json),[next Agent Cards scope](next-segment-agent-cards.md). All438 prior finding objects are preserved;AI-036–039 bring the audit to442. User visual approval and native/provider validation remain pending. Automatic retail checkout,merchant linking,generic retail outcomes,history statuses and absent fare terms remain integration exceptions.
 
@@ -16,9 +20,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Approval Center full-screen review](segments/23-approval-center-complete/review.html),implemented pending visual/native/live review with contract exceptions.
+**Active consolidated segment:** [Notifications full-screen review](segments/24-notifications-complete/review.html),implemented pending visual/native/live review with contract exceptions.
 
-**Next proposed segment:** [Notifications—complete screen and related flows](next-segment-notifications.md),not started.
+**Next proposed segment:** [Wallet—complete screen and related flows](next-segment-wallet.md),not started.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>
@@ -74,15 +78,15 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 | 7 | Passcode | 30 | implemented_pending_visual_native_live_review |
 | 8 | KYC | 22 | unified_banking_details_implemented_pending_visual_native_live_review |
 | 9 | Home | 32 | implemented_pending_visual_native_live_review_with_data_exceptions |
-| 10 | AI | 35 | not_started |
-| 11 | Agent Cards | 37 | not_started |
-| 12 | Approval Center | 31 | not_started |
-| 13 | Notifications | 23 | not_started |
+| 10 | AI | 39 | implemented_pending_visual_native_live_review |
+| 11 | Agent Cards | 40 | implemented_pending_visual_native_live_review |
+| 12 | Approval Center | 34 | implemented_pending_visual_native_live_review |
+| 13 | Notifications | 26 | implemented_pending_visual_native_live_review |
 | 14 | Wallet | 37 | not_started |
 | 15 | Transactions and Receipts | 29 | not_started |
 | 16 | Profile and Settings | 39 | not_started |
 
-All436 prior canonical finding objects remain unchanged. HOM-031/032 record recent-activity and deferred media-entry ownership;438 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
+All448 prior canonical finding objects remain unchanged. NTF-024–026 record Notifications ownership,routing and read concurrency;451 findings are now tracked. Implementation progress is separate from visual acceptance. The full mobile audit is not signed off.
 
 Prior genuine Android native prompt verification remains recorded in [native results](segments/09-biometrics-prompt/native-os/review.html). This recovery batch uses controlled native/API/storage outcomes and fresh coordinator instances; it does not certify a real server mutation, process termination, physical secure-storage failure or iOS runtime. Test suites overlap and must not be summed.
 

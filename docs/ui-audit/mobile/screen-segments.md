@@ -18,11 +18,11 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 10 | [AI](next-segment-ai.md) | 39 | [21-ai-complete](segments/21-ai-complete/review.html) |
 | 11 | Agent Cards | 40 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) |
 | 12 | Approval Center | 34 | [23-approval-center-complete](segments/23-approval-center-complete/review.html) |
-| 13 | Notifications | 23 | Not started |
+| 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
 | 14 | Wallet | 37 | Not started |
 | 15 | Transactions and Receipts | 29 | Not started |
 | 16 | Profile and Settings | 39 | Not started |
 
-Approval Center is the active implementation review,pending user visual approval and native/live validation. Backend passcode/retry rules and absent AI/risk/request-edit metadata remain explicit exceptions. Next: [Notifications](next-segment-notifications.md),not started.
+Notifications is the active implementation review,pending user visual approval and native/live validation. Approval decisions hand off to Approval Center;system prompts and lock-screen delivery remain OS-owned and require native checks. Next: [Wallet37](next-segment-wallet.md),not started.
 
-All445 earlier canonical finding objects and IDs are preserved exactly. Three approval lifetime/financial-outcome/payload findings were appended,total448. Historical evidence is unchanged.
+All448 earlier canonical finding objects and IDs remain unchanged. Three Notifications ownership/routing/read-concurrency findings were appended,total451. Historical evidence is unchanged.

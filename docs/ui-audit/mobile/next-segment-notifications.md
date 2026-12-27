@@ -1,3 +1,5 @@
+> Implemented as one complete segment on2026-12-27. [Current review](segments/24-notifications-complete/review.html). Native/runtime and intentional flow exceptions remain explicit. The proposal below is historical. Next: [Wallet](next-segment-wallet.md).
+
 # Next proposed segment: Notifications — complete screen and related flows
 
 Status: not started. Continue on `feat/mobile-figma-ui-remediation` after reviewing the Approval Center comparisons. All23 original notification findings belong to one segment.

@@ -534,7 +534,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(NotificationPermissionScreen), findsOneWidget);
-    expect(find.text('Stay in the loop'), findsOneWidget);
+    expect(find.text('Get Notified'), findsOneWidget);
   });
 
   testWidgets('hides the verification banner once email is verified', (

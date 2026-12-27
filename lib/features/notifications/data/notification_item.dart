@@ -46,11 +46,11 @@ sealed class NotificationItem with _$NotificationItem {
 
   /// Only live card authorization requests can release a matching retry grant.
   bool get isApprovalDecision =>
-      isUnread &&
       metadata?['live'] == true &&
       metadata?['entityType'] == 'finance_authorization' &&
       metadata?['action'] == 'finance.authorization.request' &&
-      ((metadata?['entityId'] as String?) ?? '').isNotEmpty;
+      metadata?['entityId'] is String &&
+      (metadata!['entityId'] as String).trim().isNotEmpty;
 }
 
 /// Response DTO for `PATCH /api/notifications/read-all`.

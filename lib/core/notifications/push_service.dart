@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -69,15 +70,60 @@ class FirebasePushService implements PushService {
   final FlutterLocalNotificationsPlugin _local =
       FlutterLocalNotificationsPlugin();
   final _foreground = StreamController<NotificationMessage>.broadcast();
-  final _opened = StreamController<NotificationDeepLink>.broadcast();
+  late final StreamController<NotificationDeepLink> _opened =
+      StreamController<NotificationDeepLink>.broadcast(
+        onListen: () {
+          final pending = _pendingOpen;
+          _pendingOpen = null;
+          if (pending != null) scheduleMicrotask(() => _opened.add(pending));
+        },
+      );
+  NotificationDeepLink? _pendingOpen;
+  void _publishOpen(NotificationDeepLink link) {
+    if (_opened.hasListener) {
+      _opened.add(link);
+    } else {
+      _pendingOpen = link;
+    }
+  }
+
+  Future<void>? _initializing;
   int _localId = 1000;
   bool _initialized = false;
+  StreamSubscription<RemoteMessage>? _messageSub, _openedSub;
+
+  void _openLocal(String? payload) {
+    if (payload == null) return;
+    try {
+      final decoded = jsonDecode(payload);
+      if (decoded is! Map<String, dynamic>) return;
+      final data = decoded.map(
+        (key, value) => MapEntry(key, value is String ? value : ''),
+      );
+      _publishOpen(NotificationDeepLink.fromData(data));
+    } on FormatException {
+      // Malformed or legacy payloads cannot choose an app destination.
+    }
+  }
 
   @override
   Future<void> initialize() async {
     if (_initialized) return;
-    _initialized = true;
+    return _initializing ??= _initialize()
+        .catchError((Object error, StackTrace stack) async {
+          await _messageSub?.cancel();
+          await _openedSub?.cancel();
+          _messageSub = null;
+          _openedSub = null;
+          Error.throwWithStackTrace(error, stack);
+        })
+        .then((_) {
+          _initialized = true;
+        })
+        .whenComplete(() => _initializing = null);
+  }
 
+  Future<void> _initialize() async {
     const channel = AndroidNotificationChannel(
       _channelId,
       'Notifications',
@@ -88,9 +134,19 @@ class FirebasePushService implements PushService {
     await _local.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings(_icon),
-        iOS: DarwinInitializationSettings(),
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
       ),
+      onDidReceiveNotificationResponse: (response) =>
+          _openLocal(response.payload),
     );
+    final launch = await _local.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp == true) {
+      _openLocal(launch?.notificationResponse?.payload);
+    }
 
     final android = _local
         .resolvePlatformSpecificImplementation<
@@ -116,11 +172,11 @@ class FirebasePushService implements PushService {
       }
     }
 
-    FirebaseMessaging.onMessage.listen(_onForegroundMessage);
+    _messageSub = FirebaseMessaging.onMessage.listen(_onForegroundMessage);
 
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-    FirebaseMessaging.onMessageOpenedApp.listen(
+    _openedSub = FirebaseMessaging.onMessageOpenedApp.listen(
       (message) => _emitDeepLink(message),
     );
 
@@ -146,13 +202,12 @@ class FirebasePushService implements PushService {
     final data = _stringData(message.data);
     final entityType = data['entityType'];
     if (entityType == null) return;
-    _opened.add(
+    _publishOpen(
       NotificationDeepLink(
         entityType: entityType,
         entityId: data['entityId'] ?? '',
       ),
     );
-    _log.debug('push opened: $entityType ${data['entityId']}');
   }
 
   NotificationMessage _toNotificationMessage(RemoteMessage message) =>
@@ -219,9 +274,6 @@ class FirebasePushService implements PushService {
   Future<String?> getToken() async {
     try {
       final token = await FirebaseMessaging.instance.getToken();
-      _log.debug(
-        'FCM token: ${token?.substring(0, token.length > 8 ? 8 : token.length)}…',
-      );
       return token;
     } catch (error, stackTrace) {
       _log.warning('getToken failed', error, stackTrace);
@@ -256,6 +308,7 @@ class FirebasePushService implements PushService {
       id: _localId++,
       title: title ?? 'Bonde',
       body: body ?? '',
+      payload: jsonEncode(message.data),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
@@ -272,6 +325,8 @@ class FirebasePushService implements PushService {
 
   @override
   Future<void> dispose() async {
+    await _messageSub?.cancel();
+    await _openedSub?.cancel();
     await _foreground.close();
     await _opened.close();
   }
