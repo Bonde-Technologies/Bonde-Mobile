@@ -13,7 +13,7 @@
   "active_segments": [
     "Mobile integration and final sign-off"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1472,7 +1472,9 @@
       "remaining_scope_ids": [
         "INT-009"
       ],
-      "next_part": "Remaining mobile release gates after this review"
+      "next_part": "Remaining mobile release gates after this review",
+      "readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+      "readiness_status": "INT-009_open_pending_details_no_runtime_changes"
     }
   ],
   "global_components": "Change shared widgets only when needed for the active segment, with all affected consumers checked. Cross-cut categories are dependency references, not execution order.",
@@ -2007,5 +2009,6 @@
   },
   "next_segment_review": "docs/ui-audit/mobile/next-segment-mobile-release-gates.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
-  "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
+  "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
+  "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json"
 }

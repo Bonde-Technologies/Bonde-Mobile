@@ -1,4 +1,8 @@
-## Current implementation review — mobile integration (2026-12-27)
+## Current readiness review — public app links (2026-12-27)
+
+[Website, Android/iOS release checks and missing details](segments/29-public-app-links-readiness/README.md). INT-009 remains open: www association endpoints404, apex redirects308, staging404; Android release uses debug signing and Apple team/app-prefix/provisioning are not established. Host/path/fallback choices and public release identities are needed before implementation. No runtime or website changes. All471 canonical finding objects are preserved; no duplicate findings added.
+
+## Prior implementation review — mobile integration (2026-12-27)
 
 [Navigation/session/deep-link/responsiveness review](segments/28-mobile-integration-signoff/review.html), [all 9 integration findings](segments/28-mobile-integration-signoff/changes.json), [remaining mobile release gates](next-segment-mobile-release-gates.md). Eight fixes cover app-root scaling, destination recovery, retained tabs, private-safe fallback, modal ownership, logout, HTTP session boundaries and token persistence. Public OS-link registration remains INT-009. All 462 previous canonical finding objects are preserved; total 471. Full native/provider sign-off is not implied.
 

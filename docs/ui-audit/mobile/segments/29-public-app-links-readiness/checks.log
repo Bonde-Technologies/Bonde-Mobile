@@ -1,0 +1,3 @@
+PASS471 canonical objects preserved;8 INT-009 readiness items;consistent audit metadata
+PASS12 public HTTP observations and checked source hashes;Android/iOS configuration assertions
+PASSno mobile runtime/build/signing or website changes;same branch;main unchanged;report links and whitespace

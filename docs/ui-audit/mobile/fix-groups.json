@@ -5276,7 +5276,19 @@
       "status": "open_requires_domain_release_identity_and_native_validation",
       "review_batch": "28-mobile-integration-signoff",
       "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
-      "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented."
+      "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented.",
+      "readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+      "readiness_status": "checked_pending_public_release_identities_host_path_and_fallback_decisions",
+      "readiness_item_ids": [
+        "INT-009-W01",
+        "INT-009-W02",
+        "INT-009-A01",
+        "INT-009-I01",
+        "INT-009-W03",
+        "INT-009-M01",
+        "INT-009-S01",
+        "INT-009-V01"
+      ]
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5318,5 +5330,10 @@
   "previous_451_findings_sha256": "c05372be244de9635e383b46957b5c05188030173acaa71e03fb17444d961990",
   "previous_455_findings_sha256": "46e3f26712f20eb73e5bbaba9cad7d097287eb7d1988b99f465b097c5b4a4dfc",
   "previous_458_findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579",
-  "previous_462_findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd"
+  "previous_462_findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd",
+  "public_app_links_readiness": {
+    "status": "INT-009_open_pending_details_no_runtime_changes",
+    "review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+    "summary": "Public host www confirmed; associations404,apex308,staging404. Android release debug-signed; Apple team/prefix/profiles unverified. Host/path/session/fallback decisions and public release identities required. No runtime changes."
+  }
 }

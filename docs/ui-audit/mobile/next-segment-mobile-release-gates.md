@@ -4,6 +4,9 @@ Review the completed integration pass first. These items remain open; no subsequ
 
 ## Public app links — INT-009
 
+Read-only readiness checks are complete: [website, Android/iOS configuration and eight missing-detail items](segments/29-public-app-links-readiness/README.md). Production www is confirmed; association endpoints404, apex redirects308 and staging404. Android release signing still uses debug; Apple team/application identifier prefix and distribution capability/profile require authoritative confirmation. Store URLs are conditional fallback details, not prerequisites for installed-app association. No implementation/deployment yet.
+
+
 Agree the canonical HTTPS host and supported app paths. Configure Android VIEW/BROWSABLE filters and website `assetlinks.json` using the release package/signing identity; configure iOS associated domains and the website association file using the real team/bundle identity. Verify actual OS launches while terminated,backgrounded,locked and signed out. Internal/push routing tests do not establish website association or universal-link delivery. Credentials and signing identities must come from the existing release setup.
 
 ## Native and provider acceptance — C03/C04
