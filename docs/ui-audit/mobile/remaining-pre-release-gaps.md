@@ -1,6 +1,6 @@
 # Remaining mobile gaps — pre-release review
 
-Updated2026-12-27. All471 prior canonical finding objects are retained as history;they are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
+Updated2026-12-27. All472 prior canonical finding objects are retained as history;three new service-management findings bring the ledger to475. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
 
 ## Completed in this pass
 
@@ -10,13 +10,17 @@ Updated2026-12-27. All471 prior canonical finding objects are retained as histor
 
 [Home, Streaming Purchase and AI reconciliation](segments/32-standalone-frame-reconciliation/README.md): exact nodes2095:29196,2095:29045,2158:18994 and2158:19151 are retained as original PNG exports and mapped to supported owning flows. Prior1852:41652 transaction-progress mapping remains. Review thumbnails/attributes, responsive discovery scrolling, Naira fallback and selected-item handoff are corrected. NewAI-040 records the selection gap;the471 prior objects remain exact,472 total. User visual/native acceptance remains pending;this is not global release sign-off.
 
-## Next local candidate — C02 service-order and subscription-assistance extensions
+## Completed — scoped C02 service-order and subscription assistance review
 
-Review the existing app-only service-order detail and subscription-assistance states as one owning flow. Inventory sourced amount/status, loading/empty/error/retry, Back/receipt/merchant handoffs and account ownership. Compare typography, spacing, cards and actions with the established AI/Transactions patterns, and check compact/landscape/keyboard/large-text reachability. Dedicated Figma frames and supported provider status contracts are not yet established for every state: distinguish confirmed defects from design/product decisions before proposing fixes. No changes to that next segment in this pass. Acceptance should include exact selected order identity, truthful pending/failure/activation copy, supported navigation, responsive captures and explicit remaining native/provider checks.
+[Service-order details and subscription assistance](segments/33-service-orders-subscription-assistance/README.md): direct selected-order receipts, readable dated source details, explicit read retry/empty/loading states, account/revision fences, single-flight handoffs, direct reminder management and chosen date/time/final reminder confirmation are implemented. AI-041–043 record new gaps;AI-035/036 carry scoped design/ownership follow-ups. All472 earlier canonical objects remain exact. Related purchase-status1371:24989 and Streaming2095:29045 provide patterns;dedicated bill/reminder Figma frames were not identified in the inspected AI inventory. User visual/design,physical/iOS and live provider acceptance remain open. C02 is only partially reconciled.
+
+## Next local candidate — C02 Support ticket details
+
+Reconcile Support ticket details with its Help & support entry and the existing profile patterns as one owning flow. Check exact selected ticket identity, supplied status/message fields, Back and contact handoffs, read loading/empty/error/retry, account ownership, and compact/landscape/keyboard/large-text layouts. Dedicated frame/state coverage and native contact delivery need verification;do not invent ticket lifecycle metadata. First identify confirmed gaps and design exceptions,then capture and fix the authorized local ones. No changes to this next segment in the current pass.
 
 ## Local design and visual review — C02/C05
 
-App-only service-order,merchant/secure-card/support/settings extensions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
+Service-order/subscription-assistance extensions now have a scoped pattern review;merchant/secure-card/support/settings extensions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
 
 ## Native acceptance — C03
 

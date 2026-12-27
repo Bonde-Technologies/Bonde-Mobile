@@ -4,6 +4,7 @@ import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
+import 'package:bonde/features/chats/presentation/ai_account_scope.dart';
 import 'package:bonde/features/chats/presentation/merchant_browser_screen.dart';
 import 'package:bonde/features/chats/presentation/service_orders_screen.dart';
 import 'package:bonde/features/chats/presentation/subscription_reminders_screen.dart';
@@ -280,9 +281,10 @@ void main() {
           route.settings.arguments,
           expectedServices[service]![intent == 'NEW' ? 1 : 2],
         );
-        final destination =
+        final scope =
             route.builder(tester.element(find.byType(ChatSubscriptionCard)))
-                as MerchantBrowserScreen;
+                as AiAccountScope;
+        final destination = scope.child as MerchantBrowserScreen;
         expect(destination.merchant, expectedServices[service]![0]);
         expect(destination.url, route.settings.arguments);
       });
@@ -380,7 +382,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text(expectedServices[service]![0]), findsOneWidget);
-        await tester.tap(find.byTooltip('Cancel reminder'));
+        await tester.tap(find.text('Cancel reminder'));
         await tester.pumpAndSettle();
         verify(() => repo.cancelSubscriptionReminder('reminder-1')).called(1);
         verifyNever(repo.credits);

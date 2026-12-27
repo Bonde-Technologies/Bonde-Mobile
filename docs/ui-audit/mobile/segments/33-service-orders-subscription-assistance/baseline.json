@@ -1,0 +1,22 @@
+{
+  "commit": "ef1a64f",
+  "sources": {
+    "lib/features/chats/presentation/service_orders_screen.dart": {
+      "original_sha256": "6892b7ea9ff68f785fe1fc4b143d9c095ad30620b0fa2b71caf84cce62923b52",
+      "archive_sha256": "fafa5e32167073e06c08b2e4ab49174f6041fc69e12fdf647b93e9e3ec15a59e"
+    },
+    "lib/features/chats/presentation/service_purchase_screen.dart": {
+      "original_sha256": "3afcff55327ee0ae9f9c799c3ce4e9bfdafb126df881ebca21e272c7f1ed9845",
+      "archive_sha256": "0319894f3f51443a097bc1aa67d95367099b83e1d459e75aa95c234f80d4ab30"
+    },
+    "lib/features/chats/presentation/subscription_reminders_screen.dart": {
+      "original_sha256": "79d17e242418dab571449a1116b9e6a63bf5c5979e9a3087ac4f71b26921b87d",
+      "archive_sha256": "f163d99ab4287cc7de801ebfaf8d402bd954588b22d4a01b1261d08453d21409"
+    },
+    "lib/features/chats/presentation/widgets/chat_subscription_card.dart": {
+      "original_sha256": "a208df02260124a902976c74a494859f04ca5c192f00f872a6f9a0c4b38c5b4d",
+      "archive_sha256": "4833a9034f5f9ba28113ca89cb6587ea4b7a6c676d36209c3379906026199efa"
+    }
+  },
+  "import_rewrite": "Only non-archived relative dependencies become package imports."
+}

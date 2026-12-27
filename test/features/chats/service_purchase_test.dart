@@ -3,6 +3,7 @@ import 'package:bonde/features/chats/presentation/service_purchase_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import '../../helpers/finance_owner_fixture.dart';
 
 class _Repository extends Mock implements ChatsRepository {}
 
@@ -26,13 +27,17 @@ void main() {
     final repo = _Repository();
     await tester.pumpWidget(
       MaterialApp(
-        home: ServicePurchaseScreen(quote: quote(), repository: repo),
+        home: ownedFinance(
+          ServicePurchaseScreen(quote: quote(), repository: repo),
+        ),
       ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Review bill payment'), findsOneWidget);
-    expect(find.text('Beneficiary: 1234567890'), findsOneWidget);
-    expect(find.text('Fee: ₦25.00'), findsOneWidget);
+    expect(find.text('Beneficiary'), findsOneWidget);
+    expect(find.text('1234567890'), findsOneWidget);
+    expect(find.text('Fee'), findsOneWidget);
+    expect(find.text('₦25.00'), findsOneWidget);
     expect(find.text('Approve and pay'), findsOneWidget);
     verifyNever(() => repo.serviceProof(any(), any()));
     verifyNever(() => repo.purchaseService(any(), any(), any()));
@@ -44,21 +49,23 @@ void main() {
       final repo = _Repository();
       await tester.pumpWidget(
         MaterialApp(
-          home: ServicePurchaseScreen(
-            quote: quote(),
-            repository: repo,
-            existingOrder: {
-              'id': 'order-1',
-              'status': status,
-              'rechargeToken': '1234-5678-9012-3456',
-            },
+          home: ownedFinance(
+            ServicePurchaseScreen(
+              quote: quote(),
+              repository: repo,
+              existingOrder: {
+                'id': 'order-1',
+                'status': status,
+                'rechargeToken': '1234-5678-9012-3456',
+              },
+            ),
           ),
         ),
       );
       await tester.pumpAndSettle();
       if (status == 'SUCCEEDED') {
         expect(find.text('Prepaid token'), findsOneWidget);
-        expect(find.byType(SelectableText), findsOneWidget);
+        expect(find.text('1234-5678-9012-3456'), findsOneWidget);
       } else {
         expect(find.text('Prepaid token'), findsNothing);
         expect(find.text('1234-5678-9012-3456'), findsNothing);

@@ -1,25 +1,39 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/errors/api_failure.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../data/chats_repository.dart';
 import '../data/subscription_catalog.dart';
+import 'ai_account_scope.dart';
 import 'ai_action_owner.dart';
+import 'widgets/ai_checkout_widgets.dart';
+import 'widgets/service_order_widgets.dart';
 
-class SubscriptionRemindersScreen extends StatefulWidget {
+class SubscriptionRemindersScreen extends StatelessWidget {
   const SubscriptionRemindersScreen({super.key, required this.repository});
   final ChatsRepository repository;
   @override
-  State<SubscriptionRemindersScreen> createState() =>
+  Widget build(BuildContext context) => AiAccountScope(
+    page: true,
+    child: _SubscriptionRemindersScreenBody(repository: repository),
+  );
+}
+
+class _SubscriptionRemindersScreenBody extends StatefulWidget {
+  const _SubscriptionRemindersScreenBody({required this.repository});
+  final ChatsRepository repository;
+  @override
+  State<_SubscriptionRemindersScreenBody> createState() =>
       _SubscriptionRemindersScreenState();
 }
 
 class _SubscriptionRemindersScreenState
-    extends State<SubscriptionRemindersScreen> {
+    extends State<_SubscriptionRemindersScreenBody> {
   late Future<List<Map<String, dynamic>>> _reminders = widget.repository
       .subscriptionReminders();
   String? _actingId, _error;
   Future<void> _refresh() async {
+    if (!mounted) return;
     final next = widget.repository.subscriptionReminders();
     setState(() {
       _reminders = next;
@@ -33,7 +47,7 @@ class _SubscriptionRemindersScreenState
   }
 
   Future<void> _cancel(String id) async {
-    if (_actingId != null) return;
+    if (!mounted || _actingId != null) return;
     final owner = AiActionOwner(context);
     if (!owner.active) {
       owner.dispose();
@@ -62,53 +76,97 @@ class _SubscriptionRemindersScreenState
 
   @override
   Widget build(BuildContext context) => BondeScaffold(
-    title: 'Subscription reminders',
+    leading: serviceBackToHome(context),
+    title: 'Reminders',
+    titleStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
     body: FutureBuilder<List<Map<String, dynamic>>>(
       future: _reminders,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return RefreshIndicator(
-          onRefresh: _refresh,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(20),
-            children: [
-              const Text(
-                'Reminders never charge, renew or cancel a subscription. Dates are chosen by you.',
+      builder: (context, snapshot) => RefreshIndicator(
+        onRefresh: _refresh,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(16),
+          children: [
+            const Text(
+              'Subscription reminders',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Reminders never charge, renew or cancel a subscription. Dates are chosen by you.',
+              style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 14),
+            ),
+            const SizedBox(height: 20),
+            if (_error != null)
+              ServiceReadState(
+                title: 'Could not cancel reminder',
+                detail: _error!,
+                error: true,
               ),
-              if (_error != null) Text(_error!),
-              if (snapshot.hasError)
-                const Text('Could not load reminders. Pull down to retry.'),
-              if (!snapshot.hasError && (snapshot.data?.isEmpty ?? true))
-                const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Text('No scheduled subscription reminders.'),
-                ),
-              for (final reminder in snapshot.data ?? <Map<String, dynamic>>[])
-                Card(
-                  child: ListTile(
-                    title: Text(
-                      subscriptionServices[reminder['serviceId']]?.name ??
-                          'Subscription',
-                    ),
-                    subtitle: Text(
-                      '${MaterialLocalizations.of(context).formatMediumDate(DateTime.parse(reminder['dueAt'] as String).toLocal())} · ${TimeOfDay.fromDateTime(DateTime.parse(reminder['dueAt'] as String).toLocal()).format(context)} · ${reminder['countryCode']}',
-                    ),
-                    trailing: IconButton(
-                      tooltip: 'Cancel reminder',
-                      onPressed: _actingId == null
-                          ? () => _cancel(reminder['id'] as String)
-                          : null,
-                      icon: const Icon(Icons.event_busy_outlined),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
+            if (snapshot.connectionState == ConnectionState.waiting)
+              const ServiceReadState(
+                title: 'Loading reminders…',
+                detail: 'Getting your scheduled subscription reminders.',
+                loading: true,
+              )
+            else if (snapshot.hasError)
+              ServiceReadState(
+                title: 'Could not load reminders',
+                detail:
+                    'Your scheduled reminders have not changed. Try again to load them.',
+                error: true,
+                onRetry: _refresh,
+              )
+            else if (snapshot.data?.isEmpty ?? true)
+              const ServiceReadState(
+                title: 'No scheduled subscription reminders.',
+                detail:
+                    'Choose a date and time from a subscription assistance card in your conversation.',
+              )
+            else
+              for (final reminder in snapshot.data!)
+                _reminderCard(context, reminder),
+          ],
+        ),
+      ),
     ),
   );
+
+  Widget _reminderCard(BuildContext context, Map<String, dynamic> reminder) {
+    final name =
+        subscriptionServices[reminder['serviceId']]?.name ?? 'Subscription';
+    final date = serviceDate(context, reminder['dueAt']);
+    final acting = _actingId == reminder['id'];
+    return AiPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            name,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+          ServiceDetailField(
+            'Reminder · local time',
+            date ?? 'Date unavailable',
+          ),
+          ServiceDetailField('Billing country', '${reminder['countryCode']}'),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            style: aiPrimaryStyle(),
+            onPressed: _actingId != null
+                ? null
+                : () => _cancel(reminder['id'] as String),
+            icon: acting
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.event_busy_outlined),
+            label: Text(acting ? 'Cancelling reminder…' : 'Cancel reminder'),
+          ),
+        ],
+      ),
+    );
+  }
 }

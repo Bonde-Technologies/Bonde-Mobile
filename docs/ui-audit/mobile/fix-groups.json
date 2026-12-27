@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 472,
-  "findings_sha256": "259c5b99c5c874af9040372744276dba880361116b2575390b6a5c4f2cb8de7d",
+  "source_finding_count": 475,
+  "findings_sha256": "270cb180b3185a2a20b10bcf034df1911f5bd94cfbd5024e17066706e8569e81",
   "coverage_conclusion": "All16 mobile screen segments plus the integration pass have implementation evidence. Navigation/session/internal-push/full-shell checks do not close public OS-link,physical/iOS,provider,asset or standalone-frame gates.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -44,7 +44,7 @@
     "Passcode - Entry Contexts": 1,
     "KYC": 22,
     "Home": 32,
-    "AI": 40,
+    "AI": 43,
     "Agent Cards": 40,
     "Approval Center": 34,
     "Notifications": 26,
@@ -54,10 +54,10 @@
     "Mobile integration and final sign-off": 9
   },
   "classification_counts": {
-    "confirmed_difference": 150,
+    "confirmed_difference": 151,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 117,
+    "implementation_flow_gap": 119,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -71,7 +71,7 @@
         "confirmed_difference",
         "visual_difference"
       ],
-      "count": 232
+      "count": 233
     },
     {
       "id": "flow_gap",
@@ -79,7 +79,7 @@
       "classifications": [
         "implementation_flow_gap"
       ],
-      "count": 117
+      "count": 119
     },
     {
       "id": "decision",
@@ -132,8 +132,8 @@
     {
       "id": "C02",
       "title": "App-only and provider surfaces",
-      "status": "partial_source_review",
-      "detail": "Dedicated service-order route /app/services/:orderId, subscription-assistance/media states, merchant setup, secure card display, support ticket details and added settings do not all have dedicated Figma comparisons. Several are already logged as extra/unspecified states. Decide whether to design and audit each as a separate extension.",
+      "status": "partial_service_management_reconciled_with_reference_exceptions",
+      "detail": "Service-order details/history and subscription assistance/reminders now have a scoped source/flow/pattern reconciliation and responsive before/after evidence. Dedicated service/reminder Figma frames were not identified in the inspected AI inventory;pixel parity and user acceptance remain open. Merchant setup,secure card display,support ticket details and other app-only settings/media/billing states still need scoped reconciliation. Native/provider acceptance is not closed.",
       "evidence": [
         "Bonde-Mobile/lib/core/router/app_router.dart",
         "AI-035",
@@ -142,7 +142,8 @@
         "PRF-007",
         "PRF-009",
         "PRF-034",
-        "PRF-039"
+        "PRF-039",
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json"
       ]
     },
     {
@@ -1927,6 +1928,28 @@
         "Selected result identity,Back,duplicate-tap and explicit merchant action regression checks",
         "No signing,deployment or live provider action"
       ]
+    },
+    {
+      "id": "F36",
+      "title": "Service-order details and subscription assistance",
+      "purpose": "Reconcile app-only service-management states with supported contracts and established patterns as one complete owning flow.",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "proposed_order": 19,
+      "finding_ids": [
+        "AI-041",
+        "AI-042",
+        "AI-043",
+        "AI-035",
+        "AI-036"
+      ],
+      "finding_count": 5,
+      "acceptance_checks": [
+        "Exact order identity,direct receipt,normal Back/root Home,retry and no-payment-on-open",
+        "Opening account/revision scope,late response disposal and single-flight handoffs",
+        "Reminder date/time/final confirmation and no-payment semantics",
+        "Eleven responsive configurations with bottom-action hit testing",
+        "Dedicated Figma/native/provider gaps remain explicit;no signing or deployment"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2401,7 +2424,10 @@
     "INT-007": "F34",
     "INT-008": "F34",
     "INT-009": "F34",
-    "AI-040": "F35"
+    "AI-040": "F35",
+    "AI-041": "F36",
+    "AI-042": "F36",
+    "AI-043": "F36"
   },
   "recommended_first_small_batches": [
     {
@@ -3943,13 +3969,23 @@
       "status": "implemented_pending_visual_native_live_review",
       "review_batch": "21-ai-complete",
       "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-      "note": "Supported media,permission denial,retry,skeleton,error,service and reminder states remain. Ongoing actions own their route/session/foreground lifetime and keep single-flight locks through date/auth/proof/navigation steps. Native/live validation remains pending. AI failure views scroll above short landscape viewports/keyboard insets. Strict hit-test failures are enabled in after-capture review actions."
+      "note": "Supported media,permission denial,retry,skeleton,error,service and reminder states remain. Ongoing actions own their route/session/foreground lifetime and keep single-flight locks through date/auth/proof/navigation steps. Native/live validation remains pending. AI failure views scroll above short landscape viewports/keyboard insets. Strict hit-test failures are enabled in after-capture review actions.",
+      "service_management_follow_up": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "note": "Service-order history/details and subscription assistance/reminder states are reconciled as extensions of existing AI/receipt patterns. Consistent outlined panels,wrapped labels,pill actions and explicit retry are implemented. Subscription cards now link directly to Manage reminders;all catalog-specific official handoffs and unverified activation/checkout price caveats remain. No dedicated service/reminder Figma frame was identified in the inspected AI inventory;literal parity and user design acceptance remain open. Other media/billing/unspecified states remain outside this scoped follow-up."
+      }
     },
     "AI-036": {
       "status": "implemented_pending_visual_native_live_review",
       "review_batch": "21-ai-complete",
       "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-      "note": "Shared AI action owner fences route,account,enrollment revision,verified/passcode gates and foreground. Known modal/navigation returns settle before continuation. Five service-proof interruption tests prevent a later purchase;authenticated read leases prevent cross-account payment/card data publication. Upload stages accept cancellation/ownership checks and tokenless signed storage requests."
+      "note": "Shared AI action owner fences route,account,enrollment revision,verified/passcode gates and foreground. Known modal/navigation returns settle before continuation. Five service-proof interruption tests prevent a later purchase;authenticated read leases prevent cross-account payment/card data publication. Upload stages accept cancellation/ownership checks and tokenless signed storage requests.",
+      "service_management_follow_up": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "note": "Read-only service/reminder pages and subscription child cards now retain their opening account/revision boundary;account changes remove their state,data and polling timers. Late reads and stale callbacks cannot populate another account. Direct merchant/reminder/history navigation is owned and single-flight. Existing proof/passcode,reminder and purchase-intent fences are retained;no authorization gate is relaxed. Handoffs carry an opening lease before the destination first builds,so a queued receipt/merchant/reminder route cannot initialize under a replacement account."
+      }
     },
     "AI-037": {
       "status": "implemented_pending_visual_native_live_review",
@@ -5363,6 +5399,24 @@
       "review_batch": "32-standalone-frame-reconciliation",
       "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
       "note": "Discovery row/surface and View details now open the selected Item details route first. Back restores results;merchant navigation remains explicit,validated HTTPS,and route-current guarded. Duplicate/covered route callbacks cannot push a second destination. No approval or live checkout is fabricated."
+    },
+    "AI-041": {
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "review_batch": "33-service-orders-subscription-assistance",
+      "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+      "note": "Selected order links render their exact receipt directly with identity validation. History/reminder reads have explicit loading,empty,error/retry states;failed refresh completes without an unhandled future. Normal Back returns to history;root/internal order routes have an owned Home fallback. No quote,proof or purchase is created on open."
+    },
+    "AI-042": {
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "review_batch": "33-service-orders-subscription-assistance",
+      "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+      "note": "Grouped panels,readable status badges,source amounts/fees/total,selectable order/receipt/token and localized dates including year replace flat receipt content. Refreshed same-order quote data is authoritative;another order/quote cannot replace the shown receipt. Narrow/large-text metadata stacks naturally. Token appears only after SUCCEEDED. Dedicated bill-receipt pixel parity remains unestablished."
+    },
+    "AI-043": {
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "review_batch": "33-service-orders-subscription-assistance",
+      "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+      "note": "Bill reminders now choose a date and time,confirm the full schedule/year and no-payment intent,and save only after Schedule. Cancellation saves nothing;successful feedback shows the chosen schedule. Reminders never authorize a payment. Short/keyboard-reduced views use compact time inputs to keep confirmation controls reachable;normal-height views retain the clock picker."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5491,6 +5545,37 @@
         "owning_screen": "AI review / discovery item details",
         "conclusion": "Reviewable products retain approval modal;unapproved discoveries show factual Item details and explicit merchant action. No invented total/approval.",
         "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-19151"
+      }
+    ]
+  },
+  "previous_472_findings_sha256": "259c5b99c5c874af9040372744276dba880361116b2575390b6a5c4f2cb8de7d",
+  "service_management_reconciliation": {
+    "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+    "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+    "canonical_findings": 475,
+    "all_472_prior_objects_exact": true,
+    "finding_ids": [
+      "AI-041",
+      "AI-042",
+      "AI-043",
+      "AI-035",
+      "AI-036"
+    ],
+    "reference_scope": "related_patterns_only_dedicated_service_and_reminder_frames_not_identified",
+    "references": [
+      {
+        "node": "1371:24989",
+        "name": "Reopened chat · Purchase in progress",
+        "scope": "Related status/date/panel hierarchy only;not a bill order detail frame.",
+        "evidence": "reference/purchase-progress-figma.png",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1371-24989"
+      },
+      {
+        "node": "2095:29045",
+        "name": "Streaming purchase",
+        "scope": "Related streaming review hierarchy only;assisted offers have no verified price or activation.",
+        "evidence": "reference/streaming-2095-29045.png",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045"
       }
     ]
   }

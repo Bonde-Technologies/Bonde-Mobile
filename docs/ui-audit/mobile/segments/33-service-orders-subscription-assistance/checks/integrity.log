@@ -1,0 +1,4 @@
+PASS472 prior canonical findings exact;three new service findings;AI035/036 scoped follow-ups;other progress and C01/C03-C05 unchanged
+PASSfour archived source bodies and related-reference hashes;486 full viewport images;11 configurations;bottom-action reachability and dialogs
+PASSfour reproduced baseline gaps;416 affected regressions including24 new cases;82 final handoff tests;clean production analysis;development APK
+PASSsame branch;main refs unchanged;website clean;native/dependency/release/signing/deployment configurations unchanged;no global sign-off claim

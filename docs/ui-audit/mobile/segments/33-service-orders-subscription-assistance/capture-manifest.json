@@ -1,0 +1,4381 @@
+{
+  "baseline_commit": "ef1a64f",
+  "configuration_count": 11,
+  "pixel_ratio": 1,
+  "records": [
+    {
+      "phase": "before",
+      "path": "before/320-assistance-new-lower.png",
+      "sha256": "c2d907a4732d351002315c5d9c48f830d38e12e5a61c1160018c3667c3a68acc",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-assistance-new-top.png",
+      "sha256": "c2d907a4732d351002315c5d9c48f830d38e12e5a61c1160018c3667c3a68acc",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-assistance-renew-lower.png",
+      "sha256": "64af2b90f594b56664c1e4a6b40f04a57cf8e3411d3a88310031008090b2b8cb",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-assistance-renew-top.png",
+      "sha256": "64af2b90f594b56664c1e4a6b40f04a57cf8e3411d3a88310031008090b2b8cb",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-bill-reminder-after-date.png",
+      "sha256": "6ac3a4202f669f33c3af42cc8b307685be2b7ef2c5b6e9a1d4ed4b85d09509fa",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-bill-reminder-date.png",
+      "sha256": "98aa973c0ce2f865b240fb299f8910c6ded5173299d6f86bcc1c2c4e2454c1e0",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-bill-review-lower.png",
+      "sha256": "5983ed87a7a169ab15de3f0599b5ea1fb9f7077dcd31861228ccb1317e99270a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-bill-review-top.png",
+      "sha256": "5983ed87a7a169ab15de3f0599b5ea1fb9f7077dcd31861228ccb1317e99270a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-history-lower.png",
+      "sha256": "0d76a1e6fdea07a349800a9c7a254afa002b36c5fc3dc45ca9d9322daf9c2562",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-history-top.png",
+      "sha256": "0d76a1e6fdea07a349800a9c7a254afa002b36c5fc3dc45ca9d9322daf9c2562",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-order-link-lower.png",
+      "sha256": "172b04c76554feeda74e420d9994852a8850388c128af479b0667cad5ad1c8ae",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-order-link-top.png",
+      "sha256": "172b04c76554feeda74e420d9994852a8850388c128af479b0667cad5ad1c8ae",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-receipt-failed-lower.png",
+      "sha256": "25c926f6977b03cb78997ff50c68d9a07b245f20ec13c74b2977fdb7a608ff93",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-receipt-failed-top.png",
+      "sha256": "91388c13256ed8f2fd9a3b00eb18644d604d53139df44a6f6d34e7965831ee45",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-receipt-pending-lower.png",
+      "sha256": "936ff20e03bbcef32bbec1289d65103eb7b5aa3aca6d43e12b570a371819a308",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-receipt-pending-top.png",
+      "sha256": "df13e9c63c035c8ea4ee199a55db1ed7bde4fde1c2c56234530af8a3035739c0",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-receipt-succeeded-lower.png",
+      "sha256": "b124a6a9b3d4b60a308fcad4c25372b022e838755b21778dd0ec20458df19e2b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-receipt-succeeded-top.png",
+      "sha256": "00e67271e15724b13e92996b161cf66793f7b1d2fac5c256aa62d8d8df636390",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-reminders-lower.png",
+      "sha256": "fa68882131235ae8bd62dd922094b64070a085f50af02d5ea775fa770c5421e8",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-reminders-top.png",
+      "sha256": "fa68882131235ae8bd62dd922094b64070a085f50af02d5ea775fa770c5421e8",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-assistance-new-lower.png",
+      "sha256": "21d02f6656467a3f7b3fb31575788392e9c89c72478e846e8f0ba352849e7cc0",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-assistance-new-top.png",
+      "sha256": "3ae196ca19677a031c7b4ff8d8407c083080e8d0c6d787870b3da1f8b37caa0f",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-assistance-renew-lower.png",
+      "sha256": "fe055c3cc7b644ac0d53bf338378eb8b8fb5ca9ec221d2740fa104686b7e2219",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-assistance-renew-top.png",
+      "sha256": "44ade63333e27c642068e11dcbad00c27da75f8295e9e34e660820207763bec4",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-bill-reminder-after-date.png",
+      "sha256": "be31f6833ccb8662d3ab3cee55bee86a48dd1dc62ddd19955f9bf8aab3e47fee",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-bill-reminder-date.png",
+      "sha256": "3dcf108ad13ddb29249d30bcbb8900c3f21761548c7ce2082aea2a0a39734d01",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-bill-review-lower.png",
+      "sha256": "cb014bb6a312427e224a1161852d822ea805f7565f98a34db4a7eae4268ae13e",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-bill-review-top.png",
+      "sha256": "b8bd886ee964a30e99c9335fc5d85b66f16d26b1f2a28b06f412fed8639dbddc",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-history-lower.png",
+      "sha256": "b20dee50428aeb9e2d6161e8e04d71a4076ac8a43584a668bac713a6a25bde36",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-history-top.png",
+      "sha256": "fa97cdb08333a9c54f1e77f5a17087c9c9fbf5bacbc8b8c15ef6521a06bcb487",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-order-link-lower.png",
+      "sha256": "dab821cfbbc2b9309958f6299a56c0e2cbf8bd99d72c18e282392cab7895b034",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-order-link-top.png",
+      "sha256": "dab821cfbbc2b9309958f6299a56c0e2cbf8bd99d72c18e282392cab7895b034",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-orders-empty-top.png",
+      "sha256": "cc6dd7e3a46d6765eeaf92bc50f6ff0de7d7a6dfa2d87bb17bf61a47c47a2675",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-orders-error-top.png",
+      "sha256": "57667a79eb3c6d99fc2ae73be706585bcea6f29264e7018123fb64d4947e5e0d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-orders-loading-top.png",
+      "sha256": "a834b33cddb685bd603c41261bd56d4c8ff39703a3d8bd11b0e6ae85a81cbcf7",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-receipt-failed-lower.png",
+      "sha256": "a53f3c4b5e89a62de220af8dc299ae0a33bf48b5e4f121afcec7d668f5bb0988",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-receipt-failed-top.png",
+      "sha256": "61f3b35dd26eedc0717bd00163379b02b6ce0bee4d96b4684133fe3e3a637e7a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-receipt-pending-lower.png",
+      "sha256": "1c10bbfabfb3455be8c64f2644bf9f48564130b1644500beab36675819b2e09f",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-receipt-pending-top.png",
+      "sha256": "4a4da3966fabd143d42614fdfd88cdbe73022b8e2758e161e9ba845799561f17",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-receipt-succeeded-lower.png",
+      "sha256": "85404a8294ea963e12d0ccf1a5cf4902c881d8619d5a60475fc1717f2566382b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-receipt-succeeded-top.png",
+      "sha256": "1ecd7ef43bbd29fabe36016649e055824d443398bd75d7544cc0989474e48480",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reminders-empty-top.png",
+      "sha256": "fcd980ef2f510220c16e082bc9c2fff74a1a17942987f538b32bdb0d54f5a7fa",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reminders-error-top.png",
+      "sha256": "b70f91092617962c9153efeb2cfcc817c01ed8cad3d95f7faa9a4bf430a1bd60",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reminders-loading-top.png",
+      "sha256": "70687d4e297df76dcc1c8368a31facec201ddd9e8f29646508647870affdf6de",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reminders-lower.png",
+      "sha256": "402bc91c62b7e63e57eb6893fc27b895b825aeecdb10f1771ad921f4c69e990f",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reminders-top.png",
+      "sha256": "e37923d0d8107c226181a23cece0a2dfc5aff68484c64b298697bcb1cb77f11a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-assistance-new-lower.png",
+      "sha256": "6d84a3c3de47a5ceba52f95802c2c0f6fa53c8d5b69b5fadcaffb1dce1515174",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-assistance-new-top.png",
+      "sha256": "f268891380547be229f525369008268aa61889eccae1fae303ace024910a7347",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-assistance-renew-lower.png",
+      "sha256": "db7bf3568744605e84794218458cf8d7373e28ee58148089665fa41c26bbbaa6",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-assistance-renew-top.png",
+      "sha256": "b3486953abf0aa42a2d7c177655a6c668cda5cee5004d524479f82af153ede3f",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-bill-reminder-after-date.png",
+      "sha256": "b523638ddfd2513b47164b659aeba38b25c6545fa99ae176ea9fdd93368f7e8d",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-bill-reminder-date.png",
+      "sha256": "c4b66ad737693a0b9b913d7731f6f1d93fa42ed4250d4cd8c4e1f9d1e7cd2e61",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-bill-review-lower.png",
+      "sha256": "7453f89eef464187061d7eaaac794bbaebdd5ee2d4be9da4888ab6c07a133727",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-bill-review-top.png",
+      "sha256": "7453f89eef464187061d7eaaac794bbaebdd5ee2d4be9da4888ab6c07a133727",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-history-lower.png",
+      "sha256": "8eafb11cf37d66d5cee1f4beb5c10c0618af888228d7e4d8f06827f3e714bdc9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-history-top.png",
+      "sha256": "8eafb11cf37d66d5cee1f4beb5c10c0618af888228d7e4d8f06827f3e714bdc9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-order-link-lower.png",
+      "sha256": "8c48d33989cd70b48ca596cac73d121b7a85166c461003259f7ba5944f281196",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-order-link-top.png",
+      "sha256": "8c48d33989cd70b48ca596cac73d121b7a85166c461003259f7ba5944f281196",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-receipt-failed-lower.png",
+      "sha256": "e01cc68f9287652e37113106f201f158ef684fa90a7742364bd5e0a5b523ec22",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-receipt-failed-top.png",
+      "sha256": "f76f8613f4fb89cb47f98d385916f2ce8db6d7b34f22276c29f368a097b6bad9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-receipt-pending-lower.png",
+      "sha256": "68d20a2be4dfee2df7d8023417e6680bfb3f3f6703c03080a5848d8f69e59229",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-receipt-pending-top.png",
+      "sha256": "251631664c4d316228a3143404f474cfb5927fc5b3367bfabb34dc30a6f6cf33",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-receipt-succeeded-lower.png",
+      "sha256": "22084976ade127a034a3442b8d0e6ce9a8898106faa7ceb29c7dfd06a73a06ff",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-receipt-succeeded-top.png",
+      "sha256": "d95b66123699c540166f0cd1726f0816d94bfa9b3a788fcd3570c1c4fc862a47",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-reminders-lower.png",
+      "sha256": "d0722bbb52870c01b5a3868b895657975a1643d0c73ee32f339607450afaefc2",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-reminders-top.png",
+      "sha256": "d0722bbb52870c01b5a3868b895657975a1643d0c73ee32f339607450afaefc2",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-assistance-new-lower.png",
+      "sha256": "97fd540e51bde9358307535fab3fcf1626430eff1d9307020da2fef29aa10ee5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-assistance-new-top.png",
+      "sha256": "97fd540e51bde9358307535fab3fcf1626430eff1d9307020da2fef29aa10ee5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-assistance-renew-lower.png",
+      "sha256": "76eb07974f01e81c165eecc9c18e92b677bf9f1bcf490513039495025b17bc00",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-assistance-renew-top.png",
+      "sha256": "76eb07974f01e81c165eecc9c18e92b677bf9f1bcf490513039495025b17bc00",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-bill-reminder-after-date.png",
+      "sha256": "186716f8dbb11ad68a61b31cae6210b32a2a1cdd93d42c1a3907c61ff022a5e4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-bill-reminder-date.png",
+      "sha256": "8d41bc4b8f377251a0f5c49b647fd5f57e1bf31ea43fcd0fed7b98523dfaa60b",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-bill-review-lower.png",
+      "sha256": "b42a8f8dbe11f4f61a8ad0bf8dc636ae8bb4fd70da59e836535a5a013c0d4dde",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-bill-review-top.png",
+      "sha256": "b42a8f8dbe11f4f61a8ad0bf8dc636ae8bb4fd70da59e836535a5a013c0d4dde",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-history-lower.png",
+      "sha256": "ab8af3a82c06b1d1639b84bc8f5e9081452fd50481a1712d588c5be18f5b90f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-history-top.png",
+      "sha256": "ab8af3a82c06b1d1639b84bc8f5e9081452fd50481a1712d588c5be18f5b90f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-order-link-lower.png",
+      "sha256": "9ec987dacd753cea10c013680d416938fb093d2956d2dc14c6235152065afaab",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-order-link-top.png",
+      "sha256": "9ec987dacd753cea10c013680d416938fb093d2956d2dc14c6235152065afaab",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-orders-empty-top.png",
+      "sha256": "89c3ca0134063e9ac66b39222dbf5dca21e71ea48007ed2245e9e768892e85b6",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-orders-error-top.png",
+      "sha256": "8bfe76e55d914c6d95eb102ae360d80ae05fbb67cb909a21df7dc3a585775965",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-orders-loading-top.png",
+      "sha256": "443d22f6f8fd54102ef3619ff5011340c43a4d110258e4c7006174f6c83bf815",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-receipt-failed-lower.png",
+      "sha256": "b94f850247eeab07c0fbf9c649ee637cd9f08842179be57ca01f8315526e30eb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-receipt-failed-top.png",
+      "sha256": "b94f850247eeab07c0fbf9c649ee637cd9f08842179be57ca01f8315526e30eb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-receipt-pending-lower.png",
+      "sha256": "3eaed63ec09a1972104d350b3510f40552e05056606a04365fb72e0739228bb8",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-receipt-pending-top.png",
+      "sha256": "a24bd08455d594e45f3cf424783a58ed6c33111844d8145703d9fcf175855b62",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-receipt-succeeded-lower.png",
+      "sha256": "9820ac1f7fbbb97c49f61306d0969d41e34bd5667f8a4af7ad2a3d62fec56f74",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-receipt-succeeded-top.png",
+      "sha256": "eab5fe288743dbef5903509753365643a6acea3c36f2abcf03fb171e0947a9fa",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reminders-empty-top.png",
+      "sha256": "d1c45da81be90083fce8411b5418954a899ec0789159c696c9f0044f2a9a75cf",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reminders-error-top.png",
+      "sha256": "f68dd8f5f6717c7d8abcff16fa2b1e7f61acf876257e7514f747b654830f3c34",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reminders-loading-top.png",
+      "sha256": "5ccfc77d8348cef629af523b0fca62be956a355cf345f2b4431c2562bf344809",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reminders-lower.png",
+      "sha256": "9476c742d6bdddb1a059ecc21be84be00ca0c3194f5849bdadb1e44abcebc7f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reminders-top.png",
+      "sha256": "9476c742d6bdddb1a059ecc21be84be00ca0c3194f5849bdadb1e44abcebc7f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-assistance-new-lower.png",
+      "sha256": "0731ef20f1f716a2e8fff8b9316d429a8142a13ea5dc42fa769436ea1db287c9",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-assistance-new-top.png",
+      "sha256": "0731ef20f1f716a2e8fff8b9316d429a8142a13ea5dc42fa769436ea1db287c9",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-assistance-renew-lower.png",
+      "sha256": "4e4be5182098ae6bdf55abfdd8be0e383d178756d01c42134ff8cabf811a9534",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-assistance-renew-top.png",
+      "sha256": "4e4be5182098ae6bdf55abfdd8be0e383d178756d01c42134ff8cabf811a9534",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-bill-reminder-after-date.png",
+      "sha256": "608de797cef0a52bf68823e32cf2f1264783bdc0b3cf42608ab3ffe64169e0f0",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-bill-reminder-date.png",
+      "sha256": "ee3918005b1f9358040b8798df2a6a3fa06ae66d77186c504e2604890678be35",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-bill-review-lower.png",
+      "sha256": "dc8fa89ebab57b6a974fc74941ca8a0d004699596f92355c8d4f20d749257b75",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-bill-review-top.png",
+      "sha256": "dc8fa89ebab57b6a974fc74941ca8a0d004699596f92355c8d4f20d749257b75",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-history-lower.png",
+      "sha256": "13ed73bde70c68c962a9ace11805ad725fc3da0bf4da02b5479be167646d650a",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-history-top.png",
+      "sha256": "13ed73bde70c68c962a9ace11805ad725fc3da0bf4da02b5479be167646d650a",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-order-link-lower.png",
+      "sha256": "6368014e48657571dcebd773e8e71f53b022d3a30a479054433cdce192702152",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-order-link-top.png",
+      "sha256": "6368014e48657571dcebd773e8e71f53b022d3a30a479054433cdce192702152",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-receipt-failed-lower.png",
+      "sha256": "d4267c408b68232dcc1fb7e312279dded656589b953c2c4047bffe8b6756b404",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-receipt-failed-top.png",
+      "sha256": "d4267c408b68232dcc1fb7e312279dded656589b953c2c4047bffe8b6756b404",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-receipt-pending-lower.png",
+      "sha256": "0ba44d72a1805efac6c935f5fb635a72d8dad0819d877243abbc200a02d8ffb7",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-receipt-pending-top.png",
+      "sha256": "0ba44d72a1805efac6c935f5fb635a72d8dad0819d877243abbc200a02d8ffb7",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-receipt-succeeded-lower.png",
+      "sha256": "005ab3729161629fde6e4160c839e9bd9d2885c32ed7ea75d952f81b054c6018",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-receipt-succeeded-top.png",
+      "sha256": "005ab3729161629fde6e4160c839e9bd9d2885c32ed7ea75d952f81b054c6018",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-reminders-lower.png",
+      "sha256": "0ee06f5c51253f1d3cfa0290cff5f4bf1c3dd880a6af190b901186d39b68df91",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-reminders-top.png",
+      "sha256": "0ee06f5c51253f1d3cfa0290cff5f4bf1c3dd880a6af190b901186d39b68df91",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-assistance-new-lower.png",
+      "sha256": "f43426eaabe20ca5f5293f985f163a560ee9f422b8f958ede71ed202ae8787ce",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-assistance-new-top.png",
+      "sha256": "91b6096642a5fb2e544fbaecf518d8fa73cf43314f2dc5c6882a4d672b7be116",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-assistance-renew-lower.png",
+      "sha256": "291e41f3ade978119e669b0a52b0105ca0c904e2f287487048e890853d093e81",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-assistance-renew-top.png",
+      "sha256": "0f5bbe00419b7ef992d342dfa4a2190c296de99afe6283b32435af52d09d9103",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-bill-reminder-after-date.png",
+      "sha256": "f9a9d9670417126e28b59622b93004a3fdc85895230d01891e8afc7e3efd620a",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-bill-reminder-date.png",
+      "sha256": "4162967294f7b4120d74361d4d05cee52a77487866dfbb5c309cc9b387e6e799",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-bill-review-lower.png",
+      "sha256": "a1f30ccdcf1e36837306affd86b1eafc2e4bfbcb166b590bbc367dcfe99c7940",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-bill-review-top.png",
+      "sha256": "a1f30ccdcf1e36837306affd86b1eafc2e4bfbcb166b590bbc367dcfe99c7940",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-history-lower.png",
+      "sha256": "84510d1d99bcad1a36befdcece2c6713d07563e708c403672e5a4f3978704a5b",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-history-top.png",
+      "sha256": "84510d1d99bcad1a36befdcece2c6713d07563e708c403672e5a4f3978704a5b",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-order-link-lower.png",
+      "sha256": "77616a4d36d9945e1c4eab2d314488b6f4d7a72644cb469c8ffc0e2fd1a34b6a",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-order-link-top.png",
+      "sha256": "77616a4d36d9945e1c4eab2d314488b6f4d7a72644cb469c8ffc0e2fd1a34b6a",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-receipt-failed-lower.png",
+      "sha256": "b3697155ac06a23ac0df70947c08b42c633b9440db623f2a94eb7d375bc108d6",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-receipt-failed-top.png",
+      "sha256": "feb23eec99f00c04eeedd0e7c9e4473fae788f73f58a0df0471a243aa48e219f",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-receipt-pending-lower.png",
+      "sha256": "6a40b822d310b85ac609130b2be9bc8a073e3c8888b793e2a818c49c460cc158",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-receipt-pending-top.png",
+      "sha256": "6b7c0566f1811baddf61d28918ba2ac3f428879204f743c60455c67c19e15122",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-receipt-succeeded-lower.png",
+      "sha256": "98b8ac19299abe4578bb6d6c6f238db93b2b2afcba07c74e2ce27339155825cb",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-receipt-succeeded-top.png",
+      "sha256": "e6ccc4b429eb229b21b9bb4fd160be128aad4721bc92132a11e781cd5177e7b7",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-reminders-lower.png",
+      "sha256": "c94d3a6d095e773ad475b7ce904ef820e9cb30d04d1f8f651cc2ba526bdab885",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-reminders-top.png",
+      "sha256": "c94d3a6d095e773ad475b7ce904ef820e9cb30d04d1f8f651cc2ba526bdab885",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-assistance-new-lower.png",
+      "sha256": "063c7cb9fd1d65372e3323be77d30664814f12e20efc1cbf853725039ecb9e69",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-assistance-new-top.png",
+      "sha256": "063c7cb9fd1d65372e3323be77d30664814f12e20efc1cbf853725039ecb9e69",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-assistance-renew-lower.png",
+      "sha256": "89db7d63717af4c4c4309d3c21167dc284cd1981c66199002916b96a9f1ff283",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-assistance-renew-top.png",
+      "sha256": "89db7d63717af4c4c4309d3c21167dc284cd1981c66199002916b96a9f1ff283",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-bill-reminder-after-date.png",
+      "sha256": "66ed281a56747fda7650c62e0d34c6323268bbe1ffc34626cc3247d46318752f",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-bill-reminder-date.png",
+      "sha256": "550caa752cc1dd029691f14176c1dbe065acbd138e84e4e6c96aa050c0a23269",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-bill-review-lower.png",
+      "sha256": "169e30ad900327269efafc2f97e1482e1b7171941546530df44e0178621e1754",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-bill-review-top.png",
+      "sha256": "169e30ad900327269efafc2f97e1482e1b7171941546530df44e0178621e1754",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-history-lower.png",
+      "sha256": "7461c27160b5b14c62f70e0bf468ff17316a402e4523fa55c02528b4c0a91a96",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-history-top.png",
+      "sha256": "7461c27160b5b14c62f70e0bf468ff17316a402e4523fa55c02528b4c0a91a96",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-order-link-lower.png",
+      "sha256": "32450e4b2cc128d4f50c12e3a3ba633728e8b6cda3ba87b9351c51cde1fcf476",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-order-link-top.png",
+      "sha256": "32450e4b2cc128d4f50c12e3a3ba633728e8b6cda3ba87b9351c51cde1fcf476",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-receipt-failed-lower.png",
+      "sha256": "137542ddde135c2ce584cb69a3e8f6f5365b47021febdbafc1dcada20087a10a",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-receipt-failed-top.png",
+      "sha256": "137542ddde135c2ce584cb69a3e8f6f5365b47021febdbafc1dcada20087a10a",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-receipt-pending-lower.png",
+      "sha256": "128535491166564bf7cb0908f4d5a1dcccea3a79a6f0b64b8422f97737c554c2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-receipt-pending-top.png",
+      "sha256": "a96f5339c3757a21b5a15328ac5fb442430bf07273ac939a74f9938b7879cc07",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-receipt-succeeded-lower.png",
+      "sha256": "09ff607f5b739a7b1b0243f7c82c269cc8c52735dc8e8d6ade42f5275392afba",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-receipt-succeeded-top.png",
+      "sha256": "ec0b2398a3ef0f7a264173ebe7e7e0ed1b71144e7787bf7e1263e6eb0c094b56",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-reminders-lower.png",
+      "sha256": "ac623897c301d907d0a7cf54bee94adcf6a3bce6c3ea12e8e366d41058871511",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-reminders-top.png",
+      "sha256": "ac623897c301d907d0a7cf54bee94adcf6a3bce6c3ea12e8e366d41058871511",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-assistance-new-lower.png",
+      "sha256": "38118a0c479f95bb27d5eb67ebe9f6780d515f6b2cd853b369c16215367b6c4b",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-assistance-new-top.png",
+      "sha256": "97fd540e51bde9358307535fab3fcf1626430eff1d9307020da2fef29aa10ee5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-assistance-renew-lower.png",
+      "sha256": "76eb07974f01e81c165eecc9c18e92b677bf9f1bcf490513039495025b17bc00",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-assistance-renew-top.png",
+      "sha256": "76eb07974f01e81c165eecc9c18e92b677bf9f1bcf490513039495025b17bc00",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-bill-reminder-after-date.png",
+      "sha256": "765a05b6fa57b1b2bb1d07b1753ea4be13568af3eb67efc35587baf0277040af",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-bill-reminder-date.png",
+      "sha256": "4bd9e9cc0e1380e741e59dc04a2a6a8a159ffba61a23ba2b89a3fb9d5427de3d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-bill-review-lower.png",
+      "sha256": "b42a8f8dbe11f4f61a8ad0bf8dc636ae8bb4fd70da59e836535a5a013c0d4dde",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-bill-review-top.png",
+      "sha256": "b42a8f8dbe11f4f61a8ad0bf8dc636ae8bb4fd70da59e836535a5a013c0d4dde",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-history-lower.png",
+      "sha256": "ab8af3a82c06b1d1639b84bc8f5e9081452fd50481a1712d588c5be18f5b90f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-history-top.png",
+      "sha256": "ab8af3a82c06b1d1639b84bc8f5e9081452fd50481a1712d588c5be18f5b90f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-order-link-lower.png",
+      "sha256": "9ec987dacd753cea10c013680d416938fb093d2956d2dc14c6235152065afaab",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-order-link-top.png",
+      "sha256": "9ec987dacd753cea10c013680d416938fb093d2956d2dc14c6235152065afaab",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-receipt-failed-lower.png",
+      "sha256": "fd3a5a2188c001490763f536ec889b4215de4260886fc1c5134aa2ea28479138",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-receipt-failed-top.png",
+      "sha256": "f850df445e5c9e33ae669445da6154740702e889f317c9be32d07b8616d58720",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-receipt-pending-lower.png",
+      "sha256": "5624a74b2af7ba5afea6d2fc2ee39d2fd426abcb32cc1a6ca7cb37d398af7b62",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-receipt-pending-top.png",
+      "sha256": "ce54c1a7bd3c501339bc81e1b0f979e9aa3323aef82a33c7fb491acc98cef15f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-receipt-succeeded-lower.png",
+      "sha256": "be4631c65d66f9e4f062437023c7fa6bd45517a39c655ecf2b3b65cebfc1eb35",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-receipt-succeeded-top.png",
+      "sha256": "51818c28326660e557c0e1cc2fb1eafbbc4014aa7b01493f145bd380472a13fd",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-reminders-lower.png",
+      "sha256": "9476c742d6bdddb1a059ecc21be84be00ca0c3194f5849bdadb1e44abcebc7f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-reminders-top.png",
+      "sha256": "9476c742d6bdddb1a059ecc21be84be00ca0c3194f5849bdadb1e44abcebc7f7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-assistance-new-lower.png",
+      "sha256": "12b7edda0ad98d734a9c439d348f310d5a1859cc0742d42eaa21a77c9924683b",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-assistance-new-top.png",
+      "sha256": "7bcd33a7ae3216e85ef6e4feb417ddcca21781d88985102456419d0719f4debe",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-assistance-renew-lower.png",
+      "sha256": "7193e390548b581f1c7bff267d08bbd64b729fce8f4cc8ba6d9c3b095ff75183",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-assistance-renew-top.png",
+      "sha256": "e5d0635e4a6db96908e2fb857397dc5a78e83d1fa83f96bbf6a6398d10df9e63",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-bill-reminder-after-date.png",
+      "sha256": "330b45aa326365b65f9e3bcadf17d0eb38edbe205faac8a1e40d88e4f3dac044",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-bill-reminder-date.png",
+      "sha256": "e6bfe1029658bab10c8a2225e880590f1bc347e1ff75ba99dbabaf1a660f3ed9",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-bill-review-lower.png",
+      "sha256": "70b0ec57411dcdc0a60f569c8b13094d6722fcd1386f3591e1d110001562a733",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-bill-review-top.png",
+      "sha256": "399b6e5e7483f0329bdf4ce7d1eb50a483f49c408670b59c06c12fde3e069ef2",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-history-lower.png",
+      "sha256": "216dacf4e4f5464b37d159bd568f78801886a225fd57d1455945f189226b7174",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-history-top.png",
+      "sha256": "1899423a72cb6f08a2f3727468385b5e15134997734f95a43c003c93ae012385",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-order-link-lower.png",
+      "sha256": "3f3de6e87c5eb8dbd79e6b7b99a401236838ecca25b57c3e600c0bdd8c70feb9",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-order-link-top.png",
+      "sha256": "3f3de6e87c5eb8dbd79e6b7b99a401236838ecca25b57c3e600c0bdd8c70feb9",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-receipt-failed-lower.png",
+      "sha256": "2af7839f9e1c33a73d9a6d28f4ce7b5ce4240a3944f19a509ca802fa37b78fb7",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-receipt-failed-top.png",
+      "sha256": "e7b1eaf8406b181e9f98c091363b6bbb5cead82c0b00893ceea01419eb72ab68",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-receipt-pending-lower.png",
+      "sha256": "c82d3802dadb7bf3eac1e51517f9d100a73f36d386afbcf5d86304de067ae957",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-receipt-pending-top.png",
+      "sha256": "91cb03eaca0df17bd1b3c2637b362caa2d3c0e51acdba751df78345cafdbf0ba",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-receipt-succeeded-lower.png",
+      "sha256": "d2e04eaf3f80723e56f151b1fb01c82ce7507d16edc9660fd3b75e2c3a6e2ff1",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-receipt-succeeded-top.png",
+      "sha256": "2d8e404f29c256ea4b0ce5647e2c217652dfedb1b2575bc947ed46a8f260af83",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-reminders-lower.png",
+      "sha256": "8ecd859f4ba13594d7b97f8c2e34dfaf3656bd44d3b48944225afec568dfe612",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-reminders-top.png",
+      "sha256": "8ecd859f4ba13594d7b97f8c2e34dfaf3656bd44d3b48944225afec568dfe612",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-assistance-new-lower.png",
+      "sha256": "da2ba3227800076d04a42ac63793be89376020dfb35efc1f5ba4b96657045e9c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-assistance-new-top.png",
+      "sha256": "d831f0fabda77d02ec0c89f1b8f50139584ff793153c07cf0047a392c4295dfd",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-assistance-renew-lower.png",
+      "sha256": "4a8bdd2ec9b7c90a93b49e088b701a61d836f4de2aa07f5b162423b9d0a9fe97",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-assistance-renew-top.png",
+      "sha256": "51587f7e12d4fba7ddd801284d258ab7071c69787ff3f7a0b2ce5d6e895b0527",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-bill-reminder-after-date.png",
+      "sha256": "565c9e00d16b44441ae39852a08f6aae4b599cd3a39aee9244deff39bf4c6218",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-bill-reminder-date.png",
+      "sha256": "73fa58c2b0bfe3bfc184c157dd14b1ab493645d09208cef6afc3c4714831a7c8",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-bill-review-lower.png",
+      "sha256": "735dd70f03498c9ce17641de9a954f3f9d5679f2f1ebce54444ba4c91097629f",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-bill-review-top.png",
+      "sha256": "8fde3f0c8ed5fe499cdad52685d5ba9a795bba339d2ffd8068fb2b3c7bd9faa5",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-history-lower.png",
+      "sha256": "57a45b2742c444e4614f3b65d2ac7778027c5fa85fd737f534c55d78f8571127",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-history-top.png",
+      "sha256": "c74aade685fb32fe17ebe4b67d30ab202c3693d02e7cbeed45aa62472d3adb83",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-order-link-lower.png",
+      "sha256": "238788e13a9f1276d2ea8e432a0b0d36d0165fd5a96d43543f5db9970edfd261",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-order-link-top.png",
+      "sha256": "238788e13a9f1276d2ea8e432a0b0d36d0165fd5a96d43543f5db9970edfd261",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-receipt-failed-lower.png",
+      "sha256": "3f15147be1d525f854c6aafe51588c3088734624553bbe1778c7ed202d1fef4e",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-receipt-failed-top.png",
+      "sha256": "d67ee4760e59a2dbf4d7c1dc28261dd78d751d1686cd099519e42f51fe3a9057",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-receipt-pending-lower.png",
+      "sha256": "d0027be81db38f8fc711486e7d15201ddda545fb505f945aef6b5f6f27bb8000",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-receipt-pending-top.png",
+      "sha256": "ac015bf42c18420c3272548997975adea3542fe0d6dddffe0fa756d718015431",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-receipt-succeeded-lower.png",
+      "sha256": "99f5185cae61aeecff29051b79b291ffb9e70417a3c620ffad96f3812523609b",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-receipt-succeeded-top.png",
+      "sha256": "101d3ab036ca6520bd27aeffa3876b340ee81c208bb097cf8a6b64f11205f23b",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-reminders-lower.png",
+      "sha256": "73a367fb833c59d19d6287725cb2694a3b1aa90f9145f18241e9cb26ab68eec3",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-reminders-top.png",
+      "sha256": "73a367fb833c59d19d6287725cb2694a3b1aa90f9145f18241e9cb26ab68eec3",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-assistance-new-lower.png",
+      "sha256": "776181891810846c04c0a030bbb9f24a85a88c711319b8ae88936dc1df4f0c82",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-assistance-new-top.png",
+      "sha256": "3338ccea96b2c3183b33013a3aa7c8707ea3647d58bf6945393cfe3a27f87e0e",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-assistance-renew-lower.png",
+      "sha256": "cb1c2740a2d190ba80d9535364596d9a7089caecefae0cb3e5f49f497eae6849",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-assistance-renew-top.png",
+      "sha256": "eb1720bdf99402cf4eff63ad3cfa0be28c56c5244ae74728da1617ccafd4f54c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-bill-reminder-after-date.png",
+      "sha256": "23365beb7f138110df757c9912066f7f778509ab3cd5217df780196dfeb38333",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-bill-reminder-date.png",
+      "sha256": "7506b59404e5bb33f6d9061c4fc5c9c4e5d4a1b1301b58ae6eabe9c8ef721b25",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-bill-review-lower.png",
+      "sha256": "9c31b247afb1f3d04981ff334539f197a755595c577cd6501fb8800e6897945d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-bill-review-top.png",
+      "sha256": "98cf4f7f45fa67f9de493d5e4e8167384f28948e068e366265a7299fa80e66f2",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-history-lower.png",
+      "sha256": "cfe793293e480c722c2cdfdceb29d9cc99f44892451f37e32eea10dcce5d4f6c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-history-top.png",
+      "sha256": "63ba2446e53ecd9c1e9278b37bdb02d79184fd711e783411af762ad1a54c045d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-order-link-lower.png",
+      "sha256": "90b494e034d4649b5a316ba714d51bdd2bf06ba36f7876599184c5535b5f5553",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-order-link-top.png",
+      "sha256": "90b494e034d4649b5a316ba714d51bdd2bf06ba36f7876599184c5535b5f5553",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-receipt-failed-lower.png",
+      "sha256": "e26ef14c404bb12bcced98c6249fd4ad673c7bb91bb18db6659968451ba1dc4d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-receipt-failed-top.png",
+      "sha256": "7f8ede62862a064101bb5d85f1846fa8df886d043c6cab40bd76dd28adb217d1",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-receipt-pending-lower.png",
+      "sha256": "5faf3dda83cb243c4cbf31c6195c8534dbe23ea6d0a3b3854d5913e761f76430",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-receipt-pending-top.png",
+      "sha256": "c548a0ba7fdf743602ba8bab1b46ea03ce6750fa92a3848ce4f7376c8b12cb58",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-receipt-succeeded-lower.png",
+      "sha256": "128f621524d23dedff91c9538001197f1b98e9b70aa92f2a791c4be6ecb7c9fa",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-receipt-succeeded-top.png",
+      "sha256": "f0149fcdee178d218a9ae757f29478105b24effb3a9bda1c0eb43475103210ff",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-reminders-lower.png",
+      "sha256": "6d13c4e3a86db2a3d9897058415a20fdb102f335f04da352f8c3d19790c10a29",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-reminders-top.png",
+      "sha256": "ea352ad8b3f7e5bc7633442045dec6afc706f1f10ffa1dfbdf0072490146c158",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-assistance-new-lower.png",
+      "sha256": "0753e83e0b745320bcb1a68d2304f1e157900def9a00d7b74f33b3e1ca6dba19",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-assistance-new-top.png",
+      "sha256": "dac910e40cf8bad479c99eae95f1a2b7f3d3b3bf5eca726f1cb7f9291d6b13aa",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-assistance-renew-lower.png",
+      "sha256": "430cffd480d9d42b84210b9532006e78a826cbf050a2b30e8c02e85911ced3d7",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-assistance-renew-top.png",
+      "sha256": "e4b83c462e27586eb1a364920e75db57fce847b6d08eebf6f4f70e28b4107a72",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-bill-reminder-after-date.png",
+      "sha256": "9295d733b4525484abb6ead4576711617790cb8553ab14ee2f83f039ee8385c2",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-bill-reminder-cancelled.png",
+      "sha256": "ad48b344e207eee95ddac068227c68b046fa49d324946acdf1dfa6d8c9347e22",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-bill-reminder-confirmation.png",
+      "sha256": "1d18b14f226a723665ff3dbb32823a5486db9dc20f3b9dd6512d2122de960605",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-bill-reminder-date.png",
+      "sha256": "8152551b8d9f2fc3c1796134a30e5198a496c977043dcb96b20bd0e4c6d902c1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-bill-review-lower.png",
+      "sha256": "935b7924e5acff56ed5337c2f6ac7c5fa701b558c667cae542c8e499278b3fc6",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-bill-review-top.png",
+      "sha256": "1e22247b937edccc0fb00272f5ed2eb5f42dec5fb67afc62d1065e29f884e718",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-history-lower.png",
+      "sha256": "9ebb32d8c8de7b69ab56533cd3c3bc4e3be88078c5f1965bb3142ea004ece3a2",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-history-top.png",
+      "sha256": "d1e0a0f29725140e0a0ef08e39ca0fa2703357bf36ee95bf08dc51b2dd2b5ce1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-order-link-lower.png",
+      "sha256": "27e336d81b702af09c3460333c53799172b74d1e8318ac3a8f5f4e6abab98855",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-order-link-top.png",
+      "sha256": "109239df429a5860538ae80c709bd79337c374113900fb16b3fceae182886b2a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-receipt-failed-lower.png",
+      "sha256": "9ab45f61f1443239374ce2fddc5e62c337a59a3dc3ffb731370adbe3bc558f52",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-receipt-failed-top.png",
+      "sha256": "eac2fe6fb1fab12c5025044e40ae279529f76be9066cfbf98639253a7356e282",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-receipt-pending-lower.png",
+      "sha256": "27e336d81b702af09c3460333c53799172b74d1e8318ac3a8f5f4e6abab98855",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-receipt-pending-top.png",
+      "sha256": "109239df429a5860538ae80c709bd79337c374113900fb16b3fceae182886b2a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-receipt-succeeded-lower.png",
+      "sha256": "ad48b344e207eee95ddac068227c68b046fa49d324946acdf1dfa6d8c9347e22",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-receipt-succeeded-top.png",
+      "sha256": "c008e90975e57c29969b2d39f1d6baeec08f51377da57a1a6f7ee56973bdbb8b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-reminders-lower.png",
+      "sha256": "eeed6f7d206711f940a65748aa210afcb18585676b3ed54eac9892dc4abda15b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-reminders-top.png",
+      "sha256": "0c73545c9b7bdbb76ec8af7dd81382455de9a1d42fae718b6bd45a073dd05561",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-assistance-new-lower.png",
+      "sha256": "6f9abadb7bcdb80314932f517eb6a2f4974a0b22e820fac852ca1944010f90ef",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-assistance-new-top.png",
+      "sha256": "3c9f3f5eecb9ecee0f4800dabc3bc025b9cec33d4c7a622ceb55b74f18c7744b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-assistance-renew-lower.png",
+      "sha256": "3a1aca1284bd28894fe2b2d90a9a269f97b2373043930e7e3e92f0ab9f9d85d1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-assistance-renew-top.png",
+      "sha256": "c5aef1a26830523f1a2aefb07eab53fdd4ec8829d8712b9f71e8a18c069a2619",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-bill-reminder-after-date.png",
+      "sha256": "66ae084c97d7ee4f42efefe00a78316911eb3328694446c69bdbdd55fecbf407",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-bill-reminder-cancelled.png",
+      "sha256": "95d7c9a0cacbce88aa49eccae1161a07a5a006b539814df764434740262a2fa4",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-bill-reminder-confirmation.png",
+      "sha256": "c6192f57fd3ce511f99f339ca79feb5314a682fc43ac93e1abdb5d28ea1fd9df",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-bill-reminder-date.png",
+      "sha256": "e81c9d13639bf53806f51f28e99433cc768ef99a95371f0778bda1cbeafe13ab",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-bill-review-lower.png",
+      "sha256": "e3e4f4a6be39bd03e9b7132d9192fdffcb3d6514bb44e75fed5c8993b7a5003e",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-bill-review-top.png",
+      "sha256": "9350e36791941e9fdadd682e3431dd1d3a342e8ee1b95aa432fa2dea09f449c9",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-history-lower.png",
+      "sha256": "b6f99517603d97fef3dcc9d98fd3eea000039a7846103d0b312f2fc931fad792",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-history-top.png",
+      "sha256": "6330f3a06c3b528d8d04e8cf57d6328c3e2e101d265670519c656aac7ee8ee55",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-order-link-lower.png",
+      "sha256": "15d7a039080f990acd91f05c966e3dc9934186cf587ae7f6fea503a8b3bf3a6c",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-order-link-top.png",
+      "sha256": "d6d321c1f2f60cf02eb932becd47363cf20765ea9b52b3cdfaeae465fa60000d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-orders-empty-top.png",
+      "sha256": "29419b676ed316ff620cd3acb636399a5330ffcc09ab69944ea979e86902fde8",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-orders-error-top.png",
+      "sha256": "21660151d8c859376fe80701594a9e9a344b6976404f666565ff7c953be599f4",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-orders-loading-top.png",
+      "sha256": "b6e58a32c02e27865c98e52c1953984dee1b13e0afcf4574033eda6e22940760",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-receipt-failed-lower.png",
+      "sha256": "c526cc1e3ee820a48e980cfbe21abb4442dc23e71d39bcddeec455561e05fa61",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-receipt-failed-top.png",
+      "sha256": "168f05b81770569d32d6c95f711a6d405efd593405bd96d8783288043c99f6c1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-receipt-pending-lower.png",
+      "sha256": "15d7a039080f990acd91f05c966e3dc9934186cf587ae7f6fea503a8b3bf3a6c",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-receipt-pending-top.png",
+      "sha256": "d6d321c1f2f60cf02eb932becd47363cf20765ea9b52b3cdfaeae465fa60000d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-receipt-succeeded-lower.png",
+      "sha256": "95d7c9a0cacbce88aa49eccae1161a07a5a006b539814df764434740262a2fa4",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-receipt-succeeded-top.png",
+      "sha256": "b6fb0c9165c597174e73a3094ca4931e9747dedd30c359f14af490a5c0c6f02b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reminders-empty-top.png",
+      "sha256": "433029c69eedcb98d20cb5517d1786e7dd825d7d4fc520772b3ae270e4589430",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reminders-error-top.png",
+      "sha256": "223de199688632e573953d637e0a83610cf6b5c79ed072e457b63a599967234f",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reminders-loading-top.png",
+      "sha256": "0519c8934528623866d8cb69ca43594cd913cbe9d90a1d69160740247751d484",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reminders-lower.png",
+      "sha256": "9e791a841443a35912caaf8f6391a689e42e4ad13fbc52e3ed9678b6cad125ae",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reminders-top.png",
+      "sha256": "e73c4b79535f570ef5fda827a354b62cadb89ccef714af2041fb94bf4b00cb6b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-assistance-new-lower.png",
+      "sha256": "29ebb6e564e92d2a5dbac7e40ef6eed5859956eff09ebc3f9cf654d84362d1fa",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-assistance-new-top.png",
+      "sha256": "194356d522ec3f78c1c322b0f0a5d2893c7d21d3ee15e4b6cff325f88081aacf",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-assistance-renew-lower.png",
+      "sha256": "30de4dd20bed662f43940e2599402b8ab554b9a1a525bf34b3a6e1fa5ddde8de",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-assistance-renew-top.png",
+      "sha256": "0a1bf822ce1a4d78828ae3847f88afc8788a880ee2f9fd44d1cf530135f94c0d",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-bill-reminder-after-date.png",
+      "sha256": "a907a5476bd3f3ec40e58e00587a92fd6e0708590dbd305a54b73843b7c67b68",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-bill-reminder-cancelled.png",
+      "sha256": "0a811ad61bf837591b6efab72f56caa855c10e1c25725a18a35b44554ddb90b3",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-bill-reminder-confirmation.png",
+      "sha256": "23bd22b21a405cdb929ed217c79a4d1819d692ee8ecbfb717e01c8dcca355dba",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-bill-reminder-date.png",
+      "sha256": "0ed902682100dd746a217c3f59ed21f0ca0e2e614cad86f1d0a7697e40188bef",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-bill-review-lower.png",
+      "sha256": "93b18497b85f49b1a5d7bf63694fc771ba4ec6b8bca52e1d6a8e4250f4bd5d38",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-bill-review-top.png",
+      "sha256": "add532899eccb9fe5a6e9f28b2cad8cbc14ff63a5c10f1503fe5019c6229f620",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-history-lower.png",
+      "sha256": "64b8360592b5a8a2b1707b1e1cff8d0e234de22894f4adb523127571587cf211",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-history-top.png",
+      "sha256": "84bd866cfb346785fc02450b28b68cb06e718801f410b25e1be5be59a0384c4e",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-order-link-lower.png",
+      "sha256": "5e12066fff4106020c64b01119b959ce303146b23a0234af9d524f63d9bb383d",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-order-link-top.png",
+      "sha256": "c1581b48318cce13db3a9dbcc0be20c0d95bd420be9cbcacdc764351640e97f5",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-receipt-failed-lower.png",
+      "sha256": "5ba3069f45540356b308239a0771326a35a6709ee360bca6f3119e95d5373641",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-receipt-failed-top.png",
+      "sha256": "d5e798e94383785dfece55f34d891cf918a7dbd4c67db3d81c2d820875ad9723",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-receipt-pending-lower.png",
+      "sha256": "5e12066fff4106020c64b01119b959ce303146b23a0234af9d524f63d9bb383d",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-receipt-pending-top.png",
+      "sha256": "c1581b48318cce13db3a9dbcc0be20c0d95bd420be9cbcacdc764351640e97f5",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-receipt-succeeded-lower.png",
+      "sha256": "0a811ad61bf837591b6efab72f56caa855c10e1c25725a18a35b44554ddb90b3",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-receipt-succeeded-top.png",
+      "sha256": "42acd767977e051abad7edca486d51807f43c94ead9c699b40bdf43f588882d0",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-reminders-lower.png",
+      "sha256": "3c611b384143592de17ba29066912cd2a017e9a17e21ecafcbf20bcf29082dd7",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-reminders-top.png",
+      "sha256": "d040e8d141cfe80d6df230a618b13f34c3922bfcb364ce23abed1a871143df83",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-assistance-new-lower.png",
+      "sha256": "00ca7e33e480f73e20b65b0a6f88299ac7d1e596a46d64bc5385523ee7064692",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-assistance-new-top.png",
+      "sha256": "00ca7e33e480f73e20b65b0a6f88299ac7d1e596a46d64bc5385523ee7064692",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-assistance-renew-lower.png",
+      "sha256": "d1fea1e5bdf6ec2ba3f535cea4ceafe5ce9174670696f00c076e30798f45a00c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-assistance-renew-top.png",
+      "sha256": "d1fea1e5bdf6ec2ba3f535cea4ceafe5ce9174670696f00c076e30798f45a00c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-bill-reminder-after-date.png",
+      "sha256": "902564f0a71d8bfca6f6a64b9662ea0fb16c4ed5dafee65b1cfc282d268e0f13",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-bill-reminder-cancelled.png",
+      "sha256": "bbe510cfdb82ff8b483a14d4b3ea7c66ce97f608fdaa8f60b02414728a686ec5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-bill-reminder-confirmation.png",
+      "sha256": "e5fc174c0a663b2fac66cc552b15b64e7f9359b54118b089e4d7d345acdcb04a",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-bill-reminder-date.png",
+      "sha256": "674a497ac22af8d87a52213e209d74d04b62502e6a90a59b89d661cb9f9fc416",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-bill-review-lower.png",
+      "sha256": "07ef92b3817dbd0403431f2545e2d4cb58c5e7fa4abcb3798e14f92b9f2b46c4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-bill-review-top.png",
+      "sha256": "07ef92b3817dbd0403431f2545e2d4cb58c5e7fa4abcb3798e14f92b9f2b46c4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-history-lower.png",
+      "sha256": "39070e240127a8e5386fca52dc3be9f289fefaec82849750a4d956798766556c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-history-top.png",
+      "sha256": "384f14d22b4b39915e36dd24aaf330817bb9bc3e619347054c60dab26831cab1",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-order-link-lower.png",
+      "sha256": "5862dc3229d759ac667033aeba29a71013e776c122a23c36bc0a9458b8ee4c29",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-order-link-top.png",
+      "sha256": "6285c2450294dfb6da071a847621bc31ab41ca6490b117cbe497610799b97310",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-orders-empty-top.png",
+      "sha256": "71199930e7173dad3dcb5c194cfebcafe52deccd6af0f4170cd25e671610e25e",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-orders-error-top.png",
+      "sha256": "e8a941e9c7bd72b4226efdc36e89f1218f3f88762df506e8fa743d6f6a62b3a8",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-orders-loading-top.png",
+      "sha256": "223fb9672193fad91a183df5924272011ac980486d898b11e17e759aa78a2296",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-receipt-failed-lower.png",
+      "sha256": "0e1ba5c212f5a8b91e0ca4e9b2f6f6e5c6b1d579990dd514f239f7f341208860",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-receipt-failed-top.png",
+      "sha256": "22d896cfc0ee65f49d228b6e3c3da78ad85f528561b63d2d140acfa9eb9d7b35",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-receipt-pending-lower.png",
+      "sha256": "5862dc3229d759ac667033aeba29a71013e776c122a23c36bc0a9458b8ee4c29",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-receipt-pending-top.png",
+      "sha256": "6285c2450294dfb6da071a847621bc31ab41ca6490b117cbe497610799b97310",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-receipt-succeeded-lower.png",
+      "sha256": "bbe510cfdb82ff8b483a14d4b3ea7c66ce97f608fdaa8f60b02414728a686ec5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-receipt-succeeded-top.png",
+      "sha256": "e31a003475628da815193f4596257700e4af338687487f7b12933f23cb67fdbc",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reminders-empty-top.png",
+      "sha256": "8231b65699570a7cb9eb4b91c491a5b79c33f22d48769d448a9f5664a5ff2156",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reminders-error-top.png",
+      "sha256": "0e9a129e05b0e6b6b2a8ac08f3f45cd47e2e0e7ee2bb0334e08fc3bb4befb0ec",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reminders-loading-top.png",
+      "sha256": "2d8fdba90d58318e6d65b6f3e0681b11ba630b69d3847fc47f53aa6b46f9d170",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reminders-lower.png",
+      "sha256": "9034aa8f7d6d6791c5c3c55e78101e06aab9faf4aa60b48f4d5092946169eb71",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reminders-top.png",
+      "sha256": "9034aa8f7d6d6791c5c3c55e78101e06aab9faf4aa60b48f4d5092946169eb71",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-assistance-new-lower.png",
+      "sha256": "76efd9f177190fec0bbd104567e8edde6e3d25a5e508ce7ceacc13252dcdedea",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-assistance-new-top.png",
+      "sha256": "76efd9f177190fec0bbd104567e8edde6e3d25a5e508ce7ceacc13252dcdedea",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-assistance-renew-lower.png",
+      "sha256": "5d3722e71484bbbfb7450696cffe94505fec289e38ad1cc0a2e8f45e936bca51",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-assistance-renew-top.png",
+      "sha256": "5d3722e71484bbbfb7450696cffe94505fec289e38ad1cc0a2e8f45e936bca51",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-bill-reminder-after-date.png",
+      "sha256": "f2dafba9ed5afd9e4aa9abbf721d57e94979b1cf9fa744609a464af41e97bdb3",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-bill-reminder-cancelled.png",
+      "sha256": "22e52751a9a873e21d6863063fd3150781cdcc9ceda5cff3480e7f73abe9812b",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-bill-reminder-confirmation.png",
+      "sha256": "dc51bcac80b855a171d95f9acda05c88efd6af9bf9f81001bffd064cf639f1e0",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-bill-reminder-date.png",
+      "sha256": "8993b87100595fa258c1960cd561b36eb40f65cf73eefa1a6c368a395e13c436",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-bill-review-lower.png",
+      "sha256": "74a0eff6d5b155105296c46e73254b054a66ac9bd5d275532c568464f089a9ed",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-bill-review-top.png",
+      "sha256": "74a0eff6d5b155105296c46e73254b054a66ac9bd5d275532c568464f089a9ed",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-history-lower.png",
+      "sha256": "f435df2518c40a21dc3b9eec50cbbfe1799afcc87625df85603825cbcca97e81",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-history-top.png",
+      "sha256": "f435df2518c40a21dc3b9eec50cbbfe1799afcc87625df85603825cbcca97e81",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-order-link-lower.png",
+      "sha256": "fdf2fbb0a1d29a647b014aa88aa68a7583465e3e999599432766c80e1282e01b",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-order-link-top.png",
+      "sha256": "a47f412f63435609619a4a5d51f232c3b3aec30227944efbaeeb409abd1a1476",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-receipt-failed-lower.png",
+      "sha256": "75b46079605d79dec1d689e79aa11b6da3f5930ac55607c7f61da44169f7cc22",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-receipt-failed-top.png",
+      "sha256": "d8b0ba89cf9cccd5324e1a5e5ec46934375d1d9fe36d5bc9089348aa4af11f19",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-receipt-pending-lower.png",
+      "sha256": "fdf2fbb0a1d29a647b014aa88aa68a7583465e3e999599432766c80e1282e01b",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-receipt-pending-top.png",
+      "sha256": "a47f412f63435609619a4a5d51f232c3b3aec30227944efbaeeb409abd1a1476",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-receipt-succeeded-lower.png",
+      "sha256": "22e52751a9a873e21d6863063fd3150781cdcc9ceda5cff3480e7f73abe9812b",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-receipt-succeeded-top.png",
+      "sha256": "97602249e152c8d26eb6703b637d3c4fd389841ae3ff8577b795c789bb362a0d",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-reminders-lower.png",
+      "sha256": "f74a4947d522e54e050f8bd4266883353dc5c01cddc87eda2031a8cde253dba8",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-reminders-top.png",
+      "sha256": "f74a4947d522e54e050f8bd4266883353dc5c01cddc87eda2031a8cde253dba8",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-assistance-new-lower.png",
+      "sha256": "ca28a3d8a93fc3895c6965d8e2152ca127b38771778875e3e6e914ee7f07493f",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-assistance-new-top.png",
+      "sha256": "c00adeec203148a1e6107de76c0312fb35f17f31fe2ad40bb5efa206d4b721ac",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-assistance-renew-lower.png",
+      "sha256": "d95300b12f3598aa2de4e98a0f2044333bb4b8f006895ef2c36e297ad9096351",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-assistance-renew-top.png",
+      "sha256": "e9cf9b0e7595325329d28404300727f7c71d0be1846d6e5706dd31b1cb07947f",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-bill-reminder-after-date.png",
+      "sha256": "32ad0b566ec798c6dec641d2dba06dca9e0a08c4f3d8f9a0f7e00427e2bcb3a8",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-bill-reminder-cancelled.png",
+      "sha256": "2e515998b4a21f2cff6e3bc787d8d7027de5b624f93c71daab30f4a289dd38dd",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-bill-reminder-confirmation.png",
+      "sha256": "418d4ea65bb90f5242d16be4f204005b70e7b9be8dc7e8c003f8dba5c0d52bdb",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-bill-reminder-date.png",
+      "sha256": "7a12b754b1707265271ee2614453f9ef6e74ebc5fa4ca0a53443d6bea63546bd",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-bill-review-lower.png",
+      "sha256": "6ed4e5b451c2f907c6ab459cb69dbd101df4e76c87a2b25b2a08be0162605261",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-bill-review-top.png",
+      "sha256": "4ffb41c5ee651cae115add7c4a84b2e189cd557834374250fba6a9beaf241a02",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-history-lower.png",
+      "sha256": "1bbf2589b995fc563fd21a4be9d35791249fce8ec49684c43acaf47311457601",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-history-top.png",
+      "sha256": "57ac28710d209d0ebe65d85712a5c7394fadf39ebe17727c91f9d45f8f33e240",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-order-link-lower.png",
+      "sha256": "c1f2b9814f64bc9f7fe88a59eb2755e882ddc0c3888819157d4c718b0c3e050c",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-order-link-top.png",
+      "sha256": "9863e8b684626cd836997f6721194556c67387d0325acca5c372582c510ba672",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-receipt-failed-lower.png",
+      "sha256": "dfdbc9da86c0f023f7d51353c2de6617518ae5cc03484e5f45e42e4fa5ac7b6d",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-receipt-failed-top.png",
+      "sha256": "b28daef9dffc198bf32f4906c934d177d35af3d239a7566d3d4a89ce0e875b65",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-receipt-pending-lower.png",
+      "sha256": "c1f2b9814f64bc9f7fe88a59eb2755e882ddc0c3888819157d4c718b0c3e050c",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-receipt-pending-top.png",
+      "sha256": "9863e8b684626cd836997f6721194556c67387d0325acca5c372582c510ba672",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-receipt-succeeded-lower.png",
+      "sha256": "2e515998b4a21f2cff6e3bc787d8d7027de5b624f93c71daab30f4a289dd38dd",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-receipt-succeeded-top.png",
+      "sha256": "086f96db94eba8c90717be81ae8b5d8435f8d9ed458f99031e4a3ac56d41b208",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-reminders-lower.png",
+      "sha256": "741430561b4f905f4b74d6d4b514ca40c7eefb2dcfb1082dd40b88968d2fb873",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-reminders-top.png",
+      "sha256": "ceb8336fded1cee380e4d0912e79702c559f0d9e22d239913a1f11295b288cf7",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-assistance-new-lower.png",
+      "sha256": "4373fc43aa6945145acc352e46380738722f366d15ed73f98f4fc70bbc47970d",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-assistance-new-top.png",
+      "sha256": "4373fc43aa6945145acc352e46380738722f366d15ed73f98f4fc70bbc47970d",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-assistance-renew-lower.png",
+      "sha256": "39ee627d411327ef41c84260da709d6968330c38403c68c35b4db1befa4b0aa2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-assistance-renew-top.png",
+      "sha256": "39ee627d411327ef41c84260da709d6968330c38403c68c35b4db1befa4b0aa2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-bill-reminder-after-date.png",
+      "sha256": "1beb5a8174ea8c8d81a78bc447def59c1b68e1292acaad168e597649d728c5a4",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-bill-reminder-cancelled.png",
+      "sha256": "49401eb90f7c40dd4f8c1440af6bf5f9aa6d23bb5b9b4ceb1d7c398746bd0038",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-bill-reminder-confirmation.png",
+      "sha256": "5eb3102ba21a169a4612afef5eb78596128337ed2514752f3e790fb23bc0cb4a",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-bill-reminder-date.png",
+      "sha256": "15e906c02904115a2906280355d2288ec5a6f62d605d294781a56787c235ccfa",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-bill-review-lower.png",
+      "sha256": "8466eacea964d3aa8b1060904d729a437336b54442d379d6444147d39f9065e0",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-bill-review-top.png",
+      "sha256": "8466eacea964d3aa8b1060904d729a437336b54442d379d6444147d39f9065e0",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-history-lower.png",
+      "sha256": "0280c3da2d302e876f8c2e89fac0032f818b2516be2234fed0a2963df24b4db1",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-history-top.png",
+      "sha256": "bce7464dc534be2d5fc18a3125e457a88b6efd31ff2699c79d50b77dfdd09daa",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-order-link-lower.png",
+      "sha256": "f6914ccb46d678f2d50ba1a150cde7b31d64e52dfe390e69325529d5d0c87098",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-order-link-top.png",
+      "sha256": "aa43c56435bb24b8c8e8a22a8fc8fcb32ea319f8e16bfd045be4797621a48419",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-receipt-failed-lower.png",
+      "sha256": "f6dacc4c5d82cca77f4bc29990ab995197258923b3e1e4832ba7d08262bedd01",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-receipt-failed-top.png",
+      "sha256": "a840c72263e0fbd65c469edc9e6f9c5e97e56989d3b9d6cc421b25a6e93ffe27",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-receipt-pending-lower.png",
+      "sha256": "f6914ccb46d678f2d50ba1a150cde7b31d64e52dfe390e69325529d5d0c87098",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-receipt-pending-top.png",
+      "sha256": "aa43c56435bb24b8c8e8a22a8fc8fcb32ea319f8e16bfd045be4797621a48419",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-receipt-succeeded-lower.png",
+      "sha256": "49401eb90f7c40dd4f8c1440af6bf5f9aa6d23bb5b9b4ceb1d7c398746bd0038",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-receipt-succeeded-top.png",
+      "sha256": "b22cbccdf2b50ba63e8455ae0c685649a5d25030e26f28fd3ce43d91377e0305",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-reminders-lower.png",
+      "sha256": "916e7b6788199f7d1a02ffc494ada6ff8d0a389f5c3dd2b5ea59bc1642a4f567",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-reminders-top.png",
+      "sha256": "916e7b6788199f7d1a02ffc494ada6ff8d0a389f5c3dd2b5ea59bc1642a4f567",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-assistance-new-lower.png",
+      "sha256": "d353731d67a825e21988f60b9a7e2ead647a7569c0f51cae080eeb81f60b6f7e",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-assistance-new-top.png",
+      "sha256": "632b64cfe65da60365d9046b7f01a767d7461fe1e4b5e2111c9b28313ed9629f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-assistance-renew-lower.png",
+      "sha256": "37239e38f23464aa036d41480989015f68a9556d7c92a44a4ae54a374fdc8dd4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-assistance-renew-top.png",
+      "sha256": "b7c5a89c2a8215c98472b29f3a13e58ec982607e5e525219797934bb8d08f80c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-bill-reminder-after-date.png",
+      "sha256": "c88028479c864cf7f010ce96576138fae465b8d0bccb147b457825e584fe465e",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-bill-reminder-cancelled.png",
+      "sha256": "c91e595255cfba6eecc5a9cb5a02f4cd145bf1606cc2621c1aa98c7cb611d2c5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-bill-reminder-confirmation.png",
+      "sha256": "9ed25a40bf2af6e7b6393e9f6437eda937b93e0afff8c1fb549f25d00758e375",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-bill-reminder-date.png",
+      "sha256": "70e85cd014fb562454955976cf7803934b4de285c4e1a4d32ca4faf7b6b25aee",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-bill-review-lower.png",
+      "sha256": "3d4cd72762ed6ac69783f9183014e4dd42f008cd75d0c4bce3d0aa7ddf0e4766",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-bill-review-top.png",
+      "sha256": "27bbae6bc8b2c3ffce6bf8e627f1ffc9fc0aef5e125bf77f03c889dd77f84b6d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-history-lower.png",
+      "sha256": "6d4517e9e11ef55312470f6c1618f9a7b9390890c352353f94ff0df369a8c898",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-history-top.png",
+      "sha256": "fe319466ce24151a356a36b26508469379a9d3768a89eb921e406b72012f5d29",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-order-link-lower.png",
+      "sha256": "94bc5bbf65da995f3b0e0d68c6c52085f1d1414b0de9cab6617ff5e35259ab3a",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-order-link-top.png",
+      "sha256": "ae3e5c3a6727ffad11b72f64234c311f4884e155c61a0814bb2c757e6c93a4da",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-receipt-failed-lower.png",
+      "sha256": "fe3cbc2ab60ce6e5c22152acfd00940840452f1e291d1cb5ebe9d0ee75ebb41b",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-receipt-failed-top.png",
+      "sha256": "389956e6c6e89e2797134483ccdc4c19205b130294399637b71b8e8aa801f5cd",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-receipt-pending-lower.png",
+      "sha256": "94bc5bbf65da995f3b0e0d68c6c52085f1d1414b0de9cab6617ff5e35259ab3a",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-receipt-pending-top.png",
+      "sha256": "ae3e5c3a6727ffad11b72f64234c311f4884e155c61a0814bb2c757e6c93a4da",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-receipt-succeeded-lower.png",
+      "sha256": "c91e595255cfba6eecc5a9cb5a02f4cd145bf1606cc2621c1aa98c7cb611d2c5",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-receipt-succeeded-top.png",
+      "sha256": "4222171092da5ded14a609bb9cf964df887b433878869696d661b65ecef0cd2c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-reminders-lower.png",
+      "sha256": "d972a6af3dd353edc6b9a8e324016bf5b600a0b72e5ff8f8836f8eddff73b586",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-reminders-top.png",
+      "sha256": "2e39610c488ff438be2844e24a97d80ed650eab504c8de944bbad8cadc3c2cf8",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-assistance-new-lower.png",
+      "sha256": "ac75729ab819020a3f52a45f937d5b05be25e09e35067051b7171131887d2db7",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-assistance-new-top.png",
+      "sha256": "8e098118c883f6bb52b3831e4ba19fd31424bf35b67f927c02c5366c09c4a31a",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-assistance-renew-lower.png",
+      "sha256": "1f9a19d8a45a86b0db2f08420ce69279ce140c218959e63ed26a0ec5cbf6adeb",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-assistance-renew-top.png",
+      "sha256": "7281178525feef910091c68e9ebeac4dd4de47e48de8cc77564f604661119d66",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-bill-reminder-after-date.png",
+      "sha256": "fc3b4616c1babd064e8e52b9ce1efb31be106fab1fd5e20e90fcc0149f0e207d",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-bill-reminder-cancelled.png",
+      "sha256": "dec222320ad728dfe2b5b12e6565e4765956dfbda44bee1270ce0e6390fe94bc",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-bill-reminder-confirmation.png",
+      "sha256": "f522df2c11a4f254c50c4a7b6d6ad12effbf1fcdf0e7cddd2828e7ff98a8a126",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-bill-reminder-date.png",
+      "sha256": "68ebb6f81ecd509829890b9ffa231e48d9d7b48a44aa6f60d2ba4d3e597c5d52",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-bill-review-lower.png",
+      "sha256": "3fc353c1150d2ca7590f926051398beb5c3345de2f10d00498bccf162a1480cc",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-bill-review-top.png",
+      "sha256": "cfe416c0ffd1dc809236e4c4928f1fd88006e7bd3884d2844df58413860748ec",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-history-lower.png",
+      "sha256": "bdf320292e06ceb3aaa4f3e23e310e11af0b8fcaec1344f94cabc4140f15d443",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-history-top.png",
+      "sha256": "3305d0f8daa9ef7258d607a68ea8692089cb8b7a15a923eb4f820151cd386798",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-order-link-lower.png",
+      "sha256": "721109d8e9a95717d7d3f44dbd04d2f35e6cfafac6f30078f36e80f413b0fed7",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-order-link-top.png",
+      "sha256": "d75ff5f85e038c5cd69c873e168d7da2903415a5cb898d24218a6bf974490c02",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-receipt-failed-lower.png",
+      "sha256": "f360e607f6dfe7c0025327ccf0206003f278a1d33cddb985a15c0608d8e0ed46",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-receipt-failed-top.png",
+      "sha256": "0cdedad7651f359371b2a2e6ee18e7a9cb5f2ad33296ed236de649d7b61a440a",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-receipt-pending-lower.png",
+      "sha256": "721109d8e9a95717d7d3f44dbd04d2f35e6cfafac6f30078f36e80f413b0fed7",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-receipt-pending-top.png",
+      "sha256": "d75ff5f85e038c5cd69c873e168d7da2903415a5cb898d24218a6bf974490c02",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-receipt-succeeded-lower.png",
+      "sha256": "dec222320ad728dfe2b5b12e6565e4765956dfbda44bee1270ce0e6390fe94bc",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-receipt-succeeded-top.png",
+      "sha256": "73cf787f05207d9a9d7b481c4709f2df99855586924bca33da24933f81b85200",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-reminders-lower.png",
+      "sha256": "2abe6837c469cdc2559bd847171a2df0ce6d0fd0fecdf073272b45d8f327e646",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-reminders-top.png",
+      "sha256": "312f6553ef668bc948b5052fad85f9cfc6810fcf4171767a7fa83473c7ca52b0",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-assistance-new-lower.png",
+      "sha256": "e14d41a86166d0a3debc1b052f147a656eaa76d2a67cea9bf6f3d2c12047cd5c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-assistance-new-top.png",
+      "sha256": "9a60175583660ddfff699351a13d7a87e96a6ce5836cc05b3a80a0d04fdaf39f",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-assistance-renew-lower.png",
+      "sha256": "cc0cd664563986294b0ab9048f886cc813de9f5e0535cb920483240668eff523",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-assistance-renew-top.png",
+      "sha256": "a3d45b721d91e73b3d06d25a4e8a44e875fe7a5f69d59c4ed3464ae831afe41f",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-bill-reminder-after-date.png",
+      "sha256": "d50cb075a25408c10d6e663fa01cc4ccb35ec26661cd15b1795a7b3f71dba2dd",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-bill-reminder-cancelled.png",
+      "sha256": "a187a304d5c1e257effe3f28ca2441839b74e58b5aae37c51f45939f907671af",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-bill-reminder-confirmation.png",
+      "sha256": "b1e1d35c99a7f790d7459fab5e66423b04398dfc893a6879bc409d07783b3953",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-bill-reminder-date.png",
+      "sha256": "a5f4f8188a487828c8a6e4214692439a6dc03b7cbee40806a2aaa21a6e967168",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-bill-review-lower.png",
+      "sha256": "e820e684236965c1efe0f5d0b961b990b7f49398cf11dcc161ce04576fade13b",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-bill-review-top.png",
+      "sha256": "81759d04635f0be981ad37fc008f2f089e33554cac31e5546bb5ceb99b0bbed8",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-history-lower.png",
+      "sha256": "0ca8e5db1bc98b6c6dabba01c27a7e1e64f3982c0e7e2620d043cdc911e4eef6",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-history-top.png",
+      "sha256": "bc6efcd2043a23c726a9105b23c45bdc6c5b4b8710c0964386f420f3fe31d530",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-order-link-lower.png",
+      "sha256": "5f7d8aa995e8370e6b463372e6caedff76970eff9caf028e632373261c743ce4",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-order-link-top.png",
+      "sha256": "e1295866cabd9feee48629627b5e0abfe3a3fc400ffa6bbde5e88c515aa56136",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-receipt-failed-lower.png",
+      "sha256": "4122883901977411b72d0fff31ee8f7961659b079f7c2f838a699d0c0a7b3433",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-receipt-failed-top.png",
+      "sha256": "9fe0b24911fec938c93589d5e8999f48e85e40423aacfa2b25a1d5fe00f77abd",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-receipt-pending-lower.png",
+      "sha256": "5f7d8aa995e8370e6b463372e6caedff76970eff9caf028e632373261c743ce4",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-receipt-pending-top.png",
+      "sha256": "e1295866cabd9feee48629627b5e0abfe3a3fc400ffa6bbde5e88c515aa56136",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-receipt-succeeded-lower.png",
+      "sha256": "a187a304d5c1e257effe3f28ca2441839b74e58b5aae37c51f45939f907671af",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-receipt-succeeded-top.png",
+      "sha256": "883ef74efe3ee22fcf7b90b9a9be8d27234155ee04a54e9c18fba035afe24a20",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-reminders-lower.png",
+      "sha256": "621b6e40e8c907fcbbf42c6e737832487a290f19867128dfd2adf368d318cfea",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-reminders-top.png",
+      "sha256": "3e754628e1d9d06882a7cfedc43f09773232c49b0cb892503ea976e54d3b8378",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-assistance-new-lower.png",
+      "sha256": "85267a78816efaa1b9a63e56cbeffb0db9e9efaa61ebb8d01ac332a735613054",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-assistance-new-top.png",
+      "sha256": "c4299944c74e6adac90b7bcfac2b02960fc28b6a9d1304ffdf07f199aeb90d58",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-assistance-renew-lower.png",
+      "sha256": "471eeb8f8f48be9ccba2f18a2ede36f495516800df913317c0317b0c4112d03e",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-assistance-renew-top.png",
+      "sha256": "6c52666f3f55117408099b44c6a69c5a25bf176ccf8a82bf9de876dce45b9990",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-bill-reminder-after-date.png",
+      "sha256": "060d649fec4271b9898ba5322b79bae2cee5200db20a0cef7a8a0ca3500fad8a",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-bill-reminder-cancelled.png",
+      "sha256": "3106cf1d2fca7e887863aaf2b1e8caa056ab0cd06d8b3ee7569ab4e3c1dff584",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-bill-reminder-confirmation.png",
+      "sha256": "63ad33341476dea619f8d1d698ce5d80e136180a4698cb42a1d7a7676ce11e4c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-bill-reminder-date.png",
+      "sha256": "5992129e941c34ff7c09b1bc33f61e54075abf5bd7d25ece4c669c493d880e0e",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-bill-review-lower.png",
+      "sha256": "7af9997490ea3672c12fde787d4c4693c708c9131fa50b4b29dde497b19542e7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-bill-review-top.png",
+      "sha256": "4265bcc5f6c8bc4a3d44bea96e03166c83b04ff2fe8fdba09bff4822bfcb40be",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-history-lower.png",
+      "sha256": "0a3e0100d529daa51092a20c235fa6b372cace5848456162e7e15bf1a14ef4ed",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-history-top.png",
+      "sha256": "b232f447b1de2674a7d2849130ab2a52eedc3c01eef81c318870730a74ffca2c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-order-link-lower.png",
+      "sha256": "246547c443a235a3c0dc7b38a9008d2480da4056b75792cf0b4c3327b8a41020",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-order-link-top.png",
+      "sha256": "abf315d64e24089d6384a53fc11a281600e9a3bf942f7ecdc53dc422a0607953",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-receipt-failed-lower.png",
+      "sha256": "d3deef07ae8cdc7f7ec51321e7840ae054b89600c4bfdba8296af5b2260e1c56",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-receipt-failed-top.png",
+      "sha256": "eae1f3188d687ac0fdacbeff13da12b523d3b3c5b40aa65013de9e74b48e9241",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-receipt-pending-lower.png",
+      "sha256": "246547c443a235a3c0dc7b38a9008d2480da4056b75792cf0b4c3327b8a41020",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-receipt-pending-top.png",
+      "sha256": "abf315d64e24089d6384a53fc11a281600e9a3bf942f7ecdc53dc422a0607953",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-receipt-succeeded-lower.png",
+      "sha256": "3106cf1d2fca7e887863aaf2b1e8caa056ab0cd06d8b3ee7569ab4e3c1dff584",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-receipt-succeeded-top.png",
+      "sha256": "6b2d502613c9bf878fafd76df7603a84c93b63d72cf3a472ac83d0bc5252e592",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-reminders-lower.png",
+      "sha256": "31ecfea6a50dbc03b372931953c97893f5408bbf5f384f0e21b062a4acd7cadd",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-reminders-top.png",
+      "sha256": "9bf1fd29c30b7de459a32954feb40227295333d1f149bc648ec93b4130efc541",
+      "dimensions": [
+        844,
+        390
+      ]
+    }
+  ]
+}
