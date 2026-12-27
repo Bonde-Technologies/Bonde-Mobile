@@ -1,0 +1,115 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart
+00:00 +0: baseline loading recovery gap
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Opening secure card view": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart:15:23)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart line 15
+The test description was:
+  baseline loading recovery gap
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -1: baseline loading recovery gap [E]
+  Test failed. See exception logs above.
+  The test description was: baseline loading recovery gap
+
+00:00 +0 -1: baseline subframe recovery gap
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextWidgetFinder:<Found 1 widget with text "Protected provider frame": [
+            Text("Protected provider frame", textAlign: center, dependencies:
+[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart:16:157)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart line 16
+The test description was:
+  baseline subframe recovery gap
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -2: baseline subframe recovery gap [E]
+  Test failed. See exception logs above.
+  The test description was: baseline subframe recovery gap
+
+00:01 +0 -2: baseline error recovery gap
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Back to Card Details": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart:17:153)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart line 17
+The test description was:
+  baseline error recovery gap
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -3: baseline error recovery gap [E]
+  Test failed. See exception logs above.
+  The test description was: baseline error recovery gap
+
+00:01 +0 -3: baseline timeout recovery gap
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Secure view unavailable": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart:18:64)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart line 18
+The test description was:
+  baseline timeout recovery gap
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -4: baseline timeout recovery gap [E]
+  Test failed. See exception logs above.
+  The test description was: baseline timeout recovery gap
+
+00:01 +0 -4: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart: baseline error recovery gap
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart: baseline loading recovery gap
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart: baseline subframe recovery gap
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart: baseline timeout recovery gap

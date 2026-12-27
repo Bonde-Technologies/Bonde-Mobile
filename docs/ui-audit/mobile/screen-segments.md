@@ -16,7 +16,7 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 8 | KYC | 22 | [14-kyc-entry](segments/14-kyc-entry/review.html) · [15-kyc-submission](segments/15-kyc-submission/review.html) · [16-legacy-banking-handoff](segments/16-legacy-banking-handoff/review.html) · [17-unified-banking-details](segments/17-unified-banking-details/review.html) |
 | 9 | [Home](next-segment-home.md) | 32 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) · [20-home-complete](segments/20-home-complete/review.html) |
 | 10 | [AI](next-segment-ai.md) | 43 | [21-ai-complete](segments/21-ai-complete/review.html) · [32-standalone-frame-reconciliation](segments/32-standalone-frame-reconciliation/review.html) · [33-service-orders-subscription-assistance](segments/33-service-orders-subscription-assistance/review.html) |
-| 11 | Agent Cards | 43 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) · [35-merchant-setup-confirmation](segments/35-merchant-setup-confirmation/review.html) |
+| 11 | Agent Cards | 46 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) · [35-merchant-setup-confirmation](segments/35-merchant-setup-confirmation/review.html) · [36-secure-card-display-return](segments/36-secure-card-display-return/review.html) |
 | 12 | Approval Center | 34 | [23-approval-center-complete](segments/23-approval-center-complete/review.html) |
 | 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
 | 14 | Wallet | 41 | [25-wallet-complete](segments/25-wallet-complete/review.html) |
@@ -25,7 +25,7 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 
 | 17 | Mobile integration and final sign-off | 9 | [28-mobile-integration-signoff](segments/28-mobile-integration-signoff/review.html) |
 
-The active review is Merchant setup and confirmation. All478 earlier finding objects remain exact;CARD-041–043 bring the ledger to481. Scoped identity review,read recovery,session ownership and responsiveness have local evidence. Dedicated enrollment design,user/native/provider acceptance remain open. [Current review](segments/35-merchant-setup-confirmation/review.html) · [remaining gaps and proposed secure-card scope](remaining-pre-release-gaps.md). Signing and deployment remain deferred.
+The active review is Secure card display and return. All481 earlier objects remain exact;CARD-044–046 bring the historical ledger to484. Loading/recovery,opening-session/request-time ownership,concealment,return and responsiveness have local evidence. Dedicated provider designs,user/native/provider acceptance remain open. [Current review](segments/36-secure-card-display-return/review.html) · [remaining gaps and proposed Profile media/avatar scope](remaining-pre-release-gaps.md). Signing and deployment remain deferred.
 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
 

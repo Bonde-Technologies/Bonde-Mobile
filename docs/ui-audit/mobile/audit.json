@@ -10131,9 +10131,63 @@
         "test/features/cards/merchant_setup_screen_test.dart"
       ],
       "note": "Historical baseline finding. Use separate rounded merchant evidence cards, labeled descriptor/country/amount/type, explicit independent review checkboxes, state-specific instructions, local-time expiry, automatic expiry transitions, refreshed confirmation state and normal Back. Forms and actions scroll through compact, landscape, keyboard and 100–200% text configurations. Local synthetic checks do not certify provider enrollment or native behavior."
+    },
+    {
+      "id": "CARD-044",
+      "segment": "Agent Cards",
+      "area": "Secure display initialization and provider failures lack bounded recovery",
+      "figma": "Card Details631:51892 is the exact owning-screen reference. The separate temporary provider display and its loading/error/expiry variants remain app-only design extensions;ordinary faces retain masked data.",
+      "mobile": "Ata5b59e2: WebView configuration/load futures are not caught;subframe failures are ignored. The host has no loading or timeout state,and failed/blank fields have no explicit recovery action.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "lib/features/finance/secure_card_screen.dart",
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/finance/secure_card_screen_test.dart",
+        "test/features/cards/card_details_screen_test.dart",
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Initialization is awaited and guarded;host loading has a20-second timeout. Main/subframe and non-sensitive script-failure callbacks conceal the provider view,clear its DOM and show return guidance. Recovery requests a new authorized session instead of replaying a token. Visual/native/provider acceptance remains open."
+    },
+    {
+      "id": "CARD-045",
+      "segment": "Agent Cards",
+      "area": "Queued secure display and session lifetime are not bound at request time",
+      "figma": "Card Details631:51892 is the exact owning-screen reference. The separate temporary provider display and its loading/error/expiry variants remain app-only design extensions;ordinary faces retain masked data.",
+      "mobile": "Ata5b59e2: SecureCardScreen captures the account only at its first build and always starts a new90-second window. The caller does not validate token/card identity or environment before mounting. Root overlays can cover an inner display without triggering the nearest-route listener.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "lib/features/finance/secure_card_screen.dart",
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/finance/secure_card_screen_test.dart",
+        "test/features/cards/card_details_screen_test.dart",
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Carry the opening lease and an absolute deadline captured before the display-token request;validate response fields,provider identity and environment. Respect the earlier request deadline in both native/document expiry. Track ancestor routes,session revision and background ownership;late initialization/page completion cannot restore concealed fields. Visual/native/provider acceptance remains open."
+    },
+    {
+      "id": "CARD-046",
+      "segment": "Agent Cards",
+      "area": "Secure display state hierarchy and return handoff are incomplete",
+      "figma": "Card Details631:51892 is the exact owning-screen reference. The separate temporary provider display and its loading/error/expiry variants remain app-only design extensions;ordinary faces retain masked data.",
+      "mobile": "Ata5b59e2: The screen is a full-body provider view or bare centered error. There is no readable temporary-session guidance,explicit error return or root recovery action. Card Details neither refreshes nor explains the secure-session result on return.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "lib/features/finance/secure_card_screen.dart",
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/finance/secure_card_screen_test.dart",
+        "test/features/cards/card_details_screen_test.dart",
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/checks/baseline-regressions.log"
+      ],
+      "note": "Historical baseline observation. Add rounded branded loading/error/hidden states,scrollable responsive host layout and explicit Back actions. Return only the secure route;refresh the originating card and show expiry/hidden feedback after owned return. A root hidden view can return to Cards. Full PAN/CVV remain provider-owned;no automatic clipboard copy. Visual/native/provider acceptance remains open."
     }
   ],
-  "next_review": "Review merchant setup gallery and design/native/provider exceptions. Next proposed C02: Secure card display and return handoff: provider-frame loading/expiry/failure,explicit reveal,route/background/session cover,Back to the originating card,refresh/re-entry and responsive placeholder/error layouts. Review the whole sensitive display flow;use synthetic providers and preserve expiry/clipboard/security rules. Native WebView/provider acceptance remains separate;no real card reveal,signing or deployment.",
+  "next_review": "Review secure-display gallery and reference/native/provider exceptions. Next proposed C02: Profile media and avatar handoffs: reconcile profile entry,source selection,preview/crop,upload progress/failure,cancellation,account/session ownership and return with refreshed profile. Check compact/landscape/keyboard/large-text layouts and retained Figma Profile patterns before deciding which further gaps are confirmed. Use synthetic files and APIs;physical gallery/camera/crop permissions and real storage delivery remain separate acceptance. No work on that next segment is included here.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10858,7 +10912,7 @@
     "reviewed_local_date": "2026-12-27",
     "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 481,
+    "total_open_findings": 484,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -10879,8 +10933,8 @@
       {
         "id": "C02",
         "title": "App-only and provider surfaces",
-        "status": "partial_service_support_merchant_reconciled_with_reference_exceptions",
-        "detail": "Service/subscription,Support ticket/contact and merchant card-enrollment flows have scoped source/flow/pattern reviews and responsive evidence. Merchant setup uses related card/account-confirmation patterns;dedicated provider-enrollment designs and user acceptance remain open. Secure-card display and other app-only settings/media/billing states still need scoped reconciliation. Native/backend/provider acceptance is not closed.",
+        "status": "partial_service_support_merchant_secure_reconciled_with_reference_exceptions",
+        "detail": "Service/subscription,Support,merchant enrollment and secure-display owning flows have scoped source/flow/pattern reviews and responsive evidence. Card Details631:51892 is the exact owning reference;the temporary secure-provider display is a related-pattern extension. Dedicated designs,user visual and native/provider acceptance remain open. Profile media/avatar and other settings/billing extensions still need scoped reconciliation.",
         "evidence": [
           "Bonde-Mobile/lib/core/router/app_router.dart",
           "AI-035",
@@ -10892,7 +10946,8 @@
           "PRF-039",
           "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
           "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
-          "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json"
+          "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+          "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json"
         ]
       },
       {
@@ -11027,7 +11082,7 @@
         }
       ]
     },
-    "total_open_findings_note": "Historical ledger total,not481 current unfixed defects;current status is in finding_progress.",
+    "total_open_findings_note": "Historical ledger total,not484 current unfixed defects;current status is in finding_progress.",
     "service_management_reconciliation": {
       "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
       "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
@@ -11104,12 +11159,30 @@
         "CARD-039"
       ],
       "reference_scope": "related_card_and_merchant_account_confirmation_patterns_dedicated_enrollment_design_open"
+    },
+    "secure_display_reconciliation": {
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+      "canonical_findings": 484,
+      "all_481_prior_objects_exact": true,
+      "finding_ids": [
+        "CARD-044",
+        "CARD-045",
+        "CARD-046",
+        "CARD-006",
+        "CARD-007",
+        "CARD-008",
+        "CARD-035",
+        "CARD-038",
+        "CARD-040"
+      ],
+      "reference_scope": "exact_owning_card_details_related_pattern_secure_provider_states_design_open"
     }
   },
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "docs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -12618,19 +12691,49 @@
         "status": "supported_contract_retained_native_live_review_pending",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "Sensitive data stays masked outside the provider frame. Reference full PAN/CVV samples are not reproduced. Native provider display remains a validation gate."
+        "note": "Sensitive data stays masked outside the provider frame. Reference full PAN/CVV samples are not reproduced. Native provider display remains a validation gate.",
+        "secure_display_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+          "note": "Scoped secure-display entry,loading/recovery,request deadline,ancestor-route/session boundaries,return feedback and responsiveness reconciled. Existing masking/passcode/navigation/clipboard restrictions retained.",
+          "open_acceptance": [
+            "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+            "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+            "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL."
+          ]
+        }
       },
       "CARD-007": {
         "status": "supported_contract_retained_native_live_review_pending",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "Copy icons now open the authorized secure display without falsely claiming a copy. Automatic PAN/CVV clipboard copy and copied-data feedback remain unsupported by the provider-frame contract."
+        "note": "Copy icons now open the authorized secure display without falsely claiming a copy. Automatic PAN/CVV clipboard copy and copied-data feedback remain unsupported by the provider-frame contract.",
+        "secure_display_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+          "note": "Scoped secure-display entry,loading/recovery,request deadline,ancestor-route/session boundaries,return feedback and responsiveness reconciled. Existing masking/passcode/navigation/clipboard restrictions retained.",
+          "open_acceptance": [
+            "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+            "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+            "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL."
+          ]
+        }
       },
       "CARD-008": {
         "status": "implemented_pending_visual_native_live_review",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "The first eye tap starts the secure reveal flow; the blurred intermediate toggle is removed for Agent Cards."
+        "note": "The first eye tap starts the secure reveal flow; the blurred intermediate toggle is removed for Agent Cards.",
+        "secure_display_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+          "note": "Scoped secure-display entry,loading/recovery,request deadline,ancestor-route/session boundaries,return feedback and responsiveness reconciled. Existing masking/passcode/navigation/clipboard restrictions retained.",
+          "open_acceptance": [
+            "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+            "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+            "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL."
+          ]
+        }
       },
       "CARD-009": {
         "status": "implemented_pending_visual_native_live_review",
@@ -12805,6 +12908,16 @@
           "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
           "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
           "note": "Scoped merchant setup/confirmation UI,read recovery,opening-session ownership and responsiveness reconciled. Dedicated enrollment designs,user visual/native/provider acceptance remain open. No real enrollment or checkout."
+        },
+        "secure_display_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+          "note": "Scoped secure-display entry,loading/recovery,request deadline,ancestor-route/session boundaries,return feedback and responsiveness reconciled. Existing masking/passcode/navigation/clipboard restrictions retained.",
+          "open_acceptance": [
+            "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+            "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+            "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL."
+          ]
         }
       },
       "CARD-036": {
@@ -12828,6 +12941,16 @@
           "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
           "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
           "note": "Scoped merchant setup/confirmation UI,read recovery,opening-session ownership and responsiveness reconciled. Dedicated enrollment designs,user visual/native/provider acceptance remain open. No real enrollment or checkout."
+        },
+        "secure_display_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+          "note": "Scoped secure-display entry,loading/recovery,request deadline,ancestor-route/session boundaries,return feedback and responsiveness reconciled. Existing masking/passcode/navigation/clipboard restrictions retained.",
+          "open_acceptance": [
+            "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+            "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+            "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL."
+          ]
         }
       },
       "CARD-039": {
@@ -12845,7 +12968,17 @@
         "status": "implemented_pending_visual_native_live_review",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "Secure view hides immediately on session replacement and route cover, clears provider fields and removes only its own route. Existing timeout/background/Back clearing remains. Native WebView and live issuer validation pending."
+        "note": "Secure view hides immediately on session replacement and route cover, clears provider fields and removes only its own route. Existing timeout/background/Back clearing remains. Native WebView and live issuer validation pending.",
+        "secure_display_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+          "note": "Scoped secure-display entry,loading/recovery,request deadline,ancestor-route/session boundaries,return feedback and responsiveness reconciled. Existing masking/passcode/navigation/clipboard restrictions retained.",
+          "open_acceptance": [
+            "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+            "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+            "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL."
+          ]
+        }
       },
       "APR-001": {
         "status": "implemented_pending_visual_native_live_review",
@@ -14065,6 +14198,24 @@
         "review_batch": "35-merchant-setup-confirmation",
         "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
         "note": "Use separate rounded merchant evidence cards, labeled descriptor/country/amount/type, explicit independent review checkboxes, state-specific instructions, local-time expiry, automatic expiry transitions, refreshed confirmation state and normal Back. Forms and actions scroll through compact, landscape, keyboard and 100–200% text configurations."
+      },
+      "CARD-044": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review_batch": "36-secure-card-display-return",
+        "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "note": "Initialization is awaited and guarded;host loading has a20-second timeout. Main/subframe and non-sensitive script-failure callbacks conceal the provider view,clear its DOM and show return guidance. Recovery requests a new authorized session instead of replaying a token."
+      },
+      "CARD-045": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review_batch": "36-secure-card-display-return",
+        "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "note": "Carry the opening lease and an absolute deadline captured before the display-token request;validate response fields,provider identity and environment. Respect the earlier request deadline in both native/document expiry. Track ancestor routes,session revision and background ownership;late initialization/page completion cannot restore concealed fields."
+      },
+      "CARD-046": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review_batch": "36-secure-card-display-return",
+        "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "note": "Add rounded branded loading/error/hidden states,scrollable responsive host layout and explicit Back actions. Return only the secure route;refresh the originating card and show expiry/hidden feedback after owned return. A root hidden view can return to Cards. Full PAN/CVV remain provider-owned;no automatic clipboard copy."
       }
     },
     "additional_review_items": [
@@ -14358,6 +14509,24 @@
         "id": "CARD-043",
         "kind": "confirmed_difference",
         "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+      },
+      {
+        "id": "CARD-044",
+        "kind": "implementation_flow_gap",
+        "area": "Secure display initialization and provider failures lack bounded recovery",
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+      },
+      {
+        "id": "CARD-045",
+        "kind": "implementation_flow_gap",
+        "area": "Queued secure display and session lifetime are not bound at request time",
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+      },
+      {
+        "id": "CARD-046",
+        "kind": "confirmed_difference",
+        "area": "Secure display state hierarchy and return handoff are incomplete",
         "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
       }
     ],

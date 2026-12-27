@@ -1,0 +1,127 @@
+{
+  "segment": "Secure card display and return",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "a5b59e2",
+  "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+  "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+  "canonical_findings": 484,
+  "all_481_prior_objects_exact": true,
+  "finding_ids": [
+    "CARD-044",
+    "CARD-045",
+    "CARD-046",
+    "CARD-006",
+    "CARD-007",
+    "CARD-008",
+    "CARD-035",
+    "CARD-038",
+    "CARD-040"
+  ],
+  "reference_scope": "exact_owning_card_details_related_pattern_secure_provider_states_design_open",
+  "references": [
+    {
+      "name": "Card Details(Self-destruct)",
+      "node": "631:51892",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=631-51892",
+      "size": [
+        390,
+        847.36
+      ],
+      "radius": 16,
+      "background": "#141313",
+      "scope": "Exact owning Card Details reference. A separate temporary provider display and its asynchronous states are app-only related-pattern extensions;no exact parity is claimed.",
+      "evidence": "reference/card-details-figma.jpg"
+    }
+  ],
+  "limitations": [
+    "Figma shows sample full card fields on ordinary faces;masked ordinary faces and a separate authorized provider display remain the implemented contract exception.",
+    "Host-page completion is not authoritative provider-field readiness. Real SDK field-load/error behavior,token expiry,copy controls and text scaling inside cross-origin frames require provider/native acceptance.",
+    "The API returns a scoped token and external cardId,without explicit expiry metadata. The90-second request-bound deadline is a conservative local privacy limit,not a claim about provider token TTL.",
+    "All WebViews and display sessions in tests/captures are synthetic. No real reveal or clipboard copy,signing verification,store setup,push or deployment."
+  ],
+  "contracts": [
+    "The backend verifies passcode and app-card ownership before returning scoped token and external provider cardId;Cache-Control:no-store. No PAN/CVV is returned to Flutter.",
+    "Use the configured sandbox/production environment and API origin;validate nonempty token/cardId and match the loaded external card identity.",
+    "A request-time90-second local privacy deadline is preserved across response/navigation/setup delays. Both document/native timers use that remaining bound.",
+    "Provider navigation and CSP host restrictions remain;the JavaScript channel accepts only a failure flag and cannot authorize navigation,copy or financial actions."
+  ],
+  "next_proposed_segment": "Profile media and avatar handoffs: reconcile profile entry,source selection,preview/crop,upload progress/failure,cancellation,account/session ownership and return with refreshed profile. Check compact/landscape/keyboard/large-text layouts and retained Figma Profile patterns before deciding which further gaps are confirmed. Use synthetic files and APIs;physical gallery/camera/crop permissions and real storage delivery remain separate acceptance. No work on that next segment is included here.",
+  "captures": {
+    "before": 165,
+    "after": 165,
+    "configurations": 11,
+    "manifest": "capture-manifest.json",
+    "gallery": "review.html",
+    "includes": "Loading,synthetic provider display,main/subframe failures,timeout,invalid session,hidden and real Card Details return;explicit return actions remain reachable."
+  },
+  "harness_sha256": {
+    "harness/baseline_regressions_test.dart": "2a43ebe949bb384e581f09701e12adc52eff7057ea03a3cdbd506acfc41b1610",
+    "harness/capture_before_test.dart": "3c47cc9033c08b9a59df7f6d58010a8e9b17885757aa9dea379f3dc1253850f8",
+    "harness/capture_current_test.dart": "27d03ab2823223d3cc03f4d4aa475041b36efbf1dcdbfe7ebd7bcf5988184c9a"
+  },
+  "source_sha256": {
+    "lib/features/finance/secure_card_screen.dart": "449b64ff096ecfe2af48dc89d895aa50b280df27c5dcd7c7b839c2266c434d52",
+    "lib/features/cards/presentation/card_details_screen.dart": "bb9b38871fb137fdeb01ff36694668f6d2bc015dbfde01eebd904a53fb698651",
+    "test/features/finance/secure_card_screen_test.dart": "7eae2117c70b72a91f219f109cbaf1d4f5ec83e2e332d92f177088feb16e3ecd",
+    "test/features/cards/card_details_screen_test.dart": "50f9d6f29f88ab7c49435ae4ae1d270d1ddfb3f2565fc1d8d333683e7b5110ec"
+  },
+  "reference_sha256": {
+    "card-details-figma.jpg": "a38d26b3cb6c09a26a6ecbdf97c22e70778aaa8c20f1061bc53d94aed9f96577",
+    "card-details-inspector.txt": "f33ce85367ae0a3845b2ff2e62b2fa83823ceee471a8d72a31a27fa99549b042"
+  },
+  "checks": {
+    "baseline-regressions": {
+      "log": "checks/baseline-regressions.log",
+      "last_line": "  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart: baseline timeout recovery gap",
+      "expected": "Four assertion failures reproduce baseline loading/recovery gaps;no compile/load failure. Current equivalents pass."
+    },
+    "new-regressions": {
+      "log": "checks/new-regressions.log",
+      "last_line": "00:18 +46: All tests passed!"
+    },
+    "before-captures": {
+      "log": "checks/before-captures.log",
+      "last_line": "00:24 +88: All tests passed!"
+    },
+    "after-captures": {
+      "log": "checks/after-captures.log",
+      "last_line": "00:33 +88: All tests passed!"
+    },
+    "affected-tests": {
+      "log": "checks/affected-tests.log",
+      "last_line": "01:46 +503: All tests passed!",
+      "includes": "Secure-display/Card Details regressions plus all Cards,Finance and routing tests. Counts overlap;do not sum suites."
+    },
+    "analysis": {
+      "log": "checks/analysis.log",
+      "last_line": "No issues found! (ran in 7.2s)"
+    },
+    "android-build": {
+      "log": "checks/android-build.log",
+      "last_line": "✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk"
+    },
+    "before-return-assets": {
+      "log": "checks/before-return-assets.log",
+      "last_line": "00:09 +11: All tests passed!"
+    },
+    "after-return-assets": {
+      "log": "checks/after-return-assets.log",
+      "last_line": "00:10 +11: All tests passed!"
+    }
+  },
+  "reproduction_commands": {
+    "before": "flutter test docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/capture_before_test.dart",
+    "after": "flutter test docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/capture_current_test.dart",
+    "baseline": "flutter test docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/baseline_regressions_test.dart ",
+    "tests": "flutter test test/features/cards test/features/finance test/core/router",
+    "analysis": "flutter analyze lib test/features/cards test/features/finance",
+    "development_build": "flutter build apk --debug --flavor dev"
+  },
+  "development_apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "4cb7563bab17515230f313eb2eca8e792b58cce584dd6f6cbcc0c7478ee98321",
+    "bytes": 253063102
+  }
+}

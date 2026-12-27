@@ -1,0 +1,13 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/36-secure-card-display-return/harness/capture_current_test.dart
+00:00 +0: 390 return
+00:02 +1: 320 return
+00:03 +2: 360150 return
+00:04 +3: 414 return
+00:05 +4: 430200 return
+00:05 +5: landscape return
+00:06 +6: foldable return
+00:07 +7: 320200 return
+00:08 +8: notched return
+00:08 +9: notched200 return
+00:09 +10: keyboard return
+00:10 +11: All tests passed!

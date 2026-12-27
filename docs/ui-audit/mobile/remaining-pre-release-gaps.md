@@ -1,6 +1,6 @@
 # Remaining mobile gaps — pre-release review
 
-Updated2026-12-27. All478 prior canonical finding objects are retained as history;three merchant findings bring the ledger to481. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
+Updated2026-12-27. All481 prior canonical finding objects are retained as history;three secure-display findings bring the ledger to484. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
 
 ## Completed in this pass
 
@@ -22,13 +22,17 @@ Updated2026-12-27. All478 prior canonical finding objects are retained as histor
 
 [Merchant setup and confirmation](segments/35-merchant-setup-confirmation/README.md): opening-session and queued-navigation ownership,current read gates,read-only recovery after uncertain commands,explicit independent merchant identity review,automatic expiry and clear waiting/expired/confirmed/unavailable states. CARD-041–043 record confirmed gaps;CARD-022/035/038/039 carry scoped follow-ups. All478 earlier canonical objects remain exact. Account confirmation1359:24547 is a related account-linking reference,not a dedicated card-enrollment design. Dedicated design/user/native/provider acceptance remains open. No real merchant enrollment,checkout or binding was performed.
 
-## Next local candidate — C02 Secure card display and return
+## Completed — scoped C02 Secure card display and return
 
-Secure card display and return handoff: provider-frame loading/expiry/failure,explicit reveal,route/background/session cover,Back to the originating card,refresh/re-entry and responsive placeholder/error layouts. Review the whole sensitive display flow;use synthetic providers and preserve expiry/clipboard/security rules. Native WebView/provider acceptance remains separate;no real card reveal,signing or deployment. No changes to this next segment in the current pass.
+[Secure card display and return](segments/36-secure-card-display-return/README.md): bounded initialization/loading/error recovery,opening-session lease,validated provider identity/environment,request-bound privacy deadline,ancestor-route/session interruption handling,explicit return and refreshed Card Details feedback. CARD-044–046 record new gaps;CARD-006/007/008/035/038/040 have scoped follow-ups. All481 earlier canonical objects remain exact. Exact owning Card Details631:51892 was inspected;the separate secure display remains a related-pattern design extension. Provider-field readiness,real token expiry,cross-origin text/copy behavior and native/provider acceptance remain open. No real reveal or automatic clipboard copy occurred.
+
+## Next local candidate — C02 Profile media and avatar
+
+Profile media and avatar handoffs: reconcile profile entry,source selection,preview/crop,upload progress/failure,cancellation,account/session ownership and return with refreshed profile. Check compact/landscape/keyboard/large-text layouts and retained Figma Profile patterns before deciding which further gaps are confirmed. Use synthetic files and APIs;physical gallery/camera/crop permissions and real storage delivery remain separate acceptance. No work on that next segment is included here.
 
 ## Local design and visual review — C02/C05
 
-Service-order/subscription-assistance extensions now have a scoped pattern review;secure-card/settings extensions and merchant design acceptance and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
+Service-order/subscription-assistance extensions now have a scoped pattern review;settings/media/billing extensions and secure/merchant design acceptance and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
 
 ## Native acceptance — C03
 

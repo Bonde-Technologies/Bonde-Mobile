@@ -148,6 +148,11 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     }
     setState(() => _busy = true);
     try {
+      final details = _cubit.state;
+      if (details is! CardDetailLoaded ||
+          details.card.externalReferenceId == null) {
+        throw StateError('Card is not ready');
+      }
       final code = await confirmOwnedCardAction(
         context,
         owner,
@@ -158,25 +163,44 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
         final finance = getIt<CardsRepository>().finance;
         final overview = await finance.overview();
         if (!mounted || !owner.active) return;
+        final requestedAt = DateTime.now();
         final session = await finance.post(
           'cards/${widget.cardId}/display-session',
           {'passcode': code},
         );
         if (!mounted || !owner.active) return;
-        await owner.navigate(
-          () => Navigator.of(context).push<void>(
+        final environment =
+            (overview['capabilities'] as Map<String, dynamic>)['environment'];
+        if (!const ['production', 'sandbox'].contains(environment) ||
+            !validSecureCardSession(
+              session,
+              expectedCardId: details.card.externalReferenceId,
+            )) {
+          throw StateError('Invalid secure session');
+        }
+        final openingLease = CardsSessionLease(context);
+        final result = await owner.navigate<SecureCardExit>(
+          () => Navigator.of(context).push<SecureCardExit>(
             MaterialPageRoute(
               builder: (_) => SecureCardScreen(
                 session: session,
+                openingLease: openingLease,
+                expiresAt: requestedAt.add(const Duration(seconds: 90)),
+                cardLabel:
+                    '${details.card.nickname ?? 'Card'} · •••• ${details.card.cardNumberLast4}',
                 baseUrl: Uri.parse(getIt<AppConfig>().apiBaseUrl).origin,
-                production:
-                    (overview['capabilities']
-                        as Map<String, dynamic>)['environment'] ==
-                    'production',
+                production: environment == 'production',
               ),
             ),
           ),
         );
+        if (!owner.active) return;
+        getIt<UiFeedbackService>().showSnackBar(
+          result == SecureCardExit.expired
+              ? 'Secure display expired. View card details again for a new session.'
+              : 'Secure card details hidden. View again to open a new session.',
+        );
+        await _cubit.refresh(widget.cardId);
       });
     } catch (_) {
       if (owner.active) {

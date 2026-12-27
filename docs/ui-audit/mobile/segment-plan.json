@@ -13,7 +13,7 @@
   "active_segments": [
     "Agent Cards"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
   "sequence": [
     {
       "order": 1,
@@ -890,7 +890,10 @@
         "CARD-040",
         "CARD-041",
         "CARD-042",
-        "CARD-043"
+        "CARD-043",
+        "CARD-044",
+        "CARD-045",
+        "CARD-046"
       ],
       "ui_content_or_feature_ids": [
         "CARD-001",
@@ -915,7 +918,8 @@
         "CARD-033",
         "CARD-034",
         "CARD-037",
-        "CARD-043"
+        "CARD-043",
+        "CARD-046"
       ],
       "functional_ids": [
         "CARD-007",
@@ -924,7 +928,9 @@
         "CARD-039",
         "CARD-040",
         "CARD-041",
-        "CARD-042"
+        "CARD-042",
+        "CARD-044",
+        "CARD-045"
       ],
       "decision_or_verification_ids": [
         "CARD-006",
@@ -944,11 +950,12 @@
       "review_unit": "screen_segment",
       "evidence_batches": [
         "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.html",
-        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.html"
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.html",
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.html"
       ],
-      "current_part": "Complete merchant setup and confirmation owning flow",
-      "next_part": "Secure card display and return after merchant visual review",
-      "part_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+      "current_part": "Complete secure card display and return owning flow",
+      "next_part": "Profile media and avatar handoffs after secure-display review",
+      "part_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
       "contract_exception_ids": [
         "CARD-006",
         "CARD-007",
@@ -967,10 +974,10 @@
         "CARD-036"
       ],
       "remaining_scope_ids": [
-        "CARD-035",
-        "CARD-040"
+        "CARD-006",
+        "CARD-035"
       ],
-      "remaining_scope_note": "Proposed secure display design/native/provider reconciliation;not a claim of new regressions. Merchant dedicated design/user/native/provider acceptance remains open."
+      "remaining_scope_note": "Dedicated secure-provider designs and actual native/provider acceptance;not a claim that sensitive data belongs on ordinary card faces."
     },
     {
       "order": 12,
@@ -2193,10 +2200,28 @@
       "kind": "confirmed_difference",
       "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
       "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-044",
+      "kind": "implementation_flow_gap",
+      "area": "Secure display initialization and provider failures lack bounded recovery",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-045",
+      "kind": "implementation_flow_gap",
+      "area": "Queued secure display and session lifetime are not bound at request time",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-046",
+      "kind": "confirmed_difference",
+      "area": "Secure display state hierarchy and return handoff are incomplete",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
-  "total_record_count": 481,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+  "total_record_count": 484,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",

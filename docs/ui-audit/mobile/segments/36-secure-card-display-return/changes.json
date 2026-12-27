@@ -1,0 +1,23 @@
+{
+  "baseline": "a5b59e2",
+  "findings": [
+    {
+      "id": "CARD-044",
+      "area": "Secure display initialization and provider failures lack bounded recovery",
+      "change": "Initialization is awaited and guarded;host loading has a20-second timeout. Main/subframe and non-sensitive script-failure callbacks conceal the provider view,clear its DOM and show return guidance. Recovery requests a new authorized session instead of replaying a token."
+    },
+    {
+      "id": "CARD-045",
+      "area": "Queued secure display and session lifetime are not bound at request time",
+      "change": "Carry the opening lease and an absolute deadline captured before the display-token request;validate response fields,provider identity and environment. Respect the earlier request deadline in both native/document expiry. Track ancestor routes,session revision and background ownership;late initialization/page completion cannot restore concealed fields."
+    },
+    {
+      "id": "CARD-046",
+      "area": "Secure display state hierarchy and return handoff are incomplete",
+      "change": "Add rounded branded loading/error/hidden states,scrollable responsive host layout and explicit Back actions. Return only the secure route;refresh the originating card and show expiry/hidden feedback after owned return. A root hidden view can return to Cards. Full PAN/CVV remain provider-owned;no automatic clipboard copy."
+    }
+  ],
+  "preserved_original_findings": 481,
+  "total_findings": 484,
+  "next": "Profile media and avatar handoffs: reconcile profile entry,source selection,preview/crop,upload progress/failure,cancellation,account/session ownership and return with refreshed profile. Check compact/landscape/keyboard/large-text layouts and retained Figma Profile patterns before deciding which further gaps are confirmed. Use synthetic files and APIs;physical gallery/camera/crop permissions and real storage delivery remain separate acceptance. No work on that next segment is included here."
+}

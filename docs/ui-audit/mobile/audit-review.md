@@ -1,3 +1,7 @@
+## Current secure-display reconciliation — 2026-12-27
+
+Secure card display and return is implemented on feat/mobile-figma-ui-remediation with bounded loading/recovery,opening-session and request deadline fences,ancestor-route concealment,refreshed return and responsive before/after evidence. All481 prior canonical objects remain exact;CARD-044–046 bring the ledger to484. [Review](segments/36-secure-card-display-return/README.md). Related design,user/native/provider acceptance remain open. Next proposed: Profile media and avatar handoffs;not started. Signing and deployment remain deferred.
+
 ## Current merchant reconciliation — 2026-12-27
 
 Merchant setup and confirmation is implemented on feat/mobile-figma-ui-remediation with explicit identity review,current read gates,account/revision fences and responsive before/after evidence. All478 earlier canonical objects remain exact;CARD-041–043 bring the historical ledger to481. [Review](segments/35-merchant-setup-confirmation/README.md). CARD-022/035 dedicated design and visual/native/provider acceptance remain open. Next proposed: secure card display and return;no work started on that segment. Signing and deployment stay deferred.
