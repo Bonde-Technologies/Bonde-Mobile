@@ -1,0 +1,5 @@
+{"batch": 1, "harnesses": ["01-splash-onboarding_test.dart", "02-login-signup_test.dart", "03-forgot-password_test.dart", "04-email-phone-verification_test.dart"], "exit_code": 0, "seconds": 48.0, "log": "checks/sweep-1.log"}
+{"batch": 2, "harnesses": ["05-biometrics-setup_test.dart", "06-biometrics-scans_test.dart", "07-biometrics-results_test.dart", "10-biometrics-enrollment_test.dart"], "exit_code": 0, "seconds": 94.8, "log": "checks/sweep-2.log"}
+{"batch": 3, "harnesses": ["11-passcode-create-confirm_test.dart", "12-passcode-entry_test.dart", "13-passcode-success_test.dart", "14-kyc-entry_test.dart"], "exit_code": 0, "seconds": 101.1, "log": "checks/sweep-3.log"}
+{"batch": 4, "harnesses": ["15-kyc-submission_test.dart", "17-unified-banking-details_test.dart", "20-home-complete_test.dart", "21-ai-complete_test.dart"], "exit_code": 0, "seconds": 127.9, "log": "checks/sweep-4.log"}
+{"batch": 5, "harnesses": ["22-agent-cards-complete_test.dart", "23-approval-center-complete_test.dart", "24-notifications-complete_test.dart", "25-wallet-complete_test.dart"], "exit_code": 0, "seconds": 181.3, "log": "checks/sweep-5.log"}

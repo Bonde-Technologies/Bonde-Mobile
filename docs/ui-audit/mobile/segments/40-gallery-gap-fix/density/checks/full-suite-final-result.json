@@ -1,0 +1,9 @@
+{
+  "framework_complete": true,
+  "framework_outcome": "all_tests_passed",
+  "passed": 2153,
+  "skipped": 2,
+  "outer_exec_exit": 143,
+  "flutter_cli_exit": null,
+  "note": "Complete Flutter All tests passed report is retained. The outer exec session ended 143 before the shell wrote a CLI exit file; do not assert CLI exit 0."
+}

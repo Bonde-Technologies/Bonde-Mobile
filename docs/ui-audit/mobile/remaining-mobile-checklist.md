@@ -1,14 +1,26 @@
-# One remaining mobile UI checklist
+# Mobile UI final checklist
 
-Updated 2026-12-27 on `feat/mobile-figma-ui-remediation`. [One consolidated segment: changes, checks and all before/after images](segments/40-gallery-gap-fix/README.md) · [Full comparison gallery](segments/40-gallery-gap-fix/review.html).
+Updated 2026-12-27 on `feat/mobile-figma-ui-remediation`.
 
-**Eight confirmed gaps are implemented. Fourteen adapted-state groups are ready for your visual confirmation.** [Focused 14-group screen review](segments/40-gallery-gap-fix/adapted-review/index.html) · [Differences and approval details](segments/40-gallery-gap-fix/adapted-review/review.md). These are one combined UI segment. Unchecked APP items below ask for visual acceptance of the linked screens; they do not mean fourteen new implementation segments are being proposed.
+**The eight prior fixes and fourteen adapted UI groups are approved.** Your remaining request is to remove the global compact-density reduction while keeping responsive reflow. [Current density before/after gallery](segments/40-gallery-gap-fix/density/index.html) · [Changes and verification](segments/40-gallery-gap-fix/density/README.md) · [Approval record](segments/40-gallery-gap-fix/density/approval.json).
 
-You requested UI confirmation and explicitly asked to skip live/provider acceptance because no sandbox account is available. The six VAL groups remain deferred by that instruction and do not block this UI review. Signing, public association publication, deployment and stores remain deferred.
+This remains one consolidated mobile UI segment. There are no additional planned reconciliation segments. The density correction is implemented and verified; its new before/after images are supplied separately from the approval already given to the previous review. Only the six VAL and three DEF groups below remain deferred.
 
-The 499 historical audit findings remain unchanged. The [original dated gallery review](final-gallery-review/review.json) is preserved; the current checkbox list below is the single live checklist. Its pre-fix version is retained in this segment’s `before-source` folder.
+The six native/provider acceptance groups and three release gates remain deferred. Signing and deployment are not authorized by visual approval. All 499 historical audit findings remain unchanged; they are historical observations, not a new unfixed-defect count. This file is the single current checklist.
 
-## Confirmed fixes — implemented, pending your image review
+## Final density correction — implemented and verified
+
+- [x] **DENS-001 — Restore authored Figma density at 390×844.** Removed the global 0.9 layout/font reduction and the theme text multiplier. Dimensions, radii and typography now use their authored values at the reference viewport. Standard page titles explicitly use the live Figma Top Section value, Geist 16px/500 with 100% line height, rather than inherited Material titleLarge sizing. Preserve narrow-screen scaling, OS TextScaler, scrolling, large-text reflow, tap targets, selected-tab reveal and the 600px content cap. The already calibrated Auth 30/14px, Home 34px balance / 144px card and credit-pack 28px / 56px action / 16px radius / 20px padding remain unchanged. [Before/after gallery](segments/40-gallery-gap-fix/density/index.html).
+
+| Shared reference token at 390×844 | Before | After |
+| --- | --- | --- |
+| Horizontal/vertical 16px spacing | 14.4px | 16px |
+| 16px radius | 14.4px | 16px |
+| 24px authored type | 21.6px | 24px |
+| Theme body-large type | 14.4px | 16px |
+| Standard page title (Figma: 16px / 500) | 19.8px inherited | 16px / 500 explicit |
+
+## Confirmed fixes — implemented and approved
 
 - [x] **FGR-001 — Separate Agent Cards consistently and correct the earlier separation claim.** Removed the portrait Stack. Every Agent Card is fully visible with a 12px gap; each keeps its own navigation and masked details. [Before/after](segments/40-gallery-gap-fix/comparisons/cards-separated.png).
 
@@ -26,7 +38,7 @@ The 499 historical audit findings remain unchanged. The [original dated gallery 
 
 - [x] **FGR-008 — Keep monetary values readable at large text.** Home, Wallet, transaction details and receipt amounts stay on one line with unchanged precision and OS font scaling. Oversized values have a visible horizontal scrollbar and the entire amount in semantics. Receipt exports render the complete amount independently of UI scroll position. [Before/after](segments/40-gallery-gap-fix/comparisons/home-amount.png).
 
-## Measured density at 390px / 100% text
+## Earlier eight-fix measurements — retained record
 
 | Component | Figma | Before | After |
 | --- | --- | --- | --- |
@@ -38,64 +50,39 @@ The 499 historical audit findings remain unchanged. The [original dated gallery 
 | Pack radius / padding | 16px / 20px | 14.4px / 18px | 16px / 20px |
 | Selected pack border | #FF4B00 | #FF5722 | #FF4B00 |
 
-At 320px / 200% text, the pack primary action grows to 72px and surface radius/padding stay 16px/20px. The OS text scale is preserved. Large monetary values scroll horizontally rather than split inside number groups. The shared compact helpers remain for components outside these reference-calibrated widgets; this is not a claim that every app-only variant has an exact Figma frame.
+At 320px / 200% text, the pack primary action grows to 72px and surface radius/padding stay 16px/20px. The OS text scale is preserved. Large monetary values scroll horizontally rather than split inside number groups. The global compact reduction has now been removed. This does not turn app-only states into exact dedicated Figma frames; those adapted treatments were approved in the review.
 
-## Adapted states — your visual confirmation
+## Adapted states — approved
 
-Each group follows its owning Figma component patterns while keeping the supported API/product behavior. Related Figma references and all state variants remain in the [dated review](final-gallery-review/review.json) and [new full gallery](segments/40-gallery-gap-fix/review.html). User approval is not inferred from completing implementation or passing tests.
+Your message “I approve all that needs approval” accepts the reviewed adapted UI states and the prior eight implemented fixes. The [approval record](segments/40-gallery-gap-fix/density/approval.json) preserves that scope. The [earlier review](segments/40-gallery-gap-fix/adapted-review/index.html) is a dated snapshot; its unapproved labels are historical and are superseded here. Your request replaces the remaining compact-density exception with the correction below.
 
-- [ ] **APP-001 — Biometric setup, capability and result states.** Kept the established setup/result surface and native-authoritative copy; corrected compact headings and inherited action typography. [Updated screen](segments/40-gallery-gap-fix/sweep/after/07-biometrics-results/after/face-failure-top-320x568-text200.png).
+- [x] **APP-001 — Biometric setup, capability and result states.** Kept the established setup/result surface and native-authoritative copy; corrected compact headings and inherited action typography. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/07-biometrics-results/after/face-failure-top-320x568-text200.png).
 
-- [ ] **APP-002 — Authentication, passcode and security recovery.** Retained matching Auth geometry, email-only login, supported OTP contracts and passcode/security copy. Shared recovery actions now wrap at full OS scale. [Updated screen](segments/40-gallery-gap-fix/sweep/after/13-passcode-success/after/handoff-retry-top-390x844.png).
+- [x] **APP-002 — Authentication, passcode and security recovery.** Retained matching Auth geometry, email-only login, supported OTP contracts and passcode/security copy. Shared recovery actions now wrap at full OS scale. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/13-passcode-success/after/handoff-retry-top-390x844.png).
 
-- [ ] **APP-003 — BVN/NIN banking adaptation and timeline.** Retained the approved active-BVN/explanatory-NIN banking journey, required prefilled legal fields and consent. Used the common reference-sized actions and panel treatment across receipt/timeline/recovery states. [Updated screen](segments/40-gallery-gap-fix/sweep/after/15-kyc-submission/after/accepted-top-390x844.png).
+- [x] **APP-003 — BVN/NIN banking adaptation and timeline.** Retained the approved active-BVN/explanatory-NIN banking journey, required prefilled legal fields and consent. Used the common reference-sized actions and panel treatment across receipt/timeline/recovery states. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/15-kyc-submission/after/accepted-top-390x844.png).
 
-- [ ] **APP-004 — Home and Wallet operational states.** Kept accurate unavailable/stale/operational states; corrected balance display and large-text quick-action wrapping, and replaced the operation receipt’s white card/typed logo with dark receipt paper and the exported Bonde wordmark. It remains an operation record, not invented settlement proof. [Updated screen](segments/40-gallery-gap-fix/sweep/after/25-wallet-complete/after/390x844-1.0-k0-operation-receipt.png).
+- [x] **APP-004 — Home and Wallet operational states.** Kept accurate unavailable/stale/operational states; corrected balance display and large-text quick-action wrapping, and replaced the operation receipt’s white card/typed logo with dark receipt paper and the exported Bonde wordmark. It remains an operation record, not invented settlement proof. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/25-wallet-complete/after/390x844-1.0-k0-operation-receipt.png).
 
-- [ ] **APP-005 — AI, service orders and subscription assistance.** Kept the approved assisted AI journey and Inter heading substitute; applied shared action geometry and readable labels to service/subscription/reminder recovery. No unsupported integration is represented as available. [Updated screen](segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/390-assistance-new-top.png).
+- [x] **APP-005 — AI, service orders and subscription assistance.** Kept the approved assisted AI journey and Inter heading substitute; applied shared action geometry and readable labels to service/subscription/reminder recovery. No unsupported integration is represented as available. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/33-service-orders-subscription-assistance/after/390-assistance-new-top.png).
 
-- [ ] **APP-006 — Card availability, merchant setup and protected display.** Separated Agent Cards consistently. Retained capacity, merchant confirmation and secure display concealment/ownership states; shared recovery actions use the same readable button contract. [Updated screen](segments/40-gallery-gap-fix/sweep/after/22-agent-cards-complete/after/390x844-1.0-k0-cards-list-filled.png).
+- [x] **APP-006 — Card availability, merchant setup and protected display.** Separated Agent Cards consistently. Retained capacity, merchant confirmation and secure display concealment/ownership states; shared recovery actions use the same readable button contract. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/22-agent-cards-complete/after/390x844-1.0-k0-cards-list-filled.png).
 
-- [ ] **APP-007 — Approval Center decision and retry states.** Retained current-review, context/rule disclosure and passcode retry semantics. Pending/approved/declined/error action layouts inherit the consistent action sizing and font fallback. [Updated screen](segments/40-gallery-gap-fix/sweep/after/23-approval-center-complete/after/390x844-1.0-k0-approval-actual-authorization-detail.png).
+- [x] **APP-007 — Approval Center decision and retry states.** Retained current-review, context/rule disclosure and passcode retry semantics. Pending/approved/declined/error action layouts inherit the consistent action sizing and font fallback. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/23-approval-center-complete/after/390x844-1.0-k0-approval-actual-authorization-detail.png).
 
-- [ ] **APP-008 — Notification permission, counts and recovery.** Reflowed large-text tabs into full-width choices; retained honest unavailable counts, read failures and permission status. Shared filled actions now have bundled fonts. [Updated screen](segments/40-gallery-gap-fix/sweep/after/24-notifications-complete/after/320x568-2.0-k0-count-unavailable.png).
+- [x] **APP-008 — Notification permission, counts and recovery.** Reflowed large-text tabs into full-width choices; retained honest unavailable counts, read failures and permission status. Shared filled actions now have bundled fonts. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/24-notifications-complete/after/320x568-2.0-k0-count-unavailable.png).
 
-- [ ] **APP-009 — Transactions, receipt variants and share/help flows.** Kept the dark transaction receipt and exact wordmark. Made detail/receipt amounts unbroken on screen and complete in exports; retained source status, fees, IDs and help/share ownership. [Updated screen](segments/40-gallery-gap-fix/sweep/after/26-transactions-receipts-complete/after/390x844-1.0-k0-receipt-ai_credit_purchase.png).
+- [x] **APP-009 — Transactions, receipt variants and share/help flows.** Kept the dark transaction receipt and exact wordmark. Made detail/receipt amounts unbroken on screen and complete in exports; retained source status, fees, IDs and help/share ownership. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/26-transactions-receipts-complete/after/390x844-1.0-k0-receipt-ai_credit_purchase.png).
 
-- [ ] **APP-010 — Profile additions and Support.** Restored Profile/Support group, row, icon, title and spacing tokens. Long actions wrap and large-text trailing controls move below labels; ticket states retain their real status and reply/contact behavior. [Updated screen](segments/40-gallery-gap-fix/sweep/after/34-support-ticket-contact-handoffs/after/390-ticket-open-top.png).
+- [x] **APP-010 — Profile additions and Support.** Restored Profile/Support group, row, icon, title and spacing tokens. Long actions wrap and large-text trailing controls move below labels; ticket states retain their real status and reply/contact behavior. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/34-support-ticket-contact-handoffs/after/390-ticket-open-top.png).
 
-- [ ] **APP-011 — Avatar selection and upload recovery.** Kept the existing preview/crop/Save/Cancel and uncertain-upload hierarchy. Applied shared action sizing and Profile geometry without adding a new picker design or auto-saving media. [Updated screen](segments/40-gallery-gap-fix/sweep/after/37-profile-media-avatar/after/390-preview.png).
+- [x] **APP-011 — Avatar selection and upload recovery.** Kept the existing preview/crop/Save/Cancel and uncertain-upload hierarchy. Applied shared action sizing and Profile geometry without adding a new picker design or auto-saving media. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/37-profile-media-avatar/after/390-preview.png).
 
-- [ ] **APP-012 — Light/System appearance and preference feedback.** Used the same component geometry for dark/light/System settings and regional/preference feedback; reflowed large-text toggle rows. Kept denied/unregistered push and uncertain-save explanations truthful. [Updated screen](segments/40-gallery-gap-fix/sweep/after/38-profile-appearance-preferences/after/390-settings-light.png).
+- [x] **APP-012 — Light/System appearance and preference feedback.** Used the same component geometry for dark/light/System settings and regional/preference feedback; reflowed large-text toggle rows. Kept denied/unregistered push and uncertain-save explanations truthful. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/38-profile-appearance-preferences/after/390-settings-light.png).
 
-- [ ] **APP-013 — Billing, plan and credit variants.** Matched measured pack tokens, selected/unselected minima and spacing; preserved actual entitlement/fee data and per-credit arithmetic. Pending/history/manual-renewal/unsupported-card states retain the established billing feedback pattern. [Updated screen](segments/40-gallery-gap-fix/billing/after/390-packs.png).
+- [x] **APP-013 — Billing, plan and credit variants.** Matched measured pack tokens, selected/unselected minima and spacing; preserved actual entitlement/fee data and per-credit arithmetic. Pending/history/manual-renewal/unsupported-card states retain the established billing feedback pattern. [Updated screen](segments/40-gallery-gap-fix/density/billing/after/390-packs.png).
 
-- [ ] **APP-014 — Large-text navigation, reflow and final family sign-off.** Added visible navigation scrollbars at large text and automatically reveals the selected destination on open/change. Kept complete labels, actual OS scaling and normal Figma navigation at standard text; rechecked short, notched, keyboard and wide layouts. [Updated screen](segments/40-gallery-gap-fix/sweep/after/28-mobile-integration-signoff/after/320x568-2.0-k0-home.png).
-
-## Final adapted-state review — 2026-12-27
-
-This is the last planned UI review, together with confirmation of the eight implemented FGR fixes. No additional reconciliation segments are proposed. Review corrections remain in this checklist. The six VAL and three DEF groups remain deferred; UI approval will not close them.
-
-The focused review contains **43 current full-screen views and 14 owning Figma references**. The reference images come from the earlier scoped Figma inspections; current node navigation remained loading after the live Settings inspection. No user approval is recorded. A family reference does not establish an exact frame for every added state.
-
-**APP-014 remains an explicit open design decision:** `BondeMetrics.compactScale=0.9` still affects components outside the calibrated Auth/Home/pack/Profile values. A blanket exact-density claim is not justified. Recommend owning Figma values at normal text wherever a measured difference remains, while retaining accessible reflow. Review this separately from the horizontal large-text amount/navigation interactions.
-
-| Group | Still needs visual acceptance |
-| --- | --- |
-| [APP-001 — Biometrics](segments/40-gallery-gap-fix/adapted-review/index.html#APP-001) | Accept the neutral result wording, unavailable/cancelled guidance, Retry/close hierarchy and large-text sheet. |
-| [APP-002 — Auth, passcode and security recovery](segments/40-gallery-gap-fix/adapted-review/index.html#APP-002) | Accept inline retry/error copy, its position above the keypad, and the scrolled action view. |
-| [APP-003 — BVN/NIN and banking timeline](segments/40-gallery-gap-fix/adapted-review/index.html#APP-003) | Confirm identifier card appearance, required-detail/consent presentation and the pending/recorded timeline with Continue consent, Refresh status and Back to home. |
-| [APP-004 — Home and Wallet operational states](segments/40-gallery-gap-fix/adapted-review/index.html#APP-004) | Accept the extra status panels, operation receipt information and dashboard recovery controls. |
-| [APP-005 — AI, service orders and subscription assistance](segments/40-gallery-gap-fix/adapted-review/index.html#APP-005) | Accept the assistance panel, official-service action, reminder controls and order status/receipt presentation. |
-| [APP-006 — Cards, merchant setup and protected display](segments/40-gallery-gap-fix/adapted-review/index.html#APP-006) | Confirm separated masked cards, type/status badges, merchant confirmation and protected-display loading/hidden/error/return layouts. |
-| [APP-007 — Approval Center](segments/40-gallery-gap-fix/adapted-review/index.html#APP-007) | Accept the longer Security Review detail, disclosure panels, action placement and retry wording. |
-| [APP-008 — Notifications](segments/40-gallery-gap-fix/adapted-review/index.html#APP-008) | Accept unavailable-count feedback, permission/recovery panels, detail handoffs and vertically stacked large-text tabs. |
-| [APP-009 — Transactions and receipts](segments/40-gallery-gap-fix/adapted-review/index.html#APP-009) | Accept type-specific receipt rows, pending/failure labels, share/help actions and the large-amount presentation. |
-| [APP-010 — Profile and Support](segments/40-gallery-gap-fix/adapted-review/index.html#APP-010) | Accept the ticket conversation/reply design, metadata density, contact handoffs and additional Settings/Security entries. |
-| [APP-011 — Avatar and media](segments/40-gallery-gap-fix/adapted-review/index.html#APP-011) | Accept the square crop UI, slider controls, action order and saved/uncertain/error feedback. |
-| [APP-012 — Appearance and preferences](segments/40-gallery-gap-fix/adapted-review/index.html#APP-012) | Accept light-mode background/group/icon/selection colors, regional feedback and permission/save-status explanations. |
-| [APP-013 — Billing, plan and credit variants](segments/40-gallery-gap-fix/adapted-review/index.html#APP-013) | Accept actual entitlement/fee/payment-method presentation, manual-renewal/history/pending feedback and unsupported saved-card guidance. |
-| [APP-014 — Density, responsive reflow and navigation](segments/40-gallery-gap-fix/adapted-review/index.html#APP-014) | Decide whether to retain the remaining compact density or restore component values to their owning Figma tokens. Separately confirm large-text amount/nav scrolling, reflow and the 600px wide-content cap. |
+- [x] **APP-014 — Approved responsive adaptation; density correction.** Added visible navigation scrollbars at large text and automatically reveals the selected destination on open/change. Kept complete labels, actual OS scaling and normal Figma navigation at standard text; rechecked short, notched, keyboard and wide layouts. [Updated screen](segments/40-gallery-gap-fix/density/sweep/after/28-mobile-integration-signoff/after/320x568-2.0-k0-home.png).
 
 ## Native/provider checks — deferred by your UI-only instruction
 

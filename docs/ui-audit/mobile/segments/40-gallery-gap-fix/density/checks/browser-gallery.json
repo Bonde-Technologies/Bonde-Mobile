@@ -1,0 +1,10 @@
+{
+  "total_gallery_pairs": 6564,
+  "filter_test": "22-agent-cards-complete / 390x844-1.0-k0-cards-list-filled",
+  "visible_pairs": 1,
+  "loaded_images": 3,
+  "broken_images": 0,
+  "comparison_expanded": true,
+  "node_js_syntax": "passed for gallery.js and gallery-data.js",
+  "preview": "localhost only; gallery kept open as a deliverable"
+}

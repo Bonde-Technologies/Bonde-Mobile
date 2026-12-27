@@ -1,0 +1,45 @@
+{
+  "auth_390_1x": {
+    "headingFont": 30.0,
+    "subtitleFont": 14.0,
+    "headingLineHeightMultiplier": 1.2,
+    "subtitleLineHeightMultiplier": 1.5,
+    "actionHeight": 56.0
+  },
+  "home_390_1x": {
+    "balanceFont": 34.0,
+    "cardHeight": 144.0
+  },
+  "packs_390_1.0x": {
+    "headingFontBeforeOSTextScaling": 28.0,
+    "renderedContinueHeight": 56.0,
+    "continueFontBeforeOSTextScaling": 16.0,
+    "cardRadius": 16.0,
+    "unselectedCardHeight": 147.0,
+    "cardWidth": 358.0,
+    "cardPadding": 20.0,
+    "dsW16": 16.0,
+    "dsSp24": 24.0,
+    "pageHeaderFontBeforeOSTextScaling": 16.0,
+    "pageHeaderWeight": 500,
+    "pageHeaderLineHeight": 1.0,
+    "selectedBorderArgb": "ffff4b00",
+    "selectedCardHeight": 127.0
+  },
+  "packs_320_2.0x": {
+    "headingFontBeforeOSTextScaling": 28.0,
+    "renderedContinueHeight": 72.0,
+    "continueFontBeforeOSTextScaling": 16.0,
+    "cardRadius": 16.0,
+    "unselectedCardHeight": 309.0,
+    "cardWidth": 288.0,
+    "cardPadding": 20.0,
+    "dsW16": 13.128205128205128,
+    "dsSp24": 19.692307692307693,
+    "pageHeaderFontBeforeOSTextScaling": 16.0,
+    "pageHeaderWeight": 500,
+    "pageHeaderLineHeight": 1.0,
+    "selectedBorderArgb": "ffff4b00",
+    "selectedCardHeight": 289.0
+  }
+}

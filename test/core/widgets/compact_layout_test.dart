@@ -23,7 +23,12 @@ void main() {
         MaterialApp(
           home: Builder(
             builder: (context) {
-              sizes = [context.dsW(100), context.dsH(100), context.dsSp(32)];
+              sizes = [
+                context.dsW(100),
+                context.dsH(100),
+                context.dsSp(32),
+                context.dsR(16),
+              ];
               expect(context.dsSp(12), greaterThanOrEqualTo(12));
               return const SizedBox.shrink();
             },
@@ -34,15 +39,34 @@ void main() {
     }
 
     final baseline = await measure(const Size(390, 844));
-    expect(baseline[2], lessThan(32));
+    expect(baseline, [100, 100, 32, 16]);
     expect(await measure(const Size(430, 932)), baseline);
     expect(await measure(const Size(768, 1024)), baseline);
     await measure(const Size(320, 568));
   });
 
+  test(
+    'light and dark themes retain reference type sizes and glyph fallback',
+    () {
+      for (final theme in [BondeTheme.light(), BondeTheme.dark()]) {
+        expect(theme.textTheme.bodyLarge!.fontSize, 16);
+        expect(theme.textTheme.bodyMedium!.fontSize, 14);
+        expect(theme.textTheme.headlineSmall!.fontSize, 24);
+        expect(theme.textTheme.bodyLarge!.fontFamily, 'Geist');
+        expect(
+          theme.textTheme.bodyLarge!.fontFamilyFallback,
+          contains('Inter'),
+        );
+        expect(theme.appBarTheme.titleTextStyle!.fontSize, 16);
+        expect(theme.appBarTheme.titleTextStyle!.fontWeight, FontWeight.w500);
+        expect(theme.appBarTheme.titleTextStyle!.height, 1);
+      }
+    },
+  );
+
   for (final dark in [false, true]) {
     testWidgets(
-      'compact form keeps full tap targets in ${dark ? 'dark' : 'light'} mode',
+      'reference-density form keeps full tap targets in ${dark ? 'dark' : 'light'} mode',
       (tester) async {
         final controller = TextEditingController();
         addTearDown(controller.dispose);
