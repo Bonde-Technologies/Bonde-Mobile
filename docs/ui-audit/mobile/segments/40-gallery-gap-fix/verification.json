@@ -23,7 +23,7 @@
   },
   "artifact_sha256": {
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/.gitattributes": "f84a82eafda31087c72d6deb4e720350486e98c9f2f3bf98ee225d9bdc8ec3c6",
-    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/README.md": "6da135b21838f9624d37bb168619a0247b01c591002f7d30a05b0fbb342634b9",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/README.md": "85b613413dde5f76613045ff8907ea70f62a49f1a290d06c46fbb1adf991d8d6",
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/before-source/lib/core/theme/app_theme.dart.txt": "38c14e2438ec4c71c83c9922586429333e40fd368e3198731ab49936726662e7",
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/before-source/lib/core/widgets/bonde_bottom_nav_bar.dart.txt": "d87c08a882f2ce3af7d4d5ea039c440199424dceff84bc369e370d74e8ddd533",
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/before-source/lib/core/widgets/bonde_button.dart.txt": "8eea7b95592736050f0a78cd82f5f27032be458d345ea15ef1460352f88e0317",
@@ -6735,11 +6735,28 @@
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/38-profile-appearance-preferences/after/notched200-save-error.png": "4b1da4bc7cc79b58b44897eb7819ffe9187091919a41cfa7c2d8267e4fe0349a",
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/38-profile-appearance-preferences/after/notched200-settings-light.png": "4fa31d79f7e399b24662b5eca07b44705d3237329ff4ab9c20b3f2a522ccd81d",
     "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/38-profile-appearance-preferences/after/notched200-timezone-sheet.png": "c5c50d4b1fb8c8bf822b1a922524e8f6a4bd4654476c93e8a303bd744aadf697",
-    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/verify_segment.py": "556c7e6c4d93103c965f8178ead9c120cf006e5154900201aed418d2b96e5be1",
-    "docs/ui-audit/mobile/remaining-mobile-checklist.md": "ef0284854ee28340a12172517b3d0fed50abce62e5bd85a60db4954a5706b0bc",
-    "build/app/outputs/flutter-apk/app-dev-debug.apk": "03b7efa390335fbcd776bed00f7a1219886b315c2aca17df963a927743c21db2"
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/verify_segment.py": "d1e9509f31d03f70705471c770b466a9513e3a6b60016ba8456f76cc1a0e9a85",
+    "docs/ui-audit/mobile/remaining-mobile-checklist.md": "956a491410901c1b168a8c2172e2abf6256ae21c6f81617147c5f4baf4569b34",
+    "build/app/outputs/flutter-apk/app-dev-debug.apk": "03b7efa390335fbcd776bed00f7a1219886b315c2aca17df963a927743c21db2",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/source-images.json": "237422fd076a638f47ea965576325b74cd15a80c7c8a29f0369f06676c007295",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/validate_review.py": "3283ecf8f7ae0be860a24009e2f18a2cd2717055901c6d38cace9cdfc3c9b03d",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/review.md": "6c348f6e6f5a240283ab4006a1ba5876332f959366921b2990c603afd9bf4c7b",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/groups-01-07.jpg": "89ae9289b6b9c2e9b4b5e04113a51a9664dd479738ea4b6cf6267dfb804f1ca8",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/groups-08-14.jpg": "b41f151a6c44f8baa8d8eea98575b48bd1ff2a9ea06284aceda835a024a30d36",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/index.html": "6d359c4c3e8ec89249cae3e13fd0b951e9bb509c6fedb5bf197f622bbfa8ac30",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/review.json": "9869591a6709fe130797a35f6a68730769385f6dd73e4c76af7c11b9ffb2d54e",
+    "docs/ui-audit/mobile/segments/40-gallery-gap-fix/adapted-review/browser-check.json": "97624e7975fafc69f2367fdd4c835dc6f437d7798efedd674244325e14a81da3"
   },
   "native_provider_acceptance": "deferred_by_user_ui_only",
   "signing": "deferred",
-  "deployment": "deferred"
+  "deployment": "deferred",
+  "adapted_review_followup": {
+    "implementation_commit": "7841f768",
+    "groups": 14,
+    "current_screen_views": 43,
+    "approval_recorded": false,
+    "application_changes": false,
+    "reference_provenance": "Prior retained Figma reference captures; live Settings inspected, subsequent node navigation remained loading.",
+    "density": "APP-014 compactScale=0.9 exception remains unapproved."
+  }
 }

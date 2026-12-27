@@ -43,3 +43,7 @@ The gallery has **6,564 current images**, including **6,552 paired images**. All
 Raw initial diagnostics are retained. The billing collection's single recorder type error is corrected in its focused rerun; the 101 flow/capture cases passed. Four Support taps needed text-field focus to settle before revealing Send reply; all four pass targeted reruns with hit testing enabled. An inherited legacy Profile comparison fixture is archived; identical capture bodies and per-configuration ordering prove that final Profile frames are current-widget replays. A reminder helper initially wrote 44 new captures to the old folder; those bytes were moved here and every historical PNG restored exactly from the baseline. See `checks/profile-provenance.json` and `checks/reminder-evidence-relocation.json`.
 
 Some long-running outer orchestration processes received SIGTERM after completed Flutter reports. Raw exit codes are retained separately from the complete test reports and focused reruns; interrupted outer processes are not relabelled as zero-exit runs.
+
+## Focused adapted-state review
+
+The [14-group screen review](adapted-review/index.html) and [written approval details](adapted-review/review.md) link 43 current full-screen views with their owning Figma references. All fourteen groups remain awaiting user confirmation. The remaining compact-density exception and large-text interaction choices are explicit in APP-014. This is a review follow-up in the same consolidated segment; application source, provider acceptance, signing and deployment are unchanged.

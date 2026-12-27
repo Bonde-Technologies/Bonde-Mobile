@@ -60,7 +60,7 @@ assert len(re.findall(r"^- \[ \] \*\*APP-", checklist.read_text(), re.M)) == 14
 for document in [checklist, HERE / "README.md"]:
     for target in re.findall(r"\]\(([^)]+)\)", document.read_text()):
         if "://" not in target:
-            assert (document.parent / target).is_file(), (document, target)
+            assert (document.parent / target.split("#", 1)[0]).is_file(), (document, target)
 assert all(x.get("passed", x["exit_code"] == 0) for x in read("checks/sweep-results.json"))
 assert len(read("checks/sweep-results.json")) == 8
 assert proof["checks"]["full_regression"] == "passed"

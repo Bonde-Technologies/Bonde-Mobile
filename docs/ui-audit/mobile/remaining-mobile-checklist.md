@@ -2,7 +2,7 @@
 
 Updated 2026-12-27 on `feat/mobile-figma-ui-remediation`. [One consolidated segment: changes, checks and all before/after images](segments/40-gallery-gap-fix/README.md) · [Full comparison gallery](segments/40-gallery-gap-fix/review.html).
 
-**Eight confirmed gaps are implemented. Fourteen adapted-state groups are ready for your visual confirmation.** These are one combined UI segment. Unchecked APP items below ask for visual acceptance of the linked screens; they do not mean fourteen new implementation segments are being proposed.
+**Eight confirmed gaps are implemented. Fourteen adapted-state groups are ready for your visual confirmation.** [Focused 14-group screen review](segments/40-gallery-gap-fix/adapted-review/index.html) · [Differences and approval details](segments/40-gallery-gap-fix/adapted-review/review.md). These are one combined UI segment. Unchecked APP items below ask for visual acceptance of the linked screens; they do not mean fourteen new implementation segments are being proposed.
 
 You requested UI confirmation and explicitly asked to skip live/provider acceptance because no sandbox account is available. The six VAL groups remain deferred by that instruction and do not block this UI review. Signing, public association publication, deployment and stores remain deferred.
 
@@ -71,6 +71,31 @@ Each group follows its owning Figma component patterns while keeping the support
 - [ ] **APP-013 — Billing, plan and credit variants.** Matched measured pack tokens, selected/unselected minima and spacing; preserved actual entitlement/fee data and per-credit arithmetic. Pending/history/manual-renewal/unsupported-card states retain the established billing feedback pattern. [Updated screen](segments/40-gallery-gap-fix/billing/after/390-packs.png).
 
 - [ ] **APP-014 — Large-text navigation, reflow and final family sign-off.** Added visible navigation scrollbars at large text and automatically reveals the selected destination on open/change. Kept complete labels, actual OS scaling and normal Figma navigation at standard text; rechecked short, notched, keyboard and wide layouts. [Updated screen](segments/40-gallery-gap-fix/sweep/after/28-mobile-integration-signoff/after/320x568-2.0-k0-home.png).
+
+## Final adapted-state review — 2026-12-27
+
+This is the last planned UI review, together with confirmation of the eight implemented FGR fixes. No additional reconciliation segments are proposed. Review corrections remain in this checklist. The six VAL and three DEF groups remain deferred; UI approval will not close them.
+
+The focused review contains **43 current full-screen views and 14 owning Figma references**. The reference images come from the earlier scoped Figma inspections; current node navigation remained loading after the live Settings inspection. No user approval is recorded. A family reference does not establish an exact frame for every added state.
+
+**APP-014 remains an explicit open design decision:** `BondeMetrics.compactScale=0.9` still affects components outside the calibrated Auth/Home/pack/Profile values. A blanket exact-density claim is not justified. Recommend owning Figma values at normal text wherever a measured difference remains, while retaining accessible reflow. Review this separately from the horizontal large-text amount/navigation interactions.
+
+| Group | Still needs visual acceptance |
+| --- | --- |
+| [APP-001 — Biometrics](segments/40-gallery-gap-fix/adapted-review/index.html#APP-001) | Accept the neutral result wording, unavailable/cancelled guidance, Retry/close hierarchy and large-text sheet. |
+| [APP-002 — Auth, passcode and security recovery](segments/40-gallery-gap-fix/adapted-review/index.html#APP-002) | Accept inline retry/error copy, its position above the keypad, and the scrolled action view. |
+| [APP-003 — BVN/NIN and banking timeline](segments/40-gallery-gap-fix/adapted-review/index.html#APP-003) | Confirm identifier card appearance, required-detail/consent presentation and the pending/recorded timeline with Continue consent, Refresh status and Back to home. |
+| [APP-004 — Home and Wallet operational states](segments/40-gallery-gap-fix/adapted-review/index.html#APP-004) | Accept the extra status panels, operation receipt information and dashboard recovery controls. |
+| [APP-005 — AI, service orders and subscription assistance](segments/40-gallery-gap-fix/adapted-review/index.html#APP-005) | Accept the assistance panel, official-service action, reminder controls and order status/receipt presentation. |
+| [APP-006 — Cards, merchant setup and protected display](segments/40-gallery-gap-fix/adapted-review/index.html#APP-006) | Confirm separated masked cards, type/status badges, merchant confirmation and protected-display loading/hidden/error/return layouts. |
+| [APP-007 — Approval Center](segments/40-gallery-gap-fix/adapted-review/index.html#APP-007) | Accept the longer Security Review detail, disclosure panels, action placement and retry wording. |
+| [APP-008 — Notifications](segments/40-gallery-gap-fix/adapted-review/index.html#APP-008) | Accept unavailable-count feedback, permission/recovery panels, detail handoffs and vertically stacked large-text tabs. |
+| [APP-009 — Transactions and receipts](segments/40-gallery-gap-fix/adapted-review/index.html#APP-009) | Accept type-specific receipt rows, pending/failure labels, share/help actions and the large-amount presentation. |
+| [APP-010 — Profile and Support](segments/40-gallery-gap-fix/adapted-review/index.html#APP-010) | Accept the ticket conversation/reply design, metadata density, contact handoffs and additional Settings/Security entries. |
+| [APP-011 — Avatar and media](segments/40-gallery-gap-fix/adapted-review/index.html#APP-011) | Accept the square crop UI, slider controls, action order and saved/uncertain/error feedback. |
+| [APP-012 — Appearance and preferences](segments/40-gallery-gap-fix/adapted-review/index.html#APP-012) | Accept light-mode background/group/icon/selection colors, regional feedback and permission/save-status explanations. |
+| [APP-013 — Billing, plan and credit variants](segments/40-gallery-gap-fix/adapted-review/index.html#APP-013) | Accept actual entitlement/fee/payment-method presentation, manual-renewal/history/pending feedback and unsupported saved-card guidance. |
+| [APP-014 — Density, responsive reflow and navigation](segments/40-gallery-gap-fix/adapted-review/index.html#APP-014) | Decide whether to retain the remaining compact density or restore component values to their owning Figma tokens. Separately confirm large-text amount/nav scrolling, reflow and the 600px wide-content cap. |
 
 ## Native/provider checks — deferred by your UI-only instruction
 
