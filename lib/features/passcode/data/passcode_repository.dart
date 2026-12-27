@@ -36,8 +36,10 @@ class PasscodeRepository {
   Future<void> update({
     required String currentPasscode,
     required String newPasscode,
+    CancelToken? cancelToken,
   }) => _api.patch<void>(
     Endpoints.passcode,
+    cancelToken: cancelToken,
     data: <String, dynamic>{
       'currentPasscode': currentPasscode,
       'newPasscode': newPasscode,

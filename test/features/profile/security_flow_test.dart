@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
@@ -16,16 +15,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../helpers/asset_mock.dart';
 import '../../helpers/biometric_enrollment_fakes.dart';
+import '../../helpers/finance_owner_fixture.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 import '../../helpers/set_design_size.dart';
 
 class _Api extends Mock implements ApiClient {}
 
 class _Biometrics extends Mock implements BiometricService {}
-
-class _Session extends Mock implements SessionCubit {}
 
 void main() {
   late _Api api;
@@ -76,12 +74,15 @@ void main() {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        builder: (_, child) => BondeProcessingOverlay(child: child!),
-        home:
-            screen ??
-            SecurityScreen(enrollment: testEnrollment(biometrics, api)),
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          builder: (_, child) => BondeProcessingOverlay(child: child!),
+          home:
+              screen ??
+              SecurityScreen(enrollment: testEnrollment(biometrics, api)),
+        ),
+        id: 'owner',
       ),
     );
     await tester.pumpAndSettle();
@@ -213,7 +214,9 @@ void main() {
   testWidgets(
     'confirmed password recovery signs out and opens the email reset flow',
     (tester) async {
-      final session = _Session();
+      final fixture = EntrySession(unlocked: true, id: 'owner');
+      addTearDown(fixture.close);
+      final session = fixture.cubit;
       when(() => session.stream).thenAnswer((_) => const Stream.empty());
       when(session.logout).thenAnswer((_) async {});
       final router = GoRouter(

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../../../core/utils/date_helpers.dart';
 import 'profile_widgets.dart';
 
@@ -117,7 +115,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 horizontal: context.dsW(16),
                 vertical: context.dsH(12),
               ),
-              child: BondeButton.primary(
+              child: ProfileButton.primary(
                 borderRadius: 28,
                 onPressed: () async {
                   await profileSheet<bool>(
@@ -151,7 +149,10 @@ class _SupportScreenState extends State<SupportScreen> {
                 ProfileTile(
                   '${t['subject']}',
                   value: '${t['status']}',
-                  onTap: () => context.push('/app/profile/support/${t['id']}'),
+                  onTap: () => profilePush<void>(
+                    context,
+                    '/app/profile/support/${t['id']}',
+                  ),
                 ),
             ],
           ),
@@ -212,7 +213,7 @@ class _SupportFormState extends State<_SupportForm> {
             ),
           ),
         ),
-      BondeButton.primary(
+      ProfileButton.primary(
         borderRadius: 28,
         isLoading: busy,
         onPressed: () async {
@@ -250,8 +251,17 @@ class SupportTicketScreen extends StatelessWidget {
   final String id;
   @override
   Widget build(BuildContext context) => ProfilePage(
+    key: ValueKey('support:$id'),
     title: 'Support request',
-    load: (r) => r.get('/profile/support/$id'),
+    load: (r) async {
+      final ticket = await r.get('/profile/support/$id');
+      if (ticket['id'] != id) {
+        throw const FormatException(
+          'This support request could not be verified. Reopen support.',
+        );
+      }
+      return ticket;
+    },
     builder: (context, p, r, refresh) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -312,7 +322,7 @@ class _SupportReplyState extends State<_SupportReply> {
         enabled: !busy,
       ),
       SizedBox(height: context.dsH(16)),
-      BondeButton.primary(
+      ProfileButton.primary(
         label: 'Send reply',
         isLoading: busy,
         onPressed: () async {

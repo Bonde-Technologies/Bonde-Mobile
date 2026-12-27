@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 
 class _Api extends Mock implements ApiClient {}
@@ -38,9 +39,12 @@ void main() {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        home: CardFundingLimitScreen(finance: finance),
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          home: CardFundingLimitScreen(finance: finance),
+        ),
+        id: 'owner',
       ),
     );
     await tester.pumpAndSettle();

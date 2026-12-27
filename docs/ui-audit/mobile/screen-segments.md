@@ -21,8 +21,8 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
 | 14 | Wallet | 41 | [25-wallet-complete](segments/25-wallet-complete/review.html) |
 | 15 | Transactions and Receipts | 32 | [26-transactions-receipts-complete](segments/26-transactions-receipts-complete/review.html) |
-| 16 | Profile and Settings | 39 | Not started |
+| 16 | Profile and Settings | 43 | [27-profile-settings-complete](segments/27-profile-settings-complete/review.html) |
 
-Transactions and Receipts is the active implementation review,pending visual/native/provider review and exact receipt wordmark asset. Next:[Profile and Settings39](next-segment-profile-settings.md),not started.
+Profile and Settings is the active complete-segment review, pending visual/native/provider acceptance and exact About wordmark asset. All sixteen inventoried mobile segments have implementation evidence. Next proposed scope: [Mobile integration and final sign-off](next-segment-mobile-signoff.md), not started.
 
-All455 earlier canonical finding objects and IDs remain unchanged. Three transaction ownership/export/history findings were appended,total458. Historical evidence is unchanged.
+All 458 earlier canonical finding objects and IDs remain unchanged. Four account/action/billing/record findings were appended, bringing the audit to 462. Every one of the 43 Profile findings has a current progress note. No global coverage gate is silently closed.

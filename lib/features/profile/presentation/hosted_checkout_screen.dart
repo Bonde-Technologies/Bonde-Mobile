@@ -1,5 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../../../core/widgets/bonde_scaffold.dart';
+import '../../../core/widgets/bonde_screen_background.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 
 Uri flutterwaveCheckoutUrl(Map<String, dynamic> checkout) {
   final uri = Uri.tryParse('${checkout['authorizationUrl']}');
@@ -29,7 +33,38 @@ class HostedCheckoutScreen extends StatefulWidget {
   State<HostedCheckoutScreen> createState() => _HostedCheckoutScreenState();
 }
 
-class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
+class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
+    with WidgetsBindingObserver {
+  ApprovalSessionLease? lease;
+  StreamSubscription<dynamic>? subscription;
+  bool retired = false;
+  void retire() {
+    if (!mounted || retired) return;
+    setState(() {
+      retired = true;
+      _controller = null;
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if ([
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.detached,
+    ].contains(state)) {
+      retire();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    subscription?.cancel();
+    _controller = null;
+    super.dispose();
+  }
+
   WebViewController? _controller;
   String? _error;
   int _progress = 0;
@@ -46,6 +81,15 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
       _error = error.message;
       return;
     }
+    lease = ApprovalSessionLease(context);
+    if (!lease!.active) {
+      retired = true;
+      return;
+    }
+    WidgetsBinding.instance.addObserver(this);
+    subscription = lease!.changes?.listen((_) {
+      if (!lease!.active) retire();
+    });
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
@@ -55,7 +99,10 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
           },
           onNavigationRequest: (request) {
             final target = Uri.tryParse(request.url);
-            if (target == null || target.userInfo.isNotEmpty) {
+            if (retired ||
+                lease?.active != true ||
+                target == null ||
+                target.userInfo.isNotEmpty) {
               return NavigationDecision.prevent;
             }
             if (target.scheme == 'about' && target.path == 'blank') {
@@ -64,7 +111,9 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
             if (target.scheme != 'https') return NavigationDecision.prevent;
             if (target.host == widget.returnHost &&
                 target.path == '/api/billing/checkout/return') {
-              if (mounted) Navigator.pop(context);
+              if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+                Navigator.pop(context);
+              }
               return NavigationDecision.prevent;
             }
             return (target.host == 'checkout.flutterwave.com' ||
@@ -87,9 +136,22 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Bank transfer')),
-    body: _error != null
+  Widget build(BuildContext context) => BondeScaffold(
+    title: 'Bank transfer',
+    titleStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+    background: Theme.of(context).brightness == Brightness.dark
+        ? const BondeSolidBackground(color: Color(0xFF141313))
+        : null,
+    body: retired
+        ? const SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'Checkout was interrupted. Return to your purchase and check its status before paying again.',
+              ),
+            ),
+          )
+        : _error != null
         ? Center(
             child: Padding(
               padding: const EdgeInsets.all(24),

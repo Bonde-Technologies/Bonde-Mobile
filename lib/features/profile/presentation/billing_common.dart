@@ -1,5 +1,4 @@
 import 'package:intl/intl.dart';
-
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../data/profile_repository.dart';

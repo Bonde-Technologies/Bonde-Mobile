@@ -4,9 +4,9 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 458,
-  "findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579",
-  "coverage_conclusion": "All16 planned main mobile segments have a recorded first-pass audit. Full mobile sign-off is pending standalone-frame reconciliation, app-only surfaces, exact/native/full-shell and live-provider verification. Marketing Landing page(Mobile), Website(Desktop) and email templates are outside the mobile app audit.",
+  "source_finding_count": 462,
+  "findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd",
+  "coverage_conclusion": "All sixteen inventoried mobile segments now have implementation evidence; this is not full mobile sign-off. Existing C01–C05 design, standalone-frame, native/full-shell and live-provider gates remain open as recorded.",
   "segment_counts": {
     "Login & Signup": 13,
     "Login": 1,
@@ -50,13 +50,13 @@
     "Notifications": 26,
     "Transactions and Receipts": 32,
     "Wallet": 41,
-    "Profile and Settings": 39
+    "Profile and Settings": 43
   },
   "classification_counts": {
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 103,
+    "implementation_flow_gap": 107,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -70,7 +70,7 @@
         "confirmed_difference",
         "visual_difference"
       ],
-      "count": 231
+      "count": 232
     },
     {
       "id": "flow_gap",
@@ -78,7 +78,7 @@
       "classifications": [
         "implementation_flow_gap"
       ],
-      "count": 36
+      "count": 107
     },
     {
       "id": "decision",
@@ -995,7 +995,7 @@
       "title": "Profile and Settings — local UI/content",
       "purpose": "Align remaining segment-specific copy, artwork, order, layout, information hierarchy and feature differences after common components and product choices.",
       "proposed_order": 35,
-      "status": "planned_only_not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "gate": "Only implement findings whose intended behavior is agreed; content/provider/entitlement differences may require backend/product decisions.",
       "finding_ids": [
         "PRF-002",
@@ -1811,6 +1811,68 @@
         "Affected regressions,static analysis and development Android APK",
         "Profile and Settings39 scope before starting it"
       ]
+    },
+    {
+      "id": "F33",
+      "title": "Complete Profile and Settings UI, flows and owned account actions",
+      "purpose": "One complete segment spanning personal details, settings/security, addresses, plans/billing, support/about and account controls.",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "proposed_order": 16,
+      "finding_ids": [
+        "PRF-040",
+        "PRF-041",
+        "PRF-042",
+        "PRF-043"
+      ],
+      "finding_count": 4,
+      "related_existing_findings": [
+        "PRF-001",
+        "PRF-002",
+        "PRF-003",
+        "PRF-004",
+        "PRF-005",
+        "PRF-006",
+        "PRF-007",
+        "PRF-008",
+        "PRF-009",
+        "PRF-010",
+        "PRF-011",
+        "PRF-012",
+        "PRF-013",
+        "PRF-014",
+        "PRF-015",
+        "PRF-016",
+        "PRF-017",
+        "PRF-018",
+        "PRF-019",
+        "PRF-020",
+        "PRF-021",
+        "PRF-022",
+        "PRF-023",
+        "PRF-024",
+        "PRF-025",
+        "PRF-026",
+        "PRF-027",
+        "PRF-028",
+        "PRF-029",
+        "PRF-030",
+        "PRF-031",
+        "PRF-032",
+        "PRF-033",
+        "PRF-034",
+        "PRF-035",
+        "PRF-036",
+        "PRF-037",
+        "PRF-038",
+        "PRF-039"
+      ],
+      "acceptance_checks": [
+        "Actual archived/current Flutter screens across eleven responsive configurations",
+        "Verified new-phone handoff, billing gates and consistent current/restored results",
+        "Account/route/record ownership, preference writes and avatar/PIN continuations",
+        "Affected tests, static analysis, Android dev build and exact audit preservation",
+        "Review remaining mobile integration/native sign-off scope before starting it"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2271,7 +2333,11 @@
     "WAL-041": "F31",
     "TXN-030": "F32",
     "TXN-031": "F32",
-    "TXN-032": "F32"
+    "TXN-032": "F32",
+    "PRF-040": "F33",
+    "PRF-041": "F33",
+    "PRF-042": "F33",
+    "PRF-043": "F33"
   },
   "recommended_first_small_batches": [
     {
@@ -2378,7 +2444,7 @@
     }
   ],
   "deduplication_policy": "No original finding is deleted, merged, resolved or silently reclassified. Each387 record has exactly one primary batch. Shared-component batches and secondary decision dependencies cross-reference recurring causes; batch counts are not the number of independent bugs.",
-  "execution_policy": "Splash/Onboarding implementation is complete with visual review available. Next Login & Signup gaps are prepared for review; no Auth implementation has begun.",
+  "execution_policy": "Review one complete screen segment at a time on the existing remediation branch. Profile and Settings implementation is now available for review. Propose the remaining mobile integration/native sign-off scope before beginning further fixes.",
   "segment_plan": "outputs/ui-audit/mobile/segment-plan.json",
   "current_finding_progress": {
     "SPL-001": {
@@ -4861,6 +4927,264 @@
       "review_batch": "26-transactions-receipts-complete",
       "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
       "note": "Baseline repository filled missing snapshots from mutable current-card and lock endpoints. Those calls are removed;historical receipts no longer manufacture card state from present-day data."
+    },
+    "PRF-001": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Dark Profile pages now use the measured #141313 surface; local groups retain the existing dark/light surface and r16 geometry. Visual acceptance remains pending."
+    },
+    "PRF-002": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Hero uses a real username/handle when supplied; otherwise it shows the complete name once rather than inventing a handle or truncating to its first word. A dedicated handle remains an API/product exception."
+    },
+    "PRF-003": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Personal Information title and divided personal-detail rows match the reference hierarchy; actual account values and unified BVN verification entry remain authoritative."
+    },
+    "PRF-004": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Editor sheets have a left-aligned 20px heading, proper close target, keyboard-aware scrolling, prefilled value, phone keyboard/validation and duplicate-save protection."
+    },
+    "PRF-005": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Phone save reloads the current profile and routes an unverified new number into the real phone-verification journey even when the old phone was verified. Old-number flags are never reused."
+    },
+    "PRF-006": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Email retains real passcode authorization, current/new inbox instructions and verified-email refresh. It uses the same sheets, owned actions and responsive local layout; missing dedicated reference states remain explicit."
+    },
+    "PRF-007": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Security, Notifications, Appearance and Language are the first Settings group. Card balance limit, Saved addresses and the correct unified Identity verification route follow in Wallet & account."
+    },
+    "PRF-008": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Appearance summary describes the implemented theme/balance controls; language summary reflects saved language/region. Platform text scaling is honored rather than promising an absent in-app text-size control."
+    },
+    "PRF-009": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Purchase approvals is grouped after the canonical wallet protection links in a separate Purchase rules group; the working passcode-bound policy editor is retained."
+    },
+    "PRF-010": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Copy distinguishes device biometric access and optional extra purchase confirmation from mandatory server passcode proof. No biometric-only financial authorization was introduced; native modality testing remains pending."
+    },
+    "PRF-011": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Working auto-lock choices are retained. Zero truthfully means immediately on leaving the app, not Never; no security policy is weakened to match a duplicate reference frame."
+    },
+    "PRF-012": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Old/create/confirm passcode stages preserve explicit current/new/re-entry instructions, real validation, mismatch recovery and sensitive-state cleanup."
+    },
+    "PRF-013": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Correct 1–9,0 keypad, including 8, is retained; the erroneous duplicate 7 reference is deliberately not copied."
+    },
+    "PRF-014": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Existing orange glow and circular keys remain aligned with the corrected passcode workflow; responsive old/new/confirm screens are included in the gallery."
+    },
+    "PRF-015": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Devices use conservative friendly labels such as iPhone/Android device instead of raw request user-agent headers. Unknown devices stay explicitly approximate."
+    },
+    "PRF-016": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Language, region, date and time-zone selectors retain actual supported preference values, responsive pickers and API persistence. They do not invent a currency conversion or unsupported translation service."
+    },
+    "PRF-017": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Full address previews wrap without a two-line ellipsis. Recipient details and operational edit/delete controls remain reachable at large text."
+    },
+    "PRF-018": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Address-book forms explicitly show that the address is saved for future deliveries. Checkout retains its real optional save-for-later behavior and one-time address contract."
+    },
+    "PRF-019": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Address fields scroll independently above a pinned Save/Update action, within the keyboard-aware sheet. Compact phones, large text, landscape and keyboard layouts are captured. Location fields stack on compact or large-text layouts; selected address values explicitly use the app text style."
+    },
+    "PRF-020": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Editing, menu and delete confirmation are kept distinct functional states; duplicates in the reference inventory are not treated as new backend actions. Address mutations use owned callbacks."
+    },
+    "PRF-021": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "The server’s 10-credit welcome offer is preserved rather than the Figma 100-credit sample. Existing granted balances are not rewritten; this is a contract exception."
+    },
+    "PRF-022": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "The current 100-credit monthly Premium catalog allowance is preserved rather than the Figma 8,000-credit sample. Monthly/annual prices and allowances remain server supplied; contract exception."
+    },
+    "PRF-023": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Plan comparison discloses the 2% Bonde deposit fee plus applicable provider fees and VAT; Premium does not imply fee-free deposits."
+    },
+    "PRF-024": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Annual notice and benefits both use catalog monthlyCredits. A regression with 37 credits proves the former hardcoded 100 notice is removed."
+    },
+    "PRF-025": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Wallet auto-renewal and bank-transfer single-period/manual-renewal consent remain explicit; no unsupported saved-card billing rail is presented as working."
+    },
+    "PRF-026": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Welcome-credit ownership, paid-period allowance, expiry, renewal review and billing history retain actual API semantics inside the shared Profile hierarchy."
+    },
+    "PRF-027": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Per-credit pack prices remain calculated from actual amount/credits rather than copying inconsistent Figma arithmetic."
+    },
+    "PRF-028": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Saved/new Agent Card purchase forms remain an unsupported integration exception. Wallet and configured bank transfer are the supported methods; unavailable methods cannot submit."
+    },
+    "PRF-029": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Purchase review retains the selected product, truthful server amount, payment-method hierarchy, quotes/fees and a clear Pay/Resume action. Wallet payment is not described as creating an Agent Card."
+    },
+    "PRF-030": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Global billing availability and method availability gate Pay and failed-order Retry; Pay rechecks the current catalog before dispatch. Disabled-state and stale-callback regressions verify no order submission."
+    },
+    "PRF-031": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Real passcode and hosted-checkout processing are retained. Pending/unknown outcomes remain pending and reuse the same purchase identity; no artificial card-creation delay or success is invented."
+    },
+    "PRF-032": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Order ID/product identity is validated before display or continuation. Amount, credits, subscription cadence and real receipt destination remain consistent across review/result/recovery."
+    },
+    "PRF-033": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Immediate and restored terminal orders share the same full-screen result component and status heading. Failure/retry and pending recovery remain distinct from success."
+    },
+    "PRF-034": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "FAQ, support draft validation, ticket history, conversation and replies use the Profile layout and owned writes. Missing dedicated support reference states remain documented; no real ticket was sent."
+    },
+    "PRF-035": {
+      "status": "partial_asset_native_design_review",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "About retains the real bundled logo, package version and website legal destinations. Exact Figma wordmark source/export remains unavailable; visual asset parity is partial."
+    },
+    "PRF-036": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Account sheets use the existing sign-out/deletion illustrations, clear hierarchy, responsive stacked actions and close-once owned callbacks. Deletion is labeled as a request."
+    },
+    "PRF-037": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Sign-out retains real session/logout and app authentication navigation; the Figma OS-home frame is not implemented as fake app navigation. Late unregister completion cannot log out a replacement account."
+    },
+    "PRF-038": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Deletion remains a passcode-authorized request with pending review, rather than pretending the account is immediately deleted. No live deletion request was made."
+    },
+    "PRF-039": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Loading, error, empty addresses/history, light mode, selectors, forms and pending/invalid purchase states are in the capture matrix. Native permissions/keyboards/WebView/provider/account operations still require device/provider sign-off."
+    },
+    "PRF-040": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Private reads, avatar upload/link continuations and preference cache writes check their captured account. A changed/locked account irreversibly removes the old page data/footer; late responses are discarded."
+    },
+    "PRF-041": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Profile actions retain async results and one originating route/session intent. Owned sheets/dialogs wait for return transitions; duplicates, stale navigation, PIN callbacks and abandoned continuations cannot keep mutating the prior flow."
+    },
+    "PRF-042": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Purchase submission holds one intent through PIN/provider navigation, rechecks current billing availability, validates every order view and preserves the stable key on interruption. Terminal and pending outcomes never imply each other."
+    },
+    "PRF-043": {
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "Purchase content is keyed by product/consent; support pages are keyed by ticket and verify returned ticket IDs; preference pages are keyed by section. Restored or replaced records cannot reuse another record’s state."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -4900,5 +5224,6 @@
   "previous_445_findings_sha256": "32da58355e4f6de92c9e4e3a39cc05b05d9ee1e96413a50557a64ddeb26d3014",
   "previous_448_findings_sha256": "ab36a1debb45bbc7db580c9c48eafb19a5c8b3259272c808c774152ac2e4482b",
   "previous_451_findings_sha256": "c05372be244de9635e383b46957b5c05188030173acaa71e03fb17444d961990",
-  "previous_455_findings_sha256": "46e3f26712f20eb73e5bbaba9cad7d097287eb7d1988b99f465b097c5b4a4dfc"
+  "previous_455_findings_sha256": "46e3f26712f20eb73e5bbaba9cad7d097287eb7d1988b99f465b097c5b4a4dfc",
+  "previous_458_findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579"
 }

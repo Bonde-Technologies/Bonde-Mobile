@@ -1,0 +1,113 @@
+{
+  "segment": "Profile and Settings",
+  "review_unit": "screen_segment",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "26c19ad",
+  "main_unchanged": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+  "canonical_findings": 462,
+  "prior_458_objects_preserved": true,
+  "source_sha256": {
+    "lib/features/profile/data/delivery_address.dart": "280958a79964fa9fe35d0a8607e79ef8fbb3712ccb46c1dbc86332c309d0ffdf",
+    "lib/features/profile/data/nigeria_geo.dart": "9f77a9ed79245585ef9ee82df26810b68478465df98b5c47ef7949181dbcfa6f",
+    "lib/features/profile/data/profile_repository.dart": "3c365b24b6b58547ae53ede7733d46701c2ac9cdbb0bc8cb5c3c72d396c381cb",
+    "lib/features/profile/data/profile_request_scope.dart": "43aa7795f569d242ec6cb2f4fbe12280dbb863474b66194b104ab65d4a64be84",
+    "lib/features/profile/presentation/address_form_sheet.dart": "6233f3627179a1de929aa5bbda7e99bc2913c9659534778f7a658dd7f48e1ca1",
+    "lib/features/profile/presentation/approval_settings_screen.dart": "51a2aea2da3395a2c3fc676db6e160945e58f82c607848a54fa362c55ae690fe",
+    "lib/features/profile/presentation/billing_common.dart": "176acdde9d02671a9ef83a876e22cc4f3748be5564f16507f2388de5b1baf6da",
+    "lib/features/profile/presentation/billing_screens.dart": "23e857b87d7f427012ca63c3128530f3670021ad7c0113eb1abf671fc06bb406",
+    "lib/features/profile/presentation/card_funding_limit_screen.dart": "2c43999f649726a149c4e8923c38813ea2ad6ba84a4da0f6966295109218fd6b",
+    "lib/features/profile/presentation/email_screen.dart": "c196e3df1afe37bc7467b433e77701945fec40be0b5c2feec56dbde05a7fd6c1",
+    "lib/features/profile/presentation/hosted_checkout_screen.dart": "6c3394d61a101efe99b1be1d002d2a3fe45cb86f671fb446f138bffb618bdf3f",
+    "lib/features/profile/presentation/payment_method_screens.dart": "f9f207688027af49cdbaade72e2924910dc5f4f7dc00e5edab239b307e312a02",
+    "lib/features/profile/presentation/plan_screens.dart": "d1bccecc2651bd0146e925698187010b94f28c6da9724eca97828bbf1f5450e9",
+    "lib/features/profile/presentation/profile_actions.dart": "162eaecd545cf7991065cea1ff910edadde7672afc6f8b71ff280a7cbff5ecc4",
+    "lib/features/profile/presentation/profile_button.dart": "1c154aeb9a469019a38c4e0832acfc404bb3e2300500f860eee4ce6211abe8ed",
+    "lib/features/profile/presentation/profile_preferences.dart": "ddb138df0d2fab3df8ee2b0eccfb9f8d4f0c0f947025bfc50cf46a76d990664a",
+    "lib/features/profile/presentation/profile_screen.dart": "278283c4337b0967be64d62543845ebaa5c6c78b014f608cf6d9e8ef857b334c",
+    "lib/features/profile/presentation/profile_session_preferences.dart": "3629315360e7910c48df315014bee230944ec94da15171aa61f6599bea090a2f",
+    "lib/features/profile/presentation/profile_widgets.dart": "e857b4a2d087cadb7f73a27489a87f8c834b6d764e360a2ae8a635def40bf2df",
+    "lib/features/profile/presentation/purchase_screen.dart": "17136bcf7e224b012988089b42d456fcee3c3645a329bc112c9283da95e94c18",
+    "lib/features/profile/presentation/saved_addresses_screen.dart": "a676278aae0bf60b7ed9ee3e334d6178f4e1f5658b4414873e5c69924d2ca3f8",
+    "lib/features/profile/presentation/security_screens.dart": "ac760897914f609c1187782092747d00b8079f8c5dfd3dd69b480e3a71e4ab0b",
+    "lib/features/profile/presentation/settings_screens.dart": "9b99a8d18afb45a7be2a58783285579149fd67f2e58a89044690b8cd6d8d5636",
+    "lib/features/profile/presentation/support_screens.dart": "1a15667f83328022121638192184782ddd6c87137f0d1bcbab42a637fda1d5a5",
+    "lib/features/passcode/data/passcode_repository.dart": "40244a134f11b41eec15a7b9913afe569a77ff1f7768faa73bf016d8b62ccc4c",
+    "lib/core/widgets/bonde_dropdown_field.dart": "54c4c7978727bd6e78f563d8ff68c0f8631d5a9308136981e13c919df10d0c1e"
+  },
+  "capture_count": 2244,
+  "configuration_count": 11,
+  "checks": {
+    "combined_regressions": {
+      "passed": 289,
+      "log": "checks/affected-regressions.log",
+      "scope": "Profile,passcode,AI delivery/media,billing,core/router,dropdown compatibility and four archived baseline reproductions."
+    },
+    "profile_remediation_regressions": {
+      "passed": 19,
+      "included_in_combined_regressions": true,
+      "scope": "Phone/billing/annual allowance/account retirement/cache/avatar/order/PIN ownership."
+    },
+    "archived_baseline_reproductions": {
+      "passed": 4,
+      "included_in_combined_regressions": true
+    },
+    "responsive_captures": {
+      "configurations": 11,
+      "before_cases": 561,
+      "after_cases": 561,
+      "before_images": 1122,
+      "after_images": 1122,
+      "current_strict_rendering_and_hit_testing": true,
+      "final_affected_visual_recapture": {
+        "cases": 66,
+        "overlaps_main_inventory": true,
+        "scope": "All result headers and add/edit address states after final UI refinement."
+      },
+      "logs": [
+        "checks/capture-before.log",
+        "checks/capture-after.log",
+        "checks/visual-recapture.log"
+      ]
+    },
+    "static_analysis": {
+      "result": "No issues found",
+      "log": "checks/analysis.log"
+    },
+    "development_android_build": {
+      "result": "passed",
+      "log": "checks/android-build.log",
+      "note": "Existing Firebase Kotlin Gradle Plugin migration warning remains; dependencies are unchanged."
+    },
+    "git_diff_check": "passed",
+    "audit_and_evidence_integrity": {
+      "script": "harness/verify_integrity.py",
+      "prior_objects_exact": 458,
+      "total_findings": 462,
+      "finding_progress_notes": 43,
+      "baseline_source_files": 21,
+      "full_screen_images": 2244
+    }
+  },
+  "limitations": [
+    "Exact Figma About wordmark source/export remains absent.",
+    "Real device keyboards/IME,native permissions,physical biometrics,WebView/hosted payment lifecycle,full-shell navigation and native share remain device gates.",
+    "Captures simulate insets/text scaling and omit OS bars/keyboard and retained global shell navigation.",
+    "No live bank/payment/subscription/support/avatar/account/security mutation occurred.",
+    "Server entitlements,fees,methods and deletion-request policy deliberately preserve real contracts rather than inconsistent Figma samples.",
+    "Historical baseline glyph fallback and original diagnostics remain recorded evidence limits.",
+    "C01–C05 are not globally closed by completion of this implementation."
+  ],
+  "next_segment": {
+    "name": "Mobile integration and final sign-off",
+    "status": "not_started",
+    "scope": "docs/ui-audit/mobile/next-segment-mobile-signoff.md"
+  },
+  "apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "bytes": 252881577,
+    "sha256": "5be7a409f5b0119174506bc721f7253f6a7113aed784f32c5628f78e14bfbdd2"
+  }
+}

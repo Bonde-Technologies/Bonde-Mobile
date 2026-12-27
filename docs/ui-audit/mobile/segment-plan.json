@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Transactions and Receipts"
+    "Profile and Settings"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1302,7 +1302,7 @@
       "figma_groups": [
         "Profilr/Setting"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "finding_ids": [
         "PRF-001",
         "PRF-002",
@@ -1342,7 +1342,11 @@
         "PRF-036",
         "PRF-037",
         "PRF-038",
-        "PRF-039"
+        "PRF-039",
+        "PRF-040",
+        "PRF-041",
+        "PRF-042",
+        "PRF-043"
       ],
       "ui_content_or_feature_ids": [
         "PRF-001",
@@ -1373,7 +1377,11 @@
       "functional_ids": [
         "PRF-005",
         "PRF-024",
-        "PRF-030"
+        "PRF-030",
+        "PRF-040",
+        "PRF-041",
+        "PRF-042",
+        "PRF-043"
       ],
       "decision_or_verification_ids": [
         "PRF-006",
@@ -1390,7 +1398,37 @@
         "PRF-039"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
+      "current_part": "Complete Profile and Settings segment",
+      "next_part": "Mobile integration and final sign-off after this review",
+      "contract_exception_ids": [
+        "PRF-002",
+        "PRF-006",
+        "PRF-010",
+        "PRF-011",
+        "PRF-013",
+        "PRF-016",
+        "PRF-020",
+        "PRF-021",
+        "PRF-022",
+        "PRF-025",
+        "PRF-027",
+        "PRF-028",
+        "PRF-031",
+        "PRF-032",
+        "PRF-034",
+        "PRF-035",
+        "PRF-037",
+        "PRF-038",
+        "PRF-039"
+      ],
+      "remaining_scope_ids": [
+        "PRF-035",
+        "PRF-039"
+      ]
     }
   ],
   "global_components": "Change shared widgets only when needed for the active segment, with all affected consumers checked. Cross-cut categories are dependency references, not execution order.",
@@ -1832,10 +1870,34 @@
       "kind": "implementation_flow_gap",
       "area": "Present-day card state is substituted for historical transaction facts",
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-040",
+      "kind": "implementation_flow_gap",
+      "area": "Private account reads, avatar and preference continuations outlive their owner",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-041",
+      "kind": "implementation_flow_gap",
+      "area": "Profile navigation and async actions lack one originating intent",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-042",
+      "kind": "implementation_flow_gap",
+      "area": "Billing action lifetime and recovery can duplicate or misattribute a purchase",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-043",
+      "kind": "implementation_flow_gap",
+      "area": "Record changes reuse cached Profile subflow state",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
-  "total_record_count": 458,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
+  "total_record_count": 462,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1845,7 +1907,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-profile-settings.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-mobile-signoff.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

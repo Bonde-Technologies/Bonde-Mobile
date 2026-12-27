@@ -89,6 +89,11 @@ class _FakeApiClient extends ApiClient {
 
   static final Map<String, dynamic> _payloads = <String, dynamic>{
     Endpoints.chats: <String, dynamic>{'items': <dynamic>[], 'total': 0},
+    '/profile/preferences': <String, dynamic>{
+      'language': 'en',
+      'region': 'NG',
+      'theme': 'dark',
+    },
     '/finance/overview': <String, dynamic>{
       'userId': 'u-1',
       'capabilities': {

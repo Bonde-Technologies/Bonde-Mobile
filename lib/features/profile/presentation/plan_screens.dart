@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../../core/widgets/bonde_segmented_control.dart';
 import 'billing_common.dart';
 import 'profile_widgets.dart';
@@ -49,8 +47,8 @@ class _PlanScreenState extends State<PlanScreen> {
             const ProfileNotice('Annual Premium is currently unavailable.'),
           if (annual &&
               (p['catalog'] as Map<String, dynamic>)['annual'] != null)
-            const ProfileNotice(
-              'Annual Premium is billed once per year. 100 AI credits are released each month and expire at the end of that month.',
+            ProfileNotice(
+              'Annual Premium is billed once per year. ${creditCount(premium['monthlyCredits'])} AI credits are released each month and expire at the end of that month.',
             ),
           _PlanCard(
             title: 'Free',
@@ -61,6 +59,7 @@ class _PlanScreenState extends State<PlanScreen> {
             benefits: [
               'Wallet creation, balance and bank-transfer funding',
               'Transaction history and status',
+              'Wallet deposits: 2% Bonde fee, plus applicable provider fees and VAT',
               'View, freeze, unfreeze, and manage existing cards',
               'Basic budgeting',
               '1 active Standard Card plus 2 active rule-based cards',
@@ -71,7 +70,7 @@ class _PlanScreenState extends State<PlanScreen> {
             label: p['plan'] == 'FREE' ? 'Stay on Free' : 'Manage subscription',
             onPressed: p['plan'] == 'FREE'
                 ? null
-                : () => context.push('/app/profile/billing'),
+                : () => profilePush<void>(context, '/app/profile/billing'),
           ),
           _PlanCard(
             title: 'Premium',
@@ -86,13 +85,13 @@ class _PlanScreenState extends State<PlanScreen> {
                 : 'Monthly billing. Wallet subscriptions renew until cancelled.',
             accent: true,
             benefits: [
-              'Everything in Free',
+              'Everything in Free, including the same wallet deposit fees',
               'Up to 15 active cards',
               'Advanced budgeting',
               'Spending trends and analytics',
               'Expanded supported AI purchase and automation workflows',
               annual
-                  ? '${creditCount(premium['monthlyCredits'] ?? 100)} AI credits each month'
+                  ? '${creditCount(premium['monthlyCredits'])} AI credits each month'
                   : '${creditCount(premium['credits'])} AI credits per monthly billing period',
             ],
             label: p['plan'] == 'PREMIUM'
@@ -104,7 +103,8 @@ class _PlanScreenState extends State<PlanScreen> {
                         (p['catalog'] as Map<String, dynamic>)['annual'] ==
                             null)
                 ? null
-                : () => context.push(
+                : () => profilePush<void>(
+                    context,
                     '/app/profile/upgrade?interval=${annual ? 'annual' : 'monthly'}',
                   ),
           ),
@@ -113,7 +113,8 @@ class _PlanScreenState extends State<PlanScreen> {
               ProfileTile(
                 'AI credits',
                 value: 'Buy more',
-                onTap: () => context.push('/app/profile/buy-credits'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/buy-credits'),
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
@@ -222,7 +223,7 @@ class _PlanCard extends StatelessWidget {
             context.dsW(16),
             0,
           ),
-          child: BondeButton.primary(
+          child: ProfileButton.primary(
             label: label,
             borderRadius: 28,
             onPressed: onPressed,
@@ -257,10 +258,11 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          BondeButton.primary(
+          ProfileButton.primary(
             borderRadius: 28,
             onPressed: consent
-                ? () => context.push(
+                ? () => profilePush<void>(
+                    context,
                     '/app/profile/purchase/${premium['id']}?consent=true',
                   )
                 : null,
@@ -340,7 +342,7 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
               style: TextStyle(fontSize: context.dsSp(12)),
             ),
           ),
-          BondeButton.text(
+          ProfileButton.text(
             onPressed: () => openProfileLegal(
               context,
               ((p['catalog'] as Map<String, dynamic>)['legal']

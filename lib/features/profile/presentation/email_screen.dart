@@ -40,7 +40,7 @@ class _EmailScreenState extends State<EmailScreen> {
           const ProfileNotice(
             'Check your current and new inboxes and follow the confirmation instructions. Then refresh your email below.',
           ),
-        BondeButton.primary(
+        ProfileButton.primary(
           borderRadius: 28,
           onPressed: busy
               ? null
@@ -70,7 +70,7 @@ class _EmailScreenState extends State<EmailScreen> {
           label: 'Request email change',
         ),
         if (requested)
-          BondeButton.text(
+          ProfileButton.text(
             isLoading: busy,
             onPressed: () async {
               setState(() => busy = true);

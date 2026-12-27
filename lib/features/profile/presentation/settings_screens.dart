@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/router/app_routes.dart';
@@ -16,7 +14,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Settings',
-    load: (r) async => {},
+    load: (r) => r.get('/profile/preferences'),
     builder: (context, p, r, refresh) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -26,29 +24,6 @@ class SettingsScreen extends StatelessWidget {
         ProfileGroup(
           title: 'Your preferences',
           children: [
-            ProfileTile(
-              'Card balance limit',
-              iconData: Icons.credit_card_outlined,
-              subtitle: 'One maximum balance for each virtual card',
-              onTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => const CardFundingLimitScreen(),
-                ),
-              ),
-            ),
-            ProfileTile(
-              'Saved addresses',
-              iconData: Icons.place_outlined,
-              subtitle: 'Manage your delivery address',
-              onTap: () => context.push(AppRoutes.savedAddresses),
-            ),
-            ProfileTile(
-              'Identity verification',
-              key: const ValueKey('settings-identity-verification'),
-              icon: 'identity',
-              subtitle: 'BVN and banking verification',
-              onTap: () => context.push(AppRoutes.kycVerification),
-            ),
             for (final row in [
               (
                 'Security',
@@ -66,21 +41,56 @@ class SettingsScreen extends StatelessWidget {
                 'Appearance & display',
                 'appearance',
                 'appearance',
-                'Theme, text size and balance visibility',
+                'Theme and balance visibility',
               ),
               (
                 'Language & region',
                 'global_search',
                 'language',
-                'Language, dates and currencies',
+                'Language, region, dates and time zone',
               ),
             ])
               ProfileTile(
                 row.$1,
                 icon: row.$2,
-                subtitle: row.$4,
-                onTap: () => context.push('/app/profile/${row.$3}'),
+                subtitle: row.$3 == 'language'
+                    ? '${p['language'] == 'en' ? 'English' : p['language'] ?? 'Device language'} · ${p['region'] ?? 'NG'}'
+                    : row.$4,
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/${row.$3}'),
               ),
+          ],
+        ),
+        ProfileGroup(
+          title: 'Wallet & account',
+          children: [
+            ProfileTile(
+              'Card balance limit',
+              iconData: Icons.credit_card_outlined,
+              subtitle: 'One maximum balance for each virtual card',
+              onTap: () => profileNavigate<void>(
+                context,
+                () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => const CardFundingLimitScreen(),
+                  ),
+                ),
+              ),
+            ),
+            ProfileTile(
+              'Saved addresses',
+              iconData: Icons.place_outlined,
+              subtitle: 'Manage your delivery address',
+              onTap: () => profilePush<void>(context, AppRoutes.savedAddresses),
+            ),
+            ProfileTile(
+              'Identity verification',
+              key: const ValueKey('settings-identity-verification'),
+              icon: 'identity',
+              subtitle: 'BVN and banking verification',
+              onTap: () =>
+                  profilePush<void>(context, AppRoutes.kycVerification),
+            ),
           ],
         ),
         const ProfileCopy(
@@ -96,6 +106,7 @@ class PreferencesScreen extends StatelessWidget {
   final String section;
   @override
   Widget build(BuildContext context) => ProfilePage(
+    key: ValueKey('preferences:$section'),
     title: switch (section) {
       'notifications' => 'Notifications',
       'appearance' => 'Appearance & display',
@@ -103,7 +114,7 @@ class PreferencesScreen extends StatelessWidget {
     },
     load: (r) async {
       final p = await r.get('/profile/preferences');
-      await ProfilePreferences.instance.update(p);
+      await profilePreferencesUpdate(p);
       if (section == 'notifications') {
         p['email'] = (await r.get('/profile'))['email'];
       }
@@ -114,7 +125,7 @@ class PreferencesScreen extends StatelessWidget {
           AppProcessing.instance.run(() async {
             try {
               await r.patch('/profile/preferences', {key: value});
-              await ProfilePreferences.instance.update({key: value});
+              await profilePreferencesUpdate({key: value});
               if (context.mounted && key == 'theme') {
                 context.read<ThemeCubit>().setMode(value as String);
               }
@@ -158,15 +169,12 @@ class PreferencesScreen extends StatelessWidget {
                       onChanged: (value) =>
                           AppProcessing.instance.run(() async {
                             try {
-                              await ProfilePreferences.instance.local(
-                                'pushEnabled',
-                                value,
-                              );
                               if (value) {
                                 await getIt<PushSessionSync>().start();
                               } else {
                                 await getIt<PushSessionSync>().stop();
                               }
+                              await profileLocal('pushEnabled', value);
                             } catch (e) {
                               if (context.mounted) {
                                 profileMessage(context, profileError(e));
@@ -290,14 +298,14 @@ class _LanguageRegionScreenState extends State<LanguageRegionScreen> {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Language & region',
     load: (r) => r.get('/profile/preferences'),
-    footer: (context, p, r, refresh) => BondeButton.primary(
+    footer: (context, p, r, refresh) => ProfileButton.primary(
       borderRadius: 28,
       isLoading: busy,
       onPressed: () async {
         setState(() => busy = true);
         try {
           await r.patch('/profile/preferences', draft!);
-          await ProfilePreferences.instance.update(draft!);
+          await profilePreferencesUpdate(draft!);
           await refresh();
           if (context.mounted) {
             profileMessage(context, 'Preferences saved.');

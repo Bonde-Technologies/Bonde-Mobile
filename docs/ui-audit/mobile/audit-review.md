@@ -1,4 +1,8 @@
-## Current implementation review — complete Transactions and Receipts (2026-12-27)
+## Current implementation review — complete Profile and Settings (2026-12-27)
+
+Profile and Settings is implemented on `feat/mobile-figma-ui-remediation`, pending visual/native/provider review. [Full before/after](segments/27-profile-settings-complete/review.html), [all43 finding updates](segments/27-profile-settings-complete/changes.json), [next mobile integration/sign-off scope](next-segment-mobile-signoff.md). All458 prior canonical finding objects are unchanged; PRF-040–043 bring the audit to462. Real passcodes, account-deletion requests, supported billing methods and server entitlements remain authoritative. No live account, support or financial action was performed.
+
+## Prior implementation review — complete Transactions and Receipts (2026-12-27)
 
 Implemented on `feat/mobile-figma-ui-remediation`,pending visual/native/provider review and the exact receipt wordmark asset. [Full before/after](segments/26-transactions-receipts-complete/review.html),[all32 finding updates](segments/26-transactions-receipts-complete/changes.json),[next Profile and Settings39](next-segment-profile-settings.md). All455 previous canonical finding objects are unchanged;TXN-030–032 bring the audit to458. Standalone1852-41652 is reconciled as AI purchase progress,not a ledger detail. Real currency,fees,historical snapshots and pending states remain authoritative;no live transaction/account/provider mutation occurred.
 
@@ -28,9 +32,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Transactions and Receipts full-screen review](segments/26-transactions-receipts-complete/review.html),implemented pending visual/native/live review with contract exceptions.
+**Active consolidated segment:** [Profile and Settings full-screen review](segments/27-profile-settings-complete/review.html), implemented pending visual/native/provider review with contract and asset exceptions.
 
-**Next proposed segment:** [Profile and Settings39](next-segment-profile-settings.md),not started.
+**Next proposed scope:** [Mobile integration and final sign-off](next-segment-mobile-signoff.md), not started. All16 inventoried mobile segments have implementation evidence; C01–C05 remain open as recorded.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>

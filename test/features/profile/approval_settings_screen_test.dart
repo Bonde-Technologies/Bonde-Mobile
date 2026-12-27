@@ -9,9 +9,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 
 class _Api extends Mock implements ApiClient {}
@@ -46,11 +46,14 @@ void main() {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        home: ApprovalSettingsScreen(
-          finance: useDefaultFinance ? null : finance,
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          home: ApprovalSettingsScreen(
+            finance: useDefaultFinance ? null : finance,
+          ),
         ),
+        id: 'owner',
       ),
     );
     await tester.pumpAndSettle();
@@ -62,7 +65,12 @@ void main() {
   testWidgets(
     'default screen creates its finance repository without a DI registration',
     (tester) async {
-      when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenThrow(
+      when(
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
         const ApiFailure(
           kind: FailureKind.network,
           message: 'Overview unavailable',
@@ -73,7 +81,10 @@ void main() {
       await tester.pumpAndSettle();
       await completeFinanceConfirmation(tester);
       verify(
-        () => api.get<Map<String, dynamic>>('/finance/overview'),
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).called(1);
       expect(find.text('Overview unavailable'), findsOneWidget);
     },

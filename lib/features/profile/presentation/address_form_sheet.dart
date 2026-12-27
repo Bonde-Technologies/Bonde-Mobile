@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/theme/app_palette.dart';
@@ -37,6 +36,7 @@ Future<AddressFormResult?> showAddressFormSheet(
   AddressCheckoutContext? checkout,
 }) => profileSheet<AddressFormResult>(
   context,
+  scrollBody: false,
   checkout == null
       ? AddressFormSheet(existing: existing)
       : Theme(
@@ -203,173 +203,223 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: EdgeInsets.only(
-              top: context.dsH(8),
-              bottom: context.dsH(4),
-            ),
-            child: Text(
-              widget.existing?.id == null ? 'Add new address' : 'Edit address',
-              style: TextStyle(
-                fontSize: context.dsSp(widget.checkout == null ? 26 : 20),
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
-            ),
-          ),
-          const ProfileCopy(
-            'A delivery address is required to complete your purchase',
-          ),
-          BondeTextField(
-            key: const ValueKey('recipientName'),
-            controller: _name,
-            label: 'Recipient’s Full name',
-            hint: 'Abiodun Oseni',
-            errorText: _errors['recipientName'],
-            enabled: !_busy,
-            keyboardType: TextInputType.name,
-            prefixIconAsset: 'assets/icons/input/user.png',
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(
-                DeliveryAddress.limits['recipientName']!,
-              ),
-            ],
-          ),
-          SizedBox(height: context.dsH(16)),
-          BondeTextField(
-            key: const ValueKey('recipientPhone'),
-            controller: _phone,
-            label: 'Recipient’s Phone number',
-            hint: '09034688362',
-            errorText: _errors['recipientPhone'],
-            enabled: !_busy,
-            keyboardType: TextInputType.phone,
-            prefixIcon: Icons.phone_outlined,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9+\s\-()]')),
-              LengthLimitingTextInputFormatter(
-                DeliveryAddress.limits['recipientPhone']!,
-              ),
-            ],
-          ),
-          SizedBox(height: context.dsH(16)),
-          if (geo == null && snapshot.error == null)
-            SizedBox(height: context.dsH(248)),
-          if (snapshot.error != null)
-            const ProfileCopy(
-              'Could not load location options. Close and reopen to retry.',
-            ),
-          if (geo != null) ...[
-            BondeDropdownField<String>(
-              key: const ValueKey('country'),
-              enabled: !_busy,
-              label: 'Country',
-              hint: 'Select country',
-              value: _country,
-              errorText: _errors['country'],
-              items: [
-                for (final country in {...geo.countries, _country})
-                  DropdownMenuItem(value: country, child: Text(country)),
-              ],
-              onChanged: (value) => setState(() {
-                _country = value;
-                _state = null;
-                _lga = null;
-              }),
-            ),
-            SizedBox(height: context.dsH(16)),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: BondeDropdownField<String>(
-                    key: ValueKey('region:$_country'),
-                    enabled: !_busy,
-                    label: 'State',
-                    hint: 'Select state',
-                    value: _state,
-                    errorText: _errors['region'],
-                    items: [
-                      for (final state in {
-                        ...geo.states(_country),
-                        ...[_state],
-                      })
-                        if (state != null)
-                          DropdownMenuItem(value: state, child: Text(state)),
-                    ],
-                    onChanged: (value) => setState(() {
-                      _state = value;
-                      _lga = null;
-                    }),
-                  ),
-                ),
-                SizedBox(width: context.dsW(12)),
-                Expanded(
-                  child: BondeDropdownField<String>(
-                    key: ValueKey('lga:$_country:$_state'),
-                    label: 'LGA',
-                    hint: _state == null ? 'Select state first' : 'Select LGA',
-                    value: _lga,
-                    errorText: _errors['lga'],
-                    items: [
-                      for (final lga in {
-                        ...geo.lgas(_country, _state ?? ''),
-                        ...[_lga],
-                      })
-                        if (lga != null)
-                          DropdownMenuItem(value: lga, child: Text(lga)),
-                    ],
-                    onChanged: (value) => setState(() => _lga = value),
-                    enabled: _state != null && !_busy,
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: context.dsH(16)),
-          ],
-          BondeTextField(
-            key: const ValueKey('street'),
-            controller: _street,
-            label: 'Street address',
-            hint: '14, Efonalaye Street, Lajo',
-            errorText: _errors['street'],
-            enabled: !_busy,
-            keyboardType: TextInputType.streetAddress,
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(
-                DeliveryAddress.limits['street']!,
-              ),
-            ],
-          ),
-          if (widget.checkout != null)
-            Padding(
-              padding: EdgeInsets.only(top: context.dsH(4)),
-              child: InkWell(
-                onTap: _busy
-                    ? null
-                    : () => setState(() => _saveForLater = !_saveForLater),
-                borderRadius: BorderRadius.circular(context.dsR(8)),
-                child: Row(
-                  children: [
-                    Checkbox(
-                      value: _saveForLater,
-                      onChanged: _busy
-                          ? null
-                          : (value) =>
-                                setState(() => _saveForLater = value ?? true),
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: context.dsH(8),
+                      bottom: context.dsH(4),
                     ),
-                    Expanded(
-                      child: Text(
-                        'Save this address for further deliveries',
-                        style: TextStyle(fontSize: context.dsSp(14)),
+                    child: Text(
+                      widget.existing?.id == null
+                          ? 'Add new address'
+                          : 'Edit address',
+                      style: TextStyle(
+                        fontSize: context.dsSp(20),
+                        fontWeight: FontWeight.w700,
+                        height: 1.2,
                       ),
                     ),
+                  ),
+                  const ProfileCopy('Save an address for your deliveries'),
+                  BondeTextField(
+                    key: const ValueKey('recipientName'),
+                    controller: _name,
+                    label: 'Recipient’s Full name',
+                    hint: 'Abiodun Oseni',
+                    errorText: _errors['recipientName'],
+                    enabled: !_busy,
+                    keyboardType: TextInputType.name,
+                    prefixIconAsset: 'assets/icons/input/user.png',
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(
+                        DeliveryAddress.limits['recipientName']!,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: context.dsH(16)),
+                  BondeTextField(
+                    key: const ValueKey('recipientPhone'),
+                    controller: _phone,
+                    label: 'Recipient’s Phone number',
+                    hint: '09034688362',
+                    errorText: _errors['recipientPhone'],
+                    enabled: !_busy,
+                    keyboardType: TextInputType.phone,
+                    prefixIcon: Icons.phone_outlined,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[0-9+\s\-()]'),
+                      ),
+                      LengthLimitingTextInputFormatter(
+                        DeliveryAddress.limits['recipientPhone']!,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: context.dsH(16)),
+                  if (geo == null && snapshot.error == null)
+                    SizedBox(height: context.dsH(248)),
+                  if (snapshot.error != null)
+                    const ProfileCopy(
+                      'Could not load location options. Close and reopen to retry.',
+                    ),
+                  if (geo != null) ...[
+                    BondeDropdownField<String>(
+                      selectedTextStyle: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(
+                            fontSize: context.dsSp(16),
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
+                      key: const ValueKey('country'),
+                      enabled: !_busy,
+                      label: 'Country',
+                      hint: 'Select country',
+                      value: _country,
+                      errorText: _errors['country'],
+                      items: [
+                        for (final country in {...geo.countries, _country})
+                          DropdownMenuItem(
+                            value: country,
+                            child: Text(country),
+                          ),
+                      ],
+                      onChanged: (value) => setState(() {
+                        _country = value;
+                        _state = null;
+                        _lga = null;
+                      }),
+                    ),
+                    SizedBox(height: context.dsH(16)),
+                    ProfileFieldPair(
+                      first: BondeDropdownField<String>(
+                        selectedTextStyle: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(
+                              fontSize: context.dsSp(16),
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                        key: ValueKey('region:$_country'),
+                        enabled: !_busy,
+                        label: 'State',
+                        hint: 'Select state',
+                        value: _state,
+                        errorText: _errors['region'],
+                        items: [
+                          for (final state in {
+                            ...geo.states(_country),
+                            ...[_state],
+                          })
+                            if (state != null)
+                              DropdownMenuItem(
+                                value: state,
+                                child: Text(state),
+                              ),
+                        ],
+                        onChanged: (value) => setState(() {
+                          _state = value;
+                          _lga = null;
+                        }),
+                      ),
+                      second: BondeDropdownField<String>(
+                        selectedTextStyle: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(
+                              fontSize: context.dsSp(16),
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                        key: ValueKey('lga:$_country:$_state'),
+                        label: 'LGA',
+                        hint: _state == null
+                            ? 'Select state first'
+                            : 'Select LGA',
+                        value: _lga,
+                        errorText: _errors['lga'],
+                        items: [
+                          for (final lga in {
+                            ...geo.lgas(_country, _state ?? ''),
+                            ...[_lga],
+                          })
+                            if (lga != null)
+                              DropdownMenuItem(value: lga, child: Text(lga)),
+                        ],
+                        onChanged: (value) => setState(() => _lga = value),
+                        enabled: _state != null && !_busy,
+                      ),
+                    ),
+                    SizedBox(height: context.dsH(16)),
                   ],
-                ),
+                  BondeTextField(
+                    key: const ValueKey('street'),
+                    controller: _street,
+                    label: 'Street address',
+                    hint: '14, Efonalaye Street, Lajo',
+                    errorText: _errors['street'],
+                    enabled: !_busy,
+                    keyboardType: TextInputType.streetAddress,
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(
+                        DeliveryAddress.limits['street']!,
+                      ),
+                    ],
+                  ),
+                  if (widget.checkout != null)
+                    Padding(
+                      padding: EdgeInsets.only(top: context.dsH(4)),
+                      child: InkWell(
+                        onTap: _busy
+                            ? null
+                            : () => setState(
+                                () => _saveForLater = !_saveForLater,
+                              ),
+                        borderRadius: BorderRadius.circular(context.dsR(8)),
+                        child: Row(
+                          children: [
+                            Checkbox(
+                              value: _saveForLater,
+                              onChanged: _busy
+                                  ? null
+                                  : (value) => setState(
+                                      () => _saveForLater = value ?? true,
+                                    ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                'Save this address for further deliveries',
+                                style: TextStyle(fontSize: context.dsSp(14)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  if (widget.checkout == null)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 12),
+                      child: Row(
+                        children: [
+                          Icon(Icons.check_box, color: Brand.primary),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Saved for future deliveries',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  SizedBox(height: context.dsH(20)),
+                ],
               ),
             ),
-          SizedBox(height: context.dsH(20)),
-          BondeButton.primary(
+          ),
+          SizedBox(height: context.dsH(12)),
+          ProfileButton.primary(
             label: widget.existing?.id == null
                 ? 'Save Address'
                 : 'Update Address',
@@ -383,4 +433,30 @@ class _AddressFormSheetState extends State<AddressFormSheet> {
       );
     },
   );
+}
+
+/// Keep complete field labels and choices usable on compact/large-text devices.
+class ProfileFieldPair extends StatelessWidget {
+  const ProfileFieldPair({
+    super.key,
+    required this.first,
+    required this.second,
+  });
+  final Widget first, second;
+  @override
+  Widget build(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 360 ||
+          MediaQuery.textScalerOf(context).scale(1) > 1.4
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [first, const SizedBox(height: 16), second],
+        )
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: first),
+            const SizedBox(width: 12),
+            Expanded(child: second),
+          ],
+        );
 }

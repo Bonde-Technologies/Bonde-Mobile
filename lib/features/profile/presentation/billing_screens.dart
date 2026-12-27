@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../../core/router/app_routes.dart';
 import 'billing_common.dart';
 import 'profile_widgets.dart';
-
 export 'payment_method_screens.dart';
 export 'plan_screens.dart';
 export 'purchase_screen.dart';
@@ -53,9 +50,10 @@ class BillingScreen extends StatelessWidget {
                           ? '${price}Active subscription with AI credits and card allowance.'
                           : 'Basic wallet and cards. ${welcomeCreditsDescription(p)}. No monthly plan charge.',
                     ),
-                    BondeButton.primary(
+                    ProfileButton.primary(
                       borderRadius: 28,
-                      onPressed: () => context.push('/app/profile/credits'),
+                      onPressed: () =>
+                          profilePush<void>(context, '/app/profile/credits'),
                       label: 'Manage AI credits',
                     ),
                   ],
@@ -80,13 +78,14 @@ class BillingScreen extends StatelessWidget {
                 'Payment methods',
                 icon: 'card',
                 subtitle: 'Wallet and secure bank-transfer payments',
-                onTap: () => context.push('/app/profile/payment-methods'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/payment-methods'),
               ),
               ProfileTile(
                 'Billing email',
                 icon: 'email',
                 subtitle: '${p['billingEmail']}',
-                onTap: () => context.push('/app/profile/email'),
+                onTap: () => profilePush<void>(context, '/app/profile/email'),
               ),
             ],
           ),
@@ -128,7 +127,8 @@ class BillingScreen extends StatelessWidget {
                 'Buy more credits',
                 icon: 'ai_credit',
                 subtitle: 'Add purchased credits separately',
-                onTap: () => context.push('/app/profile/buy-credits'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/buy-credits'),
               ),
               if (p['renewalRequiresReview'] == true)
                 const ProfileNotice(
@@ -160,12 +160,12 @@ class BillingScreen extends StatelessWidget {
                                 ProfileCopy(
                                   'Your benefits will remain active until ${billingDate(p['periodEnd'])}. Your subscription will not renew.',
                                 ),
-                                BondeButton.primary(
+                                ProfileButton.primary(
                                   borderRadius: 28,
                                   onPressed: () => Navigator.pop(context, true),
                                   label: 'Cancel subscription',
                                 ),
-                                BondeButton.text(
+                                ProfileButton.text(
                                   onPressed: () =>
                                       Navigator.pop(context, false),
                                   label: 'Keep Premium',
@@ -188,7 +188,7 @@ class BillingScreen extends StatelessWidget {
                 ProfileTile(
                   'Upgrade your plan',
                   icon: 'renew',
-                  onTap: () => context.push('/app/profile/plan'),
+                  onTap: () => profilePush<void>(context, '/app/profile/plan'),
                 ),
             ],
           ),
@@ -199,7 +199,8 @@ class BillingScreen extends StatelessWidget {
                 'Billing history',
                 icon: 'file',
                 subtitle: 'View invoices and renewal records',
-                onTap: () => context.push('/app/profile/billing-history'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/billing-history'),
               ),
             ],
           ),
@@ -218,9 +219,9 @@ class CreditsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ProfilePage(
     title: 'AI Credit',
     load: loadBilling,
-    footer: (context, p, r, refresh) => BondeButton.primary(
+    footer: (context, p, r, refresh) => ProfileButton.primary(
       borderRadius: 28,
-      onPressed: () => context.push('/app/profile/buy-credits'),
+      onPressed: () => profilePush<void>(context, '/app/profile/buy-credits'),
       label: 'Buy Credits',
     ),
     builder: (context, p, r, refresh) {
@@ -338,11 +339,11 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Buy Credit',
     load: (r) => r.get('/billing/catalog'),
-    footer: (context, p, r, refresh) => BondeButton.primary(
+    footer: (context, p, r, refresh) => ProfileButton.primary(
       borderRadius: 28,
       onPressed: selected == null
           ? null
-          : () => context.push('/app/profile/purchase/$selected'),
+          : () => profilePush<void>(context, '/app/profile/purchase/$selected'),
       label: 'Continue',
     ),
     builder: (context, p, r, refresh) {
@@ -451,7 +452,7 @@ class BillingHistoryScreen extends StatelessWidget {
                                 const ProfileCopy(
                                   'No confirmed payment has been recorded for this order.',
                                 ),
-                                BondeButton.primary(
+                                ProfileButton.primary(
                                   borderRadius: 28,
                                   onPressed: () => Navigator.pop(context, true),
                                   label: 'Cancel pending purchase',
@@ -470,7 +471,8 @@ class BillingHistoryScreen extends StatelessWidget {
                           }
                         }
                       : null
-                : () => context.push(
+                : () => profilePush(
+                    context,
                     AppRoutes.transactionDetail.withArg(
                       o['transactionId'] as String,
                     ),

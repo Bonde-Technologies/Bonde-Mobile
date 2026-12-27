@@ -1,6 +1,6 @@
-# Next segment:Profile and Settings
+# Profile and Settings segment
 
-Status:not started. Review Transactions and Receipts first. All39 existing findings will be handled as one segment on `feat/mobile-figma-ui-remediation` when the user proceeds.
+Status: complete-segment implementation available for review on `feat/mobile-figma-ui-remediation`; visual/native/provider acceptance and exact About wordmark remain pending. All39 original findings and four new findings are tracked in the [43-item progress register](segments/27-profile-settings-complete/changes.json). [Full before/after](segments/27-profile-settings-complete/review.html). Next: [mobile integration and final sign-off](next-segment-mobile-signoff.md), not started.
 
 Scope:profile overview/editing and avatar;Settings navigation and account/security preferences;notification/display/language/date/timezone preferences;subscription/billing and banking/identity handoffs;help/support/FAQ and legal/about surfaces;all related loading,empty,error,permission and session states. Preserve the existing unified BVN banking journey and its correct Settings entry.
 

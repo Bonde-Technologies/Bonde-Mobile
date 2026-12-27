@@ -3,10 +3,11 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/services/app_processing.dart';
 import 'delivery_address.dart';
+import 'profile_request_scope.dart';
 
 /// Owner-scoped profile APIs. Payment amounts and entitlements come from the server.
 class ProfileRepository {
-  ProfileRepository(this.api, {Dio? uploadClient})
+  ProfileRepository(this.api, {Dio? uploadClient, this.scope})
     : _uploadClient =
           uploadClient ??
           Dio(
@@ -17,27 +18,55 @@ class ProfileRepository {
             ),
           );
   final ApiClient api;
+  final ProfileRequestScope? scope;
+  void checkOwner() {
+    scope?.check();
+    ProfileRequestScope.current?.check();
+  }
+
+  Future<T> _request<T>(Future<T> Function() request) async {
+    checkOwner();
+    final value = await request();
+    checkOwner();
+    return value;
+  }
+
   final Dio _uploadClient;
-  Future<Map<String, dynamic>> get(String path) async =>
-      Map<String, dynamic>.from(
-        (await api.get<dynamic>(path)).data as Map<String, dynamic>,
-      );
+  Future<Map<String, dynamic>> get(String path) async {
+    final record = Map<String, dynamic>.from(
+      (await _request(() => api.get<dynamic>(path))).data
+          as Map<String, dynamic>,
+    );
+    if (path == '/profile' &&
+        scope?.account != null &&
+        record['id'] != scope!.account) {
+      throw const ProfileRequestRetired();
+    }
+    return record;
+  }
+
   Future<List<Map<String, dynamic>>> list(String path) async =>
-      ((await api.get<dynamic>(path)).data as List)
+      ((await _request(() => api.get<dynamic>(path))).data as List)
           .map((e) => Map<String, dynamic>.from(e as Map<String, dynamic>))
           .toList();
   Future<Map<String, dynamic>> post(
     String path, [
     Map<String, dynamic>? data,
   ]) async => Map<String, dynamic>.from(
-    (await api.post<dynamic>(path, data: data)).data as Map<String, dynamic>,
+    (await _request(() => api.post<dynamic>(path, data: data))).data
+        as Map<String, dynamic>,
   );
+  Future<void> delete(String path) async {
+    await _request(() => api.delete<dynamic>(path));
+  }
+
   Future<void> patch(String path, Map<String, dynamic> data) async {
-    await api.patch<dynamic>(path, data: data);
+    await _request(() => api.patch<dynamic>(path, data: data));
   }
 
   Future<List<DeliveryAddress>> addresses() async =>
-      ((await api.get<dynamic>('/profile/addresses')).data as List)
+      ((await _request(() => api.get<dynamic>('/profile/addresses'))).data
+              as List)
           .map(
             (e) =>
                 DeliveryAddress.fromJson(Map<String, dynamic>.from(e as Map)),
@@ -48,36 +77,46 @@ class ProfileRepository {
     DeliveryAddress address, {
     bool setAsDefault = false,
   }) async {
-    final data = (await api.post<dynamic>(
-      '/profile/addresses',
-      data: {...address.toJson(), 'setAsDefault': setAsDefault},
-      showProcessing: false,
+    final data = (await _request(
+      () => api.post<dynamic>(
+        '/profile/addresses',
+        data: {...address.toJson(), 'setAsDefault': setAsDefault},
+        showProcessing: false,
+      ),
     )).data;
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
   Future<DeliveryAddress> updateAddress(DeliveryAddress address) async {
-    final data = (await api.patch<dynamic>(
-      '/profile/addresses/${address.id}',
-      data: address.toJson(),
-      showProcessing: false,
+    final data = (await _request(
+      () => api.patch<dynamic>(
+        '/profile/addresses/${address.id}',
+        data: address.toJson(),
+        showProcessing: false,
+      ),
     )).data;
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
   Future<void> deleteAddress(String id) =>
-      api.delete<dynamic>('/profile/addresses/$id');
+      _request(() => api.delete<dynamic>('/profile/addresses/$id'));
 
   Future<DeliveryAddress> setDefaultAddress(String id) async {
-    final data = (await api.post<dynamic>(
-      '/profile/addresses/$id/default',
+    final data = (await _request(
+      () => api.post<dynamic>('/profile/addresses/$id/default'),
     )).data;
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
   Future<void> avatar(String userId, XFile file) => AppProcessing.instance.run(
     () async {
+      checkOwner();
+      final expected = scope?.account ?? ProfileRequestScope.current?.account;
+      if (expected != null && userId != expected) {
+        throw const ProfileRequestRetired();
+      }
       final bytes = await file.readAsBytes();
+      checkOwner();
       if (bytes.length > 5 * 1024 * 1024) {
         throw const FormatException('Choose an image smaller than 5 MB.');
       }
@@ -97,6 +136,7 @@ class ProfileRepository {
         'size': bytes.length,
       });
       // A separate client prevents sending the account bearer token to storage.
+      checkOwner();
       await _uploadClient.put<dynamic>(
         signed['uploadUrl'] as String,
         data: Stream.value(bytes),
@@ -104,6 +144,7 @@ class ProfileRepository {
           headers: {'Content-Type': type, 'Content-Length': bytes.length},
         ),
       );
+      checkOwner();
       await patch('/profile/avatar', {'path': path});
     },
   );

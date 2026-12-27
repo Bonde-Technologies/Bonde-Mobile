@@ -1,13 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/router/app_routes.dart';
 import '../../auth/presentation/session_cubit.dart';
+import '../data/profile_request_scope.dart';
 import 'billing_common.dart';
 import 'profile_widgets.dart';
 import 'security_screens.dart';
@@ -17,7 +16,7 @@ class ProfileScreen extends StatelessWidget {
   final bool edit;
   @override
   Widget build(BuildContext context) => ProfilePage(
-    title: edit ? 'Edit profile' : 'Profile',
+    title: edit ? 'Personal Information' : 'Profile',
     load: (r) async {
       final results = await Future.wait([
         r.get('/profile'),
@@ -27,12 +26,12 @@ class ProfileScreen extends StatelessWidget {
     },
     builder: (context, p, r, refresh) {
       Future<void> open(String page) async {
-        await context.push('${AppRoutes.profile}/$page');
+        await profilePush<void>(context, '${AppRoutes.profile}/$page');
         if (context.mounted) await refresh();
       }
 
       Future<void> verifyIdentity() async {
-        await context.push(AppRoutes.kycVerification);
+        await profilePush<void>(context, AppRoutes.kycVerification);
         if (context.mounted) await refresh();
       }
 
@@ -43,7 +42,11 @@ class ProfileScreen extends StatelessWidget {
             label: label,
             value: '${p[key] ?? ''}',
             save: (value) async {
-              await r.patch('/profile', {key: value});
+              await r.patch('/profile', {
+                key: key == 'phone'
+                    ? value.replaceAll(RegExp(r'[\s()-]'), '')
+                    : value,
+              });
             },
           ),
           title: label == 'Full name'
@@ -60,6 +63,7 @@ class ProfileScreen extends StatelessWidget {
       }
 
       final name = '${p['fullName'] ?? ''}'.trim();
+      final handle = '${p['username'] ?? p['handle'] ?? ''}'.trim();
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -96,7 +100,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Tooltip(
                         message: 'Change profile photo',
                         child: InkWell(
-                          onTap: () async {
+                          onTap: () => runProfileAction(context, () async {
                             try {
                               final image = await ImagePicker().pickImage(
                                 source: ImageSource.gallery,
@@ -112,7 +116,7 @@ class ProfileScreen extends StatelessWidget {
                                 profileMessage(context, profileError(e));
                               }
                             }
-                          },
+                          }),
                           child: CircleAvatar(
                             radius: context.dsR(13),
                             backgroundColor: const Color(0xFFFF4500),
@@ -164,20 +168,25 @@ class ProfileScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        name.isEmpty ? 'Your profile' : name.split(' ').first,
+                        handle.isNotEmpty
+                            ? handle
+                            : (name.isEmpty ? 'Your profile' : name),
                         style: TextStyle(
                           fontSize: context.dsSp(24),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       SizedBox(height: context.dsH(4)),
-                      Text(
-                        name,
-                        style: TextStyle(
-                          fontSize: context.dsSp(14),
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      if (handle.isNotEmpty)
+                        Text(
+                          name,
+                          style: TextStyle(
+                            fontSize: context.dsSp(14),
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
+                          ),
                         ),
-                      ),
                       SizedBox(height: context.dsH(4)),
                       Text(
                         '${p['email'] ?? ''}',
@@ -196,6 +205,7 @@ class ProfileScreen extends StatelessWidget {
           if (edit) ...[
             ProfileGroup(
               title: 'Personal information',
+              dividers: true,
               children: [
                 ProfileTile(
                   'Full name',
@@ -233,10 +243,13 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   onTap: () async {
                     final changed = await change('phone', 'Phone number');
-                    if (changed &&
-                        context.mounted &&
-                        p['phoneVerified'] != true) {
-                      await context.push(AppRoutes.phoneVerification);
+                    if (!changed || !context.mounted) return;
+                    final current = await r.get('/profile');
+                    if (context.mounted && current['phoneVerified'] != true) {
+                      await profilePush<void>(
+                        context,
+                        AppRoutes.phoneVerification,
+                      );
                       if (context.mounted) await refresh();
                     }
                   },
@@ -278,7 +291,8 @@ class ProfileScreen extends StatelessWidget {
                   'Saved addresses',
                   iconData: Icons.place_outlined,
                   subtitle: 'Manage your delivery address',
-                  onTap: () => context.push(AppRoutes.savedAddresses),
+                  onTap: () =>
+                      profilePush<void>(context, AppRoutes.savedAddresses),
                 ),
                 ProfileTile(
                   'Your plan',
@@ -310,7 +324,7 @@ class ProfileScreen extends StatelessWidget {
                   'Settings',
                   icon: 'setting',
                   subtitle: 'Security, notifications and display',
-                  onTap: () => context.push(AppRoutes.settings),
+                  onTap: () => profilePush<void>(context, AppRoutes.settings),
                 ),
                 ProfileTile(
                   'Help & support',
@@ -383,6 +397,7 @@ class ProfileScreen extends StatelessWidget {
       } catch (_) {
         /* Sign-out still proceeds if device unregister is unavailable. */
       }
+      ProfileRequestScope.current?.check();
       await session.logout();
     }
   }
@@ -437,24 +452,19 @@ class _AccountConfirmation extends StatelessWidget {
           'We’ll check your account and confirm your identity before processing the request. Some records may be retained as explained in the Privacy policy.',
         ),
       ],
-      Row(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: BondeButton.primary(
-              backgroundColor: Theme.of(
-                context,
-              ).colorScheme.surfaceContainerHigh,
-              foregroundColor: Theme.of(context).colorScheme.onSurface,
-              onPressed: () => Navigator.pop(context, false),
-              label: 'Cancel',
-            ),
+          ProfileButton.primary(
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
+            onPressed: () => Navigator.pop(context, false),
+            label: 'Cancel',
           ),
-          SizedBox(width: context.dsW(8)),
-          Expanded(
-            child: BondeButton.primary(
-              onPressed: () => Navigator.pop(context, true),
-              label: deletion ? 'Delete' : 'Log out',
-            ),
+          SizedBox(height: context.dsH(8)),
+          ProfileButton.primary(
+            onPressed: () => Navigator.pop(context, true),
+            label: deletion ? 'Request deletion' : 'Log out',
           ),
         ],
       ),
@@ -513,28 +523,47 @@ class _EditProfileFieldState extends State<_EditProfileField> {
                   ),
                 ),
           ),
-          child: BondeTextField(controller: controller, label: widget.label),
+          child: BondeTextField(
+            controller: controller,
+            label: widget.label,
+            enabled: !busy,
+            keyboardType: widget.label == 'Phone number'
+                ? TextInputType.phone
+                : TextInputType.name,
+          ),
         ),
       ),
       SizedBox(height: context.dsH(24)),
-      BondeButton.primary(
+      ProfileButton.primary(
         borderRadius: 28,
         isLoading: busy,
-        onPressed: () async {
-          if (controller.text.trim().isEmpty) {
-            profileMessage(context, 'Enter ${widget.label.toLowerCase()}.');
-            return;
-          }
-          setState(() => busy = true);
-          try {
-            await widget.save(controller.text.trim());
-            if (context.mounted) Navigator.pop(context, true);
-          } catch (e) {
-            if (context.mounted) profileMessage(context, profileError(e));
-          } finally {
-            if (mounted) setState(() => busy = false);
-          }
-        },
+        onPressed: busy
+            ? null
+            : () async {
+                if (controller.text.trim().isEmpty) {
+                  profileMessage(
+                    context,
+                    'Enter ${widget.label.toLowerCase()}.',
+                  );
+                  return;
+                }
+                if (widget.label == 'Phone number' &&
+                    !RegExp(r'^\+?[0-9]{7,15}$').hasMatch(
+                      controller.text.trim().replaceAll(RegExp(r'[\s()-]'), ''),
+                    )) {
+                  profileMessage(context, 'Enter a valid phone number.');
+                  return;
+                }
+                setState(() => busy = true);
+                try {
+                  await widget.save(controller.text.trim());
+                  if (context.mounted) Navigator.pop(context, true);
+                } catch (e) {
+                  if (context.mounted) profileMessage(context, profileError(e));
+                } finally {
+                  if (mounted) setState(() => busy = false);
+                }
+              },
         label: 'Save changes',
       ),
     ],

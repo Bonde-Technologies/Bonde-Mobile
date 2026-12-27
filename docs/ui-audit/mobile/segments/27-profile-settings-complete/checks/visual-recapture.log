@@ -1,0 +1,70 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/27-profile-settings-complete/harness/capture_after_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 address menu and edit
+00:01 +1: 390 add address
+00:01 +2: 390 result pack-50 SUCCESS
+00:02 +3: 390 result pack-50 FAIL
+00:02 +4: 390 result premium-monthly SUCCESS
+00:02 +5: 390 result premium-monthly FAIL
+00:03 +6: 320 address menu and edit
+00:03 +7: 320 add address
+00:03 +8: 320 result pack-50 SUCCESS
+00:04 +9: 320 result pack-50 FAIL
+00:04 +10: 320 result premium-monthly SUCCESS
+00:04 +11: 320 result premium-monthly FAIL
+00:04 +12: 360150 address menu and edit
+00:05 +13: 360150 add address
+00:05 +14: 360150 result pack-50 SUCCESS
+00:05 +15: 360150 result pack-50 FAIL
+00:05 +16: 360150 result premium-monthly SUCCESS
+00:06 +17: 360150 result premium-monthly FAIL
+00:06 +18: 414 address menu and edit
+00:06 +19: 414 add address
+00:07 +20: 414 result pack-50 SUCCESS
+00:07 +21: 414 result pack-50 FAIL
+00:07 +22: 414 result premium-monthly SUCCESS
+00:07 +23: 414 result premium-monthly FAIL
+00:08 +24: 430200 address menu and edit
+00:08 +25: 430200 add address
+00:08 +26: 430200 result pack-50 SUCCESS
+00:09 +27: 430200 result pack-50 FAIL
+00:09 +28: 430200 result premium-monthly SUCCESS
+00:09 +29: 430200 result premium-monthly FAIL
+00:09 +30: landscape address menu and edit
+00:10 +31: landscape add address
+00:10 +32: landscape result pack-50 SUCCESS
+00:10 +33: landscape result pack-50 FAIL
+00:10 +34: landscape result premium-monthly SUCCESS
+00:11 +35: landscape result premium-monthly FAIL
+00:11 +36: foldable address menu and edit
+00:11 +37: foldable add address
+00:12 +38: foldable result pack-50 SUCCESS
+00:12 +39: foldable result pack-50 FAIL
+00:12 +40: foldable result premium-monthly SUCCESS
+00:12 +41: foldable result premium-monthly FAIL
+00:13 +42: 320200 address menu and edit
+00:13 +43: 320200 add address
+00:13 +44: 320200 result pack-50 SUCCESS
+00:14 +45: 320200 result pack-50 FAIL
+00:14 +46: 320200 result premium-monthly SUCCESS
+00:14 +47: 320200 result premium-monthly FAIL
+00:14 +48: notched address menu and edit
+00:15 +49: notched add address
+00:15 +50: notched result pack-50 SUCCESS
+00:15 +51: notched result pack-50 FAIL
+00:15 +52: notched result premium-monthly SUCCESS
+00:16 +53: notched result premium-monthly FAIL
+00:16 +54: notched200 address menu and edit
+00:16 +55: notched200 add address
+00:17 +56: notched200 result pack-50 SUCCESS
+00:17 +57: notched200 result pack-50 FAIL
+00:17 +58: notched200 result premium-monthly SUCCESS
+00:17 +59: notched200 result premium-monthly FAIL
+00:17 +60: keyboard address menu and edit
+00:18 +61: keyboard add address
+00:18 +62: keyboard result pack-50 SUCCESS
+00:19 +63: keyboard result pack-50 FAIL
+00:19 +64: keyboard result premium-monthly SUCCESS
+00:19 +65: keyboard result premium-monthly FAIL
+00:19 +66: (tearDownAll)
+00:19 +66: All tests passed!
