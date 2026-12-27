@@ -1,3 +1,5 @@
+> Implementation now available:[complete Transactions and Receipts review](segments/26-transactions-receipts-complete/review.html). Original29 plus3 current ownership/history findings. Visual/native/provider sign-off and exact wordmark asset remain pending. Historical proposal below.
+
 # Next segment: Transactions and Receipts
 
 Status: not started. Review Wallet first. All29 existing differences will be handled together on `feat/mobile-figma-ui-remediation` after the user proceeds.

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
+import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/utils/date_helpers.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
-import '../../../core/widgets/bonde_detail_row.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
-import '../../../core/widgets/error_view.dart';
-import '../../cards/presentation/card_assets.dart';
-import '../../cards/presentation/widgets/card_png_icon.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import '../data/transaction_record.dart';
 import '../data/transactions_repository.dart';
+import 'transaction_ownership.dart';
 import 'transaction_skeletons.dart';
 import 'transaction_style.dart';
 
@@ -32,7 +32,8 @@ class TransactionDetailScreen extends StatefulWidget {
       _TransactionDetailScreenState();
 }
 
-class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
+class _TransactionDetailScreenState extends State<TransactionDetailScreen>
+    with TransactionOwnedState<TransactionDetailScreen> {
   late final _repository = widget.repository ?? transactionsRepository();
   TransactionRecord? _transaction;
   String? _error;
@@ -43,16 +44,33 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     _load();
   }
 
+  @override
+  void didUpdateWidget(covariant TransactionDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.transactionId != widget.transactionId) {
+      _transaction = null;
+      _load();
+    }
+  }
+
   Future<void> _load() async {
+    if (!transactionOwned) return;
+    final request = beginTransactionRead();
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
       final transaction = await _repository.get(widget.transactionId);
-      if (mounted) setState(() => _transaction = transaction);
+      if (!transactionReadCurrent(request)) return;
+      if (transaction.id != widget.transactionId) {
+        throw const FormatException('Transaction identity mismatch');
+      }
+      if (transactionReadCurrent(request)) {
+        setState(() => _transaction = transaction);
+      }
     } catch (error) {
-      if (mounted) {
+      if (transactionReadCurrent(request)) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
@@ -60,25 +78,25 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (transactionReadCurrent(request)) setState(() => _loading = false);
     }
   }
 
-  Future<void> _openReceipt() async {
-    await context.push(AppRoutes.transactionReceipt.withArg(_transaction!.id));
-    if (mounted) await _load();
-  }
+  Future<void> _openReceipt() => ownedTransactionNavigate<void>(
+    context,
+    () => context.push<void>(
+      AppRoutes.transactionReceipt.withArg(widget.transactionId),
+    ),
+    onReturn: _load,
+  );
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
+  Widget build(BuildContext context) => TransactionScaffold(
     title: 'Transaction Details',
-    toolbarHeight: context.dsH(76),
-    titleStyle: TextStyle(
-      fontSize: context.dsSp(16),
-      fontWeight: FontWeight.w500,
-    ),
+    toolbarHeight: 56,
+    titleStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
     leading: Padding(
-      padding: EdgeInsets.only(left: context.dsW(12)),
+      padding: const EdgeInsets.only(left: 12),
       child: Center(
         child: BondeBackButton(
           size: 36,
@@ -91,45 +109,40 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     background: const BondeSolidBackground(color: TransactionColors.background),
     body: BondeRefreshable(
       onRefresh: _load,
-      padding: EdgeInsets.fromLTRB(
-        context.dsW(20),
-        0,
-        context.dsW(20),
-        context.dsH(16),
-      ),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: _loading
           ? const TransactionDetailSkeleton()
           : _error != null
-          ? ErrorView(message: _error!, onRetry: _load)
+          ? TransactionErrorView(message: _error!, onRetry: _load)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TransactionHeading(transaction: _transaction!),
-                SizedBox(height: context.dsH(20)),
+                const SizedBox(height: 16),
                 const TransactionDivider(),
-                SizedBox(height: context.dsH(20)),
+                const SizedBox(height: 16),
                 Row(
                   children: [
-                    Expanded(
+                    const Expanded(
                       child: Text(
                         'Transaction activity',
                         style: TextStyle(
-                          fontSize: context.dsSp(13),
-                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                     if (_transaction!.isDemo)
-                      Text(
+                      const Text(
                         'Sample data',
                         style: TextStyle(
-                          fontSize: context.dsSp(11),
+                          fontSize: 11,
                           color: TransactionColors.muted,
                         ),
                       ),
                   ],
                 ),
-                SizedBox(height: context.dsH(10)),
+                const SizedBox(height: 10),
                 for (final row in _transaction!.details)
                   TransactionDetailRow(detail: row),
                 TransactionDetailRow(
@@ -140,10 +153,10 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   ),
                 ),
                 if (_transaction!.card case final card?) ...[
-                  SizedBox(height: context.dsH(10)),
+                  const SizedBox(height: 10),
                   TransactionCardPanel(card: card),
                 ],
-                SizedBox(height: context.dsH(24)),
+                const SizedBox(height: 24),
                 const TransactionDisclaimer(),
                 Align(
                   alignment: Alignment.center,
@@ -159,8 +172,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
   );
 }
 
-String transactionDate(TransactionRecord transaction) =>
-    DateHelpers.full(transaction.createdAt);
+String transactionDate(TransactionRecord transaction) => DateFormat(
+  'd MMM yyyy, h:mm a',
+).format(DateHelpers.display(transaction.createdAt));
 
 Color transactionColor(TransactionRecord transaction) =>
     switch (transaction.statusLabel) {
@@ -177,25 +191,22 @@ class TransactionHeading extends StatelessWidget {
     final color = transactionColor(transaction);
     return Column(
       children: [
-        SizedBox(height: context.dsH(2)),
+        const SizedBox(height: 2),
         if (transaction.statusLabel == 'Successful')
           Image.asset(
             'assets/icons/wallet/withdrawal_successful.png',
-            width: context.dsR(118),
-            height: context.dsR(118),
+            width: 112,
+            height: 112,
             fit: BoxFit.contain,
           )
         else
           Container(
-            width: context.dsR(118),
-            height: context.dsR(118),
+            width: 112,
+            height: 112,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: color.withValues(alpha: .15),
-              border: Border.all(
-                color: color.withValues(alpha: .4),
-                width: context.dsR(2),
-              ),
+              border: Border.all(color: color.withValues(alpha: .4), width: 2),
             ),
             child: Icon(
               switch (transaction.statusLabel) {
@@ -203,45 +214,46 @@ class TransactionHeading extends StatelessWidget {
                 _ => Icons.close_rounded,
               },
               color: color,
-              size: context.dsR(36),
+              size: 36,
             ),
           ),
-        SizedBox(height: context.dsH(12)),
+        const SizedBox(height: 12),
         Text(
           transaction.title,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: context.dsSp(24),
+          style: const TextStyle(
+            fontSize: 24,
             height: 1.2,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        SizedBox(height: context.dsH(4)),
+        const SizedBox(height: 4),
         Text(
           transaction.subtitle,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             color: TransactionColors.muted,
-            fontSize: context.dsSp(14),
+            fontSize: 14,
             height: 1.3,
           ),
         ),
-        SizedBox(height: context.dsH(8)),
+        const SizedBox(height: 8),
         Text(
           transaction.signedAmount,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: context.dsSp(28),
+          style: const TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 28,
             height: 1.2,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        SizedBox(height: context.dsH(6)),
+        const SizedBox(height: 6),
         Text(
           transaction.statusLabel,
           style: TextStyle(
             color: color,
-            fontSize: context.dsSp(12),
+            fontSize: 12,
             height: 1.2,
             fontWeight: FontWeight.w500,
           ),
@@ -255,38 +267,99 @@ class TransactionDetailRow extends StatelessWidget {
   const TransactionDetailRow({
     super.key,
     required this.detail,
-    this.fontSize = 13,
+    this.fontSize = 12,
   });
   final TransactionDetail detail;
   final double fontSize;
+  Future<void> _copy(BuildContext context) async {
+    final owner = ApprovalActionOwner(context);
+    try {
+      if (!owner.active) return;
+      await Clipboard.setData(ClipboardData(text: detail.value));
+      if (owner.active) {
+        getIt<UiFeedbackService>().showSnackBar('${detail.label} copied');
+      }
+    } catch (_) {
+      if (owner.active) {
+        getIt<UiFeedbackService>().showSnackBar(
+          'Could not copy. Please try again.',
+        );
+      }
+    } finally {
+      owner.dispose();
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => BondeDetailRow(
-    label: detail.label,
-    value: detail.value,
-    copy: detail.copy,
-    fontSize: fontSize,
-    lineHeight: 1.25,
-    labelFlex: 3,
-    valueFlex: 5,
-    verticalPadding: 7,
-    copyButtonSize: 24,
-    emphasized: detail.emphasized,
-    valueColor: detail.highlight ? TransactionColors.success : null,
-    labelColor: TransactionColors.muted,
-    copyTooltip: 'Copy ${detail.label.toLowerCase()}',
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 7),
+    child: LayoutBuilder(
+      builder: (context, bounds) {
+        final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+        final label = Text(
+          detail.label,
+          style: TextStyle(
+            fontFamily: 'Geist',
+            fontSize: fontSize,
+            color: detail.emphasized ? Colors.white : TransactionColors.muted,
+            fontWeight: detail.emphasized ? FontWeight.w600 : FontWeight.w400,
+            height: 1.35,
+          ),
+        );
+        final value = Text(
+          detail.value,
+          textAlign: stacked ? TextAlign.start : TextAlign.end,
+          style: TextStyle(
+            fontFamily: detail.value.contains(RegExp(r'[₦$€£]'))
+                ? 'Inter'
+                : 'Geist',
+            fontSize: fontSize,
+            fontWeight: detail.emphasized ? FontWeight.w600 : FontWeight.w400,
+            color: detail.highlight ? TransactionColors.success : Colors.white,
+            height: 1.35,
+          ),
+        );
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: stacked
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [label, const SizedBox(height: 6), value],
+                    )
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 3, child: label),
+                        const SizedBox(width: 12),
+                        Expanded(flex: 5, child: value),
+                      ],
+                    ),
+            ),
+            if (detail.copy)
+              SizedBox(
+                width: 44,
+                height: 44,
+                child: IconButton(
+                  tooltip: 'Copy ${detail.label.toLowerCase()}',
+                  onPressed: () => _copy(context),
+                  icon: const Icon(Icons.copy_outlined, size: 16),
+                ),
+              ),
+          ],
+        );
+      },
+    ),
   );
 }
 
 class TransactionDisclaimer extends StatelessWidget {
   const TransactionDisclaimer({super.key});
   @override
-  Widget build(BuildContext context) => Text(
+  Widget build(BuildContext context) => const Text(
     'Transaction details are provided for reference. Information may vary depending on the transaction type and status.',
-    style: TextStyle(
-      color: TransactionColors.muted,
-      fontSize: context.dsSp(11),
-      height: 1.5,
-    ),
+    style: TextStyle(color: TransactionColors.muted, fontSize: 11, height: 1.5),
   );
 }
 
@@ -295,10 +368,10 @@ class TransactionCardPanel extends StatelessWidget {
   final TransactionCardSummary card;
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
+    padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: TransactionColors.surface,
-      borderRadius: BorderRadius.circular(context.dsR(20)),
+      borderRadius: BorderRadius.circular(16),
       border: Border.all(color: TransactionColors.border),
     ),
     child: Column(
@@ -307,37 +380,31 @@ class TransactionCardPanel extends StatelessWidget {
         Row(
           children: [
             Container(
-              width: context.dsW(40),
-              height: context.dsW(40),
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
                 color: const Color(0xFF232326),
-                borderRadius: BorderRadius.circular(context.dsR(12)),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: const Center(
-                child: CardPngIcon(
-                  CardAssets.selfDestruct,
-                  color: Colors.white,
-                  size: 24,
-                ),
-              ),
+              child: const Center(child: Icon(Icons.bolt_outlined, size: 24)),
             ),
-            SizedBox(width: context.dsW(12)),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     card.name,
-                    style: TextStyle(
-                      fontSize: context.dsSp(14),
+                    style: const TextStyle(
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  SizedBox(height: context.dsH(4)),
+                  const SizedBox(height: 4),
                   Text(
                     '•••• ${card.last4}',
-                    style: TextStyle(
-                      fontSize: context.dsSp(12),
+                    style: const TextStyle(
+                      fontSize: 12,
                       color: TransactionColors.muted,
                     ),
                   ),
@@ -346,9 +413,9 @@ class TransactionCardPanel extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: context.dsH(12)),
+        const SizedBox(height: 12),
         const Divider(color: TransactionColors.border, height: 1),
-        SizedBox(height: context.dsH(8)),
+        const SizedBox(height: 8),
         TransactionDetailRow(
           detail: TransactionDetail(
             'Card used',

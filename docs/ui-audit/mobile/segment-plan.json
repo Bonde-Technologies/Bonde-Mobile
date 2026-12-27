@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Wallet"
+    "Transactions and Receipts"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1197,7 +1197,7 @@
         "Transaction",
         "Transaction Deails/ Receipt"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "finding_ids": [
         "TXN-001",
         "TXN-002",
@@ -1227,7 +1227,10 @@
         "TXN-026",
         "TXN-027",
         "TXN-028",
-        "TXN-029"
+        "TXN-029",
+        "TXN-030",
+        "TXN-031",
+        "TXN-032"
       ],
       "ui_content_or_feature_ids": [
         "TXN-001",
@@ -1247,7 +1250,10 @@
       "functional_ids": [
         "TXN-012",
         "TXN-013",
-        "TXN-024"
+        "TXN-024",
+        "TXN-030",
+        "TXN-031",
+        "TXN-032"
       ],
       "decision_or_verification_ids": [
         "TXN-002",
@@ -1265,7 +1271,30 @@
         "TXN-029"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
+      "current_part": "Complete feed,search/filters,all supplied detail kinds,receipt/image/PDF/help and owned record recovery",
+      "next_part": "Profile and Settings after this review",
+      "contract_exception_ids": [
+        "TXN-002",
+        "TXN-007",
+        "TXN-008",
+        "TXN-009",
+        "TXN-014",
+        "TXN-017",
+        "TXN-019",
+        "TXN-021",
+        "TXN-022",
+        "TXN-023",
+        "TXN-027",
+        "TXN-028",
+        "TXN-029"
+      ],
+      "remaining_scope_ids": [
+        "TXN-019"
+      ]
     },
     {
       "order": 16,
@@ -1785,10 +1814,28 @@
       "kind": "implementation_flow_gap",
       "area": "Read failures become empty or zero financial state",
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "TXN-030",
+      "kind": "implementation_flow_gap",
+      "area": "Transaction reads and navigation lack record/session ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "TXN-031",
+      "kind": "implementation_flow_gap",
+      "area": "Receipt sharing outlives the original record and route",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "TXN-032",
+      "kind": "implementation_flow_gap",
+      "area": "Present-day card state is substituted for historical transaction facts",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
-  "total_record_count": 455,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
+  "total_record_count": 458,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1798,7 +1845,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-transactions.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-profile-settings.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

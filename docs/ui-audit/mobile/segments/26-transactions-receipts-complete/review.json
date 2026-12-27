@@ -1,0 +1,108 @@
+{
+  "segment": "Transactions and Receipts",
+  "batch": "F32",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "f7b3fc1",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "user_visual_approval": "pending",
+  "finding_count": 32,
+  "remaining_ui_gap_ids": [
+    "TXN-019"
+  ],
+  "total_audit_findings": 458,
+  "prior_455_objects_preserved": true,
+  "source_sha256": {
+    "lib/features/transactions/data/transaction_record.dart": "7798a12adb448c45fe2f2a04f18d7c7165287a9c8d0eae9f88b93af6e125adce",
+    "lib/features/transactions/data/transactions_repository.dart": "64ac1740e5a80906bcf06da06e9c2350fbc22e5ee6c0a66c42d4edf880467023",
+    "lib/features/transactions/data/transaction_filter.dart": "da74b15a9550049c6851ab6ffa2ec7c3130c18069221606839addb1978fcf4f7",
+    "lib/features/transactions/presentation/transactions_screen.dart": "ee9624b756429d755fa5ff6f6ec51400d5ee37b6b1267e9d3f0747b273148944",
+    "lib/features/transactions/presentation/transaction_detail_screen.dart": "0b810a4872475966aa5d11c6b5e17d543238b10b9331774551b242471735dcca",
+    "lib/features/transactions/presentation/transaction_skeletons.dart": "d33c0f73ab31df43784ce0c53c381ef1db0a24e5351a22a0c66ed737f7ed22f2",
+    "lib/features/transactions/presentation/transaction_feed_tile.dart": "a01193615417b2c8a3df28bca257ff5605bd7386c6d7801be08ad77235130128",
+    "lib/features/transactions/presentation/transaction_receipt_screen.dart": "a4b78b0aa78474d4ea812bec30d67b39a7e0badd7f6307236e2906a932c8ef3b",
+    "lib/features/transactions/presentation/transaction_filter_bottom_sheet.dart": "e0b1b2d35660dd654828906e8e7aa16393cc00f7b8816ca9398c325db116581f",
+    "lib/features/transactions/presentation/receipt_exporter.dart": "c22b44c2eafba51dbd53bbe8a9ea3cb8876ea69fbe69c4de1589a2924cb9bfee",
+    "lib/features/transactions/presentation/transaction_ownership.dart": "ebe476f40fbff14ccbbe484800f12686d1056cc5ed7cd9c90563364ecd478943",
+    "lib/features/transactions/presentation/transaction_style.dart": "1ed959e1b2ac70f62d7019f976d11032f434563e0741bf386b88f4def778b008"
+  },
+  "capture_count": 1298,
+  "configuration_count": 11,
+  "checks": {
+    "combined_regressions": {
+      "passed": 246,
+      "log": "checks/affected-regressions.log",
+      "scope": "Transactions and Receipts,Wallet handoffs,core/router and4 archived baseline reproductions."
+    },
+    "targeted_integrity": {
+      "passed": 14,
+      "log": "checks/integrity-regressions.log",
+      "scope": "Account/record replacement,mismatched IDs,calendar timezone,declined status,subscription facts,deduplicated pages,exact routes,close-once support and deferred/export-replacement races. Overlaps combined run;counts are not added."
+    },
+    "archived_baseline_reproductions": {
+      "passed": 4,
+      "included_in_combined_regressions": true,
+      "scope": "Displayed-day timezone mismatch,declined exclusion,unsupported new-subscription breakdown and late private detail read after account replacement."
+    },
+    "responsive_captures": {
+      "configurations": 11,
+      "before_cases": 308,
+      "after_cases": 308,
+      "before_images": 649,
+      "after_images": 649,
+      "total_images": 1298,
+      "current_strict_rendering_and_hit_testing": true,
+      "logs": [
+        "checks/capture-before.log",
+        "checks/capture-after.log"
+      ],
+      "baseline_filter_recapture": {
+        "cases": 11,
+        "log": "checks/baseline-filter-recapture.log",
+        "scope": "Matching lower filter state;overlaps the original case inventory."
+      },
+      "limits": "Historical baseline overflows/glyph fallback are recorded,not declared passing product UX."
+    },
+    "static_analysis": {
+      "result": "No issues found",
+      "log": "checks/analysis.log"
+    },
+    "development_android_build": {
+      "result": "passed",
+      "log": "checks/android-build.log",
+      "note": "Existing Firebase Kotlin Gradle Plugin migration warning remains;no dependency changes made."
+    },
+    "audit_and_evidence_integrity": {
+      "result": "passed",
+      "script": "harness/verify_integrity.py",
+      "prior_objects_exact": 455,
+      "total_findings": 458,
+      "finding_progress_notes": 32,
+      "baseline_source_files": 10,
+      "full_screen_images": 1298
+    },
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Exact receipt reference wordmark source/export is absent;existing real brand asset remains.",
+    "Actual native share/PDF completion,cancellation,external receivers,iPad anchoring,OS keyboards and full-shell device navigation remain unverified.",
+    "Capture insets/notches/text scale are simulated;OS bars,software keyboard and retained global shell navigation omitted.",
+    "No live bank/payment/subscription/support/account mutation occurred.",
+    "Record currency,fees,pending state,historical snapshots and truthful filter defaults deliberately differ from inconsistent reference samples.",
+    "Standalone1852-41652 is AI purchase progress;unsupported retail milestones remain the existing AI integration boundary.",
+    "Historical glyph fallback and original render diagnostics are baseline evidence limits."
+  ],
+  "next_segment": {
+    "name": "Profile and Settings",
+    "finding_count": 39,
+    "status": "not_started",
+    "scope": "docs/ui-audit/mobile/next-segment-profile-settings.md"
+  },
+  "apk": {
+    "path": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "bytes": 252846511,
+    "sha256": "f4451203ad2579e919e87c752d0ac8419f58258c099eee0dd43cb23b4f15b516",
+    "validation": "Built only;not installed or used against live providers."
+  }
+}

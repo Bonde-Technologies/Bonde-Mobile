@@ -1,0 +1,310 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/capture_after_test.dart
+00:00 +0: 390 feed search and filter
+00:03 +1: 390 feed empty
+00:03 +2: 390 feed error
+00:03 +3: 390 filter dates
+00:04 +4: 390 detail ONE_TIME_PURCHASE
+00:04 +5: 390 receipt ONE_TIME_PURCHASE
+00:05 +6: 390 detail SUBSCRIPTION_RENEWAL
+00:06 +7: 390 receipt SUBSCRIPTION_RENEWAL
+00:06 +8: 390 detail ONLINE_SERVICE_PAYMENT
+00:07 +9: 390 receipt ONLINE_SERVICE_PAYMENT
+00:08 +10: 390 detail WALLET_FUNDING
+00:08 +11: 390 receipt WALLET_FUNDING
+00:09 +12: 390 detail PURCHASE_REFUND
+00:10 +13: 390 receipt PURCHASE_REFUND
+00:11 +14: 390 detail PREMIUM_SUBSCRIPTION
+00:12 +15: 390 receipt PREMIUM_SUBSCRIPTION
+00:12 +16: 390 detail PAYMENT_REVERSAL
+00:13 +17: 390 receipt PAYMENT_REVERSAL
+00:14 +18: 390 detail AI_CREDIT_PURCHASE
+00:15 +19: 390 receipt AI_CREDIT_PURCHASE
+00:16 +20: 390 detail AI_CREDIT_REFUND
+00:16 +21: 390 receipt AI_CREDIT_REFUND
+00:17 +22: 390 detail NEW_SUBSCRIPTION
+00:18 +23: 390 receipt NEW_SUBSCRIPTION
+00:19 +24: 390 status PENDING
+00:20 +25: 390 status FAIL
+00:21 +26: 390 record error false
+00:21 +27: 390 record error true
+00:21 +28: 320 feed search and filter
+00:23 +29: 320 feed empty
+00:24 +30: 320 feed error
+00:24 +31: 320 filter dates
+00:25 +32: 320 detail ONE_TIME_PURCHASE
+00:26 +33: 320 receipt ONE_TIME_PURCHASE
+00:26 +34: 320 detail SUBSCRIPTION_RENEWAL
+00:27 +35: 320 receipt SUBSCRIPTION_RENEWAL
+00:28 +36: 320 detail ONLINE_SERVICE_PAYMENT
+00:29 +37: 320 receipt ONLINE_SERVICE_PAYMENT
+00:30 +38: 320 detail WALLET_FUNDING
+00:31 +39: 320 receipt WALLET_FUNDING
+00:31 +40: 320 detail PURCHASE_REFUND
+00:32 +41: 320 receipt PURCHASE_REFUND
+00:32 +42: 320 detail PREMIUM_SUBSCRIPTION
+00:33 +43: 320 receipt PREMIUM_SUBSCRIPTION
+00:34 +44: 320 detail PAYMENT_REVERSAL
+00:34 +45: 320 receipt PAYMENT_REVERSAL
+00:34 +46: 320 detail AI_CREDIT_PURCHASE
+00:35 +47: 320 receipt AI_CREDIT_PURCHASE
+00:35 +48: 320 detail AI_CREDIT_REFUND
+00:36 +49: 320 receipt AI_CREDIT_REFUND
+00:37 +50: 320 detail NEW_SUBSCRIPTION
+00:37 +51: 320 receipt NEW_SUBSCRIPTION
+00:38 +52: 320 status PENDING
+00:38 +53: 320 status FAIL
+00:39 +54: 320 record error false
+00:39 +55: 320 record error true
+00:40 +56: 360150 feed search and filter
+00:41 +57: 360150 feed empty
+00:41 +58: 360150 feed error
+00:41 +59: 360150 filter dates
+00:42 +60: 360150 detail ONE_TIME_PURCHASE
+00:42 +61: 360150 receipt ONE_TIME_PURCHASE
+00:43 +62: 360150 detail SUBSCRIPTION_RENEWAL
+00:43 +63: 360150 receipt SUBSCRIPTION_RENEWAL
+00:44 +64: 360150 detail ONLINE_SERVICE_PAYMENT
+00:44 +65: 360150 receipt ONLINE_SERVICE_PAYMENT
+00:45 +66: 360150 detail WALLET_FUNDING
+00:45 +67: 360150 receipt WALLET_FUNDING
+00:46 +68: 360150 detail PURCHASE_REFUND
+00:47 +69: 360150 receipt PURCHASE_REFUND
+00:48 +70: 360150 detail PREMIUM_SUBSCRIPTION
+00:48 +71: 360150 receipt PREMIUM_SUBSCRIPTION
+00:48 +72: 360150 detail PAYMENT_REVERSAL
+00:49 +73: 360150 receipt PAYMENT_REVERSAL
+00:49 +74: 360150 detail AI_CREDIT_PURCHASE
+00:50 +75: 360150 receipt AI_CREDIT_PURCHASE
+00:50 +76: 360150 detail AI_CREDIT_REFUND
+00:51 +77: 360150 receipt AI_CREDIT_REFUND
+00:51 +78: 360150 detail NEW_SUBSCRIPTION
+00:51 +79: 360150 receipt NEW_SUBSCRIPTION
+00:52 +80: 360150 status PENDING
+00:52 +81: 360150 status FAIL
+00:53 +82: 360150 record error false
+00:53 +83: 360150 record error true
+00:53 +84: 414 feed search and filter
+00:55 +85: 414 feed empty
+00:55 +86: 414 feed error
+00:56 +87: 414 filter dates
+00:56 +88: 414 detail ONE_TIME_PURCHASE
+00:56 +89: 414 receipt ONE_TIME_PURCHASE
+00:57 +90: 414 detail SUBSCRIPTION_RENEWAL
+00:57 +91: 414 receipt SUBSCRIPTION_RENEWAL
+00:57 +92: 414 detail ONLINE_SERVICE_PAYMENT
+00:58 +93: 414 receipt ONLINE_SERVICE_PAYMENT
+00:58 +94: 414 detail WALLET_FUNDING
+00:59 +95: 414 receipt WALLET_FUNDING
+00:59 +96: 414 detail PURCHASE_REFUND
+01:00 +97: 414 receipt PURCHASE_REFUND
+01:00 +98: 414 detail PREMIUM_SUBSCRIPTION
+01:01 +99: 414 receipt PREMIUM_SUBSCRIPTION
+01:01 +100: 414 detail PAYMENT_REVERSAL
+01:02 +101: 414 receipt PAYMENT_REVERSAL
+01:02 +102: 414 detail AI_CREDIT_PURCHASE
+01:02 +103: 414 receipt AI_CREDIT_PURCHASE
+01:03 +104: 414 detail AI_CREDIT_REFUND
+01:03 +105: 414 receipt AI_CREDIT_REFUND
+01:04 +106: 414 detail NEW_SUBSCRIPTION
+01:04 +107: 414 receipt NEW_SUBSCRIPTION
+01:05 +108: 414 status PENDING
+01:05 +109: 414 status FAIL
+01:06 +110: 414 record error false
+01:06 +111: 414 record error true
+01:06 +112: 430200 feed search and filter
+01:08 +113: 430200 feed empty
+01:08 +114: 430200 feed error
+01:08 +115: 430200 filter dates
+01:08 +116: 430200 detail ONE_TIME_PURCHASE
+01:09 +117: 430200 receipt ONE_TIME_PURCHASE
+01:09 +118: 430200 detail SUBSCRIPTION_RENEWAL
+01:10 +119: 430200 receipt SUBSCRIPTION_RENEWAL
+01:10 +120: 430200 detail ONLINE_SERVICE_PAYMENT
+01:10 +121: 430200 receipt ONLINE_SERVICE_PAYMENT
+01:11 +122: 430200 detail WALLET_FUNDING
+01:11 +123: 430200 receipt WALLET_FUNDING
+01:11 +124: 430200 detail PURCHASE_REFUND
+01:12 +125: 430200 receipt PURCHASE_REFUND
+01:12 +126: 430200 detail PREMIUM_SUBSCRIPTION
+01:12 +127: 430200 receipt PREMIUM_SUBSCRIPTION
+01:13 +128: 430200 detail PAYMENT_REVERSAL
+01:13 +129: 430200 receipt PAYMENT_REVERSAL
+01:13 +130: 430200 detail AI_CREDIT_PURCHASE
+01:14 +131: 430200 receipt AI_CREDIT_PURCHASE
+01:14 +132: 430200 detail AI_CREDIT_REFUND
+01:15 +133: 430200 receipt AI_CREDIT_REFUND
+01:15 +134: 430200 detail NEW_SUBSCRIPTION
+01:16 +135: 430200 receipt NEW_SUBSCRIPTION
+01:16 +136: 430200 status PENDING
+01:17 +137: 430200 status FAIL
+01:17 +138: 430200 record error false
+01:17 +139: 430200 record error true
+01:18 +140: landscape feed search and filter
+01:18 +141: landscape feed empty
+01:18 +142: landscape feed error
+01:19 +143: landscape filter dates
+01:19 +144: landscape detail ONE_TIME_PURCHASE
+01:19 +145: landscape receipt ONE_TIME_PURCHASE
+01:19 +146: landscape detail SUBSCRIPTION_RENEWAL
+01:20 +147: landscape receipt SUBSCRIPTION_RENEWAL
+01:20 +148: landscape detail ONLINE_SERVICE_PAYMENT
+01:20 +149: landscape receipt ONLINE_SERVICE_PAYMENT
+01:20 +150: landscape detail WALLET_FUNDING
+01:21 +151: landscape receipt WALLET_FUNDING
+01:21 +152: landscape detail PURCHASE_REFUND
+01:21 +153: landscape receipt PURCHASE_REFUND
+01:21 +154: landscape detail PREMIUM_SUBSCRIPTION
+01:22 +155: landscape receipt PREMIUM_SUBSCRIPTION
+01:22 +156: landscape detail PAYMENT_REVERSAL
+01:22 +157: landscape receipt PAYMENT_REVERSAL
+01:23 +158: landscape detail AI_CREDIT_PURCHASE
+01:23 +159: landscape receipt AI_CREDIT_PURCHASE
+01:23 +160: landscape detail AI_CREDIT_REFUND
+01:23 +161: landscape receipt AI_CREDIT_REFUND
+01:24 +162: landscape detail NEW_SUBSCRIPTION
+01:24 +163: landscape receipt NEW_SUBSCRIPTION
+01:24 +164: landscape status PENDING
+01:24 +165: landscape status FAIL
+01:25 +166: landscape record error false
+01:25 +167: landscape record error true
+01:25 +168: foldable feed search and filter
+01:26 +169: foldable feed empty
+01:26 +170: foldable feed error
+01:26 +171: foldable filter dates
+01:27 +172: foldable detail ONE_TIME_PURCHASE
+01:27 +173: foldable receipt ONE_TIME_PURCHASE
+01:27 +174: foldable detail SUBSCRIPTION_RENEWAL
+01:28 +175: foldable receipt SUBSCRIPTION_RENEWAL
+01:28 +176: foldable detail ONLINE_SERVICE_PAYMENT
+01:28 +177: foldable receipt ONLINE_SERVICE_PAYMENT
+01:29 +178: foldable detail WALLET_FUNDING
+01:29 +179: foldable receipt WALLET_FUNDING
+01:30 +180: foldable detail PURCHASE_REFUND
+01:30 +181: foldable receipt PURCHASE_REFUND
+01:30 +182: foldable detail PREMIUM_SUBSCRIPTION
+01:31 +183: foldable receipt PREMIUM_SUBSCRIPTION
+01:31 +184: foldable detail PAYMENT_REVERSAL
+01:32 +185: foldable receipt PAYMENT_REVERSAL
+01:32 +186: foldable detail AI_CREDIT_PURCHASE
+01:33 +187: foldable receipt AI_CREDIT_PURCHASE
+01:33 +188: foldable detail AI_CREDIT_REFUND
+01:34 +189: foldable receipt AI_CREDIT_REFUND
+01:34 +190: foldable detail NEW_SUBSCRIPTION
+01:35 +191: foldable receipt NEW_SUBSCRIPTION
+01:35 +192: foldable status PENDING
+01:36 +193: foldable status FAIL
+01:36 +194: foldable record error false
+01:37 +195: foldable record error true
+01:37 +196: 320200 feed search and filter
+01:38 +197: 320200 feed empty
+01:38 +198: 320200 feed error
+01:38 +199: 320200 filter dates
+01:38 +200: 320200 detail ONE_TIME_PURCHASE
+01:38 +201: 320200 receipt ONE_TIME_PURCHASE
+01:39 +202: 320200 detail SUBSCRIPTION_RENEWAL
+01:39 +203: 320200 receipt SUBSCRIPTION_RENEWAL
+01:39 +204: 320200 detail ONLINE_SERVICE_PAYMENT
+01:39 +205: 320200 receipt ONLINE_SERVICE_PAYMENT
+01:40 +206: 320200 detail WALLET_FUNDING
+01:40 +207: 320200 receipt WALLET_FUNDING
+01:40 +208: 320200 detail PURCHASE_REFUND
+01:40 +209: 320200 receipt PURCHASE_REFUND
+01:41 +210: 320200 detail PREMIUM_SUBSCRIPTION
+01:41 +211: 320200 receipt PREMIUM_SUBSCRIPTION
+01:41 +212: 320200 detail PAYMENT_REVERSAL
+01:42 +213: 320200 receipt PAYMENT_REVERSAL
+01:42 +214: 320200 detail AI_CREDIT_PURCHASE
+01:42 +215: 320200 receipt AI_CREDIT_PURCHASE
+01:43 +216: 320200 detail AI_CREDIT_REFUND
+01:43 +217: 320200 receipt AI_CREDIT_REFUND
+01:43 +218: 320200 detail NEW_SUBSCRIPTION
+01:43 +219: 320200 receipt NEW_SUBSCRIPTION
+01:43 +220: 320200 status PENDING
+01:44 +221: 320200 status FAIL
+01:44 +222: 320200 record error false
+01:44 +223: 320200 record error true
+01:44 +224: notched feed search and filter
+01:45 +225: notched feed empty
+01:45 +226: notched feed error
+01:46 +227: notched filter dates
+01:46 +228: notched detail ONE_TIME_PURCHASE
+01:46 +229: notched receipt ONE_TIME_PURCHASE
+01:47 +230: notched detail SUBSCRIPTION_RENEWAL
+01:47 +231: notched receipt SUBSCRIPTION_RENEWAL
+01:47 +232: notched detail ONLINE_SERVICE_PAYMENT
+01:47 +233: notched receipt ONLINE_SERVICE_PAYMENT
+01:48 +234: notched detail WALLET_FUNDING
+01:48 +235: notched receipt WALLET_FUNDING
+01:48 +236: notched detail PURCHASE_REFUND
+01:48 +237: notched receipt PURCHASE_REFUND
+01:49 +238: notched detail PREMIUM_SUBSCRIPTION
+01:49 +239: notched receipt PREMIUM_SUBSCRIPTION
+01:49 +240: notched detail PAYMENT_REVERSAL
+01:49 +241: notched receipt PAYMENT_REVERSAL
+01:50 +242: notched detail AI_CREDIT_PURCHASE
+01:50 +243: notched receipt AI_CREDIT_PURCHASE
+01:50 +244: notched detail AI_CREDIT_REFUND
+01:51 +245: notched receipt AI_CREDIT_REFUND
+01:51 +246: notched detail NEW_SUBSCRIPTION
+01:51 +247: notched receipt NEW_SUBSCRIPTION
+01:51 +248: notched status PENDING
+01:52 +249: notched status FAIL
+01:52 +250: notched record error false
+01:52 +251: notched record error true
+01:52 +252: notched200 feed search and filter
+01:53 +253: notched200 feed empty
+01:53 +254: notched200 feed error
+01:54 +255: notched200 filter dates
+01:54 +256: notched200 detail ONE_TIME_PURCHASE
+01:54 +257: notched200 receipt ONE_TIME_PURCHASE
+01:54 +258: notched200 detail SUBSCRIPTION_RENEWAL
+01:54 +259: notched200 receipt SUBSCRIPTION_RENEWAL
+01:55 +260: notched200 detail ONLINE_SERVICE_PAYMENT
+01:55 +261: notched200 receipt ONLINE_SERVICE_PAYMENT
+01:55 +262: notched200 detail WALLET_FUNDING
+01:55 +263: notched200 receipt WALLET_FUNDING
+01:56 +264: notched200 detail PURCHASE_REFUND
+01:56 +265: notched200 receipt PURCHASE_REFUND
+01:56 +266: notched200 detail PREMIUM_SUBSCRIPTION
+01:56 +267: notched200 receipt PREMIUM_SUBSCRIPTION
+01:57 +268: notched200 detail PAYMENT_REVERSAL
+01:57 +269: notched200 receipt PAYMENT_REVERSAL
+01:57 +270: notched200 detail AI_CREDIT_PURCHASE
+01:57 +271: notched200 receipt AI_CREDIT_PURCHASE
+01:58 +272: notched200 detail AI_CREDIT_REFUND
+01:58 +273: notched200 receipt AI_CREDIT_REFUND
+01:58 +274: notched200 detail NEW_SUBSCRIPTION
+01:58 +275: notched200 receipt NEW_SUBSCRIPTION
+01:59 +276: notched200 status PENDING
+01:59 +277: notched200 status FAIL
+01:59 +278: notched200 record error false
+02:00 +279: notched200 record error true
+02:00 +280: keyboard feed search and filter
+02:00 +281: keyboard feed empty
+02:01 +282: keyboard feed error
+02:01 +283: keyboard filter dates
+02:01 +284: keyboard detail ONE_TIME_PURCHASE
+02:01 +285: keyboard receipt ONE_TIME_PURCHASE
+02:02 +286: keyboard detail SUBSCRIPTION_RENEWAL
+02:02 +287: keyboard receipt SUBSCRIPTION_RENEWAL
+02:02 +288: keyboard detail ONLINE_SERVICE_PAYMENT
+02:03 +289: keyboard receipt ONLINE_SERVICE_PAYMENT
+02:03 +290: keyboard detail WALLET_FUNDING
+02:03 +291: keyboard receipt WALLET_FUNDING
+02:03 +292: keyboard detail PURCHASE_REFUND
+02:04 +293: keyboard receipt PURCHASE_REFUND
+02:04 +294: keyboard detail PREMIUM_SUBSCRIPTION
+02:04 +295: keyboard receipt PREMIUM_SUBSCRIPTION
+02:04 +296: keyboard detail PAYMENT_REVERSAL
+02:05 +297: keyboard receipt PAYMENT_REVERSAL
+02:05 +298: keyboard detail AI_CREDIT_PURCHASE
+02:05 +299: keyboard receipt AI_CREDIT_PURCHASE
+02:05 +300: keyboard detail AI_CREDIT_REFUND
+02:06 +301: keyboard receipt AI_CREDIT_REFUND
+02:06 +302: keyboard detail NEW_SUBSCRIPTION
+02:06 +303: keyboard receipt NEW_SUBSCRIPTION
+02:06 +304: keyboard status PENDING
+02:07 +305: keyboard status FAIL
+02:07 +306: keyboard record error false
+02:07 +307: keyboard record error true
+02:08 +308: All tests passed!

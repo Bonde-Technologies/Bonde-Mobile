@@ -9538,9 +9538,54 @@
         "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline_regressions_test.dart",
         "test/features/wallet/wallet_ownership_test.dart"
       ]
+    },
+    {
+      "id": "TXN-030",
+      "segment": "Transactions and Receipts",
+      "area": "Transaction reads and navigation lack record/session ownership",
+      "figma": "Transaction records and receipt actions belong to the selected account,record and historical facts.",
+      "mobile": "Baseline detail/receipt reads use mounted only and do not reject mismatched IDs;account replacement and older responses can expose another record. Feed handoffs have no duplicate-intent owner.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/baseline_regressions_test.dart",
+        "test/features/transactions/transaction_integrity_test.dart",
+        "test/features/transactions/transactions_repository_test.dart"
+      ]
+    },
+    {
+      "id": "TXN-031",
+      "segment": "Transactions and Receipts",
+      "area": "Receipt sharing outlives the original record and route",
+      "figma": "Transaction records and receipt actions belong to the selected account,record and historical facts.",
+      "mobile": "Baseline image/PDF preparation checks mounted only;after account/route replacement a delayed exporter can still open native sharing with private receipt bytes.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/baseline_regressions_test.dart",
+        "test/features/transactions/transaction_integrity_test.dart",
+        "test/features/transactions/transactions_repository_test.dart"
+      ]
+    },
+    {
+      "id": "TXN-032",
+      "segment": "Transactions and Receipts",
+      "area": "Present-day card state is substituted for historical transaction facts",
+      "figma": "Transaction records and receipt actions belong to the selected account,record and historical facts.",
+      "mobile": "Baseline repository fetches the current card and locks when a transaction snapshot is absent,then displays those mutable facts as transaction card details.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/harness/baseline_regressions_test.dart",
+        "test/features/transactions/transaction_integrity_test.dart",
+        "test/features/transactions/transactions_repository_test.dart"
+      ]
     }
   ],
-  "next_review": "Review complete Wallet before/after and stated provider/native exceptions. Next: Transactions and Receipts29 findings;not started.",
+  "next_review": "Review complete Transactions and Receipts before/after and stated asset/native/provider exceptions. Next:Profile and Settings39;not started.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -9718,8 +9763,20 @@
         {
           "name": "AI credit refund · Starter Pack",
           "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1820-37637"
+        },
+        {
+          "name": "Standalone AI purchase progress · Transaction detail In progress",
+          "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1852-41652",
+          "scope": "AI checkout progress,Back to chat;not a settled/pending ledger transaction detail. Read-only reconciliation2026-12-27."
         }
-      ]
+      ],
+      "receipt_wordmark": {
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1815-29791",
+        "width": 78.79,
+        "height": 24.48,
+        "fill": "#FF4B00",
+        "export_status": "Copy as SVG returned empty clipboard through connected browser"
+      }
     },
     "wallet": {
       "section": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=334-13948",
@@ -10211,7 +10268,7 @@
     "reviewed_local_date": "2026-12-27",
     "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 455,
+    "total_open_findings": 458,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -10219,8 +10276,8 @@
       {
         "id": "C01",
         "title": "Standalone Figma frame reconciliation",
-        "status": "pending",
-        "detail": "Top-level layers include Transaction detail · In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
+        "status": "partial",
+        "detail": "Transactions standalone frame1852-41652 is reconciled as AI purchase progress (390×952 hug,Back to chat),not a ledger detail. Other standalone Home/Streaming/AI frames still require node-ID reconciliation;global coverage gate remains open.",
         "evidence": [
           "Figma The UI top-level Layers inspected2026-12-26",
           "outputs/ui-audit/mobile/audit.json#coverage"
@@ -10272,7 +10329,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -12562,6 +12619,198 @@
         "review_batch": "25-wallet-complete",
         "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
         "note": "Activity and budget failures remain unavailable,not empty successful history or zero pending balances. Refresh failure also removes a previous empty-success claim while preserving last-known rows with an explicit refresh error."
+      },
+      "TXN-001": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Local transaction background now#141313 across feed,details and receipt;other shared feature surfaces are not restyled."
+      },
+      "TXN-002": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional wording correction:Search transactions describes the actual searchable ledger;the reference Search Card label is not copied. Same search/filter access remains in empty and populated states."
+      },
+      "TXN-003": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Local r12 search surface with18px search icon,20px filter glyph and44px filter target.16px content margins follow the inspected feed."
+      },
+      "TXN-004": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Local feed cards use measured358px content width at390,r16,padding14,12px leading gap,8px row gap and white8.24% outline. Text grows/stacks at enlarged sizes;shared card components remain isolated."
+      },
+      "TXN-005": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Feed title14/600,amount14 Inter600,timestamp12 and subtle low-opacity status pills. Enlarged text stacks amounts instead of truncating content."
+      },
+      "TXN-006": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Only successful credits are green and omit the redundant success pill. Pending credits remain neutral with a Pending badge;declined and failed remain distinct."
+      },
+      "TXN-007": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Near-full-height dark filter sheet,r28 top corners,r10 close control and compact spacing.44px touch targets remain;content scrolls while Apply/Reset remain reachable. Lower filter captures show the final categories."
+      },
+      "TXN-008": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional semantic exception:Start date/End date and unset placeholders remain accurate rather than Expiry Date and hard-coded sample dates. Selected calendar dates and invalid-range prevention are preserved."
+      },
+      "TXN-009": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional all-history default keeps both directions unselected. Tapping the selected Inflow/Outflow clears only that criterion;Reset clears the entire draft. Closing discards changes."
+      },
+      "TXN-010": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Pill Apply Filter,r10 close control,20px radio outlines,12px section labels and compact option rhythm. Large-text rows wrap and date controls preserve valid ranges."
+      },
+      "TXN-011": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Empty-state panel uses440px natural minimum,22px heading,13px explanatory copy and96px illustration. Scroll access replaces forcing a fixed-height composition on compact screens. Make a transfer uses a narrower200px pill at normal text and expands at enlarged text."
+      },
+      "TXN-012": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Make a transfer now opens the existing bank-withdrawal destination rather than starting a deposit. Owned single-flight return refreshes the ledger. No unsupported peer-to-peer rail is invented."
+      },
+      "TXN-013": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "NEW_SUBSCRIPTION metadata now has its own type,title and supplied service/plan/frequency/price/billing-date breakdown. Missing prices and future dates are never invented."
+      },
+      "TXN-014": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "56px detail toolbar,16px title,112px success artwork,24px heading,28px Inter amount and16px divider spacing. The inspected purchase frame hugs944px and subscription974px;real844px phones therefore scroll."
+      },
+      "TXN-015": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Local12px regular-weight detail values and labels,600 emphasis,balanced columns and dashed dividers. Rows stack at enlarged text;copy actions retain44px targets and owner-fenced feedback."
+      },
+      "TXN-016": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Linked-card panel uses r16 and the single bolt-style outline glyph inspected in the reference,in place of the old double-line image. Supplied card type/origin/status remain explicit text facts rather than being inferred from the icon."
+      },
+      "TXN-017": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional functional addition:View Receipt remains below the detail disclaimer because Figma does not specify a receipt-entry trigger. Pending/failed receipts explicitly remain transaction records and never claim settlement."
+      },
+      "TXN-018": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Receipt margins,slot,paper inset,24px hero gaps,Inter amount,regular-weight rows and understated sections follow the inspected hierarchy. Large-text share controls stack;long fee receipts scroll."
+      },
+      "TXN-019": {
+        "status": "partial_implemented_pending_figma_wordmark_export",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Exact vector identified at Figma1815-29791:78.79×24.48px,#FF4B00. Receipt matches those dimensions. Copy as SVG returned no text or clipboard formats through the current browser connection. Existing brand bitmap is retained;exact vector letterforms remain an export-access gap,not falsely marked fixed."
+      },
+      "TXN-020": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Receipt date uses stable d MMM yyyy,h:mm a with the profile display timezone. It no longer changes shape with unrelated profile date-format preferences;source timestamps remain unchanged."
+      },
+      "TXN-021": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional data exception:selected record amount/currency remain authoritative. No naira sample or conversion is substituted for a USD purchase."
+      },
+      "TXN-022": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional data exception:NGN funding keeps a naira hero and naira rows. The inconsistent dollar funding artwork is not copied."
+      },
+      "TXN-023": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Intentional provider exception:real company/provider/VAT/additional-charge facts remain visible when supplied,even when they expand the paper beyond the short reference. Pending provider reconciliation is not hidden."
+      },
+      "TXN-024": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Calendar-day filters now use DateHelpers.display,the same timezone as visible dates. Midnight-boundary regressions verify inclusion/exclusion of the day shown to the user."
+      },
+      "TXN-025": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Failed includes both Failed and Declined effective states. Completed requires actual successful approval;pending approval is never treated as successful."
+      },
+      "TXN-026": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Get help opens an owned status/ID context sheet with Copy transaction ID and Contact support,then the actual existing Help & support route. It does not auto-send a message or imply an investigation has started."
+      },
+      "TXN-027": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Pending/failed receipts retain factual status and neutral transaction-record footer. Standalone node1852-41652 was reconciled read-only:this is AI purchase progress with Back to chat,not a ledger transaction detail. Retail timeline milestones remain an existing AI integration exception."
+      },
+      "TXN-028": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Current-card fallback was removed because current name/type/status are not a historical transaction snapshot. Only supplied historical facts render;ISO billing calendar dates are normalized without inventing dates or shifting calendar-only values."
+      },
+      "TXN-029": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Distinct loading,empty,search-no-result,read error,invalid filters,missing record and export-error recovery remain. Synthetic reference fixtures stay confined to tests;no live transaction/provider action occurred."
+      },
+      "TXN-030": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Transaction reads have session leases and generations. Record changes clear old data;wrong-ID responses are rejected. Account/enrollment changes hide private bodies. Adjacent pages deduplicate and reject nonadvancing page numbers;exact routes are single-flight and owned returns refresh."
+      },
+      "TXN-031": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Receipt image/PDF preparation is bound to the exact route,record and session. Cover,account change,ID replacement and disposal retire the owner;the exporter checks again after PDF creation before opening the OS sheet. Once opened,the native sheet remains OS-owned. Old export completion cannot clear the busy latch for a newer record;the replacement-race regression verifies this."
+      },
+      "TXN-032": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "26-transactions-receipts-complete",
+        "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+        "note": "Baseline repository filled missing snapshots from mutable current-card and lock endpoints. Those calls are removed;historical receipts no longer manufacture card state from present-day data."
       }
     },
     "additional_review_items": [
@@ -12778,11 +13027,29 @@
         "kind": "implementation_flow_gap",
         "area": "Read failures become empty or zero financial state",
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "TXN-030",
+        "kind": "implementation_flow_gap",
+        "area": "Transaction reads and navigation lack record/session ownership",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "TXN-031",
+        "kind": "implementation_flow_gap",
+        "area": "Receipt sharing outlives the original record and route",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "TXN-032",
+        "kind": "implementation_flow_gap",
+        "area": "Present-day card state is substituted for historical transaction facts",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
       }
     ],
     "user_visual_approval": "pending",
     "implementation_status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-transactions.md",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-profile-settings.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -12871,6 +13138,21 @@
       "WAL-029",
       "WAL-036",
       "WAL-037"
+    ],
+    "transaction_contract_exceptions": [
+      "TXN-002",
+      "TXN-007",
+      "TXN-008",
+      "TXN-009",
+      "TXN-014",
+      "TXN-017",
+      "TXN-019",
+      "TXN-021",
+      "TXN-022",
+      "TXN-023",
+      "TXN-027",
+      "TXN-028",
+      "TXN-029"
     ]
   },
   "remediation_branch": {
