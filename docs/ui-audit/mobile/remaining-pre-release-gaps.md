@@ -26,13 +26,17 @@ Updated2026-12-27. All481 prior canonical finding objects are retained as histor
 
 [Secure card display and return](segments/36-secure-card-display-return/README.md): bounded initialization/loading/error recovery,opening-session lease,validated provider identity/environment,request-bound privacy deadline,ancestor-route/session interruption handling,explicit return and refreshed Card Details feedback. CARD-044–046 record new gaps;CARD-006/007/008/035/038/040 have scoped follow-ups. All481 earlier canonical objects remain exact. Exact owning Card Details631:51892 was inspected;the separate secure display remains a related-pattern design extension. Provider-field readiness,real token expiry,cross-origin text/copy behavior and native/provider acceptance remain open. No real reveal or automatic clipboard copy occurred.
 
-## Next local candidate — C02 Profile media and avatar
+## Completed — scoped C02 Profile media and avatar
 
-Profile media and avatar handoffs: reconcile profile entry,source selection,preview/crop,upload progress/failure,cancellation,account/session ownership and return with refreshed profile. Check compact/landscape/keyboard/large-text layouts and retained Figma Profile patterns before deciding which further gaps are confirmed. Use synthetic files and APIs;physical gallery/camera/crop permissions and real storage delivery remain separate acceptance. No work on that next segment is included here.
+[Profile media and avatar handoffs](segments/37-profile-media-avatar/README.md): explicit photo-source selection,reviewed square crop,Save/cancellation,persistent permission/upload/link-read recovery and refreshed matching-account Profile/Home return. PRF-047–049 record new gaps;PRF-040/041 carry scoped ownership follow-ups. All484 prior objects remain exact. Exact Edit profile1761:21684 was inspected;dedicated media-editor states remain related-pattern extensions. No real photo upload or new camera permission was introduced. Physical/iOS gallery,process-restart selection,real format/orientation/crop quality,public storage delivery and orphan cleanup remain acceptance items.
+
+## Next local candidate — C02 Profile appearance and preferences
+
+Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started.
 
 ## Local design and visual review — C02/C05
 
-Service-order/subscription-assistance extensions now have a scoped pattern review;settings/media/billing extensions and secure/merchant design acceptance and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
+Service-order/subscription-assistance extensions now have a scoped pattern review;remaining settings/billing extensions and secure/merchant design acceptance and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
 
 ## Native acceptance — C03
 

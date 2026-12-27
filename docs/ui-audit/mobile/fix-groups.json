@@ -4,9 +4,9 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 484,
-  "findings_sha256": "0ca2786b2d14fe717bc6b4972d5c2a2d8e366a24b61d0568b12c48a80acd8c51",
-  "coverage_conclusion": "All16 mobile screen segments and the integration pass have local implementation evidence. Named standalone frames and scoped service,Support,merchant and secure-display extensions have reconciliations with reference exceptions. C02 remains partial;dedicated designs,user visual,physical/iOS,live backend/provider and deferred public OS-link signing/deployment acceptance remain open.",
+  "source_finding_count": 487,
+  "findings_sha256": "ff438b4cb9e77ecb0d13801e7cb04b5a32c8ae933ae4f39ca048a2c616b6133f",
+  "coverage_conclusion": "All16 mobile screen segments and the integration pass have local implementation evidence. Named standalone frames and scoped service,Support,merchant,secure-display and Profile media extensions have reconciliations with reference exceptions. C02 remains partial;dedicated designs,user visual,physical/iOS,live backend/provider and deferred public OS-link signing/deployment acceptance remain open.",
   "segment_counts": {
     "Login & Signup": 13,
     "Login": 1,
@@ -50,14 +50,14 @@
     "Notifications": 26,
     "Transactions and Receipts": 32,
     "Wallet": 41,
-    "Profile and Settings": 46,
+    "Profile and Settings": 49,
     "Mobile integration and final sign-off": 9
   },
   "classification_counts": {
-    "confirmed_difference": 154,
+    "confirmed_difference": 155,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 125,
+    "implementation_flow_gap": 127,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -71,7 +71,7 @@
         "confirmed_difference",
         "visual_difference"
       ],
-      "count": 236
+      "count": 237
     },
     {
       "id": "flow_gap",
@@ -79,7 +79,7 @@
       "classifications": [
         "implementation_flow_gap"
       ],
-      "count": 125
+      "count": 127
     },
     {
       "id": "decision",
@@ -132,8 +132,8 @@
     {
       "id": "C02",
       "title": "App-only and provider surfaces",
-      "status": "partial_service_support_merchant_secure_reconciled_with_reference_exceptions",
-      "detail": "Service/subscription,Support,merchant enrollment and secure-display owning flows have scoped source/flow/pattern reviews and responsive evidence. Card Details631:51892 is the exact owning reference;the temporary secure-provider display is a related-pattern extension. Dedicated designs,user visual and native/provider acceptance remain open. Profile media/avatar and other settings/billing extensions still need scoped reconciliation.",
+      "status": "partial_service_support_merchant_secure_media_reconciled_with_reference_exceptions",
+      "detail": "Service/subscription,Support,merchant,secure display and Profile media owning flows have scoped reviews and responsive evidence. Edit profile1761:21684 is the exact media-entry reference;dedicated photo-editor states remain related-pattern extensions. Other Settings/billing,design,user visual,native and provider/storage acceptance remain open.",
       "evidence": [
         "Bonde-Mobile/lib/core/router/app_router.dart",
         "AI-035",
@@ -146,7 +146,8 @@
         "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
         "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
         "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
-        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json"
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+        "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json"
       ]
     },
     {
@@ -2025,6 +2026,28 @@
         "Eleven responsive configurations with synthetic provider views",
         "Dedicated designs,native SDK/live provider acceptance open;signing/deployment deferred"
       ]
+    },
+    {
+      "id": "F40",
+      "title": "Profile media and avatar handoffs",
+      "purpose": "Reconcile photo entry,selection,review,crop,save/recovery and refreshed return as one owning flow.",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+      "proposed_order": 23,
+      "finding_ids": [
+        "PRF-047",
+        "PRF-048",
+        "PRF-049",
+        "PRF-040",
+        "PRF-041"
+      ],
+      "finding_count": 5,
+      "acceptance_checks": [
+        "Explicit review and Save;cancel/permission/invalid-file states",
+        "Same-account/revision/unlock ownership through native selection and route/background interruption",
+        "Acknowledged PUT reuse;read-only uncertain-PATCH recovery;Profile/Home refresh",
+        "Eleven configurations and synthetic media only",
+        "Physical gallery/iOS/storage/design acceptance open;signing/deployment deferred"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2511,7 +2534,10 @@
     "CARD-043": "F38",
     "CARD-044": "F39",
     "CARD-045": "F39",
-    "CARD-046": "F39"
+    "CARD-046": "F39",
+    "PRF-047": "F40",
+    "PRF-048": "F40",
+    "PRF-049": "F40"
   },
   "recommended_first_small_batches": [
     {
@@ -5463,6 +5489,11 @@
         "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
         "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
         "note": "ProfilePage captures enrollmentRevision before its first read,so same-account replacement retires cached/pending data as well as account changes. Open contact forms bind their opening action and remove draft controls when that session retires. A late create cannot navigate into a replacement account. Existing repository and action scopes remain intact."
+      },
+      "media_follow_up": {
+        "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+        "note": "Opening media lease and native-picker-only pause allowance retain account/revision/unlock and route ownership. Partial upload/link recovery and matching Home refresh remain scoped to that lease."
       }
     },
     "PRF-041": {
@@ -5474,6 +5505,11 @@
         "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
         "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
         "note": "Create/contact handoffs keep the existing owned single-flight actions and navigate only after an explicit acknowledged send and modal return. Reply sends are single-flight;retry is read-only;closing/cancelling a form sends nothing. No email,telephone,external website handoff or live support message was added or invoked."
+      },
+      "media_follow_up": {
+        "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+        "note": "Opening media lease and native-picker-only pause allowance retain account/revision/unlock and route ownership. Partial upload/link recovery and matching Home refresh remain scoped to that lease."
       }
     },
     "PRF-042": {
@@ -5653,6 +5689,24 @@
       "review_batch": "36-secure-card-display-return",
       "review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
       "note": "Add rounded branded loading/error/hidden states,scrollable responsive host layout and explicit Back actions. Return only the secure route;refresh the originating card and show expiry/hidden feedback after owned return. A root hidden view can return to Cards. Full PAN/CVV remain provider-owned;no automatic clipboard copy."
+    },
+    "PRF-047": {
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+      "review_batch": "37-profile-media-avatar",
+      "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+      "note": "Introduce an explicit source and square-crop review screen. Permit only the outstanding gallery handoff to pause/resume; retain opening account/revision, verification/unlock, route and lifecycle fences. Cancellation never uploads; replaced or locked sessions discard local media."
+    },
+    "PRF-048": {
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+      "review_batch": "37-profile-media-avatar",
+      "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+      "note": "Retain acknowledged uploads for explicit link retry. Check the authoritative profile after an uncertain PATCH before permitting another mutation. Separate confirmed Save from read-refresh errors; refresh only the matching Home account and originating Profile. Cancel remains actionable; no automatic replay."
+    },
+    "PRF-049": {
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+      "review_batch": "37-profile-media-avatar",
+      "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+      "note": "Keep the Figma rounded avatar/orange badge; make the full image a minimum48px semantic button with one label. Add robust initials fallback and scrollable themed media states. Check eleven configurations including compact/landscape/notches/keyboard and100–200% text."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5882,5 +5936,21 @@
       "CARD-040"
     ],
     "reference_scope": "exact_owning_card_details_related_pattern_secure_provider_states_design_open"
+  },
+  "previous_484_findings_sha256": "0ca2786b2d14fe717bc6b4972d5c2a2d8e366a24b61d0568b12c48a80acd8c51",
+  "profile_media_reconciliation": {
+    "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+    "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+    "canonical_findings": 487,
+    "all_484_prior_objects_exact": true,
+    "finding_ids": [
+      "PRF-047",
+      "PRF-048",
+      "PRF-049",
+      "PRF-040",
+      "PRF-041"
+    ],
+    "reference_scope": "exact_edit_profile_entry_related_media_editor_states",
+    "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started."
   }
 }

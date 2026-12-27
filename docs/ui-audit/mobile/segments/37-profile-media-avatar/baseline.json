@@ -1,0 +1,16 @@
+{
+  "commit": "077dfa5",
+  "original_sha256": {
+    "lib/features/profile/presentation/profile_screen.dart": "278283c4337b0967be64d62543845ebaa5c6c78b014f608cf6d9e8ef857b334c",
+    "lib/features/profile/presentation/profile_widgets.dart": "dd223891fd7d183c56dcdc3d12193a475b9a0d37892f29fb426a3c440e8bab71",
+    "lib/features/profile/data/profile_repository.dart": "3c365b24b6b58547ae53ede7733d46701c2ac9cdbb0bc8cb5c3c72d396c381cb",
+    "lib/features/home/presentation/home_cubit.dart": "6daa1124d5a98b4b4c653fa8d5b06e74eb433cbcb3d087b0f82ec12103c3a37d"
+  },
+  "archive_sha256": {
+    "harness/before/lib/features/profile/presentation/profile_screen.dart": "4ad96a50e44286420ce812f543d56c8e0a5d4373350f54d2320c47029b0c01eb",
+    "harness/before/lib/features/profile/presentation/profile_widgets.dart": "fc9f6ff2fc45a27aff9ad5141621c45960b0ebd903390b5941969515dff443e6",
+    "harness/before/lib/features/profile/data/profile_repository.dart": "f1623f10715b2feb45b358c07366c2e60ae937b5f4b63ac0428f2e4286a347ad",
+    "harness/before-home-cubit.dart.txt": "6daa1124d5a98b4b4c653fa8d5b06e74eb433cbcb3d087b0f82ec12103c3a37d"
+  },
+  "note": "Original source bodies retained with import relocation only;archived ProfilePage points to the archived repository."
+}

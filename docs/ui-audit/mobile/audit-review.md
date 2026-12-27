@@ -1,6 +1,6 @@
 ## Current secure-display reconciliation — 2026-12-27
 
-Secure card display and return is implemented on feat/mobile-figma-ui-remediation with bounded loading/recovery,opening-session and request deadline fences,ancestor-route concealment,refreshed return and responsive before/after evidence. All481 prior canonical objects remain exact;CARD-044–046 bring the ledger to484. [Review](segments/36-secure-card-display-return/README.md). Related design,user/native/provider acceptance remain open. Next proposed: Profile media and avatar handoffs;not started. Signing and deployment remain deferred.
+Profile media and avatar handoffs are implemented on feat/mobile-figma-ui-remediation: explicit crop/review/Save,native-picker-only pause ownership,partial-upload/link read recovery and refreshed Profile/Home return. All484 prior canonical objects remain exact;PRF-047–049 bring the historical ledger to487. [Current review](segments/37-profile-media-avatar/review.html). User visual,dedicated editor designs,physical/iOS and storage acceptance remain open. Next proposed: Profile appearance and preference handoffs;not started. Signing and deployment remain deferred.
 
 ## Current merchant reconciliation — 2026-12-27
 

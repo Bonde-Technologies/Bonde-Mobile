@@ -1,0 +1,5 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/37-profile-media-avatar/harness/baseline_regressions_test.dart
+00:00 +0: baseline confirms touch gap
+00:01 +1: baseline confirms immediate gap
+00:01 +2: baseline confirms native-pause gap
+00:02 +3: All tests passed!

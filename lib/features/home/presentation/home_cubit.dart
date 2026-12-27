@@ -141,6 +141,13 @@ class HomeCubit extends Cubit<HomeState> {
     emit(const HomeInitial());
   }
 
+  /// An owned Profile update can refresh a retained Home branch without
+  /// adopting an uninitialized or replacement account.
+  Future<void> refreshForAccount(String accountId) async {
+    if (isClosed || _retired || _accountId != accountId) return;
+    await refresh();
+  }
+
   /// Pull-to-refresh. Keeps the current data on screen while it runs.
   Future<void> refresh() async {
     if (isClosed || _retired) return;

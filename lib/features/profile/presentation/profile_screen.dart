@@ -1,19 +1,28 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/router/app_routes.dart';
 import '../../auth/presentation/session_cubit.dart';
+import '../data/profile_repository.dart';
 import '../data/profile_request_scope.dart';
+import 'avatar_editor.dart';
 import 'billing_common.dart';
+import 'profile_avatar.dart';
 import 'profile_widgets.dart';
 import 'security_screens.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, this.edit = false});
+  const ProfileScreen({
+    super.key,
+    this.edit = false,
+    this.avatarPicker,
+    this.avatarRepository,
+  });
   final bool edit;
+  final AvatarPicker? avatarPicker;
+  final ProfileRepository? avatarRepository;
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: edit ? 'Personal Information' : 'Profile',
@@ -69,67 +78,13 @@ class ProfileScreen extends StatelessWidget {
         children: [
           if (edit) ...[
             Center(
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(context.dsR(16)),
-                    child: SizedBox.square(
-                      dimension: context.dsR(72),
-                      child: p['avatarUrl'] is String
-                          ? CachedNetworkImage(
-                              imageUrl: p['avatarUrl'] as String,
-                              fit: BoxFit.cover,
-                            )
-                          : ColoredBox(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainer,
-                              child: Center(
-                                child: Text(
-                                  name.isEmpty ? '?' : name[0].toUpperCase(),
-                                  style: TextStyle(fontSize: context.dsSp(26)),
-                                ),
-                              ),
-                            ),
-                    ),
-                  ),
-                  if (edit)
-                    Positioned(
-                      right: 0,
-                      bottom: 0,
-                      child: Tooltip(
-                        message: 'Change profile photo',
-                        child: InkWell(
-                          onTap: () => runProfileAction(context, () async {
-                            try {
-                              final image = await ImagePicker().pickImage(
-                                source: ImageSource.gallery,
-                                maxWidth: 1200,
-                                maxHeight: 1200,
-                                imageQuality: 85,
-                              );
-                              if (image == null) return;
-                              await r.avatar('${p['id']}', image);
-                              await refresh();
-                            } catch (e) {
-                              if (context.mounted) {
-                                profileMessage(context, profileError(e));
-                              }
-                            }
-                          }),
-                          child: CircleAvatar(
-                            radius: context.dsR(13),
-                            backgroundColor: const Color(0xFFFF4500),
-                            foregroundColor: Colors.white,
-                            child: Icon(
-                              Icons.edit_outlined,
-                              size: context.dsR(14),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
+              child: ProfileAvatarButton(
+                userId: '${p['id']}',
+                name: name,
+                url: p['avatarUrl'],
+                refresh: refresh,
+                picker: avatarPicker,
+                repository: avatarRepository,
               ),
             ),
             SizedBox(height: context.dsH(24)),
@@ -137,30 +92,11 @@ class ProfileScreen extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(context.dsR(20)),
-                  child: SizedBox(
-                    width: context.dsR(64),
-                    height: context.dsR(64),
-                    child: p['avatarUrl'] is String
-                        ? CachedNetworkImage(
-                            imageUrl: p['avatarUrl'] as String,
-                            fit: BoxFit.cover,
-                            errorWidget: (_, _, _) =>
-                                const Icon(Icons.person_outline),
-                          )
-                        : ColoredBox(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.surfaceContainer,
-                            child: Center(
-                              child: Text(
-                                name.isEmpty ? '?' : name[0].toUpperCase(),
-                                style: TextStyle(fontSize: context.dsSp(28)),
-                              ),
-                            ),
-                          ),
-                  ),
+                ProfileAvatar(
+                  name: name,
+                  url: p['avatarUrl'],
+                  size: context.dsR(64),
+                  radius: context.dsR(20),
                 ),
                 SizedBox(width: context.dsW(16)),
                 Expanded(

@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/network/api_client.dart';
@@ -108,6 +109,130 @@ class ProfileRepository {
     return DeliveryAddress.fromJson(Map<String, dynamic>.from(data as Map));
   }
 
+  Future<AvatarDraft> prepareAvatar(String userId, XFile file) async {
+    checkOwner();
+    final account = scope?.account ?? ProfileRequestScope.current?.account;
+    if (account != null && account != userId) {
+      throw const ProfileRequestRetired();
+    }
+    final bytes = await file.readAsBytes();
+    checkOwner();
+    if (bytes.isEmpty || bytes.length > 5 * 1024 * 1024) {
+      throw const FormatException('Choose a photo smaller than 5 MB.');
+    }
+    final ext = file.name.split('.').last.toLowerCase();
+    final type = switch (ext) {
+      'png' => 'image/png',
+      'jpg' || 'jpeg' => 'image/jpeg',
+      'webp' => 'image/webp',
+      _ => throw const FormatException('Choose a PNG, JPEG or WebP photo.'),
+    };
+    return AvatarDraft(
+      userId,
+      'u-$userId/avatar-${DateTime.now().microsecondsSinceEpoch}.$ext',
+      Uint8List.fromList(bytes),
+      type,
+    );
+  }
+
+  Future<void> saveAvatar(
+    AvatarDraft draft, {
+    CancelToken? cancelToken,
+    void Function(String)? onStage,
+  }) async {
+    checkOwner();
+    final account = scope?.account ?? ProfileRequestScope.current?.account;
+    if (account != null && account != draft.userId) {
+      throw const ProfileRequestRetired();
+    }
+    if (draft.confirmed) return;
+    if (draft.linkUncertain) throw const AvatarLinkUnconfirmed();
+    if (!draft.uploaded) {
+      onStage?.call('Preparing upload');
+      final signed = Map<String, dynamic>.from(
+        (await _request(
+              () => api.post<dynamic>(
+                '/storage/upload-url',
+                data: {
+                  'bucket': 'bonde-avatars',
+                  'path': draft.path,
+                  'contentType': draft.type,
+                  'size': draft.bytes.length,
+                },
+                cancelToken: cancelToken,
+                showProcessing: false,
+              ),
+            )).data
+            as Map,
+      );
+      final url = Uri.tryParse('${signed['uploadUrl']}');
+      if (url == null ||
+          !url.hasAuthority ||
+          !const ['https', 'http'].contains(url.scheme) ||
+          url.userInfo.isNotEmpty) {
+        throw const FormatException('Photo upload is unavailable. Try again.');
+      }
+      checkOwner();
+      onStage?.call('Uploading photo');
+      try {
+        await _uploadClient.put<dynamic>(
+          url.toString(),
+          data: Stream.value(draft.bytes),
+          cancelToken: cancelToken,
+          options: Options(
+            headers: {
+              'Content-Type': draft.type,
+              'Content-Length': draft.bytes.length,
+            },
+          ),
+        );
+      } catch (_) {
+        draft.path =
+            'u-${draft.userId}/avatar-${DateTime.now().microsecondsSinceEpoch}.${draft.type == 'image/png'
+                ? 'png'
+                : draft.type == 'image/webp'
+                ? 'webp'
+                : 'jpg'}';
+        rethrow;
+      }
+      checkOwner();
+      draft.uploaded = true;
+    }
+    onStage?.call('Saving photo');
+    checkOwner();
+    draft.linkUncertain = true;
+    try {
+      await _request(
+        () => api.patch<dynamic>(
+          '/profile/avatar',
+          data: {'path': draft.path},
+          cancelToken: cancelToken,
+          showProcessing: false,
+        ),
+      );
+    } on ProfileRequestRetired {
+      rethrow;
+    } catch (_) {
+      throw const AvatarLinkUnconfirmed();
+    }
+    draft.confirmed = true;
+    draft.linkUncertain = false;
+  }
+
+  Future<bool> checkAvatar(AvatarDraft draft) async {
+    checkOwner();
+    final account = scope?.account ?? ProfileRequestScope.current?.account;
+    if (account != null && account != draft.userId) {
+      throw const ProfileRequestRetired();
+    }
+    final record = await get('/profile');
+    checkOwner();
+    final confirmed = draft.matches(record['avatarUrl']);
+    draft.confirmed = confirmed;
+    draft.linkUncertain = false;
+    return confirmed;
+  }
+
   Future<void> avatar(String userId, XFile file) => AppProcessing.instance.run(
     () async {
       checkOwner();
@@ -148,4 +273,27 @@ class ProfileRepository {
       await patch('/profile/avatar', {'path': path});
     },
   );
+}
+
+/// Retained only in the editor; an acknowledged upload is not repeated on link retry.
+class AvatarDraft {
+  AvatarDraft(this.userId, this.path, this.bytes, this.type);
+  final String userId, type;
+  String path;
+  final Uint8List bytes;
+  bool uploaded = false, linkUncertain = false, confirmed = false;
+  bool matches(Object? url) {
+    if (url is! String) return false;
+    try {
+      return Uri.decodeComponent(
+        Uri.parse(url).path,
+      ).endsWith('/bonde-avatars/$path');
+    } catch (_) {
+      return false;
+    }
+  }
+}
+
+class AvatarLinkUnconfirmed implements Exception {
+  const AvatarLinkUnconfirmed();
 }

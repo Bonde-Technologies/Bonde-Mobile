@@ -21,11 +21,11 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
 | 14 | Wallet | 41 | [25-wallet-complete](segments/25-wallet-complete/review.html) |
 | 15 | Transactions and Receipts | 32 | [26-transactions-receipts-complete](segments/26-transactions-receipts-complete/review.html) |
-| 16 | Profile and Settings | 46 | [27-profile-settings-complete](segments/27-profile-settings-complete/review.html) · [34-support-ticket-contact-handoffs](segments/34-support-ticket-contact-handoffs/review.html) |
+| 16 | Profile and Settings | 49 | [27-profile-settings-complete](segments/27-profile-settings-complete/review.html) · [34-support-ticket-contact-handoffs](segments/34-support-ticket-contact-handoffs/review.html) · [37-profile-media-avatar](segments/37-profile-media-avatar/review.html) |
 
 | 17 | Mobile integration and final sign-off | 9 | [28-mobile-integration-signoff](segments/28-mobile-integration-signoff/review.html) |
 
-The active review is Secure card display and return. All481 earlier objects remain exact;CARD-044–046 bring the historical ledger to484. Loading/recovery,opening-session/request-time ownership,concealment,return and responsiveness have local evidence. Dedicated provider designs,user/native/provider acceptance remain open. [Current review](segments/36-secure-card-display-return/review.html) · [remaining gaps and proposed Profile media/avatar scope](remaining-pre-release-gaps.md). Signing and deployment remain deferred.
+Profile media and avatar handoffs are implemented on feat/mobile-figma-ui-remediation: explicit crop/review/Save,native-picker-only pause ownership,partial-upload/link read recovery and refreshed Profile/Home return. All484 prior canonical objects remain exact;PRF-047–049 bring the historical ledger to487. [Current review](segments/37-profile-media-avatar/review.html). User visual,dedicated editor designs,physical/iOS and storage acceptance remain open. Next proposed: Profile appearance and preference handoffs;not started. Signing and deployment remain deferred.
 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
 

@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Agent Cards"
+    "Profile and Settings"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1455,7 +1455,10 @@
         "PRF-043",
         "PRF-044",
         "PRF-045",
-        "PRF-046"
+        "PRF-046",
+        "PRF-047",
+        "PRF-048",
+        "PRF-049"
       ],
       "ui_content_or_feature_ids": [
         "PRF-001",
@@ -1482,7 +1485,8 @@
         "PRF-033",
         "PRF-035",
         "PRF-036",
-        "PRF-045"
+        "PRF-045",
+        "PRF-049"
       ],
       "functional_ids": [
         "PRF-005",
@@ -1493,7 +1497,9 @@
         "PRF-042",
         "PRF-043",
         "PRF-044",
-        "PRF-046"
+        "PRF-046",
+        "PRF-047",
+        "PRF-048"
       ],
       "decision_or_verification_ids": [
         "PRF-006",
@@ -1512,11 +1518,12 @@
       "review_unit": "screen_segment",
       "evidence_batches": [
         "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.html",
-        "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.html"
+        "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.html",
+        "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.html"
       ],
-      "part_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
-      "current_part": "Support ticket details and contact handoffs follow-up",
-      "next_part": "Merchant setup and confirmation after user review",
+      "part_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+      "current_part": "Profile media and avatar handoffs",
+      "next_part": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started.",
       "contract_exception_ids": [
         "PRF-002",
         "PRF-006",
@@ -1573,6 +1580,21 @@
             "evidence": "reference/help-support-figma.jpg"
           }
         ]
+      },
+      "media_follow_up": {
+        "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+        "canonical_findings": 487,
+        "all_484_prior_objects_exact": true,
+        "finding_ids": [
+          "PRF-047",
+          "PRF-048",
+          "PRF-049",
+          "PRF-040",
+          "PRF-041"
+        ],
+        "reference_scope": "exact_edit_profile_entry_related_media_editor_states",
+        "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started."
       }
     },
     {
@@ -2218,10 +2240,28 @@
       "kind": "confirmed_difference",
       "area": "Secure display state hierarchy and return handoff are incomplete",
       "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-047",
+      "kind": "implementation_flow_gap",
+      "area": "Photo selection skips review and loses native picker ownership",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-048",
+      "kind": "implementation_flow_gap",
+      "area": "Partial avatar upload/link and refreshed return lack explicit recovery",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-049",
+      "kind": "confirmed_difference",
+      "area": "Avatar edit target, image fallback and media state hierarchy are incomplete",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
-  "total_record_count": 484,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+  "total_record_count": 487,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
