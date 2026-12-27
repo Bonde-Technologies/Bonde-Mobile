@@ -24,11 +24,15 @@ After sign-in:
 2. Open **Certificates,Identifiers & Profiles → Identifiers**,select the registered `com.bonde` app,and record its bundle ID,App ID prefix and Associated Domains capability status.
 3. Confirm the actual application-identifier prefix from that App ID or a matching signed app/profile. Do not assume the prefix equals Team ID; AASA entries use `<Application Identifier Prefix>.<Bundle Identifier>`. Confirm distribution provisioning includes Associated Domains before release acceptance. [Apple association requirements](https://developer.apple.com/documentation/xcode/supporting-associated-domains).
 
-## Next step
+## Current stage — pre-release; no console sign-in needed now
 
-The developer console tabs are prepared for the user to select/sign in to the owning accounts. Return control after authentication; continue read-only identity collection before changing associations or signing. If the accounts/App IDs have never been enrolled or created,the corresponding production identities do not yet exist and enrollment/setup needs a separate concrete review.
+The user clarified that Bonde is not being deployed to Apple or Google yet. The console authentication workflow is stopped. Account signup,enrollment,publishing and store-console sign-in are not required for the next local preparation work. The earlier console observations and instructions above are historical/future lookup guidance,not current user actions.
 
-Only public package,bundle,team/prefix and certificate fingerprint values are needed. Do not put account passwords,2FA codes,keystore passwords or private keys in the audit or chat.
+Keep the approved HTTPS www-only/read-only/website-fallback scope. Next preparation can define the exact URL allowlist and fallback behavior,then implement and test host/path normalization and existing session boundaries locally. Keep signing identity values unresolved rather than inventing them or enabling a debug certificate on the production host.
+
+Actual OS association validation will later need a build signed with the chosen Android certificate and the Apple developer team/App ID/capability/provisioning. A direct-distributed Android build need not use Play App Signing; use its actual approved signer. Signed iOS device validation requires the appropriate Apple identity/profile. Neither step implies publishing in a store. INT-009 remains open until real association delivery is verified.
+
+Only public package,bundle,team/prefix and certificate fingerprint values will be needed at that stage. No account passwords,2FA codes,keystore passwords or private keys are needed in chat.
 
 ## Audit and evidence
 

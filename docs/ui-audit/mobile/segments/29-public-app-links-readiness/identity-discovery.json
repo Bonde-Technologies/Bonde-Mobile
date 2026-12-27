@@ -1,5 +1,5 @@
 {
-  "status": "waiting_for_developer_console_account_access",
+  "status": "release_identity_lookup_deferred_pre_release_preparation_can_proceed",
   "android": {
     "production_package_from_source": "com.bonde",
     "dev_package_from_source": "com.bonde.dev",
@@ -9,7 +9,9 @@
       "url": "https://play.google.com/console/signup",
       "visible_state": "Creating a developer account; choose an account type; Switch accounts. No accessible developer app list in the current session.",
       "interpretation": "Current session is not showing the owning developer account. This does not establish that Bonde has no account/app elsewhere.",
-      "next_step": "Switch/sign in to the Google account with access to the Bonde Play developer organization, then select com.bonde and inspect Play app signing. Do not create/enroll/pay/accept agreements during this lookup."
+      "historical_lookup_only": true,
+      "future_lookup_guidance": "Switch/sign in to the Google account with access to the Bonde Play developer organization, then select com.bonde and inspect Play app signing. Do not create/enroll/pay/accept agreements during this lookup.",
+      "next_step": "Deferred. No account sign-in or store setup requested now."
     }
   },
   "apple": {
@@ -20,7 +22,9 @@
     "browser_observation": {
       "entry_url": "https://developer.apple.com/account/",
       "visible_state": "Sign in to Apple Developer; email/phone field and Continue.",
-      "next_step": "Sign in to the owning Apple developer team. Read Team ID under Membership details; inspect Certificates,Identifiers & Profiles > Identifiers > com.bonde for bundle ID,prefix and Associated Domains status. Verify the application-identifier from a matching signed app/profile if needed."
+      "historical_lookup_only": true,
+      "future_lookup_guidance": "Sign in to the owning Apple developer team. Read Team ID under Membership details; inspect Certificates,Identifiers & Profiles > Identifiers > com.bonde for bundle ID,prefix and Associated Domains status. Verify the application-identifier from a matching signed app/profile if needed.",
+      "next_step": "Deferred. No account sign-in or store setup requested now."
     }
   },
   "public_details_to_collect": [
@@ -46,5 +50,12 @@
       "title": "Apple associated domains and application identifier prefix",
       "url": "https://developer.apple.com/documentation/xcode/supporting-associated-domains"
     }
+  ],
+  "user_clarification": "Not deploying to Apple or Google yet; stop current store-console authentication workflow.",
+  "next_pre_release_scope": [
+    "Define the exact read-only HTTPS www URL allowlist and website fallback.",
+    "Prepare host/path normalization and session-policy handling with local/synthetic tests.",
+    "Keep association signing inputs explicit and unresolved; do not publish invented identities or authorize debug certificates on www.",
+    "When signed-build validation is requested,obtain the actual Android signing certificate and Apple team/App ID/provisioning. Publishing in either store is a separate action."
   ]
 }

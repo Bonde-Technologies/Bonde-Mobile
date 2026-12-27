@@ -2,3 +2,4 @@ PASS471 canonical objects preserved;8 INT-009 readiness items;consistent audit m
 PASS12 public HTTP observations and checked source hashes;Android/iOS configuration assertions
 PASSno mobile runtime/build/signing or website changes;same branch;main unchanged;report links and whitespace
 PASSapproved www-only HTTPS/read-only/website fallback;debug certificates explicitly excluded;production identities remain unverified
+PASSpre-release scope;store-console authentication deferred;identity values remain unresolved for later native validation

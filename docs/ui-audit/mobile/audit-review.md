@@ -1,4 +1,4 @@
-Public-link scope is now approved: HTTPS **www.usebonde.com only**, **read-only paths**, **website fallback**. [Identity lookup and account-access next steps](segments/29-public-app-links-readiness/identity-discovery.md): local APK certificate is debug-only; production Android fingerprint and Apple team/prefix still require the owning developer console accounts. No runtime/signing/deployment changes.
+Current stage: **pre-release; no Apple/Google deployment or console sign-in requested**. The authentication lookup is deferred. Local URL allowlist,website fallback and routing preparation can proceed; signed-build association validation and release identities remain later gates. [Updated scope](segments/29-public-app-links-readiness/identity-discovery.md).
 
 ## Current readiness review — public app links (2026-12-27)
 

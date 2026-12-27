@@ -44,3 +44,8 @@ assert len(certs)==2 and len({x['certificate_sha256'] for x in certs})==1
 assert all(x['classification']=='local_debug_only' and x['approved_for_production_association'] is False for x in certs)
 assert all(re.fullmatch(r'(?:[0-9A-F]{2}:){31}[0-9A-F]{2}',x['certificate_sha256']) for x in certs)
 print('PASSapproved www-only HTTPS/read-only/website fallback;debug certificates explicitly excluded;production identities remain unverified')
+
+assert policy['release_stage']=='pre_release_no_Apple_or_Google_store_deployment'
+assert policy['console_sign_in_required_now'] is False
+assert identity['status']=='release_identity_lookup_deferred_pre_release_preparation_can_proceed'
+print('PASSpre-release scope;store-console authentication deferred;identity values remain unresolved for later native validation')

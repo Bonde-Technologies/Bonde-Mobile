@@ -2011,5 +2011,5 @@
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
   "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-  "public_link_identity_status": "scope_approved_waiting_for_developer_console_identity_access"
+  "public_link_identity_status": "pre_release_preparation_ready_release_identity_validation_deferred"
 }

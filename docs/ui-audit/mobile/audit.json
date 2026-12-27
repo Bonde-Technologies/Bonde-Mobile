@@ -10575,9 +10575,9 @@
       "remaining_id": "INT-009"
     },
     "public_app_links_readiness": {
-      "status": "scope_approved_waiting_for_developer_console_identity_access",
+      "status": "pre_release_preparation_ready_release_identity_validation_deferred",
       "review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-      "summary": "www-only HTTPS/read-only/website fallback approved. Only local debug signing verified. Play session shows developer signup; Apple requires sign-in. Authoritative release fingerprint and Apple team/application prefix remain unverified.",
+      "summary": "User is not deploying to Apple/Google yet. www-only HTTPS/read-only/website fallback stays approved. Console sign-in is deferred; local URL/fallback preparation can proceed. Actual signed-build association verification still needs authoritative signing/Apple identifiers later.",
       "approved_scope": {
         "source": "Explicit user reply in this chat,2026-12-27",
         "canonical_host": "www.usebonde.com",
@@ -10585,13 +10585,17 @@
         "host_scope": "www_only_no_apex_no_staging",
         "path_scope": "read_only",
         "fallback": "website",
-        "implementation_status": "not_started_waiting_for_release_identity",
+        "implementation_status": "not_started_pre_release_preparation_ready",
         "notes": [
           "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
           "No debug certificate is authorized for the production association.",
           "Exact URL allowlist and fallback page implementation will be documented with the implementation; no wildcard claim or auth/payment callback has been approved.",
-          "Existing same-session restoration and fresh-login destination discard remain unchanged."
-        ]
+          "Existing same-session restoration and fresh-login destination discard remain unchanged.",
+          "User clarified no Apple/Google deployment yet. Store-console sign-in,account enrollment and publication are not prerequisites for local URL/fallback preparation; actual signed-build association verification remains deferred."
+        ],
+        "release_stage": "pre_release_no_Apple_or_Google_store_deployment",
+        "identity_validation": "deferred_until_signed_build_validation",
+        "console_sign_in_required_now": false
       },
       "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json"
     }
@@ -13394,7 +13398,7 @@
         "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
         "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented.",
         "readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-        "readiness_status": "scope_approved_waiting_for_developer_console_identity_access",
+        "readiness_status": "pre_release_preparation_ready_release_identity_validation_deferred",
         "readiness_item_ids": [
           "INT-009-W01",
           "INT-009-W02",
@@ -13412,13 +13416,17 @@
           "host_scope": "www_only_no_apex_no_staging",
           "path_scope": "read_only",
           "fallback": "website",
-          "implementation_status": "not_started_waiting_for_release_identity",
+          "implementation_status": "not_started_pre_release_preparation_ready",
           "notes": [
             "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
             "No debug certificate is authorized for the production association.",
             "Exact URL allowlist and fallback page implementation will be documented with the implementation; no wildcard claim or auth/payment callback has been approved.",
-            "Existing same-session restoration and fresh-login destination discard remain unchanged."
-          ]
+            "Existing same-session restoration and fresh-login destination discard remain unchanged.",
+            "User clarified no Apple/Google deployment yet. Store-console sign-in,account enrollment and publication are not prerequisites for local URL/fallback preparation; actual signed-build association verification remains deferred."
+          ],
+          "release_stage": "pre_release_no_Apple_or_Google_store_deployment",
+          "identity_validation": "deferred_until_signed_build_validation",
+          "console_sign_in_required_now": false
         },
         "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json"
       }
