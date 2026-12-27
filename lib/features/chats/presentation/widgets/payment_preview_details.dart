@@ -101,16 +101,40 @@ class PaymentPreviewDetails extends StatelessWidget {
                 ),
               ),
             if (preview.attributes.isNotEmpty) ...[
-              Wrap(
-                spacing: 20,
-                runSpacing: 8,
-                children: [
-                  for (final entry in preview.attributes.entries)
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 180),
-                      child: _Caption('${entry.value}\n${entry.key}'),
-                    ),
-                ],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final stacked =
+                      constraints.maxWidth < 260 ||
+                      MediaQuery.textScalerOf(context).scale(16) > 16 * 1.3;
+                  final width = stacked
+                      ? constraints.maxWidth
+                      : (constraints.maxWidth - 20) / 2;
+                  return Wrap(
+                    spacing: 20,
+                    runSpacing: 12,
+                    children: [
+                      for (final entry in preview.attributes.entries)
+                        SizedBox(
+                          width: width,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                entry.value,
+                                style: const TextStyle(
+                                  color: Brand.onSurface,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              _Caption(entry.key),
+                            ],
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
               const Divider(color: Brand.outline, height: 20),
             ],

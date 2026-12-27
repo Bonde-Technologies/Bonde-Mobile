@@ -15,7 +15,7 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 7 | Passcode | 30 | [11-passcode-create-confirm](segments/11-passcode-create-confirm/review.html) · [12-passcode-entry](segments/12-passcode-entry/review.html) · [13-passcode-success](segments/13-passcode-success/review.html) |
 | 8 | KYC | 22 | [14-kyc-entry](segments/14-kyc-entry/review.html) · [15-kyc-submission](segments/15-kyc-submission/review.html) · [16-legacy-banking-handoff](segments/16-legacy-banking-handoff/review.html) · [17-unified-banking-details](segments/17-unified-banking-details/review.html) |
 | 9 | [Home](next-segment-home.md) | 32 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) · [20-home-complete](segments/20-home-complete/review.html) |
-| 10 | [AI](next-segment-ai.md) | 39 | [21-ai-complete](segments/21-ai-complete/review.html) |
+| 10 | [AI](next-segment-ai.md) | 40 | [21-ai-complete](segments/21-ai-complete/review.html) · [32-standalone-frame-reconciliation](segments/32-standalone-frame-reconciliation/review.html) |
 | 11 | Agent Cards | 40 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) |
 | 12 | Approval Center | 34 | [23-approval-center-complete](segments/23-approval-center-complete/review.html) |
 | 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
@@ -25,7 +25,7 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 
 | 17 | Mobile integration and final sign-off | 9 | [28-mobile-integration-signoff](segments/28-mobile-integration-signoff/review.html) |
 
-The integration pass is the active review. Eight implementation gaps have fixes and evidence; public OS app links remain INT-009. All 462 earlier finding objects remain exact; the audit now contains 471 findings. [Remaining release gates](next-segment-mobile-release-gates.md) are explicit and not silently signed off.
+The active review is the standalone Home/Streaming Purchase/AI reconciliation. All471 prior finding objects remain exact;AI-040 adds the confirmed discovery-selection handoff,472 total. C01 named node identities are reconciled;visual/native/provider acceptance remains open. [Current evidence](segments/32-standalone-frame-reconciliation/review.html) and [remaining pre-release gaps](remaining-pre-release-gaps.md) retain the next C02 scope and deferred signing/deployment.
 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
 

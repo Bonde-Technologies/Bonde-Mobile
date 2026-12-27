@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 471,
-  "findings_sha256": "48e1c4c0d1bd2e7194244928bbcb33f4925d3b967615cc572c9eb96d3e5ee40f",
+  "source_finding_count": 472,
+  "findings_sha256": "259c5b99c5c874af9040372744276dba880361116b2575390b6a5c4f2cb8de7d",
   "coverage_conclusion": "All16 mobile screen segments plus the integration pass have implementation evidence. Navigation/session/internal-push/full-shell checks do not close public OS-link,physical/iOS,provider,asset or standalone-frame gates.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -44,7 +44,7 @@
     "Passcode - Entry Contexts": 1,
     "KYC": 22,
     "Home": 32,
-    "AI": 39,
+    "AI": 40,
     "Agent Cards": 40,
     "Approval Center": 34,
     "Notifications": 26,
@@ -57,7 +57,7 @@
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 116,
+    "implementation_flow_gap": 117,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -79,7 +79,7 @@
       "classifications": [
         "implementation_flow_gap"
       ],
-      "count": 116
+      "count": 117
     },
     {
       "id": "decision",
@@ -119,11 +119,14 @@
     {
       "id": "C01",
       "title": "Standalone Figma frame reconciliation",
-      "status": "pending",
-      "detail": "Top-level layers include Transaction detail · In progress, Home(Filled open), Streaming purchase and AI multi option scenerio. Some names also occur in audited inventories, but identity/canonical status must be reconciled by node ID; do not assume every standalone frame was covered. The in-progress standalone transaction frame is absent from the recorded20-frame inventory.",
+      "status": "reconciled_named_standalone_nodes_pending_visual_native_acceptance",
+      "detail": "Exact standalone nodes2095:29196 Home,2095:29045 Streaming,2158:18994 AI list,2158:19151 AI details inspected/exported and mapped to supported owning flows. Prior1852:41652 AI purchase-progress reconciliation retained. Confirmed UI/selection gaps corrected;contract exceptions,user visual and native acceptance remain. This closes the named identity review,not global release sign-off.",
       "evidence": [
-        "Figma The UI top-level Layers inspected2026-12-26",
-        "outputs/ui-audit/mobile/audit.json#coverage"
+        "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+        "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29196",
+        "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045",
+        "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-18994",
+        "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-19151"
       ]
     },
     {
@@ -1903,6 +1906,27 @@
         "Eleven full-shell layouts, populated keyboard viewport and actual app-root scale",
         "Native evidence explicitly separated from simulated captures and unresolved public OS app links"
       ]
+    },
+    {
+      "id": "F35",
+      "title": "Standalone Home,Streaming Purchase and AI reconciliation",
+      "purpose": "Reconcile exact standalone node identities and fix confirmed review/discovery gaps as one segment.",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "proposed_order": 18,
+      "finding_ids": [
+        "AI-014",
+        "AI-015",
+        "AI-017",
+        "AI-040",
+        "AI-039"
+      ],
+      "finding_count": 5,
+      "acceptance_checks": [
+        "Four original Figma PNG exports and exact node identities retained",
+        "Before/current captures across11 simulated mobile configurations",
+        "Selected result identity,Back,duplicate-tap and explicit merchant action regression checks",
+        "No signing,deployment or live provider action"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2376,7 +2400,8 @@
     "INT-006": "F34",
     "INT-007": "F34",
     "INT-008": "F34",
-    "INT-009": "F34"
+    "INT-009": "F34",
+    "AI-040": "F35"
   },
   "recommended_first_small_batches": [
     {
@@ -3777,13 +3802,23 @@
       "status": "implemented_pending_visual_native_live_review",
       "review_batch": "21-ai-complete",
       "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-      "note": "Compact48px product thumbnails,denser separators and explicit review entry replace oversized inline product cards. Images are only sourced server URLs with generic fallback icons. The conversation owns vertical scrolling;removing nested constrained scrolling keeps every review target reachable on short and large-text screens."
+      "note": "Compact48px product thumbnails,denser separators and explicit review entry replace oversized inline product cards. Images are only sourced server URLs with generic fallback icons. The conversation owns vertical scrolling;removing nested constrained scrolling keeps every review target reachable on short and large-text screens.",
+      "standalone_follow_up": {
+        "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+        "status": "implemented_pending_visual_native_review",
+        "note": "Standalone2158:18994 inspected as a distinct frame. Extend the existing conversation-owned scrolling decision to live discoveries:retain separate rows/dividers,remove the nested half-screen list so large-text and short-screen results remain reachable. Existing compact proposal rows retain48px thumbnails."
+      }
     },
     "AI-015": {
       "status": "implemented_pending_visual_native_live_review",
       "review_batch": "21-ai-complete",
       "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-      "note": "Centered scrollable purchase dialog uses20px corners,12px padding,dark nested specifications,pill primary action and red-tinted Cancel."
+      "note": "Centered scrollable purchase dialog uses20px corners,12px padding,dark nested specifications,pill primary action and red-tinted Cancel.",
+      "standalone_follow_up": {
+        "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+        "status": "implemented_pending_visual_native_review",
+        "note": "Standalone2158:19151 and2095:29045 confirm82px review-only thumbnails and semibold16px title/price. Apply only to in-sheet headers;compact list48px and payment headers64px are preserved. Review headers stack their thumbnail above text below280px available width or above130% text scale,to preserve readable product names and prices."
+      }
     },
     "AI-016": {
       "status": "implemented_pending_visual_native_live_review",
@@ -3795,7 +3830,12 @@
       "status": "implemented_with_documented_integration_exception",
       "review_batch": "21-ai-complete",
       "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-      "note": "Existing retail/flight/subscription/software fields remain structured and sourced. Fare-change/refund policies absent from the payload are not invented. Flight booking/provider fare integration remains unavailable."
+      "note": "Existing retail/flight/subscription/software fields remain structured and sourced. Fare-change/refund policies absent from the payload are not invented. Flight booking/provider fare integration remains unavailable.",
+      "standalone_follow_up": {
+        "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+        "status": "implemented_pending_visual_native_review",
+        "note": "Standalone Streaming2095:29045 confirms separate16px semibold subscription attribute values and12px muted labels. Use two equal columns at standard width and stack at narrow widths/large text. Keep sourced totals/currency/terms/renewal consent;missing integrations/fare rules remain explicit."
+      }
     },
     "AI-018": {
       "status": "implemented_pending_visual_native_live_review",
@@ -3927,7 +3967,12 @@
       "status": "implemented_pending_visual_native_live_review",
       "review_batch": "21-ai-complete",
       "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-      "note": "AI quote,product review,bill total and purchase-history monetary text explicitly uses bundled Inter as a fallback for the Naira glyph while preserving actual financial values. Final image inspection also corrected direct FilledButton font inheritance with a scoped Geist14/pill/min48px AI style;labels remain readable and naturally grow with text scale."
+      "note": "AI quote,product review,bill total and purchase-history monetary text explicitly uses bundled Inter as a fallback for the Naira glyph while preserving actual financial values. Final image inspection also corrected direct FilledButton font inheritance with a scoped Geist14/pill/min48px AI style;labels remain readable and naturally grow with text scale.",
+      "standalone_follow_up": {
+        "status": "implemented_pending_visual_native_review",
+        "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+        "note": "Extend existing Inter fallback to discovery price labels;original baseline screenshot confirms a missing Naira glyph in the live-discovery renderer."
+      }
     },
     "CARD-001": {
       "status": "implemented_pending_visual_native_live_review",
@@ -5312,6 +5357,12 @@
       "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json",
       "pre_release_implementation_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
       "current_implementation_note": "Eight exact www HTTPS roots,normalized owner-gated ingress,Android/iOS source declarations and generic website fallback implemented locally.150 mobile/21 HTTP checks pass. Templates unserved;signing and actual OS/domain verification deferred;no deployment."
+    },
+    "AI-040": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "32-standalone-frame-reconciliation",
+      "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+      "note": "Discovery row/surface and View details now open the selected Item details route first. Back restores results;merchant navigation remains explicit,validated HTTPS,and route-current guarded. Duplicate/covered route callbacks cannot push a second destination. No approval or live checkout is fabricated."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5394,5 +5445,53 @@
     ],
     "review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json",
     "all_471_canonical_objects_preserved": true
+  },
+  "previous_471_findings_sha256": "48e1c4c0d1bd2e7194244928bbcb33f4925d3b967615cc572c9eb96d3e5ee40f",
+  "standalone_frame_reconciliation": {
+    "status": "implemented_pending_visual_native_acceptance_with_contract_exceptions",
+    "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+    "all_471_prior_objects_exact": true,
+    "canonical_findings": 472,
+    "finding_ids": [
+      "AI-014",
+      "AI-015",
+      "AI-017",
+      "AI-040",
+      "AI-039"
+    ],
+    "references": [
+      {
+        "name": "Home(Filled open)",
+        "node": "2095:29196",
+        "reference": "home-2095-29196.png",
+        "owning_screen": "Home",
+        "conclusion": "Distinct filled dashboard variant;existing structure already implemented. Missing daily delta/eligible promotions remain upstream data exceptions.",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29196"
+      },
+      {
+        "name": "Streaming purchase",
+        "node": "2095:29045",
+        "reference": "streaming-2095-29045.png",
+        "owning_screen": "AI subscription purchase review",
+        "conclusion": "Review header/attributes corrected. Assisted subscription offers remain unpriced/unactivated until merchant checkout;reference mixed-currency samples are not copied.",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045"
+      },
+      {
+        "name": "AI multi option scenerio",
+        "node": "2158:18994",
+        "reference": "ai-multi-2158-18994.png",
+        "owning_screen": "AI product proposals and sourced discoveries",
+        "conclusion": "Distinct multi-result layout. Grouped separate rows retained;conversation owns scrolling for accessibility;selected discovery now opens details.",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-18994"
+      },
+      {
+        "name": "AI multi option scenerio(details)",
+        "node": "2158:19151",
+        "reference": "ai-details-2158-19151.png",
+        "owning_screen": "AI review / discovery item details",
+        "conclusion": "Reviewable products retain approval modal;unapproved discoveries show factual Item details and explicit merchant action. No invented total/approval.",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-19151"
+      }
+    ]
   }
 }

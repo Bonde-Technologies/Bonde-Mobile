@@ -11,18 +11,23 @@ class ChatProductHeader extends StatelessWidget {
     super.key,
     required this.product,
     this.compact = false,
+    this.review = false,
   });
   final ChatProduct product;
   final bool compact;
+  final bool review;
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      ClipRRect(
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final stacked =
+          review &&
+          (constraints.maxWidth < 280 ||
+              MediaQuery.textScalerOf(context).scale(16) > 16 * 1.3);
+      final thumbnail = ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          width: compact ? 48 : 64,
-          height: compact ? 48 : 64,
+          width: compact ? 48 : (review ? 82 : 64),
+          height: compact ? 48 : (review ? 82 : 64),
           color: product.preview?.mode == PaymentPreviewMode.flight
               ? const Color(0xFF0F2547)
               : const Color(0xFFF5F0EB),
@@ -37,56 +42,66 @@ class ChatProductHeader extends StatelessWidget {
                 )
               : _PreviewIcon(product.preview?.mode),
         ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      );
+      final details = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            product.merchant,
+            style: TextStyle(
+              fontFamilyFallback: const ['Inter'],
+              color: Brand.onSurfaceVariant,
+              fontSize: compact ? 11 : 12,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            product.title,
+            style: TextStyle(
+              fontFamilyFallback: const ['Inter'],
+              fontSize: compact ? 14 : 16,
+              fontWeight: review ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            product.preview?.recurring == true &&
+                    product.preview?.recurringAmount != null
+                ? recurringPrice(product)
+                : product.price,
+            style: TextStyle(
+              fontFamilyFallback: const ['Inter'],
+              fontSize: compact ? 14 : 16,
+              fontWeight: review ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+          if (!compact && product.preview?.subtitle != null) ...[
+            const SizedBox(height: 4),
             Text(
-              product.merchant,
-              style: TextStyle(
-                fontFamilyFallback: const ['Inter'],
+              product.preview!.subtitle!,
+              style: const TextStyle(
+                fontFamilyFallback: ['Inter'],
                 color: Brand.onSurfaceVariant,
-                fontSize: compact ? 11 : 12,
+                fontSize: 11,
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              product.title,
-              style: TextStyle(
-                fontFamilyFallback: const ['Inter'],
-                fontSize: compact ? 14 : 16,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              product.preview?.recurring == true &&
-                      product.preview?.recurringAmount != null
-                  ? recurringPrice(product)
-                  : product.price,
-              style: TextStyle(
-                fontFamilyFallback: const ['Inter'],
-                fontSize: compact ? 14 : 16,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            if (!compact && product.preview?.subtitle != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                product.preview!.subtitle!,
-                style: const TextStyle(
-                  fontFamilyFallback: ['Inter'],
-                  color: Brand.onSurfaceVariant,
-                  fontSize: 11,
-                ),
-              ),
-            ],
           ],
-        ),
-      ),
-    ],
+        ],
+      );
+      return stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [thumbnail, const SizedBox(height: 12), details],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                thumbnail,
+                const SizedBox(width: 12),
+                Expanded(child: details),
+              ],
+            );
+    },
   );
 }
 
@@ -134,7 +149,7 @@ class _ChatProductCardState extends State<ChatProductCard> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ChatProductHeader(product: product),
+        ChatProductHeader(product: product, review: widget.inSheet),
         const SizedBox(height: 16),
         PaymentPreviewDetails(product: product),
         if (product.preview?.renewalTerms != null ||
