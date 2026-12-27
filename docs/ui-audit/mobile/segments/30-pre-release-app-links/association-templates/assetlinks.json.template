@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bonde",
+      "sha256_cert_fingerprints": ["__VERIFIED_APP_SIGNING_SHA256__"]
+    }
+  }
+]

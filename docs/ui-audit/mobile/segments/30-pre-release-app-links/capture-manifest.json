@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "path": "before/1280x800.jpg",
+      "phase": "before",
+      "requested_css_viewport": "1280x800",
+      "raster_size": [
+        1265,
+        791
+      ],
+      "sha256": "35ed1c0c5a1060f76e1cb9a8f763de4f694a282456f1c24a8b94aad85fea44d2"
+    },
+    {
+      "path": "before/320x568.jpg",
+      "phase": "before",
+      "requested_css_viewport": "320x568",
+      "raster_size": [
+        305,
+        541
+      ],
+      "sha256": "ef49aa3f1a05a8331a68c2843e6a81b25f81a98aac0b0b6397098b1a5a2e4f96"
+    },
+    {
+      "path": "before/390x844.jpg",
+      "phase": "before",
+      "requested_css_viewport": "390x844",
+      "raster_size": [
+        375,
+        812
+      ],
+      "sha256": "c58d011e36550febe77814f5034b1444ddb582f049c3b0a8e51f84d4dd4bfe28"
+    },
+    {
+      "path": "before/844x390.jpg",
+      "phase": "before",
+      "requested_css_viewport": "844x390",
+      "raster_size": [
+        829,
+        383
+      ],
+      "sha256": "29d9c14d95977f4e121176930592b5f0d7adbd1eac64515639b5027a1212ebac"
+    },
+    {
+      "path": "after/1280x800.jpg",
+      "phase": "after",
+      "requested_css_viewport": "1280x800",
+      "raster_size": [
+        1265,
+        791
+      ],
+      "sha256": "5589c92bf7cf889f7172b200142c4d8a250de7c0809139d1f70c8fc627c4a3d4"
+    },
+    {
+      "path": "after/320x568.jpg",
+      "phase": "after",
+      "requested_css_viewport": "320x568",
+      "raster_size": [
+        305,
+        541
+      ],
+      "sha256": "3d34c83d38a420c7a65cd8a15f1429076a39ceebf697e52bf229390f1b4c6970"
+    },
+    {
+      "path": "after/390x844.jpg",
+      "phase": "after",
+      "requested_css_viewport": "390x844",
+      "raster_size": [
+        375,
+        812
+      ],
+      "sha256": "b17ed6f60611ace625008c32c5b86b01e971ca086e15cd14248e26c40ead5b4b"
+    },
+    {
+      "path": "after/844x390.jpg",
+      "phase": "after",
+      "requested_css_viewport": "844x390",
+      "raster_size": [
+        829,
+        383
+      ],
+      "sha256": "3d6cee4417ee45bd51f625460d596e201981b6cc32b710c3fa4858931409805a"
+    }
+  ],
+  "before": "Actual public https://www.usebonde.com/app/home observed during this task. Its deployed commit is not established; this is a public404 baseline, not a claimed historical build from the repository.",
+  "after": "Actual loopback-only http://127.0.0.1:4311/app/home from the prepared local webpack build. Original synthetic query was removed before the page rendered.",
+  "raster_limits": "Requested CSS viewport is recorded separately from actual JPEG raster dimensions: browser provider returns client-fitted screenshots. Raw files are preserved; comparisons add labels outside them, with no UI repaint,stitching or manual crop.",
+  "native_limits": "These are desktop-browser responsive fallback checks, not physical Android/iOS or OS association tests."
+}

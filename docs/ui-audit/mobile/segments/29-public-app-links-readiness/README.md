@@ -1,3 +1,5 @@
+Historical readiness record. Current local implementation and remaining gates: [pre-release app links](../30-pre-release-app-links/README.md). Signing remains deferred and nothing deployed.
+
 Stage update: the user is **not deploying to Apple/Google yet**. Console sign-in is deferred; local public-URL and fallback preparation is ready. Actual signing identities remain required for later native association verification,not for starting preparation. See [current scope and deferred identity guidance](identity-discovery.md).
 
 Current update: **www-only HTTPS/read-only/website fallback is approved**. See [identity lookup and next steps](identity-discovery.md). Host/scope choices below are historical readiness questions; production identities remain open.

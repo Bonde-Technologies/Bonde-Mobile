@@ -28,3 +28,5 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 The integration pass is the active review. Eight implementation gaps have fixes and evidence; public OS app links remain INT-009. All 462 earlier finding objects remain exact; the audit now contains 471 findings. [Remaining release gates](next-segment-mobile-release-gates.md) are explicit and not silently signed off.
 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
+
+Pre-release link implementation: [30-pre-release-app-links](segments/30-pre-release-app-links/review.html),eight exact www HTTPS roots and website fallback. All471 findings preserved;INT-009 remains open for deferred signing/deployment/native acceptance.

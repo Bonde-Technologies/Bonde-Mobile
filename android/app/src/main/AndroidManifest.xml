@@ -34,6 +34,22 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Pre-release: exact read-only www paths only. Domain verification
+                 remains pending website association and authoritative signing. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.usebonde.com" />
+                <data android:path="/app/home" />
+                <data android:path="/app/wallet" />
+                <data android:path="/app/cards" />
+                <data android:path="/app/transactions" />
+                <data android:path="/app/notifications" />
+                <data android:path="/app/approvals" />
+                <data android:path="/app/profile" />
+                <data android:path="/app/settings" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

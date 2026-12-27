@@ -13,7 +13,7 @@
   "active_segments": [
     "Mobile integration and final sign-off"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1436,7 +1436,7 @@
       "figma_groups": [
         "Cross-segment mobile shell and platform entry"
       ],
-      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation",
       "finding_ids": [
         "INT-001",
         "INT-002",
@@ -1465,14 +1465,15 @@
       ],
       "review_unit": "screen_segment",
       "evidence_batches": [
-        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.html"
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.html",
+        "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.html"
       ],
-      "part_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
-      "current_part": "Navigation,session recovery,internal/push targets and full-shell responsiveness",
+      "part_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
+      "current_part": "Pre-release exact read-only public links and website fallback",
       "remaining_scope_ids": [
         "INT-009"
       ],
-      "next_part": "Remaining mobile release gates after this review",
+      "next_part": "Deferred signing,association publication/deployment and native OS acceptance",
       "readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
       "readiness_status": "INT-009_open_pending_details_no_runtime_changes"
     }
@@ -1993,10 +1994,10 @@
       "id": "INT-009",
       "kind": "implementation_flow_gap",
       "area": "Public OS app/universal links lack platform registration",
-      "status": "open_requires_domain_release_identity_and_native_validation"
+      "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+  "last_implementation_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
   "total_record_count": 471,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
@@ -2011,5 +2012,5 @@
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
   "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-  "public_link_identity_status": "pre_release_preparation_ready_release_identity_validation_deferred"
+  "public_link_identity_status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation"
 }

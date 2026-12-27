@@ -5273,7 +5273,7 @@
       "note": "Secure token mutations now serialize in invocation order, and reads wait for preceding mutations. Parallel keys remain inside one operation. Failure is returned to the caller while later cleanup remains usable; delayed delete/save/read regressions and biometric cleanup tests pass."
     },
     "INT-009": {
-      "status": "open_requires_domain_release_identity_and_native_validation",
+      "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation",
       "review_batch": "28-mobile-integration-signoff",
       "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
       "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented.",
@@ -5296,7 +5296,7 @@
         "host_scope": "www_only_no_apex_no_staging",
         "path_scope": "read_only",
         "fallback": "website",
-        "implementation_status": "not_started_pre_release_preparation_ready",
+        "implementation_status": "prepared_locally_not_deployed",
         "notes": [
           "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
           "No debug certificate is authorized for the production association.",
@@ -5308,7 +5308,9 @@
         "identity_validation": "deferred_until_signed_build_validation",
         "console_sign_in_required_now": false
       },
-      "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json"
+      "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json",
+      "pre_release_implementation_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
+      "current_implementation_note": "Eight exact www HTTPS roots,normalized owner-gated ingress,Android/iOS source declarations and generic website fallback implemented locally.150 mobile/21 HTTP checks pass. Templates unserved;signing and actual OS/domain verification deferred;no deployment."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5352,7 +5354,7 @@
   "previous_458_findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579",
   "previous_462_findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd",
   "public_app_links_readiness": {
-    "status": "pre_release_preparation_ready_release_identity_validation_deferred",
+    "status": "readiness_superseded_by_local_pre_release_preparation",
     "review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
     "summary": "User is not deploying to Apple/Google yet. www-only HTTPS/read-only/website fallback stays approved. Console sign-in is deferred; local URL/fallback preparation can proceed. Actual signed-build association verification still needs authoritative signing/Apple identifiers later.",
     "approved_scope": {
@@ -5374,6 +5376,13 @@
       "identity_validation": "deferred_until_signed_build_validation",
       "console_sign_in_required_now": false
     },
-    "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json"
+    "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json",
+    "implementation_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json"
+  },
+  "pre_release_app_links": {
+    "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation",
+    "review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
+    "canonical_471_preserved": true,
+    "website_commit": "f7070018e699bfa796f69aed9c9a38b78e4a1cbc"
   }
 }

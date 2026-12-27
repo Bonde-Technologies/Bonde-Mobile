@@ -1,3 +1,5 @@
+Current pre-release preparation is complete locally: [scope,tests,before/after and deferred next gate](segments/30-pre-release-app-links/README.md). Signing verification stays deferred; **no deployment or store publication**. INT-009 remains open for actual association/OS acceptance.
+
 Current stage: **pre-release; no Apple/Google deployment or console sign-in requested**. The authentication lookup is deferred. Local URL allowlist,website fallback and routing preparation can proceed; signed-build association validation and release identities remain later gates. [Updated scope](segments/29-public-app-links-readiness/identity-discovery.md).
 
 # Remaining mobile release gates

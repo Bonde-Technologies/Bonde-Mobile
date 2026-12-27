@@ -3,6 +3,7 @@ abstract final class AppRoutes {
   static const bankingActivity = '/banking-activity';
   // Auth / entry
   static const splash = '/';
+  static const unavailableLink = '/link-unavailable';
   static const login = '/login';
   static const register = '/register';
   static const verifyEmail = '/verify-email';
@@ -91,6 +92,7 @@ abstract final class AppRoutes {
     splash,
     onboarding,
     loading,
+    unavailableLink,
     ...authRoutes,
   ];
 

@@ -56,6 +56,7 @@ import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
 import 'onboarding_gate.dart';
+import 'public_app_links.dart';
 import 'session_branch.dart';
 import 'session_destination.dart';
 import 'session_refresh_adapter.dart';
@@ -80,6 +81,13 @@ GoRouter createRouter(SessionCubit sessionCubit) {
     refreshListenable: adapter,
     routes: _routes,
     redirect: (context, state) {
+      // Normalize public ingress before any route/session decision. Keep this
+      // synchronous so session refreshes retain the established redirect flow.
+      if (state.uri.hasScheme || state.uri.hasAuthority) {
+        final path = PublicAppLinks.destination(state.uri);
+        if (path == null) destination.clear();
+        return path ?? AppRoutes.unavailableLink;
+      }
       final sessionState = sessionCubit.state;
       final location = state.matchedLocation;
       destination.observe(sessionState, sessionCubit.enrollmentRevision);
@@ -248,6 +256,10 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 }
 
 final List<RouteBase> _routes = [
+  GoRoute(
+    path: AppRoutes.unavailableLink,
+    builder: (_, _) => const _ErrorScreen(),
+  ),
   GoRoute(
     path: '/app/services/:orderId',
     builder: (_, state) => ServiceOrdersScreen(

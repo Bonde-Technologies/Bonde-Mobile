@@ -1,6 +1,10 @@
+## Current implementation review — pre-release app links (2026-12-27)
+
+[Eight exact www read paths,website fallback and tests](segments/30-pre-release-app-links/README.md) · [before/after](segments/30-pre-release-app-links/review.html).150 mobile/21 website HTTP checks pass; local Android/website builds,analysis,types and responsive browser checks pass. Both repositories use `feat/mobile-figma-ui-remediation`. INT-009 remains open for deferred signing,real association delivery and OS validation. Nothing deployed;all471 canonical objects are preserved.
+
 Current stage: **pre-release; no Apple/Google deployment or console sign-in requested**. The authentication lookup is deferred. Local URL allowlist,website fallback and routing preparation can proceed; signed-build association validation and release identities remain later gates. [Updated scope](segments/29-public-app-links-readiness/identity-discovery.md).
 
-## Current readiness review — public app links (2026-12-27)
+## Prior readiness review — public app links (2026-12-27)
 
 [Website, Android/iOS release checks and missing details](segments/29-public-app-links-readiness/README.md). INT-009 remains open: www association endpoints404, apex redirects308, staging404; Android release uses debug signing and Apple team/app-prefix/provisioning are not established. Host/path/fallback choices and public release identities are needed before implementation. No runtime or website changes. All471 canonical finding objects are preserved; no duplicate findings added.
 

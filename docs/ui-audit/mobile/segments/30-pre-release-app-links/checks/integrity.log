@@ -1,0 +1,5 @@
+PASSeight exact read-only paths agree across Flutter,website,Android and future AASA
+PASSwww-only HTTPS;no wildcard/action scope;templates unserved;signing/team untouched;both feature branches
+PASS471 canonical findings exact;progress/counts/hash consistency;web commit and all source/APK hashes
+PASS150 mobile/21 HTTP regressions;clean analysis/types;local builds;eight raw captures;four responsive geometries
+PASSboth feature branches;both main refs unchanged;no deployed association files;signing/native acceptance deferred
