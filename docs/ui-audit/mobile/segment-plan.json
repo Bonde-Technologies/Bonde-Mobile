@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Notifications"
+    "Wallet"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1076,7 +1076,7 @@
       "figma_groups": [
         "Wallet"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "finding_ids": [
         "WAL-001",
         "WAL-002",
@@ -1114,7 +1114,11 @@
         "WAL-034",
         "WAL-035",
         "WAL-036",
-        "WAL-037"
+        "WAL-037",
+        "WAL-038",
+        "WAL-039",
+        "WAL-040",
+        "WAL-041"
       ],
       "ui_content_or_feature_ids": [
         "WAL-001",
@@ -1145,7 +1149,11 @@
         "WAL-018",
         "WAL-020",
         "WAL-023",
-        "WAL-024"
+        "WAL-024",
+        "WAL-038",
+        "WAL-039",
+        "WAL-040",
+        "WAL-041"
       ],
       "decision_or_verification_ids": [
         "WAL-004",
@@ -1160,7 +1168,27 @@
         "WAL-037"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/25-wallet-complete/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
+      "current_part": "Complete Wallet,funding,withdrawal,bank accounts,budget,allocations,analytics and categories",
+      "next_part": "Transactions and Receipts after Wallet review",
+      "contract_exception_ids": [
+        "WAL-004",
+        "WAL-010",
+        "WAL-011",
+        "WAL-012",
+        "WAL-014",
+        "WAL-016",
+        "WAL-020",
+        "WAL-023",
+        "WAL-025",
+        "WAL-029",
+        "WAL-036",
+        "WAL-037"
+      ],
+      "remaining_scope_ids": []
     },
     {
       "order": 15,
@@ -1733,10 +1761,34 @@
       "kind": "implementation_flow_gap",
       "area": "Concurrent reads, paging and filter failures can misrepresent server state",
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-038",
+      "kind": "implementation_flow_gap",
+      "area": "Wallet continuations and private reads lack route/session ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-039",
+      "kind": "implementation_flow_gap",
+      "area": "Wallet financial commands lose the active request scope",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-040",
+      "kind": "implementation_flow_gap",
+      "area": "Verification and result identity mismatches can appear successful",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-041",
+      "kind": "implementation_flow_gap",
+      "area": "Read failures become empty or zero financial state",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
-  "total_record_count": 451,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
+  "total_record_count": 455,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1746,7 +1798,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-wallet.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-transactions.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

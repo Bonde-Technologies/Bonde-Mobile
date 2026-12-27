@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/viewport.dart';
 
 class Repo extends Mock implements WalletRepository {}
@@ -46,6 +47,7 @@ WalletActivity activity(String id, String date, {String? category}) =>
       'metadata': {'walletCategory': ?category},
     });
 void main() {
+  WidgetController.hitTestWarningShouldBeFatal = true;
   late Repo repo;
   setUp(() {
     repo = Repo();
@@ -60,6 +62,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: screen,
@@ -72,7 +75,7 @@ void main() {
     await pump(tester, WalletBudgetScreen(repository: repo));
     expect(find.text('18 days remaining'), findsOneWidget);
     expect(find.text('Project Alpha'), findsOneWidget);
-    await tester.tap(find.text('Project Alpha'));
+    await safeTap(tester, find.text('Project Alpha'));
     await tester.pumpAndSettle();
     expect(find.text('Budget Allocation'), findsOneWidget);
     expect(find.text('₦120.00'), findsOneWidget);
@@ -87,7 +90,7 @@ void main() {
         tester,
         EditWalletBudgetScreen(repository: repo, budget: sampleBudget()),
       );
-      await tester.tap(find.text('Continue'));
+      await safeTap(tester, find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Budget Updated'), findsOneWidget);
       verify(() => repo.updateBudget('5000.00')).called(1);
@@ -106,7 +109,7 @@ void main() {
         tester,
         EditWalletBudgetScreen(repository: repo, budget: sampleBudget()),
       );
-      await tester.tap(find.text('Continue'));
+      await safeTap(tester, find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Could not save budget'), findsOneWidget);
       expect(find.text('Budget Updated'), findsNothing);
@@ -132,11 +135,17 @@ void main() {
     );
     expect(find.text('Store week'), findsOneWidget);
     expect(find.text('Store month'), findsNothing);
-    await tester.tap(find.text('Month'));
+    await safeTap(tester, find.text('Month'));
     await tester.pumpAndSettle();
     expect(find.text('Store month'), findsOneWidget);
     expect(find.text('Store year'), findsNothing);
-    await tester.tap(find.text('Year'));
+    await safeTap(tester, find.text('Year'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Store year'),
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     expect(find.text('Store year'), findsOneWidget);
   });
@@ -166,21 +175,21 @@ void main() {
         now: DateTime(2026, 10, 14),
       ),
     );
-    await tester.tap(find.text('Categories'));
+    await safeTap(tester, find.text('Categories'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Categorize'),
       180,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Categorize'));
+    await safeTap(tester, find.text('Categorize'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'travel');
     await tester.pumpAndSettle();
     expect(find.text('Groceries'), findsNothing);
-    await tester.tap(find.text('Travel'));
+    await safeTap(tester, find.text('Travel'));
     await tester.pump();
-    await tester.tap(find.text('Done'));
+    await safeTap(tester, find.text('Done'));
     await tester.pumpAndSettle();
     verify(() => repo.categorize('1', SpendingCategory.travel)).called(1);
     expect(find.text('0 Action Required'), findsOneWidget);
@@ -199,7 +208,7 @@ void main() {
         find.byKey(const ValueKey('new-monthly-budget')),
         '1520.25',
       );
-      await tester.tap(find.text('Continue'));
+      await safeTap(tester, find.text('Continue'));
       await tester.pumpAndSettle();
       verify(() => repo.updateBudget('1520.25')).called(1);
       expect(find.text('Budget Updated'), findsOneWidget);
@@ -232,6 +241,7 @@ void main() {
       mockImageAssets(tester);
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => ownedFinance(child!),
           theme: BondeTheme.dark(),
           home: EditWalletBudgetScreen(
             repository: repo,
@@ -243,4 +253,17 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+}
+
+Future<void> safeTap(WidgetTester tester, Finder target) async {
+  if (target.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      target,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  await tester.tap(target);
 }

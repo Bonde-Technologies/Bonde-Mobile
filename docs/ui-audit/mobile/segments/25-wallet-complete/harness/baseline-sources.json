@@ -1,0 +1,41 @@
+{
+  "baseline": "0477523",
+  "sources": {
+    "lib/features/wallet/data/wallet_repository.dart": {
+      "sha256": "bc71ce413e1230d0d1d5ffa735864500b0c2f0618dc4db88e711a752df08178c",
+      "archive_sha256": "f3974f6b578c12443caf84eeeb115c474d5bb64f8d41f1102bcd59ed4f84b642"
+    },
+    "lib/features/wallet/data/wallet_insights.dart": {
+      "sha256": "4688a59fa22753b7708a32fddec94e519507e73292e3e4ff7c49a3d8f3d913f7",
+      "archive_sha256": "933bc7e1b7c2c85867e2802eb8f6c912f0b6ea8380bd1ea893cb89f205488f16"
+    },
+    "lib/features/wallet/data/deposit_quote.dart": {
+      "sha256": "a2f5287911f895ff360d489bf815b0b10aa3892971b4eb5ac39385cfe18096b1",
+      "archive_sha256": "a2f5287911f895ff360d489bf815b0b10aa3892971b4eb5ac39385cfe18096b1"
+    },
+    "lib/features/wallet/presentation/wallet_flow_screens.dart": {
+      "sha256": "3979e8231307a63de844485eb6a1efd80f12b016760c486097d26792538429f6",
+      "archive_sha256": "bd65c28f0a00619422395066c5e55a5805c814a1a1c7b5f38e6a01e239c662d5"
+    },
+    "lib/features/wallet/presentation/wallet_screen.dart": {
+      "sha256": "cfdb3350060af04927f8b9e6a6ba6a9f3350caf235391f594098aa63aa4fbdeb",
+      "archive_sha256": "353cb55f13e1a9e086163c87a29cb9e2b111f34ace4f3113c596536700fa399a"
+    },
+    "lib/features/wallet/presentation/wallet_budget_screen.dart": {
+      "sha256": "cacd830933bb89db0f3af4a56e4e7473ac97e4b712eba6dda8bdf7b1ed7fc2d4",
+      "archive_sha256": "d71838adda4b1ec6afe4a250295f64a764df7dd6efb0175b04d6dda197804972"
+    },
+    "lib/features/wallet/presentation/wallet_analytics_screen.dart": {
+      "sha256": "cbda0ed17b38801b9d300ebaad7519b0dc48ce3f85514670713863205172feb4",
+      "archive_sha256": "33d1e82e383caa6c0e8ba289bc149a62c84fd7342da7a76fba3f1ce699ec7054"
+    },
+    "lib/features/wallet/presentation/widgets/wallet_transaction_tile.dart": {
+      "sha256": "147c918834b0457c579c684b3136b3acaff70893c5399ab335454d90da600ae0",
+      "archive_sha256": "2025b20b1ce0d7c7dc40514c2a412ad9a001f6f583f0b22b461e6e0709bfd82c"
+    },
+    "lib/features/wallet/presentation/widgets/wallet_widgets.dart": {
+      "sha256": "2f8d4c0739f6f24906dd383ab0177c05859ffffde33be54640b5bf5f7c2d8490",
+      "archive_sha256": "fcb916a504615da37bda56d9fd33e8f6fd18611fcf63b2ba365f868ccfb4535d"
+    }
+  }
+}

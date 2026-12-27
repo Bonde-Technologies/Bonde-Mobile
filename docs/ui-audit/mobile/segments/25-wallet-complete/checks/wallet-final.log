@@ -1,0 +1,64 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_insights_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_insights_test.dart: week runs Monday to next Monday and excludes pending, deposits and other currencies
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_insights_test.dart: month compares with the prior calendar month across year boundary
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_insights_test.dart: allocation retains card type and shows over-budget percentage without negative remaining
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_insights_test.dart: category comes from metadata without changing transaction details
+00:04 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: (setUpAll)
+00:04 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet keeps compact layout for banking status PENDING
+00:07 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_extra_flows_test.dart: budget overview opens real allocation details
+00:07 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_extra_flows_test.dart: budget overview opens real allocation details
+00:08 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_extra_flows_test.dart: budget overview opens real allocation details
+00:08 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_extra_flows_test.dart: budget overview opens real allocation details
+00:08 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_extra_flows_test.dart: budget overview opens real allocation details
+00:09 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: amount presets and decimal keypad pass exact money
+00:10 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: amount presets and decimal keypad pass exact money
+00:11 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_extra_flows_test.dart: budget save errors use global feedback and do not show success
+00:11 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:12 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:13 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:15 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:15 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:15 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:16 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:16 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:16 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:16 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:16 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: one fee lookup while Continue is pending
+00:17 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: saved bank removal requires confirmation: false
+00:17 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: late fee cannot open review after session
+00:17 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: late fee cannot open review after session
+00:17 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: failed saved bank removal keeps the account available to retry
+00:18 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: late fee cannot open review after cover
+00:18 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: save checkbox links a verified account to backend and returns its ID
+00:19 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: save checkbox links a verified account to backend and returns its ID
+00:19 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: mismatched bank resolution stays blocked with persistent error
+00:20 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: mismatched bank resolution stays blocked with persistent error
+00:21 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: mismatched bank resolution stays blocked with persistent error
+00:21 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: mismatched bank resolution stays blocked with persistent error
+00:21 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: insufficient funds blocks withdrawal before authorization
+00:22 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: old bank response cannot replace current typed account
+00:22 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+00:23 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+00:23 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+00:24 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: passcode authorizes one withdrawal and pending response stays pending
+00:24 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: unconfirmed budget amount cannot display success
+00:24 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: unconfirmed budget amount cannot display success
+00:24 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: amount entry fits iPhone SE (smallest supported)
+00:24 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: amount entry fits iPhone SE (smallest supported)
+00:24 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: record handoff is exact and repeated taps push one destination
+00:24 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_ownership_test.dart: record handoff is exact and repeated taps push one destination
+00:25 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: amount entry fits short/landscape phone
+00:25 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: amount entry fits short/landscape phone
+00:25 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: (tearDownAll)
+00:25 +60: All tests passed!

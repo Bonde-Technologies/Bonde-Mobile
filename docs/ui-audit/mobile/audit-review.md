@@ -1,4 +1,8 @@
-## Current implementation review — complete Notifications (2026-12-27)
+## Current implementation review — complete Wallet (2026-12-27)
+
+Wallet is implemented on `feat/mobile-figma-ui-remediation`,pending visual/native/provider review. [Full before/after](segments/25-wallet-complete/review.html),[all41 finding updates](segments/25-wallet-complete/changes.json),[next Transactions and Receipts29 scope](next-segment-transactions.md). All451 previous canonical finding objects are unchanged;WAL-038–041 bring the audit to455. Available versus pending balances,full server fees,passcode proof,fixed provider narration and operation receipts preserve real backend meaning. No live financial action was performed.
+
+## Prior implementation review — complete Notifications (2026-12-27)
 
 Notifications is implemented on `feat/mobile-figma-ui-remediation`,pending visual/native/live review. [Full before/after](segments/24-notifications-complete/review.html),[all26 finding updates](segments/24-notifications-complete/changes.json),[next Wallet37 scope](next-segment-wallet.md). All448 earlier finding objects remain unchanged;NTF-024–026 bring the audit to451. Review request uses the current Approval Center;native prompts,lock-screen delivery and full-shell cold-start behavior require device validation.
 
@@ -20,9 +24,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Notifications full-screen review](segments/24-notifications-complete/review.html),implemented pending visual/native/live review with contract exceptions.
+**Active consolidated segment:** [Wallet full-screen review](segments/25-wallet-complete/review.html),implemented pending visual/native/live review with contract exceptions.
 
-**Next proposed segment:** [Wallet—complete screen and related flows](next-segment-wallet.md),not started.
+**Next proposed segment:** [Transactions and Receipts29](next-segment-transactions.md),not started.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>

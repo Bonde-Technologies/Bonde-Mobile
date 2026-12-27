@@ -1,0 +1,342 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/capture_before_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 dashboard
+00:08 +1: 390 funding amount
+00:10 +2: 390 funding review and status
+00:12 +3: 390 saved recipients
+00:13 +4: 390 bank picker and verification
+00:17 +5: 390 withdraw amount and review
+00:19 +6: 390 budget and allocations
+00:21 +7: 390 budget editor
+00:22 +8: 390 analytics and categories
+00:25 +9: 390 category chooser
+00:26 +10: 390 operation receipt
+00:26 +11: 390 wallet recovery
+00:27 +12: 390 funding recovery
+00:28 +13: 390 activity recovery
+00:29 +14: 390 budget recovery
+00:30 +15: 390 bank verification error
+00:31 +16: 390 budget confirmed update
+00:32 +17: 390 analytics periods
+00:34 +18: 390 category selected
+00:35 +19: 390 withdraw outcome QUEUED
+00:38 +20: 390 withdraw outcome PENDING
+00:43 +21: 390 withdraw outcome SUCCEEDED
+00:46 +22: 390 withdraw outcome FAILED
+00:49 +23: 390 withdraw outcome REVERSED
+00:53 +24: 390 withdraw outcome SUPERSEDED
+00:55 +25: 320 dashboard
+00:57 +26: 320 funding amount
+00:58 +27: 320 funding review and status
+00:59 +28: 320 saved recipients
+00:59 +29: 320 bank picker and verification
+01:01 +30: 320 withdraw amount and review
+01:02 +31: 320 budget and allocations
+01:02 +32: 320 budget editor
+01:03 +33: 320 analytics and categories
+01:04 +34: 320 category chooser
+01:05 +35: 320 operation receipt
+01:06 +36: 320 wallet recovery
+01:06 +37: 320 funding recovery
+01:07 +38: 320 activity recovery
+01:08 +39: 320 budget recovery
+01:08 +40: 320 bank verification error
+01:09 +41: 320 budget confirmed update
+01:10 +42: 320 analytics periods
+01:11 +43: 320 category selected
+01:12 +44: 320 withdraw outcome QUEUED
+01:14 +45: 320 withdraw outcome PENDING
+01:16 +46: 320 withdraw outcome SUCCEEDED
+01:18 +47: 320 withdraw outcome FAILED
+01:20 +48: 320 withdraw outcome REVERSED
+01:22 +49: 320 withdraw outcome SUPERSEDED
+01:24 +50: 360150 dashboard
+01:25 +51: 360150 funding amount
+01:27 +52: 360150 funding review and status
+01:29 +53: 360150 saved recipients
+01:29 +54: 360150 bank picker and verification
+01:32 +55: 360150 withdraw amount and review
+01:34 +56: 360150 budget and allocations
+01:35 +57: 360150 budget editor
+01:36 +58: 360150 analytics and categories
+01:38 +59: 360150 category chooser
+01:39 +60: 360150 operation receipt
+01:40 +61: 360150 wallet recovery
+01:41 +62: 360150 funding recovery
+01:42 +63: 360150 activity recovery
+01:42 +64: 360150 budget recovery
+01:43 +65: 360150 bank verification error
+01:45 +66: 360150 budget confirmed update
+01:46 +67: 360150 analytics periods
+01:48 +68: 360150 category selected
+01:50 +69: 360150 withdraw outcome QUEUED
+01:54 +70: 360150 withdraw outcome PENDING
+01:56 +71: 360150 withdraw outcome SUCCEEDED
+02:00 +72: 360150 withdraw outcome FAILED
+02:01 +73: 360150 withdraw outcome REVERSED
+02:04 +74: 360150 withdraw outcome SUPERSEDED
+02:07 +75: 414 dashboard
+02:08 +76: 414 funding amount
+02:09 +77: 414 funding review and status
+02:11 +78: 414 saved recipients
+02:12 +79: 414 bank picker and verification
+02:14 +80: 414 withdraw amount and review
+02:15 +81: 414 budget and allocations
+02:17 +82: 414 budget editor
+02:18 +83: 414 analytics and categories
+02:19 +84: 414 category chooser
+02:20 +85: 414 operation receipt
+02:21 +86: 414 wallet recovery
+02:22 +87: 414 funding recovery
+02:23 +88: 414 activity recovery
+02:24 +89: 414 budget recovery
+02:25 +90: 414 bank verification error
+02:26 +91: 414 budget confirmed update
+02:26 +92: 414 analytics periods
+02:28 +93: 414 category selected
+02:30 +94: 414 withdraw outcome QUEUED
+02:32 +95: 414 withdraw outcome PENDING
+02:34 +96: 414 withdraw outcome SUCCEEDED
+02:36 +97: 414 withdraw outcome FAILED
+02:38 +98: 414 withdraw outcome REVERSED
+02:40 +99: 414 withdraw outcome SUPERSEDED
+02:42 +100: 430200 dashboard
+02:43 +101: 430200 funding amount
+02:44 +102: 430200 funding review and status
+02:46 +103: 430200 saved recipients
+02:46 +104: 430200 bank picker and verification
+02:48 +105: 430200 withdraw amount and review
+02:49 +106: 430200 budget and allocations
+02:50 +107: 430200 budget editor
+02:50 +108: 430200 analytics and categories
+02:52 +109: 430200 category chooser
+02:52 +110: 430200 operation receipt
+02:53 +111: 430200 wallet recovery
+02:53 +112: 430200 funding recovery
+02:54 +113: 430200 activity recovery
+02:55 +114: 430200 budget recovery
+02:55 +115: 430200 bank verification error
+02:56 +116: 430200 budget confirmed update
+02:56 +117: 430200 analytics periods
+02:57 +118: 430200 category selected
+02:58 +119: 430200 withdraw outcome QUEUED
+03:00 +120: 430200 withdraw outcome PENDING
+03:01 +121: 430200 withdraw outcome SUCCEEDED
+03:02 +122: 430200 withdraw outcome FAILED
+03:04 +123: 430200 withdraw outcome REVERSED
+03:05 +124: 430200 withdraw outcome SUPERSEDED
+03:07 +125: landscape dashboard
+03:08 +126: landscape funding amount
+03:09 +127: landscape funding review and status
+03:10 +128: landscape saved recipients
+03:11 +129: landscape bank picker and verification
+03:12 +130: landscape withdraw amount and review
+03:14 +131: landscape budget and allocations
+03:15 +132: landscape budget editor
+03:15 +133: landscape analytics and categories
+03:16 +134: landscape category chooser
+03:17 +135: landscape operation receipt
+03:17 +136: landscape wallet recovery
+03:18 +137: landscape funding recovery
+03:18 +138: landscape activity recovery
+03:19 +139: landscape budget recovery
+03:19 +140: landscape bank verification error
+03:20 +141: landscape budget confirmed update
+03:21 +142: landscape analytics periods
+03:22 +143: landscape category selected
+
+Warning: A call to tap() with finder "Found 1 widget with text "Groceries": [
+  Text("Groceries", inherit: true, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), size: 13.0, weight: 700, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(170.0, 224.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#9d4c1 relayoutBoundary=up31
+The hit test result at that offset is: HitTestResult(RenderPointerListener#10288@Offset(150.0, 9.5), RenderSemanticsAnnotations#40c5c@Offset(150.0, 9.5), RenderMouseRegion#bc26c@Offset(150.0, 9.5), RenderSemanticsAnnotations#cf84e@Offset(150.0, 9.5), _RenderInkFeatures#47d24@Offset(150.0, 9.5), RenderCustomPaint#42ea6@Offset(150.0, 9.5), RenderPhysicalShape#bc3f1@Offset(150.0, 9.5), RenderConstrainedBox#979a5@Offset(150.0, 9.5), _RenderInputPadding#0158f@Offset(150.0, 9.5), RenderSemanticsAnnotations#cca24@Offset(150.0, 9.5), RenderFlex#b4f60@Offset(150.0, 204.5), RenderPadding#7d5e9@Offset(170.0, 224.5), RenderDecoratedBox#3e909@Offset(170.0, 224.5), RenderConstrainedBox#3ffbb@Offset(170.0, 224.5), RenderPadding#9cae7@Offset(170.0, 224.5), RenderCustomMultiChildLayoutBox#96eae@Offset(170.0, 224.5), _RenderInkFeatures#4d096@Offset(170.0, 224.5), RenderPhysicalModel#d440f@Offset(170.0, 224.5), RenderSemanticsAnnotations#be5b4@Offset(170.0, 224.5), RenderRepaintBoundary#a1798@Offset(170.0, 224.5), RenderIgnorePointer#c40e0@Offset(170.0, 224.5), RenderAnimatedOpacity#e5253@Offset(170.0, 224.5), RenderAnimatedOpacity#88983@Offset(170.0, 224.5), _RenderColoredBox#2668c@Offset(170.0, 224.5), RenderAnimatedOpacity#ea32e@Offset(170.0, 224.5), RenderIgnorePointer#1df76@Offset(170.0, 224.5), RenderAnimatedOpacity#c1971@Offset(170.0, 224.5), RenderRepaintBoundary#f0aeb@Offset(170.0, 224.5), RenderSemanticsAnnotations#2dab0@Offset(170.0, 224.5), RenderOffstage#fda73@Offset(170.0, 224.5), RenderSemanticsAnnotations#85e4e@Offset(170.0, 224.5), _RenderTheater#aa692@Offset(170.0, 224.5), RenderAbsorbPointer#ea661@Offset(170.0, 224.5), RenderPointerListener#7ceb8@Offset(170.0, 224.5), RenderSemanticsAnnotations#d03aa@Offset(170.0, 224.5), RenderSemanticsAnnotations#2cf60@Offset(170.0, 224.5), RenderSemanticsAnnotations#cd249@Offset(170.0, 224.5), RenderSemanticsAnnotations#877a0@Offset(170.0, 224.5), RenderTapRegionSurface#c4466@Offset(170.0, 224.5), RenderSemanticsAnnotations#703aa@Offset(170.0, 224.5), RenderSemanticsAnnotations#1be76@Offset(170.0, 224.5), RenderRepaintBoundary#1c6fa@Offset(170.0, 224.5), HitTestEntry<HitTestTarget>#2b2e8(_ReusableRenderView#5fa69), HitTestEntry<HitTestTarget>#23358(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/capture_before_test.dart:65:155)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+03:22 +144: landscape withdraw outcome QUEUED
+03:24 +145: landscape withdraw outcome PENDING
+03:25 +146: landscape withdraw outcome SUCCEEDED
+03:26 +147: landscape withdraw outcome FAILED
+03:27 +148: landscape withdraw outcome REVERSED
+03:28 +149: landscape withdraw outcome SUPERSEDED
+03:29 +150: foldable dashboard
+03:30 +151: foldable funding amount
+03:31 +152: foldable funding review and status
+03:33 +153: foldable saved recipients
+03:33 +154: foldable bank picker and verification
+03:35 +155: foldable withdraw amount and review
+03:37 +156: foldable budget and allocations
+03:38 +157: foldable budget editor
+03:39 +158: foldable analytics and categories
+03:40 +159: foldable category chooser
+03:41 +160: foldable operation receipt
+03:41 +161: foldable wallet recovery
+03:42 +162: foldable funding recovery
+03:42 +163: foldable activity recovery
+03:43 +164: foldable budget recovery
+03:44 +165: foldable bank verification error
+03:45 +166: foldable budget confirmed update
+03:46 +167: foldable analytics periods
+03:48 +168: foldable category selected
+03:49 +169: foldable withdraw outcome QUEUED
+03:52 +170: foldable withdraw outcome PENDING
+03:53 +171: foldable withdraw outcome SUCCEEDED
+03:55 +172: foldable withdraw outcome FAILED
+03:56 +173: foldable withdraw outcome REVERSED
+03:57 +174: foldable withdraw outcome SUPERSEDED
+03:58 +175: 320200 dashboard
+03:59 +176: 320200 funding amount
+03:59 +177: 320200 funding review and status
+04:00 +178: 320200 saved recipients
+04:00 +179: 320200 bank picker and verification
+04:01 +180: 320200 withdraw amount and review
+04:02 +181: 320200 budget and allocations
+04:02 +182: 320200 budget editor
+04:03 +183: 320200 analytics and categories
+04:03 +184: 320200 category chooser
+04:04 +185: 320200 operation receipt
+04:04 +186: 320200 wallet recovery
+04:04 +187: 320200 funding recovery
+04:05 +188: 320200 activity recovery
+04:06 +189: 320200 budget recovery
+04:06 +190: 320200 bank verification error
+04:07 +191: 320200 budget confirmed update
+04:08 +192: 320200 analytics periods
+04:09 +193: 320200 category selected
+
+Warning: A call to tap() with finder "Found 1 widget with text "Groceries": [
+  Text("Groceries", inherit: true, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), size: 13.0, weight: 700, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(108.0, 435.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#f2019 relayoutBoundary=up31
+The hit test result at that offset is: HitTestResult(RenderPointerListener#55c16@Offset(88.0, 10.7), RenderSemanticsAnnotations#10b16@Offset(88.0, 10.7), RenderMouseRegion#6a5d4@Offset(88.0, 10.7), RenderSemanticsAnnotations#afb91@Offset(88.0, 10.7), _RenderInkFeatures#e2204@Offset(88.0, 10.7), RenderCustomPaint#e4fa8@Offset(88.0, 10.7), RenderPhysicalShape#8cab7@Offset(88.0, 10.7), RenderConstrainedBox#44cad@Offset(88.0, 10.7), _RenderInputPadding#5698a@Offset(88.0, 10.7), RenderSemanticsAnnotations#620da@Offset(88.0, 10.7), RenderFlex#ab4ef@Offset(88.0, 395.5), RenderPadding#76549@Offset(108.0, 415.5), RenderDecoratedBox#63bac@Offset(108.0, 415.5), RenderConstrainedBox#6613c@Offset(108.0, 415.5), RenderPadding#46cc3@Offset(108.0, 435.5), RenderCustomMultiChildLayoutBox#c937d@Offset(108.0, 435.5), _RenderInkFeatures#fac4f@Offset(108.0, 435.5), RenderPhysicalModel#4993a@Offset(108.0, 435.5), RenderSemanticsAnnotations#6da47@Offset(108.0, 435.5), RenderRepaintBoundary#5d2db@Offset(108.0, 435.5), RenderIgnorePointer#a143a@Offset(108.0, 435.5), RenderAnimatedOpacity#50faa@Offset(108.0, 435.5), RenderAnimatedOpacity#c9bd5@Offset(108.0, 435.5), _RenderColoredBox#b1419@Offset(108.0, 435.5), RenderAnimatedOpacity#7ef8a@Offset(108.0, 435.5), RenderIgnorePointer#ddec2@Offset(108.0, 435.5), RenderAnimatedOpacity#1ee40@Offset(108.0, 435.5), RenderRepaintBoundary#98565@Offset(108.0, 435.5), RenderSemanticsAnnotations#3e1c9@Offset(108.0, 435.5), RenderOffstage#d2b1c@Offset(108.0, 435.5), RenderSemanticsAnnotations#91656@Offset(108.0, 435.5), _RenderTheater#67e21@Offset(108.0, 435.5), RenderAbsorbPointer#a922c@Offset(108.0, 435.5), RenderPointerListener#5739a@Offset(108.0, 435.5), RenderSemanticsAnnotations#f878a@Offset(108.0, 435.5), RenderSemanticsAnnotations#acf26@Offset(108.0, 435.5), RenderSemanticsAnnotations#e4abd@Offset(108.0, 435.5), RenderSemanticsAnnotations#ebec5@Offset(108.0, 435.5), RenderTapRegionSurface#b65f0@Offset(108.0, 435.5), RenderSemanticsAnnotations#a50e4@Offset(108.0, 435.5), RenderSemanticsAnnotations#2bd27@Offset(108.0, 435.5), RenderRepaintBoundary#ec793@Offset(108.0, 435.5), HitTestEntry<HitTestTarget>#73cc8(_ReusableRenderView#5fa69), HitTestEntry<HitTestTarget>#4c9fc(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/capture_before_test.dart:65:155)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+04:09 +194: 320200 withdraw outcome QUEUED
+04:11 +195: 320200 withdraw outcome PENDING
+04:12 +196: 320200 withdraw outcome SUCCEEDED
+04:14 +197: 320200 withdraw outcome FAILED
+04:16 +198: 320200 withdraw outcome REVERSED
+04:18 +199: 320200 withdraw outcome SUPERSEDED
+04:20 +200: notched dashboard
+04:21 +201: notched funding amount
+04:22 +202: notched funding review and status
+04:23 +203: notched saved recipients
+04:23 +204: notched bank picker and verification
+04:25 +205: notched withdraw amount and review
+04:26 +206: notched budget and allocations
+04:27 +207: notched budget editor
+04:28 +208: notched analytics and categories
+04:30 +209: notched category chooser
+04:31 +210: notched operation receipt
+04:31 +211: notched wallet recovery
+04:32 +212: notched funding recovery
+04:32 +213: notched activity recovery
+04:33 +214: notched budget recovery
+04:34 +215: notched bank verification error
+04:34 +216: notched budget confirmed update
+04:35 +217: notched analytics periods
+04:36 +218: notched category selected
+04:37 +219: notched withdraw outcome QUEUED
+04:41 +220: notched withdraw outcome PENDING
+04:43 +221: notched withdraw outcome SUCCEEDED
+04:44 +222: notched withdraw outcome FAILED
+04:46 +223: notched withdraw outcome REVERSED
+04:48 +224: notched withdraw outcome SUPERSEDED
+04:50 +225: notched200 dashboard
+04:50 +226: notched200 funding amount
+04:51 +227: notched200 funding review and status
+04:52 +228: notched200 saved recipients
+04:53 +229: notched200 bank picker and verification
+04:54 +230: notched200 withdraw amount and review
+04:56 +231: notched200 budget and allocations
+04:57 +232: notched200 budget editor
+04:57 +233: notched200 analytics and categories
+04:59 +234: notched200 category chooser
+05:00 +235: notched200 operation receipt
+05:00 +236: notched200 wallet recovery
+05:01 +237: notched200 funding recovery
+05:01 +238: notched200 activity recovery
+05:02 +239: notched200 budget recovery
+05:02 +240: notched200 bank verification error
+05:03 +241: notched200 budget confirmed update
+05:04 +242: notched200 analytics periods
+05:05 +243: notched200 category selected
+
+Warning: A call to tap() with finder "Found 1 widget with text "Groceries": [
+  Text("Groceries", inherit: true, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), size: 13.0, weight: 700, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(261.0, 285.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#f3300 relayoutBoundary=up31
+The hit test result at that offset is: HitTestResult(RenderPointerListener#eac0e@Offset(197.0, 18.5), RenderSemanticsAnnotations#be541@Offset(197.0, 18.5), RenderMouseRegion#e7a58@Offset(197.0, 18.5), RenderSemanticsAnnotations#5db84@Offset(197.0, 18.5), _RenderInkFeatures#8dd52@Offset(197.0, 18.5), RenderCustomPaint#0de91@Offset(197.0, 18.5), RenderPhysicalShape#b13d3@Offset(197.0, 18.5), RenderConstrainedBox#883ca@Offset(197.0, 18.5), _RenderInputPadding#ce751@Offset(197.0, 18.5), RenderSemanticsAnnotations#55d52@Offset(197.0, 18.5), RenderFlex#20c53@Offset(197.0, 265.0), RenderPadding#5ca87@Offset(217.0, 285.0), RenderDecoratedBox#06b50@Offset(217.0, 285.0), RenderConstrainedBox#b1f6e@Offset(217.0, 285.0), RenderPadding#84a9d@Offset(261.0, 285.0), RenderCustomMultiChildLayoutBox#3ae27@Offset(261.0, 285.0), _RenderInkFeatures#68e7e@Offset(261.0, 285.0), RenderPhysicalModel#1f248@Offset(261.0, 285.0), RenderSemanticsAnnotations#a5da9@Offset(261.0, 285.0), RenderRepaintBoundary#d91fa@Offset(261.0, 285.0), RenderIgnorePointer#95ad9@Offset(261.0, 285.0), RenderAnimatedOpacity#e4bc3@Offset(261.0, 285.0), RenderAnimatedOpacity#1bd47@Offset(261.0, 285.0), _RenderColoredBox#b06a6@Offset(261.0, 285.0), RenderAnimatedOpacity#f6580@Offset(261.0, 285.0), RenderIgnorePointer#51b9c@Offset(261.0, 285.0), RenderAnimatedOpacity#0eddd@Offset(261.0, 285.0), RenderRepaintBoundary#81526@Offset(261.0, 285.0), RenderSemanticsAnnotations#cdf41@Offset(261.0, 285.0), RenderOffstage#d27fe@Offset(261.0, 285.0), RenderSemanticsAnnotations#e9e0e@Offset(261.0, 285.0), _RenderTheater#f9189@Offset(261.0, 285.0), RenderAbsorbPointer#7eea1@Offset(261.0, 285.0), RenderPointerListener#10d02@Offset(261.0, 285.0), RenderSemanticsAnnotations#f7a4f@Offset(261.0, 285.0), RenderSemanticsAnnotations#3e667@Offset(261.0, 285.0), RenderSemanticsAnnotations#1db64@Offset(261.0, 285.0), RenderSemanticsAnnotations#1abaa@Offset(261.0, 285.0), RenderTapRegionSurface#78c3a@Offset(261.0, 285.0), RenderSemanticsAnnotations#6a671@Offset(261.0, 285.0), RenderSemanticsAnnotations#fd81a@Offset(261.0, 285.0), RenderRepaintBoundary#542af@Offset(261.0, 285.0), HitTestEntry<HitTestTarget>#2786b(_ReusableRenderView#5fa69), HitTestEntry<HitTestTarget>#5485c(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/capture_before_test.dart:65:155)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+05:06 +244: notched200 withdraw outcome QUEUED
+05:08 +245: notched200 withdraw outcome PENDING
+05:10 +246: notched200 withdraw outcome SUCCEEDED
+05:12 +247: notched200 withdraw outcome FAILED
+05:13 +248: notched200 withdraw outcome REVERSED
+05:15 +249: notched200 withdraw outcome SUPERSEDED
+05:16 +250: keyboard dashboard
+05:17 +251: keyboard funding amount
+05:18 +252: keyboard funding review and status
+05:19 +253: keyboard saved recipients
+05:20 +254: keyboard bank picker and verification
+05:21 +255: keyboard withdraw amount and review
+05:23 +256: keyboard budget and allocations
+05:24 +257: keyboard budget editor
+05:24 +258: keyboard analytics and categories
+05:26 +259: keyboard category chooser
+05:27 +260: keyboard operation receipt
+05:28 +261: keyboard wallet recovery
+05:28 +262: keyboard funding recovery
+05:29 +263: keyboard activity recovery
+05:30 +264: keyboard budget recovery
+05:30 +265: keyboard bank verification error
+05:31 +266: keyboard budget confirmed update
+05:32 +267: keyboard analytics periods
+05:32 +268: keyboard category selected
+05:33 +269: keyboard withdraw outcome QUEUED
+05:35 +270: keyboard withdraw outcome PENDING
+05:37 +271: keyboard withdraw outcome SUCCEEDED
+05:39 +272: keyboard withdraw outcome FAILED
+05:41 +273: keyboard withdraw outcome REVERSED
+05:43 +274: keyboard withdraw outcome SUPERSEDED
+05:45 +275: (tearDownAll)
+05:46 +275: All tests passed!

@@ -1,0 +1,290 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/capture_after_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 dashboard
+00:05 +1: 390 funding amount
+00:06 +2: 390 funding review and status
+00:08 +3: 390 saved recipients
+00:09 +4: 390 bank picker and verification
+00:12 +5: 390 withdraw amount and review
+00:14 +6: 390 budget and allocations
+00:17 +7: 390 budget editor
+00:17 +8: 390 analytics and categories
+00:20 +9: 390 standalone categories
+00:21 +10: 390 category chooser
+00:22 +11: 390 operation receipt
+00:23 +12: 390 wallet recovery
+00:24 +13: 390 funding recovery
+00:25 +14: 390 activity recovery
+00:26 +15: 390 budget recovery
+00:26 +16: 390 bank verification error
+00:27 +17: 390 budget confirmed update
+00:28 +18: 390 analytics periods
+00:30 +19: 390 category selected
+00:32 +20: 390 withdraw outcome QUEUED
+00:37 +21: 390 withdraw outcome PENDING
+00:41 +22: 390 withdraw outcome SUCCEEDED
+00:45 +23: 390 withdraw outcome FAILED
+00:50 +24: 390 withdraw outcome REVERSED
+00:53 +25: 390 withdraw outcome SUPERSEDED
+00:56 +26: 320 dashboard
+00:57 +27: 320 funding amount
+00:58 +28: 320 funding review and status
+01:00 +29: 320 saved recipients
+01:00 +30: 320 bank picker and verification
+01:02 +31: 320 withdraw amount and review
+01:04 +32: 320 budget and allocations
+01:05 +33: 320 budget editor
+01:05 +34: 320 analytics and categories
+01:07 +35: 320 standalone categories
+01:07 +36: 320 category chooser
+01:08 +37: 320 operation receipt
+01:09 +38: 320 wallet recovery
+01:10 +39: 320 funding recovery
+01:10 +40: 320 activity recovery
+01:11 +41: 320 budget recovery
+01:11 +42: 320 bank verification error
+01:12 +43: 320 budget confirmed update
+01:13 +44: 320 analytics periods
+01:14 +45: 320 category selected
+01:15 +46: 320 withdraw outcome QUEUED
+01:18 +47: 320 withdraw outcome PENDING
+01:20 +48: 320 withdraw outcome SUCCEEDED
+01:22 +49: 320 withdraw outcome FAILED
+01:25 +50: 320 withdraw outcome REVERSED
+01:28 +51: 320 withdraw outcome SUPERSEDED
+01:30 +52: 360150 dashboard
+01:32 +53: 360150 funding amount
+01:34 +54: 360150 funding review and status
+01:35 +55: 360150 saved recipients
+01:36 +56: 360150 bank picker and verification
+01:38 +57: 360150 withdraw amount and review
+01:40 +58: 360150 budget and allocations
+01:42 +59: 360150 budget editor
+01:43 +60: 360150 analytics and categories
+01:45 +61: 360150 standalone categories
+01:45 +62: 360150 category chooser
+01:46 +63: 360150 operation receipt
+01:46 +64: 360150 wallet recovery
+01:47 +65: 360150 funding recovery
+01:47 +66: 360150 activity recovery
+01:48 +67: 360150 budget recovery
+01:49 +68: 360150 bank verification error
+01:50 +69: 360150 budget confirmed update
+01:51 +70: 360150 analytics periods
+01:52 +71: 360150 category selected
+01:52 +72: 360150 withdraw outcome QUEUED
+01:55 +73: 360150 withdraw outcome PENDING
+01:56 +74: 360150 withdraw outcome SUCCEEDED
+01:57 +75: 360150 withdraw outcome FAILED
+01:59 +76: 360150 withdraw outcome REVERSED
+02:00 +77: 360150 withdraw outcome SUPERSEDED
+02:02 +78: 414 dashboard
+02:03 +79: 414 funding amount
+02:03 +80: 414 funding review and status
+02:04 +81: 414 saved recipients
+02:05 +82: 414 bank picker and verification
+02:06 +83: 414 withdraw amount and review
+02:07 +84: 414 budget and allocations
+02:09 +85: 414 budget editor
+02:09 +86: 414 analytics and categories
+02:10 +87: 414 standalone categories
+02:11 +88: 414 category chooser
+02:11 +89: 414 operation receipt
+02:12 +90: 414 wallet recovery
+02:12 +91: 414 funding recovery
+02:13 +92: 414 activity recovery
+02:13 +93: 414 budget recovery
+02:13 +94: 414 bank verification error
+02:14 +95: 414 budget confirmed update
+02:15 +96: 414 analytics periods
+02:15 +97: 414 category selected
+02:16 +98: 414 withdraw outcome QUEUED
+02:17 +99: 414 withdraw outcome PENDING
+02:18 +100: 414 withdraw outcome SUCCEEDED
+02:19 +101: 414 withdraw outcome FAILED
+02:20 +102: 414 withdraw outcome REVERSED
+02:22 +103: 414 withdraw outcome SUPERSEDED
+02:24 +104: 430200 dashboard
+02:24 +105: 430200 funding amount
+02:25 +106: 430200 funding review and status
+02:26 +107: 430200 saved recipients
+02:27 +108: 430200 bank picker and verification
+02:28 +109: 430200 withdraw amount and review
+02:28 +110: 430200 budget and allocations
+02:29 +111: 430200 budget editor
+02:30 +112: 430200 analytics and categories
+02:31 +113: 430200 standalone categories
+02:32 +114: 430200 category chooser
+02:32 +115: 430200 operation receipt
+02:33 +116: 430200 wallet recovery
+02:33 +117: 430200 funding recovery
+02:34 +118: 430200 activity recovery
+02:34 +119: 430200 budget recovery
+02:35 +120: 430200 bank verification error
+02:35 +121: 430200 budget confirmed update
+02:36 +122: 430200 analytics periods
+02:37 +123: 430200 category selected
+02:38 +124: 430200 withdraw outcome QUEUED
+02:39 +125: 430200 withdraw outcome PENDING
+02:41 +126: 430200 withdraw outcome SUCCEEDED
+02:42 +127: 430200 withdraw outcome FAILED
+02:43 +128: 430200 withdraw outcome REVERSED
+02:44 +129: 430200 withdraw outcome SUPERSEDED
+02:46 +130: landscape dashboard
+02:46 +131: landscape funding amount
+02:47 +132: landscape funding review and status
+02:47 +133: landscape saved recipients
+02:47 +134: landscape bank picker and verification
+02:48 +135: landscape withdraw amount and review
+02:49 +136: landscape budget and allocations
+02:50 +137: landscape budget editor
+02:50 +138: landscape analytics and categories
+02:52 +139: landscape standalone categories
+02:52 +140: landscape category chooser
+02:53 +141: landscape operation receipt
+02:54 +142: landscape wallet recovery
+02:54 +143: landscape funding recovery
+02:55 +144: landscape activity recovery
+02:55 +145: landscape budget recovery
+02:55 +146: landscape bank verification error
+02:56 +147: landscape budget confirmed update
+02:57 +148: landscape analytics periods
+02:58 +149: landscape category selected
+02:58 +150: landscape withdraw outcome QUEUED
+02:59 +151: landscape withdraw outcome PENDING
+03:01 +152: landscape withdraw outcome SUCCEEDED
+03:03 +153: landscape withdraw outcome FAILED
+03:04 +154: landscape withdraw outcome REVERSED
+03:05 +155: landscape withdraw outcome SUPERSEDED
+03:06 +156: foldable dashboard
+03:07 +157: foldable funding amount
+03:08 +158: foldable funding review and status
+03:09 +159: foldable saved recipients
+03:10 +160: foldable bank picker and verification
+03:11 +161: foldable withdraw amount and review
+03:13 +162: foldable budget and allocations
+03:14 +163: foldable budget editor
+03:14 +164: foldable analytics and categories
+03:16 +165: foldable standalone categories
+03:16 +166: foldable category chooser
+03:17 +167: foldable operation receipt
+03:17 +168: foldable wallet recovery
+03:17 +169: foldable funding recovery
+03:18 +170: foldable activity recovery
+03:18 +171: foldable budget recovery
+03:18 +172: foldable bank verification error
+03:19 +173: foldable budget confirmed update
+03:20 +174: foldable analytics periods
+03:20 +175: foldable category selected
+03:21 +176: foldable withdraw outcome QUEUED
+03:22 +177: foldable withdraw outcome PENDING
+03:23 +178: foldable withdraw outcome SUCCEEDED
+03:24 +179: foldable withdraw outcome FAILED
+03:25 +180: foldable withdraw outcome REVERSED
+03:27 +181: foldable withdraw outcome SUPERSEDED
+03:27 +182: 320200 dashboard
+03:28 +183: 320200 funding amount
+03:28 +184: 320200 funding review and status
+03:29 +185: 320200 saved recipients
+03:29 +186: 320200 bank picker and verification
+03:30 +187: 320200 withdraw amount and review
+03:31 +188: 320200 budget and allocations
+03:31 +189: 320200 budget editor
+03:32 +190: 320200 analytics and categories
+03:33 +191: 320200 standalone categories
+03:33 +192: 320200 category chooser
+03:33 +193: 320200 operation receipt
+03:33 +194: 320200 wallet recovery
+03:34 +195: 320200 funding recovery
+03:34 +196: 320200 activity recovery
+03:35 +197: 320200 budget recovery
+03:35 +198: 320200 bank verification error
+03:35 +199: 320200 budget confirmed update
+03:36 +200: 320200 analytics periods
+03:36 +201: 320200 category selected
+03:37 +202: 320200 withdraw outcome QUEUED
+03:38 +203: 320200 withdraw outcome PENDING
+03:39 +204: 320200 withdraw outcome SUCCEEDED
+03:40 +205: 320200 withdraw outcome FAILED
+03:41 +206: 320200 withdraw outcome REVERSED
+03:42 +207: 320200 withdraw outcome SUPERSEDED
+03:42 +208: notched dashboard
+03:43 +209: notched funding amount
+03:43 +210: notched funding review and status
+03:44 +211: notched saved recipients
+03:44 +212: notched bank picker and verification
+03:45 +213: notched withdraw amount and review
+03:46 +214: notched budget and allocations
+03:47 +215: notched budget editor
+03:47 +216: notched analytics and categories
+03:48 +217: notched standalone categories
+03:48 +218: notched category chooser
+03:48 +219: notched operation receipt
+03:49 +220: notched wallet recovery
+03:49 +221: notched funding recovery
+03:49 +222: notched activity recovery
+03:50 +223: notched budget recovery
+03:50 +224: notched bank verification error
+03:50 +225: notched budget confirmed update
+03:51 +226: notched analytics periods
+03:52 +227: notched category selected
+03:52 +228: notched withdraw outcome QUEUED
+03:53 +229: notched withdraw outcome PENDING
+03:55 +230: notched withdraw outcome SUCCEEDED
+03:56 +231: notched withdraw outcome FAILED
+03:57 +232: notched withdraw outcome REVERSED
+03:59 +233: notched withdraw outcome SUPERSEDED
+04:00 +234: notched200 dashboard
+04:01 +235: notched200 funding amount
+04:02 +236: notched200 funding review and status
+04:02 +237: notched200 saved recipients
+04:03 +238: notched200 bank picker and verification
+04:04 +239: notched200 withdraw amount and review
+04:05 +240: notched200 budget and allocations
+04:06 +241: notched200 budget editor
+04:06 +242: notched200 analytics and categories
+04:08 +243: notched200 standalone categories
+04:08 +244: notched200 category chooser
+04:09 +245: notched200 operation receipt
+04:10 +246: notched200 wallet recovery
+04:10 +247: notched200 funding recovery
+04:10 +248: notched200 activity recovery
+04:11 +249: notched200 budget recovery
+04:12 +250: notched200 bank verification error
+04:12 +251: notched200 budget confirmed update
+04:13 +252: notched200 analytics periods
+04:14 +253: notched200 category selected
+04:14 +254: notched200 withdraw outcome QUEUED
+04:16 +255: notched200 withdraw outcome PENDING
+04:18 +256: notched200 withdraw outcome SUCCEEDED
+04:20 +257: notched200 withdraw outcome FAILED
+04:21 +258: notched200 withdraw outcome REVERSED
+04:23 +259: notched200 withdraw outcome SUPERSEDED
+04:24 +260: keyboard dashboard
+04:25 +261: keyboard funding amount
+04:26 +262: keyboard funding review and status
+04:27 +263: keyboard saved recipients
+04:27 +264: keyboard bank picker and verification
+04:28 +265: keyboard withdraw amount and review
+04:29 +266: keyboard budget and allocations
+04:30 +267: keyboard budget editor
+04:30 +268: keyboard analytics and categories
+04:31 +269: keyboard standalone categories
+04:31 +270: keyboard category chooser
+04:32 +271: keyboard operation receipt
+04:32 +272: keyboard wallet recovery
+04:32 +273: keyboard funding recovery
+04:32 +274: keyboard activity recovery
+04:33 +275: keyboard budget recovery
+04:33 +276: keyboard bank verification error
+04:34 +277: keyboard budget confirmed update
+04:34 +278: keyboard analytics periods
+04:35 +279: keyboard category selected
+04:35 +280: keyboard withdraw outcome QUEUED
+04:36 +281: keyboard withdraw outcome PENDING
+04:37 +282: keyboard withdraw outcome SUCCEEDED
+04:38 +283: keyboard withdraw outcome FAILED
+04:40 +284: keyboard withdraw outcome REVERSED
+04:41 +285: keyboard withdraw outcome SUPERSEDED
+04:42 +286: (tearDownAll)
+04:42 +286: All tests passed!

@@ -1,4 +1,5 @@
 import '../../../core/constants/endpoints.dart';
+import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/state/finance_revision.dart';
 import '../../finance/finance_repository.dart';
@@ -44,6 +45,17 @@ class WithdrawalAccount {
 class WalletRepository {
   WalletRepository(this.api);
   final ApiClient api;
+
+  Future<Map<String, dynamic>> operation(String id) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
+    final result = (await api.get<Map<String, dynamic>>(
+      '/finance/operations/${Uri.encodeComponent(id)}',
+      cancelToken: scope?.cancel,
+    )).data!;
+    scope?.check();
+    return result;
+  }
 
   Future<Map<String, dynamic>> bankingOverview() =>
       FinanceRepository(api).overview();
@@ -93,7 +105,17 @@ class WalletRepository {
     required String fee,
     String? narration,
   }) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
+    if (narration?.trim().isNotEmpty == true) {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message:
+            'Custom withdrawal descriptions are not supported by the banking provider.',
+      );
+    }
     final finance = FinanceRepository(api);
+    if (scope != null) finance.bindHandoff(scope);
     final command = <String, dynamic>{
       'kind': 'WITHDRAW',
       'currency': currency,
@@ -104,6 +126,7 @@ class WalletRepository {
       'accountName': account.name,
     };
     await finance.quote(command);
+    scope?.check();
     return finance.execute(command, passcode);
   }
 
@@ -148,18 +171,27 @@ class WalletRepository {
   Future<WalletBudget> budget() async => WalletBudget.fromJson(
     (await api.get<Map<String, dynamic>>(Endpoints.walletBudget)).data!,
   );
-  Future<WalletBudget> updateBudget(String amount) async =>
-      WalletBudget.fromJson(
-        (await api.patch<Map<String, dynamic>>(
-          Endpoints.walletBudget,
-          data: {'monthlyBudget': amount},
-        )).data!,
-      );
+  Future<WalletBudget> updateBudget(String amount) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
+    final data = (await api.patch<Map<String, dynamic>>(
+      Endpoints.walletBudget,
+      data: {'monthlyBudget': amount},
+      cancelToken: scope?.cancel,
+    )).data!;
+    scope?.check();
+    return WalletBudget.fromJson(data);
+  }
+
   Future<void> categorize(String id, SpendingCategory category) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
     await api.patch<Map<String, dynamic>>(
-      Endpoints.walletTransactionCategory(id),
+      Endpoints.walletTransactionCategory(Uri.encodeComponent(id)),
       data: {'category': category.code},
+      cancelToken: scope?.cancel,
     );
+    scope?.check();
   }
 
   Future<List<WalletActivity>> activity() async {
@@ -193,20 +225,25 @@ class WalletRepository {
           )
           .toList();
 
-  Future<WithdrawalAccount> saveAccount(WithdrawalAccount account) async =>
-      WithdrawalAccount.fromJson(
-        (await api.post<Map<String, dynamic>>(
-          Endpoints.walletBankAccounts,
-          data: {
-            'bankCode': account.bank.code,
-            'accountNumber': account.number,
-          },
-        )).data!,
-      );
+  Future<WithdrawalAccount> saveAccount(WithdrawalAccount account) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
+    final data = (await api.post<Map<String, dynamic>>(
+      Endpoints.walletBankAccounts,
+      data: {'bankCode': account.bank.code, 'accountNumber': account.number},
+      cancelToken: scope?.cancel,
+    )).data!;
+    scope?.check();
+    return WithdrawalAccount.fromJson(data);
+  }
 
   Future<void> removeSavedAccount(String id) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
     await api.delete<dynamic>(
       '${Endpoints.walletBankAccounts}/${Uri.encodeComponent(id)}',
+      cancelToken: scope?.cancel,
     );
+    scope?.check();
   }
 }

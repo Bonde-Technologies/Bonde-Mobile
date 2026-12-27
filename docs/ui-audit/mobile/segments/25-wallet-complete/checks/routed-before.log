@@ -1,0 +1,29 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/capture_before_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 dashboard
+00:05 +1: 390 funding amount
+00:06 +2: 390 funding review and status
+00:07 +3: 390 saved recipients
+00:08 +4: 390 bank picker and verification
+00:10 +5: 390 withdraw amount and review
+00:13 +6: 390 budget and allocations
+00:14 +7: 390 budget editor
+00:14 +8: 390 analytics and categories
+00:17 +9: 390 category chooser
+00:17 +10: 390 operation receipt
+00:18 +11: 390 wallet recovery
+00:18 +12: 390 funding recovery
+00:19 +13: 390 activity recovery
+00:20 +14: 390 budget recovery
+00:20 +15: 390 bank verification error
+00:22 +16: 390 budget confirmed update
+00:23 +17: 390 analytics periods
+00:25 +18: 390 category selected
+00:26 +19: 390 withdraw outcome QUEUED
+00:30 +20: 390 withdraw outcome PENDING
+00:33 +21: 390 withdraw outcome SUCCEEDED
+00:35 +22: 390 withdraw outcome FAILED
+00:38 +23: 390 withdraw outcome REVERSED
+00:40 +24: 390 withdraw outcome SUPERSEDED
+00:42 +25: (tearDownAll)
+00:43 +25: All tests passed!

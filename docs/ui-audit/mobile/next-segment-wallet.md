@@ -1,3 +1,5 @@
+> Implementation now available: [complete Wallet review](segments/25-wallet-complete/review.html). Original37 plus4 current flow findings;visual/native/provider sign-off remains pending. This is the historical proposed scope.
+
 # Next proposed segment: Wallet — complete screen and related flows
 
 Status: not started. Same branch `feat/mobile-figma-ui-remediation`. Review Notifications before starting Wallet. All37 canonical Wallet findings are one review unit; current classifications are preserved.

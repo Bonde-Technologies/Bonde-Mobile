@@ -19,10 +19,10 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 11 | Agent Cards | 40 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) |
 | 12 | Approval Center | 34 | [23-approval-center-complete](segments/23-approval-center-complete/review.html) |
 | 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
-| 14 | Wallet | 37 | Not started |
+| 14 | Wallet | 41 | [25-wallet-complete](segments/25-wallet-complete/review.html) |
 | 15 | Transactions and Receipts | 29 | Not started |
 | 16 | Profile and Settings | 39 | Not started |
 
-Notifications is the active implementation review,pending user visual approval and native/live validation. Approval decisions hand off to Approval Center;system prompts and lock-screen delivery remain OS-owned and require native checks. Next: [Wallet37](next-segment-wallet.md),not started.
+Wallet is the active implementation review,pending user visual approval and native/provider validation. The real NGN bank rail,server fees,passcode authorization and operation status remain explicit. Next: [Transactions and Receipts29](next-segment-transactions.md),not started.
 
-All448 earlier canonical finding objects and IDs remain unchanged. Three Notifications ownership/routing/read-concurrency findings were appended,total451. Historical evidence is unchanged.
+All451 earlier canonical finding objects and IDs remain unchanged. Four Wallet ownership/scope/identity/unavailable-state findings were appended,total455. Historical evidence is unchanged.

@@ -9482,9 +9482,65 @@
         "docs/ui-audit/mobile/segments/24-notifications-complete/harness/baseline-sources.json",
         "test/features/notifications/notification_integrity_test.dart"
       ]
+    },
+    {
+      "id": "WAL-038",
+      "segment": "Wallet",
+      "area": "Wallet continuations and private reads lack route/session ownership",
+      "figma": "Wallet actions and recovery preserve the current account,intent and truthful financial state.",
+      "mobile": "Baseline fee,lookup and result continuations rely on mounted;account replacement and unrelated route changes can leave private data or delayed handoffs active.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline_regressions_test.dart",
+        "test/features/wallet/wallet_ownership_test.dart"
+      ]
+    },
+    {
+      "id": "WAL-039",
+      "segment": "Wallet",
+      "area": "Wallet financial commands lose the active request scope",
+      "figma": "Wallet actions and recovery preserve the current account,intent and truthful financial state.",
+      "mobile": "Baseline WalletRepository constructs an unbound FinanceRepository;an inactive finance handoff still starts quote/API work.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline_regressions_test.dart",
+        "test/features/wallet/wallet_ownership_test.dart"
+      ]
+    },
+    {
+      "id": "WAL-040",
+      "segment": "Wallet",
+      "area": "Verification and result identity mismatches can appear successful",
+      "figma": "Wallet actions and recovery preserve the current account,intent and truthful financial state.",
+      "mobile": "Baseline bank/save/budget/withdrawal paths accept returned details without matching the requested bank,number,target,amount and currency.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline_regressions_test.dart",
+        "test/features/wallet/wallet_ownership_test.dart"
+      ]
+    },
+    {
+      "id": "WAL-041",
+      "segment": "Wallet",
+      "area": "Read failures become empty or zero financial state",
+      "figma": "Wallet actions and recovery preserve the current account,intent and truthful financial state.",
+      "mobile": "Baseline swallows activity errors into an empty list,showing no transactions and zero pending figures instead of unavailable history.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline_regressions_test.dart",
+        "test/features/wallet/wallet_ownership_test.dart"
+      ]
     }
   ],
-  "next_review": "Review Notifications full-screen before/after and explicit Approval Center/native exceptions. Next proposed segment: Wallet37 findings;not started.",
+  "next_review": "Review complete Wallet before/after and stated provider/native exceptions. Next: Transactions and Receipts29 findings;not started.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10155,7 +10211,7 @@
     "reviewed_local_date": "2026-12-27",
     "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 448,
+    "total_open_findings": 455,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -10216,7 +10272,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -12260,6 +12316,252 @@
         "review_batch": "24-notifications-complete",
         "verification": "See segment review for controlled regression/capture counts,analyzer/build results and runtime limits.",
         "note": "Server-confirmed,deduplicated read/read-all; stale page responses are fenced; Unread offset pagination restarts after removal; latest items are deduplicated by ID. Filter switches clear old results and errors are not empty success. Read-all rechecks server total for concurrent arrivals. Pagination now exposes Loading more,Load more and Refresh notifications controls instead of an idle/error spinner."
+      },
+      "WAL-001": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Centered orange balance hero,uppercase compact label and measured Inter amount;removed balance-eye clutter while honoring the existing hide-balances preference."
+      },
+      "WAL-002": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Removed always-visible banking-verification panel. Funding still uses the existing owned KYC/banking readiness handoff when needed."
+      },
+      "WAL-003": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Dark surfaces,r16 panels,52px quick-action icons and whole-tile button semantics;compact spacing and natural layout growth with scroll access."
+      },
+      "WAL-004": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Intentional contract exception: the API balance is available funds. Hero says AVAILABLE WALLET BALANCE. Available,Pending in and Pending out describe known ledger data;reserved/total balances are not fabricated. Pending figures become unavailable when history fails."
+      },
+      "WAL-005": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Compact orange-tint planning panel with15px vertical padding and5px progress bar. Label Monthly budget avoids implying the planning target enforces card spend."
+      },
+      "WAL-006": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Rounded activity rows with semantic transaction glyphs,relative date plus time and truthful statuses. Unknown bank/merchant logos are not invented."
+      },
+      "WAL-007": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Valid record rows open the exact existing transaction-detail route through a single-flight owner. Owned return refreshes finance revision."
+      },
+      "WAL-008": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Approval pending is checked before a successful label. Pending deposits are not green settled credits;declined/failed states remain distinct."
+      },
+      "WAL-009": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Dashboard View all opens existing Transactions. Analytics View all carries the selected window/currency. Categories View all opens a dedicated categories view preserving selected period."
+      },
+      "WAL-010": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Formatting respects wallet currency. Bank funding and withdrawals explicitly support NGN only,matching provider commands. No reference-dollar conversion or unsupported FX rail is invented."
+      },
+      "WAL-011": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Centered amount panel,20px Inter amount,rounded dark presets,pill CTA and gray keypad. Cents remain supported via decimal key despite its omission in the reference illustration. Controls grow/scroll at enlarged text."
+      },
+      "WAL-012": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Intentional contract exception: show full validated server deposit quote,including Bonde fee,Flutterwave fee,VAT and exact total. The reference single2% statement would understate real fees."
+      },
+      "WAL-013": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Review Funding uses stacked labelled bank/amount/account/name,raw-value copy controls,expiry when supplied and bottom I’ve made the transfer action. Generic bank icon replaces unavailable verified bank logos."
+      },
+      "WAL-014": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Acknowledgment opens Awaiting transfer confirmation. It does not initiate a bank transfer,claim settlement,manufacture an ID or fake a progress delay. Wallet refresh on owned return uses real activity."
+      },
+      "WAL-015": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Saved-account rows use one chevron. Manage reveals explicit confirmed deletion;masked numbers and verified owner labels wrap safely. Add new bank account remains reachable."
+      },
+      "WAL-016": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Provider bank search uses rounded dark rows,generic bank icons and selected provider names/codes. No unverified branded logos."
+      },
+      "WAL-017": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Above-field labels,r12 controls,verified-name feedback and bottom Continue in a scrollable minimum-height form. Keyboard and narrow viewports retain actions."
+      },
+      "WAL-018": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Lookup errors persist beside the field and Continue stays blocked. Editing clears the previous verification;generation checks ignore older responses."
+      },
+      "WAL-019": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Confirm Withdrawal sheet uses centered heading/amount,aligned details,real quoted fee,fixed provider description and bottom pill confirmation with passcode explanation."
+      },
+      "WAL-020": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Intentional contract exception: financial authorization retains the existing server transaction passcode. Device biometrics alone cannot replace the required server proof."
+      },
+      "WAL-021": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Processing follows actual operation status instead of a timer. Busy amount controls are disabled before fee lookup;queued/pending/running states explicitly say processing."
+      },
+      "WAL-022": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Result sheet uses status illustration,heading,details section,Done and white View Receipt. SUCCEEDED,FAILED,REVERSED,SUPERSEDED and pending outcomes have distinct factual copy;large sheets scroll."
+      },
+      "WAL-023": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Removed editable narration because FinanceCommandDto does not accept it and the worker always uses Bonde wallet withdrawal. Review displays that fixed description;repository rejects nonempty custom narration rather than silently dropping it."
+      },
+      "WAL-024": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Busy latch starts before fee lookup and spans review,passcode and execution. Close-once modal results prevent duplicate continuation;cancelled/retired owners cannot open later screens."
+      },
+      "WAL-025": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Intentional contract exception: result ID is an operation ID. Branded operation receipt refreshes owner-scoped operation status and never sends that ID to transaction receipt routes. Backend provides no linked transaction ID or settlement reference/share artifact."
+      },
+      "WAL-026": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Budget hero shows spent as the primary amount with target used underneath and percentage ring. Values are consistent with actual budget response."
+      },
+      "WAL-027": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Peach reset banner,existing colored miniature cards and compact allocations follow the inspected hierarchy. Long names and enlarged text wrap."
+      },
+      "WAL-028": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Allocation spent and remaining sit side by side before progress;large text stacks naturally. Rule editing returns through exact card owner and refreshes the matching allocation."
+      },
+      "WAL-029": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Budget editor retains native numeric keyboard with currency prefix and responsive field. No fake OS keyboard;platform keyboard appearance remains a device check."
+      },
+      "WAL-030": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "One Budget Updated sheet appears only after matching amount/currency confirmation. No duplicate success snackbar. It explains that planning targets and card enforcement differ."
+      },
+      "WAL-031": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Analytics hierarchy and period controls use real calendar windows. Bars scroll horizontally with readable minimum-width buckets rather than shrinking labels. Transactions carry the chosen period/currency."
+      },
+      "WAL-032": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Increase uses green and decrease uses red,matching the reference;actual comparison arithmetic remains authoritative."
+      },
+      "WAL-033": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Thicker donut with smaller center;Travel orange,Shopping peach,Electricity green and stable category colors. Uncategorized spending remains visible rather than silently omitted."
+      },
+      "WAL-034": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Categories view uses title Categories and retains chosen period/currency. Chooser starts with current category or no selection;it never defaults an unrelated transaction to Groceries."
+      },
+      "WAL-035": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Rounded searchable category tiles,existing icons,selected orange border and close-once Done. Whole sheet scrolls;one column at large text and keyboard inset support."
+      },
+      "WAL-036": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Reference sample currencies,arithmetic and labels are not hard-coded. Planning budget,available ledger balance,actual fee totals and operation state use their own real meaning."
+      },
+      "WAL-037": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Loading,empty,network error,unavailable history/budget,lookup error,unsupported currency,budget confirmation and withdrawal outcomes have recoverable UI. Mocked state captures do not establish native/provider success."
+      },
+      "WAL-038": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Wallet reads have request generations and session leases;private bodies retire on account/enrollment changes. Navigation and actions use exact route/session ownership and single-flight handoffs;late fee results after cover/background/account replacement cannot open review."
+      },
+      "WAL-039": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Wallet withdrawal now binds the active FinanceRequestScope into FinanceRepository and checks before/after quote. Saved-account,budget,category and operation requests carry cancellation and scope checks. Inactive scope reaches no API mutation."
+      },
+      "WAL-040": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Bank resolution/saved details must match entered bank and number with nonempty verified name. Withdrawal result must match amount/currency and have identity/status;budget success requires returned target/currency match. Mismatches preserve recovery instead of false success."
+      },
+      "WAL-041": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "25-wallet-complete",
+        "verification": "See complete Wallet review for controlled regressions,responsive images,analysis/build and remaining native/provider limits.",
+        "note": "Activity and budget failures remain unavailable,not empty successful history or zero pending balances. Refresh failure also removes a previous empty-success claim while preserving last-known rows with an explicit refresh error."
       }
     },
     "additional_review_items": [
@@ -12452,11 +12754,35 @@
         "kind": "implementation_flow_gap",
         "area": "Concurrent reads, paging and filter failures can misrepresent server state",
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "WAL-038",
+        "kind": "implementation_flow_gap",
+        "area": "Wallet continuations and private reads lack route/session ownership",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "WAL-039",
+        "kind": "implementation_flow_gap",
+        "area": "Wallet financial commands lose the active request scope",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "WAL-040",
+        "kind": "implementation_flow_gap",
+        "area": "Verification and result identity mismatches can appear successful",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "WAL-041",
+        "kind": "implementation_flow_gap",
+        "area": "Read failures become empty or zero financial state",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
       }
     ],
     "user_visual_approval": "pending",
     "implementation_status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-wallet.md",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-transactions.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -12531,6 +12857,20 @@
       "NTF-020",
       "NTF-021",
       "NTF-022"
+    ],
+    "wallet_contract_exceptions": [
+      "WAL-004",
+      "WAL-010",
+      "WAL-011",
+      "WAL-012",
+      "WAL-014",
+      "WAL-016",
+      "WAL-020",
+      "WAL-023",
+      "WAL-025",
+      "WAL-029",
+      "WAL-036",
+      "WAL-037"
     ]
   },
   "remediation_branch": {
