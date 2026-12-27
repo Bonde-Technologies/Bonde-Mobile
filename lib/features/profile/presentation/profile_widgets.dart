@@ -34,7 +34,17 @@ void profileMessage(BuildContext context, String message) {
   if (!context.mounted || (profileAction != null && !profileAction!.active)) {
     return;
   }
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        message,
+        style: const TextStyle(
+          fontFamily: 'Geist',
+          fontFamilyFallback: ['Inter'],
+        ),
+      ),
+    ),
+  );
 }
 
 Future<T?> profileSheet<T>(
@@ -109,6 +119,7 @@ class ProfilePage extends StatefulWidget {
   const ProfilePage({
     super.key,
     required this.title,
+    this.backFallback = AppRoutes.home,
     this.titleBuilder,
     required this.load,
     required this.builder,
@@ -127,6 +138,7 @@ class ProfilePage extends StatefulWidget {
   )?
   footer;
   final bool showHeader;
+  final String backFallback;
   final Future<Map<String, dynamic>> Function(ProfileRepository) load;
   final Widget Function(
     BuildContext,
@@ -141,6 +153,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   late final session = profileSession(context);
+  late final int? revision;
   late final String? account = _account();
   late final repository = ProfileRepository(
     getIt<ApiClient>(),
@@ -156,6 +169,7 @@ class _ProfilePageState extends State<ProfilePage> {
   bool get _sameAccount {
     final state = session?.state;
     return !retired &&
+        session?.enrollmentRevision == revision &&
         account != null &&
         session?.isClosed == false &&
         state is SessionAuthenticated &&
@@ -178,6 +192,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
+    revision = session?.enrollmentRevision;
     subscription = session?.stream.listen((_) {
       if (!_sameAccount && mounted) {
         generation++;
@@ -228,7 +243,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 if (context.canPop()) {
                   context.pop();
                 } else {
-                  context.go(AppRoutes.home);
+                  context.go(widget.backFallback);
                 }
               },
             ),

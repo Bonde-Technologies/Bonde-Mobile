@@ -1,6 +1,6 @@
 # Remaining mobile gaps — pre-release review
 
-Updated2026-12-27. All472 prior canonical finding objects are retained as history;three new service-management findings bring the ledger to475. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
+Updated2026-12-27. All475 prior canonical finding objects are retained as history;three new Support findings bring the ledger to478. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
 
 ## Completed in this pass
 
@@ -14,13 +14,17 @@ Updated2026-12-27. All472 prior canonical finding objects are retained as histor
 
 [Service-order details and subscription assistance](segments/33-service-orders-subscription-assistance/README.md): direct selected-order receipts, readable dated source details, explicit read retry/empty/loading states, account/revision fences, single-flight handoffs, direct reminder management and chosen date/time/final reminder confirmation are implemented. AI-041–043 record new gaps;AI-035/036 carry scoped design/ownership follow-ups. All472 earlier canonical objects remain exact. Related purchase-status1371:24989 and Streaming2095:29045 provide patterns;dedicated bill/reminder Figma frames were not identified in the inspected AI inventory. User visual/design,physical/iOS and live provider acceptance remain open. C02 is only partially reconciled.
 
-## Next local candidate — C02 Support ticket details
+## Completed — scoped C02 Support ticket/contact review
 
-Reconcile Support ticket details with its Help & support entry and the existing profile patterns as one owning flow. Check exact selected ticket identity, supplied status/message fields, Back and contact handoffs, read loading/empty/error/retry, account ownership, and compact/landscape/keyboard/large-text layouts. Dedicated frame/state coverage and native contact delivery need verification;do not invent ticket lifecycle metadata. First identify confirmed gaps and design exceptions,then capture and fix the authorized local ones. No changes to this next segment in the current pass.
+[Support ticket details and contact handoffs](segments/34-support-ticket-contact-handoffs/README.md): acknowledged creation opens the returned ticket;ticket details show source identity/status/dates and selectable conversations;reply errors persist and sent feedback survives refresh failure. Resolved tickets link to a new contact request,client limits match the API,and history errors no longer hide Help/contact. Same-account revisions retire reads and old contact forms. PRF-044–046 record new findings;PRF-034/040/041 carry scoped follow-ups. All475 prior objects remain exact. Help1764:23289 is the exact reference;ticket/form/reply states remain related-pattern extensions pending dedicated design/user/native/backend acceptance.
+
+## Next local candidate — C02 Merchant setup and confirmation
+
+Review the merchant-setup screen and its Card Details handoff as one owning flow. Check intended merchant identity,unknown/pending/confirmed states,supplied evidence and explicit confirmation,Back/refresh/retry,account ownership and compact/landscape/keyboard/large-text layouts. Reconcile related merchant/permission Figma frames and distinguish dedicated-design gaps from confirmed defects. Preserve provider identity and card/payment authorization rules;use synthetic fixtures for local checks. Actual declined checkout evidence,merchant enrollment and provider confirmation remain separate authorized acceptance work. No changes to this next segment in the current pass.
 
 ## Local design and visual review — C02/C05
 
-Service-order/subscription-assistance extensions now have a scoped pattern review;merchant/secure-card/support/settings extensions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
+Service-order/subscription-assistance extensions now have a scoped pattern review;merchant/secure-card/settings extensions and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
 
 ## Native acceptance — C03
 

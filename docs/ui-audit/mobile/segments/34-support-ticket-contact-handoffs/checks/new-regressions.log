@@ -1,0 +1,19 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart
+00:00 +0: history outage keeps FAQ and contact available
+00:01 +1: created request opens the returned ticket and Back restores Help
+00:01 +2: overlong subject stays editable without sending
+00:01 +3: overlong message stays editable without sending
+00:02 +4: valid Unicode subject limit uses code points without truncating the draft
+00:02 +5: cancelled contact form sends nothing
+00:02 +6: missing created identity returns to requests without resending
+00:02 +7: cold ticket Back leads to Help before Home
+00:03 +8: mismatched selected ticket never renders another request
+00:03 +9: reply failure remains visible after snackbar duration and preserves draft
+00:03 +10: reply success remains distinct from refresh failure and retry never resends
+00:03 +11: repeated send stays single flight and freezes the submitted draft
+00:03 +12: RESOLVED request cannot send a reply
+00:03 +13: UNKNOWN request cannot send a reply
+00:03 +14: empty conversation is explicit and keeps a valid reply entry
+00:03 +15: same-account revision retires an unfinished ticket read
+00:03 +16: account replacement removes contact draft and blocks late handoff
+00:04 +17: All tests passed!

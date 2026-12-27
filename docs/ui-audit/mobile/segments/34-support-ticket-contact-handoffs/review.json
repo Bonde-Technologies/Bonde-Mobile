@@ -1,0 +1,124 @@
+{
+  "segment": "Support ticket details and contact handoffs",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "93ee141",
+  "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+  "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+  "canonical_findings": 478,
+  "all_475_prior_objects_exact": true,
+  "finding_ids": [
+    "PRF-044",
+    "PRF-045",
+    "PRF-046",
+    "PRF-034",
+    "PRF-040",
+    "PRF-041"
+  ],
+  "reference_scope": "Help_exact_ticket_contact_states_related_profile_patterns",
+  "references": [
+    {
+      "name": "Help & support",
+      "node": "1764:23289",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23289",
+      "size": [
+        390,
+        1046
+      ],
+      "minimum_height": 847,
+      "radius": 16,
+      "background": "#141313",
+      "scope": "Exact Help reference;ticket/form/reply states use related profile patterns. Dedicated ticket/reply designs not identified in the inspected profile inventory.",
+      "evidence": "reference/help-support-figma.jpg"
+    }
+  ],
+  "contracts": [
+    "ProfileHubService.support returns id,subject,status,createdAt;ticket includes createdAt,updatedAt and messages;reply returns the same ticket.",
+    "SupportRequestDto trims and requires subject3–255 code points,message5–4000;reply1–4000.",
+    "Ticket/read/reply UUIDs and server account ownership remain authoritative. Resolved requests cannot receive replies."
+  ],
+  "limitations": [
+    "Ticket/form/reply designs are related-pattern extensions;dedicated-frame/user visual acceptance remains open.",
+    "Synthetic APIs and real Flutter/font renders;no real support request or reply was sent.",
+    "No email,telephone or external contact channel is specified by the inspected Help design or implemented in this flow;none is invented.",
+    "Physical/iOS,OS keyboard/accessibility,real support delivery and admin reply lifecycle remain acceptance work.",
+    "C02 is partial;C03/C04/C05 and INT009 remain open/deferred. No signing verification,store setup,push or deployment."
+  ],
+  "checks": {
+    "baseline-regressions": {
+      "log": "checks/baseline-regressions.log",
+      "last_line": "  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart: same-account revision retires an unfinished ticket read",
+      "expected": "Four assertion failures reproduce baseline gaps;no compile/load failure. Current equivalents pass in the affected suite."
+    },
+    "new-regressions": {
+      "log": "checks/new-regressions.log",
+      "last_line": "00:04 +17: All tests passed!"
+    },
+    "existing-regressions": {
+      "log": "checks/existing-regressions.log",
+      "last_line": "00:05 +48: All tests passed!"
+    },
+    "before-captures": {
+      "log": "checks/before-captures.log",
+      "last_line": "01:02 +107: All tests passed!"
+    },
+    "after-captures": {
+      "log": "checks/after-captures.log",
+      "last_line": "00:48 +107: All tests passed!"
+    },
+    "affected-tests": {
+      "log": "checks/affected-tests.log",
+      "last_line": "01:03 +324: All tests passed!",
+      "includes": "All17 new Support regressions plus Profile,routing and notification tests. Suites overlap;do not sum counts."
+    },
+    "analysis": {
+      "log": "checks/analysis.log",
+      "last_line": "No issues found! (ran in 3.9s)"
+    },
+    "android-build": {
+      "log": "checks/android-build.log",
+      "last_line": "✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk"
+    },
+    "missing-before-final": {
+      "log": "checks/missing-before-final.log",
+      "last_line": "00:01 +2: All tests passed!"
+    },
+    "missing-after-final": {
+      "log": "checks/missing-after-final.log",
+      "last_line": "00:01 +2: All tests passed!"
+    }
+  },
+  "captures": {
+    "before": 208,
+    "after": 208,
+    "configurations": 11,
+    "manifest": "capture-manifest.json",
+    "gallery": "review.html",
+    "includes": "Help,requests,open/pending/resolved/empty conversation,contact form/create handoff,reply error/read recovery and initial read states. Current send controls must be hit-testable."
+  },
+  "source_sha256": {
+    "lib/features/profile/presentation/support_screens.dart": "9c749121a47c7752e49a093af124e92dcabaa0a21266ad0dd40ff4c5942e76b7",
+    "lib/features/profile/presentation/profile_widgets.dart": "dd223891fd7d183c56dcdc3d12193a475b9a0d37892f29fb426a3c440e8bab71",
+    "lib/features/profile/presentation/support_widgets.dart": "bd676e94007c865b69fa5cbb2a4d754c8dfbe3c010c133944513a313ef93f200",
+    "test/features/profile/support_handoff_test.dart": "17e8a95f40ef02aedbcb36a5b520b7fab8804aa364e03c99947536bfa6a502e6"
+  },
+  "reference_sha256": {
+    "help-support-figma.jpg": "74143c91a23aaf3eb5d6ee24b172339861187dd9c4169a1825a1b7edb71cec52",
+    "help-support-inspector.txt": "447a5c740e4167aea8cf6c02d99d882b27c03e9b43bc260aa960bf4509200b33",
+    "profile-layer-inventory.json": "df61b823393b946c83b9528723fc948c3e281c68b06669c77ba0bec8f2b5ad32"
+  },
+  "reproduction_commands": {
+    "baseline": "flutter test docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart --name \"history outage keeps FAQ|created request opens the returned ticket|reply failure remains visible|same-account revision retires\" --reporter expanded",
+    "before": "flutter test docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/capture_before_test.dart",
+    "after": "flutter test docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/capture_current_test.dart --dart-define=PHASE=after",
+    "tests": "flutter test test/features/profile test/core/router test/features/notifications",
+    "analysis": "flutter analyze lib test/features/profile",
+    "development_build": "flutter build apk --debug --flavor dev"
+  },
+  "development_apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "c0778c13174b48356cfc60d6e32dc1b00ef19a60d0c6d68d81f2dfdebf475422",
+    "bytes": 253046189
+  }
+}

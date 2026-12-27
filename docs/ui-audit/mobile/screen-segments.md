@@ -21,11 +21,11 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 13 | Notifications | 26 | [24-notifications-complete](segments/24-notifications-complete/review.html) |
 | 14 | Wallet | 41 | [25-wallet-complete](segments/25-wallet-complete/review.html) |
 | 15 | Transactions and Receipts | 32 | [26-transactions-receipts-complete](segments/26-transactions-receipts-complete/review.html) |
-| 16 | Profile and Settings | 43 | [27-profile-settings-complete](segments/27-profile-settings-complete/review.html) |
+| 16 | Profile and Settings | 46 | [27-profile-settings-complete](segments/27-profile-settings-complete/review.html) · [34-support-ticket-contact-handoffs](segments/34-support-ticket-contact-handoffs/review.html) |
 
 | 17 | Mobile integration and final sign-off | 9 | [28-mobile-integration-signoff](segments/28-mobile-integration-signoff/review.html) |
 
-The active review is service-order details and subscription assistance. All472 prior canonical objects remain exact;AI-041–043 bring the historical ledger to475. Direct receipts,read recovery,dated source facts,account ownership and reminder confirmation have local evidence. C02 remains partial because these are related-pattern extensions with dedicated-frame/user/native/provider acceptance still open. [Current review](segments/33-service-orders-subscription-assistance/review.html) · [remaining gaps and next Support ticket details scope](remaining-pre-release-gaps.md). Signing and deployment remain deferred.
+The active review is Support ticket details and contact handoffs. All475 earlier objects remain exact;PRF-044–046 bring the historical ledger to478. Source metadata,contact/receipt navigation,reply feedback,read recovery and account boundaries have local evidence. Exact Help and related profile patterns are reconciled;dedicated ticket/reply design,user/native/backend acceptance remain open. [Current review](segments/34-support-ticket-contact-handoffs/review.html) · [remaining gaps and proposed merchant setup scope](remaining-pre-release-gaps.md). Signing and deployment stay deferred.
 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
 

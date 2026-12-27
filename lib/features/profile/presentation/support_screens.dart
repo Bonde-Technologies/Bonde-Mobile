@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vector_graphics/vector_graphics.dart';
-import '../../../core/utils/date_helpers.dart';
+import '../data/profile_request_scope.dart';
 import 'profile_widgets.dart';
+import 'support_widgets.dart';
 
 const _faq = <(String, String, String)>[
   (
@@ -39,7 +40,18 @@ class _SupportScreenState extends State<SupportScreen> {
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Help & support',
-    load: (r) async => {'tickets': await r.list('/profile/support')},
+    load: (r) async {
+      try {
+        return {'tickets': await r.list('/profile/support')};
+      } on ProfileRequestRetired {
+        rethrow;
+      } catch (error) {
+        return {
+          'tickets': <Map<String, dynamic>>[],
+          'ticketError': profileError(error),
+        };
+      }
+    },
     builder: (context, p, r, refresh) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -118,20 +130,14 @@ class _SupportScreenState extends State<SupportScreen> {
               ),
               child: ProfileButton.primary(
                 borderRadius: 28,
-                onPressed: () async {
-                  await profileSheet<bool>(
-                    context,
-                    _SupportForm(
-                      submit: (subject, message) async {
-                        await r.post('/profile/support', {
-                          'subject': subject,
-                          'message': message,
-                        });
-                      },
-                    ),
-                  );
-                  await refresh();
-                },
+                onPressed: () => _contactSupport(
+                  context,
+                  (subject, message) => r.post('/profile/support', {
+                    'subject': subject,
+                    'message': message,
+                  }),
+                  refresh,
+                ),
                 label: 'Contact support',
               ),
             ),
@@ -141,18 +147,55 @@ class _SupportScreenState extends State<SupportScreen> {
         const ProfileCopy(
           'Never share your password, passcode or verification codes with anyone, including support.',
         ),
-        if (((p['tickets'] as List).cast<Map<String, dynamic>>()).isNotEmpty)
+        if (p['ticketError'] != null)
           ProfileGroup(
             title: 'Your requests',
             children: [
-              for (final t
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const ProfileCopy(
+                      'Could not load your requests',
+                      heading: true,
+                    ),
+                    ProfileCopy('${p['ticketError']}'),
+                    ProfileButton.outlined(
+                      onPressed: refresh,
+                      label: 'Try again',
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          )
+        else if ((p['tickets'] as List).isEmpty)
+          const ProfileGroup(
+            title: 'Your requests',
+            children: [
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'No support requests yet.',
+                  style: TextStyle(fontSize: 14, height: 1.5),
+                ),
+              ),
+            ],
+          )
+        else
+          ProfileGroup(
+            title: 'Your requests',
+            children: [
+              for (final ticket
                   in (p['tickets'] as List).cast<Map<String, dynamic>>())
                 ProfileTile(
-                  '${t['subject']}',
-                  value: '${t['status']}',
+                  '${ticket['subject']}',
+                  value: supportStatus(ticket['status']),
+                  subtitle: supportDate(ticket['updatedAt']),
                   onTap: () => profilePush<void>(
                     context,
-                    '/app/profile/support/${t['id']}',
+                    '/app/profile/support/${Uri.encodeComponent('${ticket['id']}')}',
                   ),
                 ),
             ],
@@ -162,9 +205,43 @@ class _SupportScreenState extends State<SupportScreen> {
   );
 }
 
+class _SupportSubmission {
+  const _SupportSubmission(this.id);
+  final String? id;
+}
+
+Future<void> _contactSupport(
+  BuildContext context,
+  Future<Map<String, dynamic>> Function(String, String) submit,
+  Future<void> Function() refresh,
+) async {
+  final owner = profileAction;
+  final result = await profileSheet<_SupportSubmission>(
+    context,
+    _SupportForm(submit: submit, owned: () => owner?.owned ?? false),
+  );
+  if (!context.mounted || result == null || profileAction?.active == false) {
+    return;
+  }
+  profileMessage(
+    context,
+    result.id == null
+        ? 'Support request sent. Refresh your requests to find it.'
+        : 'Support request sent.',
+  );
+  if (result.id != null) {
+    await profilePush<void>(
+      context,
+      '/app/profile/support/${Uri.encodeComponent(result.id!)}',
+    );
+  }
+  await refresh();
+}
+
 class _SupportForm extends StatefulWidget {
-  const _SupportForm({required this.submit});
-  final Future<void> Function(String, String) submit;
+  const _SupportForm({required this.submit, required this.owned});
+  final Future<Map<String, dynamic>> Function(String, String) submit;
+  final bool Function() owned;
   @override
   State<_SupportForm> createState() => _SupportFormState();
 }
@@ -186,64 +263,96 @@ class _SupportFormState extends State<_SupportForm> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const ProfileCopy('Contact support', heading: true),
-      BondeTextField(
-        controller: subject,
-        label: 'Subject',
-        onChanged: _clearError,
-      ),
-      SizedBox(height: context.dsH(16)),
-      BondeTextField(
-        controller: message,
-        label: 'How can we help?',
-        onChanged: _clearError,
-        maxLines: 6,
-      ),
-      SizedBox(height: context.dsH(20)),
-      if (error != null)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
+  Widget build(BuildContext context) => StreamBuilder<dynamic>(
+    stream: profileSession(context)?.stream,
+    builder: (context, _) => widget.owned()
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const ProfileCopy('Contact support', heading: true),
+              BondeTextField(
+                controller: subject,
+                label: 'Subject',
+                onChanged: _clearError,
+                enabled: !busy,
+              ),
+              SizedBox(height: context.dsH(16)),
+              BondeTextField(
+                controller: message,
+                label: 'How can we help?',
+                onChanged: _clearError,
+                maxLines: 6,
+                enabled: !busy,
+              ),
+              const SizedBox(height: 8),
+              const ProfileCopy(
+                'Subject: 3–255 characters. Message: 5–4,000 characters.',
+              ),
+              SizedBox(height: context.dsH(20)),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      error!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+                ),
+              ProfileButton.primary(
+                borderRadius: 28,
+                isLoading: busy,
+                onPressed: () async {
+                  if (busy) return;
+                  final title = subject.text.trim(), body = message.text.trim();
+                  if (title.runes.length < 3 || body.runes.length < 5) {
+                    setState(
+                      () =>
+                          error = 'Enter a subject and describe what happened.',
+                    );
+                    return;
+                  }
+                  if (title.runes.length > 255 || body.runes.length > 4000) {
+                    setState(
+                      () => error =
+                          'Use a subject of up to 255 characters and a message of up to 4,000 characters.',
+                    );
+                    return;
+                  }
+                  setState(() {
+                    error = null;
+                    busy = true;
+                  });
+                  try {
+                    final record = await widget.submit(title, body);
+                    if (!context.mounted || profileAction?.active == false) {
+                      return;
+                    }
+                    final value = record['id'];
+                    final id =
+                        value is String &&
+                            RegExp(
+                              r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+                            ).hasMatch(value)
+                        ? value
+                        : null;
+                    Navigator.pop(context, _SupportSubmission(id));
+                  } catch (e) {
+                    if (mounted) setState(() => error = profileError(e));
+                  } finally {
+                    if (mounted) setState(() => busy = false);
+                  }
+                },
+                label: 'Send request',
+              ),
+            ],
+          )
+        : const ProfileNotice(
+            'Your session changed. Close this form and reopen support to continue.',
           ),
-        ),
-      ProfileButton.primary(
-        borderRadius: 28,
-        isLoading: busy,
-        onPressed: () async {
-          if (subject.text.trim().length < 3 ||
-              message.text.trim().length < 5) {
-            setState(
-              () => error = 'Enter a subject and describe what happened.',
-            );
-            return;
-          }
-          setState(() {
-            error = null;
-            busy = true;
-          });
-          try {
-            await widget.submit(subject.text.trim(), message.text.trim());
-            if (context.mounted) {
-              Navigator.pop(context, true);
-              profileMessage(context, 'Support request sent.');
-            }
-          } catch (e) {
-            if (mounted) setState(() => error = profileError(e));
-          } finally {
-            if (mounted) setState(() => busy = false);
-          }
-        },
-        label: 'Send request',
-      ),
-    ],
   );
 }
 
@@ -263,42 +372,60 @@ class SupportTicketScreen extends StatelessWidget {
       }
       return ticket;
     },
+    backFallback: '/app/profile/support',
     builder: (context, p, r, refresh) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ProfileCopy('${p['subject']}', heading: true),
-        ProfileCopy('Status: ${p['status']}'),
-        for (final m in (p['messages'] as List).cast<Map<String, dynamic>>())
-          ProfileGroup(
-            title: m['role'] == 'SUPPORT' ? 'Bonde support' : 'You',
-            children: [
-              ProfileTile(
-                '${m['body']}',
-                subtitle: DateHelpers.full(DateTime.parse('${m['createdAt']}')),
-              ),
-            ],
-          ),
-        if (p['status'] != 'RESOLVED')
+        SupportTicketSummary(ticket: p),
+        SupportConversation(
+          messages: (p['messages'] as List).cast<Map<String, dynamic>>(),
+        ),
+        if (p['status'] == 'OPEN' || p['status'] == 'PENDING')
           _SupportReply(
+            key: ValueKey('reply:$id'),
             submit: (message) async {
-              await r.post('/profile/support/$id/messages', {
+              final ticket = await r.post('/profile/support/$id/messages', {
                 'message': message,
               });
-              await refresh();
+              if (ticket['id'] != id) {
+                throw const FormatException(
+                  'The reply could not be verified. Refresh this request before trying again.',
+                );
+              }
             },
+            refresh: refresh,
           )
-        else
-          const ProfileCopy(
+        else if (p['status'] == 'RESOLVED') ...[
+          const ProfileNotice(
             'This request is resolved. Create a new request if you need more help.',
           ),
+          ProfileButton.primary(
+            onPressed: () => _contactSupport(
+              context,
+              (subject, message) => r.post('/profile/support', {
+                'subject': subject,
+                'message': message,
+              }),
+              refresh,
+            ),
+            label: 'Contact support',
+            borderRadius: 28,
+          ),
+        ] else
+          const ProfileNotice(
+            'The request status is unavailable. Refresh before replying.',
+          ),
+        const SizedBox(height: 12),
+        ProfileButton.outlined(onPressed: refresh, label: 'Refresh request'),
       ],
     ),
   );
 }
 
 class _SupportReply extends StatefulWidget {
-  const _SupportReply({required this.submit});
+  const _SupportReply({super.key, required this.submit, required this.refresh});
   final Future<void> Function(String) submit;
+  final Future<void> Function() refresh;
   @override
   State<_SupportReply> createState() => _SupportReplyState();
 }
@@ -306,6 +433,7 @@ class _SupportReply extends StatefulWidget {
 class _SupportReplyState extends State<_SupportReply> {
   final controller = TextEditingController();
   bool busy = false;
+  String? error, notice;
   @override
   void dispose() {
     controller.dispose();
@@ -321,23 +449,45 @@ class _SupportReplyState extends State<_SupportReply> {
         label: 'Reply to support',
         maxLines: 4,
         enabled: !busy,
+        onChanged: (_) {
+          if (error != null || notice != null) {
+            setState(() {
+              error = null;
+              notice = null;
+            });
+          }
+        },
       ),
+      const SizedBox(height: 8),
+      const ProfileCopy('Up to 4,000 characters.'),
+      if (error != null)
+        Semantics(liveRegion: true, child: ProfileNotice(error!)),
+      if (notice != null)
+        Semantics(liveRegion: true, child: ProfileNotice(notice!)),
       SizedBox(height: context.dsH(16)),
       ProfileButton.primary(
         label: 'Send reply',
         isLoading: busy,
         onPressed: () async {
+          if (busy) return;
           final message = controller.text.trim();
-          if (message.isEmpty || message.length > 4000) {
-            profileMessage(context, 'Enter a reply of up to 4,000 characters.');
+          if (message.isEmpty || message.runes.length > 4000) {
+            setState(() => error = 'Enter a reply of up to 4,000 characters.');
             return;
           }
-          setState(() => busy = true);
+          setState(() {
+            busy = true;
+            error = null;
+            notice = null;
+          });
           try {
             await widget.submit(message);
-            if (mounted) controller.clear();
+            if (!mounted || profileAction?.active == false) return;
+            controller.clear();
+            setState(() => notice = 'Reply sent.');
+            await widget.refresh();
           } catch (e) {
-            if (context.mounted) profileMessage(context, profileError(e));
+            if (mounted) setState(() => error = profileError(e));
           } finally {
             if (mounted) setState(() => busy = false);
           }

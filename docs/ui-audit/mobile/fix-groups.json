@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 475,
-  "findings_sha256": "270cb180b3185a2a20b10bcf034df1911f5bd94cfbd5024e17066706e8569e81",
+  "source_finding_count": 478,
+  "findings_sha256": "a8d8417ae33d6db6fd16e0e9365623c345d076c5bcbec57e2abd2621bfea1024",
   "coverage_conclusion": "All16 mobile screen segments plus the integration pass have implementation evidence. Navigation/session/internal-push/full-shell checks do not close public OS-link,physical/iOS,provider,asset or standalone-frame gates.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -50,14 +50,14 @@
     "Notifications": 26,
     "Transactions and Receipts": 32,
     "Wallet": 41,
-    "Profile and Settings": 43,
+    "Profile and Settings": 46,
     "Mobile integration and final sign-off": 9
   },
   "classification_counts": {
-    "confirmed_difference": 151,
+    "confirmed_difference": 152,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 119,
+    "implementation_flow_gap": 121,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -71,7 +71,7 @@
         "confirmed_difference",
         "visual_difference"
       ],
-      "count": 233
+      "count": 234
     },
     {
       "id": "flow_gap",
@@ -79,7 +79,7 @@
       "classifications": [
         "implementation_flow_gap"
       ],
-      "count": 119
+      "count": 121
     },
     {
       "id": "decision",
@@ -132,8 +132,8 @@
     {
       "id": "C02",
       "title": "App-only and provider surfaces",
-      "status": "partial_service_management_reconciled_with_reference_exceptions",
-      "detail": "Service-order details/history and subscription assistance/reminders now have a scoped source/flow/pattern reconciliation and responsive before/after evidence. Dedicated service/reminder Figma frames were not identified in the inspected AI inventory;pixel parity and user acceptance remain open. Merchant setup,secure card display,support ticket details and other app-only settings/media/billing states still need scoped reconciliation. Native/provider acceptance is not closed.",
+      "status": "partial_service_and_support_reconciled_with_reference_exceptions",
+      "detail": "Service-management/subscription assistance and Support ticket/contact flows have scoped source/flow/pattern reviews and responsive before/after evidence. Help1764:23289 is an exact reference;dedicated service/reminder/ticket/reply frames were not identified in the inspected inventories and user acceptance remains open. Merchant setup,secure card display and other app-only settings/media/billing states still need scoped reconciliation. Native/backend/provider acceptance is not closed.",
       "evidence": [
         "Bonde-Mobile/lib/core/router/app_router.dart",
         "AI-035",
@@ -143,7 +143,8 @@
         "PRF-009",
         "PRF-034",
         "PRF-039",
-        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json"
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json"
       ]
     },
     {
@@ -1950,6 +1951,30 @@
         "Eleven responsive configurations with bottom-action hit testing",
         "Dedicated Figma/native/provider gaps remain explicit;no signing or deployment"
       ]
+    },
+    {
+      "id": "F37",
+      "title": "Support ticket details and contact handoffs",
+      "purpose": "Reconcile the whole in-app Help/contact/ticket/reply flow with supported contracts and profile patterns.",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+      "proposed_order": 20,
+      "finding_ids": [
+        "PRF-044",
+        "PRF-045",
+        "PRF-046",
+        "PRF-034",
+        "PRF-040",
+        "PRF-041"
+      ],
+      "finding_count": 6,
+      "acceptance_checks": [
+        "Exact returned/selected request identity and normal/cold-entry Back",
+        "Client/server request limits,preserved drafts,persistent reply feedback and distinct send/read outcomes",
+        "Help remains usable through a history outage",
+        "Same-account revision and pending-contact ownership",
+        "Eleven responsive configurations with reachable send controls",
+        "No live support messages,signing or deployment;dedicated ticket designs remain open"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2427,7 +2452,10 @@
     "AI-040": "F35",
     "AI-041": "F36",
     "AI-042": "F36",
-    "AI-043": "F36"
+    "AI-043": "F36",
+    "PRF-044": "F37",
+    "PRF-045": "F37",
+    "PRF-046": "F37"
   },
   "recommended_first_small_batches": [
     {
@@ -5250,7 +5278,12 @@
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "review_batch": "27-profile-settings-complete",
       "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "FAQ, support draft validation, ticket history, conversation and replies use the Profile layout and owned writes. Missing dedicated support reference states remain documented; no real ticket was sent."
+      "note": "FAQ, support draft validation, ticket history, conversation and replies use the Profile layout and owned writes. Missing dedicated support reference states remain documented; no real ticket was sent.",
+      "support_follow_up": {
+        "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+        "note": "Help & support1764:23289 inspected with its profile inventory,390×1046 hug/min847,16px outer radius and#141313 base. In-app contact matches that design. Ticket/form/reply states are reconciled with existing profile panels,typography,buttons and privacy patterns. No dedicated ticket/reply frame was identified in the inspected profile inventory;user visual/design acceptance remains open."
+      }
     },
     "PRF-035": {
       "status": "implemented_exact_figma_asset_pending_visual_native_review",
@@ -5286,13 +5319,23 @@
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "review_batch": "27-profile-settings-complete",
       "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Private reads, avatar upload/link continuations and preference cache writes check their captured account. A changed/locked account irreversibly removes the old page data/footer; late responses are discarded."
+      "note": "Private reads, avatar upload/link continuations and preference cache writes check their captured account. A changed/locked account irreversibly removes the old page data/footer; late responses are discarded.",
+      "support_follow_up": {
+        "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+        "note": "ProfilePage captures enrollmentRevision before its first read,so same-account replacement retires cached/pending data as well as account changes. Open contact forms bind their opening action and remove draft controls when that session retires. A late create cannot navigate into a replacement account. Existing repository and action scopes remain intact."
+      }
     },
     "PRF-041": {
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "review_batch": "27-profile-settings-complete",
       "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Profile actions retain async results and one originating route/session intent. Owned sheets/dialogs wait for return transitions; duplicates, stale navigation, PIN callbacks and abandoned continuations cannot keep mutating the prior flow."
+      "note": "Profile actions retain async results and one originating route/session intent. Owned sheets/dialogs wait for return transitions; duplicates, stale navigation, PIN callbacks and abandoned continuations cannot keep mutating the prior flow.",
+      "support_follow_up": {
+        "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+        "note": "Create/contact handoffs keep the existing owned single-flight actions and navigate only after an explicit acknowledged send and modal return. Reply sends are single-flight;retry is read-only;closing/cancelling a form sends nothing. No email,telephone,external website handoff or live support message was added or invoked."
+      }
     },
     "PRF-042": {
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -5417,6 +5460,24 @@
       "review_batch": "33-service-orders-subscription-assistance",
       "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
       "note": "Bill reminders now choose a date and time,confirm the full schedule/year and no-payment intent,and save only after Schedule. Cancellation saves nothing;successful feedback shows the chosen schedule. Reminders never authorize a payment. Short/keyboard-reduced views use compact time inputs to keep confirmation controls reachable;normal-height views retain the clock picker."
+    },
+    "PRF-044": {
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+      "review_batch": "34-support-ticket-contact-handoffs",
+      "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+      "note": "Explicit Send request preserves the backend-returned UUID and opens that ticket. Root feedback uses the app font. A missing/unusable created identity returns to requests with sent feedback instead of resending or opening an invented destination. Trimmed code-point limits match backend3–255 subject and5–4000 message;inputs freeze while sending and failed drafts remain editable. Cancel sends nothing. No real message was sent."
+    },
+    "PRF-045": {
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+      "review_batch": "34-support-ticket-contact-handoffs",
+      "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+      "note": "Ticket summary adds sourced selectable ID,status and created/updated dates;conversation groups retain selectable message text,sender and preference-aware dates. Reply errors and validation persist inline;POST success has separate Reply sent feedback before read refresh. Retry only reads and never resends. Empty/unknown/resolved states are explicit;resolved requests expose Contact support. Direct ticket Back falls back to Help,then Home;normal stack Back is preserved. Dedicated ticket/reply Figma parity and native/backend acceptance remain open."
+    },
+    "PRF-046": {
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+      "review_batch": "34-support-ticket-contact-handoffs",
+      "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+      "note": "Ticket-history failures are isolated within Help with their own retry. FAQ,search,privacy copy and Contact support remain available. Session-retired reads are not converted into fallback data. Empty history is explicit;no external contact destination was invented."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5576,6 +5637,38 @@
         "scope": "Related streaming review hierarchy only;assisted offers have no verified price or activation.",
         "evidence": "reference/streaming-2095-29045.png",
         "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045"
+      }
+    ]
+  },
+  "previous_475_findings_sha256": "270cb180b3185a2a20b10bcf034df1911f5bd94cfbd5024e17066706e8569e81",
+  "support_reconciliation": {
+    "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+    "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+    "canonical_findings": 478,
+    "all_475_prior_objects_exact": true,
+    "finding_ids": [
+      "PRF-044",
+      "PRF-045",
+      "PRF-046",
+      "PRF-034",
+      "PRF-040",
+      "PRF-041"
+    ],
+    "reference_scope": "Help_exact_ticket_contact_states_related_profile_patterns",
+    "references": [
+      {
+        "name": "Help & support",
+        "node": "1764:23289",
+        "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23289",
+        "size": [
+          390,
+          1046
+        ],
+        "minimum_height": 847,
+        "radius": 16,
+        "background": "#141313",
+        "scope": "Exact Help reference;ticket/form/reply states use related profile patterns. Dedicated ticket/reply designs not identified in the inspected profile inventory.",
+        "evidence": "reference/help-support-figma.jpg"
       }
     ]
   }

@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "AI"
+    "Profile and Settings"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1434,7 +1434,10 @@
         "PRF-040",
         "PRF-041",
         "PRF-042",
-        "PRF-043"
+        "PRF-043",
+        "PRF-044",
+        "PRF-045",
+        "PRF-046"
       ],
       "ui_content_or_feature_ids": [
         "PRF-001",
@@ -1460,7 +1463,8 @@
         "PRF-031",
         "PRF-033",
         "PRF-035",
-        "PRF-036"
+        "PRF-036",
+        "PRF-045"
       ],
       "functional_ids": [
         "PRF-005",
@@ -1469,7 +1473,9 @@
         "PRF-040",
         "PRF-041",
         "PRF-042",
-        "PRF-043"
+        "PRF-043",
+        "PRF-044",
+        "PRF-046"
       ],
       "decision_or_verification_ids": [
         "PRF-006",
@@ -1487,11 +1493,12 @@
       ],
       "review_unit": "screen_segment",
       "evidence_batches": [
-        "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.html"
+        "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.html",
+        "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.html"
       ],
       "part_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
-      "current_part": "Complete Profile and Settings segment",
-      "next_part": "Mobile integration and final sign-off after this review",
+      "current_part": "Support ticket details and contact handoffs follow-up",
+      "next_part": "Merchant setup and confirmation after user review",
       "contract_exception_ids": [
         "PRF-002",
         "PRF-006",
@@ -1517,7 +1524,38 @@
         "PRF-035",
         "PRF-039"
       ],
-      "asset_follow_up_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json"
+      "asset_follow_up_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json",
+      "support_follow_up": {
+        "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+        "canonical_findings": 478,
+        "all_475_prior_objects_exact": true,
+        "finding_ids": [
+          "PRF-044",
+          "PRF-045",
+          "PRF-046",
+          "PRF-034",
+          "PRF-040",
+          "PRF-041"
+        ],
+        "reference_scope": "Help_exact_ticket_contact_states_related_profile_patterns",
+        "references": [
+          {
+            "name": "Help & support",
+            "node": "1764:23289",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23289",
+            "size": [
+              390,
+              1046
+            ],
+            "minimum_height": 847,
+            "radius": 16,
+            "background": "#141313",
+            "scope": "Exact Help reference;ticket/form/reply states use related profile patterns. Dedicated ticket/reply designs not identified in the inspected profile inventory.",
+            "evidence": "reference/help-support-figma.jpg"
+          }
+        ]
+      }
     },
     {
       "order": 17,
@@ -2108,10 +2146,28 @@
       "kind": "implementation_flow_gap",
       "area": "Bill reminders save at an undisclosed fixed time",
       "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-044",
+      "kind": "implementation_flow_gap",
+      "area": "Support creation discards the returned request identity",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-045",
+      "kind": "confirmed_difference",
+      "area": "Support details and reply feedback lack explicit recovery context",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-046",
+      "kind": "implementation_flow_gap",
+      "area": "Support history errors hide FAQ and contact entry",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
-  "total_record_count": 475,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+  "total_record_count": 478,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
