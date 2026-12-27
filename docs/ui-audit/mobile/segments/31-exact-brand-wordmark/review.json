@@ -1,0 +1,114 @@
+{
+  "segment": "Exact Receipt and About wordmarks",
+  "status": "implemented_exact_assets_pending_visual_native_review",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "b0ea8ab",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "findings": [
+    "TXN-019",
+    "PRF-035"
+  ],
+  "canonical_findings": 471,
+  "all_471_prior_objects_exact": true,
+  "references": {
+    "receipt": {
+      "node": "1815:29791",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1815-29791",
+      "logical_size": [
+        78.79,
+        24.48
+      ],
+      "export_viewbox": [
+        79,
+        25
+      ],
+      "svg_sha256": "873cf804495d27029d87470663f7f75e62f96e7a60a69fb40adb065a3b1215dc",
+      "compiled_sha256": "84d60cd7369bad75eecf0a00081a28720dc00d6281d7b6de74a9cc03d184869d",
+      "source": "reference/receipt-original.svg"
+    },
+    "about": {
+      "node": "1764:23448",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23448",
+      "logical_size": [
+        130,
+        40.42
+      ],
+      "export_viewbox": [
+        130,
+        41
+      ],
+      "brand_group_node": "1764:23447",
+      "brand_group_padding_y": 32,
+      "brand_group_gap": 16,
+      "svg_sha256": "88180e7f5f795e1b90711bd6f6d3e6c7b5724ce38c53d394ca5ac51bc40d002e",
+      "compiled_sha256": "3e7a828d22e847d233c2af61969503f4621900c456cd001f2a1db905069c01ee",
+      "source": "reference/about-original.svg"
+    }
+  },
+  "previous_progress": {
+    "TXN-019": {
+      "status": "partial_implemented_pending_figma_wordmark_export",
+      "review_batch": "26-transactions-receipts-complete",
+      "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
+      "note": "Exact vector identified at Figma1815-29791:78.79×24.48px,#FF4B00. Receipt matches those dimensions. Copy as SVG returned no text or clipboard formats through the current browser connection. Existing brand bitmap is retained;exact vector letterforms remain an export-access gap,not falsely marked fixed."
+    },
+    "PRF-035": {
+      "status": "partial_asset_native_design_review",
+      "review_batch": "27-profile-settings-complete",
+      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+      "note": "About retains the real bundled logo, package version and website legal destinations. Exact Figma wordmark source/export remains unavailable; visual asset parity is partial."
+    }
+  },
+  "source_sha256": {
+    "lib/features/profile/presentation/support_screens.dart": "93735338a8be01a93fdd5137e2acaebb4f54d431c737962ca01582657a7eca46",
+    "lib/features/transactions/presentation/transaction_receipt_screen.dart": "575576533d660b7cd414806c16947ccff077be86d3c58891eea5a2e8393f6386",
+    "pubspec.yaml": "6a022815f8bc15434caeefd9c48afd4103ef91fc99dafb4fb7cf03ca56a2e3a6",
+    "pubspec.lock": "400c352edc601bb1584f67abe372a7e7797724f2d0d95dee608467014add6eb8",
+    "test/helpers/asset_mock.dart": "c9ca327c2a268d69c941eef46cc4e9c7c0accf8cedd6aa99df7c2c85ad01ca17"
+  },
+  "checks": {
+    "affected_regressions": {
+      "passed": 178,
+      "log": "checks/affected-tests.log",
+      "includes": "Receipt PNG/PDF byte generation,Profile/transaction flows,account ownership and real-router integration;no live writes."
+    },
+    "capture_cases": 44,
+    "capture_images": 88,
+    "configurations": 11,
+    "final_after_recapture_cases": 22,
+    "capture_logs": [
+      "checks/captures.log",
+      "checks/capture-after-final.log"
+    ],
+    "analysis": {
+      "result": "No issues found",
+      "log": "checks/analysis.log"
+    },
+    "android_debug_build": {
+      "result": "passed",
+      "log": "checks/android-build.log"
+    },
+    "vector_compiler": {
+      "result": "original SVGs reproduce identical binary assets",
+      "log": "checks/vector-compile.log",
+      "renderer": "vector_graphics1.1.20 + codec1.1.13",
+      "isolated_compiler": "vector_graphics_compiler1.2.0; pinned lock in harness/compiler",
+      "dependency_delta": "Only these two renderer packages added. Existing PDF/XML/app-icon tool versions unchanged."
+    }
+  },
+  "remaining": [
+    "User visual approval and actual native/physical/iOS appearance/share acceptance.",
+    "C01 standalone Home(Filled open),Streaming purchase and AI multi-option node identity reconciliation.",
+    "C02 app-only surfaces and C05 remaining unspecified/reference/native design variants.",
+    "C03 remaining keyboard/permission/media/notification/share/native lifecycle acceptance.",
+    "C04 authorized backend/provider outcomes and known upstream contract exceptions.",
+    "INT-009 signing identities,association publication/deployment and OS acceptance remain deferred."
+  ],
+  "next_scope": "docs/ui-audit/mobile/remaining-pre-release-gaps.md",
+  "apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "bytes": 253013824,
+    "sha256": "f4b80aa4fab0c8550e0e74a808c1016bbb16ee8de9a349c11c55ce9e3deba7f1"
+  }
+}

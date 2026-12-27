@@ -1,0 +1,15 @@
+Resolving dependencies in `/tmp/bonde-wordmark-compiler`...
+Downloading packages...
++ args 2.7.0
++ collection 1.19.1
++ meta 1.19.0
++ path 1.9.1
++ path_parsing 1.1.0
++ petitparser 7.0.2
++ vector_graphics_codec 1.1.13
++ vector_graphics_compiler 1.2.0
++ vector_math 2.2.0
++ xml 6.6.1 (7.0.1 available)
+Changed 10 dependencies in `/tmp/bonde-wordmark-compiler`!
+1 package has newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.

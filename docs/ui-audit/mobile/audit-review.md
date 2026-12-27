@@ -1,4 +1,8 @@
-## Current implementation review — pre-release app links (2026-12-27)
+## Current implementation review — exact branding (2026-12-27)
+
+[Receipt/About original Figma vectors and before/after](segments/31-exact-brand-wordmark/review.html). TXN-019/PRF-035 export blockers resolved locally;178 affected regressions,88 images across11 configurations,clean analysis and dev Android build. All471 canonical finding objects preserved. [Remaining mobile gaps and next local review](remaining-pre-release-gaps.md). Signing and deployment remain deferred.
+
+## Prior implementation review — pre-release app links (2026-12-27)
 
 [Eight exact www read paths,website fallback and tests](segments/30-pre-release-app-links/README.md) · [before/after](segments/30-pre-release-app-links/review.html).150 mobile/21 website HTTP checks pass; local Android/website builds,analysis,types and responsive browser checks pass. Both repositories use `feat/mobile-figma-ui-remediation`. INT-009 remains open for deferred signing,real association delivery and OS validation. Nothing deployed;all471 canonical objects are preserved.
 

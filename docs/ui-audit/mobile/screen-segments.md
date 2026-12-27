@@ -30,3 +30,5 @@ The integration pass is the active review. Eight implementation gaps have fixes 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
 
 Pre-release link implementation: [30-pre-release-app-links](segments/30-pre-release-app-links/review.html),eight exact www HTTPS roots and website fallback. All471 findings preserved;INT-009 remains open for deferred signing/deployment/native acceptance.
+
+Current shared-asset follow-up: [31-exact-brand-wordmark](segments/31-exact-brand-wordmark/review.html),TXN-019/PRF-035. Original SVG source/access gaps resolved;visual/native acceptance remains pending. [Remaining local/deferred gaps](remaining-pre-release-gaps.md).

@@ -1,0 +1,5 @@
+name: bonde_wordmark_compiler
+environment:
+  sdk: ^3.9.0
+dependencies:
+  vector_graphics_compiler: 1.2.0

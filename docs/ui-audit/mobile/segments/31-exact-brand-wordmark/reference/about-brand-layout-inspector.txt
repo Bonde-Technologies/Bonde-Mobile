@@ -1,0 +1,3 @@
+Browser tab: 1, Title: "BONDE – Figma", URL: "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23447&t=ifAjUGMzbsmMNwtO-0".
+There has been no change in the accessibility tree.
+The focused UI element is 13 container (opacity: 0) Figma Design, 1 item selected

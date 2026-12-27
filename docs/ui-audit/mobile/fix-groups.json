@@ -159,8 +159,9 @@
     {
       "id": "C05",
       "title": "Missing designs and exact measurements",
-      "status": "partial",
-      "detail": "104 design questions remain open. Some frames were inspected at overview scale, several reference samples are internally inconsistent, and loading/empty/error/light-mode/pending/permission variants are incomplete."
+      "status": "partial_exact_wordmark_export_resolved",
+      "detail": "The original104 design-question classifications are historical,not a claim that104 fresh implementation gaps remain. Exact Receipt/About SVG exports and local implementation are now evidenced. Missing/unspecified native,loading/empty/error/light/pending variants,reference inconsistencies and visual/device approval remain open where recorded.",
+      "current_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json"
     }
   ],
   "batches": [
@@ -4883,10 +4884,10 @@
       "note": "Receipt margins,slot,paper inset,24px hero gaps,Inter amount,regular-weight rows and understated sections follow the inspected hierarchy. Large-text share controls stack;long fee receipts scroll."
     },
     "TXN-019": {
-      "status": "partial_implemented_pending_figma_wordmark_export",
-      "review_batch": "26-transactions-receipts-complete",
-      "verification": "See consolidated review for responsive gallery,regression logs,analysis/build and explicit native/provider/asset limitations.",
-      "note": "Exact vector identified at Figma1815-29791:78.79×24.48px,#FF4B00. Receipt matches those dimensions. Copy as SVG returned no text or clipboard formats through the current browser connection. Existing brand bitmap is retained;exact vector letterforms remain an export-access gap,not falsely marked fixed."
+      "status": "implemented_exact_figma_asset_pending_visual_native_review",
+      "review_batch": "31-exact-brand-wordmark",
+      "verification": "178 affected regressions,44 capture cases,final22 current recaptures,88 full-screen images,compiler reproduction,analysis and Android development build. See review for limits.",
+      "note": "Original Figma SVG from node1815:29791 now replaces the receipt bitmap,precompiled without path edits. Logical78.79×24.48 frame,#FF4B00 and real receipt data/export behavior retained.44 current/baseline capture cases span11 configurations;existing PNG/PDF and ownership regressions pass. Native share-destination/device validation remains C03."
     },
     "TXN-020": {
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -5171,10 +5172,10 @@
       "note": "FAQ, support draft validation, ticket history, conversation and replies use the Profile layout and owned writes. Missing dedicated support reference states remain documented; no real ticket was sent."
     },
     "PRF-035": {
-      "status": "partial_asset_native_design_review",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "About retains the real bundled logo, package version and website legal destinations. Exact Figma wordmark source/export remains unavailable; visual asset parity is partial."
+      "status": "implemented_exact_figma_asset_pending_visual_native_review",
+      "review_batch": "31-exact-brand-wordmark",
+      "verification": "178 affected regressions,44 capture cases,final22 current recaptures,88 full-screen images,compiler reproduction,analysis and Android development build. See review for limits.",
+      "note": "Original About wordmark from Figma1764:23448 now renders as a precompiled vector at logical130×40.42. Brand group1764:23447 supplies measured32px vertical padding and16px gaps. Existing package version,legal links and natural scrolling/text growth remain. Exact-asset export blocker is resolved;user visual/physical/iOS review remains pending."
     },
     "PRF-036": {
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -5384,5 +5385,14 @@
     "review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
     "canonical_471_preserved": true,
     "website_commit": "f7070018e699bfa796f69aed9c9a38b78e4a1cbc"
+  },
+  "brand_wordmark_follow_up": {
+    "status": "implemented_exact_assets_pending_visual_native_review",
+    "finding_ids": [
+      "TXN-019",
+      "PRF-035"
+    ],
+    "review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json",
+    "all_471_canonical_objects_preserved": true
   }
 }

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
@@ -393,9 +394,12 @@ class TransactionReceiptPaper extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Center(
-                    child: Image.asset(
-                      'assets/logo/logo.png',
+                  const Center(
+                    child: VectorGraphic(
+                      loader: AssetBytesLoader(
+                        'assets/logo/receipt-wordmark.svg.vec',
+                      ),
+                      semanticsLabel: 'Bonde',
                       width: 78.79,
                       height: 24.48,
                       fit: BoxFit.contain,

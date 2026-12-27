@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -71,6 +72,10 @@ const List<String> defaultImageAssets = <String>[
   'assets/images/onboarding/onboarding2.png',
   'assets/images/onboarding/onboarding3.png',
   'assets/logo/logo.png',
+  'assets/logo/receipt-wordmark.svg',
+  'assets/logo/about-wordmark.svg',
+  'assets/logo/receipt-wordmark.svg.vec',
+  'assets/logo/about-wordmark.svg.vec',
 ];
 
 /// Mocks the `flutter/assets` channel so `Image.asset` calls resolve: a real
@@ -98,6 +103,10 @@ void mockImageAssets(WidgetTester tester, {List<String>? assets}) {
         ),
       );
       if (key == 'AssetManifest.bin') return manifest;
+      // Keep vector parsing/rendering real; a PNG placeholder is not valid SVG.
+      if (key.endsWith('.svg') || key.endsWith('.vec')) {
+        return ByteData.sublistView(await File(key).readAsBytes());
+      }
       return ByteData.sublistView(Uint8List.fromList(transparentPng));
     },
   );

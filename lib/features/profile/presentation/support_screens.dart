@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 import '../../../core/utils/date_helpers.dart';
 import 'profile_widgets.dart';
 
@@ -376,15 +377,17 @@ class AboutScreen extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: context.dsH(20)),
-          Center(
-            child: Image.asset(
-              'assets/logo/logo.png',
-              width: context.dsW(140),
-              height: context.dsH(70),
+          const SizedBox(height: 32),
+          const Center(
+            child: VectorGraphic(
+              loader: AssetBytesLoader('assets/logo/about-wordmark.svg.vec'),
+              semanticsLabel: 'Bonde',
+              width: 130,
+              height: 40.42,
               fit: BoxFit.contain,
             ),
           ),
+          const SizedBox(height: 16),
           Center(
             child: Text(
               'Your AI-powered wallet',
@@ -394,9 +397,9 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: context.dsH(16)),
+          const SizedBox(height: 16),
           Center(child: ProfileCopy('Version ${info.version}')),
-          SizedBox(height: context.dsH(32)),
+          const SizedBox(height: 32),
           const ProfileCopy(
             'Bonde brings your wallet, virtual cards and AI assistance together. Manage spending, review approvals and keep track of subscriptions in one place.',
           ),

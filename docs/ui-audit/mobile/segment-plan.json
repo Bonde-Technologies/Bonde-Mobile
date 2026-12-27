@@ -11,9 +11,10 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Mobile integration and final sign-off"
+    "Transactions and Receipts",
+    "Profile and Settings"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1294,7 +1295,8 @@
       ],
       "remaining_scope_ids": [
         "TXN-019"
-      ]
+      ],
+      "asset_follow_up_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json"
     },
     {
       "order": 16,
@@ -1428,7 +1430,8 @@
       "remaining_scope_ids": [
         "PRF-035",
         "PRF-039"
-      ]
+      ],
+      "asset_follow_up_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json"
     },
     {
       "order": 17,
@@ -1997,7 +2000,7 @@
       "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
+  "last_implementation_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json",
   "total_record_count": 471,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
@@ -2008,7 +2011,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-mobile-release-gates.md",
+  "next_segment_review": "docs/ui-audit/mobile/remaining-pre-release-gaps.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
   "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
