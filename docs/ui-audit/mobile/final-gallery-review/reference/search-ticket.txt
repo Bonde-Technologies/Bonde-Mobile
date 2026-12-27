@@ -1,0 +1,248 @@
+Browser tab: 1, Title: "BONDE – Figma", URL: "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1160-17583&t=TVycO7m2lg72qvlL-0".
+1 AXWebArea BONDE – Figma, URL: figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1160-17583&t=TVycO7m2lg72qvlL-0
+	2 container react-page
+		8 container
+			9 container fullscreen-root
+				10 container (opacity: 0) Figma Design, 1 item selected
+			11 text Screenreader support for the board is currently disabled. To enable it via Accessibility settings, press Ctrl+K, type Accessibility Settings, and press Enter. To see available keyboard shortcuts, enter Ctrl+Shift+Question mark .
+			649 container
+				650 image
+				651 text vuesax/linear/ticket-expired
+			652 container
+				653 image
+				654 text vuesax/linear/ticket-expired
+			12 container Comments on canvas
+				13 button Create new comment
+			14 container Left sidebar
+				15 toolbar Navigation Bar
+					16 container
+						17 pop up button (collapsed) Description: Main menu, ID: :r9:-trigger, Secondary Actions: Expand
+							18 image
+					19 button (expanded) Description: File, Secondary Actions: Collapse
+						20 image
+						21 text File
+					22 pop up button (collapsed) Description: Agents, Secondary Actions: Expand
+						23 text Agents
+					24 pop up button (collapsed) Description: Review library updates, Secondary Actions: Expand
+				25 container left-panel-container
+					26 container
+						27 button BONDE, file name
+						28 text File name
+						29 pop up button (collapsed) Description: Edit file menu, ID: :re:, Secondary Actions: Expand
+						30 button Minimize UI
+						644 text Find
+						645 image
+						646 text entry area (settable) Find, Value: ticket, ID: :r5o:
+						647 pop up button (collapsed) Description: Settings, ID: :r5q:-trigger, Secondary Actions: Expand
+						648 button Close
+						655 text 39 results
+						656 text vuesax/linear/ticket-expired, result 37 of 39
+						657 text ·
+						658 pop up button (collapsed) Description: Search scope set to This page, ID: :r65:, Secondary Actions: Expand
+							659 text This page
+							660 image
+						661 button Previous result
+						662 button Next result
+						663 container
+							664 list Search results
+								665 Value: Instance vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-15
+									666 container Instance
+									667 text vuesax/linear/
+									668 text ticket
+									669 text -expired
+									670 text Create new card(Step 03)
+								671 Value: Group vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-16
+									672 container Group
+									673 text vuesax/linear/
+									674 text ticket
+									675 text -expired
+									676 text Create new card(Step 03)
+								677 Value: Group ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-17
+									678 container Group
+									679 text ticket
+									680 text -expired
+									681 text Create new card(Step 03)
+								682 Value: Instance vuesax/linear/ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-18
+									683 container Instance
+									684 text vuesax/linear/
+									685 text ticket
+									686 text -star
+									687 text Create new card(Step 03)
+								688 Value: Group vuesax/linear/ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-19
+									689 container Group
+									690 text vuesax/linear/
+									691 text ticket
+									692 text -star
+									693 text Create new card(Step 03)
+								694 Value: Group ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-20
+									695 container Group
+									696 text ticket
+									697 text -star
+									698 text Create new card(Step 03)
+								699 Value: Instance vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-21
+									700 container Instance
+									701 text vuesax/linear/
+									702 text ticket
+									703 text -expired
+									704 text Create new card(Step 03)
+								705 Value: Group vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-22
+									706 container Group
+									707 text vuesax/linear/
+									708 text ticket
+									709 text -expired
+									710 text Create new card(Step 03)
+								711 Value: Group ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-23
+									712 container Group
+									713 text ticket
+									714 text -expired
+									715 text Create new card(Step 03)
+								716 Value: Instance vuesax/linear/ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-24
+									717 container Instance
+									718 text vuesax/linear/
+									719 text ticket
+									720 text -star
+									721 text Create new card(Step 03)
+								722 Value: Group vuesax/linear/ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-25
+									723 container Group
+									724 text vuesax/linear/
+									725 text ticket
+									726 text -star
+									727 text Create new card(Step 03)
+								728 Value: Group ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-26
+									729 container Group
+									730 text ticket
+									731 text -star
+									732 text Create new card(Step 03)
+								733 Value: Instance vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-27
+									734 container Instance
+									735 text vuesax/linear/
+									736 text ticket
+									737 text -expired
+									738 text Create new card(Step 03)
+								739 Value: Group vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-28
+									740 container Group
+									741 text vuesax/linear/
+									742 text ticket
+									743 text -expired
+									744 text Create new card(Step 03)
+								745 Value: Group ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-29
+									746 container Group
+									747 text ticket
+									748 text -expired
+									749 text Create new card(Step 03)
+								750 Value: Instance vuesax/linear/ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-30
+									751 container Instance
+									752 text vuesax/linear/
+									753 text ticket
+									754 text -star
+									755 text Create new card(Step 03)
+								756 Value: Group vuesax/linear/ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-31
+									757 container Group
+									758 text vuesax/linear/
+									759 text ticket
+									760 text -star
+									761 text Create new card(Step 03)
+								762 Value: Group ticket-star Create new card(Step 03), ID: search-result-option-page-3:2-index-32
+									763 container Group
+									764 text ticket
+									765 text -star
+									766 text Create new card(Step 03)
+								767 Value: Instance vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-33
+									768 container Instance
+									769 text vuesax/linear/
+									770 text ticket
+									771 text -expired
+									772 text Create new card(Step 03)
+								773 Value: Group vuesax/linear/ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-34
+									774 container Group
+									775 text vuesax/linear/
+									776 text ticket
+									777 text -expired
+									778 text Create new card(Step 03)
+								779 Value: Group ticket-expired Create new card(Step 03), ID: search-result-option-page-3:2-index-35
+									780 container Group
+									781 text ticket
+									782 text -expired
+									783 text Create new card(Step 03)
+								784 (selected) Value: Instance vuesax/linear/ticket-expired Review Funding, ID: search-result-option-page-3:2-index-36
+									785 container Instance
+									786 text vuesax/linear/
+									787 text ticket
+									788 text -expired
+									789 text Review Funding
+								790 Value: Group vuesax/linear/ticket-expired Review Funding, ID: search-result-option-page-3:2-index-37
+									791 container Group
+									792 text vuesax/linear/
+									793 text ticket
+									794 text -expired
+									795 text Review Funding
+								796 Value: Group ticket-expired Review Funding, ID: search-result-option-page-3:2-index-38
+									797 container Group
+									798 text ticket
+									799 text -expired
+									800 text Review Funding
+							801 button See results on other pages
+					216 slider Description: Resize handle, Value: 240
+			217 container Right sidebar
+				218 container
+					219 container
+						220 pop up button (collapsed) Description: Multiplayer tools, ID: self-avatar-with-tools-container, Secondary Actions: Expand
+							221 image
+						222 container Prototype view
+							223 button Description: Present, ID: :r10:
+							224 pop up button (collapsed) Description: Prototype view, ID: :rv:, Secondary Actions: Expand
+						225 button Share
+						226 tab group
+							227 tab (selectable, settable, boolean) Comments, Value: 0, ID: tab:r13:-3-trigger
+							228 tab (selected, settable, boolean) Properties, Value: 1, ID: tab:r13:-2-trigger
+						229 pop up button (collapsed) Description: 117%, zoom and view options, ID: :r16:, Secondary Actions: Expand
+							230 text 117%
+							231 image
+						802 container
+							803 text Get coding, faster
+							804 button Close
+							805 image Mock box model and css code snippet
+							806 text Dev Mode simplifies handoff, speeds up inspection, and integrates with tools like VS Code and Storybook.
+							807 button Request access
+							808 container Instance
+							809 button vuesax/linear/ticket-expired
+							810 button Go to main component
+							811 container properties-inspection-panel
+								812 heading Layout, Value: 3
+									813 text Layout
+								814 button Copy
+								815 button Copy Width: 18px
+									816 container Width
+										817 text Width
+									818 container 18px
+										819 text 18px
+								820 button Copy Height: 18px
+									821 container Height
+										822 text Height
+									823 container 18px
+										824 text 18px
+							825 container
+								826 button Export
+								827 button Add export settings
+					295 slider Description: Resize handle, Value: 241
+		296 container Application toolbar
+			297 toolbar Editor
+				298 checkbox Description: Move, Value: 1
+					299 image
+				300 checkbox Description: Hand tool, Value: 0
+					301 image
+				302 checkbox Description: Comment (6 unread), Value: 0
+					303 image
+				304 button Ask to edit
+				305 Toolbelt Mode
+					306 text Toolbelt Mode
+					307 radio button (settable, integer, opacity: 0) Description: Draw, Value: 0, ID: :r1c:-illustration
+					308 radio button (settable, integer, opacity: 0) Description: Design, Value: 1, ID: :r1c:-design
+					309 radio button (settable, integer, opacity: 0) Description: Motion, Value: 0, ID: :r1c:-metronome
+					310 radio button (settable, integer, opacity: 0) Description: Dev Mode, Value: 0, ID: :r1c:-handoff
+		4 container Help/zoom toolbar
+			5 toolbar Help/zoom toolbar
+				6 pop up button (collapsed) Description: Help, ID: :r2:, Secondary Actions: Expand
+					7 image
+
+The focused UI element is 646 text entry area (settable) Find, Value: ticket, ID: :r5o:
