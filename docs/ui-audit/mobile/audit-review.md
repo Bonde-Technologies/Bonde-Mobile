@@ -1,3 +1,7 @@
+## Current merchant reconciliation — 2026-12-27
+
+Merchant setup and confirmation is implemented on feat/mobile-figma-ui-remediation with explicit identity review,current read gates,account/revision fences and responsive before/after evidence. All478 earlier canonical objects remain exact;CARD-041–043 bring the historical ledger to481. [Review](segments/35-merchant-setup-confirmation/README.md). CARD-022/035 dedicated design and visual/native/provider acceptance remain open. Next proposed: secure card display and return;no work started on that segment. Signing and deployment stay deferred.
+
 ## Current implementation review — exact branding (2026-12-27)
 
 Latest review2026-12-27: [Support ticket details and contact handoffs](segments/34-support-ticket-contact-handoffs/README.md). Confirmed UI/flow fixes have archived/current responsive evidence. All475 prior findings remain;PRF-044–046 make478 historical records. Current status is in [audit.json](audit.json);dedicated ticket design,user/native/backend acceptance remain open. [Remaining gaps and next merchant setup review](remaining-pre-release-gaps.md). Signing/deployment remain deferred. Older summaries below are historical snapshots.

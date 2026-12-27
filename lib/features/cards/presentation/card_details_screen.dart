@@ -440,11 +440,15 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           TextButton(
             onPressed: () async {
               final owner = CardsActionOwner(context);
+              final openingLease = CardsSessionLease(context);
               try {
                 await owner.navigate(
                   () => Navigator.of(context).push<void>(
                     MaterialPageRoute(
-                      builder: (_) => MerchantSetupScreen(card: state.card),
+                      builder: (_) => MerchantSetupScreen(
+                        card: state.card,
+                        openingLease: openingLease,
+                      ),
                     ),
                   ),
                 );

@@ -10080,9 +10080,60 @@
         "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23289"
       ],
       "note": "Historical baseline record;current implementation and visual/native/backend/reference acceptance are tracked in finding_progress."
+    },
+    {
+      "id": "CARD-041",
+      "segment": "Agent Cards",
+      "area": "Merchant setup can adopt a replaced account or session",
+      "figma": "Agent card110:8144 and related Account confirmation1359:24547 establish card/identity and explicit confirmation patterns. Dedicated provider card-enrollment states are not established by that account-linking frame;design acceptance remains open.",
+      "mobile": "At3d62be9: The screen captures a new read lease and action owner for each operation, but has no persistent opening-session fence. After a same-account enrollment revision, existing evidence remains visible; a later action can adopt the replacement session. The queued Card Details destination does not carry its opening lease.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/checks/baseline-regressions.log",
+        "lib/features/cards/presentation/merchant_setup_screen.dart",
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/cards/merchant_setup_screen_test.dart"
+      ],
+      "note": "Historical baseline finding. The page now captures its opening account/revision, retires irreversibly on session loss, clears drafts/evidence and rejects late reads. Card Details passes an eager opening lease before pushing. Local synthetic checks do not certify provider enrollment or native behavior."
+    },
+    {
+      "id": "CARD-042",
+      "segment": "Agent Cards",
+      "area": "Merchant setup allows actions after failed or uncertain reads",
+      "figma": "Agent card110:8144 and related Account confirmation1359:24547 establish card/identity and explicit confirmation patterns. Dedicated provider card-enrollment states are not established by that account-linking frame;design acceptance remains open.",
+      "mobile": "At3d62be9: Initial read failures still expose Start new setup window. A refresh failure retains old candidate evidence and active confirmation. A command failure leaves the same evidence actionable, even though a transport failure can follow acceptance.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/checks/baseline-regressions.log",
+        "lib/features/cards/presentation/merchant_setup_screen.dart",
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/cards/merchant_setup_screen_test.dart"
+      ],
+      "note": "Historical baseline finding. Both card and enrollment reads must complete successfully before actions appear. Refresh clears evidence and review. Uncertain command outcomes require read recovery, never automatic replay. Version and window expiry are checked again after passcode. Local synthetic checks do not certify provider enrollment or native behavior."
+    },
+    {
+      "id": "CARD-043",
+      "segment": "Agent Cards",
+      "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
+      "figma": "Agent card110:8144 and related Account confirmation1359:24547 establish card/identity and explicit confirmation patterns. Dedicated provider card-enrollment states are not established by that account-linking frame;design acceptance remains open.",
+      "mobile": "At3d62be9: The baseline presents raw status/ISO expiry, introductory paragraphs and generic cards, without an explicit review acknowledgement, automatic expiry updates or a distinct confirmed return action.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/checks/baseline-regressions.log",
+        "lib/features/cards/presentation/merchant_setup_screen.dart",
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/cards/merchant_setup_screen_test.dart"
+      ],
+      "note": "Historical baseline finding. Use separate rounded merchant evidence cards, labeled descriptor/country/amount/type, explicit independent review checkboxes, state-specific instructions, local-time expiry, automatic expiry transitions, refreshed confirmation state and normal Back. Forms and actions scroll through compact, landscape, keyboard and 100–200% text configurations. Local synthetic checks do not certify provider enrollment or native behavior."
     }
   ],
-  "next_review": "Review Support ticket/contact gallery and design/native/backend exceptions. Next proposed:C02 Merchant setup and confirmation handoff. Signing and deployment remain deferred.",
+  "next_review": "Review merchant setup gallery and design/native/provider exceptions. Next proposed C02: Secure card display and return handoff: provider-frame loading/expiry/failure,explicit reveal,route/background/session cover,Back to the originating card,refresh/re-entry and responsive placeholder/error layouts. Review the whole sensitive display flow;use synthetic providers and preserve expiry/clipboard/security rules. Native WebView/provider acceptance remains separate;no real card reveal,signing or deployment.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10807,7 +10858,7 @@
     "reviewed_local_date": "2026-12-27",
     "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 478,
+    "total_open_findings": 481,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -10828,8 +10879,8 @@
       {
         "id": "C02",
         "title": "App-only and provider surfaces",
-        "status": "partial_service_and_support_reconciled_with_reference_exceptions",
-        "detail": "Service-management/subscription assistance and Support ticket/contact flows have scoped source/flow/pattern reviews and responsive before/after evidence. Help1764:23289 is an exact reference;dedicated service/reminder/ticket/reply frames were not identified in the inspected inventories and user acceptance remains open. Merchant setup,secure card display and other app-only settings/media/billing states still need scoped reconciliation. Native/backend/provider acceptance is not closed.",
+        "status": "partial_service_support_merchant_reconciled_with_reference_exceptions",
+        "detail": "Service/subscription,Support ticket/contact and merchant card-enrollment flows have scoped source/flow/pattern reviews and responsive evidence. Merchant setup uses related card/account-confirmation patterns;dedicated provider-enrollment designs and user acceptance remain open. Secure-card display and other app-only settings/media/billing states still need scoped reconciliation. Native/backend/provider acceptance is not closed.",
         "evidence": [
           "Bonde-Mobile/lib/core/router/app_router.dart",
           "AI-035",
@@ -10840,7 +10891,8 @@
           "PRF-034",
           "PRF-039",
           "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
-          "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json"
+          "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+          "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json"
         ]
       },
       {
@@ -10975,7 +11027,7 @@
         }
       ]
     },
-    "total_open_findings_note": "Historical ledger total,not478 current unfixed defects;current status is in finding_progress.",
+    "total_open_findings_note": "Historical ledger total,not481 current unfixed defects;current status is in finding_progress.",
     "service_management_reconciliation": {
       "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
       "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
@@ -11036,12 +11088,28 @@
           "evidence": "reference/help-support-figma.jpg"
         }
       ]
+    },
+    "merchant_reconciliation": {
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+      "canonical_findings": 481,
+      "all_478_prior_objects_exact": true,
+      "finding_ids": [
+        "CARD-041",
+        "CARD-042",
+        "CARD-043",
+        "CARD-022",
+        "CARD-035",
+        "CARD-038",
+        "CARD-039"
+      ],
+      "reference_scope": "related_card_and_merchant_account_confirmation_patterns_dedicated_enrollment_design_open"
     }
   },
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "docs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -12646,7 +12714,15 @@
         "status": "supported_contract_retained_native_live_review_pending",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "Keep declined-checkout enrollment, descriptor/country review, finite setup window and passcode-bound merchant confirmation. A matching display name never auto-binds a merchant."
+        "note": "Keep declined-checkout enrollment, descriptor/country review, finite setup window and passcode-bound merchant confirmation. A matching display name never auto-binds a merchant.",
+        "merchant_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+          "note": "Scoped merchant setup/confirmation UI,read recovery,opening-session ownership and responsiveness reconciled. Dedicated enrollment designs,user visual/native/provider acceptance remain open. No real enrollment or checkout.",
+          "open_contract_details": [
+            "The enrollment response supplies BOUND status,intended label and all observed candidates,but no chosen candidate or bound identity field. The UI labels the intended merchant honestly and does not infer the bound identity from the first candidate. A durable exact-identity confirmation receipt needs an authoritative API field or explicit approved reconciliation contract."
+          ]
+        }
       },
       "CARD-023": {
         "status": "implemented_pending_visual_native_live_review",
@@ -12724,7 +12800,12 @@
         "status": "supported_contract_retained_native_live_review_pending",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "Supported failure, unavailable, paused, destroyed, merchant-setup and readiness states retained with local card styling and owned recovery. Native/live provider states remain unverified."
+        "note": "Supported failure, unavailable, paused, destroyed, merchant-setup and readiness states retained with local card styling and owned recovery. Native/live provider states remain unverified.",
+        "merchant_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+          "note": "Scoped merchant setup/confirmation UI,read recovery,opening-session ownership and responsiveness reconciled. Dedicated enrollment designs,user visual/native/provider acceptance remain open. No real enrollment or checkout."
+        }
       },
       "CARD-036": {
         "status": "supported_contract_retained_native_live_review_pending",
@@ -12742,13 +12823,23 @@
         "status": "implemented_pending_visual_native_live_review",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "Card action owner fences account, enrollment revision, verified/passcode gates, route cover, disposal and background. Single-flight begins before modal/auth steps and known returns settle before continuation."
+        "note": "Card action owner fences account, enrollment revision, verified/passcode gates, route cover, disposal and background. Single-flight begins before modal/auth steps and known returns settle before continuation.",
+        "merchant_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+          "note": "Scoped merchant setup/confirmation UI,read recovery,opening-session ownership and responsiveness reconciled. Dedicated enrollment designs,user visual/native/provider acceptance remain open. No real enrollment or checkout."
+        }
       },
       "CARD-039": {
         "status": "implemented_pending_visual_native_live_review",
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-        "note": "List attaches/detaches an exact screen token, resets on session replacement and invalidates stale requests before lock fanout/publication. Detail, activity and merchant reads use active session checks; owned detail cubits close on disposal."
+        "note": "List attaches/detaches an exact screen token, resets on session replacement and invalidates stale requests before lock fanout/publication. Detail, activity and merchant reads use active session checks; owned detail cubits close on disposal.",
+        "merchant_follow_up": {
+          "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+          "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+          "note": "Scoped merchant setup/confirmation UI,read recovery,opening-session ownership and responsiveness reconciled. Dedicated enrollment designs,user visual/native/provider acceptance remain open. No real enrollment or checkout."
+        }
       },
       "CARD-040": {
         "status": "implemented_pending_visual_native_live_review",
@@ -13956,6 +14047,24 @@
         "review_batch": "34-support-ticket-contact-handoffs",
         "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
         "note": "Ticket-history failures are isolated within Help with their own retry. FAQ,search,privacy copy and Contact support remain available. Session-retired reads are not converted into fallback data. Empty history is explicit;no external contact destination was invented."
+      },
+      "CARD-041": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review_batch": "35-merchant-setup-confirmation",
+        "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+        "note": "The page now captures its opening account/revision, retires irreversibly on session loss, clears drafts/evidence and rejects late reads. Card Details passes an eager opening lease before pushing."
+      },
+      "CARD-042": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review_batch": "35-merchant-setup-confirmation",
+        "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+        "note": "Both card and enrollment reads must complete successfully before actions appear. Refresh clears evidence and review. Uncertain command outcomes require read recovery, never automatic replay. Version and window expiry are checked again after passcode. Dispatch also invalidates evidence immediately;after a covered/backgrounded in-flight result,the page requires a status read instead of offering stale confirmation."
+      },
+      "CARD-043": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review_batch": "35-merchant-setup-confirmation",
+        "review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+        "note": "Use separate rounded merchant evidence cards, labeled descriptor/country/amount/type, explicit independent review checkboxes, state-specific instructions, local-time expiry, automatic expiry transitions, refreshed confirmation state and normal Back. Forms and actions scroll through compact, landscape, keyboard and 100–200% text configurations."
       }
     },
     "additional_review_items": [
@@ -14232,11 +14341,29 @@
         "kind": "implementation_flow_gap",
         "area": "Support history errors hide FAQ and contact entry",
         "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+      },
+      {
+        "id": "CARD-041",
+        "kind": "implementation_flow_gap",
+        "area": "Merchant setup can adopt a replaced account or session",
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+      },
+      {
+        "id": "CARD-042",
+        "kind": "implementation_flow_gap",
+        "area": "Merchant setup allows actions after failed or uncertain reads",
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+      },
+      {
+        "id": "CARD-043",
+        "kind": "confirmed_difference",
+        "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-profile-settings.md",
+    "implementation_status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+    "next_gap_report": "docs/ui-audit/mobile/remaining-pre-release-gaps.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",

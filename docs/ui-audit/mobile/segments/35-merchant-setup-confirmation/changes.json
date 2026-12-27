@@ -1,0 +1,23 @@
+{
+  "baseline": "3d62be9",
+  "findings": [
+    {
+      "id": "CARD-041",
+      "area": "Merchant setup can adopt a replaced account or session",
+      "change": "The page now captures its opening account/revision, retires irreversibly on session loss, clears drafts/evidence and rejects late reads. Card Details passes an eager opening lease before pushing."
+    },
+    {
+      "id": "CARD-042",
+      "area": "Merchant setup allows actions after failed or uncertain reads",
+      "change": "Both card and enrollment reads must complete successfully before actions appear. Refresh clears evidence and review. Uncertain command outcomes require read recovery, never automatic replay. Version and window expiry are checked again after passcode."
+    },
+    {
+      "id": "CARD-043",
+      "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
+      "change": "Use separate rounded merchant evidence cards, labeled descriptor/country/amount/type, explicit independent review checkboxes, state-specific instructions, local-time expiry, automatic expiry transitions, refreshed confirmation state and normal Back. Forms and actions scroll through compact, landscape, keyboard and 100–200% text configurations."
+    }
+  ],
+  "preserved_original_findings": 478,
+  "total_findings": 481,
+  "next": "Secure card display and return handoff: provider-frame loading/expiry/failure,explicit reveal,route/background/session cover,Back to the originating card,refresh/re-entry and responsive placeholder/error layouts. Review the whole sensitive display flow;use synthetic providers and preserve expiry/clipboard/security rules. Native WebView/provider acceptance remains separate;no real card reveal,signing or deployment."
+}

@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Profile and Settings"
+    "Agent Cards"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
   "sequence": [
     {
       "order": 1,
@@ -846,7 +846,7 @@
       "figma_groups": [
         "Agent card"
       ],
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
       "finding_ids": [
         "CARD-001",
         "CARD-002",
@@ -887,7 +887,10 @@
         "CARD-037",
         "CARD-038",
         "CARD-039",
-        "CARD-040"
+        "CARD-040",
+        "CARD-041",
+        "CARD-042",
+        "CARD-043"
       ],
       "ui_content_or_feature_ids": [
         "CARD-001",
@@ -911,14 +914,17 @@
         "CARD-030",
         "CARD-033",
         "CARD-034",
-        "CARD-037"
+        "CARD-037",
+        "CARD-043"
       ],
       "functional_ids": [
         "CARD-007",
         "CARD-008",
         "CARD-038",
         "CARD-039",
-        "CARD-040"
+        "CARD-040",
+        "CARD-041",
+        "CARD-042"
       ],
       "decision_or_verification_ids": [
         "CARD-006",
@@ -937,11 +943,12 @@
       ],
       "review_unit": "screen_segment",
       "evidence_batches": [
-        "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.html"
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.html",
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.html"
       ],
-      "current_part": "Complete Agent Cards screen and related creation/edit/lifecycle/activity flows",
-      "next_part": "Approval Center after Agent Cards review",
-      "part_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+      "current_part": "Complete merchant setup and confirmation owning flow",
+      "next_part": "Secure card display and return after merchant visual review",
+      "part_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
       "contract_exception_ids": [
         "CARD-006",
         "CARD-007",
@@ -959,7 +966,11 @@
         "CARD-035",
         "CARD-036"
       ],
-      "remaining_scope_ids": []
+      "remaining_scope_ids": [
+        "CARD-035",
+        "CARD-040"
+      ],
+      "remaining_scope_note": "Proposed secure display design/native/provider reconciliation;not a claim of new regressions. Merchant dedicated design/user/native/provider acceptance remains open."
     },
     {
       "order": 12,
@@ -2164,10 +2175,28 @@
       "kind": "implementation_flow_gap",
       "area": "Support history errors hide FAQ and contact entry",
       "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-041",
+      "kind": "implementation_flow_gap",
+      "area": "Merchant setup can adopt a replaced account or session",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-042",
+      "kind": "implementation_flow_gap",
+      "area": "Merchant setup allows actions after failed or uncertain reads",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-043",
+      "kind": "confirmed_difference",
+      "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
-  "total_record_count": 478,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
+  "total_record_count": 481,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",

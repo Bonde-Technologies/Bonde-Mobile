@@ -1,6 +1,6 @@
 # Remaining mobile gaps — pre-release review
 
-Updated2026-12-27. All475 prior canonical finding objects are retained as history;three new Support findings bring the ledger to478. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
+Updated2026-12-27. All478 prior canonical finding objects are retained as history;three merchant findings bring the ledger to481. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
 
 ## Completed in this pass
 
@@ -18,13 +18,17 @@ Updated2026-12-27. All475 prior canonical finding objects are retained as histor
 
 [Support ticket details and contact handoffs](segments/34-support-ticket-contact-handoffs/README.md): acknowledged creation opens the returned ticket;ticket details show source identity/status/dates and selectable conversations;reply errors persist and sent feedback survives refresh failure. Resolved tickets link to a new contact request,client limits match the API,and history errors no longer hide Help/contact. Same-account revisions retire reads and old contact forms. PRF-044–046 record new findings;PRF-034/040/041 carry scoped follow-ups. All475 prior objects remain exact. Help1764:23289 is the exact reference;ticket/form/reply states remain related-pattern extensions pending dedicated design/user/native/backend acceptance.
 
-## Next local candidate — C02 Merchant setup and confirmation
+## Completed — scoped C02 Merchant setup and confirmation
 
-Review the merchant-setup screen and its Card Details handoff as one owning flow. Check intended merchant identity,unknown/pending/confirmed states,supplied evidence and explicit confirmation,Back/refresh/retry,account ownership and compact/landscape/keyboard/large-text layouts. Reconcile related merchant/permission Figma frames and distinguish dedicated-design gaps from confirmed defects. Preserve provider identity and card/payment authorization rules;use synthetic fixtures for local checks. Actual declined checkout evidence,merchant enrollment and provider confirmation remain separate authorized acceptance work. No changes to this next segment in the current pass.
+[Merchant setup and confirmation](segments/35-merchant-setup-confirmation/README.md): opening-session and queued-navigation ownership,current read gates,read-only recovery after uncertain commands,explicit independent merchant identity review,automatic expiry and clear waiting/expired/confirmed/unavailable states. CARD-041–043 record confirmed gaps;CARD-022/035/038/039 carry scoped follow-ups. All478 earlier canonical objects remain exact. Account confirmation1359:24547 is a related account-linking reference,not a dedicated card-enrollment design. Dedicated design/user/native/provider acceptance remains open. No real merchant enrollment,checkout or binding was performed.
+
+## Next local candidate — C02 Secure card display and return
+
+Secure card display and return handoff: provider-frame loading/expiry/failure,explicit reveal,route/background/session cover,Back to the originating card,refresh/re-entry and responsive placeholder/error layouts. Review the whole sensitive display flow;use synthetic providers and preserve expiry/clipboard/security rules. Native WebView/provider acceptance remains separate;no real card reveal,signing or deployment. No changes to this next segment in the current pass.
 
 ## Local design and visual review — C02/C05
 
-Service-order/subscription-assistance extensions now have a scoped pattern review;merchant/secure-card/settings extensions and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
+Service-order/subscription-assistance extensions now have a scoped pattern review;secure-card/settings extensions and merchant design acceptance and remaining Support design questions and unspecified native/loading/empty/error/light/pending variants still need reference decisions or explicit acceptance. The original104 design-question classification count is historical;do not treat it as a current count of unfixed screens. Exact wordmark export is now resolved,but these wider gates are not closed. Existing galleries still need user visual sign-off.
 
 ## Native acceptance — C03
 
@@ -32,7 +36,7 @@ Physical/iOS appearance,actual keyboards/notches/accessibility,notification/biom
 
 ## Backend/provider acceptance and product contracts — C04
 
-Real OTP,KYC/banking/card lifecycle,entitlements,provider receipts,money movement and support/account mutations remain authorized-sandbox/live acceptance work. Do not fabricate missing daily wallet deltas,KYC promotion eligibility,retail automation,merchant account linking,fare policies or missing order/status metadata. Retain approved assisted checkout and current server entitlements/payment-method limits. These are integration/product dependencies,not locally correctable visual substitutions.
+Real OTP,KYC/banking/card lifecycle,entitlements,provider receipts,money movement and support/account mutations remain authorized-sandbox/live acceptance work. Do not fabricate missing daily wallet deltas,KYC promotion eligibility,retail automation,merchant account linking,fare policies or missing order/status metadata. The bound merchant enrollment also lacks a chosen-candidate identity field for an exact confirmation receipt;CARD-022 tracks that contract gap. Retain approved assisted checkout and current server entitlements/payment-method limits. These are integration/product dependencies,not locally correctable visual substitutions.
 
 ## Deferred public app links — INT-009
 
