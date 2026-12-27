@@ -167,7 +167,7 @@
       "id": "C05",
       "title": "Missing designs and exact measurements",
       "status": "partial",
-      "detail": "104 design questions remain open. Some frames were inspected at overview scale, several reference samples are internally inconsistent, and loading/empty/error/light-mode/pending/permission variants are incomplete."
+      "detail": "The104 design-question classifications are historical observations,not a verified count of unresolved current questions. Reconcile each against later evidence and user decisions in the consolidated final pass. Missing/conflicting frames and unapproved loading/error/light/native variants remain an open design gate."
     }
   ],
   "batches": [
@@ -6055,5 +6055,15 @@
     ],
     "reference_scope": "exact_appearance_language_notifications_related_feedback_light_native_states",
     "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started."
+  },
+  "final_consolidated_fix": {
+    "manifest": "docs/ui-audit/mobile/final-mobile-fix.json",
+    "brief": "docs/ui-audit/mobile/final-mobile-fix.md",
+    "status": "scope_consolidated_pending_full_current_state_inventory_and_implementation",
+    "user_instruction": "Consolidate all remaining mobile work into one singular fix,with Figma as the reference.",
+    "known_named_remaining_screen_areas": 1,
+    "historical_findings": 492,
+    "new_defect_count": "not established until full current-state sweep",
+    "signing_and_deployment": "deferred"
   }
 }

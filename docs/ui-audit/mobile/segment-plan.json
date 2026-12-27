@@ -3,12 +3,11 @@
   "status": "implemented_verified_pending_visual_native_provider_release_gates",
   "user_instruction": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
   "workflow": [
-    "Inventory all UI and non-UI gaps across the complete screen and its states",
-    "Resolve necessary design/product ambiguities and capture the screen baseline",
-    "Implement the screen scope, including component and navigation tasks",
-    "Check responsiveness, accessibility, loading/empty/error states and route ownership",
-    "Show consolidated screen before/after, checks and explicit remaining decisions",
-    "Show the next screen scope before proceeding and wait for user review"
+    "Inventory all remaining current UI,flow and design gaps across the whole mobile app into the final manifest",
+    "Map each screen/state to an exact Figma frame or explicit design/contract exception",
+    "Implement all confirmed locally fixable gaps together on the existing branch",
+    "Verify navigation,session recovery,responsiveness and relevant regressions",
+    "Deliver one combined before/after and remaining-acceptance report"
   ],
   "active_segments": [
     "Profile and Settings"
@@ -2331,9 +2330,28 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/remaining-pre-release-gaps.md",
-  "review_unit": "complete_screen_with_related_states_and_flows",
+  "next_segment_review": "docs/ui-audit/mobile/final-mobile-fix.json",
+  "review_unit": "one_consolidated_final_mobile_fix",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
   "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-  "public_link_identity_status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation"
+  "public_link_identity_status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation",
+  "final_consolidated_fix": {
+    "manifest": "docs/ui-audit/mobile/final-mobile-fix.json",
+    "brief": "docs/ui-audit/mobile/final-mobile-fix.md",
+    "status": "scope_consolidated_pending_full_current_state_inventory_and_implementation",
+    "user_instruction": "Consolidate all remaining mobile work into one singular fix,with Figma as the reference.",
+    "known_named_remaining_screen_areas": 1,
+    "historical_findings": 492,
+    "new_defect_count": "not established until full current-state sweep",
+    "signing_and_deployment": "deferred"
+  },
+  "previous_segment_workflow": [
+    "Inventory all UI and non-UI gaps across the complete screen and its states",
+    "Resolve necessary design/product ambiguities and capture the screen baseline",
+    "Implement the screen scope, including component and navigation tasks",
+    "Check responsiveness, accessibility, loading/empty/error states and route ownership",
+    "Show consolidated screen before/after, checks and explicit remaining decisions",
+    "Show the next screen scope before proceeding and wait for user review"
+  ],
+  "sequence_scope_note": "This manifest supersedes earlier next-segment suggestions. Previous review batches and sequence next_part labels are history,not separate future tasks."
 }

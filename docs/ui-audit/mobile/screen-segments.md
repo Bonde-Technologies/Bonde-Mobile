@@ -25,7 +25,7 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 
 | 17 | Mobile integration and final sign-off | 9 | [28-mobile-integration-signoff](segments/28-mobile-integration-signoff/review.html) |
 
-Profile appearance and preferences are implemented on feat/mobile-figma-ui-remediation: persistent save/read recovery,changed-field regional drafts,DST-aware supported zones,permission/registration-aware push,revision/cache fences and refreshed Settings return. All487 prior canonical objects remain exact;PRF-050–054 bring the historical ledger to492. [Current review](segments/38-profile-appearance-preferences/review.html). User visual,native and backend acceptance remain open. Next proposed: Profile billing and plan/credit handoffs;not started. Signing and deployment remain deferred.
+Profile appearance and preferences are implemented on feat/mobile-figma-ui-remediation: persistent save/read recovery,changed-field regional drafts,DST-aware supported zones,permission/registration-aware push,revision/cache fences and refreshed Settings return. All487 prior canonical objects remain exact;PRF-050–054 bring the historical ledger to492. [Current review](segments/38-profile-appearance-preferences/review.html). User visual,native and backend acceptance remain open. Remaining work is now [one consolidated final mobile fix](final-mobile-fix.md),including billing and a whole-app conformity sweep;earlier next-segment suggestions are superseded. Signing and deployment remain deferred.
 
 Current public-link readiness: [29-public-app-links-readiness](segments/29-public-app-links-readiness/README.md). Existing471 canonical findings remain unchanged; INT-009 now has eight detail/acceptance items. Runtime implementation is not started.
 

@@ -1,6 +1,6 @@
 # Remaining mobile gaps — pre-release review
 
-Updated2026-12-27. All481 prior canonical finding objects are retained as history;three secure-display findings bring the ledger to484. These are not a count of current unfixed defects. Current progress notes distinguish implemented work,contract exceptions and acceptance gates. No signing,deployment,store setup or consequential live provider action is authorized by this review.
+Updated2026-12-27. The ledger contains492 historical findings,not492 unfixed defects. One named screen reconciliation remains: Profile billing and plan/credit handoffs. The remaining whole-app design/flow sweep and acceptance work are consolidated into [one final mobile fix](final-mobile-fix.md) with a [complete492-record register](final-mobile-fix.json). Signing,deployment,store setup and consequential live provider actions remain deferred or outside current authorization.
 
 ## Completed in this pass
 
@@ -34,9 +34,9 @@ Updated2026-12-27. All481 prior canonical finding objects are retained as histor
 
 [Profile appearance and preferences](segments/38-profile-appearance-preferences/README.md): serialized saves,persistent confirmation/read-only recovery,changed-field regional drafts,DST-correct supported zones,truthful device-push state,cache/session revision fences and refreshed Settings return. PRF-050–054 add five observations;PRF-007/016/040/041 carry scoped follow-ups. All487 earlier objects remain exact. Exact Appearance1757:41415,Language1757:41645 and Notifications1757:41165 were inspected. English and fixed-NGN limitations remain explicit. No real preference,OS permission or push registration was changed. User visual,physical/iOS settings/permission/background delivery and backend persistence acceptance remain open.
 
-## Next local candidate — C02 Profile billing and plan/credit handoffs
+## Included in the single final batch — Profile billing and plan/credit handoffs
 
-Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started.
+Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This work is included in the consolidated final batch;it is not a separate future reconciliation round.
 
 ## Local design and visual review — C02/C05
 
