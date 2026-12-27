@@ -70,7 +70,7 @@ class _PlanScreenState extends State<PlanScreen> {
             label: p['plan'] == 'FREE' ? 'Stay on Free' : 'Manage subscription',
             onPressed: p['plan'] == 'FREE'
                 ? null
-                : () => profilePush<void>(context, '/app/profile/billing'),
+                : () => billingOpen(context, '/app/profile/billing', refresh),
           ),
           _PlanCard(
             title: 'Premium',
@@ -103,9 +103,10 @@ class _PlanScreenState extends State<PlanScreen> {
                         (p['catalog'] as Map<String, dynamic>)['annual'] ==
                             null)
                 ? null
-                : () => profilePush<void>(
+                : () => billingOpen(
                     context,
                     '/app/profile/upgrade?interval=${annual ? 'annual' : 'monthly'}',
+                    refresh,
                   ),
           ),
           ProfileGroup(
@@ -114,7 +115,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 'AI credits',
                 value: 'Buy more',
                 onTap: () =>
-                    profilePush<void>(context, '/app/profile/buy-credits'),
+                    billingOpen(context, '/app/profile/buy-credits', refresh),
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
@@ -261,9 +262,10 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
           ProfileButton.primary(
             borderRadius: 28,
             onPressed: consent
-                ? () => profilePush<void>(
+                ? () => billingOpen(
                     context,
                     '/app/profile/purchase/${premium['id']}?consent=true',
+                    refresh,
                   )
                 : null,
             label: 'Upgrade to Premium',

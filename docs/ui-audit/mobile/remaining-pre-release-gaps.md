@@ -1,6 +1,12 @@
-# Remaining mobile gaps — pre-release review
+# Remaining mobile acceptance — consolidated review
 
-Updated2026-12-27. The ledger contains492 historical findings,not492 unfixed defects. One named screen reconciliation remains: Profile billing and plan/credit handoffs. The remaining whole-app design/flow sweep and acceptance work are consolidated into [one final mobile fix](final-mobile-fix.md) with a [complete492-record register](final-mobile-fix.json). Signing,deployment,store setup and consequential live provider actions remain deferred or outside current authorization.
+Updated 2026-12-27. The confirmed local mobile gaps are delivered in [one final batch](final-mobile-fix.md), including billing and the whole-app responsive/flow sweep. The [single gallery](segments/39-consolidated-final-mobile-fix/review.html) and [499-record register](final-mobile-fix.json) distinguish implementation from acceptance. All492 preceding canonical observations are preserved. This is not499 outstanding defects.
+
+No new reconciliation segment is proposed. Remaining gates are combined visual/design approval, physical/iOS/native acceptance and authorized backend/provider acceptance. Signing, association deployment, signed app-link acceptance, store publication and deployment remain deferred. Historical completion notes below are retained as history; their former next-segment suggestions are superseded.
+
+## Consolidated local completion
+
+Seven confirmed corrections cover credit-pack selection, billing return refresh, manual renewal/cancellation recovery, purchase outcome retention, hosted checkout ownership/timeouts, selected billing-history details and Naira font fallback. [Implementation and checks](segments/39-consolidated-final-mobile-fix/README.md). Dedicated recovery/hosted/history/light designs were not identified; these related-pattern extensions remain visible for user/design acceptance.
 
 ## Completed in this pass
 

@@ -4,8 +4,8 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 492,
-  "findings_sha256": "b5b94e66870efbff36744b88da4feba878965e90e0ac004e7f2fd7ef52c31ee4",
+  "source_finding_count": 499,
+  "findings_sha256": "c7404b3e8cd107efa81db9392452deb432dde359787b5daef711406ae77f0ff6",
   "coverage_conclusion": "All16 mobile screen segments and the integration pass have local implementation evidence. Named standalone frames and scoped service,Support,merchant,secure-display Profile media and appearance/preferences extensions have reconciliations with reference exceptions. C02 remains partial;dedicated designs,user visual,physical/iOS,live backend/provider and deferred public OS-link signing/deployment acceptance remain open.",
   "segment_counts": {
     "Login & Signup": 13,
@@ -50,11 +50,12 @@
     "Notifications": 26,
     "Transactions and Receipts": 32,
     "Wallet": 41,
-    "Profile and Settings": 54,
-    "Mobile integration and final sign-off": 9
+    "Profile and Settings": 60,
+    "Mobile integration and final sign-off": 9,
+    "Mobile integration": 1
   },
   "classification_counts": {
-    "confirmed_difference": 156,
+    "confirmed_difference": 163,
     "visual_estimate": 11,
     "visual_difference": 82,
     "implementation_flow_gap": 131,
@@ -132,8 +133,8 @@
     {
       "id": "C02",
       "title": "App-only and provider surfaces",
-      "status": "partial_service_support_merchant_secure_media_preferences_reconciled_with_exceptions",
-      "detail": "Service,Support,merchant,secure display,Profile media and appearance/preferences have scoped source/flow/reference reviews and responsive evidence. Exact appearance/regional/notification frames were inspected;feedback/light/native states extend those patterns. Profile billing,design,user visual,native and backend/provider acceptance remain open.",
+      "status": "locally_reconciled_all_named_app_only_areas_pending_visual_native_provider_acceptance",
+      "detail": "Service,Support,merchant,secure display,Profile media,preferences and billing are locally reconciled. Hosted/history/recovery/light variants use related patterns when dedicated frames are unidentified. These remain visible design/native/provider acceptance gates,not additional separately proposed code segments.",
       "evidence": [
         "Bonde-Mobile/lib/core/router/app_router.dart",
         "AI-035",
@@ -148,7 +149,8 @@
         "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.json",
         "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
         "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
-        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json"
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json"
       ]
     },
     {
@@ -2076,6 +2078,36 @@
         "Revision/cache fences and correct supported DST zones",
         "English/fixed-NGN contract limits,native/backend acceptance open;signing/deployment deferred"
       ]
+    },
+    {
+      "id": "F42",
+      "title": "Consolidated final mobile fix",
+      "purpose": "Complete confirmed local gaps as one batch and retain explicit design/native/provider/release gates.",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "proposed_order": 25,
+      "finding_ids": [
+        "PRF-055",
+        "PRF-056",
+        "PRF-057",
+        "PRF-058",
+        "PRF-059",
+        "PRF-060",
+        "PRF-061",
+        "PRF-026",
+        "PRF-027",
+        "PRF-028",
+        "PRF-029",
+        "PRF-030",
+        "PRF-042"
+      ],
+      "finding_count": 13,
+      "acceptance_checks": [
+        "All original screen families and later extensions indexed against owning Figma references",
+        "Real current/archived widgets with consistent assets and synthetic state",
+        "Eleven configurations including compact/large text/keyboard/notched landscape",
+        "Full mobile tests and focused cancellation/return/checkout regressions",
+        "User visual/native/provider acceptance remains explicit;signing and deployment deferred"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2570,7 +2602,14 @@
     "PRF-051": "F41",
     "PRF-052": "F41",
     "PRF-053": "F41",
-    "PRF-054": "F41"
+    "PRF-054": "F41",
+    "PRF-055": "F42",
+    "PRF-056": "F42",
+    "PRF-057": "F42",
+    "PRF-058": "F42",
+    "PRF-059": "F42",
+    "PRF-060": "F42",
+    "PRF-061": "F42"
   },
   "recommended_first_small_batches": [
     {
@@ -5435,34 +5474,64 @@
       "note": "Wallet auto-renewal and bank-transfer single-period/manual-renewal consent remain explicit; no unsupported saved-card billing rail is presented as working."
     },
     "PRF-026": {
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Welcome-credit ownership, paid-period allowance, expiry, renewal review and billing history retain actual API semantics inside the shared Profile hierarchy."
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Retained API amounts,entitlements,available methods and explicit billing scope while correcting owned returns and outcome recovery.",
+      "prior_progress": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "27-profile-settings-complete",
+        "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+        "note": "Welcome-credit ownership, paid-period allowance, expiry, renewal review and billing history retain actual API semantics inside the shared Profile hierarchy."
+      }
     },
     "PRF-027": {
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Per-credit pack prices remain calculated from actual amount/credits rather than copying inconsistent Figma arithmetic."
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Retained API amounts,entitlements,available methods and explicit billing scope while correcting owned returns and outcome recovery.",
+      "prior_progress": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "27-profile-settings-complete",
+        "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+        "note": "Per-credit pack prices remain calculated from actual amount/credits rather than copying inconsistent Figma arithmetic."
+      }
     },
     "PRF-028": {
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Saved/new Agent Card purchase forms remain an unsupported integration exception. Wallet and configured bank transfer are the supported methods; unavailable methods cannot submit."
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Retained API amounts,entitlements,available methods and explicit billing scope while correcting owned returns and outcome recovery.",
+      "prior_progress": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "27-profile-settings-complete",
+        "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+        "note": "Saved/new Agent Card purchase forms remain an unsupported integration exception. Wallet and configured bank transfer are the supported methods; unavailable methods cannot submit."
+      }
     },
     "PRF-029": {
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Purchase review retains the selected product, truthful server amount, payment-method hierarchy, quotes/fees and a clear Pay/Resume action. Wallet payment is not described as creating an Agent Card."
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Retained API amounts,entitlements,available methods and explicit billing scope while correcting owned returns and outcome recovery.",
+      "prior_progress": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "27-profile-settings-complete",
+        "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+        "note": "Purchase review retains the selected product, truthful server amount, payment-method hierarchy, quotes/fees and a clear Pay/Resume action. Wallet payment is not described as creating an Agent Card."
+      }
     },
     "PRF-030": {
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Global billing availability and method availability gate Pay and failed-order Retry; Pay rechecks the current catalog before dispatch. Disabled-state and stale-callback regressions verify no order submission."
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Retained API amounts,entitlements,available methods and explicit billing scope while correcting owned returns and outcome recovery.",
+      "prior_progress": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "27-profile-settings-complete",
+        "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+        "note": "Global billing availability and method availability gate Pay and failed-order Retry; Pay rechecks the current catalog before dispatch. Disabled-state and stale-callback regressions verify no order submission."
+      }
     },
     "PRF-031": {
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -5566,10 +5635,16 @@
       }
     },
     "PRF-042": {
-      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-      "review_batch": "27-profile-settings-complete",
-      "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
-      "note": "Purchase submission holds one intent through PIN/provider navigation, rechecks current billing availability, validates every order view and preserves the stable key on interruption. Terminal and pending outcomes never imply each other."
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Retained API amounts,entitlements,available methods and explicit billing scope while correcting owned returns and outcome recovery.",
+      "prior_progress": {
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+        "review_batch": "27-profile-settings-complete",
+        "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
+        "note": "Purchase submission holds one intent through PIN/provider navigation, rechecks current billing availability, validates every order view and preserves the stable key on interruption. Terminal and pending outcomes never imply each other."
+      }
     },
     "PRF-043": {
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
@@ -5790,6 +5865,48 @@
       "review_batch": "38-profile-appearance-preferences",
       "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
       "note": "Retain exact Figma groups while making radio rows minimum48px with checked/mutually-exclusive semantics and merging toggle labels. Add themed live-region status/recovery feedback and bring it into view. Check eleven configurations including light mode,compact/landscape/notches/keyboard and100–200% text. Light-theme bundled Profile row icons use the foreground token for readable contrast while retaining their original dark appearance."
+    },
+    "PRF-055": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Semantic, focusable radio cards with selected outline, catalogue-valid Continue and empty guidance; use existing Profile panel color."
+    },
+    "PRF-056": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Await owned navigation then refresh parent authoritative summary/catalogue."
+    },
+    "PRF-057": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Read-only manual-renewal guidance; persistent cancellation uncertainty with read-only summary recovery."
+    },
+    "PRF-058": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Validate latest and cancel responses; retain terminal outcomes and IDs on uncertainty; persistent read-only status recovery and busy controls. Retained unsupported cards stay labelled Bonde card with Pay disabled."
+    },
+    "PRF-059": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Capture opening session lease; await bounded setup, conceal on retire/cover/background, handle errors with return-to-purchase action; strict return origin."
+    },
+    "PRF-060": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Related-pattern selected-order sheet with safe read-only refresh, explicit pending cancellation, persistent unknown state and correct terminal status. Historical CARD and unknown payment methods are labelled without guessing bank transfer."
+    },
+    "PRF-061": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "note": "Keep Geist, add bundled Inter fallback to the shared typography. Baseline theme hash matches the task baseline source manifest."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -6059,11 +6176,15 @@
   "final_consolidated_fix": {
     "manifest": "docs/ui-audit/mobile/final-mobile-fix.json",
     "brief": "docs/ui-audit/mobile/final-mobile-fix.md",
-    "status": "scope_consolidated_pending_full_current_state_inventory_and_implementation",
-    "user_instruction": "Consolidate all remaining mobile work into one singular fix,with Figma as the reference.",
-    "known_named_remaining_screen_areas": 1,
-    "historical_findings": 492,
-    "new_defect_count": "not established until full current-state sweep",
+    "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+    "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+    "gallery": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.html",
+    "historical_findings": 499,
+    "new_confirmed_findings": 7,
+    "prior_canonical_objects_preserved": 492,
+    "remaining_named_local_reconciliations": 0,
+    "acceptance": "User visual approval,related-pattern design decisions,physical/iOS/native and authorized provider acceptance remain open.",
     "signing_and_deployment": "deferred"
-  }
+  },
+  "preserved_492_findings_canonical_sha256": "b5b94e66870efbff36744b88da4feba878965e90e0ac004e7f2fd7ef52c31ee4"
 }

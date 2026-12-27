@@ -1,0 +1,133 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 390x844
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart:54:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  after setup 390x844
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after face 390x844
+00:02 +0 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 390x844 [E]
+  Test failed. See exception logs above.
+  The test description was: after setup 390x844
+
+00:03 +1 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face success 390x844
+00:03 +1 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 320x568-text200
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart:54:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  after setup 320x568-text200
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +1 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face success 390x844
+00:03 +1 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 320x568-text200 [E]
+  Test failed. See exception logs above.
+  The test description was: after setup 320x568-text200
+
+00:03 +2 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 390x844
+00:04 +3 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart:54:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  after setup 844x390-notched
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +3 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face failure 390x844
+00:04 +3 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched [E]
+  Test failed. See exception logs above.
+  The test description was: after setup 844x390-notched
+
+00:04 +4 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after face 320x568-text200
+00:04 +5 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart:54:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  after setup 844x390-notched-text200
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +5 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 390x844
+00:04 +5 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200 [E]
+  Test failed. See exception logs above.
+  The test description was: after setup 844x390-notched-text200
+
+00:04 +6 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 320x568-text200
+00:05 +7 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 320x568-text200
+00:05 +8 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face success 320x568-text200
+00:06 +9 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after face 844x390-notched
+00:06 +10 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face failure 320x568-text200
+00:06 +11 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 844x390-notched
+00:06 +12 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 844x390-notched
+00:07 +13 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 320x568-text200
+00:07 +14 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after face 844x390-notched-text200
+00:07 +15 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after face 844x390-notched-text200
+00:07 +16 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face failure 844x390-notched
+00:08 +17 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 844x390-notched-text200
+00:08 +18 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 844x390-notched
+00:08 +19 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 844x390-notched
+00:08 +20 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face success 844x390-notched-text200
+00:09 +21 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after face failure 844x390-notched-text200
+00:09 +22 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 844x390-notched-text200
+00:10 +23 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 844x390-notched-text200
+00:10 +24 -4: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 320x568-text200
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 390x844
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200

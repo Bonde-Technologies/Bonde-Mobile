@@ -10,11 +10,24 @@ abstract final class BondeTheme {
     // ThemeData carries colors separately from the locale's font geometry.
     final theme = base.typography.englishLike.merge(base.textTheme);
     return theme
-        .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
+        .apply(
+          fontFamily: 'Geist',
+          fontFamilyFallback: const ['Inter'],
+          fontSizeFactor: BondeMetrics.compactScale,
+        )
         .copyWith(
-          bodySmall: theme.bodySmall?.copyWith(fontFamily: 'Geist'),
-          labelMedium: theme.labelMedium?.copyWith(fontFamily: 'Geist'),
-          labelSmall: theme.labelSmall?.copyWith(fontFamily: 'Geist'),
+          bodySmall: theme.bodySmall?.copyWith(
+            fontFamily: 'Geist',
+            fontFamilyFallback: const ['Inter'],
+          ),
+          labelMedium: theme.labelMedium?.copyWith(
+            fontFamily: 'Geist',
+            fontFamilyFallback: const ['Inter'],
+          ),
+          labelSmall: theme.labelSmall?.copyWith(
+            fontFamily: 'Geist',
+            fontFamilyFallback: const ['Inter'],
+          ),
         );
   }
 
@@ -54,6 +67,7 @@ abstract final class BondeTheme {
         brightness: Brightness.light,
       ),
       fontFamily: 'Geist',
+      fontFamilyFallback: const ['Inter'],
     );
     return base.copyWith(
       textTheme: _compactTextTheme(base),

@@ -1,3 +1,7 @@
+# Current consolidated final mobile review
+
+The remaining local implementation is delivered as [one combined batch](segments/39-consolidated-final-mobile-fix/review.html), with [seven corrections](segments/39-consolidated-final-mobile-fix/changes.json) and the whole-app responsive/flow sweep. The ledger is 499 historical records; all 492 preceding canonical objects remain exact. [Authoritative scope and acceptance](final-mobile-fix.md). Earlier next-segment suggestions below are historical and superseded. User visual/design, native and provider acceptance remain open; signing and deployment are deferred.
+
 ## Current secure-display reconciliation — 2026-12-27
 
 Profile appearance and preferences are implemented on feat/mobile-figma-ui-remediation: persistent save/read recovery,changed-field regional drafts,DST-aware supported zones,permission/registration-aware push,revision/cache fences and refreshed Settings return. All487 prior canonical objects remain exact;PRF-050–054 bring the historical ledger to492. [Current review](segments/38-profile-appearance-preferences/review.html). User visual,native and backend acceptance remain open. Remaining work is now [one consolidated final mobile fix](final-mobile-fix.md),including billing and a whole-app conformity sweep;earlier next-segment suggestions are superseded. Signing and deployment remain deferred.

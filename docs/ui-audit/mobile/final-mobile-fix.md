@@ -1,29 +1,17 @@
-# One consolidated final mobile fix
+# Consolidated final mobile fix
 
-Updated 2026-12-27. This is the authoritative remaining-work scope on `feat/mobile-figma-ui-remediation`. It supersedes earlier suggestions to continue opening separate reconciliation segments. No app UI or flow changes are made by this consolidation.
+Updated 2026-12-27 on `feat/mobile-figma-ui-remediation`, from baseline `269cf1d`. The confirmed local corrections are delivered as **one combined batch**, with a [single before/after gallery](segments/39-consolidated-final-mobile-fix/review.html), [source/state inventory](segments/39-consolidated-final-mobile-fix/inventory.json) and [validation/provenance report](segments/39-consolidated-final-mobile-fix/review.json).
 
-## How much remains
+The original 16 screen segments and later service, Support, merchant, secure-card, media, preference and integration handoffs are included in the consolidated sweep. Fresh owning references are retained from Figma; earlier state-specific reference links and evidence remain in the inventory. A family reference does not certify every state or responsive variant as an exact frame match.
 
-**One explicitly named screen reconciliation remains: Profile billing and plan/credit handoffs.** There is also a required whole-app conformity sweep. The exact number of additional defects cannot be stated until that sweep is complete. Design approval, native acceptance and backend/provider acceptance are still open. Release signing and deployment remain deferred.
+Seven confirmed gaps cover accessible/current credit-pack selection and panel styling, refreshed billing/credit/plan returns, manual renewal and cancellation recovery, retained purchase outcomes, bounded and owned hosted checkout, selected billing-history status recovery and explicit bundled Naira glyph fallback. [Detailed changes and exceptions](segments/39-consolidated-final-mobile-fix/changes.json).
 
-The **492 findings are history**, not 492 current defects. The [single complete register](final-mobile-fix.json) contains every finding, its existing progress, prior evidence and historical exception flags. It also indexes all 16 original screen segments plus the integration pass. Some old remaining-scope flags are stale: for example, exact Receipt/About branding was resolved later. Such flags must be reconciled, not counted again as new work.
+The ledger now contains **499 historical observations**, including seven new records. All **492 preceding canonical finding objects remain exact**. This count is not the number of unfixed defects. The [complete register](final-mobile-fix.json) preserves every prior disposition and points to the combined review.
 
-## Design alignment
+No further separately proposed reconciliation segment remains in this local batch. Combined user visual approval, dedicated/related-pattern design decisions, physical/iOS/native acceptance and authorized backend/provider acceptance remain open. Newly discovered acceptance failures must be recorded in this same consolidated scope; synthetic success cannot close them.
 
-Full Figma conformity is **not yet certified**. Exact owning frames guided the implemented layouts, but dedicated loading, recovery, permission, error, light and other app-only variants were not always identified. These implementations are pattern extensions pending design/user review. Approved product decisions and backend constraints also produce intentional differences, including email-only login, the supported BVN banking journey and assisted AI checkout.
+Approved differences remain explicit: orange splash, email-only login and website legal links; active BVN with explanatory NIN and required banking details/consent; supported assisted AI checkout and Inter heading substitution; separated protected cards; API entitlements, amounts, fees and supported billing methods. Loading, error, recovery, light and provider extensions follow related patterns where dedicated state frames were not identified.
 
-The final pass must show, for every screen/state: its exact Figma frame, current image, confirmed difference, proposed correction and any exception. Extensions and API-driven differences stay visible in that register. “Implemented” must never be interpreted as “pixel-matched and approved.” The historical 104 design-question classifications are not a reliable current unresolved count.
+**Signing and deployment remain deferred**, including signing identities, association publication, signed OS-link acceptance, store publication and release. No live purchase, account/provider mutation or OS permission change was performed. The local debug APK is a development artifact, not a release or signing verification.
 
-## Everything goes into this one batch
-
-1. **Billing:** plans, entitlements, credits, billing breakdown, purchase review/history, supported payment methods, duplicate/uncertain outcomes and return.
-2. **Whole-app design check:** all original screens and later service, Support, merchant, secure-card, avatar and preference states; compare typography, spacing, colors, assets, copy and component hierarchy against Figma.
-3. **Flow and responsiveness:** navigation, back/cancel, restored sessions, account replacement, locks, interrupted actions, deep links, refreshed returns, loading/empty/error/success states, small/large phones, landscape, notches, keyboard, large text and supported appearance modes.
-4. **Exception review:** approved decisions, unavailable integrations, inconsistent reference content and missing dedicated state designs. Confirm current status from the latest evidence instead of reopening resolved history.
-5. **Acceptance:** collect available native and authorized backend evidence; retain explicit unverified items for physical/iOS behavior, permissions, hosted flows, persistence, real delivery and provider outcomes. Synthetic checks do not establish those outcomes.
-
-Finish the current-state inventory before starting the combined implementation. Then apply all confirmed locally fixable UI and flow changes as one final batch, with one combined before/after gallery and regression report. Organize the evidence by Figma screens for readability; do not create another series of separately proposed reconciliation rounds.
-
-Missing devices, dedicated designs, unavailable integrations and unperformed provider tests remain explicit dependencies. They cannot be closed by inventing UI behavior or simulated success. Release signing, association deployment, store publication and signed OS-link acceptance remain deferred. Consequential live transactions and account/provider mutations are outside this inventory's authorization.
-
-The final report must distinguish completed code fixes, design decisions requiring user review, unverified acceptance and deferred release actions. [Original audit](audit.json) · [Prior implementation galleries](screen-segments.md) · [Readiness gates and history](remaining-pre-release-gaps.md).
+[Original audit](audit.json) · [Historical segment galleries](screen-segments.md) · [Remaining acceptance gates](remaining-pre-release-gaps.md).

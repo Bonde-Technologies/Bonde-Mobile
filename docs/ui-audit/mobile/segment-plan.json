@@ -12,7 +12,7 @@
   "active_segments": [
     "Profile and Settings"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
   "sequence": [
     {
       "order": 1,
@@ -2317,10 +2317,52 @@
       "kind": "confirmed_difference",
       "area": "Preference selection states and feedback lack accessible targets and persistent hierarchy",
       "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-055",
+      "kind": "confirmed_difference",
+      "area": "Credit pack selection",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-056",
+      "kind": "confirmed_difference",
+      "area": "Billing returns",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-057",
+      "kind": "confirmed_difference",
+      "area": "Manual renewal",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-058",
+      "kind": "confirmed_difference",
+      "area": "Purchase outcome recovery",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-059",
+      "kind": "confirmed_difference",
+      "area": "Hosted checkout",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-060",
+      "kind": "confirmed_difference",
+      "area": "Billing history recovery",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-061",
+      "kind": "confirmed_difference",
+      "area": "Currency typography",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
-  "total_record_count": 492,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+  "total_record_count": 499,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -2330,7 +2372,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/final-mobile-fix.json",
+  "next_segment_review": "Combined visual/native/provider acceptance; no new reconciliation segment",
   "review_unit": "one_consolidated_final_mobile_fix",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
   "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
@@ -2338,11 +2380,14 @@
   "final_consolidated_fix": {
     "manifest": "docs/ui-audit/mobile/final-mobile-fix.json",
     "brief": "docs/ui-audit/mobile/final-mobile-fix.md",
-    "status": "scope_consolidated_pending_full_current_state_inventory_and_implementation",
-    "user_instruction": "Consolidate all remaining mobile work into one singular fix,with Figma as the reference.",
-    "known_named_remaining_screen_areas": 1,
-    "historical_findings": 492,
-    "new_defect_count": "not established until full current-state sweep",
+    "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+    "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+    "gallery": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.html",
+    "historical_findings": 499,
+    "new_confirmed_findings": 7,
+    "prior_canonical_objects_preserved": 492,
+    "remaining_named_local_reconciliations": 0,
+    "acceptance": "User visual approval,related-pattern design decisions,physical/iOS/native and authorized provider acceptance remain open.",
     "signing_and_deployment": "deferred"
   },
   "previous_segment_workflow": [

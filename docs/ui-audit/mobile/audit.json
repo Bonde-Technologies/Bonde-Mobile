@@ -10332,9 +10332,121 @@
         "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/checks/baseline-regressions.log"
       ],
       "note": "Historical baseline observation. Retain exact Figma groups while making radio rows minimum48px with checked/mutually-exclusive semantics and merging toggle labels. Add themed live-region status/recovery feedback and bring it into view. Check eleven configurations including light mode,compact/landscape/notches/keyboard and100–200% text. User visual,native push/persistence and backend acceptance remain open. Tint bundled ProfileTile icons with the light theme foreground token while preserving original dark assets. Light-theme bundled Profile row icons use the foreground token for readable contrast while retaining their original dark appearance."
+    },
+    {
+      "id": "PRF-055",
+      "segment": "Profile and Settings",
+      "area": "Credit pack selection",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "Cards lack keyboard/radio semantics; refreshed catalogue can leave stale selection actionable; no dedicated empty state. Panel tint/spacing need match owning pack frame.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Semantic, focusable radio cards with selected outline, catalogue-valid Continue and empty guidance; use existing Profile panel color. Local implementation and synthetic evidence do not establish user visual,native or live-provider acceptance. Signing and deployment remain deferred."
+    },
+    {
+      "id": "PRF-056",
+      "segment": "Profile and Settings",
+      "area": "Billing returns",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "Billing, credits and plan parents do not refresh after nested purchases or billing-email edits.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Await owned navigation then refresh parent authoritative summary/catalogue. Local implementation and synthetic evidence do not establish user visual,native or live-provider acceptance. Signing and deployment remain deferred."
+    },
+    {
+      "id": "PRF-057",
+      "segment": "Profile and Settings",
+      "area": "Manual renewal",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "EXTERNAL_MANUAL row invokes automatic-subscription cancellation endpoint.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Read-only manual-renewal guidance; persistent cancellation uncertainty with read-only summary recovery. Local implementation and synthetic evidence do not establish user visual,native or live-provider acceptance. Signing and deployment remain deferred."
+    },
+    {
+      "id": "PRF-058",
+      "segment": "Profile and Settings",
+      "area": "Purchase outcome recovery",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "Cancel response is ignored and current order cleared even when server returns SUCCESS; Change retains cancelled ID; transient errors disappear. A remembered CARD selection is incorrectly labelled Bank transfer.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Validate latest and cancel responses; retain terminal outcomes and IDs on uncertainty; persistent read-only status recovery and busy controls. Retained unsupported cards stay labelled Bonde card with Pay disabled. Local evidence does not establish visual/native/provider acceptance;signing/deployment deferred."
+    },
+    {
+      "id": "PRF-059",
+      "segment": "Profile and Settings",
+      "area": "Hosted checkout",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "Unawaited WebView setup/load has no caught failure/timeout; queued opening captures ownership only after mount; no explicit recovery action.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Capture opening session lease; await bounded setup, conceal on retire/cover/background, handle errors with return-to-purchase action; strict return origin. Local implementation and synthetic evidence do not establish user visual,native or live-provider acceptance. Signing and deployment remain deferred."
+    },
+    {
+      "id": "PRF-060",
+      "segment": "Profile and Settings",
+      "area": "Billing history recovery",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "Pending-order cancellation has no selected current status recovery; terminal records without receipt are inert.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Related-pattern selected-order sheet with safe read-only refresh, explicit pending cancellation, persistent unknown state and correct terminal status. Historical CARD and unknown payment methods are labelled without guessing bank transfer. Local evidence does not establish visual/native/provider acceptance;signing/deployment deferred."
+    },
+    {
+      "id": "PRF-061",
+      "segment": "Mobile integration",
+      "area": "Currency typography",
+      "figma": "Owning billing1805:24204,credits1805:24616,packs1810:28287,plans1805:23726,review1876:47220/wallet1876:48861,upgrade1805:24013; original whole-app frame families freshly retained. Dedicated hosted/history/recovery states are related-pattern extensions,not exact frame matches.",
+      "mobile": "Bundled Geist cmap lacks U+20A6 while Inter contains it; inherited currency styles have no explicit bundled fallback and captures render missing glyphs.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+        "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/inventory.json",
+        "test/features/profile/final_billing_test.dart",
+        "test/features/profile/hosted_checkout_recovery_test.dart"
+      ],
+      "note": "Historical baseline observation. Keep Geist, add bundled Inter fallback to the shared typography. Baseline theme hash matches the task baseline source manifest. Local implementation and synthetic evidence do not establish user visual,native or live-provider acceptance. Signing and deployment remain deferred."
     }
   ],
-  "next_review": "docs/ui-audit/mobile/final-mobile-fix.md",
+  "next_review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -11059,7 +11171,7 @@
     "reviewed_local_date": "2026-12-27",
     "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 484,
+    "total_open_findings": 499,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -11229,7 +11341,7 @@
         }
       ]
     },
-    "total_open_findings_note": "Historical ledger total,not484 current unfixed defects;current status is in finding_progress.",
+    "total_open_findings_note": "Legacy key counts historical observations,not unfixed defects. Current dispositions are in final-mobile-fix.json.",
     "service_management_reconciliation": {
       "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
       "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
@@ -11358,6 +11470,30 @@
       ],
       "reference_scope": "exact_appearance_language_notifications_related_feedback_light_native_states",
       "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started."
+    },
+    "consolidated_final_mobile_fix": {
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "review_batch": "39-consolidated-final-mobile-fix",
+      "canonical_findings": 499,
+      "all_492_prior_objects_exact": true,
+      "finding_ids": [
+        "PRF-055",
+        "PRF-056",
+        "PRF-057",
+        "PRF-058",
+        "PRF-059",
+        "PRF-060",
+        "PRF-061",
+        "PRF-026",
+        "PRF-027",
+        "PRF-028",
+        "PRF-029",
+        "PRF-030",
+        "PRF-042"
+      ],
+      "scope": "One consolidated final mobile fix: all screen families and current route/widget inventory,billing/credit/plan/checkout handoffs,shared currency fallback and responsive/flow regressions.",
+      "next": "Combined user visual acceptance and explicit native/provider/design gates. No further separately proposed reconciliation segments. Signing and deployment deferred."
     }
   },
   "all_findings_resolved": false,
@@ -14947,11 +15083,14 @@
     "final_consolidated_fix": {
       "manifest": "docs/ui-audit/mobile/final-mobile-fix.json",
       "brief": "docs/ui-audit/mobile/final-mobile-fix.md",
-      "status": "scope_consolidated_pending_full_current_state_inventory_and_implementation",
-      "user_instruction": "Consolidate all remaining mobile work into one singular fix,with Figma as the reference.",
-      "known_named_remaining_screen_areas": 1,
-      "historical_findings": 492,
-      "new_defect_count": "not established until full current-state sweep",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+      "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+      "gallery": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.html",
+      "historical_findings": 499,
+      "new_confirmed_findings": 7,
+      "prior_canonical_objects_preserved": 492,
+      "remaining_named_local_reconciliations": 0,
+      "acceptance": "User visual approval,related-pattern design decisions,physical/iOS/native and authorized provider acceptance remain open.",
       "signing_and_deployment": "deferred"
     }
   },

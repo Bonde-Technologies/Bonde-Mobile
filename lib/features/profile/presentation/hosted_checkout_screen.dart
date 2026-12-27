@@ -26,9 +26,11 @@ class HostedCheckoutScreen extends StatefulWidget {
     super.key,
     required this.checkout,
     required this.returnHost,
+    this.openingLease,
   });
   final Map<String, dynamic> checkout;
   final String returnHost;
+  final ApprovalSessionLease? openingLease;
   @override
   State<HostedCheckoutScreen> createState() => _HostedCheckoutScreenState();
 }
@@ -37,13 +39,74 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
     with WidgetsBindingObserver {
   ApprovalSessionLease? lease;
   StreamSubscription<dynamic>? subscription;
+  WebViewController? _controller;
+  final _routes = <ModalRoute<dynamic>>[];
+  final _animations = <Animation<double>>[];
+  Timer? _deadline;
   bool retired = false;
+  String? _error;
+  int _progress = 0;
+
+  bool get usable => mounted && !retired && lease?.active == true;
+
+  Future<void> conceal(WebViewController? controller) async {
+    if (controller == null) return;
+    try {
+      await controller
+          .runJavaScript('window.stop()')
+          .timeout(const Duration(seconds: 2));
+    } catch (_) {}
+    try {
+      await controller
+          .runJavaScript('document.body.replaceChildren()')
+          .timeout(const Duration(seconds: 2));
+    } catch (_) {}
+    try {
+      await controller
+          .loadRequest(Uri.parse('about:blank'))
+          .timeout(const Duration(seconds: 2));
+    } catch (_) {}
+  }
+
   void retire() {
     if (!mounted || retired) return;
+    _deadline?.cancel();
+    final controller = _controller;
     setState(() {
       retired = true;
       _controller = null;
     });
+    unawaited(conceal(controller));
+  }
+
+  void observeCover() {
+    if (_routes.any((route) => !route.isCurrent) ||
+        _animations.any((animation) => animation.value > 0)) {
+      retire();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_routes.isNotEmpty) return;
+    void include(ModalRoute<dynamic>? route) {
+      if (route != null && !_routes.contains(route)) _routes.add(route);
+    }
+
+    include(ModalRoute.of(context));
+    NavigatorState? navigator = Navigator.maybeOf(context);
+    while (navigator != null) {
+      include(ModalRoute.of(navigator.context));
+      navigator = navigator.context.findAncestorStateOfType<NavigatorState>();
+    }
+    for (final route in _routes) {
+      final animation = route.secondaryAnimation;
+      if (animation != null) {
+        _animations.add(animation);
+        animation.addListener(observeCover);
+      }
+    }
   }
 
   @override
@@ -59,29 +122,44 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
 
   @override
   void dispose() {
+    _deadline?.cancel();
     WidgetsBinding.instance.removeObserver(this);
+    for (final animation in _animations) {
+      animation.removeListener(observeCover);
+    }
     subscription?.cancel();
+    final controller = _controller;
     _controller = null;
+    unawaited(conceal(controller));
     super.dispose();
   }
 
-  WebViewController? _controller;
-  String? _error;
-  int _progress = 0;
+  void fail() {
+    if (!usable) return;
+    _deadline?.cancel();
+    final controller = _controller;
+    setState(() {
+      _error =
+          'Checkout could not load. Return to your purchase to check its status before paying again.';
+      _controller = null;
+    });
+    unawaited(conceal(controller));
+  }
+
   @override
   void initState() {
     super.initState();
-    Uri flutterwaveUrl;
+    // Invalid provider configuration never reaches native WebView setup.
     try {
       if (widget.checkout['provider'] != 'flutterwave') {
         throw const FormatException('Unsupported payment provider.');
       }
-      flutterwaveUrl = flutterwaveCheckoutUrl(widget.checkout);
+      flutterwaveCheckoutUrl(widget.checkout);
     } on FormatException catch (error) {
       _error = error.message;
       return;
     }
-    lease = ApprovalSessionLease(context);
+    lease = widget.openingLease ?? ApprovalSessionLease(context);
     if (!lease!.active) {
       retired = true;
       return;
@@ -90,17 +168,38 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
     subscription = lease!.changes?.listen((_) {
       if (!lease!.active) retire();
     });
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
+    _deadline = Timer(const Duration(seconds: 30), fail);
+    unawaited(initialize());
+  }
+
+  Future<void> initialize() async {
+    WebViewController? controller;
+    try {
+      if (widget.checkout['provider'] != 'flutterwave') {
+        throw const FormatException('Unsupported payment provider.');
+      }
+      final url = flutterwaveCheckoutUrl(widget.checkout);
+      controller = WebViewController();
+      _controller = controller;
+      await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+      if (!usable || _error != null) {
+        await conceal(controller);
+        return;
+      }
+      await controller.setNavigationDelegate(
         NavigationDelegate(
-          onProgress: (p) {
-            if (mounted) setState(() => _progress = p);
+          onProgress: (progress) {
+            if (usable && _error == null) setState(() => _progress = progress);
+          },
+          onPageFinished: (_) {
+            if (!usable || _error != null) return;
+            _deadline?.cancel();
+            setState(() => _progress = 100);
           },
           onNavigationRequest: (request) {
             final target = Uri.tryParse(request.url);
-            if (retired ||
-                lease?.active != true ||
+            if (!usable ||
+                _error != null ||
                 target == null ||
                 target.userInfo.isNotEmpty) {
               return NavigationDecision.prevent;
@@ -108,31 +207,43 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
             if (target.scheme == 'about' && target.path == 'blank') {
               return NavigationDecision.navigate;
             }
-            if (target.scheme != 'https') return NavigationDecision.prevent;
+            if (target.scheme != 'https' || target.hasPort) {
+              return NavigationDecision.prevent;
+            }
             if (target.host == widget.returnHost &&
                 target.path == '/api/billing/checkout/return') {
-              if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+              if (ModalRoute.of(context)?.isCurrent == true) {
                 Navigator.pop(context);
               }
               return NavigationDecision.prevent;
             }
-            return (target.host == 'checkout.flutterwave.com' ||
-                        target.host == flutterwaveUrl.host) &&
-                    !target.hasPort
+            return target.host == 'checkout.flutterwave.com' ||
+                    target.host == url.host
                 ? NavigationDecision.navigate
                 : NavigationDecision.prevent;
           },
           onWebResourceError: (error) {
-            if (error.isForMainFrame == true && mounted) {
-              setState(
-                () => _error =
-                    'Checkout could not load. Return to your purchase to check its status.',
-              );
-            }
+            if (error.isForMainFrame == true) fail();
           },
         ),
       );
-    _controller!.loadRequest(flutterwaveUrl);
+      if (!usable || _error != null) {
+        await conceal(controller);
+        return;
+      }
+      await controller.loadRequest(url);
+      if (!usable || _error != null) {
+        await conceal(controller);
+        return;
+      }
+      setState(() {});
+    } catch (_) {
+      if (usable) {
+        fail();
+      } else {
+        await conceal(controller);
+      }
+    }
   }
 
   @override
@@ -142,27 +253,40 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
     background: Theme.of(context).brightness == Brightness.dark
         ? const BondeSolidBackground(color: Color(0xFF141313))
         : null,
-    body: retired
-        ? const SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(24),
-              child: Text(
-                'Checkout was interrupted. Return to your purchase and check its status before paying again.',
-              ),
-            ),
-          )
-        : _error != null
-        ? Center(
+    body: retired || _error != null
+        ? SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Text(_error!),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    retired
+                        ? 'Checkout was interrupted. Return to your purchase and check its status before paying again.'
+                        : _error!,
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: () {
+                      if (ModalRoute.of(context)?.isCurrent == true &&
+                          Navigator.canPop(context)) {
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: const Text('Return to purchase'),
+                  ),
+                ],
+              ),
             ),
           )
         : Column(
             children: [
               if (_progress < 100)
-                LinearProgressIndicator(value: _progress / 100),
-              Expanded(child: WebViewWidget(controller: _controller!)),
+                LinearProgressIndicator(
+                  value: _progress == 0 ? null : _progress / 100,
+                ),
+              if (_controller != null)
+                Expanded(child: WebViewWidget(controller: _controller!)),
             ],
           ),
   );

@@ -1,3 +1,7 @@
+# Current consolidated final mobile review
+
+The remaining local implementation is delivered as [one combined batch](segments/39-consolidated-final-mobile-fix/review.html), with [seven corrections](segments/39-consolidated-final-mobile-fix/changes.json) and the whole-app responsive/flow sweep. The ledger is 499 historical records; all 492 preceding canonical objects remain exact. [Authoritative scope and acceptance](final-mobile-fix.md). Earlier next-segment suggestions below are historical and superseded. User visual/design, native and provider acceptance remain open; signing and deployment are deferred.
+
 # Consolidated screen segments
 
 One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.

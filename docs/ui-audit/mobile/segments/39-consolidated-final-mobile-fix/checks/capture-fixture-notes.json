@@ -1,0 +1,9 @@
+{
+  "excluded_attempts": "setup-attempts/ contains intermediate fixture/implementation runs,not final acceptance logs.",
+  "biometrics": "Older copied harnesses needed current enrollment dependency injection;these were adapted and the full current sweep passed.",
+  "reminders": "The copied reminder harness needed its current confirmation-state switch and local output helper;after correction all matrix cases passed.",
+  "archived_imports": "Render archives use canonical package imports for unchanged production dependencies to avoid duplicate Dart library identities. Bodies remain unchanged.",
+  "log_overlap": "An intermediate billing-before.log had overlapping writers during fixture setup and was discarded. Independent billing-baseline-confirmed.log and billing-baseline-top-captures.log are the positive baseline evidence.",
+  "checkout_compatibility": "The first full test run caught a lost specific unsupported-provider message. It was corrected;26 affected tests pass and the clean full run is recorded separately.",
+  "build_variant": "The first command omitted --flavor dev. Gradle generated flavor APKs,but Flutter could not locate an unqualified app-debug.apk. The corrected dev/debug command is the final build evidence;no configuration was changed."
+}

@@ -1,0 +1,653 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen email
+00:06 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen payment-methods
+00:07 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen billing-history
+00:08 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen support-ticket
+00:08 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen purchase-rules
+00:09 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen funding-limit
+00:09 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen profile
+00:13 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen personal
+00:13 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen settings
+00:22 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen security
+00:31 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen password
+00:31 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen passcode-old
+00:32 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen sessions
+00:37 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 packs
+00:38 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 packs
+00:39 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen appearance
+00:39 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 packs-empty
+00:40 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 packs-empty
+00:40 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen addresses
+00:41 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 manual-renewal
+00:42 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen plan
+00:42 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 cancel-race
+00:43 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen upgrade
+00:43 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 cancel-unknown
+00:45 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 cancel-unknown
+00:45 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen credits
+00:46 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 history-detail
+00:46 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen packs
+00:46 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 credits
+00:47 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen purchase-credits
+00:47 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 390 checkout-error
+00:47 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen purchase-premium
+00:48 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 packs
+00:49 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 packs
+00:56 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 screen about
+00:56 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 packs-empty
+00:56 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 operational empty-addresses
+00:57 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 manual-renewal
+00:57 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 operational error
+00:57 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 cancel-race
+00:58 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 cancel-race
+00:58 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 operational light
+00:59 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 cancel-unknown
+00:59 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 auto-lock picker
+01:00 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 auto-lock picker
+01:01 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320 credits
+01:01 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 address menu and edit
+01:02 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 address menu and edit
+01:02 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 address menu and edit
+01:03 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 360150 packs-empty
+01:03 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 new and confirm passcode
+01:04 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 new and confirm passcode
+01:05 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 360150 cancel-race
+01:05 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Region
+01:06 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 360150 cancel-unknown
+01:06 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Date format
+01:07 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 360150 history-detail
+01:07 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Time zone
+01:08 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 360150 credits
+01:08 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 address removal confirmation
+01:09 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 address removal confirmation
+01:10 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 packs
+01:10 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 purchase billing-disabled
+01:11 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 packs-empty
+01:11 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 purchase pending-transfer
+01:12 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 manual-renewal
+01:12 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 purchase invalid-order
+01:13 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 cancel-race
+01:13 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 edit name
+01:14 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 cancel-unknown
+01:15 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 edit phone
+01:16 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 history-detail
+01:16 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 add address
+01:17 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 add address
+01:17 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 414 checkout-error
+01:18 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 support form
+01:19 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 support form
+01:19 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 packs-empty
+01:20 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 annual plan
+01:20 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 manual-renewal
+01:22 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 manual-renewal
+01:25 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 manual-renewal
+01:27 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 manual-renewal
+01:28 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 result pack-50 FAIL
+01:28 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 cancel-race
+01:29 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 cancel-race
+01:29 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 390 result premium-monthly FAIL
+01:29 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 cancel-unknown
+01:30 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 cancel-unknown
+01:30 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 cancel-unknown
+01:30 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 cancel-unknown
+01:31 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 screen support-ticket
+01:31 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 history-detail
+01:32 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 history-detail
+01:32 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 history-detail
+01:32 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 screen profile
+01:33 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 credits
+01:33 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 screen personal
+01:33 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:34 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:34 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:35 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:35 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:35 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:36 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:36 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:36 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:37 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:37 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:37 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 430200 checkout-error
+01:40 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 screen billing
+01:40 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape packs
+01:40 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape packs
+01:40 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 screen packs
+01:40 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape packs-empty
+01:41 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape packs-empty
+01:41 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape packs-empty
+01:43 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 screen help
+01:43 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape manual-renewal
+01:43 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape manual-renewal
+01:44 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 operational empty-addresses
+01:44 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-race
+01:44 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 operational error
+01:44 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:44 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:45 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:45 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:46 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:47 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:48 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:48 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:49 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:49 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:52 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape cancel-unknown
+01:52 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 purchase pending-transfer
+01:53 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape history-detail
+01:54 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape history-detail
+01:55 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape history-detail
+01:56 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape history-detail
+01:57 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape history-detail
+01:58 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape history-detail
+01:59 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 annual plan
+01:59 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape credits
+02:00 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape credits
+02:01 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape credits
+02:02 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape credits
+02:03 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: landscape credits
+02:03 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 result premium-monthly SUCCESS
+02:04 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320 result premium-monthly SUCCESS
+02:04 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:05 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:05 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:06 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:06 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:08 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:08 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:14 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs
+02:14 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen profile
+02:14 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable packs-empty
+02:15 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen personal
+02:15 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable manual-renewal
+02:16 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable manual-renewal
+02:16 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen security
+02:17 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-race
+02:17 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen password
+02:18 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-unknown
+02:19 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-unknown
+02:19 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-unknown
+02:20 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-unknown
+02:21 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-unknown
+02:22 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable cancel-unknown
+02:22 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen addresses
+02:22 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable history-detail
+02:23 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen plan
+02:23 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable credits
+02:24 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen upgrade
+02:24 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: foldable checkout-error
+02:25 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen billing
+02:25 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 packs
+02:26 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen credits
+02:26 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 packs-empty
+02:26 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen packs
+02:27 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 manual-renewal
+02:27 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen purchase-credits
+02:28 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 cancel-race
+02:28 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 cancel-race
+02:30 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 cancel-race
+02:30 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 cancel-race
+02:30 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 operational empty-addresses
+02:31 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 cancel-unknown
+02:32 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 operational error
+02:32 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 history-detail
+02:32 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 history-detail
+02:33 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 history-detail
+02:33 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 auto-lock picker
+02:34 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 auto-lock picker
+02:34 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: 320200 checkout-error
+02:34 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 address menu and edit
+02:35 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 address menu and edit
+02:36 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched packs-empty
+02:37 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 new and confirm passcode
+02:37 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched manual-renewal
+02:38 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 picker Region
+02:38 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched cancel-race
+02:39 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched cancel-race
+02:39 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 picker Time zone
+02:40 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched cancel-unknown
+02:40 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 address removal confirmation
+02:42 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 address removal confirmation
+02:42 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched credits
+02:43 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 purchase billing-disabled
+02:43 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched checkout-error
+02:44 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 purchase pending-transfer
+02:44 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 packs
+02:45 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 purchase invalid-order
+02:45 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 packs-empty
+02:46 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 edit name
+02:46 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 manual-renewal
+02:47 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 edit phone
+02:47 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 cancel-race
+02:48 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 add address
+02:48 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 cancel-unknown
+02:49 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 cancel-unknown
+02:50 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 annual plan
+02:51 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 history-detail
+02:51 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 confirm Sign out
+02:51 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: notched200 credits
+02:52 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 confirm Delete account
+02:52 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 confirm Delete account
+02:53 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard packs
+02:54 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard packs
+02:54 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 result pack-50 FAIL
+02:55 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 result pack-50 FAIL
+02:55 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard manual-renewal
+02:56 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard manual-renewal
+02:56 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 360150 result premium-monthly FAIL
+02:57 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard cancel-race
+02:57 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen email
+02:58 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard cancel-unknown
+02:58 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen payment-methods
+02:59 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard history-detail
+02:59 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen billing-history
+02:59 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard credits
+03:00 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen support-ticket
+03:01 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/billing_capture_test.dart: keyboard checkout-error
+03:01 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen purchase-rules
+03:01 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen funding-limit
+03:02 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen profile
+03:03 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen personal
+03:04 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen settings
+03:05 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen security
+03:05 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen password
+03:06 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen passcode-old
+03:08 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen sessions
+03:08 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen notifications
+03:09 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen appearance
+03:10 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen language
+03:12 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen addresses
+03:13 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen plan
+03:14 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen upgrade
+03:15 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen billing
+03:16 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen credits
+03:17 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen packs
+03:17 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen purchase-credits
+03:18 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen purchase-premium
+03:19 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen help
+03:21 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 screen about
+03:22 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 operational empty-addresses
+03:26 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 operational error
+03:27 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 operational loading
+03:27 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 operational light
+03:28 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 auto-lock picker
+03:30 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 address menu and edit
+03:31 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 new and confirm passcode
+03:33 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 picker Region
+03:34 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 picker Date format
+03:35 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 picker Time zone
+03:37 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 address removal confirmation
+03:40 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 purchase billing-disabled
+03:42 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 purchase pending-transfer
+03:43 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 purchase invalid-order
+03:43 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 edit name
+03:45 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 edit phone
+03:47 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 add address
+03:49 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 support form
+03:58 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 annual plan
+04:00 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 confirm Sign out
+04:01 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 confirm Delete account
+04:01 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 result pack-50 SUCCESS
+04:03 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 result pack-50 FAIL
+04:04 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 result premium-monthly SUCCESS
+04:06 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 414 result premium-monthly FAIL
+04:06 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen email
+04:07 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen payment-methods
+04:08 +294: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen billing-history
+04:09 +295: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen support-ticket
+04:10 +296: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen purchase-rules
+04:11 +297: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen funding-limit
+04:11 +298: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen profile
+04:12 +299: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen personal
+04:13 +300: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen settings
+04:13 +301: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen security
+04:14 +302: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen password
+04:15 +303: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen passcode-old
+04:16 +304: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen sessions
+04:17 +305: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen notifications
+04:18 +306: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen appearance
+04:19 +307: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen language
+04:20 +308: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen addresses
+04:21 +309: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen plan
+04:22 +310: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen upgrade
+04:23 +311: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen billing
+04:24 +312: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen credits
+04:25 +313: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen packs
+04:26 +314: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen purchase-credits
+04:28 +315: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen purchase-premium
+04:29 +316: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen help
+04:30 +317: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen about
+04:31 +318: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational empty-addresses
+04:32 +319: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational error
+04:33 +320: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational loading
+04:33 +321: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational light
+04:34 +322: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 auto-lock picker
+04:35 +323: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 address menu and edit
+04:37 +324: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 new and confirm passcode
+04:39 +325: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 picker Region
+04:40 +326: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 picker Date format
+04:41 +327: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 picker Time zone
+04:43 +328: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 address removal confirmation
+04:44 +329: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 purchase billing-disabled
+04:45 +330: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 purchase pending-transfer
+04:47 +331: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 purchase invalid-order
+04:48 +332: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 edit name
+04:49 +333: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 edit phone
+04:51 +334: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 add address
+04:52 +335: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 support form
+04:53 +336: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 annual plan
+04:55 +337: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 confirm Sign out
+04:56 +338: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 confirm Delete account
+04:57 +339: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 result pack-50 SUCCESS
+04:58 +340: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 result pack-50 FAIL
+05:00 +341: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 result premium-monthly SUCCESS
+05:00 +342: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 430200 result premium-monthly FAIL
+05:01 +343: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen email
+05:01 +344: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen payment-methods
+05:02 +345: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen billing-history
+05:02 +346: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen support-ticket
+05:03 +347: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen purchase-rules
+05:03 +348: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen funding-limit
+05:03 +349: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen profile
+05:04 +350: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen personal
+05:06 +351: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen settings
+05:06 +352: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen security
+05:07 +353: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen password
+05:08 +354: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen passcode-old
+05:08 +355: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen sessions
+05:09 +356: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen notifications
+05:09 +357: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen appearance
+05:10 +358: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen language
+05:11 +359: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen addresses
+05:11 +360: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen plan
+05:13 +361: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen upgrade
+05:14 +362: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen billing
+05:15 +363: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen credits
+05:16 +364: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen packs
+05:17 +365: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen purchase-credits
+05:18 +366: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen purchase-premium
+05:19 +367: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen help
+05:22 +368: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape screen about
+05:22 +369: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape operational empty-addresses
+05:23 +370: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape operational error
+05:24 +371: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape operational loading
+05:24 +372: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape operational light
+05:25 +373: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape auto-lock picker
+05:27 +374: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape address menu and edit
+05:28 +375: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape new and confirm passcode
+05:33 +376: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape picker Region
+05:34 +377: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape picker Date format
+05:35 +378: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape picker Time zone
+05:39 +379: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape address removal confirmation
+05:40 +380: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape purchase billing-disabled
+05:42 +381: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape purchase pending-transfer
+05:43 +382: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape purchase invalid-order
+05:43 +383: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape edit name
+05:44 +384: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape edit phone
+05:45 +385: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape add address
+05:46 +386: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape support form
+05:47 +387: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape annual plan
+05:47 +388: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape confirm Sign out
+05:48 +389: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape confirm Delete account
+05:49 +390: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape result pack-50 SUCCESS
+05:50 +391: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape result pack-50 FAIL
+05:50 +392: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape result premium-monthly SUCCESS
+05:51 +393: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: landscape result premium-monthly FAIL
+05:51 +394: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen email
+05:52 +395: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen payment-methods
+05:52 +396: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen billing-history
+05:53 +397: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen support-ticket
+05:54 +398: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen purchase-rules
+05:54 +399: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen funding-limit
+05:55 +400: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen profile
+05:55 +401: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen personal
+05:56 +402: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen settings
+05:57 +403: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen security
+05:58 +404: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen password
+05:59 +405: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen passcode-old
+06:00 +406: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen sessions
+06:01 +407: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen notifications
+06:01 +408: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen appearance
+06:02 +409: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen language
+06:03 +410: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen addresses
+06:03 +411: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen plan
+06:04 +412: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen upgrade
+06:04 +413: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen billing
+06:05 +414: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen credits
+06:05 +415: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen packs
+06:06 +416: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen purchase-credits
+06:06 +417: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen purchase-premium
+06:07 +418: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen help
+06:07 +419: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable screen about
+06:09 +420: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable operational empty-addresses
+06:09 +421: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable operational error
+06:11 +422: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable operational loading
+06:11 +423: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable operational light
+06:12 +424: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable auto-lock picker
+06:13 +425: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable address menu and edit
+06:14 +426: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable new and confirm passcode
+06:16 +427: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable picker Region
+06:17 +428: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable picker Date format
+06:18 +429: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable picker Time zone
+06:18 +430: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable address removal confirmation
+06:19 +431: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable purchase billing-disabled
+06:20 +432: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable purchase pending-transfer
+06:21 +433: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable purchase invalid-order
+06:21 +434: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable edit name
+06:22 +435: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable edit phone
+06:23 +436: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable add address
+06:24 +437: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable support form
+06:25 +438: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable annual plan
+06:26 +439: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable confirm Sign out
+06:27 +440: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable confirm Delete account
+06:28 +441: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable result pack-50 SUCCESS
+06:29 +442: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable result pack-50 FAIL
+06:30 +443: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable result premium-monthly SUCCESS
+06:30 +444: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: foldable result premium-monthly FAIL
+06:31 +445: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen email
+06:31 +446: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen payment-methods
+06:32 +447: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen billing-history
+06:32 +448: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen support-ticket
+06:33 +449: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen purchase-rules
+06:34 +450: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen funding-limit
+06:34 +451: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen profile
+06:35 +452: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen personal
+06:36 +453: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen settings
+06:36 +454: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen security
+06:37 +455: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen password
+06:38 +456: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen passcode-old
+06:39 +457: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen sessions
+06:39 +458: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen notifications
+06:40 +459: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen appearance
+06:40 +460: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen language
+06:41 +461: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen addresses
+06:42 +462: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen plan
+06:42 +463: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen upgrade
+06:43 +464: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen billing
+06:43 +465: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen credits
+06:44 +466: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen packs
+06:44 +467: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen purchase-credits
+06:45 +468: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen purchase-premium
+06:45 +469: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen help
+06:46 +470: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen about
+06:46 +471: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 operational empty-addresses
+06:47 +472: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 operational error
+06:48 +473: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 operational loading
+06:48 +474: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 operational light
+06:49 +475: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 auto-lock picker
+06:49 +476: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 address menu and edit
+06:50 +477: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 new and confirm passcode
+06:51 +478: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 picker Region
+06:52 +479: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 picker Date format
+06:52 +480: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 picker Time zone
+06:53 +481: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 address removal confirmation
+06:54 +482: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 purchase billing-disabled
+06:54 +483: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 purchase pending-transfer
+06:55 +484: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 purchase invalid-order
+06:55 +485: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 edit name
+06:56 +486: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 edit phone
+06:56 +487: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 add address
+06:57 +488: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 support form
+06:58 +489: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 annual plan
+06:58 +490: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 confirm Sign out
+06:59 +491: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 confirm Delete account
+07:00 +492: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 result pack-50 SUCCESS
+07:00 +493: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 result pack-50 FAIL
+07:01 +494: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 result premium-monthly SUCCESS
+07:01 +495: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: 320200 result premium-monthly FAIL
+07:01 +496: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen email
+07:02 +497: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen payment-methods
+07:02 +498: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen billing-history
+07:03 +499: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen support-ticket
+07:03 +500: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen purchase-rules
+07:04 +501: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen funding-limit
+07:04 +502: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen profile
+07:05 +503: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen personal
+07:05 +504: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen settings
+07:06 +505: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen security
+07:06 +506: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen password
+07:07 +507: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen passcode-old
+07:08 +508: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen sessions
+07:08 +509: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen notifications
+07:09 +510: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen appearance
+07:09 +511: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen language
+07:10 +512: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen addresses
+07:10 +513: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen plan
+07:11 +514: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen upgrade
+07:12 +515: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen billing
+07:12 +516: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen credits
+07:13 +517: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen packs
+07:13 +518: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen purchase-credits
+07:14 +519: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen purchase-premium
+07:14 +520: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen help
+07:15 +521: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched screen about
+07:16 +522: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched operational empty-addresses
+07:16 +523: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched operational error
+07:16 +524: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched operational loading
+07:17 +525: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched operational light
+07:17 +526: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched auto-lock picker
+07:18 +527: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched address menu and edit
+07:19 +528: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched new and confirm passcode
+07:20 +529: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched picker Region
+07:20 +530: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched picker Date format
+07:21 +531: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched picker Time zone
+07:21 +532: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched address removal confirmation
+07:22 +533: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched purchase billing-disabled
+07:22 +534: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched purchase pending-transfer
+07:23 +535: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched purchase invalid-order
+07:23 +536: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched edit name
+07:24 +537: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched edit phone
+07:24 +538: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched add address
+07:25 +539: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched support form
+07:26 +540: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched annual plan
+07:26 +541: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched confirm Sign out
+07:27 +542: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched confirm Delete account
+07:28 +543: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched result pack-50 SUCCESS
+07:28 +544: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched result pack-50 FAIL
+07:29 +545: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched result premium-monthly SUCCESS
+07:29 +546: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched result premium-monthly FAIL
+07:30 +547: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen email
+07:30 +548: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen payment-methods
+07:31 +549: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen billing-history
+07:31 +550: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen support-ticket
+07:32 +551: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen purchase-rules
+07:32 +552: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen funding-limit
+07:33 +553: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen profile
+07:33 +554: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen personal
+07:34 +555: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen settings
+07:34 +556: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen security
+07:35 +557: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen password
+07:36 +558: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen passcode-old
+07:36 +559: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen sessions
+07:37 +560: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen notifications
+07:38 +561: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen appearance
+07:38 +562: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen language
+07:39 +563: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen addresses
+07:40 +564: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen plan
+07:41 +565: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen upgrade
+07:41 +566: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen billing
+07:42 +567: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen credits
+07:42 +568: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen packs
+07:43 +569: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen purchase-credits
+07:44 +570: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen purchase-premium
+07:44 +571: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen help
+07:45 +572: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 screen about
+07:50 +573: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 operational empty-addresses
+07:53 +574: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 operational error
+07:53 +575: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 operational loading
+07:54 +576: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 operational light
+07:54 +577: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 auto-lock picker
+07:54 +578: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 address menu and edit
+07:59 +579: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 new and confirm passcode
+07:59 +580: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 picker Region
+08:00 +581: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 picker Date format
+08:00 +582: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 picker Time zone
+08:01 +583: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 address removal confirmation
+08:01 +584: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 purchase billing-disabled
+08:02 +585: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 purchase pending-transfer
+08:02 +586: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 purchase invalid-order
+08:03 +587: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 edit name
+08:03 +588: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 edit phone
+08:03 +589: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 add address
+08:04 +590: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 support form
+08:04 +591: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 annual plan
+08:05 +592: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 confirm Sign out
+08:05 +593: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 confirm Delete account
+08:06 +594: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 result pack-50 SUCCESS
+08:06 +595: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 result pack-50 FAIL
+08:06 +596: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 result premium-monthly SUCCESS
+08:06 +597: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: notched200 result premium-monthly FAIL
+08:07 +598: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen email
+08:07 +599: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen payment-methods
+08:07 +600: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen billing-history
+08:08 +601: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen support-ticket
+08:08 +602: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen purchase-rules
+08:08 +603: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen funding-limit
+08:08 +604: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen profile
+08:09 +605: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen personal
+08:09 +606: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen settings
+08:09 +607: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen security
+08:10 +608: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen password
+08:11 +609: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen passcode-old
+08:12 +610: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen sessions
+08:12 +611: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen notifications
+08:12 +612: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen appearance
+08:13 +613: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen language
+08:13 +614: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen addresses
+08:13 +615: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen plan
+08:14 +616: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen upgrade
+08:14 +617: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen billing
+08:14 +618: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen credits
+08:15 +619: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen packs
+08:15 +620: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen purchase-credits
+08:15 +621: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen purchase-premium
+08:16 +622: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen help
+08:16 +623: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard screen about
+08:17 +624: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard operational empty-addresses
+08:17 +625: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard operational error
+08:18 +626: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard operational loading
+08:18 +627: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard operational light
+08:18 +628: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard auto-lock picker
+08:19 +629: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard address menu and edit
+08:19 +630: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard new and confirm passcode
+08:20 +631: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard picker Region
+08:20 +632: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard picker Date format
+08:21 +633: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard picker Time zone
+08:21 +634: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard address removal confirmation
+08:22 +635: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard purchase billing-disabled
+08:22 +636: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard purchase pending-transfer
+08:22 +637: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard purchase invalid-order
+08:23 +638: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard edit name
+08:23 +639: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard edit phone
+08:24 +640: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard add address
+08:24 +641: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard support form
+08:25 +642: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard annual plan
+08:25 +643: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard confirm Sign out
+08:26 +644: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard confirm Delete account
+08:26 +645: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard result pack-50 SUCCESS
+08:27 +646: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard result pack-50 FAIL
+08:27 +647: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard result premium-monthly SUCCESS
+08:28 +648: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: keyboard result premium-monthly FAIL
+08:28 +649: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-settings-complete_test.dart: (tearDownAll)
+08:29 +649: All tests passed!
