@@ -5278,7 +5278,7 @@
       "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
       "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented.",
       "readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-      "readiness_status": "checked_pending_public_release_identities_host_path_and_fallback_decisions",
+      "readiness_status": "scope_approved_waiting_for_developer_console_identity_access",
       "readiness_item_ids": [
         "INT-009-W01",
         "INT-009-W02",
@@ -5288,7 +5288,23 @@
         "INT-009-M01",
         "INT-009-S01",
         "INT-009-V01"
-      ]
+      ],
+      "approved_link_scope": {
+        "source": "Explicit user reply in this chat,2026-12-27",
+        "canonical_host": "www.usebonde.com",
+        "scheme": "https",
+        "host_scope": "www_only_no_apex_no_staging",
+        "path_scope": "read_only",
+        "fallback": "website",
+        "implementation_status": "not_started_waiting_for_release_identity",
+        "notes": [
+          "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
+          "No debug certificate is authorized for the production association.",
+          "Exact URL allowlist and fallback page implementation will be documented with the implementation; no wildcard claim or auth/payment callback has been approved.",
+          "Existing same-session restoration and fresh-login destination discard remain unchanged."
+        ]
+      },
+      "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json"
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5332,8 +5348,24 @@
   "previous_458_findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579",
   "previous_462_findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd",
   "public_app_links_readiness": {
-    "status": "INT-009_open_pending_details_no_runtime_changes",
+    "status": "scope_approved_waiting_for_developer_console_identity_access",
     "review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
-    "summary": "Public host www confirmed; associations404,apex308,staging404. Android release debug-signed; Apple team/prefix/profiles unverified. Host/path/session/fallback decisions and public release identities required. No runtime changes."
+    "summary": "www-only HTTPS/read-only/website fallback approved. Only local debug signing verified. Play session shows developer signup; Apple requires sign-in. Authoritative release fingerprint and Apple team/application prefix remain unverified.",
+    "approved_scope": {
+      "source": "Explicit user reply in this chat,2026-12-27",
+      "canonical_host": "www.usebonde.com",
+      "scheme": "https",
+      "host_scope": "www_only_no_apex_no_staging",
+      "path_scope": "read_only",
+      "fallback": "website",
+      "implementation_status": "not_started_waiting_for_release_identity",
+      "notes": [
+        "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
+        "No debug certificate is authorized for the production association.",
+        "Exact URL allowlist and fallback page implementation will be documented with the implementation; no wildcard claim or auth/payment callback has been approved.",
+        "Existing same-session restoration and fresh-login destination discard remain unchanged."
+      ]
+    },
+    "identity_discovery": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/identity-discovery.json"
   }
 }

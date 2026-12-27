@@ -2010,5 +2010,6 @@
   "next_segment_review": "docs/ui-audit/mobile/next-segment-mobile-release-gates.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
-  "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json"
+  "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+  "public_link_identity_status": "scope_approved_waiting_for_developer_console_identity_access"
 }

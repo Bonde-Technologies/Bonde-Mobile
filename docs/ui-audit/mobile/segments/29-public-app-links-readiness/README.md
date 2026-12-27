@@ -1,3 +1,5 @@
+Current update: **www-only HTTPS/read-only/website fallback is approved**. See [identity lookup and next steps](identity-discovery.md). Host/scope choices below are historical readiness questions; production identities remain open.
+
 # Public app links — readiness review
 
 2026-12-27 · `feat/mobile-figma-ui-remediation` · INT-009 remains open. Read-only checks and audit updates only; no app/website behavior, signing or deployment changes.

@@ -1,0 +1,15 @@
+{
+  "source": "Explicit user reply in this chat,2026-12-27",
+  "canonical_host": "www.usebonde.com",
+  "scheme": "https",
+  "host_scope": "www_only_no_apex_no_staging",
+  "path_scope": "read_only",
+  "fallback": "website",
+  "implementation_status": "not_started_waiting_for_release_identity",
+  "notes": [
+    "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
+    "No debug certificate is authorized for the production association.",
+    "Exact URL allowlist and fallback page implementation will be documented with the implementation; no wildcard claim or auth/payment callback has been approved.",
+    "Existing same-session restoration and fresh-login destination discard remain unchanged."
+  ]
+}

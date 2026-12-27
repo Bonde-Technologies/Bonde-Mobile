@@ -26,10 +26,21 @@ assert not subprocess.check_output(['git','status','--porcelain'],cwd=w,text=Tru
 assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=w,text=True).strip()==review['website_commit']
 assert subprocess.check_output(['git','branch','--show-current'],cwd=r,text=True).strip()==review['mobile_branch']
 assert subprocess.check_output(['git','rev-parse','main'],cwd=r,text=True).strip()=='3c33f75735a644d705025d977ffd6fc90c59d38a'
-for path in [b/'README.md',d/'audit-review.md',d/'next-segment-mobile-release-gates.md',d/'screen-segments.md']:
+for path in [b/'identity-discovery.md',b/'README.md',d/'audit-review.md',d/'next-segment-mobile-release-gates.md',d/'screen-segments.md']:
  for link in re.findall(r'\]\(([^)]+)\)',path.read_text()):
   if not link.startswith(('https:','http:','#')):assert (path.parent/link.split('#')[0]).exists(),link
 subprocess.check_call(['git','diff','--check'],cwd=r)
 print('PASS471 canonical objects preserved;8 INT-009 readiness items;consistent audit metadata')
 print('PASS12 public HTTP observations and checked source hashes;Android/iOS configuration assertions')
 print('PASSno mobile runtime/build/signing or website changes;same branch;main unchanged;report links and whitespace')
+
+policy=json.loads((b/'approved-link-scope.json').read_text());identity=json.loads((b/'identity-discovery.json').read_text());certs=json.loads((b/'local-debug-certificates.json').read_text())['records']
+assert policy['canonical_host']=='www.usebonde.com' and policy['scheme']=='https'
+assert policy['path_scope']=='read_only' and policy['fallback']=='website'
+assert g['current_finding_progress']['INT-009']['approved_link_scope']==policy
+assert identity['android']['production_app_signing_sha256'] is None
+assert identity['apple']['team_id'] is None and identity['apple']['application_identifier_prefix'] is None
+assert len(certs)==2 and len({x['certificate_sha256'] for x in certs})==1
+assert all(x['classification']=='local_debug_only' and x['approved_for_production_association'] is False for x in certs)
+assert all(re.fullmatch(r'(?:[0-9A-F]{2}:){31}[0-9A-F]{2}',x['certificate_sha256']) for x in certs)
+print('PASSapproved www-only HTTPS/read-only/website fallback;debug certificates explicitly excluded;production identities remain unverified')
