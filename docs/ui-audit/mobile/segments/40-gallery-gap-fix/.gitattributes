@@ -1,0 +1,4 @@
+# Raw CLI evidence and baseline snapshots are preserved verbatim.
+checks/*.log -whitespace
+before-source/** -whitespace
+harness/archive/*.txt -whitespace

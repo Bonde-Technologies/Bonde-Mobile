@@ -10,6 +10,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/services/biometric_enrollment_recovery.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/bonde_heading.dart';
 import 'biometric_enrollment_scope.dart';
 
 /// The biometric option the user wants to enroll. Selection alone neither
@@ -218,7 +219,7 @@ class _EnableBiometricsScreenState extends State<EnableBiometricsScreen>
                         const SizedBox(height: 12),
                         Semantics(
                           header: true,
-                          child: const Text(
+                          child: const BondeHeading(
                             'Enable Biometrics',
                             style: TextStyle(
                               fontFamily: 'Geist',

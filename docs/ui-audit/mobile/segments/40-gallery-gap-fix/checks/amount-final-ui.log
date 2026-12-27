@@ -1,0 +1,323 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: Enable Biometrics keeps words whole at 320px/200%
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: Verification Not Completed keeps words whole at 320px/200%
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: No transactions yet keeps words whole at 320px/200%
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦125,000.50 retains precision, text scale and readable horizontal access
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: -₦9,999,999,999.99 retains precision, text scale and readable horizontal access
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦0.00 retains precision, text scale and readable horizontal access
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: (tearDownAll)
+00:32 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:44 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home refreshes the wallet after returning from an external deposit
+00:46 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: a partial load displays a stale-information notice
+00:48 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: notification bell updates when unread notifications change
+00:51 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home composer accepts a draft and sends only on explicit submission
+00:55 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: greets the user and shows the balance and recent activity
+00:56 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders every quick action
+00:57 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the label sits outside the icon tile
+00:58 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: quick-action tiles use the measured Figma dimensions
+00:58 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: a quick action navigates to its placeholder route
+00:59 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the bell goes straight to notifications when permitted
+01:00 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the bell opens the pre-prompt when notifications are off
+01:01 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: hides the verification banner once email is verified
+01:01 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: shows the verification banner when email is unverified
+01:02 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Verify posts the profile email and shows success feedback
+01:03 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: surfaces an API error when verification resend fails
+01:05 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner is absent once the phone is verified
+01:06 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner shows when the phone is unverified
+01:06 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner sits above the quick actions
+01:06 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner uses the biometrics security asset for its icon
+01:07 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner Verify opens the phone verification flow
+01:08 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner comes back after the user skips verification
+01:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner is not shown alongside the email banner twice over
+01:09 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner is absent once the identity is verified
+01:09 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner shows when the identity is unverified
+01:10 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner Verify opens the identity verification flow
+01:10 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the insight card states the card spend roll-up
+01:11 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: falls back to honest copy when no card limit exists
+01:11 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: transaction badges reflect status and approval
+01:12 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: an empty feed renders the empty state, not an error
+01:12 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: a failing section degrades without blanking the screen
+01:12 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: shows an error view with retry when everything fails
+01:13 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: tapping a transaction opens its detail route
+01:14 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: pull to refresh reloads the feed
+01:15 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the feed is wrapped in a RefreshIndicator
+01:15 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a small phone
+01:16 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a tablet
+01:26 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/receipt_amount_layout_test.dart: 125000.50: complete receipt amount at 320px/200%, exporting=false
+01:30 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/receipt_amount_layout_test.dart: 125000.50: complete receipt amount at 320px/200%, exporting=true
+01:31 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/receipt_amount_layout_test.dart: -9999999999.99: complete receipt amount at 320px/200%, exporting=false
+01:31 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/receipt_amount_layout_test.dart: -9999999999.99: complete receipt amount at 320px/200%, exporting=true
+01:35 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: (setUpAll)
+01:35 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+01:44 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844
+01:47 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 390x844
+01:50 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 390x844
+01:53 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 320x568
+01:55 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568
+01:58 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 320x568
+02:00 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 320x568
+02:02 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 360x640-text150
+02:06 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 360x640-text150
+02:08 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 360x640-text150
+02:11 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 360x640-text150
+02:14 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 414x896
+02:27 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 414x896
+02:36 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 414x896
+02:39 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 414x896
+02:41 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 430x932-text200
+02:43 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 430x932-text200
+02:47 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 430x932-text200
+02:49 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 430x932-text200
+02:52 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 568x320-landscape
+02:54 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 568x320-landscape
+02:57 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 568x320-landscape
+02:59 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 568x320-landscape
+03:02 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 600x960-foldable
+03:07 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 600x960-foldable
+03:11 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 600x960-foldable
+03:14 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 600x960-foldable
+03:18 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 320x568-text200
+03:21 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568-text200
+03:24 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 320x568-text200
+03:26 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 320x568-text200
+03:29 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 844x390-notched
+03:31 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched
+03:34 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 844x390-notched
+03:37 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched
+03:39 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 844x390-notched-text200
+03:42 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched-text200
+03:47 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 844x390-notched-text200
+03:49 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched-text200
+03:52 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844-keyboard
+03:55 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844-keyboard
+03:58 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell empty 390x844-keyboard
+04:00 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell long-copy 390x844-keyboard
+04:10 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state loading 390x844
+04:16 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state stale 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+04:18 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state failure 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+04:19 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state partial 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+04:20 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state hidden 390x844
+04:22 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state loading 320x568-text200
+04:23 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state stale 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+04:25 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state failure 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+04:26 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state partial 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+04:28 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: after full shell state hidden 320x568-text200
+04:31 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/20-home-complete_test.dart: (tearDownAll)
+04:32 +101: All tests passed!

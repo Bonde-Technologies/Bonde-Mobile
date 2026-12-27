@@ -180,4 +180,29 @@ void main() {
     }
     expect(selected, [0, 1, 99, 2, 3]);
   });
+  testWidgets(
+    'large-text navigation reveals selected destination on open and change',
+    (tester) async {
+      setDesignSize(tester);
+      tester.view.physicalSize = const Size(320, 568);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      mockImageAssets(tester);
+      await tester.pumpWidget(
+        wrap(currentIndex: 3, onDestinationSelected: (_) {}),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Transaction').hitTestable(), findsOneWidget);
+      expect(
+        tester.widget<Scrollbar>(find.byType(Scrollbar)).thumbVisibility,
+        true,
+      );
+      await tester.pumpWidget(
+        wrap(currentIndex: 0, onDestinationSelected: (_) {}),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Home').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

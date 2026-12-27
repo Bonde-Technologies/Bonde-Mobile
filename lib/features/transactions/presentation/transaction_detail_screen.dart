@@ -8,6 +8,7 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/utils/date_helpers.dart';
+import '../../../core/widgets/bonde_amount.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
@@ -238,9 +239,9 @@ class TransactionHeading extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
+        BondeAmount(
           transaction.signedAmount,
-          textAlign: TextAlign.center,
+          center: true,
           style: const TextStyle(
             fontFamily: 'Inter',
             fontSize: 28,

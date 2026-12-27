@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../utils/responsive.dart';
 import 'app_palette.dart';
 
+
 /// Central ThemeData factory for the account’s selected appearance.
 abstract final class BondeTheme {
   static TextTheme _compactTextTheme(ThemeData base) {
@@ -160,7 +161,12 @@ abstract final class BondeTheme {
           ),
           // Size is set per-instance by `BondeButton`, which scales it with the
           // platform font; only the weight belongs here.
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: 'Geist',
+            fontFamilyFallback: ['Inter'],
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(

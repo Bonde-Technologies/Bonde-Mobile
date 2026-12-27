@@ -1,0 +1,269 @@
+{
+  "explanation": "The current-widget reminder test used an inherited helper whose output path pointed to the prior segment. These actual new PNG bytes are relocated to the new segment, and all 44 historical bytes were restored exactly from 65df6903. The helper now imports this segment\u2019s local output function. No UI pixels were retouched.",
+  "captures": [
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-after-date.png",
+      "current_sha256": "1c872fdd9d40215bc49bc54f8d22839ebb1e5fbea26aa4c13536127f53bdea3f",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-after-date.png",
+      "restored_sha256": "9295d733b4525484abb6ead4576711617790cb8553ab14ee2f83f039ee8385c2"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-cancelled.png",
+      "current_sha256": "550c25fc1b8aa33d7099b992c8bfbcfd50e87d3b66865ce8dbb0061d9d2e4c7c",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-cancelled.png",
+      "restored_sha256": "ad48b344e207eee95ddac068227c68b046fa49d324946acdf1dfa6d8c9347e22"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-confirmation.png",
+      "current_sha256": "e4dfcfd09ee658373ccfa6c96d256662f07d8742b93ec9bcd9a797a9bfc61042",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-confirmation.png",
+      "restored_sha256": "1d18b14f226a723665ff3dbb32823a5486db9dc20f3b9dd6512d2122de960605"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-date.png",
+      "current_sha256": "ae0bb13d19d68f3638779ff36263e70301cd6480dc4c65bbc6d75ef9672f8cb6",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320-bill-reminder-date.png",
+      "restored_sha256": "8152551b8d9f2fc3c1796134a30e5198a496c977043dcb96b20bd0e4c6d902c1"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-after-date.png",
+      "current_sha256": "dce86a4641968d848a113b7c1db1c17468dc35c523b2d9bc718df857d680df6c",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-after-date.png",
+      "restored_sha256": "66ae084c97d7ee4f42efefe00a78316911eb3328694446c69bdbdd55fecbf407"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-cancelled.png",
+      "current_sha256": "c3c400554698a5a4158fc6259914b9fb7d96a3ba4d4720e1c312a322732a52c4",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-cancelled.png",
+      "restored_sha256": "95d7c9a0cacbce88aa49eccae1161a07a5a006b539814df764434740262a2fa4"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-confirmation.png",
+      "current_sha256": "81be2b662a17fd09c661fa01a99bf88b7e0984fedbd6c50fc607647ce4dc0a4a",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-confirmation.png",
+      "restored_sha256": "c6192f57fd3ce511f99f339ca79feb5314a682fc43ac93e1abdb5d28ea1fd9df"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-date.png",
+      "current_sha256": "2d81a42b56be5915aad04570a114e48abe8196dd6856f07539b77350e8d1471e",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/320200-bill-reminder-date.png",
+      "restored_sha256": "e81c9d13639bf53806f51f28e99433cc768ef99a95371f0778bda1cbeafe13ab"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-after-date.png",
+      "current_sha256": "700ef62e2a0d7eb4d1ef2bc96d2acbb1b1e56076e1d737d642b99bd7d618ac27",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-after-date.png",
+      "restored_sha256": "a907a5476bd3f3ec40e58e00587a92fd6e0708590dbd305a54b73843b7c67b68"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-cancelled.png",
+      "current_sha256": "4713da1dcc02a12e6745b66361cb766d4b5bb800fe02b7c2b0531b4da4785b48",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-cancelled.png",
+      "restored_sha256": "0a811ad61bf837591b6efab72f56caa855c10e1c25725a18a35b44554ddb90b3"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-confirmation.png",
+      "current_sha256": "9bf30a92ae084a8a6934d08b44a0219e03fdea778377be1eaa4c1f8365fbb1fd",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-confirmation.png",
+      "restored_sha256": "23bd22b21a405cdb929ed217c79a4d1819d692ee8ecbfb717e01c8dcca355dba"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-date.png",
+      "current_sha256": "965ffb10f63fac72bdb93662d8dd6c83c7cd3f7536a6aaa18fa502b40c1c9451",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/360150-bill-reminder-date.png",
+      "restored_sha256": "0ed902682100dd746a217c3f59ed21f0ca0e2e614cad86f1d0a7697e40188bef"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-after-date.png",
+      "current_sha256": "2492a60ee69794914780bab8a2860e7e7857f798302180bfb26e241ebe46f58b",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-after-date.png",
+      "restored_sha256": "902564f0a71d8bfca6f6a64b9662ea0fb16c4ed5dafee65b1cfc282d268e0f13"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-cancelled.png",
+      "current_sha256": "3fd66bcc02de4f97597b303e4ce44b439ff9e32f6f2536357ecb79ebd5d31517",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-cancelled.png",
+      "restored_sha256": "bbe510cfdb82ff8b483a14d4b3ea7c66ce97f608fdaa8f60b02414728a686ec5"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-confirmation.png",
+      "current_sha256": "7d47925a041d98a15e4c9a16979fa41d13bb99aa36972ee0f3acbd24e0fa325c",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-confirmation.png",
+      "restored_sha256": "e5fc174c0a663b2fac66cc552b15b64e7f9359b54118b089e4d7d345acdcb04a"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-date.png",
+      "current_sha256": "745b5b39afbd11219771183e91eefa7d6ee309083dcd577221ab7d7d43bbeb3a",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/390-bill-reminder-date.png",
+      "restored_sha256": "674a497ac22af8d87a52213e209d74d04b62502e6a90a59b89d661cb9f9fc416"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-after-date.png",
+      "current_sha256": "eb3d7f628a92dab70ab90be50feabd41677a2be9455bc92b298fedefa4382088",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-after-date.png",
+      "restored_sha256": "f2dafba9ed5afd9e4aa9abbf721d57e94979b1cf9fa744609a464af41e97bdb3"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-cancelled.png",
+      "current_sha256": "2233c0c5b7f2eb5538567302fa0f58f868aba09b2cfa097d193a0f286f2f0575",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-cancelled.png",
+      "restored_sha256": "22e52751a9a873e21d6863063fd3150781cdcc9ceda5cff3480e7f73abe9812b"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-confirmation.png",
+      "current_sha256": "aa0d308c2e947a9b281742e2e4a494f393c1ec934521d5e4c500e63a648a4b31",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-confirmation.png",
+      "restored_sha256": "dc51bcac80b855a171d95f9acda05c88efd6af9bf9f81001bffd064cf639f1e0"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-date.png",
+      "current_sha256": "92a2fdb867f39100bd407351ec62cef6d5ac477c3b775fe97b9c432108828fc9",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/414-bill-reminder-date.png",
+      "restored_sha256": "8993b87100595fa258c1960cd561b36eb40f65cf73eefa1a6c368a395e13c436"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-after-date.png",
+      "current_sha256": "9fa63196c3dfb8eaeb8890156a53645f664d7db68900b7f5afbce10b94f13f5f",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-after-date.png",
+      "restored_sha256": "32ad0b566ec798c6dec641d2dba06dca9e0a08c4f3d8f9a0f7e00427e2bcb3a8"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-cancelled.png",
+      "current_sha256": "32723039d98d09e81e2955058ce7d3573bc4780717495707bc9924ed8298cf13",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-cancelled.png",
+      "restored_sha256": "2e515998b4a21f2cff6e3bc787d8d7027de5b624f93c71daab30f4a289dd38dd"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-confirmation.png",
+      "current_sha256": "a46f4ddfc770dca9547938b64abbe06733625cc6841788e4d114b179d73b0b53",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-confirmation.png",
+      "restored_sha256": "418d4ea65bb90f5242d16be4f204005b70e7b9be8dc7e8c003f8dba5c0d52bdb"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-date.png",
+      "current_sha256": "21fd14423b1c9bafb805189f4800c3ded25c8047f2f1d224d81c3dace0dc5ba8",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/430200-bill-reminder-date.png",
+      "restored_sha256": "7a12b754b1707265271ee2614453f9ef6e74ebc5fa4ca0a53443d6bea63546bd"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-after-date.png",
+      "current_sha256": "ecd11724ba0d08e906dff584ec59e1e2b4e08c632c9a02c709fc14ebe28d01cc",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-after-date.png",
+      "restored_sha256": "1beb5a8174ea8c8d81a78bc447def59c1b68e1292acaad168e597649d728c5a4"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-cancelled.png",
+      "current_sha256": "c31d161b2b79a70f5ccf55eefb3652935f8310646215bc83d17194b258ce4254",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-cancelled.png",
+      "restored_sha256": "49401eb90f7c40dd4f8c1440af6bf5f9aa6d23bb5b9b4ceb1d7c398746bd0038"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-confirmation.png",
+      "current_sha256": "ca9d4aa631b5742c0a43a020ccbe61e24636450fd30aa4b0eae3d443edbc1792",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-confirmation.png",
+      "restored_sha256": "5eb3102ba21a169a4612afef5eb78596128337ed2514752f3e790fb23bc0cb4a"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-date.png",
+      "current_sha256": "43b5aa44d548c513bfb137b34a802af686e69b16bb883399bc7a87d34e2cd0b7",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/foldable-bill-reminder-date.png",
+      "restored_sha256": "15e906c02904115a2906280355d2288ec5a6f62d605d294781a56787c235ccfa"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-after-date.png",
+      "current_sha256": "3aec46a54db6521a776e50aa8457c6348ac285d18b754a182cf8c8d8c9eaa8a3",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-after-date.png",
+      "restored_sha256": "c88028479c864cf7f010ce96576138fae465b8d0bccb147b457825e584fe465e"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-cancelled.png",
+      "current_sha256": "3111e3d23a9eb1fd9b37b4484eefc7008b754016841407c13eda2f31d6e5ca15",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-cancelled.png",
+      "restored_sha256": "c91e595255cfba6eecc5a9cb5a02f4cd145bf1606cc2621c1aa98c7cb611d2c5"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-confirmation.png",
+      "current_sha256": "1bdcff8919cf96f943b184e7711f44b9a9fa1b2e6f329cf0ae103da3d707ea7a",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-confirmation.png",
+      "restored_sha256": "9ed25a40bf2af6e7b6393e9f6437eda937b93e0afff8c1fb549f25d00758e375"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-date.png",
+      "current_sha256": "0ae19cbddae8a31749ec329c0cbfdd0f5d2fb83097ee012649613216fd41118e",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/keyboard-bill-reminder-date.png",
+      "restored_sha256": "70e85cd014fb562454955976cf7803934b4de285c4e1a4d32ca4faf7b6b25aee"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-after-date.png",
+      "current_sha256": "e70e1b782c2ae7354bfcdbdf93b75f654a79e7fa079f1393a9aaf62d8c7669ea",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-after-date.png",
+      "restored_sha256": "fc3b4616c1babd064e8e52b9ce1efb31be106fab1fd5e20e90fcc0149f0e207d"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-cancelled.png",
+      "current_sha256": "4a7dc5c628b6bdc87e4cfdb8c5ec4a411889d11861f7ebf001a264cc67441b27",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-cancelled.png",
+      "restored_sha256": "dec222320ad728dfe2b5b12e6565e4765956dfbda44bee1270ce0e6390fe94bc"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-confirmation.png",
+      "current_sha256": "4c5923d25793fd090c9546fd30b31c6e0246d5703fbab0fa3ce63a22617e15d1",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-confirmation.png",
+      "restored_sha256": "f522df2c11a4f254c50c4a7b6d6ad12effbf1fcdf0e7cddd2828e7ff98a8a126"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-date.png",
+      "current_sha256": "f136b75ca2a365f54b1c6b4f7b31cb940b83297b8e12438a3cc4f815cc53fa0b",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/landscape-bill-reminder-date.png",
+      "restored_sha256": "68ebb6f81ecd509829890b9ffa231e48d9d7b48a44aa6f60d2ba4d3e597c5d52"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-after-date.png",
+      "current_sha256": "7dc5aa27cac5bcfb3f2cbb3460f03521b89bbe133badaf6e520d85b20e974d35",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-after-date.png",
+      "restored_sha256": "d50cb075a25408c10d6e663fa01cc4ccb35ec26661cd15b1795a7b3f71dba2dd"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-cancelled.png",
+      "current_sha256": "5a0a44d9554c6608977b0d330be80731ae957f723db148cfcf36167641ef7b5f",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-cancelled.png",
+      "restored_sha256": "a187a304d5c1e257effe3f28ca2441839b74e58b5aae37c51f45939f907671af"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-confirmation.png",
+      "current_sha256": "20e2ccc9e5d38b2ee0bb11fef10d2dcd3333d83747433ca6b3a2b3c2f8866b5e",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-confirmation.png",
+      "restored_sha256": "b1e1d35c99a7f790d7459fab5e66423b04398dfc893a6879bc409d07783b3953"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-date.png",
+      "current_sha256": "0b3b3fcb1f42f12a30358014db10691fb514001315ff7c1079db5d1a8d64becc",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched-bill-reminder-date.png",
+      "restored_sha256": "a5f4f8188a487828c8a6e4214692439a6dc03b7cbee40806a2aaa21a6e967168"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-after-date.png",
+      "current_sha256": "48555ed35b988718f0deeca02fae165a768dde9f641086e312e8d18b5e2c1a78",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-after-date.png",
+      "restored_sha256": "060d649fec4271b9898ba5322b79bae2cee5200db20a0cef7a8a0ca3500fad8a"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-cancelled.png",
+      "current_sha256": "75926838968809d6801bf3b5b2a2e44ee80c146dba4eb23bf2fce5c7e99c9cae",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-cancelled.png",
+      "restored_sha256": "3106cf1d2fca7e887863aaf2b1e8caa056ab0cd06d8b3ee7569ab4e3c1dff584"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-confirmation.png",
+      "current_sha256": "3b6836eaefeaebe09f736e16ecbfcda3f4b533b5f58dd53e776bb055a7745850",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-confirmation.png",
+      "restored_sha256": "63ad33341476dea619f8d1d698ce5d80e136180a4698cb42a1d7a7676ce11e4c"
+    },
+    {
+      "current_capture": "docs/ui-audit/mobile/segments/40-gallery-gap-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-date.png",
+      "current_sha256": "9b9d730f0f5d8462e6934bb4906fa62d45d050507f2f7adba7e22896838459e5",
+      "restored_historical_path": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/sweep/after/33-service-orders-subscription-assistance/after/notched200-bill-reminder-date.png",
+      "restored_sha256": "5992129e941c34ff7c09b1bc33f61e54075abf5bd7d25ece4c669c493d880e0e"
+    }
+  ]
+}

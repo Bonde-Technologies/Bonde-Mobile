@@ -6,6 +6,7 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/profile_preferences.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/bonde_amount.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../home/data/home_models.dart';
 import '../data/wallet_insights.dart';
@@ -125,36 +126,34 @@ class _WalletScreenState extends State<WalletScreen>
     );
   }
 
-  Widget _action(String label, String asset, VoidCallback tap) => Expanded(
-    child: Semantics(
-      button: true,
-      label: label,
-      child: InkWell(
-        onTap: tap,
-        borderRadius: BorderRadius.circular(16),
-        child: ExcludeSemantics(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-            child: Column(
-              children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF232225),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Image.asset('assets/icons/wallet/$asset.png'),
+  Widget _action(String label, String asset, VoidCallback tap) => Semantics(
+    button: true,
+    label: label,
+    child: InkWell(
+      onTap: tap,
+      borderRadius: BorderRadius.circular(16),
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          child: Column(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF232225),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 12, height: 1.2),
-                ),
-              ],
-            ),
+                child: Image.asset('assets/icons/wallet/$asset.png'),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, height: 1.2),
+              ),
+            ],
           ),
         ),
       ),
@@ -197,14 +196,14 @@ class _WalletScreenState extends State<WalletScreen>
                           ),
                         ),
                         const SizedBox(height: 10),
-                        Text(
+                        BondeAmount(
                           prefs['hideBalances'] == true
                               ? '••••••'
                               : walletMoney(
                                   _wallet!['balance'] as String,
                                   _wallet!['currency'] as String,
                                 ),
-                          textAlign: TextAlign.center,
+                          center: true,
                           style: const TextStyle(
                             fontFamily: 'Inter',
                             fontSize: 34,
@@ -217,39 +216,86 @@ class _WalletScreenState extends State<WalletScreen>
                   ),
                 ),
                 const SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _action(
-                      'Fund wallet',
-                      'fund_wallet',
-                      () => _open(AppRoutes.fundWallet),
-                    ),
-                    _action(
-                      'Withdraw',
-                      'withdraw',
-                      () => _open(AppRoutes.withdrawWallet),
-                    ),
-                    _action(
-                      'Budgeting',
-                      'budgeting',
-                      () => walletPush<void>(
-                        context,
-                        WalletBudgetScreen(repository: _repo),
+                LayoutBuilder(
+                  builder: (context, bounds) {
+                    final actions = <Widget>[
+                      _action(
+                        'Fund wallet',
+                        'fund_wallet',
+                        () => _open(AppRoutes.fundWallet),
                       ),
-                    ),
-                    _action(
-                      'Analytics',
-                      'analytics',
-                      () => walletPush<void>(
-                        context,
-                        WalletAnalyticsScreen(
-                          repository: _repo,
-                          currency: _wallet!['currency'] as String,
+                      _action(
+                        'Withdraw',
+                        'withdraw',
+                        () => _open(AppRoutes.withdrawWallet),
+                      ),
+                      _action(
+                        'Budgeting',
+                        'budgeting',
+                        () => walletPush<void>(
+                          context,
+                          WalletBudgetScreen(repository: _repo),
                         ),
                       ),
-                    ),
-                  ],
+                      _action(
+                        'Analytics',
+                        'analytics',
+                        () => walletPush<void>(
+                          context,
+                          WalletAnalyticsScreen(
+                            repository: _repo,
+                            currency: _wallet!['currency'] as String,
+                          ),
+                        ),
+                      ),
+                    ];
+                    const labels = [
+                      'Fund wallet',
+                      'Withdraw',
+                      'Budgeting',
+                      'Analytics',
+                    ];
+                    final style = DefaultTextStyle.of(
+                      context,
+                    ).style.merge(const TextStyle(fontSize: 12, height: 1.2));
+                    double wordWidth = 60;
+                    for (final label in labels) {
+                      for (final text in label.split(' ')) {
+                        final painter = TextPainter(
+                          text: TextSpan(text: text, style: style),
+                          textDirection: Directionality.of(context),
+                          textScaler: MediaQuery.textScalerOf(context),
+                        )..layout();
+                        final width = painter.width + 8;
+                        if (width > wordWidth) wordWidth = width;
+                        painter.dispose();
+                      }
+                    }
+                    if (wordWidth * 4 <= bounds.maxWidth) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final action in actions) Expanded(child: action),
+                        ],
+                      );
+                    }
+                    final columns = wordWidth * 2 + 12 <= bounds.maxWidth
+                        ? 2
+                        : 1;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (final action in actions)
+                          SizedBox(
+                            width:
+                                (bounds.maxWidth - 12 * (columns - 1)) /
+                                columns,
+                            child: action,
+                          ),
+                      ],
+                    );
+                  },
                 ),
                 const SizedBox(height: 20),
                 ValueListenableBuilder<Map<String, dynamic>>(

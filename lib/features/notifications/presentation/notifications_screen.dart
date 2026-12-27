@@ -24,6 +24,7 @@ import '../data/notification_item.dart';
 import '../notification_cubit.dart';
 import 'notification_card.dart';
 
+
 /// The in-app notification feed: All/Unread tabs (server-filtered), a
 /// paged, pull-to-refreshable list of cards. Approval alerts open the existing
 /// owned Approval Center review and passcode flow; notification metadata never
@@ -286,62 +287,67 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               color: const Color(0xFF232225),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Row(
-              children: [
-                for (final tab in [false, true])
-                  Expanded(
-                    child: Semantics(
-                      selected: _showUnread == tab,
-                      child: TextButton(
-                        style: TextButton.styleFrom(
-                          minimumSize: const Size(44, 44),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 12,
-                          ),
-                          backgroundColor: _showUnread == tab
-                              ? const Color(0xFF35251F)
-                              : Colors.transparent,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(9),
-                          ),
-                        ),
-                        onPressed: () => _switchTab(tab),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 8,
-                          children: [
-                            Text(
-                              tab ? 'Unread' : 'All Notifications',
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
+            child: LayoutBuilder(
+              builder: (context, bounds) => Wrap(
+                children: [
+                  for (final tab in [false, true])
+                    SizedBox(
+                      width: MediaQuery.textScalerOf(context).scale(14) > 20
+                          ? bounds.maxWidth
+                          : bounds.maxWidth / 2,
+                      child: Semantics(
+                        selected: _showUnread == tab,
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(44, 44),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 12,
                             ),
-                            if (tab && count != null && count > 0)
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 7,
-                                  vertical: 2,
-                                ),
-                                decoration: const BoxDecoration(
-                                  color: Brand.primary,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  '$count',
-                                  style: const TextStyle(fontSize: 12),
+                            backgroundColor: _showUnread == tab
+                                ? const Color(0xFF35251F)
+                                : Colors.transparent,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                          ),
+                          onPressed: () => _switchTab(tab),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 8,
+                            children: [
+                              Text(
+                                tab ? 'Unread' : 'All Notifications',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
-                          ],
+                              if (tab && count != null && count > 0)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7,
+                                    vertical: 2,
+                                  ),
+                                  decoration: const BoxDecoration(
+                                    color: Brand.primary,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Text(
+                                    '$count',
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
           if (count == null && state is NotificationsLoaded)

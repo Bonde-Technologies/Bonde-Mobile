@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/services/biometric_outcome.dart';
 import '../../../../core/theme/app_palette.dart';
+import '../../../../core/widgets/bonde_heading.dart';
 
 /// A result is settled once, irrespective of primary/close/barrier/Back/drag.
 enum BiometricSheetResult { primary, dismissed }
@@ -181,7 +182,7 @@ class _BiometricResultBottomSheetState
                             Semantics(
                               header: true,
                               liveRegion: true,
-                              child: Text(
+                              child: BondeHeading(
                                 widget.issue?.title ??
                                     (success
                                         ? 'Biometrics Enabled'

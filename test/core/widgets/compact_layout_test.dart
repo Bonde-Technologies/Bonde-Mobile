@@ -65,7 +65,7 @@ void main() {
         final field = tester.getSize(find.byType(TextField));
         final button = tester.getSize(find.byType(FilledButton));
         expect(field.height, inInclusiveRange(48, 56));
-        expect(button.height, 48);
+        expect(button.height, 56);
         expect(
           tester.getSize(find.byTooltip('Show')).height,
           greaterThanOrEqualTo(48),

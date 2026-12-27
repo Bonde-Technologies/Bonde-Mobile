@@ -21,6 +21,7 @@ import 'transaction_ownership.dart';
 import 'transaction_skeletons.dart';
 import 'transaction_style.dart';
 
+
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key, this.repository});
   final TransactionsRepository? repository;
@@ -255,7 +256,12 @@ class _EmptyTransactionsState extends StatelessWidget {
             color: TransactionColors.muted,
             height: 1.4,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.textScalerOf(context).scale(1) > 1.3
+                ? 12
+                : 24,
+            vertical: 32,
+          ),
           action: filtered
               ? null
               : Center(

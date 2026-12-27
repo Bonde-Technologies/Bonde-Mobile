@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
@@ -11,18 +9,8 @@ import 'bonde_processing_scope.dart';
 /// Variants: `primary` (brand orange), `outlined`, `text`. Shows an inline
 /// spinner while [isLoading] and blocks taps while loading or disabled.
 ///
-/// ## Text containment
-///
-/// The label is guaranteed to stay inside the button at any platform font
-/// scale and on any viewport:
-///
-///  * the button's minimum height is derived from the *scaled* font size
-///    ([BondeMetrics.fitTextHeight]) rather than a fixed pixel height, so the
-///    label can never be clipped vertically;
-///  * the label is wrapped in a [FittedBox] that scales it down when it is too
-///    wide, instead of truncating it with an ellipsis. A truncated label reads
-///    as a different, shorter action, which is worse than slightly smaller
-///    text — and a button that clips its own label is worse still.
+/// Labels wrap at the requested OS text scale. The reference baseline is
+/// 56px; longer labels grow the button instead of being scaled down.
 class BondeButton extends StatelessWidget {
   const BondeButton.primary({
     super.key,
@@ -91,16 +79,11 @@ class BondeButton extends StatelessWidget {
   static const double _labelSize = 16;
 
   /// Vertical breathing room around the label, in design dp.
-  static const double _verticalPadding = 8;
+  static const double _verticalPadding = 16;
 
   @override
   Widget build(BuildContext context) {
     final bool enabled = onPressed != null && !isLoading;
-
-    final double height = context.fitTextHeight(
-      labelFontSize,
-      verticalPadding: _verticalPadding * 2,
-    );
 
     // The spinner is square, so it must scale with width, not height.
     final double indicatorSize = context.dsW(20);
@@ -124,42 +107,32 @@ class BondeButton extends StatelessWidget {
           SizedBox(width: context.dsW(8)),
         ],
         Flexible(
-          child: FittedBox(
-            // Scale down rather than truncate. `scaleDown` never enlarges, so
-            // a short label keeps its intended size.
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: context.dsSp(labelFontSize),
-                fontFamily: Theme.of(context).textTheme.labelLarge?.fontFamily,
-              ),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: labelFontSize,
+              height: 1.25,
+              fontWeight: FontWeight.w600,
+              fontFamily: 'Geist',
+              fontFamilyFallback: const ['Inter'],
             ),
           ),
         ),
       ],
     );
 
-    // Only the *minimum* grows with the font: a label that fits keeps the
-    // compact height it has at the default scale, so this changes nothing for
-    // the common case.
     final Size minimumSize = Size(
       0,
-      math.max(kMinInteractiveDimension, height),
+      _variant == _BondeButtonVariant.text ? 48 : 56,
     );
     final EdgeInsets padding = EdgeInsets.symmetric(
-      horizontal: context.dsW(expanded ? 20 : 12),
-      vertical: context.dsH(_verticalPadding),
+      horizontal: expanded ? 20 : 12,
+      vertical: _verticalPadding,
     );
-
-    final shape = borderRadius == null
-        ? null
-        : RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.dsR(borderRadius!)),
-          );
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(borderRadius ?? 28),
+    );
     return BondeProcessingScope(
       isProcessing: isLoading && showProcessing,
       child: switch (_variant) {

@@ -10,6 +10,7 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/bonde_amount.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_load_more_indicator.dart';
@@ -256,7 +257,10 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen>
               children: [
                 RepaintBoundary(
                   key: _receiptKey,
-                  child: TransactionReceiptPaper(transaction: _transaction!),
+                  child: TransactionReceiptPaper(
+                    transaction: _transaction!,
+                    exporting: _sharing,
+                  ),
                 ),
                 const SizedBox(height: 28),
                 Flex(
@@ -344,8 +348,18 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen>
 
 /// Printer slot and paper are captured together for image/PDF sharing.
 class TransactionReceiptPaper extends StatelessWidget {
-  const TransactionReceiptPaper({super.key, required this.transaction});
+  const TransactionReceiptPaper({
+    super.key,
+    required this.transaction,
+    this.exporting = false,
+  });
   final TransactionRecord transaction;
+  final bool exporting;
+  static const amountStyle = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 28,
+    fontWeight: FontWeight.w600,
+  );
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -406,15 +420,24 @@ class TransactionReceiptPaper extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  Text(
-                    transaction.formattedAmount,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 28,
-                      fontWeight: FontWeight.w600,
+                  if (exporting)
+                    // The shared document must include the entire amount,
+                    // irrespective of the on-screen horizontal scroll offset.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        transaction.formattedAmount,
+                        softWrap: false,
+                        textScaler: TextScaler.noScaling,
+                        style: amountStyle,
+                      ),
+                    )
+                  else
+                    BondeAmount(
+                      transaction.formattedAmount,
+                      center: true,
+                      style: amountStyle,
                     ),
-                  ),
                   const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

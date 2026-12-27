@@ -1,6 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../approvals/presentation/approval_action_owner.dart';
@@ -266,14 +269,14 @@ class _HostedCheckoutScreenState extends State<HostedCheckoutScreen>
                         : _error!,
                   ),
                   const SizedBox(height: 24),
-                  FilledButton(
+                  BondeButton.primary(
                     onPressed: () {
                       if (ModalRoute.of(context)?.isCurrent == true &&
                           Navigator.canPop(context)) {
                         Navigator.pop(context);
                       }
                     },
-                    child: const Text('Return to purchase'),
+                    label: 'Return to purchase',
                   ),
                 ],
               ),

@@ -955,6 +955,8 @@ void main() {
       const Offset(0, -500),
     );
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('70 credits'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('70 credits'));
     await tester.pumpAndSettle();
     expect(tester.getCenter(action), before);

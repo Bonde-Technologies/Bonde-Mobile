@@ -1,0 +1,6 @@
+{
+  "exit_code": 143,
+  "suite_reported_failures": 4,
+  "status": "superseded_by_final_run",
+  "explanation": "Three assertions referred to the old widget sizing/scroll structure; the last-pack test needed to reveal the now-taller card before tapping. Corrected for the new contract. Outer process time limit occurred after the complete suite report."
+}

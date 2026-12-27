@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-
 import 'package:flutter/semantics.dart';
 
 import '../theme/app_palette.dart';
@@ -19,7 +18,7 @@ class BondeNavItem {
 /// Fully controlled — the parent owns the selected index via [currentIndex]
 /// and [onDestinationSelected]. The center button (rendered with the brand
 /// logomark) is optional and reports taps through [onActionTap].
-class BondeBottomNavBar extends StatelessWidget {
+class BondeBottomNavBar extends StatefulWidget {
   const BondeBottomNavBar({
     super.key,
     required this.currentIndex,
@@ -55,13 +54,49 @@ class BondeBottomNavBar extends StatelessWidget {
   final Color activeBackgroundColor;
 
   @override
+  State<BondeBottomNavBar> createState() => _BondeBottomNavBarState();
+}
+
+class _BondeBottomNavBarState extends State<BondeBottomNavBar> {
+  final scrollController = ScrollController();
+  final destinationKeys = <int, GlobalKey>{};
+
+  void revealSelected() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final target = destinationKeys[widget.currentIndex]?.currentContext;
+      if (target != null) {
+        Scrollable.ensureVisible(target, alignment: .5);
+      }
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    revealSelected();
+  }
+
+  @override
+  void didUpdateWidget(covariant BondeBottomNavBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentIndex != widget.currentIndex) revealSelected();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final padding = MediaQuery.paddingOf(context);
       final width = math.min(600.0, constraints.maxWidth - padding.horizontal);
       final widths = <double>[];
       var labelHeight = 16.0;
-      for (final item in items) {
+      for (final item in widget.items) {
         final painter = TextPainter(
           text: TextSpan(
             text: item.label,
@@ -81,11 +116,11 @@ class BondeBottomNavBar extends StatelessWidget {
       }
       final minimumWidth = widths.fold(84.0, (sum, item) => sum + item);
       final layoutWidth = math.max(width, minimumWidth);
-      final extra = (layoutWidth - minimumWidth) / items.length;
+      final extra = (layoutWidth - minimumWidth) / widget.items.length;
       final contentHeight = math.max(64.0, 24 + 4 + labelHeight + 16);
       return DecoratedBox(
         decoration: BoxDecoration(
-          color: backgroundColor,
+          color: widget.backgroundColor,
           border: Border(
             top: BorderSide(color: Colors.white.withValues(alpha: .0824)),
           ),
@@ -102,72 +137,87 @@ class BondeBottomNavBar extends StatelessWidget {
             child: SizedBox(
               width: width,
               height: contentHeight,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: SizedBox(
-                  width: layoutWidth,
-                  height: contentHeight,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: FocusTraversalGroup(
-                      policy: OrderedTraversalPolicy(),
-                      child: Row(
-                        children: [
-                          for (var slot = 0; slot < items.length + 1; slot++)
-                            if (slot == 2)
-                              FocusTraversalOrder(
-                                order: const NumericFocusOrder(2),
-                                child: Semantics(
-                                  sortKey: const OrdinalSortKey(2),
-                                  label: 'Talk to Bonde',
-                                  button: true,
-                                  enabled: onActionTap != null,
-                                  child: Tooltip(
-                                    message: 'Talk to Bonde',
-                                    child: Material(
-                                      color: activeBackgroundColor,
-                                      shape: const CircleBorder(),
-                                      child: InkWell(
-                                        key: const Key('bonde-nav-action'),
-                                        onTap: onActionTap,
-                                        customBorder: const CircleBorder(),
-                                        child: SizedBox(
-                                          width: 52,
-                                          height: 52,
-                                          child: Center(
-                                            child: Image.asset(
-                                              'assets/icons/navbar/logomark.png',
-                                              width: 28,
-                                              height: 28,
-                                              excludeFromSemantics: true,
+              child: Scrollbar(
+                controller: scrollController,
+                thumbVisibility: minimumWidth > width,
+                child: SingleChildScrollView(
+                  controller: scrollController,
+                  scrollDirection: Axis.horizontal,
+                  child: SizedBox(
+                    width: layoutWidth,
+                    height: contentHeight,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: FocusTraversalGroup(
+                        policy: OrderedTraversalPolicy(),
+                        child: Row(
+                          children: [
+                            for (
+                              var slot = 0;
+                              slot < widget.items.length + 1;
+                              slot++
+                            )
+                              if (slot == 2)
+                                FocusTraversalOrder(
+                                  order: const NumericFocusOrder(2),
+                                  child: Semantics(
+                                    sortKey: const OrdinalSortKey(2),
+                                    label: 'Talk to Bonde',
+                                    button: true,
+                                    enabled: widget.onActionTap != null,
+                                    child: Tooltip(
+                                      message: 'Talk to Bonde',
+                                      child: Material(
+                                        color: widget.activeBackgroundColor,
+                                        shape: const CircleBorder(),
+                                        child: InkWell(
+                                          key: const Key('bonde-nav-action'),
+                                          onTap: widget.onActionTap,
+                                          customBorder: const CircleBorder(),
+                                          child: SizedBox(
+                                            width: 52,
+                                            height: 52,
+                                            child: Center(
+                                              child: Image.asset(
+                                                'assets/icons/navbar/logomark.png',
+                                                width: 28,
+                                                height: 28,
+                                                excludeFromSemantics: true,
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              )
-                            else
-                              SizedBox(
-                                width:
-                                    widths[slot < 2 ? slot : slot - 1] + extra,
-                                child: FocusTraversalOrder(
-                                  order: NumericFocusOrder(slot.toDouble()),
-                                  child: _NavItem(
-                                    index: slot < 2 ? slot : slot - 1,
-                                    item: items[slot < 2 ? slot : slot - 1],
-                                    isSelected:
-                                        currentIndex ==
-                                        (slot < 2 ? slot : slot - 1),
-                                    activeColor: activeColor,
-                                    inactiveColor: inactiveColor,
-                                    onTap: onDestinationSelected,
-                                    order: slot,
+                                )
+                              else
+                                SizedBox(
+                                  key: destinationKeys.putIfAbsent(
+                                    slot < 2 ? slot : slot - 1,
+                                    GlobalKey.new,
+                                  ),
+                                  width:
+                                      widths[slot < 2 ? slot : slot - 1] +
+                                      extra,
+                                  child: FocusTraversalOrder(
+                                    order: NumericFocusOrder(slot.toDouble()),
+                                    child: _NavItem(
+                                      index: slot < 2 ? slot : slot - 1,
+                                      item: widget
+                                          .items[slot < 2 ? slot : slot - 1],
+                                      isSelected:
+                                          widget.currentIndex ==
+                                          (slot < 2 ? slot : slot - 1),
+                                      activeColor: widget.activeColor,
+                                      inactiveColor: widget.inactiveColor,
+                                      onTap: widget.onDestinationSelected,
+                                      order: slot,
+                                    ),
                                   ),
                                 ),
-                              ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),

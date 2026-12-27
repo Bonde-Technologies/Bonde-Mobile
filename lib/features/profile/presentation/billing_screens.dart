@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/router/app_routes.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../approvals/presentation/approval_action_owner.dart';
 import 'billing_common.dart';
 import 'payment_method_screens.dart';
@@ -432,19 +433,22 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
               checked: selected == pack['id'],
               inMutuallyExclusiveGroup: true,
               child: InkWell(
-                borderRadius: BorderRadius.circular(context.dsR(16)),
+                borderRadius: BorderRadius.circular(16),
                 onTap: () => setState(() => selected = pack['id'] as String),
                 child: Container(
-                  margin: EdgeInsets.only(bottom: context.dsH(16)),
-                  padding: EdgeInsets.all(context.dsW(20)),
+                  constraints: BoxConstraints(
+                    minHeight: selected == pack['id'] ? 127 : 147,
+                  ),
+                  margin: const EdgeInsets.only(bottom: 16),
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: Theme.of(context).brightness == Brightness.dark
                         ? const Color(0xFF1B1B1D)
                         : Theme.of(context).colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(context.dsR(16)),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: selected == pack['id']
-                          ? Colors.deepOrange
+                          ? Brand.primary
                           : Theme.of(context).colorScheme.outlineVariant,
                     ),
                   ),
@@ -454,41 +458,42 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
                       SizedBox(
                         width: double.infinity,
                         child: Wrap(
-                          spacing: context.dsW(16),
-                          runSpacing: context.dsH(8),
+                          spacing: 16,
+                          runSpacing: 8,
                           alignment: WrapAlignment.spaceBetween,
                           children: [
                             Text(
                               pack == packs.first
                                   ? 'Starter pack'
                                   : 'Larger pack',
-                              style: TextStyle(
-                                color: Colors.deepOrange,
-                                fontSize: context.dsSp(12),
+                              style: const TextStyle(
+                                color: Brand.primary,
+                                fontSize: 12,
                               ),
                             ),
                             Text(
                               billingMoney(pack['amount']),
-                              style: TextStyle(
-                                fontSize: context.dsSp(16),
+                              style: const TextStyle(
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(height: context.dsH(12)),
+                      SizedBox(height: selected == pack['id'] ? 6 : 16),
                       Text(
                         '${pack['credits']} credits',
-                        style: TextStyle(
-                          fontSize: context.dsSp(24),
+                        style: const TextStyle(
+                          fontSize: 28,
+                          height: 1,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      SizedBox(height: context.dsH(6)),
+                      SizedBox(height: selected == pack['id'] ? 6 : 16),
                       Text(
                         '${billingMoney((double.parse('${pack['amount']}') / (pack['credits'] as num)).toStringAsFixed(2))} per credit',
-                        style: TextStyle(fontSize: context.dsSp(11)),
+                        style: const TextStyle(fontSize: 12),
                       ),
                     ],
                   ),

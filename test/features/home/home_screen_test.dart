@@ -865,7 +865,14 @@ void main() {
     await pumpHome(tester);
 
     expect(find.byType(RefreshIndicator), findsOneWidget);
-    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is SingleChildScrollView &&
+            widget.scrollDirection == Axis.vertical,
+      ),
+      findsOneWidget,
+    );
   });
   testWidgets('renders without overflow on a small phone', (tester) async {
     when(repository.recentTransactions).thenAnswer(

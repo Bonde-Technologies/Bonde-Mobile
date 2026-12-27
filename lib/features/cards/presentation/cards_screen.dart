@@ -26,6 +26,7 @@ import 'widgets/cards_skeletons.dart';
 import 'widgets/empty_cards_state.dart';
 import 'widgets/filter_cards_bottom_sheet.dart';
 
+
 /// Cards list: searchable, status/rule filterable, pull-to-refreshable and
 /// paged feed of the user's virtual cards, each opening the detail screen.
 ///
@@ -283,34 +284,13 @@ class _CardsScreenState extends State<CardsScreen> {
                   showStatus: true,
                   onTap: () => _openCard(card.id),
                 );
-                final stack =
-                    MediaQuery.orientationOf(context) == Orientation.portrait &&
-                    box.maxWidth >= 340 &&
-                    MediaQuery.textScalerOf(context).scale(14) <= 16.8;
-                final height = box.maxWidth * 204 / 356;
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (stack)
-                      SizedBox(
-                        height: height + (visible.length - 1) * (height - 32),
-                        child: Stack(
-                          children: [
-                            for (var i = 0; i < visible.length; i++)
-                              Positioned(
-                                top: i * (height - 32),
-                                left: 0,
-                                right: 0,
-                                child: face(visible[i]),
-                              ),
-                          ],
-                        ),
-                      )
-                    else
-                      for (final card in visible) ...[
-                        face(card),
-                        const SizedBox(height: 12),
-                      ],
+                    for (var i = 0; i < visible.length; i++) ...[
+                      if (i > 0) const SizedBox(height: 12),
+                      face(visible[i]),
+                    ],
                     if (state.hasMore)
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 8),

@@ -98,23 +98,22 @@ void main() {
   });
 
   group('long labels', () {
-    testWidgets(
-      'a primary button scales the label down instead of truncating',
-      (tester) async {
-        await pump(
-          tester,
-          BondeButton.primary(onPressed: () {}, label: longLabel),
-        );
+    testWidgets('a primary button wraps its label instead of truncating', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        BondeButton.primary(onPressed: () {}, label: longLabel),
+      );
 
-        final Text text = tester.widget<Text>(find.byType(Text).first);
-        expect(
-          text.overflow,
-          isNot(TextOverflow.ellipsis),
-          reason: 'truncating a label misrepresents the action',
-        );
-        expectLabelContained(tester);
-      },
-    );
+      final Text text = tester.widget<Text>(find.byType(Text).first);
+      expect(
+        text.overflow,
+        isNot(TextOverflow.ellipsis),
+        reason: 'truncating a label misrepresents the action',
+      );
+      expectLabelContained(tester);
+    });
 
     testWidgets('a long label stays contained at the smallest viewport', (
       tester,

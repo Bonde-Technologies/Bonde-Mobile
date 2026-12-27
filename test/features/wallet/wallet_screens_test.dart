@@ -19,6 +19,8 @@ import 'package:bonde/features/wallet/presentation/wallet_screen.dart';
 import 'package:bonde/features/wallet/presentation/widgets/wallet_widgets.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -98,6 +100,41 @@ void main() {
     await tester.pumpAndSettle();
     await completeFinanceConfirmation(tester);
   }
+
+  testWidgets('wallet action words stay whole in two columns at 320px/200%', (
+    tester,
+  ) async {
+    await (FontLoader(
+      'Geist',
+    )..addFont(rootBundle.load('assets/fonts/Geist-Variable.ttf'))).load();
+    await pump(tester, WalletScreen(repository: repo));
+    tester.view.physicalSize = const Size(320, 568);
+    setTextScale(tester, 2);
+    await tester.pumpAndSettle();
+    for (final label in ['Fund wallet', 'Withdraw', 'Budgeting', 'Analytics']) {
+      final text = find.text(label);
+      await tester.ensureVisible(text);
+      await tester.pumpAndSettle();
+      final paragraph = tester.renderObject<RenderParagraph>(text);
+      var start = 0;
+      for (final word in label.split(' ')) {
+        final boxes = paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: start, extentOffset: start + word.length),
+        );
+        expect(boxes.map((box) => box.top).toSet(), hasLength(1), reason: word);
+        start += word.length + 1;
+      }
+    }
+    expect(
+      tester.getTopLeft(find.text('Fund wallet')).dy,
+      tester.getTopLeft(find.text('Withdraw')).dy,
+    );
+    expect(
+      tester.getTopLeft(find.text('Budgeting')).dy,
+      greaterThan(tester.getTopLeft(find.text('Fund wallet')).dy),
+    );
+    expect(tester.takeException(), isNull);
+  });
 
   for (final status in ['PENDING', 'PROCESSING', 'READY']) {
     testWidgets('wallet keeps compact layout for banking status $status', (

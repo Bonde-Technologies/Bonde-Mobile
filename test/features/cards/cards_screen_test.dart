@@ -17,6 +17,7 @@ import 'package:bonde/features/cards/data/create_card_models.dart';
 import 'package:bonde/features/cards/presentation/card_assets.dart';
 import 'package:bonde/features/cards/presentation/cards_screen.dart';
 import 'package:bonde/features/cards/presentation/create_card_screen.dart';
+import 'package:bonde/features/cards/presentation/widgets/agent_card_widget.dart';
 import 'package:bonde/features/cards/presentation/widgets/card_png_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -138,6 +139,12 @@ void main() {
     expect(find.text('•••• •••• •••• 9977'), findsOneWidget);
     expect(find.text('Merchant-Locked'), findsOneWidget);
     expect(find.text('Standard'), findsOneWidget);
+    final faces = find.byType(AgentCardWidget);
+    expect(faces, findsNWidgets(2));
+    expect(
+      tester.getRect(faces.at(1)).top,
+      greaterThanOrEqualTo(tester.getRect(faces.at(0)).bottom + 12),
+    );
     expect(tester.takeException(), isNull);
   });
 

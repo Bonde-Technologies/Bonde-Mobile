@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
@@ -11,6 +12,7 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/bonde_amount.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
@@ -18,6 +20,9 @@ import '../../../core/widgets/bonde_text_field.dart';
 import '../../approvals/presentation/approval_action_owner.dart';
 import '../../finance/finance_handoff_owner.dart';
 import '../../finance/finance_setup_screen.dart';
+import '../../transactions/presentation/transaction_receipt_screen.dart'
+    show ReceiptJaggedClipper;
+import '../../transactions/presentation/transaction_style.dart';
 import '../data/deposit_quote.dart';
 import '../data/wallet_repository.dart';
 import 'wallet_ownership.dart';
@@ -1385,100 +1390,108 @@ class _WalletReceiptScreenState extends State<WalletReceiptScreen>
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: const Color(0xFFF7F5F3),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: DefaultTextStyle(
-            style: const TextStyle(
-              fontFamily: 'Geist',
-              fontFamilyFallback: ['Inter'],
-              color: Color(0xFF141313),
-              fontSize: 14,
+        ClipPath(
+          clipper: const ReceiptJaggedClipper(toothWidth: 12, toothHeight: 8),
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            decoration: const BoxDecoration(
+              color: TransactionColors.surface,
+              borderRadius: BorderRadius.zero,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text(
-                  'BONDE',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  withdrawalHeading(_result['status'] as String),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  walletMoney(
-                    _result['amount'] as String,
-                    _result['currency'] as String,
-                  ),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 30,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const Divider(height: 40, color: Color(0xFFCBC8C5)),
-                for (final row in [
-                  ('Bank', widget.account.bank.name),
-                  ('Account number', widget.account.number),
-                  ('Account name', widget.account.name),
-                  ('Status', _result['status'] as String),
-                  ('Operation ID', _result['id'] as String),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          row.$1,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF626264),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        SelectableText(
-                          row.$2,
-                          style: const TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
+            child: DefaultTextStyle(
+              style: const TextStyle(
+                fontFamily: 'Geist',
+                fontFamilyFallback: ['Inter'],
+                color: Colors.white,
+                fontSize: 14,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Center(
+                    child: VectorGraphic(
+                      loader: AssetBytesLoader(
+                        'assets/logo/receipt-wordmark.svg.vec',
+                      ),
+                      semanticsLabel: 'Bonde',
+                      width: 78.79,
+                      height: 24.48,
                     ),
                   ),
-                const Divider(height: 32, color: Color(0xFFCBC8C5)),
-                Text(
-                  withdrawalMessage(_result['status'] as String),
-                  style: const TextStyle(
-                    height: 1.5,
-                    fontSize: 12,
-                    color: Color(0xFF626264),
+                  const SizedBox(height: 20),
+                  Text(
+                    withdrawalHeading(_result['status'] as String),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'This is an operation record. A bank settlement reference or linked transaction receipt has not been supplied.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF626264),
-                    height: 1.5,
+                  const SizedBox(height: 12),
+                  BondeAmount(
+                    walletMoney(
+                      _result['amount'] as String,
+                      _result['currency'] as String,
+                    ),
+                    center: true,
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 30,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-              ],
+                  const Divider(height: 40, color: TransactionColors.border),
+                  for (final row in [
+                    ('Bank', widget.account.bank.name),
+                    ('Account number', widget.account.number),
+                    ('Account name', widget.account.name),
+                    ('Status', _result['status'] as String),
+                    ('Operation ID', _result['id'] as String),
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            row.$1,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: TransactionColors.muted,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          SelectableText(
+                            row.$2,
+                            style: const TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const Divider(height: 32, color: TransactionColors.border),
+                  Text(
+                    withdrawalMessage(_result['status'] as String),
+                    style: const TextStyle(
+                      height: 1.5,
+                      fontSize: 12,
+                      color: TransactionColors.muted,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'This is an operation record. A bank settlement reference or linked transaction receipt has not been supplied.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: TransactionColors.muted,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
