@@ -1,11 +1,8 @@
-// ignore_for_file: comment_references
-
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
+import '../../features/approvals/presentation/approval_action_owner.dart';
 import '../../features/approvals/presentation/approval_center_screen.dart';
 import '../../features/approvals/presentation/approval_detail_screen.dart';
 import '../../features/auth/presentation/forgot_password_otp_screen.dart';
@@ -59,7 +56,10 @@ import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
 import 'onboarding_gate.dart';
+import 'session_branch.dart';
+import 'session_destination.dart';
 import 'session_refresh_adapter.dart';
+// ignore_for_file: comment_references
 
 /// Creates the application [GoRouter].
 ///
@@ -72,6 +72,7 @@ import 'session_refresh_adapter.dart';
 /// "integrated" — nothing flagged it because no test covered the redirect.
 GoRouter createRouter(SessionCubit sessionCubit) {
   final adapter = SessionRefreshAdapter(sessionCubit);
+  final destination = SessionDestination();
 
   return GoRouter(
     navigatorKey: AppGlobals.navigatorKey,
@@ -81,6 +82,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
     redirect: (context, state) {
       final sessionState = sessionCubit.state;
       final location = state.matchedLocation;
+      destination.observe(sessionState, sessionCubit.enrollmentRevision);
 
       // Passcode unlock gate — runs FIRST, before onboarding.
       //
@@ -106,6 +108,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
             sessionState.isRestoredSession;
 
         if (needsUnlock && !onEnterPasscode && !onPasscodeSetup) {
+          destination.remember(
+            state.uri,
+            sessionState,
+            sessionCubit.enrollmentRevision,
+          );
           return AppRoutes.enterPasscode;
         }
       }
@@ -144,6 +151,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // auth gate below would only kick in once they moved.
           location != AppRoutes.login &&
           location != AppRoutes.register) {
+        destination.remember(
+          state.uri,
+          sessionState,
+          sessionCubit.enrollmentRevision,
+        );
         return step.location(
           email: sessionState is SessionAuthenticated
               ? sessionState.user?.email
@@ -157,6 +169,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 
       switch (sessionState) {
         case SessionUnknown():
+          destination.remember(
+            state.uri,
+            sessionState,
+            sessionCubit.enrollmentRevision,
+          );
           // Restoring from storage is still in flight; hold on splash so no
           // protected screen flashes before we know who the user is.
           return location == AppRoutes.splash || location == AppRoutes.loading
@@ -191,6 +208,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
               AppRoutes.enterPasscode,
               AppRoutes.passcodeSetup,
             };
+            destination.remember(
+              state.uri,
+              sessionState,
+              sessionCubit.enrollmentRevision,
+            );
             return waitInPlace.contains(location) ? null : AppRoutes.home;
           }
           // An authenticated user has no business on login, register or the
@@ -200,6 +222,12 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // Email verification is the exception: it is both an auth route and
           // an onboarding step. Bouncing it home would fight the step gate
           // above and trap the user in a redirect loop between the two.
+          final resume = destination.take(
+            sessionState,
+            sessionCubit.enrollmentRevision,
+            location: location,
+          );
+          if (resume != null && resume != location) return resume;
           final ownsActiveStep = step != null && step.owns(location);
           final isEnterPasscode = location == AppRoutes.enterPasscode;
           if (location == AppRoutes.loading) {
@@ -215,7 +243,7 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           return null;
       }
     },
-    errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),
+    errorBuilder: (context, state) => const _ErrorScreen(),
   );
 }
 
@@ -310,7 +338,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.home,
-            builder: (_, _) => const SessionHomeScreen(),
+            builder: (_, _) => const SessionBranch(child: SessionHomeScreen()),
           ),
         ],
       ),
@@ -318,7 +346,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.wallet,
-            builder: (_, _) => const WalletScreen(),
+            builder: (_, _) => const SessionBranch(child: WalletScreen()),
           ),
         ],
       ),
@@ -326,7 +354,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.cards,
-            builder: (_, _) => const CardsScreen(),
+            builder: (_, _) => const SessionBranch(child: CardsScreen()),
           ),
         ],
       ),
@@ -334,7 +362,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.transactions,
-            builder: (_, _) => const TransactionsScreen(),
+            builder: (_, _) => const SessionBranch(child: TransactionsScreen()),
           ),
         ],
       ),
@@ -539,13 +567,16 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 
 class _ErrorScreen extends StatelessWidget {
-  const _ErrorScreen({required this.route});
-  final String route;
+  const _ErrorScreen();
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: ErrorView(
-      message: 'Page not found: $route',
-      onRetry: () => context.go(AppRoutes.home),
+    body: SafeArea(
+      child: SingleChildScrollView(
+        child: ErrorView(
+          message: 'This page is unavailable. Return to Home to continue.',
+          onRetry: () => context.go(AppRoutes.home),
+        ),
+      ),
     ),
   );
 }
@@ -634,47 +665,61 @@ class _AppShellState extends State<_AppShell> {
 /// Central navigation action only exposes destinations implemented in the app.
 Future<void> showFeatureHub(BuildContext context) async {
   final router = GoRouter.of(context);
-  final destination = await showModalBottomSheet<String>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (context) => SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text(
-                'Quick actions',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
+  final owner = ApprovalActionOwner(context);
+  try {
+    if (!owner.active) return;
+    final destination = await owner.navigate(
+      () => showModalBottomSheet<String>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (context) => SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Text(
+                    'Quick actions',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                for (final item in const [
+                  (
+                    'Create a card',
+                    Icons.credit_card_outlined,
+                    AppRoutes.createCard,
+                  ),
+                  (
+                    'Approvals',
+                    Icons.verified_user_outlined,
+                    AppRoutes.approvals,
+                  ),
+                  (
+                    'Notifications',
+                    Icons.notifications_outlined,
+                    AppRoutes.notifications,
+                  ),
+                  ('Profile', Icons.person_outline, AppRoutes.profile),
+                  ('Settings', Icons.tune, AppRoutes.settings),
+                ])
+                  ListTile(
+                    leading: Icon(item.$2),
+                    title: Text(item.$1),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.pop(context, item.$3),
+                  ),
+              ],
             ),
-            for (final item in const [
-              (
-                'Create a card',
-                Icons.credit_card_outlined,
-                AppRoutes.createCard,
-              ),
-              ('Approvals', Icons.verified_user_outlined, AppRoutes.approvals),
-              (
-                'Notifications',
-                Icons.notifications_outlined,
-                AppRoutes.notifications,
-              ),
-              ('Profile', Icons.person_outline, AppRoutes.profile),
-              ('Settings', Icons.tune, AppRoutes.settings),
-            ])
-              ListTile(
-                leading: Icon(item.$2),
-                title: Text(item.$1),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.pop(context, item.$3),
-              ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
-  if (destination != null && context.mounted) await router.push(destination);
+    );
+    if (destination != null && owner.active) {
+      await owner.navigate(() => router.push<void>(destination));
+    }
+  } finally {
+    owner.dispose();
+  }
 }

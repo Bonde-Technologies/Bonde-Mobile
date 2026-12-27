@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-
 import '../config/app_config.dart';
 import '../errors/api_failure.dart';
 import '../storage/token_storage.dart';
@@ -36,6 +35,9 @@ class DioProvider {
   /// Wired by `SessionCubit` during bootstrap.
   Future<void> Function()? onTokensRefreshed;
 
+  /// Changes on lock/logout/account replacement, not ordinary token rotation.
+  Object? Function()? sessionEpoch;
+
   late final Dio _refreshDio = _buildRefreshDio();
   late final Dio _apiDio = _buildApiDio();
 
@@ -59,11 +61,14 @@ class DioProvider {
 
   Dio _buildApiDio() {
     final dio = _baseDio();
-    dio.interceptors.add(AuthInterceptor(_tokenStorage));
+    dio.interceptors.add(
+      AuthInterceptor(_tokenStorage, sessionEpoch: () => sessionEpoch?.call()),
+    );
     dio.interceptors.add(
       TokenRefreshInterceptor(
         refreshDio: _refreshDio,
         tokenStorage: _tokenStorage,
+        sessionEpoch: () => sessionEpoch?.call(),
         onSessionExpired: () async => onSessionExpired?.call(),
         onTokensRefreshed: () async => onTokensRefreshed?.call(),
       ),

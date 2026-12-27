@@ -1,0 +1,15 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: replacement during secure cleanup cannot expire next session (refresh=true)
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: replacement during secure cleanup cannot expire next session (refresh=false)
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: API gateway captures the session before Dio schedules interceptors
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: account change during bearer read cannot send a request
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: old 401 cannot replay an operation using another account
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: late refresh 200 cannot replace or expire the next session
+00:00 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: late refresh 401 cannot replace or expire the next session
+00:00 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/session_epoch_test.dart: a retry rejected after replacement cannot expire the new session
+00:01 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: (setUpAll)
+00:01 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: post can save with local loading instead of the overlay
+00:01 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: patch can save with local loading instead of the overlay
+00:01 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: API work stays visible across concurrency, failures and cancellation
+00:01 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: (tearDownAll)
+00:01 +11: All tests passed!

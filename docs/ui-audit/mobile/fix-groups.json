@@ -4,9 +4,9 @@
   "timezone": "Africa/Lagos",
   "mode": "cross_cut_dependency_reference",
   "source": "outputs/ui-audit/mobile/audit.json",
-  "source_finding_count": 462,
-  "findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd",
-  "coverage_conclusion": "All sixteen inventoried mobile segments now have implementation evidence; this is not full mobile sign-off. Existing C01–C05 design, standalone-frame, native/full-shell and live-provider gates remain open as recorded.",
+  "source_finding_count": 471,
+  "findings_sha256": "48e1c4c0d1bd2e7194244928bbcb33f4925d3b967615cc572c9eb96d3e5ee40f",
+  "coverage_conclusion": "All16 mobile screen segments plus the integration pass have implementation evidence. Navigation/session/internal-push/full-shell checks do not close public OS-link,physical/iOS,provider,asset or standalone-frame gates.",
   "segment_counts": {
     "Login & Signup": 13,
     "Login": 1,
@@ -50,13 +50,14 @@
     "Notifications": 26,
     "Transactions and Receipts": 32,
     "Wallet": 41,
-    "Profile and Settings": 43
+    "Profile and Settings": 43,
+    "Mobile integration and final sign-off": 9
   },
   "classification_counts": {
     "confirmed_difference": 150,
     "visual_estimate": 11,
     "visual_difference": 82,
-    "implementation_flow_gap": 107,
+    "implementation_flow_gap": 116,
     "needs_native_verification": 6,
     "design_question": 104,
     "implementation_observation": 1,
@@ -78,7 +79,7 @@
       "classifications": [
         "implementation_flow_gap"
       ],
-      "count": 107
+      "count": 116
     },
     {
       "id": "decision",
@@ -144,8 +145,10 @@
     {
       "id": "C03",
       "title": "Native mobile and full-shell end-to-end pass",
-      "status": "pending",
-      "detail": "Device keyboards/safe areas/font fallback, biometric and notification prompts, gallery/microphone, push deep links across app states, real navigation/session resume and native share sheets remain unverified."
+      "status": "partial_full_shell_and_synthetic_session_verified",
+      "detail": "Device keyboards/safe areas/font fallback, biometric and notification prompts, gallery/microphone, push deep links across app states, real navigation/session resume and native share sheets remain unverified.",
+      "current_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+      "current_detail": "Actual router navigation, restoration/unlock,account replacement,scoped HTTP/storage and eleven-layout root/shell checks have evidence. See native section for the exact emulator subset; physical/iOS,real push delivery,permissions/share/provider outcomes and public OS-link registration are not globally signed off."
     },
     {
       "id": "C04",
@@ -1873,6 +1876,32 @@
         "Affected tests, static analysis, Android dev build and exact audit preservation",
         "Review remaining mobile integration/native sign-off scope before starting it"
       ]
+    },
+    {
+      "id": "F34",
+      "title": "Mobile integration and final sign-off gaps",
+      "purpose": "Check navigation, session recovery, deep links and full-shell responsiveness, retaining native/provider/release gates.",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "proposed_order": 17,
+      "finding_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009"
+      ],
+      "finding_count": 9,
+      "acceptance_checks": [
+        "Actual real-router tab,Back,unlock,restoration,account-replacement and modal checks",
+        "Synchronous request identity,401/refresh/retry isolation and serialized token storage",
+        "Full mobile regression suite plus archived baseline reproductions",
+        "Eleven full-shell layouts, populated keyboard viewport and actual app-root scale",
+        "Native evidence explicitly separated from simulated captures and unresolved public OS app links"
+      ]
     }
   ],
   "finding_batch_map": {
@@ -2337,7 +2366,16 @@
     "PRF-040": "F33",
     "PRF-041": "F33",
     "PRF-042": "F33",
-    "PRF-043": "F33"
+    "PRF-043": "F33",
+    "INT-001": "F34",
+    "INT-002": "F34",
+    "INT-003": "F34",
+    "INT-004": "F34",
+    "INT-005": "F34",
+    "INT-006": "F34",
+    "INT-007": "F34",
+    "INT-008": "F34",
+    "INT-009": "F34"
   },
   "recommended_first_small_batches": [
     {
@@ -2444,7 +2482,7 @@
     }
   ],
   "deduplication_policy": "No original finding is deleted, merged, resolved or silently reclassified. Each387 record has exactly one primary batch. Shared-component batches and secondary decision dependencies cross-reference recurring causes; batch counts are not the number of independent bugs.",
-  "execution_policy": "Review one complete screen segment at a time on the existing remediation branch. Profile and Settings implementation is now available for review. Propose the remaining mobile integration/native sign-off scope before beginning further fixes.",
+  "execution_policy": "Review the complete mobile integration scope on the existing remediation branch. Remaining native,website association,provider,asset and frame-reconciliation gates require their own evidence; no web implementation is started.",
   "segment_plan": "outputs/ui-audit/mobile/segment-plan.json",
   "current_finding_progress": {
     "SPL-001": {
@@ -5185,6 +5223,60 @@
       "review_batch": "27-profile-settings-complete",
       "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
       "note": "Purchase content is keyed by product/consent; support pages are keyed by ticket and verify returned ticket IDs; preference pages are keyed by section. Restored or replaced records cannot reuse another record’s state."
+    },
+    "INT-001": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "The actual app root now shares a dedicated1.0–2.0 text-scale contract. Full-shell renders exercise it at the established11 configurations; native coverage and physical-device limits are stated separately."
+    },
+    "INT-002": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "Memory-only destinations survive cold restoration, hydration and unlock for the same account/session. Home fallback does not overwrite the intended target; gate-screen callbacks cannot race away the recovered route. Expiry, fresh login, account/revision replacement and unsupported action routes discard it."
+    },
+    "INT-003": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "Every tab screen is keyed by session instance, account and revision inside the retained tab navigator. Replacement remounts its content and loads only the new owner; the retained Wallet reproduction and current regression verify this."
+    },
+    "INT-004": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "Unavailable pages use a neutral message and a scrollable safe-area fallback with a real Home return. Route/query contents are not copied into the fallback widget or displayed. Compact, landscape and large-text captures cover it."
+    },
+    "INT-005": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "The feature hub uses the established route/session action owner across the modal and reverse transition. Account replacement or abandonment cannot continue the old selection. The baseline and current test exercise the actual modal."
+    },
+    "INT-006": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "Logout checks its captured generation before issuing the revoke request. A delayed unregister followed by a replacement login cannot send that old logout; local teardown also keeps its existing generation check."
+    },
+    "INT-007": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "The API gateway captures session identity synchronously before Dio schedules interceptors. Auth reads, refresh responses, persistence callbacks and retries check that identity; root identity includes the session object plus its revision. Stale work cancels without replaying or expiring the replacement session. Normal same-session refresh, retry and PIN-rejection behavior remain covered."
+    },
+    "INT-008": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "Secure token mutations now serialize in invocation order, and reads wait for preceding mutations. Parallel keys remain inside one operation. Failure is returned to the caller while later cleanup remains usable; delayed delete/save/read regressions and biometric cleanup tests pass."
+    },
+    "INT-009": {
+      "status": "open_requires_domain_release_identity_and_native_validation",
+      "review_batch": "28-mobile-integration-signoff",
+      "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+      "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented."
     }
   },
   "previous_387_findings_sha256": "b8e1d1b6c46a2f843f31139279beddf093ccea3d4883ddf4b4aa1618aa3a6001",
@@ -5225,5 +5317,6 @@
   "previous_448_findings_sha256": "ab36a1debb45bbc7db580c9c48eafb19a5c8b3259272c808c774152ac2e4482b",
   "previous_451_findings_sha256": "c05372be244de9635e383b46957b5c05188030173acaa71e03fb17444d961990",
   "previous_455_findings_sha256": "46e3f26712f20eb73e5bbaba9cad7d097287eb7d1988b99f465b097c5b4a4dfc",
-  "previous_458_findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579"
+  "previous_458_findings_sha256": "75ba2d09df6e57dedc8cd05789b6de6946ccea26f2ae17af6fbb4936cb4de579",
+  "previous_462_findings_sha256": "f62d814df9891ab44e9d00660fae85c0159881724e0bc553d45b08cd0dff16dd"
 }

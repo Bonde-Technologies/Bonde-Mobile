@@ -1,0 +1,23 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart
+00:00 +0: all shell tabs select their actual destination and Back returns from a pushed detail
+00:05 +1: locked detail intent survives real router and explicit unlock Home handoff
+00:05 +2: unknown cold restore retains read destination through hydration and unlock
+00:05 +3: expiry discards queued destination before another login
+00:05 +4: retained Wallet branch reloads for a replacement authenticated owner
+00:06 +5: unavailable route omits raw query data and has a usable Home return
+00:06 +6: central action sheet cannot continue after account replacement
+00:07 +7: shell removes keyboard inset once before laying out the tab
+00:07 +8: queued read cannot cross an account or session revision
+00:07 +9: cold destination is discarded when restoration becomes a fresh login
+00:07 +10: read destination policy /app/transactions/example-transaction/receipt
+00:07 +11: read destination policy /app/cards/example-card
+00:07 +12: read destination policy /app/chat/example-chat
+00:07 +13: read destination policy /app/services/example-order
+00:07 +14: read destination policy /app/profile/support/example-ticket
+00:07 +15: read destination policy does not replay /app/profile/purchase/pack-50?consent=true
+00:07 +16: read destination policy does not replay /app/withdraw
+00:07 +17: read destination policy does not replay https://example.test/app/home
+00:07 +18: read destination policy does not replay //example.test/app/home
+00:07 +19: read destination policy does not replay /reset-password/example-secret
+00:07 +20: read destination policy does not replay /app/chat/../withdraw
+00:07 +21: All tests passed!

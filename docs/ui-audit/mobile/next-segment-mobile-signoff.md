@@ -1,6 +1,6 @@
 # Next proposed scope: Mobile integration and final sign-off
 
-Status: not started. Review the complete Profile and Settings gallery first. All sixteen inventoried mobile segments now have implementation evidence, but visual approval, native behavior and provider outcomes are not globally signed off. Continue on `feat/mobile-figma-ui-remediation` after the user proceeds.
+Status: implementation/check evidence available for review. See [the integration review](segments/28-mobile-integration-signoff/review.html), [9 finding notes](segments/28-mobile-integration-signoff/changes.json) and [remaining release gates](next-segment-mobile-release-gates.md). All sixteen inventoried mobile segments now have implementation evidence, but visual approval, native behavior and provider outcomes are not globally signed off. Continue on `feat/mobile-figma-ui-remediation` after the user proceeds.
 
 The next pass should group fixes by their owning screen, preserving one complete review per affected segment. It should not restart the web design or mark existing exceptions resolved.
 

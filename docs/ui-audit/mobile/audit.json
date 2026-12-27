@@ -28,7 +28,8 @@
     "Notifications",
     "Wallet",
     "Transactions and Receipts",
-    "Profile and Settings"
+    "Profile and Settings",
+    "Mobile integration and final sign-off"
   ],
   "coverage": [
     {
@@ -1565,6 +1566,18 @@
       "scope_note": "Inspection only. All audit interactions use mock APIs and synthetic accounts/orders. No app source fixes. Root-mounted navigation/system-chrome differences and test font glyph blocks are excluded from production defects. Reference-like catalogue fixtures isolate layout; repository-catalog captures explicitly use10 welcome/100 Premium credits. Duplicate Figma frames are not treated as extra unique functional states. Card-balance and purchase-approval settings were source-reviewed; no dedicated corresponding Figma frames exist.",
       "remediation_status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "implementation_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json"
+    },
+    {
+      "segment": "Mobile integration and final sign-off",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "frames": "Existing mobile segment designs;cross-segment shell/session/platform behavior.",
+      "implementation_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+      "not_yet_verified": [
+        "Public HTTPS app/universal links",
+        "Physical/iOS native coverage",
+        "Real push/provider/account outcomes",
+        "Remaining C01/C02/C05 reconciliation and assets"
+      ]
     }
   ],
   "verification": [
@@ -9641,9 +9654,162 @@
         "docs/ui-audit/mobile/segments/27-profile-settings-complete/harness/baseline_regressions_test.dart",
         "test/features/profile/profile_remediation_test.dart"
       ]
+    },
+    {
+      "id": "INT-001",
+      "segment": "Mobile integration and final sign-off",
+      "area": "App root suppresses the audited accessibility scale",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "BondeApp clamps system text to1.3 although individual screens were audited at2.0.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-002",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Restoration and unlock discard protected read destinations",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "Router redirects protected targets to loading/unlock/Home without retaining the original read destination.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-003",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Retained tabs remain retired after account replacement",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "Indexed Wallet/Transactions branches can keep irreversibly retired owner leases when an authenticated account changes without leaving the shell.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-004",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Unavailable-route fallback exposes URI data and can overflow",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "Fallback renders the full route URI/query inside a centered unscrollable error view.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-005",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Central quick actions continue after their originating session retires",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "Feature hub waits for an unowned modal and pushes its selection with only a mounted check.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-006",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Late push unregister can send logout for a replacement session",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "SessionCubit awaits device unregister and only checks its generation after sending POST/auth/logout.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-007",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Old authenticated requests and refresh retries can cross sessions",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "Auth reads and token-refresh retries have no originating session epoch; a stale401 may replay a POST with a replacement bearer, or late refresh failure may expire the new account.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-008",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Concurrent token saves and cleanup can interleave",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "SecureTokenStorage saves/deletes keys concurrently across independent operations without ordering; cleanup may finish after a newer sign-in save.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
+    },
+    {
+      "id": "INT-009",
+      "segment": "Mobile integration and final sign-off",
+      "area": "Public OS app/universal links lack platform registration",
+      "figma": "Existing mobile screens must remain reachable, responsive and owned across real shell navigation, gates, sessions and platform entry. Dedicated missing native/provider designs remain existing coverage gates.",
+      "mobile": "Android has no VIEW/BROWSABLE app-link filter and iOS has no associated-domains entitlement; website association/release identity is not established in this mobile workspace.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline-sources.json",
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart",
+        "test/core/router/mobile_integration_test.dart",
+        "test/core/network/session_epoch_test.dart",
+        "test/core/storage/token_ordering_test.dart",
+        "test/features/auth/logout_owner_test.dart"
+      ]
     }
   ],
-  "next_review": "Review complete Profile and Settings before/after and contract/native/asset exceptions. Next proposal: mobile integration and final sign-off; not started.",
+  "next_review": "Review the complete mobile integration gallery and check results. Public app links,physical/iOS/provider tests,assets and remaining frame reconciliation are explicit release gates.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10320,6 +10486,13 @@
         "Logout/deletion require confirmation; deletion has a passcode step"
       ],
       "qualification": "These are source/mocked-test observations, not a live end-to-end certification. Phone replacement verification remains a confirmed gap. Disabled-billing inconsistency and annual-copy contradiction are conditional catalogue-state issues, with current backend scope documented in findings."
+    },
+    {
+      "segment": "Mobile integration and final sign-off",
+      "matches_or_working": [
+        "Actual full-shell before/after renders and inner MediaQuery inspection confirm the existing shell subtracts the IME once and clears the descendant inset. No keyboard-resize product change was needed."
+      ],
+      "qualification": "Widget-renderer evidence; actual OS IME/rotation remains a native acceptance gate."
     }
   ],
   "remediation_review": {
@@ -10394,12 +10567,18 @@
         "PRF-042",
         "PRF-043"
       ]
+    },
+    "mobile_integration": {
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+      "prior_462_objects_preserved": true,
+      "remaining_id": "INT-009"
     }
   },
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "docs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -13139,6 +13318,60 @@
         "review_batch": "27-profile-settings-complete",
         "verification": "See complete segment review for responsive captures, affected regressions, analysis/build and explicit contract/native limitations.",
         "note": "Purchase content is keyed by product/consent; support pages are keyed by ticket and verify returned ticket IDs; preference pages are keyed by section. Restored or replaced records cannot reuse another record’s state."
+      },
+      "INT-001": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "The actual app root now shares a dedicated1.0–2.0 text-scale contract. Full-shell renders exercise it at the established11 configurations; native coverage and physical-device limits are stated separately."
+      },
+      "INT-002": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "Memory-only destinations survive cold restoration, hydration and unlock for the same account/session. Home fallback does not overwrite the intended target; gate-screen callbacks cannot race away the recovered route. Expiry, fresh login, account/revision replacement and unsupported action routes discard it."
+      },
+      "INT-003": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "Every tab screen is keyed by session instance, account and revision inside the retained tab navigator. Replacement remounts its content and loads only the new owner; the retained Wallet reproduction and current regression verify this."
+      },
+      "INT-004": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "Unavailable pages use a neutral message and a scrollable safe-area fallback with a real Home return. Route/query contents are not copied into the fallback widget or displayed. Compact, landscape and large-text captures cover it."
+      },
+      "INT-005": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "The feature hub uses the established route/session action owner across the modal and reverse transition. Account replacement or abandonment cannot continue the old selection. The baseline and current test exercise the actual modal."
+      },
+      "INT-006": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "Logout checks its captured generation before issuing the revoke request. A delayed unregister followed by a replacement login cannot send that old logout; local teardown also keeps its existing generation check."
+      },
+      "INT-007": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "The API gateway captures session identity synchronously before Dio schedules interceptors. Auth reads, refresh responses, persistence callbacks and retries check that identity; root identity includes the session object plus its revision. Stale work cancels without replaying or expiring the replacement session. Normal same-session refresh, retry and PIN-rejection behavior remain covered."
+      },
+      "INT-008": {
+        "status": "implemented_verified_pending_visual_native_provider_release_gates",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "Secure token mutations now serialize in invocation order, and reads wait for preceding mutations. Parallel keys remain inside one operation. Failure is returned to the caller while later cleanup remains usable; delayed delete/save/read regressions and biometric cleanup tests pass."
+      },
+      "INT-009": {
+        "status": "open_requires_domain_release_identity_and_native_validation",
+        "review_batch": "28-mobile-integration-signoff",
+        "verification": "See complete integration review for real-router/owner/storage tests, full-suite output, eleven-layout captures, native evidence and limits.",
+        "note": "Still open. Internal/push targets and their guarded restoration are verified separately. Public HTTPS links require an agreed host/path contract, website association files, Android release signing identity and iOS team/bundle identity, followed by real OS launch checks. No unverified scheme/domain/provider was invented."
       }
     },
     "additional_review_items": [

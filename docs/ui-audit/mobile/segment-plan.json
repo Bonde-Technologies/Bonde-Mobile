@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "status": "implemented_verified_pending_visual_native_provider_release_gates",
   "user_instruction": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
   "workflow": [
     "Inventory all UI and non-UI gaps across the complete screen and its states",
@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Profile and Settings"
+    "Mobile integration and final sign-off"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
   "sequence": [
     {
       "order": 1,
@@ -1429,6 +1429,50 @@
         "PRF-035",
         "PRF-039"
       ]
+    },
+    {
+      "order": 17,
+      "segment": "Mobile integration and final sign-off",
+      "figma_groups": [
+        "Cross-segment mobile shell and platform entry"
+      ],
+      "status": "implemented_verified_pending_visual_native_provider_release_gates",
+      "finding_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009"
+      ],
+      "ui_content_or_feature_ids": [
+        "INT-001",
+        "INT-004"
+      ],
+      "functional_ids": [
+        "INT-002",
+        "INT-003",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008"
+      ],
+      "decision_or_verification_ids": [
+        "INT-009"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+      "current_part": "Navigation,session recovery,internal/push targets and full-shell responsiveness",
+      "remaining_scope_ids": [
+        "INT-009"
+      ],
+      "next_part": "Remaining mobile release gates after this review"
     }
   ],
   "global_components": "Change shared widgets only when needed for the active segment, with all affected consumers checked. Cross-cut categories are dependency references, not execution order.",
@@ -1894,10 +1938,64 @@
       "kind": "implementation_flow_gap",
       "area": "Record changes reuse cached Profile subflow state",
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "INT-001",
+      "kind": "implementation_flow_gap",
+      "area": "App root suppresses the audited accessibility scale",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-002",
+      "kind": "implementation_flow_gap",
+      "area": "Restoration and unlock discard protected read destinations",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-003",
+      "kind": "implementation_flow_gap",
+      "area": "Retained tabs remain retired after account replacement",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-004",
+      "kind": "implementation_flow_gap",
+      "area": "Unavailable-route fallback exposes URI data and can overflow",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-005",
+      "kind": "implementation_flow_gap",
+      "area": "Central quick actions continue after their originating session retires",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-006",
+      "kind": "implementation_flow_gap",
+      "area": "Late push unregister can send logout for a replacement session",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-007",
+      "kind": "implementation_flow_gap",
+      "area": "Old authenticated requests and refresh retries can cross sessions",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-008",
+      "kind": "implementation_flow_gap",
+      "area": "Concurrent token saves and cleanup can interleave",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-009",
+      "kind": "implementation_flow_gap",
+      "area": "Public OS app/universal links lack platform registration",
+      "status": "open_requires_domain_release_identity_and_native_validation"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.json",
-  "total_record_count": 462,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.json",
+  "total_record_count": 471,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1907,7 +2005,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-mobile-signoff.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-mobile-release-gates.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

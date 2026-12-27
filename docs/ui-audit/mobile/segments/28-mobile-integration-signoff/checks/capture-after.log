@@ -1,0 +1,97 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/capture_after_test.dart
+00:00 +0: 390 full shell tabs and back
+00:04 +1: 390 keyboard in full shell
+00:04 +2: 390 locked destination recovery
+00:05 +3: 390 retained branch account replacement
+00:05 +4: 390 unavailable route
+00:05 +5: 390 root text scale
+00:06 +6: 320 full shell tabs and back
+00:07 +7: 320 keyboard in full shell
+00:08 +8: 320 locked destination recovery
+00:08 +9: 320 retained branch account replacement
+00:08 +10: 320 unavailable route
+00:08 +11: 320 root text scale
+00:09 +12: 360150 full shell tabs and back
+00:11 +13: 360150 keyboard in full shell
+00:11 +14: 360150 locked destination recovery
+00:11 +15: 360150 retained branch account replacement
+00:12 +16: 360150 unavailable route
+00:12 +17: 360150 root text scale
+00:12 +18: 414 full shell tabs and back
+00:14 +19: 414 keyboard in full shell
+00:14 +20: 414 locked destination recovery
+00:15 +21: 414 retained branch account replacement
+00:15 +22: 414 unavailable route
+00:15 +23: 414 root text scale
+00:16 +24: 430200 full shell tabs and back
+00:18 +25: 430200 keyboard in full shell
+00:19 +26: 430200 locked destination recovery
+00:20 +27: 430200 retained branch account replacement
+00:20 +28: 430200 unavailable route
+00:21 +29: 430200 root text scale
+00:21 +30: landscape full shell tabs and back
+00:23 +31: landscape keyboard in full shell
+00:24 +32: landscape locked destination recovery
+00:24 +33: landscape retained branch account replacement
+00:25 +34: landscape unavailable route
+00:25 +35: landscape root text scale
+00:25 +36: foldable full shell tabs and back
+00:29 +37: foldable keyboard in full shell
+00:29 +38: foldable locked destination recovery
+00:30 +39: foldable retained branch account replacement
+00:31 +40: foldable unavailable route
+00:31 +41: foldable root text scale
+00:31 +42: 320200 full shell tabs and back
+00:35 +43: 320200 keyboard in full shell
+00:36 +44: 320200 locked destination recovery
+00:37 +45: 320200 retained branch account replacement
+00:37 +46: 320200 unavailable route
+00:37 +47: 320200 root text scale
+00:38 +48: notched full shell tabs and back
+00:41 +49: notched keyboard in full shell
+00:41 +50: notched locked destination recovery
+00:42 +51: notched retained branch account replacement
+00:43 +52: notched unavailable route
+00:43 +53: notched root text scale
+00:44 +54: notched200 full shell tabs and back
+00:47 +55: notched200 keyboard in full shell
+00:47 +56: notched200 locked destination recovery
+00:48 +57: notched200 retained branch account replacement
+00:49 +58: notched200 unavailable route
+00:49 +59: notched200 root text scale
+00:50 +60: keyboard full shell tabs and back
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.last (dart:core/iterable.dart:679:7)
+#1      _LastFinderMixin.filter (package:flutter_test/src/finders.dart:1410:28)
+#3      Iterable.single (dart:core/iterable.dart:694:13)
+#4      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#5      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#6      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/capture_after_test.dart:34:280)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async-patch and package:stack_trace)
+
+The test description was:
+  full shell tabs and back
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:52 +60 -1: keyboard full shell tabs and back [E]
+  Test failed. See exception logs above.
+  The test description was: full shell tabs and back
+  
+00:52 +60 -1: keyboard keyboard in full shell
+00:53 +61 -1: keyboard locked destination recovery
+00:53 +62 -1: keyboard retained branch account replacement
+00:54 +63 -1: keyboard unavailable route
+00:54 +64 -1: keyboard root text scale
+00:55 +65 -1: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/capture_after_test.dart: keyboard full shell tabs and back

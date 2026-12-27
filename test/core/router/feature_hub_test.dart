@@ -3,6 +3,7 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import '../../helpers/finance_owner_fixture.dart';
 
 void main() {
   testWidgets(
@@ -27,7 +28,9 @@ void main() {
         ],
       );
       addTearDown(router.dispose);
-      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpWidget(
+        ownedFinance(MaterialApp.router(routerConfig: router)),
+      );
       await tester.tap(find.text('Open actions'));
       await tester.pumpAndSettle();
       expect(find.text('Quick actions'), findsOneWidget);

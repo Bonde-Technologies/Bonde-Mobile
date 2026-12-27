@@ -13,6 +13,7 @@ class _Provider extends Mock implements DioProvider {}
 class _Dio extends Mock implements Dio {}
 
 void main() {
+  setUpAll(() => registerFallbackValue(Options()));
   for (final method in ['post', 'patch']) {
     test(
       '$method can save with local loading instead of the overlay',
@@ -28,6 +29,7 @@ void main() {
               data: null,
               queryParameters: null,
               cancelToken: null,
+              options: any(named: 'options'),
             ),
           ).thenAnswer((_) => response.future);
         } else {
@@ -37,6 +39,7 @@ void main() {
               data: null,
               queryParameters: null,
               cancelToken: null,
+              options: any(named: 'options'),
             ),
           ).thenAnswer((_) => response.future);
         }
@@ -68,6 +71,7 @@ void main() {
           '/first',
           queryParameters: null,
           cancelToken: null,
+          options: any(named: 'options'),
         ),
       ).thenAnswer((_) => first.future);
       when(
@@ -76,6 +80,7 @@ void main() {
           data: null,
           queryParameters: null,
           cancelToken: null,
+          options: any(named: 'options'),
         ),
       ).thenAnswer((_) => second.future);
       final client = ApiClient(provider);

@@ -1,0 +1,68 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/capture_after_test.dart
+00:00 +0: 390 full shell tabs and back
+00:10 +1: 390 keyboard in full shell
+00:11 +2: 390 locked destination recovery
+00:12 +3: 390 retained branch account replacement
+00:14 +4: 390 unavailable route
+00:14 +5: 390 root text scale
+00:15 +6: 320 full shell tabs and back
+00:18 +7: 320 keyboard in full shell
+00:20 +8: 320 locked destination recovery
+00:20 +9: 320 retained branch account replacement
+00:21 +10: 320 unavailable route
+00:22 +11: 320 root text scale
+00:22 +12: 360150 full shell tabs and back
+00:27 +13: 360150 keyboard in full shell
+00:28 +14: 360150 locked destination recovery
+00:29 +15: 360150 retained branch account replacement
+00:30 +16: 360150 unavailable route
+00:30 +17: 360150 root text scale
+00:31 +18: 414 full shell tabs and back
+00:36 +19: 414 keyboard in full shell
+00:37 +20: 414 locked destination recovery
+00:39 +21: 414 retained branch account replacement
+00:40 +22: 414 unavailable route
+00:40 +23: 414 root text scale
+00:41 +24: 430200 full shell tabs and back
+00:48 +25: 430200 keyboard in full shell
+00:49 +26: 430200 locked destination recovery
+00:50 +27: 430200 retained branch account replacement
+00:51 +28: 430200 unavailable route
+00:51 +29: 430200 root text scale
+00:52 +30: landscape full shell tabs and back
+00:57 +31: landscape keyboard in full shell
+00:58 +32: landscape locked destination recovery
+00:59 +33: landscape retained branch account replacement
+01:00 +34: landscape unavailable route
+01:01 +35: landscape root text scale
+01:01 +36: foldable full shell tabs and back
+01:07 +37: foldable keyboard in full shell
+01:09 +38: foldable locked destination recovery
+01:10 +39: foldable retained branch account replacement
+01:12 +40: foldable unavailable route
+01:12 +41: foldable root text scale
+01:13 +42: 320200 full shell tabs and back
+01:19 +43: 320200 keyboard in full shell
+01:20 +44: 320200 locked destination recovery
+01:21 +45: 320200 retained branch account replacement
+01:22 +46: 320200 unavailable route
+01:22 +47: 320200 root text scale
+01:23 +48: notched full shell tabs and back
+01:28 +49: notched keyboard in full shell
+01:30 +50: notched locked destination recovery
+01:31 +51: notched retained branch account replacement
+01:32 +52: notched unavailable route
+01:32 +53: notched root text scale
+01:37 +54: notched200 full shell tabs and back
+01:49 +55: notched200 keyboard in full shell
+01:49 +56: notched200 locked destination recovery
+01:55 +57: notched200 retained branch account replacement
+01:55 +58: notched200 unavailable route
+01:56 +59: notched200 root text scale
+01:58 +60: keyboard full shell tabs and back
+02:03 +61: keyboard keyboard in full shell
+02:09 +62: keyboard locked destination recovery
+02:10 +63: keyboard retained branch account replacement
+02:10 +64: keyboard unavailable route
+02:10 +65: keyboard root text scale
+02:11 +66: All tests passed!

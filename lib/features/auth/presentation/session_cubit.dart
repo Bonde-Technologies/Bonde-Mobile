@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/config/app_globals.dart';
 import '../../../core/config/app_lock_policy.dart';
 import '../../../core/constants/endpoints.dart';
@@ -11,7 +9,6 @@ import '../../../core/network/api_client.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../passcode/data/passcode_repository.dart';
-
 /// Bootstraps and manages the global authentication session.
 ///
 /// On startup: restores session from [TokenStorage] → emits
@@ -188,6 +185,7 @@ class SessionCubit extends Cubit<SessionState> {
     if (getIt.isRegistered<PushSessionSync>()) {
       await getIt<PushSessionSync>().stop();
     }
+    if (isClosed || generation != _generation) return;
     try {
       await _apiClient.post<dynamic>(Endpoints.authLogout);
     } on Exception {

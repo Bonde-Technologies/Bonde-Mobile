@@ -1,4 +1,8 @@
-## Current implementation review — complete Profile and Settings (2026-12-27)
+## Current implementation review — mobile integration (2026-12-27)
+
+[Navigation/session/deep-link/responsiveness review](segments/28-mobile-integration-signoff/review.html), [all 9 integration findings](segments/28-mobile-integration-signoff/changes.json), [remaining mobile release gates](next-segment-mobile-release-gates.md). Eight fixes cover app-root scaling, destination recovery, retained tabs, private-safe fallback, modal ownership, logout, HTTP session boundaries and token persistence. Public OS-link registration remains INT-009. All 462 previous canonical finding objects are preserved; total 471. Full native/provider sign-off is not implied.
+
+## Prior implementation review — complete Profile and Settings (2026-12-27)
 
 Profile and Settings is implemented on `feat/mobile-figma-ui-remediation`, pending visual/native/provider review. [Full before/after](segments/27-profile-settings-complete/review.html), [all43 finding updates](segments/27-profile-settings-complete/changes.json), [next mobile integration/sign-off scope](next-segment-mobile-signoff.md). All458 prior canonical finding objects are unchanged; PRF-040–043 bring the audit to462. Real passcodes, account-deletion requests, supported billing methods and server entitlements remain authoritative. No live account, support or financial action was performed.
 
@@ -32,9 +36,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Profile and Settings full-screen review](segments/27-profile-settings-complete/review.html), implemented pending visual/native/provider review with contract and asset exceptions.
+**Active consolidated scope:** [Mobile integration review](segments/28-mobile-integration-signoff/review.html).
 
-**Next proposed scope:** [Mobile integration and final sign-off](next-segment-mobile-signoff.md), not started. All16 inventoried mobile segments have implementation evidence; C01–C05 remain open as recorded.
+**Next proposed scope:** [Remaining mobile release gates](next-segment-mobile-release-gates.md). Public app links,physical/iOS/provider evidence,assets and frame reconciliation remain explicit.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>

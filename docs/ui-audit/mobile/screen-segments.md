@@ -23,6 +23,6 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 15 | Transactions and Receipts | 32 | [26-transactions-receipts-complete](segments/26-transactions-receipts-complete/review.html) |
 | 16 | Profile and Settings | 43 | [27-profile-settings-complete](segments/27-profile-settings-complete/review.html) |
 
-Profile and Settings is the active complete-segment review, pending visual/native/provider acceptance and exact About wordmark asset. All sixteen inventoried mobile segments have implementation evidence. Next proposed scope: [Mobile integration and final sign-off](next-segment-mobile-signoff.md), not started.
+| 17 | Mobile integration and final sign-off | 9 | [28-mobile-integration-signoff](segments/28-mobile-integration-signoff/review.html) |
 
-All 458 earlier canonical finding objects and IDs remain unchanged. Four account/action/billing/record findings were appended, bringing the audit to 462. Every one of the 43 Profile findings has a current progress note. No global coverage gate is silently closed.
+The integration pass is the active review. Eight implementation gaps have fixes and evidence; public OS app links remain INT-009. All 462 earlier finding objects remain exact; the audit now contains 471 findings. [Remaining release gates](next-segment-mobile-release-gates.md) are explicit and not silently signed off.
