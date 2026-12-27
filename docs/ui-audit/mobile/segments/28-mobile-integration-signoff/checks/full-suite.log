@@ -436,7 +436,7 @@
   package:bonde/core/network/api_client.dart 122:23  ApiClient._safe
   package:bonde/core/network/api_client.dart 45:9    ApiClient.post
   test/core/network/api_processing_test.dart 45:22   main.<fn>
-  
+
 02:46 +427 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: patch can save with local loading instead of the overlay
 02:46 +427 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: patch can save with local loading instead of the overlay [E]
   type 'Null' is not a subtype of type 'Future<Response<dynamic>>'
@@ -445,7 +445,7 @@
   package:bonde/core/network/api_client.dart 122:23  ApiClient._safe
   package:bonde/core/network/api_client.dart 75:9    ApiClient.patch
   test/core/network/api_processing_test.dart 46:22   main.<fn>
-  
+
 02:46 +427 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: API work stays visible across concurrency, failures and cancellation
 02:46 +427 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/api_processing_test.dart: API work stays visible across concurrency, failures and cancellation [E]
   type 'Null' is not a subtype of type 'Future<Response<dynamic>>'
@@ -458,7 +458,7 @@
   dart:async                                         Future._asyncCompleteError
   package:bonde/core/network/api_client.dart 29:9    ApiClient.get
   test/core/network/api_processing_test.dart 82:24   main.<fn>
-  
+
   type 'Null' is not a subtype of type 'Future<Response<dynamic>>'
   test/core/network/api_processing_test.dart 13:7    _Dio.post
   package:bonde/core/network/api_client.dart 46:16   ApiClient.post.<fn>
@@ -469,14 +469,14 @@
   dart:async                                         Future._asyncCompleteError
   package:bonde/core/network/api_client.dart 45:9    ApiClient.post
   test/core/network/api_processing_test.dart 85:24   main.<fn>
-  
+
   Expected: true
     Actual: <false>
-  
+
   package:matcher                                     expect
   package:flutter_test/src/widget_tester.dart 473:18  expect
   test/core/network/api_processing_test.dart 86:7     main.<fn>
-  
+
 02:48 +427 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/token_refresh_interceptor_test.dart: passcode rejection is shown once without refreshing or signing out: {code: PASSCODE_INVALID, message: [Invalid passcode]}
 02:48 +428 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/token_refresh_interceptor_test.dart: passcode rejection is shown once without refreshing or signing out: {code: PASSCODE_LOCKED, message: [Too many failed attempts. Passcode locked for 15 minutes]}
 02:48 +429 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/network/token_refresh_interceptor_test.dart: passcode rejection is shown once without refreshing or signing out: {message: [Invalid passcode]}

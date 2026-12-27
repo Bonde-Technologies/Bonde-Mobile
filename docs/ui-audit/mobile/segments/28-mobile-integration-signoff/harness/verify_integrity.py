@@ -57,5 +57,5 @@ for url in re.findall(r'(?:href|src)="([^"]+)"',(b/'review.html').read_text()):
  if not url.startswith(('http:','https:','#')):assert (b/url).exists(),url
 assert subprocess.check_output(['git','branch','--show-current'],cwd=r,text=True).strip()=='feat/mobile-figma-ui-remediation'
 assert subprocess.check_output(['git','rev-parse','main'],cwd=r,text=True).strip()=='3c33f75735a644d705025d977ffd6fc90c59d38a'
-subprocess.check_call(['git','diff','--check'],cwd=r)
+subprocess.check_call(['git','diff','7e3a5c2','--check'],cwd=r)
 print('PASSreview links;same branch;main unchanged;diff clean;native gate explicitly open')

@@ -595,7 +595,7 @@ The test description was:
 01:56 +516 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: shell removes keyboard inset once before laying out the tab [E]
   Test failed. See exception logs above.
   The test description was: shell removes keyboard inset once before laying out the tab
-  
+
 01:56 +517 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: funding uses verified bank details before cardholder setup and does not create a deposit
 01:56 +517 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/app_router_test.dart: confirmed KYC receipt from /app/settings returns Home after dismissal
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────

@@ -33,7 +33,7 @@ python3 docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/buil
 python3 docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/verify_integrity.py
 ```
 
-The final complete suite is `checks/full-suite-current.log`; it supersedes the earlier time-limited attempt in `checks/full-suite.log`. A second sweep (`checks/full-suite-final.log`) compiled during the keyboard assertion correction and was superseded; `checks/final-router.log` verifies the settled source. Three initial API-processing mock signature mismatches were corrected for the new Dio options argument; their isolated rerun and final network run are retained. Other early capture fixture failures are historical diagnostics; use the final combined/recapture logs and hashed manifest.
+Captured logs retain their substantive output with trailing whitespace normalized. The final complete suite is `checks/full-suite-current.log`; it supersedes the earlier time-limited attempt in `checks/full-suite.log`. A second sweep (`checks/full-suite-final.log`) compiled during the keyboard assertion correction and was superseded; `checks/final-router.log` verifies the settled source. Three initial API-processing mock signature mismatches were corrected for the new Dio options argument; their isolated rerun and final network run are retained. Other early capture fixture failures are historical diagnostics; use the final combined/recapture logs and hashed manifest.
 
 ## Native evidence and remaining acceptance
 

@@ -85,7 +85,7 @@ The test description was:
 00:49 +60 -1: keyboard full shell tabs and back [E]
   Test failed. See exception logs above.
   The test description was: full shell tabs and back
-  
+
 00:49 +60 -1: keyboard keyboard in full shell
 00:49 +61 -1: keyboard locked destination recovery
 00:50 +62 -1: keyboard retained branch account replacement
