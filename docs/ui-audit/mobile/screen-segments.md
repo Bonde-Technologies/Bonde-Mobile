@@ -17,12 +17,12 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 9 | [Home](next-segment-home.md) | 32 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) · [20-home-complete](segments/20-home-complete/review.html) |
 | 10 | [AI](next-segment-ai.md) | 39 | [21-ai-complete](segments/21-ai-complete/review.html) |
 | 11 | Agent Cards | 40 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) |
-| 12 | Approval Center | 31 | Not started |
+| 12 | Approval Center | 34 | [23-approval-center-complete](segments/23-approval-center-complete/review.html) |
 | 13 | Notifications | 23 | Not started |
 | 14 | Wallet | 37 | Not started |
 | 15 | Transactions and Receipts | 29 | Not started |
 | 16 | Profile and Settings | 39 | Not started |
 
-Agent Cards is the active completed implementation review, pending user visual approval and native/live validation. Issuer/security/retention differences remain documented exceptions. Next: [Approval Center](next-segment-approval-center.md), not started.
+Approval Center is the active implementation review,pending user visual approval and native/live validation. Backend passcode/retry rules and absent AI/risk/request-edit metadata remain explicit exceptions. Next: [Notifications](next-segment-notifications.md),not started.
 
-All442 earlier canonical finding objects and IDs are preserved exactly. Three card ownership/recovery findings were appended, total445. Historical evidence remains unchanged.
+All445 earlier canonical finding objects and IDs are preserved exactly. Three approval lifetime/financial-outcome/payload findings were appended,total448. Historical evidence is unchanged.

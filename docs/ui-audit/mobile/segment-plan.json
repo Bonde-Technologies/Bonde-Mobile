@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "Agent Cards"
+    "Approval Center"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -881,7 +881,7 @@
         "Approval Center",
         "Approval Center(Biometric Verification)"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "finding_ids": [
         "APR-001",
         "APR-002",
@@ -913,7 +913,10 @@
         "APR-028",
         "APR-029",
         "APR-030",
-        "APR-031"
+        "APR-031",
+        "APR-032",
+        "APR-033",
+        "APR-034"
       ],
       "ui_content_or_feature_ids": [
         "APR-001",
@@ -936,7 +939,10 @@
         "APR-016",
         "APR-019",
         "APR-020",
-        "APR-021"
+        "APR-021",
+        "APR-032",
+        "APR-033",
+        "APR-034"
       ],
       "decision_or_verification_ids": [
         "APR-013",
@@ -953,7 +959,32 @@
         "APR-031"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/23-approval-center-complete/review.html"
+      ],
+      "current_part": "Complete Approval Center feed,details,decision,authentication and recovery flows",
+      "next_part": "Notifications after Approval Center review",
+      "part_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+      "contract_exception_ids": [
+        "APR-003",
+        "APR-009",
+        "APR-010",
+        "APR-011",
+        "APR-013",
+        "APR-014",
+        "APR-015",
+        "APR-016",
+        "APR-017",
+        "APR-018",
+        "APR-022",
+        "APR-023",
+        "APR-024",
+        "APR-025",
+        "APR-026",
+        "APR-029",
+        "APR-030"
+      ],
+      "remaining_scope_ids": []
     },
     {
       "order": 13,
@@ -1646,10 +1677,28 @@
       "kind": "implementation_flow_gap",
       "area": "Secure provider frame remains available after session replacement or route cover",
       "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "APR-032",
+      "kind": "implementation_flow_gap",
+      "area": "Approval continuations and delayed reads lack route/session lifetime ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "APR-033",
+      "kind": "implementation_flow_gap",
+      "area": "Approval financial commands drop ownership and ignore operation outcome",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "APR-034",
+      "kind": "implementation_flow_gap",
+      "area": "Incomplete approval payloads manufacture actionable defaults",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
-  "total_record_count": 445,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+  "total_record_count": 448,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1659,7 +1708,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-approval-center.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-notifications.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

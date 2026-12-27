@@ -9396,9 +9396,54 @@
         "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/baseline-sources.json"
       ],
       "note": "Original implementation observation retained. Remediation progress is recorded separately; mock and source checks do not certify the native provider or live financial operations."
+    },
+    {
+      "id": "APR-032",
+      "segment": "Approval Center",
+      "area": "Approval continuations and delayed reads lack route/session lifetime ownership",
+      "figma": "Static approval designs do not specify asynchronous ownership,late reads,financial proof continuation or malformed response handling. Decisions must remain bound to the reviewed account/request and confirmed server outcome.",
+      "mobile": "The list and detail authenticate before setting their action locks, then rely on mounted checks. The shared feed is not attached to a screen/account owner; detail reads can emit after disposal. The original detail cubit has no request generation or closed-state guard.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "lib/features/approvals/presentation/approval_detail_screen.dart",
+        "test/features/approvals/approval_segment_test.dart",
+        "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/baseline-sources.json"
+      ],
+      "note": "Original observation retained; remediation progress is separate. Baseline reproductions use controlled data and current checks do not certify native/provider execution."
+    },
+    {
+      "id": "APR-033",
+      "segment": "Approval Center",
+      "area": "Approval financial commands drop ownership and ignore operation outcome",
+      "figma": "Static approval designs do not specify asynchronous ownership,late reads,financial proof continuation or malformed response handling. Decisions must remain bound to the reviewed account/request and confirmed server outcome.",
+      "mobile": "ApprovalsRepository creates a FinanceRepository without binding the active financial scope, then ignores the operation result and returns a fresh approval. Original cubits return true after any repository response, including a still-pending request. A PENDING financial operation is reproduced against archived sources.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "lib/features/approvals/data/approvals_repository.dart",
+        "test/features/approvals/approval_repository_safety_test.dart",
+        "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/baseline-sources.json"
+      ],
+      "note": "Original observation retained; remediation progress is separate. Baseline reproductions use controlled data and current checks do not certify native/provider execution."
+    },
+    {
+      "id": "APR-034",
+      "segment": "Approval Center",
+      "area": "Incomplete approval payloads manufacture actionable defaults",
+      "figma": "Static approval designs do not specify asynchronous ownership,late reads,financial proof continuation or malformed response handling. Decisions must remain bound to the reviewed account/request and confirmed server outcome.",
+      "mobile": "The original parser defaults unknown statuses to PENDING, missing money to0.00,missing currency toNGN and missing/unknown frequency to one-time. A malformed payload is reproduced as a pending zero-value request. Card ID and retry-window timestamp returned by the API are discarded.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "lib/features/approvals/data/approval_item.dart",
+        "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/baseline_regressions_test.dart",
+        "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/baseline-sources.json"
+      ],
+      "note": "Original observation retained; remediation progress is separate. Baseline reproductions use controlled data and current checks do not certify native/provider execution."
     }
   ],
-  "next_review": "Review the consolidated Agent Cards before/after and documented issuer/security exceptions. Next proposed segment is Approval Center (31 findings); not started.",
+  "next_review": "Review the complete Approval Center before/after and supported-contract exceptions. Next proposed segment is Notifications (23 findings);not started.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10069,7 +10114,7 @@
     "reviewed_local_date": "2026-12-27",
     "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 445,
+    "total_open_findings": 448,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -10130,7 +10175,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -11814,6 +11859,210 @@
         "review_batch": "22-agent-cards-complete",
         "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
         "note": "Secure view hides immediately on session replacement and route cover, clears provider fields and removes only its own route. Existing timeout/background/Back clearing remains. Native WebView and live issuer validation pending."
+      },
+      "APR-001": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Four independent dark rounded filter buttons with bright orange selection.44px minimum targets; natural text wrapping, two-column large-text layouts and horizontal short-landscape tabs."
+      },
+      "APR-002": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Mixed-case Today/Yesterday/date grouping sorted by actual timestamps. Ages use readable minutes/hours; conflicting example dates are not copied."
+      },
+      "APR-003": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Compact square avatars with light initials,subtle accent outline and restrained fill. Deterministic generic accents remain; the API does not provide verified merchant logos or brand colors."
+      },
+      "APR-004": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Remove the redundant REQUESTED chip and group frequency in a small neutral tag. Preserve compact plain APPROVED/DECLINED text alongside tint so status is not communicated by color alone."
+      },
+      "APR-005": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Reference-like dark/green/red surfaces,r16,padding16,compact14px merchant/amount type,and a header-to-context divider. Long names/amounts reflow naturally."
+      },
+      "APR-006": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Decline left and Approve right with plain labels. Flagged requests replace inline Approve with Review request so the full risk/control context precedes authorization."
+      },
+      "APR-007": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Detail summary enclosed in a dark r24 panel,padding20,gap12 and compact40px initial avatar."
+      },
+      "APR-008": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Amount and period share Geist30px Black900 with explicit bundled Inter currency fallback and natural wrapping at large text."
+      },
+      "APR-009": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "One-time purchase uses a neutral ONE-TIME PURCHASE tag. Other kinds use their declared subtitle and full-size period. Product-specific descriptions are not fabricated."
+      },
+      "APR-010": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Add the orange context panel. It is labelled Request context and contains a deterministic summary plus supplied note,not an invented AI recommendation. No approvals-AI endpoint exists."
+      },
+      "APR-011": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Only the compatible new-subscription presentation shows a compact annual estimate. Renewal retains its upcoming-date banner; flagged review has no duplicate annual banner. Copy says cost estimate,not confirmed scheduling. Exact minor-unit arithmetic preserves cents."
+      },
+      "APR-012": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Compact payment rows. Include a supplied next billing date where appropriate. Keep the actual request amount visible;label generic transaction/card metadata according to its true scope."
+      },
+      "APR-013": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Transaction type replaces misleading Category;Card created and Total card spend replace subscription-scoped Active Since/Total Spent. Actual card type/last4 remain;missing card metadata is Not supplied."
+      },
+      "APR-014": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Add an owned Review card rules handoff using the API card ID,with an explicit disclosure that pending merchant/amount stay unchanged. Return refreshes the request. Direct pending-request edits and a dedicated Modify Budget endpoint remain unsupported."
+      },
+      "APR-015": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Style the approval-required banner and control-context panel. Do not invent unusual behavior,merchant novelty,international destination or amount-range risk factors from a threshold flag."
+      },
+      "APR-016": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Keep transaction-passcode verification with biometrics disabled because financial proof requires the server passcode. No fake biometric approval/success is added;native biometric authorization requires an upstream contract."
+      },
+      "APR-017": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Approve and decline both retain explicit server-required passcode proof. The reviewed merchant and amount are named in the confirmation reason."
+      },
+      "APR-018": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Approval grants one matching merchant retry for five minutes and does not complete payment. Display only confirmed returned status,retain the supplied window timestamp,and refresh at the window end/resume/return. API does not distinguish used retry from still-available grant. A preflight read of an already-decided request updates the recorded status without claiming a fresh retry grant."
+      },
+      "APR-019": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Apply the current status filter to confirmed decisions. Pending removes resolved rows immediately; paging restarts and deduplicates after removal to avoid skipping shifted server offsets. Loading and failed refreshes retain only the selected status. Unknown/error results do not show a confirmed empty-state message."
+      },
+      "APR-020": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Await the owned detail route and refresh the original live filter after returning. Returning from card rules also reloads the same approval."
+      },
+      "APR-021": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Decided cards/details use status-specific copy,hide decision buttons,and offer status refresh. No waiting-for-decision or approve instruction remains on a resolved request."
+      },
+      "APR-022": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Use consistent Purchase/Subscription/Renewal Approval and Security Review titles. Do not copy the unrelated Funding History header or route an approval into funding history."
+      },
+      "APR-023": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "The standalone vault-transfer/AI-proof fragment has no equivalent metadata or operation in Approval Center. It remains a reference-only exception;existing Wallet financial flows are not silently repurposed."
+      },
+      "APR-024": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Use real server status filters,currency,amounts and reasons. Contradictory reference risk ranges and reused sample statuses are not treated as policy."
+      },
+      "APR-025": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Passcode cancellation,duplicate/late callbacks,failure and confirmed statuses have controlled checks. Native biometric success variants are not simulated as completed financial approval."
+      },
+      "APR-026": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Format the actual currency from the API,including NGN and a code fallback. Explicit Inter fallback fixes missing Naira glyphs;exact string/minor-unit money formatting avoids float rounding in amounts and annual estimates."
+      },
+      "APR-027": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Remove the conspicuous rust bloom;list/detail use the solid near-black brand background matching the inspected composition."
+      },
+      "APR-028": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Primary detail CTA uses a pill,r32,min56px and Geist16px semibold. Secondary controls use compact rectangles,plain labels and44px minimum targets;natural height grows with text."
+      },
+      "APR-029": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Scrollable empty,loading,error/retry,decided,missing-metadata,pending/failed-decision and card-rule disclosure states follow the local pattern. No live financial or native-provider success is inferred from widget captures."
+      },
+      "APR-030": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Preserve deterministic compatibility presentations from declared frequency/recurrence/threshold metadata. The current server emits one-time card-authorization approvals;recurring screenshots are compatibility fixtures,not proof of subscription scheduling support."
+      },
+      "APR-031": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Flagged feed rows require full detail review before approval. Decline remains gated;the full review explains actual controls without asserting unsupported fraud-risk facts."
+      },
+      "APR-032": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Per-intent owner fences account,enrollment revision,verified/passcode gates,background,route cover and disposal. Lock before authentication;guard the actual auth child against cover/uncover and duplicate callbacks. Shared reads attach/detach an exact owner;detail reads use generation/closed guards and dispose their owned cubit."
+      },
+      "APR-033": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Bind the active scope into FinanceRepository;check before/after approval reads and server proof. Non-SUCCEEDED operations raise uncertainty and cannot produce confirmed UI. Re-read before deciding avoids repeat submission of already-decided requests."
+      },
+      "APR-034": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "23-approval-center-complete",
+        "review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+        "note": "Fail closed for missing/invalid amount,currency,status or frequency. Preserve card reference and retry-window timestamp for supported rules navigation and server-status refresh. No zero-value/NGN/pending financial defaults are manufactured."
       }
     },
     "additional_review_items": [
@@ -11970,11 +12219,29 @@
         "kind": "implementation_flow_gap",
         "area": "Secure provider frame remains available after session replacement or route cover",
         "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "APR-032",
+        "kind": "implementation_flow_gap",
+        "area": "Approval continuations and delayed reads lack route/session lifetime ownership",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "APR-033",
+        "kind": "implementation_flow_gap",
+        "area": "Approval financial commands drop ownership and ignore operation outcome",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "APR-034",
+        "kind": "implementation_flow_gap",
+        "area": "Incomplete approval payloads manufacture actionable defaults",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
       }
     ],
     "user_visual_approval": "pending",
     "implementation_status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-approval-center.md",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-notifications.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -12022,6 +12289,25 @@
       "CARD-032",
       "CARD-035",
       "CARD-036"
+    ],
+    "approval_contract_exceptions": [
+      "APR-003",
+      "APR-009",
+      "APR-010",
+      "APR-011",
+      "APR-013",
+      "APR-014",
+      "APR-015",
+      "APR-016",
+      "APR-017",
+      "APR-018",
+      "APR-022",
+      "APR-023",
+      "APR-024",
+      "APR-025",
+      "APR-026",
+      "APR-029",
+      "APR-030"
     ]
   },
   "remediation_branch": {

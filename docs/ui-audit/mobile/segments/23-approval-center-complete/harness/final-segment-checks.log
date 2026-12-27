@@ -1,0 +1,290 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:01 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:02 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: renders the centered tabs and the feed cards
+00:03 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: pending filter removes a confirmed decision and restarts paging without a gap
+00:03 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:03 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_center_screen_test.dart: the Pending tab refetches with status:PENDING
+00:04 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:04 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:06 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover
+00:08 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: a renewal shows the orange banner and recurring estimate
+00:09 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: a renewal shows the orange banner and recurring estimate
+00:09 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: a renewal shows the orange banner and recurring estimate
+00:09 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after cover-return
+00:09 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: a security review shows the yellow banner, risks and verify CTA
+00:09 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after background
+00:10 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after background
+00:10 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: late validation cannot decide after background
+00:10 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:11 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:12 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: approving hides the buttons and shows the APPROVED chip
+00:12 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_segment_test.dart: duplicate validation records one decision and cancellation permits a fresh intent
+00:14 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/approvals/approval_detail_screen_test.dart: declining shows the DECLINED chip
+00:14 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:14 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:15 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:15 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:15 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:16 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:17 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list all status tabs
+00:19 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list empty
+00:20 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list failure
+00:20 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 list loading
+00:20 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 purchase detail and actions
+00:21 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 subscription detail and actions
+00:21 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 renewal detail and actions
+00:22 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 securityReview detail and actions
+00:23 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 approved decision detail
+00:23 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 declined decision detail
+00:24 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 flagged pending feed
+00:24 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 actual card authorization detail
+00:25 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 card rules disclosure
+00:26 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 decision failed recovery
+00:26 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 decision pending recovery
+00:27 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 missing card metadata
+00:28 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 responsive flagged request opens detail instead of authorizing inline
+00:29 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 tab refresh loading failure and confirmed empty
+00:30 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 390 detail failure
+00:30 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 list all status tabs
+00:32 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 list empty
+00:32 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 list failure
+00:33 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 list loading
+00:34 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 purchase detail and actions
+00:34 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 subscription detail and actions
+00:35 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 renewal detail and actions
+00:36 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 securityReview detail and actions
+00:37 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 approved decision detail
+00:37 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 declined decision detail
+00:38 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 flagged pending feed
+00:39 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 actual card authorization detail
+00:39 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 card rules disclosure
+00:40 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 decision failed recovery
+00:40 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 decision pending recovery
+00:41 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 missing card metadata
+00:41 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 responsive flagged request opens detail instead of authorizing inline
+00:41 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 tab refresh loading failure and confirmed empty
+00:42 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320 detail failure
+00:43 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 list all status tabs
+00:43 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 list empty
+00:44 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 list failure
+00:44 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 list loading
+00:45 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 purchase detail and actions
+00:45 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 subscription detail and actions
+00:45 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 renewal detail and actions
+00:46 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 securityReview detail and actions
+00:46 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 approved decision detail
+00:46 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 declined decision detail
+00:47 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 flagged pending feed
+00:47 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 actual card authorization detail
+00:47 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 card rules disclosure
+00:47 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 decision failed recovery
+00:48 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 decision pending recovery
+00:48 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 missing card metadata
+00:48 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 responsive flagged request opens detail instead of authorizing inline
+00:48 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 tab refresh loading failure and confirmed empty
+00:49 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 360150 detail failure
+00:49 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 list all status tabs
+00:50 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 list empty
+00:50 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 list failure
+00:50 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 list loading
+00:50 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 purchase detail and actions
+00:51 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 subscription detail and actions
+00:51 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 renewal detail and actions
+00:51 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 securityReview detail and actions
+00:52 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 approved decision detail
+00:52 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 declined decision detail
+00:52 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 flagged pending feed
+00:53 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 actual card authorization detail
+00:53 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 card rules disclosure
+00:53 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 decision failed recovery
+00:53 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 decision pending recovery
+00:54 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 missing card metadata
+00:54 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 responsive flagged request opens detail instead of authorizing inline
+00:54 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 tab refresh loading failure and confirmed empty
+00:55 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 414 detail failure
+00:55 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 list all status tabs
+00:55 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 list empty
+00:55 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 list failure
+00:56 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 list loading
+00:56 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 purchase detail and actions
+00:56 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 subscription detail and actions
+00:56 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 renewal detail and actions
+00:57 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 securityReview detail and actions
+00:57 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 approved decision detail
+00:57 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 declined decision detail
+00:57 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 flagged pending feed
+00:58 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 actual card authorization detail
+00:58 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 card rules disclosure
+00:58 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 decision failed recovery
+00:58 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 decision pending recovery
+00:59 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 missing card metadata
+00:59 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 responsive flagged request opens detail instead of authorizing inline
+00:59 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 tab refresh loading failure and confirmed empty
+00:59 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 430200 detail failure
+01:00 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape list all status tabs
+01:00 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape list empty
+01:00 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape list failure
+01:01 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape list loading
+01:01 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape purchase detail and actions
+01:01 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape subscription detail and actions
+01:01 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape renewal detail and actions
+01:01 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape securityReview detail and actions
+01:02 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape approved decision detail
+01:02 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape declined decision detail
+01:02 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape flagged pending feed
+01:02 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape actual card authorization detail
+01:02 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape card rules disclosure
+01:03 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape decision failed recovery
+01:03 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape decision pending recovery
+01:03 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape missing card metadata
+01:03 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape responsive flagged request opens detail instead of authorizing inline
+01:03 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape tab refresh loading failure and confirmed empty
+01:04 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: landscape detail failure
+01:04 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable list all status tabs
+01:04 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable list empty
+01:04 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable list failure
+01:05 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable list loading
+01:05 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable purchase detail and actions
+01:05 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable subscription detail and actions
+01:05 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable renewal detail and actions
+01:06 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable securityReview detail and actions
+01:07 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable approved decision detail
+01:07 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable declined decision detail
+01:08 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable flagged pending feed
+01:08 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable actual card authorization detail
+01:08 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable card rules disclosure
+01:08 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable decision failed recovery
+01:09 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable decision pending recovery
+01:09 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable missing card metadata
+01:10 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable responsive flagged request opens detail instead of authorizing inline
+01:10 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable tab refresh loading failure and confirmed empty
+01:10 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: foldable detail failure
+01:11 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 list all status tabs
+01:12 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 list empty
+01:12 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 list failure
+01:12 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 list loading
+01:12 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 purchase detail and actions
+01:12 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 subscription detail and actions
+01:13 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 renewal detail and actions
+01:13 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 securityReview detail and actions
+01:14 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 approved decision detail
+01:14 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 declined decision detail
+01:14 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 flagged pending feed
+01:15 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 actual card authorization detail
+01:15 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 card rules disclosure
+01:15 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 decision failed recovery
+01:15 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 decision pending recovery
+01:16 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 missing card metadata
+01:16 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 responsive flagged request opens detail instead of authorizing inline
+01:16 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 tab refresh loading failure and confirmed empty
+01:16 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: 320200 detail failure
+01:16 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched list all status tabs
+01:17 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched list empty
+01:17 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched list failure
+01:17 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched list loading
+01:17 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched purchase detail and actions
+01:18 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched subscription detail and actions
+01:18 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched renewal detail and actions
+01:18 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched securityReview detail and actions
+01:19 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched approved decision detail
+01:19 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched declined decision detail
+01:19 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched flagged pending feed
+01:19 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched actual card authorization detail
+01:20 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched card rules disclosure
+01:20 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched decision failed recovery
+01:20 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched decision pending recovery
+01:20 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched missing card metadata
+01:20 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched responsive flagged request opens detail instead of authorizing inline
+01:21 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched tab refresh loading failure and confirmed empty
+01:21 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched detail failure
+01:21 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 list all status tabs
+01:22 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 list empty
+01:22 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 list failure
+01:22 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 list loading
+01:22 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 purchase detail and actions
+01:23 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 subscription detail and actions
+01:23 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 renewal detail and actions
+01:23 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 securityReview detail and actions
+01:24 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 approved decision detail
+01:24 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 declined decision detail
+01:24 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 flagged pending feed
+01:25 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 actual card authorization detail
+01:25 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 card rules disclosure
+01:25 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 decision failed recovery
+01:26 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 decision pending recovery
+01:26 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 missing card metadata
+01:26 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 responsive flagged request opens detail instead of authorizing inline
+01:27 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 tab refresh loading failure and confirmed empty
+01:27 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: notched200 detail failure
+01:27 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard list all status tabs
+01:28 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard list empty
+01:29 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard list failure
+01:29 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard list loading
+01:29 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard purchase detail and actions
+01:30 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard subscription detail and actions
+01:30 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard renewal detail and actions
+01:31 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard securityReview detail and actions
+01:32 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard approved decision detail
+01:32 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard declined decision detail
+01:33 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard flagged pending feed
+01:34 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard actual card authorization detail
+01:34 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard card rules disclosure
+01:35 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard decision failed recovery
+01:35 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard decision pending recovery
+01:36 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard missing card metadata
+01:36 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard responsive flagged request opens detail instead of authorizing inline
+01:36 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard tab refresh loading failure and confirmed empty
+01:37 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart: keyboard detail failure
+01:37 +288: All tests passed!

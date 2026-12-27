@@ -1,4 +1,8 @@
-## Current implementation review — complete Agent Cards (2026-12-27)
+## Current implementation review — complete Approval Center (2026-12-27)
+
+Approval Center is implemented on `feat/mobile-figma-ui-remediation`,pending visual/native/live review. [Full before/after](segments/23-approval-center-complete/review.html),[all34 finding updates](segments/23-approval-center-complete/changes.json),[next Notifications23 scope](next-segment-notifications.md). All445 prior finding objects are unchanged;APR-032–034 bring the audit to448. Actual passcode/retry semantics remain;AI advice,specific fraud factors,direct pending-request edits and biometric-only proof are not fabricated.
+
+## Prior implementation review — complete Agent Cards (2026-12-27)
 
 Agent Cards is implemented on `feat/mobile-figma-ui-remediation`, pending visual/native/live review. [Full before/after](segments/22-agent-cards-complete/review.html), [all40 finding updates](segments/22-agent-cards-complete/changes.json), [next Approval Center31 scope](next-segment-approval-center.md). All442 prior finding objects are unchanged; CARD-038–040 bring the audit to445. Secure clipboard automation, unsupported permanent deletion and differing issuer/budget policies remain explicit contract exceptions.
 
@@ -12,9 +16,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Agent Cards full-screen review](segments/22-agent-cards-complete/review.html), implemented pending visual/native/live review with contract exceptions.
+**Active consolidated segment:** [Approval Center full-screen review](segments/23-approval-center-complete/review.html),implemented pending visual/native/live review with contract exceptions.
 
-**Next proposed segment:** [Approval Center—complete screen and decision flows](next-segment-approval-center.md), not started.
+**Next proposed segment:** [Notifications—complete screen and related flows](next-segment-notifications.md),not started.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>

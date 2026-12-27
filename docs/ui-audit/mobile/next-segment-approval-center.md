@@ -1,3 +1,5 @@
+Current implementation: [Approval Center complete review](segments/23-approval-center-complete/review.html),pending visual/native/live approval with explicit contract exceptions. The original planning scope below is retained as history. Next: [Notifications](next-segment-notifications.md).
+
 # Next proposed segment: Approval Center — complete screen and decision flows
 
 Status: not started. Remain on `feat/mobile-figma-ui-remediation`. Review the complete Agent Cards gallery before starting. All31 original Approval Center findings belong to one segment.
