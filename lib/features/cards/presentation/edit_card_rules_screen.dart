@@ -6,17 +6,15 @@ import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/services/logging_service.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/error_view.dart';
-import '../../finance/finance_confirmation.dart';
 import '../create_card_cubit.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
 import '../edit_card_rules_cubit.dart';
+import 'cards_action_owner.dart';
+import 'widgets/cards_design.dart';
 import 'widgets/create_card_rules_step.dart';
 
 class EditCardRulesScreen extends StatefulWidget {
@@ -37,6 +35,8 @@ class EditCardRulesScreen extends StatefulWidget {
 class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
   EditCardRulesCubit? _cubit;
   String? _error;
+  bool _saving = false;
+  int _generation = 0;
 
   @override
   void initState() {
@@ -51,6 +51,8 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
   }
 
   Future<void> _load() async {
+    final lease = CardsSessionLease(context);
+    final generation = ++_generation;
     setState(() => _error = null);
     final repository = widget.repository ?? getIt<CardsRepository>();
     try {
@@ -60,7 +62,7 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
         repository.merchants(widget.cardId),
         repository.categories(widget.cardId),
       ]);
-      if (!mounted) return;
+      if (!lease.active || generation != _generation) return;
       final card = results[0] as CardDto;
       if (card.status == CardStatus.cancelled ||
           card.isRetired ||
@@ -81,7 +83,7 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
         ),
       );
     } catch (error) {
-      if (!mounted) return;
+      if (!lease.active || generation != _generation) return;
       setState(
         () => _error = error is ApiFailure
             ? error.message
@@ -91,29 +93,43 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
   }
 
   Future<void> _save() async {
-    final passcode = await confirmFinance(context);
-    if (!mounted || passcode == null) return;
-    final saved = await _cubit!.submit(passcode: passcode);
-    if (!saved || !mounted) return;
-    await WidgetsBinding.instance.endOfFrame;
-    if (!mounted) return;
-    getIt<UiFeedbackService>().showSnackBar(
-      'Card rules updated.',
-      type: FeedbackType.success,
-    );
-    context.pop(true);
+    final cubit = _cubit;
+    if (_saving || cubit == null || cubit.state.isSubmitting) return;
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final code = await confirmOwnedCardAction(context, owner);
+      if (!mounted || !owner.active || code == null) return;
+      final saved = await withCardAction(
+        owner,
+        () => cubit.submit(passcode: code),
+      );
+      if (!mounted || !owner.active || !saved) return;
+      getIt<UiFeedbackService>().showSnackBar(
+        'Card rules updated.',
+        type: FeedbackType.success,
+      );
+      context.pop(true);
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final cubit = _cubit;
     if (cubit == null) {
-      return BondeScaffold(
+      return CardsScaffold(
         title: 'Edit Rules',
         centerTitle: true,
         body: _error == null
             ? const BondePageSkeleton()
-            : ErrorView(message: _error!, onRetry: _load),
+            : CardsFailureView(message: _error!, onRetry: _load),
       );
     }
     return BlocConsumer<EditCardRulesCubit, CreateCardState>(
@@ -127,21 +143,32 @@ class _EditCardRulesScreenState extends State<EditCardRulesScreen> {
         }
       },
       builder: (context, state) => PopScope(
-        canPop: !state.isSubmitting,
-        child: BondeScaffold(
+        canPop: !state.isSubmitting && !_saving,
+        child: CardsScaffold(
           title: 'Edit Rules',
           centerTitle: true,
           body: AbsorbPointer(
-            absorbing: state.isSubmitting,
-            child: CreateCardRulesStep(state: state, cubit: cubit),
+            absorbing: state.isSubmitting || _saving,
+            child: CreateCardRulesStep(
+              state: state,
+              cubit: cubit,
+              editing: true,
+            ),
           ),
-          bottomNavigationBar: SafeArea(
-            top: false,
-            minimum: EdgeInsets.all(context.dsW(20)),
-            child: BondeButton.primary(
-              label: 'Save',
-              onPressed: _save,
-              isLoading: state.isSubmitting,
+          bottomNavigationBar: Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(context).bottom,
+            ),
+            child: SafeArea(
+              top: false,
+              minimum: const EdgeInsets.all(16.0),
+              child: BondeButton.primary(
+                borderRadius: 28,
+                showProcessing: false,
+                label: 'Save',
+                onPressed: _saving ? null : _save,
+                isLoading: state.isSubmitting || _saving,
+              ),
             ),
           ),
         ),

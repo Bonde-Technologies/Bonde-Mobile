@@ -1,6 +1,6 @@
 {
   "title": "Figma segment-by-segment mobile remediation",
-  "status": "home_screen_implemented_pending_visual_native_live_review_with_data_exceptions",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
   "user_instruction": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
   "workflow": [
     "Inventory all UI and non-UI gaps across the complete screen and its states",
@@ -11,9 +11,9 @@
     "Show the next screen scope before proceeding and wait for user review"
   ],
   "active_segments": [
-    "AI"
+    "Agent Cards"
   ],
-  "active_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+  "active_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
   "sequence": [
     {
       "order": 1,
@@ -759,7 +759,7 @@
       "figma_groups": [
         "Agent card"
       ],
-      "status": "not_started",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
       "finding_ids": [
         "CARD-001",
         "CARD-002",
@@ -797,7 +797,10 @@
         "CARD-034",
         "CARD-035",
         "CARD-036",
-        "CARD-037"
+        "CARD-037",
+        "CARD-038",
+        "CARD-039",
+        "CARD-040"
       ],
       "ui_content_or_feature_ids": [
         "CARD-001",
@@ -825,7 +828,10 @@
       ],
       "functional_ids": [
         "CARD-007",
-        "CARD-008"
+        "CARD-008",
+        "CARD-038",
+        "CARD-039",
+        "CARD-040"
       ],
       "decision_or_verification_ids": [
         "CARD-006",
@@ -843,7 +849,30 @@
         "CARD-036"
       ],
       "review_unit": "screen_segment",
-      "evidence_batches": []
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.html"
+      ],
+      "current_part": "Complete Agent Cards screen and related creation/edit/lifecycle/activity flows",
+      "next_part": "Approval Center after Agent Cards review",
+      "part_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+      "contract_exception_ids": [
+        "CARD-006",
+        "CARD-007",
+        "CARD-010",
+        "CARD-014",
+        "CARD-018",
+        "CARD-020",
+        "CARD-021",
+        "CARD-022",
+        "CARD-024",
+        "CARD-025",
+        "CARD-028",
+        "CARD-031",
+        "CARD-032",
+        "CARD-035",
+        "CARD-036"
+      ],
+      "remaining_scope_ids": []
     },
     {
       "order": 12,
@@ -1599,10 +1628,28 @@
       "kind": "visual_difference",
       "area": "Missing Naira glyph in AI quotes and bill totals",
       "status": "implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "CARD-038",
+      "kind": "implementation_flow_gap",
+      "area": "Card action continuations and duplicate intents outlive the original route",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "CARD-039",
+      "kind": "implementation_flow_gap",
+      "area": "Shared card reads lack screen/session ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "CARD-040",
+      "kind": "implementation_flow_gap",
+      "area": "Secure provider frame remains available after session replacement or route cover",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
     }
   ],
-  "last_implementation_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
-  "total_record_count": 442,
+  "last_implementation_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+  "total_record_count": 445,
   "remediation_branch": {
     "name": "feat/mobile-figma-ui-remediation",
     "base_ref": "main",
@@ -1612,7 +1659,7 @@
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
   },
-  "next_segment_review": "docs/ui-audit/mobile/next-segment-agent-cards.md",
+  "next_segment_review": "docs/ui-audit/mobile/next-segment-approval-center.md",
   "review_unit": "complete_screen_with_related_states_and_flows",
   "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md"
 }

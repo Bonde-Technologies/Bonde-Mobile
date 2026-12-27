@@ -4,7 +4,6 @@ import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/date_helpers.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/responsive.dart';
-import '../../../../core/widgets/bonde_status_chip.dart';
 import '../../data/card_models.dart';
 
 /// Variant-specific rules and lifecycle state, read from the card API.
@@ -26,7 +25,7 @@ class CardVariantDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(16)),
+    padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: Brand.surfaceContainer,
       borderRadius: BorderRadius.circular(context.dsR(16)),
@@ -38,7 +37,7 @@ class CardVariantDetails extends StatelessWidget {
           _budgetBlock(context)
         else ...<Widget>[
           _DetailRow(label: 'Per-purchase limit', value: _limitStatus),
-          const Divider(height: 24, color: Brand.background),
+          const Divider(height: 16, color: Brand.background),
           switch (variant) {
             CardVariant.selfDestruct => _DetailRow(
               label: 'Usage Limit',
@@ -48,25 +47,27 @@ class CardVariantDetails extends StatelessWidget {
               label: 'Allowed Merchant',
               value: merchants.isEmpty
                   ? 'None yet'
-                  : merchants.map((m) => m.merchantName).join(', '),
+                  : merchants.map((m) => m.merchantName).join(' · '),
             ),
             CardVariant.timeLocked => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
+                const Text(
                   'Active Period',
                   style: TextStyle(
+                    fontFamilyFallback: ['Inter'],
                     color: Brand.onSurfaceVariant,
-                    fontSize: context.dsSp(13),
+                    fontSize: 12.0,
                   ),
                 ),
                 SizedBox(height: context.dsH(4)),
                 Text(
                   _activePeriodLabel,
-                  style: TextStyle(
+                  style: const TextStyle(
+                    fontFamilyFallback: ['Inter'],
                     color: Brand.onSurface,
-                    fontSize: context.dsSp(13),
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12.0,
+                    fontWeight: FontWeight.w500,
                     height: 1.3,
                   ),
                 ),
@@ -83,14 +84,16 @@ class CardVariantDetails extends StatelessWidget {
             CardVariant.budgetLocked => const SizedBox.shrink(),
           },
         ],
-        const Divider(height: 24, color: Brand.background),
+        const Divider(height: 16, color: Brand.background),
         _stateRow(context),
       ],
     ),
   );
 
-  String _money(String amount) =>
-      MoneyFormatter.format(amount, prefix: MoneyFormatter.prefixFor('NGN'));
+  String _money(String amount) => MoneyFormatter.format(
+    amount,
+    prefix: MoneyFormatter.prefixFor(card.currency),
+  );
 
   String get _limitStatus {
     final limit = card.maxSpendLimit;
@@ -124,18 +127,20 @@ class CardVariantDetails extends StatelessWidget {
           Expanded(
             child: Text(
               card.spendLimitLabel ?? '—',
-              style: TextStyle(
+              style: const TextStyle(
+                fontFamilyFallback: ['Inter'],
                 color: Brand.onSurface,
-                fontSize: context.dsSp(13),
+                fontSize: 12.0,
               ),
             ),
           ),
           SizedBox(width: context.dsW(12)),
           Text(
             '${(card.budgetProgress * 100).round()}%',
-            style: TextStyle(
+            style: const TextStyle(
+              fontFamilyFallback: ['Inter'],
               color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(13),
+              fontSize: 12.0,
             ),
           ),
         ],
@@ -163,14 +168,15 @@ class CardVariantDetails extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
-        Text(
+        const Text(
           'State',
           style: TextStyle(
+            fontFamilyFallback: ['Inter'],
             color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(13),
+            fontSize: 12.0,
           ),
         ),
-        BondeStatusChip(label: label, color: color),
+        Text(label, style: TextStyle(color: color, fontSize: 12)),
       ],
     );
   }
@@ -218,9 +224,10 @@ class _DetailRow extends StatelessWidget {
         flex: 4,
         child: Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
+            fontFamilyFallback: ['Inter'],
             color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(13),
+            fontSize: 12.0,
           ),
         ),
       ),
@@ -231,9 +238,10 @@ class _DetailRow extends StatelessWidget {
           value,
           textAlign: TextAlign.right,
           style: TextStyle(
+            fontFamilyFallback: const ['Inter'],
             color: Brand.onSurface,
             fontSize: context.dsSp(14),
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ),

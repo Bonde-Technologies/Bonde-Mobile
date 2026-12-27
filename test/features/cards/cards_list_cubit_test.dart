@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
@@ -45,6 +46,46 @@ void main() {
     cubit = CardsListCubit(repo, log);
     addTearDown(cubit.close);
   });
+
+  test('detached session discards response before lock fanout', () async {
+    final gate = Completer<PaginatedResponse<CardDto>>();
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer((_) => gate.future);
+    final token = Object();
+    cubit.attachOwner(token, 'old-account', 1, () => true);
+    final loading = cubit.load();
+    cubit.detachOwner(token);
+    gate.complete(_page([sampleCard()]));
+    await loading;
+    expect(cubit.state, isA<CardsListInitial>());
+    verifyNever(() => repo.locks(any()));
+    await cubit.load();
+    verify(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).called(1);
+  });
+
+  test(
+    'previous owner cannot detach the new account or publish its response',
+    () async {
+      final gate = Completer<PaginatedResponse<CardDto>>();
+      var calls = 0;
+      when(
+        () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+      ).thenAnswer((_) => ++calls == 1 ? gate.future : Future.value(_page([])));
+      final old = Object(), current = Object();
+      cubit.attachOwner(old, 'first', 1, () => true);
+      final pending = cubit.load();
+      cubit.attachOwner(current, 'second', 2, () => true);
+      await cubit.load();
+      cubit.detachOwner(old);
+      gate.complete(_page([sampleCard()]));
+      await pending;
+      expect((cubit.state as CardsListLoaded).items, isEmpty);
+      verifyNever(() => repo.locks(any()));
+    },
+  );
 
   test(
     'load fetches the first page and fans out one locks call per card',

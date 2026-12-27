@@ -6,11 +6,11 @@ import '../../../../core/utils/date_helpers.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_calendar_picker_dialog.dart';
 import '../../../../core/widgets/bonde_scrollable_body.dart';
-import '../../../../core/widgets/bonde_text_field.dart';
 import '../../../../core/widgets/bonde_time_picker_dialog.dart';
 import '../../create_card_cubit.dart';
 import '../../data/card_models.dart';
 import '../card_assets.dart';
+import '../cards_action_owner.dart';
 import 'card_png_icon.dart';
 import 'choose_category_sheet.dart';
 import 'choose_merchant_sheet.dart';
@@ -26,8 +26,10 @@ class CreateCardRulesStep extends StatefulWidget {
     super.key,
     required this.state,
     required this.cubit,
+    this.editing = false,
   });
 
+  final bool editing;
   final CreateCardState state;
   final CreateCardCubit cubit;
 
@@ -54,17 +56,12 @@ class _CreateCardRulesStepState extends State<CreateCardRulesStep> {
   Widget build(BuildContext context) {
     final CreateCardState state = widget.state;
     return BondeScrollableBody(
-      padding: EdgeInsets.fromLTRB(
-        context.dsW(20),
-        context.dsH(8),
-        context.dsW(20),
-        context.dsH(24),
-      ),
+      padding: EdgeInsets.fromLTRB(16.0, context.dsH(8), 16.0, 18.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           _NameCard(controller: _nickname, onChanged: widget.cubit.setNickname),
-          if (state.requiresMaxSpendLimit) ...<Widget>[
+          if (!widget.editing && state.requiresMaxSpendLimit) ...<Widget>[
             SizedBox(height: context.dsH(16)),
             _MaxSpendCard(
               controller: _maxSpend,
@@ -94,6 +91,13 @@ class _CreateCardRulesStepState extends State<CreateCardRulesStep> {
             ),
             CardVariant.standard => const SizedBox.shrink(),
           },
+          if (widget.editing && state.requiresMaxSpendLimit) ...[
+            const SizedBox(height: 16),
+            _MaxSpendCard(
+              controller: _maxSpend,
+              onChanged: widget.cubit.setMaxSpendLimit,
+            ),
+          ],
         ],
       ),
     );
@@ -118,9 +122,16 @@ class _NameCard extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        BondeTextField(
+        TextField(
           controller: controller,
-          hint: 'e.g. Everyday spending',
+          decoration: InputDecoration(
+            hintText: 'e.g. Everyday spending',
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: Brand.outline),
+            ),
+          ),
           textInputAction: TextInputAction.next,
           inputFormatters: <TextInputFormatter>[
             LengthLimitingTextInputFormatter(_nicknameMaxLength),
@@ -200,12 +211,13 @@ class _SelfDestructRuleState extends State<_SelfDestructRule> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
+          const Text(
             'Usage Limit',
             style: TextStyle(
+              fontFamilyFallback: ['Inter'],
               color: Brand.onSurface,
-              fontSize: context.dsSp(15),
-              fontWeight: FontWeight.w700,
+              fontSize: 14.0,
+              fontWeight: FontWeight.w500,
             ),
           ),
           SizedBox(height: context.dsH(4)),
@@ -213,6 +225,7 @@ class _SelfDestructRuleState extends State<_SelfDestructRule> {
             'Choose how many times this card can be used before it '
             'automatically deactivates.',
             style: TextStyle(
+              fontFamilyFallback: const ['Inter'],
               color: Brand.onSurfaceVariant,
               fontSize: context.dsSp(12),
               height: 1.3,
@@ -249,11 +262,12 @@ class _SelfDestructRuleState extends State<_SelfDestructRule> {
                   ),
                 ),
                 SizedBox(height: context.dsH(16)),
-                Text(
+                const Text(
                   'Number of uses',
                   style: TextStyle(
+                    fontFamilyFallback: ['Inter'],
                     color: Brand.onSurfaceVariant,
-                    fontSize: context.dsSp(13),
+                    fontSize: 12.0,
                   ),
                 ),
                 SizedBox(height: context.dsH(8)),
@@ -264,9 +278,10 @@ class _SelfDestructRuleState extends State<_SelfDestructRule> {
                   inputFormatters: <TextInputFormatter>[
                     FilteringTextInputFormatter.digitsOnly,
                   ],
-                  style: TextStyle(
+                  style: const TextStyle(
+                    fontFamilyFallback: ['Inter'],
                     color: Brand.onSurface,
-                    fontSize: context.dsSp(15),
+                    fontSize: 14.0,
                   ),
                   onChanged: (String value) {
                     final int? parsed = int.tryParse(value);
@@ -328,15 +343,17 @@ class _UsageOption extends StatelessWidget {
             Text(
               title,
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 color: Brand.onSurface,
                 fontSize: context.dsSp(14),
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w500,
               ),
             ),
             SizedBox(height: context.dsH(2)),
             Text(
               subtitle,
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 color: Brand.onSurfaceVariant,
                 fontSize: context.dsSp(12),
                 height: 1.3,
@@ -368,11 +385,12 @@ class _TimeRule extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
+          const Text(
             'Start date & time',
             style: TextStyle(
+              fontFamilyFallback: ['Inter'],
               color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(13),
+              fontSize: 12.0,
             ),
           ),
           SizedBox(height: context.dsH(8)),
@@ -382,11 +400,12 @@ class _TimeRule extends StatelessWidget {
             onPick: cubit.setStart,
           ),
           SizedBox(height: context.dsH(16)),
-          Text(
+          const Text(
             'End date & time',
             style: TextStyle(
+              fontFamilyFallback: ['Inter'],
               color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(13),
+              fontSize: 12.0,
             ),
           ),
           SizedBox(height: context.dsH(8)),
@@ -415,33 +434,44 @@ class _DateTimeTile extends StatelessWidget {
   final ValueChanged<DateTime> onPick;
 
   Future<void> _pick(BuildContext context) async {
-    final initialTime = value ?? fallback;
-    final DateTime? date = await showDialog<DateTime>(
-      context: context,
-      builder: (_) => BondeCalendarPickerDialog(initialDate: initialTime),
-    );
-    if (date == null || !context.mounted) return;
-    final BondeTimePickerResult? time = await showDialog<BondeTimePickerResult>(
-      context: context,
-      builder: (_) => BondeTimePickerDialog(
-        initialHour: initialTime.hour % 12 == 0 ? 12 : initialTime.hour % 12,
-        initialMinute: initialTime.minute,
-        initialSecond: initialTime.second,
-        initialIsAm: initialTime.hour < 12,
-      ),
-    );
-    if (time == null) return;
-    final TimeOfDay timeOfDay = time.toTimeOfDay();
-    onPick(
-      DateTime(
-        date.year,
-        date.month,
-        date.day,
-        timeOfDay.hour,
-        timeOfDay.minute,
-        time.second,
-      ),
-    );
+    final owner = CardsActionOwner(context);
+    try {
+      final initialTime = value ?? fallback;
+      final DateTime? date = await owner.navigate(
+        () => showDialog<DateTime>(
+          context: context,
+          builder: (_) => BondeCalendarPickerDialog(initialDate: initialTime),
+        ),
+      );
+      if (date == null || !owner.active) return;
+      final BondeTimePickerResult? time = await owner.navigate(
+        () => showDialog<BondeTimePickerResult>(
+          context: context,
+          builder: (_) => BondeTimePickerDialog(
+            initialHour: initialTime.hour % 12 == 0
+                ? 12
+                : initialTime.hour % 12,
+            initialMinute: initialTime.minute,
+            initialSecond: initialTime.second,
+            initialIsAm: initialTime.hour < 12,
+          ),
+        ),
+      );
+      if (!owner.active || time == null) return;
+      final TimeOfDay timeOfDay = time.toTimeOfDay();
+      onPick(
+        DateTime(
+          date.year,
+          date.month,
+          date.day,
+          timeOfDay.hour,
+          timeOfDay.minute,
+          time.second,
+        ),
+      );
+    } finally {
+      owner.dispose();
+    }
   }
 
   @override
@@ -452,8 +482,8 @@ class _DateTimeTile extends StatelessWidget {
       onTap: () => _pick(context),
       borderRadius: BorderRadius.circular(context.dsR(12)),
       child: Container(
-        height: context.dsH(52),
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(14)),
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.dsR(12)),
           border: Border.all(color: Brand.outline),
@@ -480,18 +510,19 @@ class _DateTimeTile extends StatelessWidget {
               child: Text(
                 value == null ? 'Tap to set' : DateHelpers.full(value!),
                 style: TextStyle(
+                  fontFamilyFallback: const ['Inter'],
                   color: value == null
                       ? Brand.onSurfaceVariant
                       : Brand.onSurface,
-                  fontSize: context.dsSp(15),
+                  fontSize: 14.0,
                   fontWeight: FontWeight.w500,
                 ),
               ),
             ),
-            Icon(
+            const Icon(
               Icons.chevron_right,
               color: Brand.onSurfaceVariant,
-              size: context.dsW(20),
+              size: 16.0,
             ),
           ],
         ),
@@ -549,17 +580,17 @@ class _BudgetRuleState extends State<_BudgetRule> {
         child: Row(
           children: <Widget>[
             Container(
-              width: context.dsW(40),
-              height: context.dsW(40),
+              width: 32.0,
+              height: 32.0,
               decoration: BoxDecoration(
                 color: Brand.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(context.dsR(12)),
               ),
-              child: Center(
+              child: const Center(
                 child: CardPngIcon(
                   CardAssets.topUp,
                   color: Brand.onSurface,
-                  size: context.dsW(20),
+                  size: 16.0,
                 ),
               ),
             ),
@@ -568,18 +599,20 @@ class _BudgetRuleState extends State<_BudgetRule> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
+                  const Text(
                     'Allow top-up',
                     style: TextStyle(
+                      fontFamilyFallback: ['Inter'],
                       color: Brand.onSurface,
-                      fontSize: context.dsSp(15),
-                      fontWeight: FontWeight.w700,
+                      fontSize: 14.0,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   SizedBox(height: context.dsH(2)),
                   Text(
                     'Let you add more funds when the balance gets low.',
                     style: TextStyle(
+                      fontFamilyFallback: const ['Inter'],
                       color: Brand.onSurfaceVariant,
                       fontSize: context.dsSp(12),
                       height: 1.3,
@@ -590,25 +623,28 @@ class _BudgetRuleState extends State<_BudgetRule> {
             ),
             Switch(
               value: widget.state.allowTopUp,
-              activeThumbColor: Brand.primary,
+              activeThumbColor: Colors.white,
+              activeTrackColor: Brand.primary,
               onChanged: widget.cubit.setAllowTopUp,
             ),
           ],
         ),
       ),
       SizedBox(height: context.dsH(16)),
-      Text(
+      const Text(
         'Budget notification',
         style: TextStyle(
+          fontFamilyFallback: ['Inter'],
           color: Brand.onSurface,
-          fontSize: context.dsSp(15),
-          fontWeight: FontWeight.w700,
+          fontSize: 14.0,
+          fontWeight: FontWeight.w500,
         ),
       ),
       SizedBox(height: context.dsH(2)),
       Text(
         'Get notified when you reach certain limits.',
         style: TextStyle(
+          fontFamilyFallback: const ['Inter'],
           color: Brand.onSurfaceVariant,
           fontSize: context.dsSp(12),
         ),
@@ -703,6 +739,7 @@ class _MerchantRule extends StatelessWidget {
                 child: Text(
                   'Selected merchants (${state.merchants.length})',
                   style: TextStyle(
+                    fontFamilyFallback: const ['Inter'],
                     color: Brand.onSurfaceVariant,
                     fontSize: context.dsSp(12),
                     fontWeight: FontWeight.w600,
@@ -715,6 +752,7 @@ class _MerchantRule extends StatelessWidget {
                   child: Text(
                     'Clear all',
                     style: TextStyle(
+                      fontFamilyFallback: const ['Inter'],
                       color: Brand.primary,
                       fontSize: context.dsSp(12),
                       fontWeight: FontWeight.w600,
@@ -776,14 +814,16 @@ class _SelectedMerchantRow extends StatelessWidget {
               Text(
                 name,
                 style: TextStyle(
+                  fontFamilyFallback: const ['Inter'],
                   color: Brand.onSurface,
                   fontSize: context.dsSp(14),
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               Text(
                 merchantCategoryFor(name),
                 style: TextStyle(
+                  fontFamilyFallback: const ['Inter'],
                   color: Brand.onSurfaceVariant,
                   fontSize: context.dsSp(11),
                 ),
@@ -842,6 +882,7 @@ class _CategoryRule extends StatelessWidget {
               child: Text(
                 'See more',
                 style: TextStyle(
+                  fontFamilyFallback: const ['Inter'],
                   color: Brand.primary,
                   fontSize: context.dsSp(12),
                   fontWeight: FontWeight.w600,
@@ -850,22 +891,27 @@ class _CategoryRule extends StatelessWidget {
             ),
           ),
           SizedBox(height: context.dsH(12)),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: context.dsH(10),
-            crossAxisSpacing: context.dsW(10),
-            childAspectRatio: 2.5,
-            children: <Widget>[
-              for (final CardRestrictedCategory category
-                  in CardRestrictedCategory.values)
-                CreateCardCategoryTile(
-                  category: category,
-                  selected: state.categories.contains(category),
-                  onTap: () => cubit.toggleCategory(category),
-                ),
-            ],
+          LayoutBuilder(
+            builder: (context, box) {
+              final single =
+                  box.maxWidth < 310 ||
+                  MediaQuery.textScalerOf(context).scale(14) > 20;
+              return Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final category in CardRestrictedCategory.values)
+                    SizedBox(
+                      width: single ? box.maxWidth : (box.maxWidth - 10) / 2,
+                      child: CreateCardCategoryTile(
+                        category: category,
+                        selected: state.categories.contains(category),
+                        onTap: () => cubit.toggleCategory(category),
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -905,10 +951,11 @@ class _RuleCard extends StatelessWidget {
               if (title != null)
                 Text(
                   title!,
-                  style: TextStyle(
+                  style: const TextStyle(
+                    fontFamilyFallback: ['Inter'],
                     color: Brand.onSurface,
-                    fontSize: context.dsSp(15),
-                    fontWeight: FontWeight.w700,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               if (subtitle != null) ...<Widget>[
@@ -916,6 +963,7 @@ class _RuleCard extends StatelessWidget {
                 Text(
                   subtitle!,
                   style: TextStyle(
+                    fontFamilyFallback: const ['Inter'],
                     color: Brand.onSurfaceVariant,
                     fontSize: context.dsSp(12),
                     height: 1.3,

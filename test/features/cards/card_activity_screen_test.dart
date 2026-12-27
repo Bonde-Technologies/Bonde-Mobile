@@ -16,6 +16,7 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -48,6 +49,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: history

@@ -10,8 +10,6 @@ import 'package:bonde/core/widgets/bonde_load_more_indicator.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
-import 'package:bonde/core/widgets/bonde_text_field.dart';
-import 'package:bonde/core/widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -20,8 +18,10 @@ import '../cards_list_cubit.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
 import 'card_assets.dart';
+import 'cards_action_owner.dart';
 import 'widgets/agent_card_widget.dart';
 import 'widgets/card_png_icon.dart';
+import 'widgets/cards_design.dart';
 import 'widgets/cards_skeletons.dart';
 import 'widgets/empty_cards_state.dart';
 import 'widgets/filter_cards_bottom_sheet.dart';
@@ -49,6 +49,9 @@ class _CardsScreenState extends State<CardsScreen> {
   final ScrollController _scrollController = ScrollController();
   CardsFilter _filter = const CardsFilter();
   Timer? _debounce;
+  final _ownerToken = Object();
+  StreamSubscription<dynamic>? _sessionChanges;
+  String? _sessionKey;
 
   @override
   void initState() {
@@ -58,13 +61,38 @@ class _CardsScreenState extends State<CardsScreen> {
         (widget.historyMode
             ? CardsListCubit(getIt<CardsRepository>(), getIt<LoggingService>())
             : getIt<CardsListCubit>());
-    _cubit.load();
+    _bindSession();
+    _sessionChanges = CardsSessionLease(context).changes?.listen((_) {
+      _bindSession();
+    });
     _scrollController.addListener(_onScroll);
+  }
+
+  void _bindSession() {
+    final lease = CardsSessionLease(context);
+    if (!lease.active) {
+      _cubit.detachOwner(_ownerToken);
+      _sessionKey = null;
+      return;
+    }
+    final key = '${lease.account}:${lease.revision}';
+    if (key == _sessionKey) return;
+    _sessionKey = key;
+    _cubit.attachOwner(
+      _ownerToken,
+      lease.account!,
+      lease.revision!,
+      () => lease.active,
+    );
+    _filter = _cubit.filter;
+    unawaited(_cubit.load());
   }
 
   @override
   void dispose() {
     _debounce?.cancel();
+    _sessionChanges?.cancel();
+    _cubit.detachOwner(_ownerToken);
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     _searchController.dispose();
@@ -87,75 +115,119 @@ class _CardsScreenState extends State<CardsScreen> {
     });
   }
 
+  bool _navigating = false;
   Future<void> _openFilter() async {
-    final result = await showFilterCardsSheet(context, _filter);
-    if (result == null || result == _filter) return;
-    setState(() => _filter = result);
-    await _cubit.load(filter: result);
+    if (_navigating) return;
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    _navigating = true;
+    try {
+      final result = await owner.navigate(
+        () => showFilterCardsSheet(context, _filter),
+      );
+      if (!owner.active || result == null || result == _filter) return;
+      setState(() => _filter = result);
+      await _cubit.load(filter: result);
+    } finally {
+      owner.dispose();
+      _navigating = false;
+    }
   }
 
-  /// Opens the create-card wizard and refreshes on return so a freshly created
-  /// card (or a mid-flow back) is reflected immediately.
   Future<void> _openCreateCard() async {
-    await context.push<bool>(AppRoutes.createCard);
-    if (!mounted) return;
-    await _cubit.refresh();
+    if (_navigating) return;
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    _navigating = true;
+    try {
+      await owner.navigate(() => context.push<bool>(AppRoutes.createCard));
+      if (owner.active) await _cubit.refresh();
+    } finally {
+      owner.dispose();
+      _navigating = false;
+    }
   }
 
   Future<void> _openCard(String id) async {
-    await context.push(
-      (widget.historyMode ? AppRoutes.cardHistory : AppRoutes.cardDetail)
-          .withArg(id),
-    );
-    if (mounted) await _cubit.refresh();
+    if (_navigating) return;
+    final current = _cubit.state;
+    if (current is! CardsListLoaded || !current.items.any((c) => c.id == id)) {
+      return;
+    }
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    _navigating = true;
+    try {
+      await owner.navigate(
+        () => context.push<void>(
+          (widget.historyMode ? AppRoutes.cardHistory : AppRoutes.cardDetail)
+              .withArg(id),
+        ),
+      );
+      if (owner.active) await _cubit.refresh();
+    } finally {
+      owner.dispose();
+      _navigating = false;
+    }
   }
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
-    title: widget.historyMode ? 'Card history' : 'Cards',
-    centerTitle: false,
-    showBack: widget.historyMode,
-    actions: <Widget>[
-      if (!widget.historyMode)
-        Padding(
-          padding: EdgeInsets.only(right: context.dsW(16)),
-          child: Center(
-            child: SizedBox.square(
-              dimension: context.dsW(40),
-              child: IconButton(
-                onPressed: _openCreateCard,
-                tooltip: 'Create a card',
-                style: IconButton.styleFrom(
-                  backgroundColor: Brand.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(context.dsR(12)),
+  Widget build(BuildContext context) => CardsDesign(
+    child: BondeScaffold(
+      title: widget.historyMode ? 'Card history' : 'Cards',
+      centerTitle: false,
+      showBack: widget.historyMode,
+      actions: <Widget>[
+        if (!widget.historyMode)
+          Padding(
+            padding: EdgeInsets.only(right: context.dsW(16)),
+            child: Center(
+              child: SizedBox.square(
+                dimension: 44.0,
+                child: IconButton(
+                  onPressed: _openCreateCard,
+                  tooltip: 'Create a card',
+                  style: IconButton.styleFrom(
+                    backgroundColor: Brand.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(context.dsR(12)),
+                    ),
                   ),
+                  icon: const Icon(Icons.add_rounded),
                 ),
-                icon: const Icon(Icons.add_rounded),
               ),
             ),
           ),
-        ),
-    ],
-    body: BlocProvider<CardsListCubit>.value(
-      value: _cubit,
-      child: BlocListener<CardsListCubit, CardsListState>(
-        listener: (context, state) {
-          if (state is CardsListLoaded && state.error != null) {
-            getIt<UiFeedbackService>().showSnackBar(
-              state.error!,
-              type: FeedbackType.error,
-            );
-          }
-        },
-        child: BlocBuilder<CardsListCubit, CardsListState>(
-          builder: (context, state) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              _buildToolbar(),
-              Expanded(child: _buildBody(state)),
-            ],
+      ],
+      body: BlocProvider<CardsListCubit>.value(
+        value: _cubit,
+        child: BlocListener<CardsListCubit, CardsListState>(
+          listener: (context, state) {
+            if (state is CardsListLoaded && state.error != null) {
+              getIt<UiFeedbackService>().showSnackBar(
+                state.error!,
+                type: FeedbackType.error,
+              );
+            }
+          },
+          child: BlocBuilder<CardsListCubit, CardsListState>(
+            builder: (context, state) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                _buildToolbar(),
+                Expanded(child: _buildBody(state)),
+              ],
+            ),
           ),
         ),
       ),
@@ -163,17 +235,13 @@ class _CardsScreenState extends State<CardsScreen> {
   );
 
   Widget _buildToolbar() => Padding(
-    padding: EdgeInsets.fromLTRB(
-      context.dsW(20),
-      context.dsH(12),
-      context.dsW(20),
-      context.dsH(4),
-    ),
-    child: BondeTextField(
+    padding: EdgeInsets.fromLTRB(16.0, context.dsH(12), 16.0, context.dsH(4)),
+    child: TextField(
       controller: _searchController,
-      hint: 'Search cards',
-      prefixIconAsset: CardAssets.search,
-      suffixIcon: _FilterButton(active: !_filter.isDefault, onTap: _openFilter),
+      decoration: cardSearchDecoration(
+        'Search Card',
+        suffix: _FilterButton(active: !_filter.isDefault, onTap: _openFilter),
+      ),
       textInputAction: TextInputAction.search,
       onChanged: _onSearchChanged,
     ),
@@ -181,7 +249,7 @@ class _CardsScreenState extends State<CardsScreen> {
 
   Widget _buildBody(CardsListState state) => switch (state) {
     CardsListInitial() || CardsListLoading() => const CardsListSkeleton(),
-    CardsListFailure(:final failure) => ErrorView(
+    CardsListFailure(:final failure) => CardsFailureView(
       message: failure.message,
       onRetry: () => _cubit.load(filter: _filter),
     ),
@@ -194,7 +262,7 @@ class _CardsScreenState extends State<CardsScreen> {
       onRefresh: _cubit.refresh,
       controller: _scrollController,
       padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(20),
+        horizontal: 16.0,
         vertical: context.dsH(12),
       ),
       child: visible.isEmpty
@@ -206,25 +274,51 @@ class _CardsScreenState extends State<CardsScreen> {
                     title: 'No cards match',
                     subtitle: 'Try a different search or clear your filters.',
                   )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                for (final card in visible) ...<Widget>[
-                  AgentCardWidget(
-                    key: ValueKey<String>(card.id),
-                    card: card,
-                    variant: state.variantOf(card),
-                    showStatus: true,
-                    onTap: () => _openCard(card.id),
-                  ),
-                  SizedBox(height: context.dsH(12)),
-                ],
-                if (state.hasMore)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
-                    child: BondeLoadMoreIndicator(),
-                  ),
-              ],
+          : LayoutBuilder(
+              builder: (context, box) {
+                Widget face(CardDto card) => AgentCardWidget(
+                  key: ValueKey<String>(card.id),
+                  card: card,
+                  variant: state.variantOf(card),
+                  showStatus: true,
+                  onTap: () => _openCard(card.id),
+                );
+                final stack =
+                    MediaQuery.orientationOf(context) == Orientation.portrait &&
+                    box.maxWidth >= 340 &&
+                    MediaQuery.textScalerOf(context).scale(14) <= 16.8;
+                final height = box.maxWidth * 204 / 356;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (stack)
+                      SizedBox(
+                        height: height + (visible.length - 1) * (height - 32),
+                        child: Stack(
+                          children: [
+                            for (var i = 0; i < visible.length; i++)
+                              Positioned(
+                                top: i * (height - 32),
+                                left: 0,
+                                right: 0,
+                                child: face(visible[i]),
+                              ),
+                          ],
+                        ),
+                      )
+                    else
+                      for (final card in visible) ...[
+                        face(card),
+                        const SizedBox(height: 12),
+                      ],
+                    if (state.hasMore)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: BondeLoadMoreIndicator(),
+                      ),
+                  ],
+                );
+              },
             ),
     );
   }

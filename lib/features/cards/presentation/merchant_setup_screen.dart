@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
-import '../../finance/finance_confirmation.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
+import 'cards_action_owner.dart';
+import 'widgets/cards_design.dart';
 
 /// A candidate is never bound by a checkout attempt alone.
 class MerchantSetupScreen extends StatefulWidget {
@@ -33,21 +35,23 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
   }
 
   Future<void> _refresh() async {
+    final lease = CardsSessionLease(context);
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       final card = await _repository.get(_card.id);
+      if (!lease.active) return;
       final enrollment = await _repository.enrollment(_card.id);
-      if (mounted) {
+      if (lease.active) {
         setState(() {
           _card = card;
           _enrollment = enrollment;
         });
       }
     } catch (error) {
-      if (mounted) {
+      if (lease.active) {
         setState(
           () => _error = error is ApiFailure
               ? error.message
@@ -55,7 +59,7 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (lease.active) setState(() => _busy = false);
     }
   }
 
@@ -65,35 +69,63 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
       setState(() => _error = 'Enter the intended merchant.');
       return;
     }
-    final passcode = await confirmFinance(context);
-    if (!mounted || passcode == null) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _busy = true);
     try {
-      await _repository.command(
-        candidate == null ? 'MERCHANT_ENROLL' : 'MERCHANT_BIND',
-        passcode,
-        cardId: _card.id,
-        currency: _card.currency,
-        rulesVersion: candidate == null
-            ? _card.rulesVersion
-            : _enrollment!['rulesVersion'] as int,
-        merchantLabel: candidate == null ? _label.text.trim() : null,
-        enrollmentId: candidate == null ? null : _enrollment!['id'] as String,
-        candidateId: candidate?['id'] as String?,
-      );
-      await _refresh();
-    } catch (error) {
-      if (mounted) {
-        setState(
-          () => _error = error is ApiFailure
-              ? error.message
-              : 'Could not confirm merchant. Refresh before retrying.',
+      final passcode = await confirmOwnedCardAction(context, owner);
+      if (!owner.active || passcode == null) return;
+      if (candidate != null) {
+        final expiry = DateTime.tryParse('${_enrollment?['expiresAt']}');
+        if (_enrollment?['status'] != 'PENDING' ||
+            expiry == null ||
+            !expiry.isAfter(DateTime.now())) {
+          setState(
+            () => _error =
+                'This setup window has expired. Refresh before confirming a merchant.',
+          );
+          return;
+        }
+      }
+      setState(() {
+        _busy = true;
+        _error = null;
+      });
+      try {
+        await withCardAction(
+          owner,
+          () => _repository.command(
+            candidate == null ? 'MERCHANT_ENROLL' : 'MERCHANT_BIND',
+            passcode,
+            cardId: _card.id,
+            currency: _card.currency,
+            rulesVersion: candidate == null
+                ? _card.rulesVersion
+                : _enrollment!['rulesVersion'] as int,
+            merchantLabel: candidate == null ? _label.text.trim() : null,
+            enrollmentId: candidate == null
+                ? null
+                : _enrollment!['id'] as String,
+            candidateId: candidate?['id'] as String?,
+          ),
         );
+        if (owner.active) await _refresh();
+      } catch (error) {
+        if (owner.active) {
+          setState(
+            () => _error = error is ApiFailure
+                ? error.message
+                : 'Could not confirm merchant. Refresh before retrying.',
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _busy = false);
       }
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -103,9 +135,10 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
     final enrollment = _enrollment;
     final pending =
         enrollment?['status'] == 'PENDING' &&
-        DateTime.parse(
-          enrollment!['expiresAt'] as String,
-        ).isAfter(DateTime.now());
+        (DateTime.tryParse(
+              '${enrollment?['expiresAt']}',
+            )?.isAfter(DateTime.now()) ??
+            false);
     final candidates = (enrollment?['candidates'] as List? ?? [])
         .cast<Map<String, dynamic>>();
     final blocked =
@@ -113,18 +146,16 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
         _card.isExpired ||
         _card.status == CardStatus.cancelled ||
         _card.effectiveStatus == 'REVIEW';
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Merchant setup'),
-        actions: [
-          IconButton(
-            onPressed: _busy ? null : _refresh,
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-      ),
+    return CardsScaffold(
+      title: 'Merchant setup',
+      actions: [
+        IconButton(
+          onPressed: _busy ? null : _refresh,
+          icon: const Icon(Icons.refresh),
+        ),
+      ],
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         children: [
           const Text(
             'Start a 10-minute setup window, then attempt checkout at your intended merchant. That attempt will be declined. Refresh here and confirm the actual merchant identity before retrying checkout.',
@@ -143,6 +174,7 @@ class _MerchantSetupScreenState extends State<MerchantSetupScreen> {
           if (!blocked) ...[
             TextField(
               controller: _label,
+              enabled: !_busy,
               maxLength: 100,
               decoration: const InputDecoration(labelText: 'Intended merchant'),
             ),

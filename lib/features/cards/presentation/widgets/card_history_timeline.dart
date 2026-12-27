@@ -66,10 +66,6 @@ class CardHistoryTimeline extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (i != entries.length - 1)
-                        Expanded(
-                          child: Container(width: 1, color: Brand.outline),
-                        ),
                     ],
                   ),
                 ),
@@ -78,7 +74,7 @@ class CardHistoryTimeline extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(
                       top: context.dsH(4),
-                      bottom: context.dsH(i == entries.length - 1 ? 0 : 24),
+                      bottom: context.dsH(i == entries.length - 1 ? 0 : 12),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,8 +86,9 @@ class CardHistoryTimeline extends StatelessWidget {
                               child: Text(
                                 _presentation(entries[i].event).$1,
                                 style: TextStyle(
+                                  fontFamilyFallback: const ['Inter'],
                                   fontSize: context.dsSp(14),
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -103,6 +100,7 @@ class CardHistoryTimeline extends StatelessWidget {
                                 ),
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
+                                  fontFamilyFallback: const ['Inter'],
                                   color: Brand.onSurfaceVariant,
                                   fontSize: context.dsSp(11),
                                 ),
@@ -114,6 +112,7 @@ class CardHistoryTimeline extends StatelessWidget {
                         Text(
                           cardHistoryDescription(entries[i], entries),
                           style: TextStyle(
+                            fontFamilyFallback: const ['Inter'],
                             color: Brand.onSurfaceVariant,
                             fontSize: context.dsSp(12),
                           ),

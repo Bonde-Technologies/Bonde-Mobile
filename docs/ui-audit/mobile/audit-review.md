@@ -1,3 +1,7 @@
+## Current implementation review — complete Agent Cards (2026-12-27)
+
+Agent Cards is implemented on `feat/mobile-figma-ui-remediation`, pending visual/native/live review. [Full before/after](segments/22-agent-cards-complete/review.html), [all40 finding updates](segments/22-agent-cards-complete/changes.json), [next Approval Center31 scope](next-segment-approval-center.md). All442 prior finding objects are unchanged; CARD-038–040 bring the audit to445. Secure clipboard automation, unsupported permanent deletion and differing issuer/budget policies remain explicit contract exceptions.
+
 ## Current implementation review — complete AI segment (2026-12-27)
 
 The approved assisted AI scope is implemented on feat/mobile-figma-ui-remediation. [Full review and before/after](segments/21-ai-complete/review.html),[finding progress](segments/21-ai-complete/changes.json),[next Agent Cards scope](next-segment-agent-cards.md). All438 prior finding objects are preserved;AI-036–039 bring the audit to442. User visual approval and native/provider validation remain pending. Automatic retail checkout,merchant linking,generic retail outcomes,history statuses and absent fare terms remain integration exceptions.
@@ -8,9 +12,9 @@ Continue on **feat/mobile-figma-ui-remediation**, based on main at 3c33f75. The 
 
 **Review grouping:** one screen-level segment includes all its UI and non-UI changes. [Consolidated segment index](screen-segments.md).
 
-**Active consolidated segment:** [Home full-screen review](next-segment-home.md),implemented pending visual/native/live review,with two explicit upstream data exceptions. [Before/after gallery](segments/20-home-complete/review.html).
+**Active consolidated segment:** [Agent Cards full-screen review](segments/22-agent-cards-complete/review.html), implemented pending visual/native/live review with contract exceptions.
 
-**Next proposed segment:** [AI—complete screen and related flows](next-segment-ai.md),not started.
+**Next proposed segment:** [Approval Center—complete screen and decision flows](next-segment-approval-center.md), not started.
 
 <details>
 <summary>Historical implementation batches and evidence</summary>

@@ -9351,9 +9351,54 @@
         "lib/features/chats/presentation/widgets/payment_preview_details.dart"
       ],
       "note": "Widget-capture observation,not a claim that every native device lacks system glyph fallback. The reviewed AI examples do not specify a Naira font. Explicit bundled Inter makes currency typography deterministic across renderers;native rendering remains a validation item."
+    },
+    {
+      "id": "CARD-038",
+      "segment": "Agent Cards",
+      "area": "Card action continuations and duplicate intents outlive the original route",
+      "figma": "Security and asynchronous interruption behavior is not specified by these static card frames. Accepted financial intents and sensitive provider surfaces must retain their account and route ownership.",
+      "mobile": "The current details,rule edit and merchant-setup flows rely mainly on mounted checks after confirmation/passcode/navigation. A covered or same-account reauthenticated mounted screen can continue an older intent; some busy locks start after an asynchronous confirmation.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "lib/features/cards/presentation/card_details_screen.dart",
+        "test/features/cards/cards_action_owner_test.dart",
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/baseline-sources.json"
+      ],
+      "note": "Original implementation observation retained. Remediation progress is recorded separately; mock and source checks do not certify the native provider or live financial operations."
+    },
+    {
+      "id": "CARD-039",
+      "segment": "Agent Cards",
+      "area": "Shared card reads lack screen/session ownership",
+      "figma": "Security and asynchronous interruption behavior is not specified by these static card frames. Accepted financial intents and sensitive provider surfaces must retain their account and route ownership.",
+      "mobile": "The shared list cubit can publish a pending result after its list screen is disposed. Detail/activity/merchant reads are not bound to the original account and enrollment revision. Existing list reset invalidates requests, but screen disposal does not call reset or detach an owner.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "lib/features/cards/cards_list_cubit.dart",
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/baseline_regressions_test.dart",
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/baseline-sources.json"
+      ],
+      "note": "Original implementation observation retained. Remediation progress is recorded separately; mock and source checks do not certify the native provider or live financial operations."
+    },
+    {
+      "id": "CARD-040",
+      "segment": "Agent Cards",
+      "area": "Secure provider frame remains available after session replacement or route cover",
+      "figma": "Security and asynchronous interruption behavior is not specified by these static card frames. Accepted financial intents and sensitive provider surfaces must retain their account and route ownership.",
+      "mobile": "The secure display clears on expiry/background/Back, but it does not subscribe to account/enrollment revision changes or hide on a covering route. The archived baseline retains its provider frame after same-account reauthentication.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "lib/features/finance/secure_card_screen.dart",
+        "test/features/finance/secure_card_screen_test.dart",
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/baseline-sources.json"
+      ],
+      "note": "Original implementation observation retained. Remediation progress is recorded separately; mock and source checks do not certify the native provider or live financial operations."
     }
   ],
-  "next_review": "Review the complete AI before/after gallery and controlled checks. Automatic retail checkout,merchant linking,generic purchase receipts,history status and absent fare terms remain documented exceptions. Next proposed segment is all37 Agent Cards findings;not started.",
+  "next_review": "Review the consolidated Agent Cards before/after and documented issuer/security exceptions. Next proposed segment is Approval Center (31 findings); not started.",
   "all_findings_unfixed": false,
   "reference_links": {
     "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
@@ -10022,9 +10067,9 @@
   ],
   "remediation_review": {
     "reviewed_local_date": "2026-12-27",
-    "status": "implemented_pending_visual_native_live_review_with_integration_exceptions",
+    "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
     "first_pass_segments_reviewed": 16,
-    "total_open_findings": 442,
+    "total_open_findings": 445,
     "full_mobile_signoff": "pending",
     "grouping_file": "docs/ui-audit/mobile/fix-groups.json",
     "readable_review": "docs/ui-audit/mobile/audit-review.md",
@@ -10085,7 +10130,7 @@
   "all_findings_resolved": false,
   "segment_remediation": {
     "plan": "outputs/ui-audit/mobile/segment-plan.json",
-    "active_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+    "active_review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
     "finding_progress": {
       "SPL-001": {
         "status": "implemented_pending_visual_review",
@@ -11529,6 +11574,246 @@
         "review_batch": "21-ai-complete",
         "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
         "note": "AI quote,product review,bill total and purchase-history monetary text explicitly uses bundled Inter as a fallback for the Naira glyph while preserving actual financial values. Final image inspection also corrected direct FilledButton font inheritance with a scoped Geist14/pill/min48px AI style;labels remain readable and naturally grow with text scale."
+      },
+      "CARD-001": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Dashed rounded panel, orange card badge, Figma empty copy and pill Create new card. Generic existing card glyph retained; exact artwork approval pending."
+      },
+      "CARD-002": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Compact rectangular Search Card with clear filter access and full labels."
+      },
+      "CARD-003": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Overlapping faces at regular portrait text size; unoccluded natural-height list on compact, landscape and large-text layouts."
+      },
+      "CARD-004": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Opt-in agent card layout uses the reference proportions and compact type, with natural growth for accessibility. Other card consumers keep their existing default."
+      },
+      "CARD-005": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Pattern opacity and shadow softened within the existing asset system."
+      },
+      "CARD-006": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Sensitive data stays masked outside the provider frame. Reference full PAN/CVV samples are not reproduced. Native provider display remains a validation gate."
+      },
+      "CARD-007": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Copy icons now open the authorized secure display without falsely claiming a copy. Automatic PAN/CVV clipboard copy and copied-data feedback remain unsupported by the provider-frame contract."
+      },
+      "CARD-008": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "The first eye tap starts the secure reveal flow; the blurred intermediate toggle is removed for Agent Cards."
+      },
+      "CARD-009": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Card now leads directly into Pause/Edit Rules/Destroy. Actual available funds remain as a compact factual row below actions."
+      },
+      "CARD-010": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Per-purchase limit remains distinct from monthly budget/progress. No invented spend progress is added to a hard transaction cap."
+      },
+      "CARD-011": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Actual allowed merchant names use a compact list; no fabricated verified logos."
+      },
+      "CARD-012": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Compact rule padding, dividers and plain status text replace oversized rows and disabled switches."
+      },
+      "CARD-013": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Denser transaction rows with generic typed icons, signed real amounts, timestamps and tinted status badges. Explicit Inter currency glyph fallback."
+      },
+      "CARD-014": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Existing gated top-up/return/activity functions remain; only supported financial operations are exposed."
+      },
+      "CARD-015": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Filter sheet uses local card styling, compact rows and scrollable content."
+      },
+      "CARD-016": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Create Card title, compact step captions and segmented progress; short layouts scroll without initial skeleton overflow."
+      },
+      "CARD-017": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Compact naturally sized type tiles with thin selected outline, orange icon treatment and readable descriptions."
+      },
+      "CARD-018": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Keep actual NGN/Verve issuance choices and server fees. Required network/fee rows remain visible even though Figma samples differ."
+      },
+      "CARD-019": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Rectangular dark inputs and compact rule panels preserve validation and exact decimal handling."
+      },
+      "CARD-020": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Positive single/multi-use values and actual usage counts remain authoritative; inconsistent zero-use reference samples are not implemented."
+      },
+      "CARD-021": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Merchant picker uses compact search, full-row selection, real metadata and pinned Done. Generic initials remain because API has no verified logo field."
+      },
+      "CARD-022": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Keep declined-checkout enrollment, descriptor/country review, finite setup window and passcode-bound merchant confirmation. A matching display name never auto-binds a merchant."
+      },
+      "CARD-023": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Category picker has functional search, left close control, unique backend options, wrapping tiles and pinned Done."
+      },
+      "CARD-024": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Monthly budget scope, exhaustion and reset behavior remain backend policy. No unsupported daily/weekly/custom period is offered."
+      },
+      "CARD-025": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Actual low-budget threshold remains 20 percent; no unsupported reference threshold is advertised."
+      },
+      "CARD-026": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "White switch thumbs with orange tracks in editable rules; review rows clearly say On/Off and direct changes through Edit."
+      },
+      "CARD-027": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Review starts with card type/name and selected rules, followed by required issuer metadata, orange guidance and pill CTA."
+      },
+      "CARD-028": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "KYC/finance readiness, explicit passcode, actual fee review, quote/execute and pending issuance remain. No card is claimed issued before provider confirmation."
+      },
+      "CARD-029": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Edit Rules shares validated controls and places name, variant controls then per-purchase cap in the reference order."
+      },
+      "CARD-030": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Compact Pause/Destroy sheets with left close, badge, heading, supporting copy and short rectangular decisions. No financial history deletion claim."
+      },
+      "CARD-031": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Destroy retires a card while retaining financial history. Updated wording follows backend retention semantics."
+      },
+      "CARD-032": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "No permanent-delete endpoint exists. No pretend deletion screen or financial-history erasure is added; retirement remains the supported action."
+      },
+      "CARD-033": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Compact card-scoped activity/search/history with actual timestamps/status; transaction filter scrolls and returns only to its live owner."
+      },
+      "CARD-034": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Capacity and retained-card sheets use smaller panels, compact close/header and pill actions; dynamic limits/counts remain authoritative."
+      },
+      "CARD-035": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Supported failure, unavailable, paused, destroyed, merchant-setup and readiness states retained with local card styling and owned recovery. Native/live provider states remain unverified."
+      },
+      "CARD-036": {
+        "status": "supported_contract_retained_native_live_review_pending",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Conflicting sample amounts, networks, category duplicates and usage values are not treated as policy. Actual selected values drive review and actions."
+      },
+      "CARD-037": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Pill primary CTAs and natural-height labels; create/edit footers sit above simulated keyboard insets."
+      },
+      "CARD-038": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Card action owner fences account, enrollment revision, verified/passcode gates, route cover, disposal and background. Single-flight begins before modal/auth steps and known returns settle before continuation."
+      },
+      "CARD-039": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "List attaches/detaches an exact screen token, resets on session replacement and invalidates stale requests before lock fanout/publication. Detail, activity and merchant reads use active session checks; owned detail cubits close on disposal."
+      },
+      "CARD-040": {
+        "status": "implemented_pending_visual_native_live_review",
+        "review_batch": "22-agent-cards-complete",
+        "review": "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.json",
+        "note": "Secure view hides immediately on session replacement and route cover, clears provider fields and removes only its own route. Existing timeout/background/Back clearing remains. Native WebView and live issuer validation pending."
       }
     },
     "additional_review_items": [
@@ -11667,11 +11952,29 @@
         "kind": "implementation_flow_gap",
         "area": "Deferred Home media-entry intention lacks route/session ownership",
         "status": "home_screen_implemented_pending_visual_native_live_review"
+      },
+      {
+        "id": "CARD-038",
+        "kind": "implementation_flow_gap",
+        "area": "Card action continuations and duplicate intents outlive the original route",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "CARD-039",
+        "kind": "implementation_flow_gap",
+        "area": "Shared card reads lack screen/session ownership",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+      },
+      {
+        "id": "CARD-040",
+        "kind": "implementation_flow_gap",
+        "area": "Secure provider frame remains available after session replacement or route cover",
+        "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
       }
     ],
     "user_visual_approval": "pending",
-    "implementation_status": "implemented_pending_visual_native_live_review_with_integration_exceptions",
-    "next_gap_report": "docs/ui-audit/mobile/next-segment-agent-cards.md",
+    "implementation_status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+    "next_gap_report": "docs/ui-audit/mobile/next-segment-approval-center.md",
     "kyc_entry_product_decision": {
       "source": "User reply in this chat2026-12-26",
       "choice": "Redesign existing banking flow:active BVN card,explanatory NIN card,then required details and consent",
@@ -11702,6 +12005,23 @@
       "AI-026",
       "AI-027",
       "AI-029"
+    ],
+    "card_contract_exceptions": [
+      "CARD-006",
+      "CARD-007",
+      "CARD-010",
+      "CARD-014",
+      "CARD-018",
+      "CARD-020",
+      "CARD-021",
+      "CARD-022",
+      "CARD-024",
+      "CARD-025",
+      "CARD-028",
+      "CARD-031",
+      "CARD-032",
+      "CARD-035",
+      "CARD-036"
     ]
   },
   "remediation_branch": {

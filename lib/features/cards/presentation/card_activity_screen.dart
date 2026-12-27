@@ -10,15 +10,14 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/bonde_text_field.dart';
-import '../../../core/widgets/error_view.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
 import 'card_assets.dart';
+import 'cards_action_owner.dart';
 import 'widgets/card_history_timeline.dart';
 import 'widgets/card_png_icon.dart';
+import 'widgets/cards_design.dart';
 import 'widgets/transaction_item_tile.dart';
 
 /// The two card-scoped activity destinations share navigation and loading.
@@ -61,6 +60,7 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
   }
 
   Future<void> _load() async {
+    final lease = CardsSessionLease(context);
     if (mounted) {
       setState(() {
         _loading = true;
@@ -70,7 +70,7 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
     try {
       if (widget.history) {
         final entries = [...await _repository.history(widget.cardId)];
-        if (!mounted) return;
+        if (!lease.active) return;
         entries.sort((a, b) => b.createdAt.compareTo(a.createdAt));
         setState(() => _history = entries);
       } else {
@@ -78,25 +78,25 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
         var response = await _repository.transactions(widget.cardId);
         final items = [...response.items];
         while (response.hasNextPage) {
-          if (!mounted) return;
+          if (!lease.active) return;
           response = await _repository.transactions(
             widget.cardId,
             page: response.page + 1,
           );
           items.addAll(response.items);
         }
-        if (!mounted) return;
+        if (!lease.active) return;
         setState(() => _transactions = items);
       }
       _loaded = true;
     } catch (error) {
-      if (!mounted) return;
+      if (!lease.active) return;
       final message = error is ApiFailure
           ? error.message
           : 'Could not load card ${widget.history ? 'history' : 'transactions'}.';
       setState(() => _error = message);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
+        if (!lease.active) return;
         getIt<UiFeedbackService>().showSnackBar(
           message,
           type: FeedbackType.error,
@@ -114,34 +114,47 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
   }
 
   Future<void> _filter() async {
-    final status = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: Brand.surfaceContainer,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const ListTile(title: Text('Transaction status')),
-            for (final option in [
-              'All',
-              'Pending',
-              'Successful',
-              'Failed',
-              'Declined',
-            ])
-              ListTile(
-                title: Text(option),
-                trailing: option == _status
-                    ? const Icon(Icons.check, color: Brand.primary)
-                    : null,
-                onTap: () => Navigator.pop(context, option),
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    try {
+      final status = await owner.navigate<String>(
+        () => showModalBottomSheet<String>(
+          context: context,
+          backgroundColor: Brand.surfaceContainer,
+          showDragHandle: true,
+          builder: (context) => SafeArea(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const ListTile(title: Text('Transaction status')),
+                  for (final option in [
+                    'All',
+                    'Pending',
+                    'Successful',
+                    'Failed',
+                    'Declined',
+                  ])
+                    ListTile(
+                      title: Text(option),
+                      trailing: option == _status
+                          ? const Icon(Icons.check, color: Brand.primary)
+                          : null,
+                      onTap: () => Navigator.pop(context, option),
+                    ),
+                ],
               ),
-          ],
+            ),
+          ),
         ),
-      ),
-    );
-    if (status != null && mounted) setState(() => _status = status);
+      );
+      if (status != null && owner.active) setState(() => _status = status);
+    } finally {
+      owner.dispose();
+    }
   }
 
   String _transactionStatus(CardTransaction transaction) {
@@ -153,7 +166,7 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
+  Widget build(BuildContext context) => CardsScaffold(
     title: widget.history ? 'Card History Log' : 'Card Transactions',
     leading: const Center(child: BondeBackButton()),
     actions: [
@@ -212,22 +225,18 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
         if (!widget.history)
           Padding(
             padding: EdgeInsets.all(context.dsW(16)),
-            child: BondeTextField(
+            child: TextField(
               controller: _searchController,
-              hint: 'Search transactions',
-              prefixIconAsset: CardAssets.search,
-              onChanged: (value) =>
-                  setState(() => _query = value.trim().toLowerCase()),
-              suffixIcon: IconButton(
-                tooltip: 'Filter transactions',
-                onPressed: _filter,
-                icon: CardPngIcon(
-                  CardAssets.filter,
-                  color: _status == 'All'
-                      ? Brand.onSurfaceVariant
-                      : Brand.primary,
+              decoration: cardSearchDecoration(
+                'Search Card',
+                suffix: IconButton(
+                  tooltip: 'Filter transactions',
+                  onPressed: _filter,
+                  icon: const Icon(Icons.tune, size: 18),
                 ),
               ),
+              onChanged: (value) =>
+                  setState(() => _query = value.trim().toLowerCase()),
             ),
           ),
         Expanded(child: _body(context)),
@@ -240,7 +249,7 @@ class _CardActivityScreenState extends State<CardActivityScreen> {
       return const BondePageSkeleton();
     }
     if (_error != null && !_loaded) {
-      return ErrorView(message: _error!, onRetry: _load);
+      return CardsFailureView(message: _error!, onRetry: _load);
     }
     final transactions = _transactions
         .where(

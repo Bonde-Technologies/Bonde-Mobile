@@ -1,0 +1,170 @@
+{
+  "lib/features/cards/create_card_cubit.dart": {
+    "sha256": "c1c7e6f866f5af827ef061b9e01a0f8a965deee4d3807f69ad0623e27126351d",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/create_card_cubit.dart"
+  },
+  "lib/features/cards/cards_list_cubit.dart": {
+    "sha256": "93d7f86769add9efdf1f55145cb1d87d56824e4545c242c11f8016395daeabde",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/cards_list_cubit.dart"
+  },
+  "lib/features/cards/cards_detail_cubit.dart": {
+    "sha256": "b56e61de971ee80447af4a67601e9a9e538d747b99f27b17ee633bee67a25ff1",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/cards_detail_cubit.dart"
+  },
+  "lib/features/cards/edit_card_rules_cubit.dart": {
+    "sha256": "dcf404872f6038b7dd19630ecc51ba6e42e2d8951bf38d08d4ca6246617a7e18",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/edit_card_rules_cubit.dart"
+  },
+  "lib/features/cards/data/cards_repository.dart": {
+    "sha256": "8ec7bdfe8434fa4eea2de495442340ff9082c854e85576c96575be2b01b014a1",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/cards_repository.dart"
+  },
+  "lib/features/cards/data/card_models.freezed.dart": {
+    "sha256": "0855aa3f0389023b633a83a3bf9760ee2c94ab8baa1b34eef29701710af4174f",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/card_models.freezed.dart"
+  },
+  "lib/features/cards/data/card_access.dart": {
+    "sha256": "8a1bed44f918ad091341c57b8078605fe9b6c55c74436f27442b57d756d65b31",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/card_access.dart"
+  },
+  "lib/features/cards/data/create_card_models.dart": {
+    "sha256": "ace1f4911e29cd3180ca6f8fe854804a10ec070773879781af6b7dd795f91bbc",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/create_card_models.dart"
+  },
+  "lib/features/cards/data/create_card_models.freezed.dart": {
+    "sha256": "76731ed0acac1f48fa67b9048dc26b065b093ae78591114592cd4fb945f2117f",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/create_card_models.freezed.dart"
+  },
+  "lib/features/cards/data/card_models.g.dart": {
+    "sha256": "b1d72ac124360a5e0e42d2c31ec1dbac7703b9f34944de8a1e43d7094233f89a",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/card_models.g.dart"
+  },
+  "lib/features/cards/data/card_models.dart": {
+    "sha256": "e7b8f99c7dd1ad455609d549ef0b28983ea17b598f1b05a1a131bde74f062791",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/card_models.dart"
+  },
+  "lib/features/cards/data/create_card_models.g.dart": {
+    "sha256": "8c6dff90d52597b4964f77d8be868a7fde5089d41f81b7575a6ef05a08acda38",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/data/create_card_models.g.dart"
+  },
+  "lib/features/cards/presentation/cards_screen.dart": {
+    "sha256": "4ccdda081c8dc1719c440bc35fb9de4579936472eb061c768cded80b798d4ce1",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/cards_screen.dart"
+  },
+  "lib/features/cards/presentation/card_assets.dart": {
+    "sha256": "458ff5b4b1c92c22f099b745f5f78835c21469f493880a49f0560ff553aafeef",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/card_assets.dart"
+  },
+  "lib/features/cards/presentation/edit_card_rules_screen.dart": {
+    "sha256": "6bd71117166a6f3a7ba0d8c2a13cca7e07906e78916f7e58c350beed8a7371e0",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/edit_card_rules_screen.dart"
+  },
+  "lib/features/cards/presentation/create_card_screen.dart": {
+    "sha256": "ec1e3b15e84b6ed9fda6cc784ce80eb9e3d6ea56267211c2c487dacff8056911",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/create_card_screen.dart"
+  },
+  "lib/features/cards/presentation/card_activity_screen.dart": {
+    "sha256": "e5e3890078fd5a2a514a6a92438002778b509165f2200628147cc3548c75858b",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/card_activity_screen.dart"
+  },
+  "lib/features/cards/presentation/merchant_setup_screen.dart": {
+    "sha256": "1e1a4ce06960f0ac7f5867cf89618cbd07b1bb27118195f3513672fa25d2b088",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/merchant_setup_screen.dart"
+  },
+  "lib/features/cards/presentation/card_details_screen.dart": {
+    "sha256": "9639b884ea0536614f269d943611a67e649f8a887d547cdceb240247591cf12a",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/card_details_screen.dart"
+  },
+  "lib/features/cards/presentation/widgets/choose_merchant_sheet.dart": {
+    "sha256": "538d716260e12d648f15f12b609ab7e49793faeea71d899eedf8eab3ea8a4e06",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/choose_merchant_sheet.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_availability_notice.dart": {
+    "sha256": "d4d412ad7a9b30f78224d2a359447c003975674e30f5e9153e9e69a54040e7b7",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_availability_notice.dart"
+  },
+  "lib/features/cards/presentation/widgets/agent_card_widget.dart": {
+    "sha256": "b57b9bfcd172ea46267bf06561708189951c2d91d4ff3a1e01250ba56acac654",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/agent_card_widget.dart"
+  },
+  "lib/features/cards/presentation/widgets/create_card_controls.dart": {
+    "sha256": "4b4351d2654dad573e4b7eab6add60592efe1d85e361436ed76824ee01541aff",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/create_card_controls.dart"
+  },
+  "lib/features/cards/presentation/widgets/filter_cards_bottom_sheet.dart": {
+    "sha256": "7ffb8e00db728ce51e0cf51806f56d1e1ad356181ec1079659a5ad1355c4f39d",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/filter_cards_bottom_sheet.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_history_description.dart": {
+    "sha256": "f2e40f0596cd3ccb72258f46e7ed27cda86059574abb1d37603d65a38e0c51c6",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_history_description.dart"
+  },
+  "lib/features/cards/presentation/widgets/cards_skeletons.dart": {
+    "sha256": "7ee3010dea3ff8fd1eab5ffaaa2a79f660c59eb173ce06f57d0df8576798d0f7",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/cards_skeletons.dart"
+  },
+  "lib/features/cards/presentation/widgets/limit_amount_field.dart": {
+    "sha256": "0cdb7466e4029a0ef8a0c535a10c4d460ce33446ac16007549a767db2c14d4be",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/limit_amount_field.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_action_confirmation_sheet.dart": {
+    "sha256": "e4f002d400fa11b288840b5e007b2eaa301ed461012339f0868296e3a0c7890f",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_action_confirmation_sheet.dart"
+  },
+  "lib/features/cards/presentation/widgets/create_card_review_step.dart": {
+    "sha256": "c43ba05fb1dee98cdf938693c61146262f4ec63b6288de8b3124af86b3396171",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/create_card_review_step.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_history_timeline.dart": {
+    "sha256": "d156899722d8492b57b2305bab9c607eda60f1ab78a9570a478e76e64bc42ee8",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_history_timeline.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_action_buttons_bar.dart": {
+    "sha256": "3e6b23b8e0fc756a66d640cffb8386bce2287f5520e456d2d83b01cf7ba4f278",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_action_buttons_bar.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_variant_details.dart": {
+    "sha256": "b754961460b67112b2d1fd60e1da25aebe9a0ce1f0914d29979d191cd13425f9",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_variant_details.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_png_icon.dart": {
+    "sha256": "19a7f9241989522004ae0a899608f4794ccfa6a18934e12dab465de6f21b9df8",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_png_icon.dart"
+  },
+  "lib/features/cards/presentation/widgets/create_card_rules_step.dart": {
+    "sha256": "ea87e39f06d5b7cd191630cfc097093da92efec36de81356bfaa737970300a53",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/create_card_rules_step.dart"
+  },
+  "lib/features/cards/presentation/widgets/card_capacity_sheet.dart": {
+    "sha256": "399c9cf776740d34764db39fded4f62ec320666ba8e400767ebca41632bfe4b9",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/card_capacity_sheet.dart"
+  },
+  "lib/features/cards/presentation/widgets/create_card_details_step.dart": {
+    "sha256": "39863018b302f14992367ba21a44a0e218a3e36070307f2314ec86a7f244721e",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/create_card_details_step.dart"
+  },
+  "lib/features/cards/presentation/widgets/empty_cards_state.dart": {
+    "sha256": "4f87253541117b47ec48febda13338063fb7855d8e6e63683b49802b66d9b357",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/empty_cards_state.dart"
+  },
+  "lib/features/cards/presentation/widgets/transaction_item_tile.dart": {
+    "sha256": "bfa878d39d9e3107cca628f311ade688aa99e6f07c4bee89c63b512bef808bda",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/transaction_item_tile.dart"
+  },
+  "lib/features/cards/presentation/widgets/choose_category_sheet.dart": {
+    "sha256": "75c26ea1b8392e2019339c3899c673c4d0e61801df6520e62d71091f3426b377",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/choose_category_sheet.dart"
+  },
+  "lib/features/cards/presentation/widgets/merchant_catalog.dart": {
+    "sha256": "733dd3df085e911cd7217dc6cfc9c43be06e19f7d279f72b3cedaa9bce8766ce",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/cards/presentation/widgets/merchant_catalog.dart"
+  },
+  "lib/core/widgets/bonde_virtual_card.dart": {
+    "sha256": "44bdd7dceaa71bc1d788c97ff016a6677dd69f99586d5136d2768f35e9f1137f",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/core/widgets/bonde_virtual_card.dart"
+  },
+  "lib/features/finance/secure_card_screen.dart": {
+    "sha256": "fe545683491b7d6157aef47eac4a91c9f15748b2132da4cc59c8f6681c3ff2dd",
+    "archive": "docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/before/lib/features/finance/secure_card_screen.dart"
+  }
+}

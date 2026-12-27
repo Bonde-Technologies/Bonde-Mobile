@@ -9,21 +9,19 @@ import 'package:bonde/core/utils/money_formatter.dart';
 import 'package:bonde/core/utils/responsive.dart';
 import 'package:bonde/core/widgets/bonde_back_button.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
-import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
-import 'package:bonde/core/widgets/error_view.dart';
 import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../finance/finance_confirmation.dart';
 import '../../finance/secure_card_screen.dart';
 import '../cards_detail_cubit.dart';
 import '../data/card_access.dart';
 import '../data/card_models.dart';
 import '../data/cards_repository.dart';
 import 'card_assets.dart';
+import 'cards_action_owner.dart';
 import 'merchant_setup_screen.dart';
 import 'widgets/agent_card_widget.dart';
 import 'widgets/card_action_buttons_bar.dart';
@@ -31,6 +29,7 @@ import 'widgets/card_action_confirmation_sheet.dart';
 import 'widgets/card_availability_notice.dart';
 import 'widgets/card_png_icon.dart';
 import 'widgets/card_variant_details.dart';
+import 'widgets/cards_design.dart';
 import 'widgets/cards_skeletons.dart';
 import 'widgets/transaction_item_tile.dart';
 
@@ -60,93 +59,135 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     _cubit =
         widget.cubit ??
         CardDetailCubit(getIt<CardsRepository>(), getIt<LoggingService>());
+    final lease = CardsSessionLease(context);
+    _cubit.isSessionActive = () => lease.active;
     _cubit.load(widget.cardId);
+  }
+
+  @override
+  void dispose() {
+    if (widget.cubit == null) _cubit.close();
+    super.dispose();
   }
 
   Future<void> _togglePause(bool paused) async {
     if (_busy) return;
-    if (paused) {
-      final confirmed = await showCardActionConfirmation(
-        context,
-        CardConfirmationAction.pause,
-      );
-      if (confirmed != true || !mounted || _busy) return;
-    }
-    setState(() => _busy = true);
-    final passcode = await confirmFinance(context);
-    if (!mounted || passcode == null) {
-      if (mounted) setState(() => _busy = false);
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
       return;
     }
-    final ok = await _cubit.setPaused(paused: paused, passcode: passcode);
-    if (!mounted) return;
-    if (ok) {
-      getIt<UiFeedbackService>().showSnackBar(
-        'Card action submitted. Refresh to check its status.',
-        type: FeedbackType.success,
+    setState(() => _busy = true);
+    try {
+      if (paused) {
+        final confirmed = await owner.navigate(
+          () =>
+              showCardActionConfirmation(context, CardConfirmationAction.pause),
+        );
+        if (!mounted || !owner.active || confirmed != true) return;
+      }
+      final code = await confirmOwnedCardAction(context, owner);
+      if (!mounted || !owner.active || code == null) return;
+      final ok = await withCardAction(
+        owner,
+        () => _cubit.setPaused(paused: paused, passcode: code),
       );
+      if (owner.active && ok) {
+        getIt<UiFeedbackService>().showSnackBar(
+          'Card action submitted. Refresh to check its status.',
+          type: FeedbackType.success,
+        );
+      }
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _busy = false);
     }
-    setState(() => _busy = false);
   }
 
   Future<void> _confirmDestroy() async {
     if (_busy) return;
-    final bool? confirmed = await showCardActionConfirmation(
-      context,
-      CardConfirmationAction.destroy,
-    );
-    if (confirmed != true || !mounted) return;
-
-    setState(() => _busy = true);
-    final passcode = await confirmFinance(context);
-    if (!mounted || passcode == null) {
-      if (mounted) setState(() => _busy = false);
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
       return;
     }
-    final ok = await _cubit.destroy(passcode: passcode);
-    if (!mounted) return;
-    if (ok) {
-      getIt<UiFeedbackService>().showSnackBar(
-        'Card destruction submitted. Refresh to check its status.',
-        type: FeedbackType.success,
+    setState(() => _busy = true);
+    try {
+      final confirmed = await owner.navigate(
+        () =>
+            showCardActionConfirmation(context, CardConfirmationAction.destroy),
       );
+      if (!mounted || !owner.active || confirmed != true) return;
+      final code = await confirmOwnedCardAction(context, owner);
+      if (!mounted || !owner.active || code == null) return;
+      final ok = await withCardAction(
+        owner,
+        () => _cubit.destroy(passcode: code),
+      );
+      if (owner.active && ok) {
+        getIt<UiFeedbackService>().showSnackBar(
+          'Card destruction submitted. Refresh to check its status.',
+          type: FeedbackType.success,
+        );
+      }
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _busy = false);
     }
-    setState(() => _busy = false);
   }
 
   void _showTransactions(CardDetailLoaded state) =>
       context.push(AppRoutes.cardTransactions.withArg(state.card.id));
 
   Future<void> _displayCard() async {
-    final passcode = await confirmFinance(context);
-    if (!mounted || passcode == null) return;
+    if (_busy) return;
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _busy = true);
     try {
-      final finance = getIt<CardsRepository>().finance;
-      final overview = await finance.overview();
-      final session = await finance.post(
-        'cards/${widget.cardId}/display-session',
-        {'passcode': passcode},
+      final code = await confirmOwnedCardAction(
+        context,
+        owner,
+        reason: 'View card details in a secure, temporary session',
       );
-      if (!mounted) return;
-      await Navigator.of(context).push<void>(
-        MaterialPageRoute(
-          builder: (_) => SecureCardScreen(
-            session: session,
-            baseUrl: Uri.parse(getIt<AppConfig>().apiBaseUrl).origin,
-            production:
-                (overview['capabilities']
-                    as Map<String, dynamic>)['environment'] ==
-                'production',
+      if (!mounted || !owner.active || code == null) return;
+      await withCardAction(owner, () async {
+        final finance = getIt<CardsRepository>().finance;
+        final overview = await finance.overview();
+        if (!mounted || !owner.active) return;
+        final session = await finance.post(
+          'cards/${widget.cardId}/display-session',
+          {'passcode': code},
+        );
+        if (!mounted || !owner.active) return;
+        await owner.navigate(
+          () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => SecureCardScreen(
+                session: session,
+                baseUrl: Uri.parse(getIt<AppConfig>().apiBaseUrl).origin,
+                production:
+                    (overview['capabilities']
+                        as Map<String, dynamic>)['environment'] ==
+                    'production',
+              ),
+            ),
           ),
-        ),
-      );
+        );
+      });
     } catch (_) {
-      if (mounted) {
+      if (owner.active) {
         getIt<UiFeedbackService>().showSnackBar(
           'Could not open card details. Please try again.',
           type: FeedbackType.error,
         );
       }
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -155,65 +196,87 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     required bool allocate,
   }) async {
     if (_busy) return;
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _busy = true);
     final controller = TextEditingController();
-    final amount = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(allocate ? 'Add funds to card' : 'Return funds to wallet'),
-        content: TextField(
-          controller: controller,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: 'Amount in ${state.card.currency}',
-            helperText: 'Card available: ${state.card.balance}',
+    try {
+      final amount = await owner.navigate(
+        () => showDialog<String>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(
+              allocate ? 'Add funds to card' : 'Return funds to wallet',
+            ),
+            content: TextField(
+              controller: controller,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(
+                labelText: 'Amount in ${state.card.currency}',
+                helperText: 'Card available: ${state.card.balance}',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () {
+                  final value = controller.text.trim();
+                  if (RegExp(r'^\d{1,12}(\.\d{1,2})?$').hasMatch(value) &&
+                      (double.tryParse(value) ?? 0) > 0) {
+                    Navigator.pop(dialogContext, value);
+                  }
+                },
+                child: const Text('Review'),
+              ),
+            ],
           ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () {
-              final value = controller.text.trim();
-              if (RegExp(r'^\d{1,12}(\.\d{1,2})?$').hasMatch(value) &&
-                  (double.tryParse(value) ?? 0) > 0) {
-                Navigator.pop(dialogContext, value);
-              }
-            },
-            child: const Text('Review'),
-          ),
-        ],
-      ),
-    );
-    WidgetsBinding.instance.addPostFrameCallback((_) => controller.dispose());
-    if (!mounted || amount == null) return;
-    final passcode = await confirmFinance(
-      context,
-      reason:
-          '${allocate ? 'Allocate' : 'Return'} $amount ${state.card.currency}. Fee: 0.00.',
-    );
-    if (!mounted || passcode == null) return;
-    setState(() => _busy = true);
-    try {
-      await getIt<CardsRepository>().command(
-        allocate ? 'ALLOCATE' : 'RETURN',
-        passcode,
-        cardId: state.card.id,
-        currency: state.card.currency,
-        amount: amount,
       );
-      await _cubit.refresh(state.card.id);
-    } catch (error) {
-      if (mounted) {
-        getIt<UiFeedbackService>().showSnackBar(
-          error is ApiFailure
-              ? error.message
-              : 'Could not move funds. Open Banking & activity to check a pending action.',
-          type: FeedbackType.error,
+      WidgetsBinding.instance.addPostFrameCallback((_) => controller.dispose());
+      if (!mounted || !owner.active || amount == null) return;
+      final passcode = await confirmOwnedCardAction(
+        context,
+        owner,
+        reason:
+            '${allocate ? 'Allocate' : 'Return'} $amount ${state.card.currency}. Fee: 0.00.',
+      );
+      if (!mounted || !owner.active || passcode == null) return;
+      setState(() => _busy = true);
+      try {
+        await withCardAction(
+          owner,
+          () => getIt<CardsRepository>().command(
+            allocate ? 'ALLOCATE' : 'RETURN',
+            passcode,
+            cardId: state.card.id,
+            currency: state.card.currency,
+            amount: amount,
+          ),
         );
+        if (!mounted || !owner.active) return;
+        await _cubit.refresh(state.card.id);
+      } catch (error) {
+        if (owner.active) {
+          getIt<UiFeedbackService>().showSnackBar(
+            error is ApiFailure
+                ? error.message
+                : 'Could not move funds. Check Banking & activity before retrying a pending action.',
+            type: FeedbackType.error,
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _busy = false);
       }
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -222,10 +285,23 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
       context.push(AppRoutes.cardHistory.withArg(state.card.id));
 
   Future<void> _editRules() async {
-    final saved = await context.push<bool>(
-      AppRoutes.editCardRules.withArg(widget.cardId),
-    );
-    if (saved == true && mounted) await _cubit.refresh(widget.cardId);
+    if (_busy) return;
+    final owner = CardsActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final saved = await owner.navigate(
+        () =>
+            context.push<bool>(AppRoutes.editCardRules.withArg(widget.cardId)),
+      );
+      if (owner.active && saved == true) await _cubit.refresh(widget.cardId);
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -240,7 +316,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           );
         }
       },
-      builder: (context, state) => BondeScaffold(
+      builder: (context, state) => CardsScaffold(
         title: 'Card Details',
         leading: const Center(child: BondeBackButton()),
         actions: <Widget>[
@@ -320,7 +396,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
         body: switch (state) {
           CardDetailInitial() ||
           CardDetailLoading() => const CardDetailSkeleton(),
-          CardDetailFailure(:final failure) => ErrorView(
+          CardDetailFailure(:final failure) => CardsFailureView(
             message: failure.message,
             onRetry: () => _cubit.load(widget.cardId),
           ),
@@ -357,19 +433,25 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           onReveal: _displayCard,
         ),
         SizedBox(height: context.dsH(16)),
-        _CardBalancePanel(card: state.card),
-        SizedBox(height: context.dsH(16)),
+
         if (state.variant == CardVariant.merchantLocked &&
             !state.card.isRetired &&
             state.card.status != CardStatus.cancelled)
           TextButton(
             onPressed: () async {
-              await Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => MerchantSetupScreen(card: state.card),
-                ),
-              );
-              if (mounted) await _cubit.refresh(widget.cardId);
+              final owner = CardsActionOwner(context);
+              try {
+                await owner.navigate(
+                  () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => MerchantSetupScreen(card: state.card),
+                    ),
+                  ),
+                );
+                if (owner.active) await _cubit.refresh(widget.cardId);
+              } finally {
+                owner.dispose();
+              }
             },
             child: const Text('Set up or confirm a merchant'),
           ),
@@ -386,6 +468,8 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           onEditRules: _editRules,
           onDestroy: _confirmDestroy,
         ),
+        const SizedBox(height: 12),
+        _CardBalancePanel(card: state.card),
         if (state.variant != CardVariant.standard) ...<Widget>[
           SizedBox(height: context.dsH(16)),
           CardVariantDetails(
@@ -448,75 +532,23 @@ class _CardBalancePanel extends StatelessWidget {
   final CardDto card;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(20)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.circular(context.dsR(20)),
-      border: Border.all(color: Brand.onSurface.withValues(alpha: .08)),
-    ),
-    child: Row(
-      children: [
-        Container(
-          padding: EdgeInsets.all(context.dsW(12)),
-          decoration: BoxDecoration(
-            color: Brand.primary.withValues(alpha: .10),
-            borderRadius: BorderRadius.circular(context.dsR(14)),
-          ),
-          child: Icon(
-            Icons.account_balance_wallet_outlined,
-            color: Brand.primary,
-            size: context.dsSp(24),
-          ),
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    spacing: 12,
+    runSpacing: 4,
+    children: [
+      const Text(
+        'Available on card',
+        style: TextStyle(fontSize: 12, color: Brand.onSurfaceVariant),
+      ),
+      Text(
+        '${MoneyFormatter.format(card.balance, prefix: MoneyFormatter.prefixFor(card.currency))} ${card.currency}',
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          fontFamilyFallback: ['Inter'],
         ),
-        SizedBox(width: context.dsW(16)),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Available on card',
-                style: TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(12),
-                ),
-              ),
-              SizedBox(height: context.dsH(4)),
-              Text(
-                MoneyFormatter.format(
-                  card.balance,
-                  prefix: MoneyFormatter.prefixFor(card.currency),
-                ),
-                style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(26),
-                  fontWeight: FontWeight.w700,
-                  height: 1.15,
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(width: context.dsW(12)),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.dsW(10),
-            vertical: context.dsH(6),
-          ),
-          decoration: BoxDecoration(
-            color: Brand.onSurface.withValues(alpha: .06),
-            borderRadius: BorderRadius.circular(context.dsR(8)),
-          ),
-          child: Text(
-            card.currency,
-            style: TextStyle(
-              color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(11),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ],
-    ),
+      ),
+    ],
   );
 }

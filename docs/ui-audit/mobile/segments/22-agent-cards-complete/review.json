@@ -1,0 +1,114 @@
+{
+  "segment": "Agent Cards",
+  "batch": "F28",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "7ec0ec2",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "user_visual_approval": "pending",
+  "finding_count": 40,
+  "total_audit_findings": 445,
+  "prior_442_objects_preserved": true,
+  "source_sha256": {
+    "lib/features/cards/create_card_cubit.dart": "c1c7e6f866f5af827ef061b9e01a0f8a965deee4d3807f69ad0623e27126351d",
+    "lib/features/cards/cards_list_cubit.dart": "c2136ad6db42fdc5a33863039dc2ba5b13f5859738a9c5c9ddd150ec9388cfae",
+    "lib/features/cards/cards_detail_cubit.dart": "36c31637594364665b5ba31ef13dc44cddd2b2910cca7843227c2b0a9df759e0",
+    "lib/features/cards/edit_card_rules_cubit.dart": "dcf404872f6038b7dd19630ecc51ba6e42e2d8951bf38d08d4ca6246617a7e18",
+    "lib/features/cards/data/cards_repository.dart": "8ec7bdfe8434fa4eea2de495442340ff9082c854e85576c96575be2b01b014a1",
+    "lib/features/cards/data/card_models.freezed.dart": "0855aa3f0389023b633a83a3bf9760ee2c94ab8baa1b34eef29701710af4174f",
+    "lib/features/cards/data/card_access.dart": "8a1bed44f918ad091341c57b8078605fe9b6c55c74436f27442b57d756d65b31",
+    "lib/features/cards/data/create_card_models.dart": "ace1f4911e29cd3180ca6f8fe854804a10ec070773879781af6b7dd795f91bbc",
+    "lib/features/cards/data/create_card_models.freezed.dart": "76731ed0acac1f48fa67b9048dc26b065b093ae78591114592cd4fb945f2117f",
+    "lib/features/cards/data/card_models.g.dart": "b1d72ac124360a5e0e42d2c31ec1dbac7703b9f34944de8a1e43d7094233f89a",
+    "lib/features/cards/data/card_models.dart": "e7b8f99c7dd1ad455609d549ef0b28983ea17b598f1b05a1a131bde74f062791",
+    "lib/features/cards/data/create_card_models.g.dart": "8c6dff90d52597b4964f77d8be868a7fde5089d41f81b7575a6ef05a08acda38",
+    "lib/features/cards/presentation/cards_screen.dart": "5f3c65f981b66858ac4b380c43eb19079a9b3bc16494804b7278329f74d8489f",
+    "lib/features/cards/presentation/card_assets.dart": "458ff5b4b1c92c22f099b745f5f78835c21469f493880a49f0560ff553aafeef",
+    "lib/features/cards/presentation/cards_action_owner.dart": "97c4e0ba39dab48c15f50174702780fd6f4128b03c983a65fb8d9241dffbeb47",
+    "lib/features/cards/presentation/edit_card_rules_screen.dart": "549c4f85af35c2b74371a607a8c813402725d813c27cd57205cff2f591f7be45",
+    "lib/features/cards/presentation/create_card_screen.dart": "7edaf6a5a6f9530fafb7d3c2777b436706d611a7aa72c206ff8a326aee50af33",
+    "lib/features/cards/presentation/card_activity_screen.dart": "289b21f7d116eaa1b165e16fcb587fcd9fac0c4fe3ff0c00ebc11bc89e8fe0fa",
+    "lib/features/cards/presentation/merchant_setup_screen.dart": "32465f2449db75859dc1b16b4f0129b9c101232b9468c8fd875c12bda3c49914",
+    "lib/features/cards/presentation/card_details_screen.dart": "208b6acce6093fe4117f6ed3880b6043637322a47f860d15d1c21a76d5ab5805",
+    "lib/features/cards/presentation/widgets/choose_merchant_sheet.dart": "7aecc6c191e5b43b853ed2fea22e12bb6ab290ba0ecb4e2d4f5eda242bd084a0",
+    "lib/features/cards/presentation/widgets/card_availability_notice.dart": "d4d412ad7a9b30f78224d2a359447c003975674e30f5e9153e9e69a54040e7b7",
+    "lib/features/cards/presentation/widgets/agent_card_widget.dart": "e4d0035ccc00271a3231003f086cdb53316442ecaef10cf704ca812c5e54242a",
+    "lib/features/cards/presentation/widgets/create_card_controls.dart": "051d4da2aace419cdc7c2e437835f5552ea7845a1b0cf85e8aa631166e73a608",
+    "lib/features/cards/presentation/widgets/filter_cards_bottom_sheet.dart": "132ab0bc8dae4b0b506f4d77848c8c5378f372a5d133ba6de80b66e524865988",
+    "lib/features/cards/presentation/widgets/card_history_description.dart": "f2e40f0596cd3ccb72258f46e7ed27cda86059574abb1d37603d65a38e0c51c6",
+    "lib/features/cards/presentation/widgets/cards_skeletons.dart": "7ee3010dea3ff8fd1eab5ffaaa2a79f660c59eb173ce06f57d0df8576798d0f7",
+    "lib/features/cards/presentation/widgets/limit_amount_field.dart": "b71f8f9413d2835d090b05b2e4137aa7c463f0b05f1e651e36bc3449e6f06a3e",
+    "lib/features/cards/presentation/widgets/card_action_confirmation_sheet.dart": "72d5e2320a1cde4dce9265665c90b7fc80ff011dd5a463f7bbd7793b5888ce8e",
+    "lib/features/cards/presentation/widgets/cards_design.dart": "d218c429101d5f4d55e9aa013ba8aba449d859386544e9b4ff7d987f76a1e48e",
+    "lib/features/cards/presentation/widgets/create_card_review_step.dart": "f227d8aa697d62ed837415eded87986466c8e95f3c4be2e3509b7241692548ec",
+    "lib/features/cards/presentation/widgets/card_history_timeline.dart": "1f08419fefc38ef7d3f7e31630a7f6d36608cb7d09a79aba15e2a6181805ddb8",
+    "lib/features/cards/presentation/widgets/card_action_buttons_bar.dart": "c37f8355c1190d1d28bc16caee858fe6c1097b3f6471d081d9268836c5042e0d",
+    "lib/features/cards/presentation/widgets/card_variant_details.dart": "61c77ff2306836d39c314ba213e4fa187d0db82419b56b278e49695ab5d72dab",
+    "lib/features/cards/presentation/widgets/card_png_icon.dart": "19a7f9241989522004ae0a899608f4794ccfa6a18934e12dab465de6f21b9df8",
+    "lib/features/cards/presentation/widgets/create_card_rules_step.dart": "fc48a3f7ecde7f2f3d865d210c3393972b9ee2b24a7c28d66f021f550405e8bf",
+    "lib/features/cards/presentation/widgets/card_capacity_sheet.dart": "6ab0d6348bd7c0a2c8d26a87c081105a93d29c6305f27412feeb41326856c8fa",
+    "lib/features/cards/presentation/widgets/create_card_details_step.dart": "79e60ff40f51b52b4e0c1a4e53ebba2fa2b05714d6c0c2679f7d81478d826a33",
+    "lib/features/cards/presentation/widgets/empty_cards_state.dart": "48f53d621d2c9358913d483549192da374693af0aedf4e53a1d7f6fd5b4b7091",
+    "lib/features/cards/presentation/widgets/transaction_item_tile.dart": "d37019e7f550b047417082ce6058eddcc81fed9f28d91ba0f1dea07e235a0c38",
+    "lib/features/cards/presentation/widgets/choose_category_sheet.dart": "f97386498a985bd6304106a3c24c377194894220a99841a871650a9950ccfa9f",
+    "lib/features/cards/presentation/widgets/merchant_catalog.dart": "733dd3df085e911cd7217dc6cfc9c43be06e19f7d279f72b3cedaa9bce8766ce",
+    "lib/core/widgets/bonde_virtual_card.dart": "b17141d52cb7b25190853378a372e0bea4d1175326fbf8e75dc8ece8baf51e0f",
+    "lib/features/finance/secure_card_screen.dart": "d2312c534562316ddd667f572a21d06c185a01b0faa0e467b1c67076f29f6d2d"
+  },
+  "capture_count": 968,
+  "configuration_count": 11,
+  "checks": {
+    "initial_before_capture": {
+      "result": "passed",
+      "test_count": 275,
+      "log_sha256": "cd4fddbf32fdf12083c55a91e4742e573fbd7f9f9c260a02b939ccf36793f83c"
+    },
+    "main_after_capture_and_card_tests": {
+      "result": "passed",
+      "test_count": 442,
+      "log_sha256": "67a04cbc4cb3f851965b6eab6079a11048edbc9acc38ceaa9f0398166d66d4af"
+    },
+    "additional_before_after_enrollment_and_paused_states": {
+      "result": "passed",
+      "test_count": 132,
+      "log_sha256": "8bccc558b94954222010b1933876d234c19b8dd862e6c6939a258b086cbe181b"
+    },
+    "affected_regression_suites_and_two_baseline_reproductions": {
+      "result": "passed",
+      "test_count": 1234,
+      "log_sha256": "c4b26953b706eebc24d62c38e626970b154a09e1ddd64455bc19a51d4c80c69b"
+    },
+    "responsive_interactions_and_list_disposal": {
+      "result": "passed",
+      "test_count": 23,
+      "log_sha256": "f957ddfcf87b47e31dc25e3e805828cf56bbfbfaf50efd4a106d0b315d420e38"
+    },
+    "full_app_static_analysis": {
+      "result": "passed",
+      "output": "Analyzing Bonde-Mobile...                                       \nNo issues found! (ran in 10.9s)"
+    },
+    "last_added_test_static_analysis": {
+      "result": "passed",
+      "output": "Analyzing cards_screen_test.dart...                             \nNo issues found! (ran in 8.1s)"
+    },
+    "dev_debug_apk": {
+      "result": "passed",
+      "path": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+      "warning": "Build emits a Kotlin Gradle Plugin migration warning for firebase_core and firebase_crashlytics. Android asset-platform skip is informational."
+    }
+  },
+  "limitations": [
+    "Widget evidence does not certify native WebView,device font fallback,keyboard or full-shell end-to-end behavior.",
+    "No live issuance,funding,retirement,card reveal,clipboard copy or merchant enrollment was performed.",
+    "Provider financial outcomes and unsupported reference-only behavior remain explicit contract exceptions.",
+    "Baseline images preserve original rendering defects; render-notes.log documents overflows rather than hiding their presence."
+  ],
+  "next_segment": {
+    "name": "Approval Center",
+    "finding_count": 31,
+    "status": "not_started",
+    "scope": "docs/ui-audit/mobile/next-segment-approval-center.md"
+  },
+  "review_command": "python3 docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/verify_integrity.py"
+}

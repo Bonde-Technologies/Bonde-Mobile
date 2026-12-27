@@ -27,6 +27,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -123,6 +124,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       MaterialApp.router(
+        builder: (_, child) => ownedFinance(child!),
         routerConfig: router,
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
@@ -195,7 +197,7 @@ void main() {
 
     expect(find.text('Recent transaction'), findsOneWidget);
     expect(find.text('Spotify'), findsOneWidget);
-    expect(find.text('₦14.00'), findsOneWidget);
+    expect(find.textContaining('₦14.00'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -251,9 +253,7 @@ void main() {
     expect(find.text('Travel & Hotels'), findsOneWidget);
   });
 
-  testWidgets('pause flips the label optimistically and confirms', (
-    tester,
-  ) async {
+  testWidgets('pause displays the provider-confirmed state', (tester) async {
     stubLoaded();
     when(() => repo.pause('card_1', passcode: '1234')).thenAnswer(
       (_) async => sampleCard(id: 'card_1', status: CardStatus.paused),
@@ -612,6 +612,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: CardDetailsScreen(cardId: 'card_1', cubit: cubit),

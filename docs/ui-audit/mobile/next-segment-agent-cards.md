@@ -1,3 +1,5 @@
+Current implementation: [complete Agent Cards review](segments/22-agent-cards-complete/review.html), pending visual/native/live validation with documented contract exceptions. The original planning scope below is retained as history. Next: [Approval Center](next-segment-approval-center.md).
+
 # Next proposed segment: Agent Cards — complete screen and related flows
 
 Status: not started. Continue on `feat/mobile-figma-ui-remediation` only after the complete AI before/after review. All37 existing findings belong to one segment,including empty/populated lists,card details,creation,rules,security and lifecycle states.

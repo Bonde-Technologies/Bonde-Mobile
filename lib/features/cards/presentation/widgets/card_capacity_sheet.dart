@@ -5,6 +5,7 @@ import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../../../../core/widgets/bonde_detail_row.dart';
 import '../../data/card_access.dart';
+import 'cards_design.dart';
 import 'create_card_controls.dart';
 
 enum CardCapacityAction { cards, history, premium }
@@ -24,7 +25,7 @@ Future<CardCapacityAction?> showCardCapacitySheet(
   shape: RoundedRectangleBorder(
     borderRadius: BorderRadius.vertical(top: Radius.circular(context.dsR(28))),
   ),
-  builder: (_) => CardCapacitySheet(access: access),
+  builder: (_) => CardsDesign(child: CardCapacitySheet(access: access)),
 );
 
 class CardCapacitySheet extends StatelessWidget {
@@ -42,7 +43,7 @@ class CardCapacitySheet extends StatelessWidget {
           context.dsW(16),
           context.dsH(12),
           context.dsW(16),
-          context.dsH(24),
+          18.0,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,13 +58,14 @@ class CardCapacitySheet extends StatelessWidget {
               retained
                   ? 'Your $count active ${count == 1 ? 'card is' : 'cards are'} retained'
                   : 'Your active-card limit is reached',
-              style: TextStyle(
-                fontSize: context.dsSp(24),
+              style: const TextStyle(
+                fontFamilyFallback: ['Inter'],
+                fontSize: 20.0,
                 height: 1.3,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: context.dsH(24)),
+            const SizedBox(height: 18.0),
             _panel(
               context,
               warning: true,
@@ -81,6 +83,7 @@ class CardCapacitySheet extends StatelessWidget {
                               ? 'Standard Card'
                               : 'card'} on Free',
                     style: TextStyle(
+                      fontFamilyFallback: const ['Inter'],
                       fontSize: context.dsSp(14),
                       fontWeight: FontWeight.w600,
                     ),
@@ -90,8 +93,9 @@ class CardCapacitySheet extends StatelessWidget {
                     retained && access.subscriptionExpired
                         ? 'You’re now on Free. None of your existing cards were deleted or automatically deactivated.'
                         : 'You have ${access.standardActive} active Standard ${access.standardActive == 1 ? 'Card' : 'Cards'} and ${access.ruleBasedActive} active rule-based cards. Your existing cards are still available.',
-                    style: TextStyle(
-                      fontSize: context.dsSp(13),
+                    style: const TextStyle(
+                      fontFamilyFallback: ['Inter'],
+                      fontSize: 12.0,
                       color: Brand.onSurfaceVariant,
                       height: 1.4,
                     ),
@@ -128,10 +132,11 @@ class CardCapacitySheet extends StatelessWidget {
                     ),
                   const Divider(color: Color(0xFF2C2C2E)),
                   SizedBox(height: context.dsH(8)),
-                  Text(
+                  const Text(
                     'Manage, freeze/unfreeze and fund your existing cards. Wallet funding and history remain accessible; no destruction is required.',
                     style: TextStyle(
-                      fontSize: context.dsSp(13),
+                      fontFamilyFallback: ['Inter'],
+                      fontSize: 12.0,
                       color: Brand.onSurfaceVariant,
                       height: 1.4,
                     ),
@@ -151,6 +156,7 @@ class CardCapacitySheet extends StatelessWidget {
                 Text(
                   '·',
                   style: TextStyle(
+                    fontFamilyFallback: const ['Inter'],
                     color: Brand.primary,
                     fontSize: context.dsSp(14),
                   ),
@@ -164,12 +170,13 @@ class CardCapacitySheet extends StatelessWidget {
             ),
             SizedBox(height: context.dsH(32)),
             BondeButton.primary(
+              borderRadius: 28,
+              showProcessing: false,
               label: premium
                   ? 'Manage cards'
                   : access.subscriptionExpired
                   ? 'Renew subscription'
                   : 'Upgrade to Premium',
-              borderRadius: 28,
               onPressed: () => Navigator.pop(
                 context,
                 premium ? CardCapacityAction.cards : CardCapacityAction.premium,

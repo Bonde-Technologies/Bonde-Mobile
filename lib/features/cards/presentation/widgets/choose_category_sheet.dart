@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../../data/card_models.dart';
+import '../cards_action_owner.dart';
+import 'cards_design.dart';
 import 'create_card_controls.dart';
 
-/// Mock's `Choose Category` sheet: a 2-column grid of every restricted
-/// category with a pill `Done` CTA. Selection stays live in the parent via
-/// [onToggle]; the sheet mirrors it locally so tiles reflect taps immediately.
 Future<void> showChooseCategorySheet({
   required BuildContext context,
   required Set<CardRestrictedCategory> selected,
@@ -17,81 +15,127 @@ Future<void> showChooseCategorySheet({
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
-  builder: (_) => _ChooseCategorySheet(selected: selected, onToggle: onToggle),
+  builder: (_) => CardsDesign(
+    child: _Categories(selected: selected, onToggle: onToggle),
+  ),
 );
 
-class _ChooseCategorySheet extends StatefulWidget {
-  const _ChooseCategorySheet({required this.selected, required this.onToggle});
-
+class _Categories extends StatefulWidget {
+  const _Categories({required this.selected, required this.onToggle});
   final Set<CardRestrictedCategory> selected;
   final ValueChanged<CardRestrictedCategory> onToggle;
-
   @override
-  State<_ChooseCategorySheet> createState() => _ChooseCategorySheetState();
+  State<_Categories> createState() => _CategoriesState();
 }
 
-class _ChooseCategorySheetState extends State<_ChooseCategorySheet> {
-  late final Set<CardRestrictedCategory> _selected =
-      Set<CardRestrictedCategory>.of(widget.selected);
-
-  void _toggle(CardRestrictedCategory category) {
-    setState(() {
-      if (!_selected.add(category)) _selected.remove(category);
-    });
-    widget.onToggle(category);
+class _CategoriesState extends State<_Categories> {
+  late final CardsSessionLease _lease = CardsSessionLease(context);
+  final query = TextEditingController();
+  late final selected = {...widget.selected};
+  @override
+  void dispose() {
+    query.dispose();
+    super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => Container(
-    height: MediaQuery.sizeOf(context).height * 0.75,
-    padding: EdgeInsets.all(context.dsW(20)),
-    decoration: BoxDecoration(
-      color: Brand.surfaceContainer,
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(context.dsR(24)),
-      ),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Text(
-              'Choose Category',
-              style: TextStyle(
-                color: Brand.onSurface,
-                fontSize: context.dsSp(18),
-                fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: SafeArea(
+      top: false,
+      child: Container(
+        height:
+            (MediaQuery.sizeOf(context).height -
+                MediaQuery.viewInsetsOf(context).bottom) *
+            .85,
+        padding: const EdgeInsets.all(16),
+        decoration: const BoxDecoration(
+          color: Color(0xFF1B1B1D),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: CreateCardSheetCloseButton(),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Choose Category',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Select the spending categories this card can be used for.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Brand.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: query,
+                    decoration: cardSearchDecoration('Search Category'),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  const SizedBox(height: 16),
+                  LayoutBuilder(
+                    builder: (context, box) {
+                      final single =
+                          box.maxWidth < 310 ||
+                          MediaQuery.textScalerOf(context).scale(14) > 20;
+                      final matches = CardRestrictedCategory.values
+                          .where(
+                            (c) => c.displayLabel.toLowerCase().contains(
+                              query.text.trim().toLowerCase(),
+                            ),
+                          )
+                          .toList();
+                      if (matches.isEmpty) {
+                        return const Text('No matching categories.');
+                      }
+                      return Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          for (final c in matches)
+                            SizedBox(
+                              width: single
+                                  ? box.maxWidth
+                                  : (box.maxWidth - 10) / 2,
+                              child: CreateCardCategoryTile(
+                                category: c,
+                                selected: selected.contains(c),
+                                onTap: () {
+                                  if (!_lease.active) return;
+                                  setState(() {
+                                    if (!selected.add(c)) selected.remove(c);
+                                  });
+                                  widget.onToggle(c);
+                                },
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
-            const CreateCardSheetCloseButton(),
+            const SizedBox(height: 12),
+            BondeButton.primary(
+              label: 'Done',
+              borderRadius: 28,
+              showProcessing: false,
+              onPressed: () => Navigator.pop(context),
+            ),
           ],
         ),
-        SizedBox(height: context.dsH(16)),
-        Expanded(
-          child: GridView.count(
-            crossAxisCount: 2,
-            mainAxisSpacing: context.dsH(10),
-            crossAxisSpacing: context.dsW(10),
-            childAspectRatio: 2.5,
-            children: <Widget>[
-              for (final CardRestrictedCategory category
-                  in CardRestrictedCategory.values)
-                CreateCardCategoryTile(
-                  category: category,
-                  selected: _selected.contains(category),
-                  onTap: () => _toggle(category),
-                ),
-            ],
-          ),
-        ),
-        SizedBox(height: context.dsH(16)),
-        BondeButton.primary(
-          label: 'Done',
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ],
+      ),
     ),
   );
 }

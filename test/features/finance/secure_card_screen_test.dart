@@ -1,8 +1,13 @@
 import 'dart:async';
+
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/finance/secure_card_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+
+import '../../helpers/passcode_entry_fakes.dart';
 
 class TestWebViewPlatform extends WebViewPlatform {
   late TestController controller;
@@ -68,6 +73,9 @@ class TestWebView extends PlatformWebViewWidget {
 }
 
 void main() {
+  late EntrySession session;
+  setUp(() => session = EntrySession(unlocked: true));
+  tearDown(() async => session.close());
   late TestWebViewPlatform platform;
   setUp(() {
     platform = TestWebViewPlatform();
@@ -76,6 +84,10 @@ void main() {
   Future<void> open(WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: session.cubit,
+          child: child!,
+        ),
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -100,6 +112,42 @@ void main() {
     expect(platform.controller.origin, 'https://api.usebonde.com');
   }
 
+  for (final id in ['replacement-account', 'entry-test']) {
+    testWidgets('session replacement hides native fields: $id', (tester) async {
+      await open(tester);
+      session.replace(id: id);
+      await tester.pump();
+      expect(platform.controller.clearCalls, 1);
+      expect(find.text('Protected provider frame'), findsNothing);
+      platform.controller.cleared.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Open card'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+  testWidgets('cover hides fields and removes only the secure route', (
+    tester,
+  ) async {
+    await open(tester);
+    final context = tester.element(find.byType(SecureCardScreen));
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => const Scaffold(body: Text('Other route')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(platform.controller.clearCalls, 1);
+    platform.controller.cleared.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Other route'), findsOneWidget);
+    expect(find.byType(SecureCardScreen), findsNothing);
+    Navigator.of(tester.element(find.text('Other route'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('Open card'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets(
     'expiry conceals fields and waits for native clearing before closing',
     (tester) async {

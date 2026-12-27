@@ -1,9 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+import '../../core/models/session_state.dart';
 import '../../core/widgets/bonde_back_button.dart';
 import '../../core/widgets/bonde_scaffold.dart';
+import '../auth/presentation/session_cubit.dart';
 
 const _sudoSecureFrameHost = 'proxy-iframe-main.sudoafrica.site';
 
@@ -35,7 +40,12 @@ class SecureCardScreen extends StatefulWidget {
 
 class _SecureCardScreenState extends State<SecureCardScreen>
     with WidgetsBindingObserver {
-  late final WebViewController _controller;
+  WebViewController? _controller;
+  SessionCubit? _session;
+  int? _revision;
+  String? _account;
+  StreamSubscription<SessionState>? _sessionChanges;
+  ModalRoute<dynamic>? _route;
   Timer? _expiry;
   String? _error;
   bool _closing = false;
@@ -43,6 +53,21 @@ class _SecureCardScreenState extends State<SecureCardScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    try {
+      _session = context.read<SessionCubit>();
+    } on ProviderNotFoundException {
+      _session = null;
+    }
+    _revision = _session?.enrollmentRevision;
+    final auth = _session?.state;
+    _account = auth is SessionAuthenticated ? auth.user?.id : null;
+    if (!_sameSession) {
+      _error = 'This secure session is no longer available.';
+      return;
+    }
+    _sessionChanges = _session?.stream.listen((_) {
+      if (!_sameSession) unawaited(_hide());
+    });
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xff151515))
@@ -66,12 +91,41 @@ class _SecureCardScreenState extends State<SecureCardScreen>
         ),
       );
     unawaited(
-      _controller.loadHtmlString(
+      _controller!.loadHtmlString(
         secureCardHtml(widget.session, widget.production),
         baseUrl: widget.baseUrl,
       ),
     );
     _expiry = Timer(const Duration(seconds: 90), () => unawaited(_hide()));
+  }
+
+  bool get _sameSession {
+    final state = _session?.state;
+    return _session != null &&
+        !_session!.isClosed &&
+        _revision == _session?.enrollmentRevision &&
+        state is SessionAuthenticated &&
+        _account != null &&
+        state.user?.id == _account &&
+        state.user?.isEmailVerified == true &&
+        state.passcodeSet == true &&
+        (!state.isRestoredSession || state.passcodeUnlocked);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_route == null) {
+      _route = ModalRoute.of(context);
+      _route?.secondaryAnimation?.addListener(_covered);
+    }
+  }
+
+  void _covered() {
+    if (_route?.isCurrent == false ||
+        (_route?.secondaryAnimation?.value ?? 0) > 0) {
+      unawaited(_hide());
+    }
   }
 
   Future<void> _hide() async {
@@ -85,7 +139,7 @@ class _SecureCardScreenState extends State<SecureCardScreen>
     // last rendered surface can retain the fields during a route transition.
     try {
       await _controller
-          .runJavaScript('document.body.replaceChildren()')
+          ?.runJavaScript('document.body.replaceChildren()')
           .timeout(const Duration(seconds: 2));
     } catch (_) {
       // A page that has not loaded yet still needs to be closed.
@@ -104,8 +158,10 @@ class _SecureCardScreenState extends State<SecureCardScreen>
   void dispose() {
     _expiry?.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    unawaited(_controller.clearCache());
-    unawaited(_controller.clearLocalStorage());
+    _sessionChanges?.cancel();
+    _route?.secondaryAnimation?.removeListener(_covered);
+    unawaited(_controller?.clearCache().catchError((_) {}));
+    unawaited(_controller?.clearLocalStorage().catchError((_) {}));
     super.dispose();
   }
 
@@ -126,7 +182,7 @@ class _SecureCardScreenState extends State<SecureCardScreen>
           Offstage(
             offstage: _closing,
             child: _error == null
-                ? WebViewWidget(controller: _controller)
+                ? WebViewWidget(controller: _controller!)
                 : Center(child: Text(_error!)),
           ),
           if (_closing) const Center(child: Text('Card details hidden.')),

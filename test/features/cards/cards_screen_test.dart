@@ -91,6 +91,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: CardsScreen(cubit: cubit),
@@ -99,6 +100,22 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
   }
+
+  testWidgets('disposing the list screen discards a pending account response', (
+    tester,
+  ) async {
+    final gate = Completer<PaginatedResponse<CardDto>>();
+    when(
+      () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
+    ).thenAnswer((_) => gate.future);
+    await pumpScreen(tester);
+    await tester.pumpWidget(const SizedBox());
+    gate.complete(_page([sampleCard()]));
+    await tester.pumpAndSettle();
+    expect(cubit.state, isA<CardsListInitial>());
+    verifyNever(() => repo.locks(any()));
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('renders the loaded cards with their variants', (tester) async {
     when(
@@ -137,14 +154,14 @@ void main() {
     completer.complete(_page(const <CardDto>[]));
     await tester.pumpAndSettle();
 
-    expect(find.text('No cards yet'), findsOneWidget);
+    expect(find.text('Your first card awaits'), findsOneWidget);
   });
 
   testWidgets('shows the empty state for an empty feed', (tester) async {
     await pumpScreen(tester);
 
-    expect(find.text('No cards yet'), findsOneWidget);
-    expect(find.text('Create a card'), findsOneWidget);
+    expect(find.text('Your first card awaits'), findsOneWidget);
+    expect(find.text('Create new card'), findsOneWidget);
   });
 
   testWidgets('a failed load shows the error view and retries', (tester) async {
@@ -195,7 +212,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No cards match'), findsOneWidget);
-    expect(find.text('No cards yet'), findsNothing);
+    expect(find.text('Your first card awaits'), findsNothing);
     expect(find.widgetWithText(BondeButton, 'Create a card'), findsNothing);
 
     await tester.enterText(find.byType(TextField), '');
@@ -361,6 +378,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp.router(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         routerConfig: router,
@@ -407,6 +425,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp.router(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         routerConfig: router,
@@ -468,6 +487,7 @@ void main() {
     await tester.pumpWidget(
       ownedFinance(
         MaterialApp.router(
+          builder: (_, child) => ownedFinance(child!),
           theme: BondeTheme.dark(),
           scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
           routerConfig: router,
@@ -475,7 +495,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('No cards yet'), findsOneWidget);
+    expect(find.text('Your first card awaits'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Create a card'));
     await tester.pumpAndSettle();
@@ -483,13 +503,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Create Card'));
+    await tester.tap(find.text('Create Card').last);
     await tester.pumpAndSettle();
     await completeFinanceConfirmation(tester);
 
     expect(find.byType(CreateCardScreen), findsNothing);
     expect(find.text('Standard Card'), findsOneWidget);
-    expect(find.text('No cards yet'), findsNothing);
+    expect(find.text('Your first card awaits'), findsNothing);
     verify(
       () => repo.list(page: 1, pageSize: 20, q: '', filter: null),
     ).called(2);

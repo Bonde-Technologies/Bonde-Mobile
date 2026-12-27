@@ -16,13 +16,13 @@ The existing Figma segment order is retained. Each row is one review unit; histo
 | 8 | KYC | 22 | [14-kyc-entry](segments/14-kyc-entry/review.html) · [15-kyc-submission](segments/15-kyc-submission/review.html) · [16-legacy-banking-handoff](segments/16-legacy-banking-handoff/review.html) · [17-unified-banking-details](segments/17-unified-banking-details/review.html) |
 | 9 | [Home](next-segment-home.md) | 32 | [18-home-header-balance](segments/18-home-header-balance/review.html) · [19-home-quick-actions](segments/19-home-quick-actions/review.html) · [20-home-complete](segments/20-home-complete/review.html) |
 | 10 | [AI](next-segment-ai.md) | 39 | [21-ai-complete](segments/21-ai-complete/review.html) |
-| 11 | Agent Cards | 37 | Not started |
+| 11 | Agent Cards | 40 | [22-agent-cards-complete](segments/22-agent-cards-complete/review.html) |
 | 12 | Approval Center | 31 | Not started |
 | 13 | Notifications | 23 | Not started |
 | 14 | Wallet | 37 | Not started |
 | 15 | Transactions and Receipts | 29 | Not started |
 | 16 | Profile and Settings | 39 | Not started |
 
-AI is the active segment,with the supported assisted implementation complete and pending visual/native/live review. Missing automatic checkout,merchant linking and provider/history metadata remain explicit exceptions. Next: [Agent Cards](next-segment-agent-cards.md),not started.
+Agent Cards is the active completed implementation review, pending user visual approval and native/live validation. Issuer/security/retention differences remain documented exceptions. Next: [Approval Center](next-segment-approval-center.md), not started.
 
-All438 earlier canonical finding objects and IDs are preserved. Four reproduced AI findings were appended,total442. Historical evidence folders and commits are preserved; this consolidation changes the review organization.
+All442 earlier canonical finding objects and IDs are preserved exactly. Three card ownership/recovery findings were appended, total445. Historical evidence remains unchanged.
