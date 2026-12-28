@@ -1,3 +1,24 @@
+# Mobile integration — local checks and staging/main promotion
+
+Updated **28 December 2026** on `feat/mobile-figma-ui-remediation`, application baseline `573d9a63`. The user explicitly authorizes mobile branch integration through staging into main using local checks while GitHub Actions is suspended. **Signing and deployment stay deferred.**
+
+[Current local checks and integration scope](integration/2026-12-28/local-checks.json) · [Integration evidence and verification](integration/2026-12-28/README.md) · [Preserved density before/after gallery](segments/40-gallery-gap-fix/density/index.html).
+
+- [x] **Local quality checks:** Flutter 3.44.1 / Dart 3.12.1, cached dependencies, code generation with identical tracked outputs, clean static analysis (exit 0), **2153 Flutter tests passed / 2 conditional skips**, **3 focused session-override/passcode tests passed**, **26 environment/build-command tests passed**, and an unsigned debug Flutter bundle compiled. Every acceptance command has a completed result; no GitHub CI success is claimed.
+- [x] **Source/evidence preservation:** no application, assets, Android/iOS, signing, provider or release changes. Quality-only changes sort imports in a test helper and align the existing CI passcode selector with its renamed test. Workflow triggers, gates and native build steps are unchanged. The 499 canonical findings remain unchanged; all 13,232 frozen density/gallery hashes passed before audit metadata updates. The integration verifier preserves that evidence and its baseline checklist.
+- [x] **Actions exception:** owner explicitly requested local checks instead of suspended Actions. Workflow triggers/gates and branch protections are preserved; no status spoofing or release authorization is implied.
+- **Integration:** mobile feature → staging → main via pull requests. GitHub merge events/checks are the authoritative outcome; the linked local record preserves source/check scope and the staging PR when available.
+- **Still deferred:** all six VAL groups and three DEF gates below. No native packages, signing identities, installation, store upload, deployment or new live-provider acceptance. Original environment files were never overwritten; tests/bundle used a disposable source copy with placeholder endpoints.
+
+**Integration review:** [Staging pull request #20](https://github.com/pappycoder/Bonde-Mobile/pull/20). Subsequent main promotion is recorded by GitHub merge events; no release is implied.
+
+## Historical UI checklist and approvals
+
+The density correction, eight prior fixes, fourteen adapted-state approvals and six/three deferred group statuses below are retained. This integration adds verification evidence, not a new UI reconciliation segment.
+
+<details>
+<summary>Show the preserved mobile UI checklist</summary>
+
 # Mobile UI final checklist
 
 Updated 2026-12-27 on `feat/mobile-figma-ui-remediation`.
@@ -111,3 +132,5 @@ These are not outstanding UI implementation tasks and will not be silently marke
 ## Settled constraints
 
 Orange splash, email-only login, website Terms/Privacy, the approved BVN/NIN banking adaptation, assisted AI scope, the Inter heading substitute, masked card details, accurate money/fees/status and supported payment methods remain intact. Card separation now matches the recorded preference. No website, release signing or deployment change is included.
+
+</details>

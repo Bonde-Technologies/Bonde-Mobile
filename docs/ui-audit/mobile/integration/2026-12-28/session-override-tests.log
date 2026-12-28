@@ -1,0 +1,5 @@
+00:00 +0: loading /tmp/bonde-mobile-integration-20261228/test/features/auth/session_cubit_test.dart
+00:00 +0: /tmp/bonde-mobile-integration-20261228/test/features/auth/session_cubit_test.dart: passcode commands QA override only unlocks a dev session: dev
+00:01 +1: /tmp/bonde-mobile-integration-20261228/test/features/auth/session_cubit_test.dart: passcode commands QA override only unlocks a dev session: prod
+00:06 +2: /tmp/bonde-mobile-integration-20261228/test/features/passcode/enter_passcode_screen_test.dart: one verified PIN is delivered once; success cannot be reused
+00:08 +3: All tests passed!

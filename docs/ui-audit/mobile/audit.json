@@ -1,6 +1,6 @@
 {
   "title": "Bonde mobile UI and flow audit",
-  "updated_local_date": "2026-12-27",
+  "updated_local_date": "2026-12-28",
   "timezone": "Africa/Lagos",
   "phase": "segmented_remediation",
   "policy": "Work one Figma mobile segment at a time, including UI and functional gaps. Capture before/after and verify responsiveness/navigation. After each completed segment show a detailed next-segment gap list, proposed fix order, acceptance checks and open decisions before proceeding. Wait for user review before starting the next segment.",
@@ -15102,5 +15102,16 @@
     "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
     "audit_canonical_path": "docs/ui-audit/mobile",
     "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  },
+  "branch_integration": {
+    "date": "2026-12-28",
+    "baseline": "573d9a63",
+    "github_actions_exception": "Explicit user authorization to use local checks while Actions is suspended",
+    "local_check_record": "integration/2026-12-28/local-checks.json",
+    "application_changed": false,
+    "test_helper_change": "Import ordering only; clears prior analyzer info",
+    "ci_selector_change": "Match the existing QA/passcode regression step to its current test title; triggers/gates unchanged",
+    "signing": "deferred",
+    "deployment": "deferred"
   }
 }
