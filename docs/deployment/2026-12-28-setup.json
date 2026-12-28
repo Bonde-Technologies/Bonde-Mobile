@@ -13,5 +13,12 @@
   "original_repository": "pappycoder/Bonde-Mobile",
   "mobile_signing_distribution": "deferred",
   "publication": "public Bonde copy; original visibility unchanged",
-  "web_form": null
+  "web_form": null,
+  "publishing": {
+    "default": "Bonde only",
+    "origin": "Bonde-Technologies/Bonde-Mobile",
+    "manual_remote": "pappycoder",
+    "original_actions_enabled": false,
+    "automatic_replication": false
+  }
 }
