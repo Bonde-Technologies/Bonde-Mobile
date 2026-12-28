@@ -251,10 +251,10 @@ void main() {
         tester.widget<TextField>(find.byType(TextField).at(1));
     expect(passwordField().obscureText, isTrue);
 
-    await tester.tap(find.byIcon(Icons.visibility_off_outlined));
+    await tester.tap(find.byTooltip('Show password'));
     await tester.pump();
     expect(passwordField().obscureText, isFalse);
-    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
+    expect(find.byTooltip('Hide password'), findsOneWidget);
   });
 
   testWidgets('an unverified phone does not redirect the login away from home', (
@@ -268,7 +268,7 @@ void main() {
 
     await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -289,7 +289,7 @@ void main() {
     harness.apiClient.phoneVerified = true;
     await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -309,7 +309,7 @@ void main() {
     );
     await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -335,7 +335,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Enter a valid email'), findsOneWidget);
-    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     expect(harness.apiClient.postedBodies, isEmpty);
   });
@@ -349,7 +349,7 @@ void main() {
 
     await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -365,7 +365,7 @@ void main() {
     harness.apiClient.mfaRequired = true;
     await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Login'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));

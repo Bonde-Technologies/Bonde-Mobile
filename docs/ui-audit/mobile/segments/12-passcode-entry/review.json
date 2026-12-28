@@ -1,0 +1,121 @@
+{
+  "title": "Passcode Entry/keypad and owned verification",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implemented_pending_visual_native_live_review",
+  "visual_approval": "pending",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "39620ab",
+  "master_findings": 425,
+  "prior_422_finding_objects_preserved": true,
+  "new_findings": [
+    "PSC-026",
+    "PSC-027",
+    "PSC-028"
+  ],
+  "finding_ids": [
+    "PSC-007",
+    "PSC-008",
+    "PSC-009",
+    "PSC-010",
+    "PSC-011",
+    "PSC-012",
+    "PSC-022",
+    "PSC-023",
+    "PSC-026",
+    "PSC-027",
+    "PSC-028"
+  ],
+  "changes": {
+    "PSC-007": "Entry uses86px #232225 circles within a318px keypad, with natural scroll and width constraints instead of compact-density scaling. Other profile/security keypads are unchanged.",
+    "PSC-008": "Entry numeric keys use34.4px Geist700 with inherited text scaling, matching the reference. No font shrinking to fit a small screen.",
+    "PSC-009": "16.08px indicator circles with1px #C8C8C9 empty outline; orange entered state, green confirmed state and red error outline. Accessibility exposes only a digit count, not the PIN.",
+    "PSC-010": "24px Geist700 Entry heading and14px #C8C8C9 reason, constrained/naturally wrapped. Session-unlock and financial-confirmation reasons remain distinct.",
+    "PSC-011": "Four86px keypad rows with27px row gaps follow the reference arrangement. Small, notched, landscape/foldable and large-text screens scroll to preserve full text and controls.",
+    "PSC-012": "Filled white rounded backspace glyph; labelled Delete last digit control with pointer, keyboard and screen-reader actions.",
+    "PSC-022": "Create/Confirm and Entry now use the measured300px orange ellipse at15% layer opacity ×49% fill with80px blur over #141313. Success-sheet backdrop remains for the next part; this shared finding is partial.",
+    "PSC-023": "Every onValidated PIN callback requires explicit server validation of all four digits; local native success can only unlock a session. Scan is offered only with caller permission, enabled preference and ready capability, rechecked on explicit intent and after native success. Finance stays passcode-only; chat purchase confirmation now explicitly does too. No empty PIN callback or native substitute for server PIN proof.",
+    "PSC-026": "Fix the reproduced native/PIN boundary: opt-in and capability gate the session scan key, callbacks never accept native completion, and preference revocation before result completion fails closed. Unavailable/canceled outcomes offer PIN fallback and explicit checking/retry, without automatic OS prompts on resume.",
+    "PSC-027": "Each PIN/native attempt and success timer is owned by the visible route, current account and session revision. Cancel token and owned native handle stop abandoned work; hidden/paused/covered/disposed/new-session states clear secrets and discard late replies. Native inactive waits for resume. Callback delivery is one-shot; Navigator-only callers can cancel/return normally. Standalone PIN callbacks still depend on their authenticated API/caller scope; session unlock requires SessionCubit.",
+    "PSC-028": "Repository validation requires valid==true, not merely an HTTP200. False, missing and null confirmation bodies fail closed; no green state, callback or unlock. Validation requests have cancel tokens and inline progress; malformed/transport results remain retryable without automatic PIN replay."
+  },
+  "figma": {
+    "entry": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=523-16035",
+    "observed": "Read-only live Figma frame/canvas inspection:390×847.36,#141313 base,24px centered heading/two-line transaction reason,16.08px dots,86px #232225 keys/34.4px Geist700 digits,filled delete and scan asset. Session-unlock and financial reasons remain distinct; a transaction reference scan illustration does not bypass server-PIN authorization."
+  },
+  "verification": {
+    "regression": {
+      "passed": 676,
+      "skipped": 2,
+      "skipped_scope": "Existing QA-only app-lock override checks; no override enabled.",
+      "log": "regression.log",
+      "scope": "Biometrics,Passcode,SessionCubit,core services/storage/router,Profile,Chat purchase,Wallet,Cards and Finance with controlled providers."
+    },
+    "baseline_reproductions": {
+      "passed": 3,
+      "log": "baseline-repro.log",
+      "scope": "Archived Entry delivers empty PIN from native callback without opt-in checks; archived repository accepts valid:false; archived success timer calls owner after background. These are intentionally passing reproductions of prior defects."
+    },
+    "responsive": {
+      "before_cases": 90,
+      "after_cases": 90,
+      "configurations": 10,
+      "states": [
+        "session-empty",
+        "session-partial",
+        "pin-only",
+        "incorrect",
+        "locked",
+        "checking",
+        "success",
+        "native-canceled",
+        "native-unavailable"
+      ],
+      "png_per_phase": 180,
+      "png_total": 360,
+      "fonts": [
+        "Geist",
+        "Inter",
+        "MaterialIcons"
+      ],
+      "checks": "No render exceptions;scroll to keypad/primary action;after target hit-testable;no callback/unlock during capture. Forced150%/200% text checks independent of the existing app-wide clamp."
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "app-build.log"
+    }
+  },
+  "policy": {
+    "PIN_callbacks": "All callbacks require a four-digit PIN confirmed by valid:true. No native callback or empty PIN; financial/chat confirmation explicitly passcode-only.",
+    "session_native": "Caller permits,authenticated owner,enrollment preference enabled and current capability ready;explicit scan intent only. Preference rechecked before prompt and after success. No automatic native prompt on resume.",
+    "ownership": "Captured session revision/account plus current route/lifecycle guard;cancelable API and owned native handle;hidden/paused/cover/disposal invalidates;native inactive waits for resumed visibility. One600ms success feedback timer;handoff once.",
+    "errors": "No entered PIN replay. Persistent incorrect/network/unavailable/cancel guidance. Server lockout disables input and native alternative for this route;manual Try Again enables fresh PIN entry without resetting server attempts or inventing a local expiry.",
+    "standalone_callbacks": "An embedded PIN callback without SessionCubit still requires authenticated API confirmation and current visible route;its embedding caller owns account scope. Session unlock without SessionCubit fails closed."
+  },
+  "source_files": {
+    "lib/features/passcode/presentation/enter_passcode_screen.dart": "c6723674a6eaa8fff99d7c1b68d2096c75cdc625c0120aeb2ee5258b68eb3221",
+    "lib/features/passcode/data/passcode_repository.dart": "7ff3ed17db4dbc9eb97d11c5d0ec1ea420b194ca3d387185e137c3541269c525",
+    "lib/features/chats/presentation/chat_screen.dart": "df9be91307ee6116952fb86918b23b2ff8a51984a89b2a8503e37483057ff543",
+    "test/features/passcode/enter_passcode_screen_test.dart": "3ae3ad1f6c1823259feea71b5620db581cd9078c2f025a6a7467a70783b57e41",
+    "test/helpers/passcode_entry_fakes.dart": "3cd24c54f4c35a2ed3ecc0ffa6a791e5ee9a99df527e6485159e7b80fa5eb8b9",
+    "test/helpers/finance_confirmation.dart": "375eb53896f21f365b3e2b798e796b106d8a9c04554f32d9d141addeb37d5d66",
+    "test/features/chats/chat_screen_test.dart": "cc6b398ffa5e41489558d9241c08f6e6e17d6b44c9810008073dfa8795b08d65",
+    "test/features/wallet/wallet_screens_test.dart": "68a467cc76dcf8acfd4b2779586b0200ff88cad82e9a095acff852b1a846f2d5"
+  },
+  "limitations": [
+    "All PINs,HTTP responses,preferences and native outcomes are controlled. No real PIN creation/validation,account mutation,payment or native enrollment performed.",
+    "Native UI is not imitated in the captures. Device prompt timing/cancellation,physical Android/iOS and real screen-reader/hardware behavior remain unverified for this Entry caller. Prior Android prompt evidence belongs to its earlier batch.",
+    "Success sheet is unchanged and proposed next. PSC-022 remains partial only for its backdrop. Profile-specific change-passcode screens remain separate.",
+    "PIN-specific server lockout remains authoritative. Client manual retry sends no automatic validation and never resets backend failed attempts.",
+    "Screens are widget renders with representative safe areas;phone status bars/system keyboards/native dialogs are not captured."
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-passcode-success.md"
+}

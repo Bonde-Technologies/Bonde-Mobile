@@ -24,12 +24,29 @@ String _stockText(String value) =>
 
 void _openMerchantItem(BuildContext context, Map<String, dynamic> result) {
   final url = '${result['url']}';
-  if (!isMerchantWebUrl(url)) return;
+  if (ModalRoute.of(context)?.isCurrent != true || !isMerchantWebUrl(url)) {
+    return;
+  }
   Navigator.of(context).push<void>(
     MaterialPageRoute(
       settings: RouteSettings(name: '/merchant/item', arguments: url),
       builder: (_) =>
           MerchantBrowserScreen(url: url, merchant: '${result['merchant']}'),
+    ),
+  );
+}
+
+// Keep selection in Bonde until the user explicitly chooses merchant checkout.
+// The route check also rejects repeat taps and callbacks from covered cards.
+void _openItemDetails(BuildContext context, Map<String, dynamic> result) {
+  if (ModalRoute.of(context)?.isCurrent != true) return;
+  Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      settings: RouteSettings(
+        name: '/chat/item-details',
+        arguments: result['url'],
+      ),
+      builder: (_) => ChatItemDetailsScreen(result: result),
     ),
   );
 }
@@ -130,6 +147,7 @@ class ChatDiscoveryCard extends StatelessWidget {
               Text(
                 _priceText(result),
                 style: const TextStyle(
+                  fontFamilyFallback: ['Inter'],
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
@@ -145,9 +163,7 @@ class ChatDiscoveryCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: !expanded && isMerchantWebUrl('${result['url']}')
-            ? () => _open(context)
-            : null,
+        onTap: !expanded ? () => _openItemDetails(context, result) : null,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -188,16 +204,11 @@ class ChatDiscoveryCard extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
-                    onPressed: () => Navigator.of(context).push<void>(
-                      MaterialPageRoute(
-                        settings: RouteSettings(
-                          name: '/chat/item-details',
-                          arguments: result['url'],
-                        ),
-                        builder: (_) => ChatItemDetailsScreen(result: result),
-                      ),
+                    onPressed: () => _openItemDetails(context, result),
+                    child: Text(
+                      'View details',
+                      style: Theme.of(context).textTheme.labelLarge,
                     ),
-                    child: const Text('View details'),
                   ),
                 ),
                 SizedBox(
@@ -206,7 +217,19 @@ class ChatDiscoveryCard extends StatelessWidget {
                     onPressed: isMerchantWebUrl('${result['url']}')
                         ? () => _open(context)
                         : null,
-                    child: const Text('View item in merchant browser'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                    ),
+                    child: Text(
+                      'View item in merchant browser',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -298,18 +321,17 @@ class ChatDiscoveryList extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: Brand.outline),
           ),
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * .5,
-          ),
-          child: Scrollbar(
-            child: ListView.separated(
-              shrinkWrap: true,
-              padding: const EdgeInsets.all(4),
-              itemCount: results.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (_, index) =>
-                  ChatDiscoveryCard(result: results[index], compact: true),
-            ),
+          // The conversation owns scrolling so every result remains reachable
+          // on short viewports and with accessibility text scaling.
+          padding: const EdgeInsets.all(4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var index = 0; index < results.length; index++) ...[
+                if (index > 0) const Divider(height: 1),
+                ChatDiscoveryCard(result: results[index], compact: true),
+              ],
+            ],
           ),
         );
 }
@@ -334,7 +356,16 @@ class ChatItemDetailsScreen extends StatelessWidget {
           onPressed: isMerchantWebUrl('${result['url']}')
               ? () => _openMerchantItem(context, result)
               : null,
-          child: const Text('View item in merchant browser'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(48),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          ),
+          child: Text(
+            'View item in merchant browser',
+            style: Theme.of(
+              context,
+            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+          ),
         ),
       ),
     ),

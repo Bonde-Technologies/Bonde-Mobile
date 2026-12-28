@@ -1,0 +1,142 @@
+{
+  "title": "Biometrics success and failure result sheets",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implementation_complete_visual_review_available",
+  "approval": "pending",
+  "branch": {
+    "name": "feat/mobile-figma-ui-remediation",
+    "base_ref": "main",
+    "base_commit": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "existing_work_checkpoint": "27bcb20",
+    "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
+    "audit_canonical_path": "docs/ui-audit/mobile",
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  },
+  "source_before_commit": "0368b78",
+  "master_findings": 418,
+  "prior_416_records_preserved": true,
+  "new_findings": [
+    "BIO-036",
+    "BIO-037"
+  ],
+  "confirmed_existing_flow_gap": "BIO-035",
+  "changes": {
+    "BIO-014": "Reference content opacity is 25%; map it to a 75% base color #141313 scrim instead of opaque black, retaining the relevant live scan state behind the sheet. This is a modal-overlay interpretation of the Figma content-opacity treatment.",
+    "BIO-015": "Explicit 28px Geist700 headings with 36px line boxes; 15px Geist400 body at 150% /#8E8E93. Security card 14px Geist500. System text scaling remains enabled.",
+    "BIO-016": "Both variants use measured 84.96px outer/66.08px inner/51.92px core geometry. Outer/inner glow uses 10.2% / 20% #FF4B00 success and #B03737 failure. White reference check/X paths use 3.54px rounded strokes.",
+    "BIO-017": "Retry and Continue are #FF4B00; failure core is #CF142B. The failure icon stays visually distinct from successful confirmation.",
+    "BIO-018": "Sheet #1B1B1D, 32px top corners and 1px #1F1F24 top border. Pinned accessible Close and real bottom/keyboard insets are explicitly accommodated.",
+    "BIO-019": "Reference 390px heights are approximately 491.96px success/425.96px failure with 34px home inset. Reference badge/message/card/action spacing is retained; content grows/scrolls on short or large-text views. Width is fluid up to 600px with safe side insets.",
+    "BIO-022": "Keep the actual corresponding Face/Fingerprint scan and genuine synthetic/OS success/failure state. Do not copy the unrelated Funding History or green-success content from the failure reference.",
+    "BIO-025": "All setup, scan and result custom UI now uses explicit measured fonts. iOS usage-description and native modality/prompt behavior remain pending.",
+    "BIO-026": "Reference supplied glow stays visible in the actual scan behind the translucent result overlay; result surfaces/rings match their own Figma layers. Setup/scan/result UI background work is available for visual review.",
+    "BIO-035": "Confirmed baseline reproduction: two primary callbacks invoked the action twice and popped the underlying owner. A one-shot state and current-route guard now settle primary/close once; stale callbacks cannot pop a covering/underlying route. Mixed system Back is guarded by the scan owner until dismissal completes.",
+    "BIO-036": "Pinned 44px labelled/keyboard Close, a separately scrollable body, natural text/button growth and explicit safe-area/keyboard padding keep actions reachable.",
+    "BIO-037": "Wait for route dismissal completion, suppress callbacks from disposed/covered owners and normalize non-primary exits to dismissed. The scan coordinator blocks a second Back while its result is settling."
+  },
+  "scope": "Biometrics sheet UI/settlement plus scan-owner Back guard. Shared passcode result chrome and native biometric service/enrollment implementation are unchanged.",
+  "figma": {
+    "file": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE",
+    "success_frame": "356-9397",
+    "failure_frame": "356-10113",
+    "success_surface": "356-9424",
+    "failure_surface": "356-10140",
+    "failure_content_opacity25": "356-10117",
+    "success_title": "356-9445",
+    "success_body": "356-9446",
+    "success_security_card": "356-9447",
+    "success_security_text": "356-9451",
+    "success_outer_inner_core": [
+      "528-16128",
+      "528-16129",
+      "528-16130"
+    ],
+    "failure_outer_inner_core": [
+      "356-10214",
+      "356-10215",
+      "356-10216"
+    ],
+    "failure_glyph": "356-10218",
+    "success_glyph": "528-16132",
+    "reference_surface_sizes": "390x491.96 success;390x425.96 failure in390x847.36",
+    "measured_badge": "84.96/66.08/51.92px;3.54px white glyph strokes"
+  },
+  "verification": {
+    "regression_passed": 191,
+    "sheet_cases_in_regression": 26,
+    "scan_flow_cases_in_regression": 46,
+    "baseline_bug_reproductions_passed": 1,
+    "baseline_observation": "Repeated Retry callback count2; underlying owner removed, base route visible",
+    "before_capture_cases": 40,
+    "after_capture_cases": 40,
+    "before_images": 80,
+    "after_images": 80,
+    "responsive_configurations": [
+      "390x844100% safe47/34",
+      "320x568100% safe20/0",
+      "360x640150% safe24/24",
+      "414x896100% safe44/34",
+      "430x932200% safe59/34",
+      "568x320 landscape100% safe0/24",
+      "600x960 foldable150% safe24/24",
+      "320x568200% safe20/0",
+      "844x390 landscape100% safe0/21 sides44",
+      "844x390 landscape200% safe0/21 sides44"
+    ],
+    "additional_keyboard_checks": "Both result variants at320x568,200% text and240px keyboard; primary remains reachable and Close stays pinned",
+    "functional_checks": [
+      "Reference badge/type/colors/surface/height",
+      "Primary/close/barrier/system Back/drag outcomes",
+      "Repeated/stale/mixed actions, covering routes and disposed owners",
+      "Primary callback waits for transition and settles once",
+      "Actual scan-owner success Home/failure Retry semantics",
+      "Background dismissal defers actual navigation/retry until foreground",
+      "Pinned 44px labelled keyboard Close; large text/safe-side/home/keyboard insets"
+    ],
+    "static_analysis": "No issues found",
+    "native_preview_build": true,
+    "normal_android_debug_build": true,
+    "native": {
+      "platform": "Pixel_7 read-only emulator Android17/API37",
+      "passed": 14,
+      "checks": [
+        "Before face success actual Android sheet rendered",
+        "Before face failure actual Android sheet rendered",
+        "Before fingerprint success actual Android sheet rendered",
+        "Before fingerprint failure actual Android sheet rendered",
+        "After face success actual Android sheet rendered",
+        "After face failure actual Android sheet rendered",
+        "After fingerprint success actual Android sheet rendered",
+        "After fingerprint failure actual Android sheet rendered",
+        "Face confirmed synthetic success Continue reaches Home",
+        "Face failure Close returns to failed scan with accessible Retry",
+        "Face dismissed-scan Retry opens a fresh synthetic result",
+        "Fingerprint confirmed synthetic success Continue reaches Home",
+        "Fingerprint failure Close returns to failed scan with accessible Retry",
+        "Fingerprint dismissed-scan Retry opens a fresh synthetic result"
+      ],
+      "scope": "Isolated synthetic service/API and in-memory SharedPreferences. No actual OS biometric prompt, camera, secure-store enable, account, server request or real enrollment occurs.",
+      "ios_runtime": "unavailable_on_Linux",
+      "physical_device": false,
+      "emulator_cleanup": "Stopped owned read-only emulator after checks"
+    }
+  },
+  "intentional_differences": [
+    "Relevant actual scan/result remains behind the sheet instead of unrelated Funding History/green-success failure content",
+    "Figma content opacity25% is interpreted as a 75% base-color modal scrim",
+    "Close has a 44px hit target around 32px visible chrome and stays pinned while content scrolls",
+    "Real system bottom/side/keyboard insets replace a decorative fixed home indicator",
+    "Sheet width is fluid up to 600px; reference geometry retained at 390px, text/actions grow rather than shrink"
+  ],
+  "limitations": [
+    "Native capability/modality, prompt timing, distinct error/cancel handling, usage copy and server/local enrollment reconciliation remain BIO-020,021,023–025,034",
+    "Generic recognition-failure copy remains until typed native outcomes are available; this part does not claim unavailable/cancel states are fully fixed",
+    "No real OS authentication, camera, secure-store enable, account, server enrollment or provider request occurs in capture/preview fixtures",
+    "iOS runtime and physical devices remain unverified",
+    "Before widget text may use test font fallback; Android pairs show actual platform fonts",
+    "Ten representative configurations do not certify every device; test-run totals overlap"
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-biometrics-native.md",
+  "review_page": "review.html"
+}

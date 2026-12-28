@@ -1,0 +1,216 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 390x844
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 390x844
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 320x568
+00:03 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 390x844
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 360x640-text150
+00:04 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 360x640-text150
+00:04 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 320x568
+00:05 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 414x896
+00:05 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 360x640-text150
+00:05 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 430x932-text200
+00:06 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 430x932-text200
+00:06 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 414x896
+00:07 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 568x320-landscape
+00:07 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 414x896
+00:08 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 600x960-foldable
+00:08 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 430x932-text200
+00:09 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 320x568-text200
+00:09 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 430x932-text200
+00:09 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+00:10 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+00:10 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 568x320-landscape
+00:11 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+00:11 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 600x960-foldable
+00:12 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 600x960-foldable
+00:13 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 320x568-text200
+00:14 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 390x844
+00:14 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 390x844
+00:15 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 844x390-notched
+00:15 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 390x844
+00:16 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 844x390-notched
+00:16 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 390x844
+00:17 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face 844x390-notched-text200
+00:17 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 390x844
+00:17 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint 844x390-notched-text200
+00:18 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 320x568
+00:18 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face failure dismissed
+00:19 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after face failure dismissed
+00:19 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 320x568
+00:19 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/06-biometrics-scans_test.dart: after fingerprint failure dismissed
+00:19 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 320x568
+00:19 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 360x640-text150
+00:20 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 360x640-text150
+00:21 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 360x640-text150
+00:21 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 360x640-text150
+00:22 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 390x844
+00:23 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 390x844
+00:23 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 390x844
+00:24 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 390x844
+00:24 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 414x896
+00:25 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 390x844
+00:25 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 430x932-text200
+00:25 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 390x844
+00:25 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 430x932-text200
+00:26 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 390x844
+00:26 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 430x932-text200
+00:26 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 390x844
+00:27 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 430x932-text200
+00:27 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 390x844
+00:27 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 568x320-landscape
+00:28 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 390x844
+00:28 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 568x320-landscape
+00:28 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 390x844
+00:28 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 568x320-landscape
+00:28 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 390x844
+00:29 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 390x844
+00:29 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 600x960-foldable
+00:30 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 390x844
+00:30 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 600x960-foldable
+00:30 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 600x960-foldable
+00:31 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 390x844
+00:31 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 390x844
+00:31 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 600x960-foldable
+00:32 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 600x960-foldable
+00:32 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 390x844
+00:32 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 390x844
+00:32 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 320x568-text200
+00:33 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 320x568
+00:33 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 320x568-text200
+00:33 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 320x568
+00:33 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 320x568-text200
+00:34 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 320x568-text200
+00:34 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 320x568
+00:34 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 844x390-notched
+00:34 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 320x568
+00:35 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 844x390-notched
+00:35 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 320x568
+00:35 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 844x390-notched
+00:35 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 320x568
+00:36 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 844x390-notched
+00:36 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 320x568
+00:36 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face success 844x390-notched-text200
+00:36 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 320x568
+00:37 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after face failure 844x390-notched-text200
+00:37 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 320x568
+00:37 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint success 844x390-notched-text200
+00:37 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 320x568
+00:37 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/07-biometrics-results_test.dart: after fingerprint failure 844x390-notched-text200
+00:38 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 320x568
+00:38 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 320x568
+00:38 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 320x568
+00:39 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 360x640-text150
+00:40 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 360x640-text150
+00:40 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 360x640-text150
+00:40 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 360x640-text150
+00:41 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 360x640-text150
+00:41 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 360x640-text150
+00:42 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 360x640-text150
+00:42 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 360x640-text150
+00:43 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 360x640-text150
+00:43 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 360x640-text150
+00:44 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 360x640-text150
+00:44 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 360x640-text150
+00:45 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 360x640-text150
+00:45 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 360x640-text150
+00:46 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 414x896
+00:46 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 414x896
+00:46 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 414x896
+00:47 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 414x896
+00:47 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 414x896
+00:48 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 414x896
+00:48 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 414x896
+00:48 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 414x896
+00:49 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 414x896
+00:49 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 414x896
+00:50 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 414x896
+00:50 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 414x896
+00:51 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 414x896
+00:51 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 414x896
+00:52 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 430x932-text200
+00:52 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 430x932-text200
+00:53 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 430x932-text200
+00:53 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 430x932-text200
+00:53 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 430x932-text200
+00:54 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 430x932-text200
+00:54 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 430x932-text200
+00:55 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 430x932-text200
+00:55 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 430x932-text200
+00:56 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 430x932-text200
+00:56 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 430x932-text200
+00:57 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 430x932-text200
+00:57 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 430x932-text200
+00:57 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 430x932-text200
+00:58 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 568x320-landscape
+00:58 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 568x320-landscape
+00:59 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 568x320-landscape
+00:59 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 568x320-landscape
+00:59 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 568x320-landscape
+01:00 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 568x320-landscape
+01:00 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 568x320-landscape
+01:00 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 568x320-landscape
+01:01 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 568x320-landscape
+01:01 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 568x320-landscape
+01:01 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 568x320-landscape
+01:02 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 568x320-landscape
+01:02 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 568x320-landscape
+01:02 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 568x320-landscape
+01:03 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 600x960-foldable
+01:03 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 600x960-foldable
+01:04 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 600x960-foldable
+01:04 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 600x960-foldable
+01:05 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 600x960-foldable
+01:05 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 600x960-foldable
+01:06 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 600x960-foldable
+01:06 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 600x960-foldable
+01:07 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 600x960-foldable
+01:07 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 600x960-foldable
+01:08 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 600x960-foldable
+01:08 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 600x960-foldable
+01:09 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 600x960-foldable
+01:09 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 600x960-foldable
+01:10 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 320x568-text200
+01:10 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 320x568-text200
+01:11 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 320x568-text200
+01:11 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 320x568-text200
+01:11 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 320x568-text200
+01:12 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 320x568-text200
+01:12 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 320x568-text200
+01:13 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 320x568-text200
+01:13 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 320x568-text200
+01:13 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 320x568-text200
+01:14 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 320x568-text200
+01:14 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 320x568-text200
+01:15 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 320x568-text200
+01:15 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 320x568-text200
+01:16 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 844x390-notched
+01:16 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 844x390-notched
+01:16 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 844x390-notched
+01:17 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 844x390-notched
+01:17 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 844x390-notched
+01:18 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 844x390-notched
+01:18 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 844x390-notched
+01:19 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 844x390-notched
+01:19 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 844x390-notched
+01:20 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 844x390-notched
+01:20 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 844x390-notched
+01:21 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 844x390-notched
+01:21 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 844x390-notched
+01:22 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 844x390-notched
+01:22 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device saving 844x390-notched-text200
+01:23 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-new 844x390-notched-text200
+01:23 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device failed-existing 844x390-notched-text200
+01:23 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device canceled-existing 844x390-notched-text200
+01:24 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device recover-saving 844x390-notched-text200
+01:24 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device pending-setup 844x390-notched-text200
+01:25 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after device success 844x390-notched-text200
+01:25 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face saving 844x390-notched-text200
+01:26 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-new 844x390-notched-text200
+01:26 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face failed-existing 844x390-notched-text200
+01:27 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face canceled-existing 844x390-notched-text200
+01:27 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face recover-saving 844x390-notched-text200
+01:28 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face pending-setup 844x390-notched-text200
+01:28 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: after face success 844x390-notched-text200
+01:29 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/10-biometrics-enrollment_test.dart: (tearDownAll)
+01:29 +212: All tests passed!

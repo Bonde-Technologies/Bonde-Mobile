@@ -1,0 +1,750 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 feed search and filter
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen email
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen email
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 feed error
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen payment-methods
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 filter dates
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen billing-history
+00:03 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail ONE_TIME_PURCHASE
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen support-ticket
+00:03 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt ONE_TIME_PURCHASE
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen purchase-rules
+00:04 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail SUBSCRIPTION_RENEWAL
+00:04 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail SUBSCRIPTION_RENEWAL
+00:04 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen profile
+00:04 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt SUBSCRIPTION_RENEWAL
+00:04 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen personal
+00:05 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail ONLINE_SERVICE_PAYMENT
+00:05 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen settings
+00:05 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt ONLINE_SERVICE_PAYMENT
+00:05 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen security
+00:06 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen security
+00:06 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt WALLET_FUNDING
+00:06 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen password
+00:06 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail PURCHASE_REFUND
+00:06 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen passcode-old
+00:06 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt PURCHASE_REFUND
+00:07 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen sessions
+00:07 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail PREMIUM_SUBSCRIPTION
+00:07 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen notifications
+00:07 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt PREMIUM_SUBSCRIPTION
+00:07 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen appearance
+00:07 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail PAYMENT_REVERSAL
+00:08 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen language
+00:08 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt PAYMENT_REVERSAL
+00:08 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen addresses
+00:08 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail AI_CREDIT_PURCHASE
+00:08 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen plan
+00:08 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt AI_CREDIT_PURCHASE
+00:09 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen upgrade
+00:09 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail AI_CREDIT_REFUND
+00:09 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen billing
+00:09 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt AI_CREDIT_REFUND
+00:09 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen credits
+00:09 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 detail NEW_SUBSCRIPTION
+00:10 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen packs
+00:10 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 receipt NEW_SUBSCRIPTION
+00:10 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen purchase-credits
+00:10 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 status PENDING
+00:10 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen purchase-premium
+00:10 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 status FAIL
+00:11 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 status FAIL
+00:11 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen about
+00:11 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 screen about
+00:11 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 390 record error true
+00:11 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 operational empty-addresses
+00:11 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 feed search and filter
+00:12 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 feed search and filter
+00:12 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 feed search and filter
+00:12 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 operational light
+00:12 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 feed empty
+00:12 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 auto-lock picker
+00:12 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 auto-lock picker
+00:13 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 auto-lock picker
+00:13 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail ONE_TIME_PURCHASE
+00:13 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 address menu and edit
+00:13 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 address menu and edit
+00:13 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail SUBSCRIPTION_RENEWAL
+00:13 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 new and confirm passcode
+00:14 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 new and confirm passcode
+00:14 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail ONLINE_SERVICE_PAYMENT
+00:14 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Region
+00:14 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Region
+00:14 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail WALLET_FUNDING
+00:14 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Date format
+00:15 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 receipt WALLET_FUNDING
+00:15 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 picker Time zone
+00:15 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail PURCHASE_REFUND
+00:15 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 address removal confirmation
+00:15 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 receipt PURCHASE_REFUND
+00:15 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 purchase billing-disabled
+00:15 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail PREMIUM_SUBSCRIPTION
+00:15 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 purchase pending-transfer
+00:16 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 receipt PREMIUM_SUBSCRIPTION
+00:16 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 purchase invalid-order
+00:16 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail PAYMENT_REVERSAL
+00:16 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 edit name
+00:16 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 receipt PAYMENT_REVERSAL
+00:16 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 edit phone
+00:17 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 edit phone
+00:17 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 receipt AI_CREDIT_PURCHASE
+00:17 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 add address
+00:17 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail AI_CREDIT_REFUND
+00:17 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 support form
+00:17 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 support form
+00:17 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 detail NEW_SUBSCRIPTION
+00:18 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 annual plan
+00:18 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 receipt NEW_SUBSCRIPTION
+00:18 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 confirm Sign out
+00:18 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 status PENDING
+00:18 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 confirm Delete account
+00:19 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 status FAIL
+00:19 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 result pack-50 SUCCESS
+00:19 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320 record error false
+00:19 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 result pack-50 FAIL
+00:19 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 390 result pack-50 FAIL
+00:19 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 feed search and filter
+00:19 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 feed search and filter
+00:20 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 feed search and filter
+00:20 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen email
+00:20 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 feed empty
+00:20 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen payment-methods
+00:20 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 feed error
+00:20 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen billing-history
+00:20 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 filter dates
+00:21 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen support-ticket
+00:21 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail ONE_TIME_PURCHASE
+00:21 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen purchase-rules
+00:21 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt ONE_TIME_PURCHASE
+00:21 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt ONE_TIME_PURCHASE
+00:21 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen profile
+00:21 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail SUBSCRIPTION_RENEWAL
+00:21 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen personal
+00:22 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt SUBSCRIPTION_RENEWAL
+00:22 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen settings
+00:22 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail ONLINE_SERVICE_PAYMENT
+00:22 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen security
+00:22 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt ONLINE_SERVICE_PAYMENT
+00:22 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen password
+00:22 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail WALLET_FUNDING
+00:23 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen passcode-old
+00:23 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt WALLET_FUNDING
+00:23 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen sessions
+00:23 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail PURCHASE_REFUND
+00:23 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen notifications
+00:23 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt PURCHASE_REFUND
+00:24 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen appearance
+00:24 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail PREMIUM_SUBSCRIPTION
+00:24 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail PREMIUM_SUBSCRIPTION
+00:24 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen addresses
+00:24 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt PREMIUM_SUBSCRIPTION
+00:24 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen plan
+00:24 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail PAYMENT_REVERSAL
+00:24 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen upgrade
+00:25 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt PAYMENT_REVERSAL
+00:25 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen billing
+00:25 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail AI_CREDIT_PURCHASE
+00:25 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen credits
+00:25 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt AI_CREDIT_PURCHASE
+00:25 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen packs
+00:25 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail AI_CREDIT_REFUND
+00:25 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen purchase-credits
+00:26 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt AI_CREDIT_REFUND
+00:26 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen purchase-premium
+00:26 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 detail NEW_SUBSCRIPTION
+00:26 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 screen help
+00:26 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt NEW_SUBSCRIPTION
+00:26 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 receipt NEW_SUBSCRIPTION
+00:26 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 operational empty-addresses
+00:27 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 status PENDING
+00:27 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 operational error
+00:27 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 status FAIL
+00:27 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 status FAIL
+00:27 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 status FAIL
+00:27 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 auto-lock picker
+00:27 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 auto-lock picker
+00:27 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 360150 record error true
+00:27 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 address menu and edit
+00:28 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 feed search and filter
+00:28 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 new and confirm passcode
+00:28 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 feed empty
+00:29 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 picker Region
+00:29 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 feed error
+00:29 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 picker Date format
+00:29 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 filter dates
+00:29 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 picker Time zone
+00:29 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail ONE_TIME_PURCHASE
+00:29 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 address removal confirmation
+00:29 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt ONE_TIME_PURCHASE
+00:30 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 purchase billing-disabled
+00:30 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail SUBSCRIPTION_RENEWAL
+00:30 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail SUBSCRIPTION_RENEWAL
+00:30 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 purchase invalid-order
+00:30 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt SUBSCRIPTION_RENEWAL
+00:30 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 edit name
+00:30 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail ONLINE_SERVICE_PAYMENT
+00:30 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 edit phone
+00:31 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt ONLINE_SERVICE_PAYMENT
+00:31 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 add address
+00:31 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail WALLET_FUNDING
+00:31 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 support form
+00:31 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 support form
+00:31 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail PURCHASE_REFUND
+00:32 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail PURCHASE_REFUND
+00:32 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 confirm Sign out
+00:32 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt PURCHASE_REFUND
+00:32 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 confirm Delete account
+00:32 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail PREMIUM_SUBSCRIPTION
+00:32 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 result pack-50 SUCCESS
+00:33 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt PREMIUM_SUBSCRIPTION
+00:33 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 result pack-50 FAIL
+00:33 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail PAYMENT_REVERSAL
+00:33 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 result premium-monthly SUCCESS
+00:33 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt PAYMENT_REVERSAL
+00:33 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320 result premium-monthly FAIL
+00:33 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail AI_CREDIT_PURCHASE
+00:33 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen email
+00:34 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt AI_CREDIT_PURCHASE
+00:34 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen payment-methods
+00:34 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail AI_CREDIT_REFUND
+00:34 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail AI_CREDIT_REFUND
+00:34 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen support-ticket
+00:34 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt AI_CREDIT_REFUND
+00:34 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen purchase-rules
+00:35 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 detail NEW_SUBSCRIPTION
+00:35 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen funding-limit
+00:35 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 receipt NEW_SUBSCRIPTION
+00:35 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen profile
+00:35 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 status PENDING
+00:35 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 status PENDING
+00:36 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen settings
+00:36 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 status FAIL
+00:36 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 status FAIL
+00:36 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen password
+00:36 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen password
+00:36 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 414 record error true
+00:36 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen passcode-old
+00:36 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 feed search and filter
+00:37 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 feed search and filter
+00:37 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 feed search and filter
+00:37 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen appearance
+00:37 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 feed empty
+00:37 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen language
+00:37 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 feed error
+00:38 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen addresses
+00:38 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 filter dates
+00:38 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen plan
+00:38 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail ONE_TIME_PURCHASE
+00:38 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen upgrade
+00:38 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt ONE_TIME_PURCHASE
+00:38 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen billing
+00:38 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail SUBSCRIPTION_RENEWAL
+00:39 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail SUBSCRIPTION_RENEWAL
+00:39 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen packs
+00:39 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt SUBSCRIPTION_RENEWAL
+00:39 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen purchase-credits
+00:39 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail ONLINE_SERVICE_PAYMENT
+00:39 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen purchase-premium
+00:39 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt ONLINE_SERVICE_PAYMENT
+00:40 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 screen help
+00:40 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail WALLET_FUNDING
+00:40 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail WALLET_FUNDING
+00:40 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 operational empty-addresses
+00:40 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt WALLET_FUNDING
+00:40 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 operational error
+00:40 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail PURCHASE_REFUND
+00:41 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail PURCHASE_REFUND
+00:41 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 operational light
+00:41 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt PURCHASE_REFUND
+00:41 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 auto-lock picker
+00:41 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail PREMIUM_SUBSCRIPTION
+00:41 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 address menu and edit
+00:41 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 address menu and edit
+00:41 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail PAYMENT_REVERSAL
+00:42 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 new and confirm passcode
+00:42 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt PAYMENT_REVERSAL
+00:42 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 picker Region
+00:42 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail AI_CREDIT_PURCHASE
+00:42 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 picker Date format
+00:43 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt AI_CREDIT_PURCHASE
+00:43 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 picker Time zone
+00:43 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail AI_CREDIT_REFUND
+00:43 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 address removal confirmation
+00:43 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt AI_CREDIT_REFUND
+00:43 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 purchase billing-disabled
+00:43 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 detail NEW_SUBSCRIPTION
+00:43 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 purchase pending-transfer
+00:44 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 receipt NEW_SUBSCRIPTION
+00:44 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 purchase invalid-order
+00:44 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 status PENDING
+00:44 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 status PENDING
+00:44 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 edit phone
+00:44 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 status FAIL
+00:45 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 add address
+00:45 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 430200 record error false
+00:45 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 support form
+00:45 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 support form
+00:45 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape feed search and filter
+00:45 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape feed search and filter
+00:46 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape feed search and filter
+00:46 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 confirm Delete account
+00:46 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 confirm Delete account
+00:46 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape feed error
+00:46 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 result pack-50 SUCCESS
+00:46 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape filter dates
+00:46 +294: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 result pack-50 FAIL
+00:46 +295: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail ONE_TIME_PURCHASE
+00:46 +296: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 result premium-monthly SUCCESS
+00:47 +297: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt ONE_TIME_PURCHASE
+00:47 +298: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 360150 result premium-monthly FAIL
+00:47 +299: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail SUBSCRIPTION_RENEWAL
+00:47 +300: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen email
+00:47 +301: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt SUBSCRIPTION_RENEWAL
+00:47 +302: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen payment-methods
+00:47 +303: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail ONLINE_SERVICE_PAYMENT
+00:48 +304: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen billing-history
+00:48 +305: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt ONLINE_SERVICE_PAYMENT
+00:48 +306: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen support-ticket
+00:48 +307: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail WALLET_FUNDING
+00:48 +308: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen purchase-rules
+00:48 +309: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt WALLET_FUNDING
+00:48 +310: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen funding-limit
+00:48 +311: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail PURCHASE_REFUND
+00:49 +312: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen profile
+00:49 +313: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt PURCHASE_REFUND
+00:49 +314: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen personal
+00:49 +315: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail PREMIUM_SUBSCRIPTION
+00:49 +316: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen settings
+00:49 +317: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt PREMIUM_SUBSCRIPTION
+00:49 +318: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen security
+00:49 +319: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail PAYMENT_REVERSAL
+00:50 +320: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen password
+00:50 +321: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt PAYMENT_REVERSAL
+00:50 +322: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen passcode-old
+00:50 +323: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen passcode-old
+00:50 +324: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt AI_CREDIT_PURCHASE
+00:50 +325: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen sessions
+00:50 +326: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail AI_CREDIT_REFUND
+00:51 +327: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen notifications
+00:51 +328: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt AI_CREDIT_REFUND
+00:51 +329: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen appearance
+00:51 +330: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape detail NEW_SUBSCRIPTION
+00:51 +331: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen language
+00:51 +332: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape receipt NEW_SUBSCRIPTION
+00:51 +333: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen addresses
+00:51 +334: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape status PENDING
+00:52 +335: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape status PENDING
+00:52 +336: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen upgrade
+00:52 +337: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape status FAIL
+00:52 +338: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen billing
+00:52 +339: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: landscape record error false
+00:52 +340: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen credits
+00:52 +341: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen credits
+00:52 +342: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable feed search and filter
+00:53 +343: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable feed search and filter
+00:53 +344: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable feed search and filter
+00:53 +345: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen purchase-premium
+00:53 +346: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable feed empty
+00:53 +347: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 screen help
+00:53 +348: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable feed error
+00:54 +349: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable feed error
+00:54 +350: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 operational empty-addresses
+00:54 +351: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 operational empty-addresses
+00:54 +352: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail ONE_TIME_PURCHASE
+00:54 +353: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail ONE_TIME_PURCHASE
+00:54 +354: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 operational loading
+00:54 +355: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt ONE_TIME_PURCHASE
+00:54 +356: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 operational light
+00:54 +357: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail SUBSCRIPTION_RENEWAL
+00:55 +358: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 auto-lock picker
+00:55 +359: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt SUBSCRIPTION_RENEWAL
+00:55 +360: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 address menu and edit
+00:55 +361: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail ONLINE_SERVICE_PAYMENT
+00:55 +362: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 new and confirm passcode
+00:56 +363: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 new and confirm passcode
+00:56 +364: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail WALLET_FUNDING
+00:56 +365: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 picker Region
+00:56 +366: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt WALLET_FUNDING
+00:56 +367: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 picker Date format
+00:57 +368: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail PURCHASE_REFUND
+00:57 +369: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail PURCHASE_REFUND
+00:57 +370: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 address removal confirmation
+00:57 +371: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt PURCHASE_REFUND
+00:57 +372: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 purchase billing-disabled
+00:57 +373: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail PREMIUM_SUBSCRIPTION
+00:58 +374: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 purchase pending-transfer
+00:58 +375: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt PREMIUM_SUBSCRIPTION
+00:58 +376: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 purchase invalid-order
+00:58 +377: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail PAYMENT_REVERSAL
+00:58 +378: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 edit name
+00:58 +379: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt PAYMENT_REVERSAL
+00:59 +380: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 edit phone
+00:59 +381: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail AI_CREDIT_PURCHASE
+00:59 +382: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 add address
+00:59 +383: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt AI_CREDIT_PURCHASE
+00:59 +384: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 support form
+00:59 +385: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail AI_CREDIT_REFUND
+01:00 +386: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 annual plan
+01:00 +387: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt AI_CREDIT_REFUND
+01:00 +388: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 confirm Sign out
+01:00 +389: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable detail NEW_SUBSCRIPTION
+01:00 +390: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 confirm Delete account
+01:00 +391: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt NEW_SUBSCRIPTION
+01:01 +392: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable receipt NEW_SUBSCRIPTION
+01:01 +393: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 result pack-50 FAIL
+01:01 +394: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable status PENDING
+01:01 +395: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 414 result premium-monthly SUCCESS
+01:01 +396: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable status FAIL
+01:02 +397: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable status FAIL
+01:02 +398: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen email
+01:02 +399: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: foldable record error false
+01:02 +400: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen payment-methods
+01:02 +401: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen payment-methods
+01:02 +402: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 feed search and filter
+01:02 +403: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 feed search and filter
+01:03 +404: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 feed search and filter
+01:03 +405: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen purchase-rules
+01:03 +406: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 feed empty
+01:03 +407: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen funding-limit
+01:03 +408: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 feed error
+01:03 +409: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen profile
+01:03 +410: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen profile
+01:03 +411: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail ONE_TIME_PURCHASE
+01:04 +412: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen personal
+01:04 +413: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt ONE_TIME_PURCHASE
+01:04 +414: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen settings
+01:04 +415: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail SUBSCRIPTION_RENEWAL
+01:04 +416: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen security
+01:04 +417: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt SUBSCRIPTION_RENEWAL
+01:05 +418: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen password
+01:05 +419: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen password
+01:05 +420: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt ONLINE_SERVICE_PAYMENT
+01:05 +421: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen passcode-old
+01:05 +422: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail WALLET_FUNDING
+01:05 +423: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen sessions
+01:05 +424: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt WALLET_FUNDING
+01:06 +425: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen notifications
+01:06 +426: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail PURCHASE_REFUND
+01:06 +427: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen appearance
+01:06 +428: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt PURCHASE_REFUND
+01:06 +429: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen language
+01:07 +430: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail PREMIUM_SUBSCRIPTION
+01:07 +431: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen addresses
+01:07 +432: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt PREMIUM_SUBSCRIPTION
+01:07 +433: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen plan
+01:07 +434: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail PAYMENT_REVERSAL
+01:07 +435: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen upgrade
+01:08 +436: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt PAYMENT_REVERSAL
+01:08 +437: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen billing
+01:08 +438: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail AI_CREDIT_PURCHASE
+01:08 +439: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen credits
+01:09 +440: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen credits
+01:09 +441: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail AI_CREDIT_REFUND
+01:09 +442: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen packs
+01:09 +443: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt AI_CREDIT_REFUND
+01:09 +444: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen purchase-credits
+01:09 +445: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 detail NEW_SUBSCRIPTION
+01:10 +446: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen purchase-premium
+01:10 +447: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 receipt NEW_SUBSCRIPTION
+01:10 +448: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen help
+01:10 +449: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 status PENDING
+01:11 +450: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 screen about
+01:11 +451: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 status FAIL
+01:11 +452: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 status FAIL
+01:11 +453: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational error
+01:11 +454: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational error
+01:12 +455: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 record error true
+01:12 +456: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: 320200 record error true
+01:12 +457: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 operational light
+01:12 +458: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched feed search and filter
+01:13 +459: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched feed search and filter
+01:13 +460: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 address menu and edit
+01:13 +461: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 address menu and edit
+01:13 +462: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched feed error
+01:14 +463: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 new and confirm passcode
+01:14 +464: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 new and confirm passcode
+01:14 +465: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail ONE_TIME_PURCHASE
+01:14 +466: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 picker Region
+01:15 +467: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt ONE_TIME_PURCHASE
+01:15 +468: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 picker Date format
+01:15 +469: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail SUBSCRIPTION_RENEWAL
+01:15 +470: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 picker Time zone
+01:15 +471: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt SUBSCRIPTION_RENEWAL
+01:15 +472: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 address removal confirmation
+01:16 +473: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 address removal confirmation
+01:16 +474: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt ONLINE_SERVICE_PAYMENT
+01:16 +475: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 purchase billing-disabled
+01:16 +476: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail WALLET_FUNDING
+01:17 +477: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 purchase pending-transfer
+01:17 +478: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt WALLET_FUNDING
+01:17 +479: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt WALLET_FUNDING
+01:17 +480: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 edit name
+01:18 +481: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail PURCHASE_REFUND
+01:18 +482: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 edit phone
+01:18 +483: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 edit phone
+01:18 +484: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail PREMIUM_SUBSCRIPTION
+01:18 +485: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 add address
+01:19 +486: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt PREMIUM_SUBSCRIPTION
+01:19 +487: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 support form
+01:19 +488: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail PAYMENT_REVERSAL
+01:19 +489: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 annual plan
+01:19 +490: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt PAYMENT_REVERSAL
+01:20 +491: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 confirm Sign out
+01:20 +492: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail AI_CREDIT_PURCHASE
+01:20 +493: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 confirm Delete account
+01:20 +494: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 confirm Delete account
+01:20 +495: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail AI_CREDIT_REFUND
+01:21 +496: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 result pack-50 SUCCESS
+01:21 +497: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt AI_CREDIT_REFUND
+01:21 +498: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 result pack-50 FAIL
+01:21 +499: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched detail NEW_SUBSCRIPTION
+01:21 +500: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 result premium-monthly SUCCESS
+01:22 +501: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched receipt NEW_SUBSCRIPTION
+01:22 +502: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 430200 result premium-monthly FAIL
+01:22 +503: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched status PENDING
+01:22 +504: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched status PENDING
+01:22 +505: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen payment-methods
+01:22 +506: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched status FAIL
+01:23 +507: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched status FAIL
+01:23 +508: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen support-ticket
+01:23 +509: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen support-ticket
+01:23 +510: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched record error true
+01:23 +511: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen purchase-rules
+01:23 +512: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 feed search and filter
+01:24 +513: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 feed search and filter
+01:24 +514: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 feed search and filter
+01:24 +515: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen personal
+01:24 +516: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 feed empty
+01:25 +517: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 feed empty
+01:25 +518: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen security
+01:25 +519: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 feed error
+01:25 +520: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen password
+01:25 +521: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen password
+01:26 +522: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail ONE_TIME_PURCHASE
+01:26 +523: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen passcode-old
+01:26 +524: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt ONE_TIME_PURCHASE
+01:26 +525: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen sessions
+01:26 +526: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail SUBSCRIPTION_RENEWAL
+01:27 +527: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail SUBSCRIPTION_RENEWAL
+01:27 +528: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen appearance
+01:27 +529: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt SUBSCRIPTION_RENEWAL
+01:28 +530: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen language
+01:28 +531: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail ONLINE_SERVICE_PAYMENT
+01:28 +532: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen addresses
+01:28 +533: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt ONLINE_SERVICE_PAYMENT
+01:28 +534: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen plan
+01:29 +535: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail WALLET_FUNDING
+01:29 +536: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail WALLET_FUNDING
+01:29 +537: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen billing
+01:29 +538: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt WALLET_FUNDING
+01:30 +539: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen credits
+01:30 +540: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail PURCHASE_REFUND
+01:30 +541: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen packs
+01:30 +542: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt PURCHASE_REFUND
+01:30 +543: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen purchase-credits
+01:31 +544: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail PREMIUM_SUBSCRIPTION
+01:31 +545: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen purchase-premium
+01:31 +546: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt PREMIUM_SUBSCRIPTION
+01:32 +547: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape screen help
+01:32 +548: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail PAYMENT_REVERSAL
+01:32 +549: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail PAYMENT_REVERSAL
+01:32 +550: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape operational empty-addresses
+01:33 +551: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt PAYMENT_REVERSAL
+01:33 +552: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape operational error
+01:33 +553: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail AI_CREDIT_PURCHASE
+01:33 +554: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail AI_CREDIT_PURCHASE
+01:33 +555: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape operational light
+01:34 +556: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 receipt AI_CREDIT_PURCHASE
+01:34 +557: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape auto-lock picker
+01:34 +558: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail AI_CREDIT_REFUND
+01:35 +559: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape address menu and edit
+01:35 +560: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape address menu and edit
+01:35 +561: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 detail NEW_SUBSCRIPTION
+01:35 +562: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape new and confirm passcode
+01:36 +563: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape new and confirm passcode
+01:36 +564: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 status PENDING
+01:37 +565: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape picker Region
+01:37 +566: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 status FAIL
+01:37 +567: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 status FAIL
+01:37 +568: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape picker Time zone
+01:38 +569: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape picker Time zone
+01:38 +570: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: notched200 record error true
+01:38 +571: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape address removal confirmation
+01:39 +572: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard feed search and filter
+01:39 +573: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard feed search and filter
+01:40 +574: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard feed search and filter
+01:40 +575: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape purchase invalid-order
+01:40 +576: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard feed empty
+01:40 +577: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape edit name
+01:40 +578: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard feed error
+01:40 +579: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape edit phone
+01:41 +580: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape edit phone
+01:41 +581: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail ONE_TIME_PURCHASE
+01:41 +582: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape add address
+01:42 +583: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt ONE_TIME_PURCHASE
+01:42 +584: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape support form
+01:42 +585: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail SUBSCRIPTION_RENEWAL
+01:43 +586: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape annual plan
+01:43 +587: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt SUBSCRIPTION_RENEWAL
+01:43 +588: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape confirm Sign out
+01:44 +589: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail ONLINE_SERVICE_PAYMENT
+01:44 +590: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape confirm Delete account
+01:44 +591: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt ONLINE_SERVICE_PAYMENT
+01:44 +592: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape result pack-50 SUCCESS
+01:45 +593: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail WALLET_FUNDING
+01:45 +594: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape result pack-50 FAIL
+01:45 +595: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt WALLET_FUNDING
+01:45 +596: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape result premium-monthly SUCCESS
+01:46 +597: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail PURCHASE_REFUND
+01:46 +598: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: landscape result premium-monthly FAIL
+01:47 +599: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt PURCHASE_REFUND
+01:47 +600: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen email
+01:47 +601: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail PREMIUM_SUBSCRIPTION
+01:47 +602: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen payment-methods
+01:48 +603: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen payment-methods
+01:48 +604: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail PAYMENT_REVERSAL
+01:48 +605: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail PAYMENT_REVERSAL
+01:49 +606: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen support-ticket
+01:49 +607: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen support-ticket
+01:49 +608: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail AI_CREDIT_PURCHASE
+01:50 +609: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen purchase-rules
+01:50 +610: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt AI_CREDIT_PURCHASE
+01:50 +611: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen funding-limit
+01:50 +612: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail AI_CREDIT_REFUND
+01:51 +613: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen profile
+01:51 +614: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt AI_CREDIT_REFUND
+01:51 +615: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen personal
+01:52 +616: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard detail NEW_SUBSCRIPTION
+01:52 +617: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen settings
+01:52 +618: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard receipt NEW_SUBSCRIPTION
+01:52 +619: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen security
+01:53 +620: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard status PENDING
+01:53 +621: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen password
+01:53 +622: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard status FAIL
+01:54 +623: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen passcode-old
+01:54 +624: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/26-transactions-receipts-complete_test.dart: keyboard record error false
+01:54 +625: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen sessions
+01:55 +626: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen sessions
+01:55 +627: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen notifications
+01:56 +628: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen appearance
+01:56 +629: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen language
+01:57 +630: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen addresses
+01:58 +631: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen plan
+01:58 +632: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen upgrade
+01:59 +633: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen billing
+02:00 +634: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable screen credits
+02:01 +635: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:01 +636: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:02 +637: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:02 +638: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:03 +639: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:04 +640: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:04 +641: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:05 +642: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:05 +643: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:06 +644: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:07 +645: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:08 +646: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:09 +647: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:10 +648: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:11 +649: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:11 +650: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+02:11 +651: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable address removal confirmation
+02:12 +652: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 keyboard in full shell
+02:13 +653: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable purchase billing-disabled
+02:13 +654: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 locked destination recovery
+02:14 +655: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 locked destination recovery
+02:14 +656: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 locked destination recovery
+02:15 +657: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable edit name
+02:15 +658: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 retained branch account replacement
+02:16 +659: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 retained branch account replacement
+02:16 +660: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable add address
+02:16 +661: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable add address
+02:17 +662: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 root text scale
+02:18 +663: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 390 root text scale
+02:18 +664: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable annual plan
+02:19 +665: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+02:20 +666: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+02:20 +667: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+02:21 +668: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+02:22 +669: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+02:22 +670: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+02:23 +671: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: foldable result premium-monthly FAIL
+02:23 +672: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 keyboard in full shell
+02:23 +673: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 keyboard in full shell
+02:23 +674: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen payment-methods
+02:24 +675: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 locked destination recovery
+02:24 +676: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 locked destination recovery
+02:24 +677: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen support-ticket
+02:25 +678: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 retained branch account replacement
+02:25 +679: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen purchase-rules
+02:26 +680: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 unavailable route
+02:26 +681: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen funding-limit
+02:26 +682: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 320 root text scale
+02:26 +683: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen profile
+02:26 +684: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+02:27 +685: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+02:28 +686: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+02:28 +687: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+02:29 +688: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+02:29 +689: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+02:30 +690: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen sessions
+02:30 +691: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 keyboard in full shell
+02:30 +692: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 keyboard in full shell
+02:31 +693: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen appearance
+02:31 +694: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 locked destination recovery
+02:31 +695: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 locked destination recovery
+02:32 +696: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen addresses
+02:32 +697: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 retained branch account replacement
+02:32 +698: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen plan
+02:32 +699: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen plan
+02:32 +700: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen upgrade
+02:33 +701: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 root text scale
+02:33 +702: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 screen billing
+02:33 +703: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:34 +704: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:34 +705: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:35 +706: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:35 +707: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:36 +708: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:36 +709: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:36 +710: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+02:37 +711: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 operational error
+02:37 +712: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 keyboard in full shell
+02:37 +713: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 keyboard in full shell
+02:37 +714: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 operational light
+02:37 +715: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 locked destination recovery
+02:38 +716: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 locked destination recovery
+02:38 +717: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 address menu and edit
+02:38 +718: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 retained branch account replacement
+02:38 +719: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 new and confirm passcode
+02:39 +720: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 new and confirm passcode
+02:39 +721: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 414 root text scale
+02:39 +722: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 picker Region
+02:39 +723: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:40 +724: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:40 +725: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:41 +726: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:41 +727: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:41 +728: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:42 +729: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:42 +730: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+02:43 +731: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 edit phone
+02:43 +732: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 keyboard in full shell
+02:43 +733: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 keyboard in full shell
+02:44 +734: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 support form
+02:44 +735: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 locked destination recovery
+02:44 +736: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 annual plan
+02:44 +737: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 retained branch account replacement
+02:45 +738: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 confirm Sign out
+02:45 +739: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 unavailable route
+02:45 +740: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 confirm Delete account
+02:45 +741: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 root text scale
+02:46 +742: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/27-profile-settings-complete_test.dart: 320200 result pack-50 SUCCESS
+02:46 +743: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: landscape full shell tabs and back
+02:46 +744: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: landscape full shell tabs and back
+02:47 +745: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: landscape full shell tabs and back
+02:47 +746: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: landscape full shell tabs and back
+02:47 +747: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/28-mobile-integration-signoff_test.dart: landscape full shell tabs and back

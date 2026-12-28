@@ -1,0 +1,163 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart
+lib/features/profile/presentation/hosted_checkout_screen.dart:55:24: Error: The method 'stopLoading' isn't defined for the type 'WebViewController'.
+ - 'WebViewController' is from 'package:webview_flutter/src/webview_controller.dart' ('../../../.pub-cache/hosted/pub.dev/webview_flutter-4.14.1/lib/src/webview_controller.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'stopLoading'.
+      await controller.stopLoading();
+                       ^^^^^^^^^^^
+00:00 +0 -1: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart [E]
+  Failed to load "/home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart":
+  Compilation failed for testPath=/home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: lib/features/profile/presentation/hosted_checkout_screen.dart:55:24: Error: The method 'stopLoading' isn't defined for the type 'WebViewController'.
+   - 'WebViewController' is from 'package:webview_flutter/src/webview_controller.dart' ('../../../.pub-cache/hosted/pub.dev/webview_flutter-4.14.1/lib/src/webview_controller.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'stopLoading'.
+        await controller.stopLoading();
+                         ^^^^^^^^^^^
+  .
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1009:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 733:19                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 726:19                      _CustomZone.run
+  dart:async/zone.dart 625:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 666:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+
+00:00 +0 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:01 +1 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:01 +2 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: invalid amount is rejected before saving
+00:01 +3 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: lists saved addresses with recipient and phone
+00:01 +4 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: cancel leaves the current limit unchanged
+00:01 +5 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:02 +6 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:02 +7 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: cascading state/LGA pickers save a complete address
+00:03 +8 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:03 +9 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:04 +10 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:04 +11 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:04 +12 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:05 +13 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:05 +14 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: invalid amount cannot reach passcode or save
+00:06 +15 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: cancelling passcode leaves the setting unchanged
+00:06 +16 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: confirmed setting uses the finance command and zero debit
+00:07 +17 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: failed save reports failure and allows retry
+00:08 +18 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:09 +19 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:10 +20 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:10 +21 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: unavailable biometrics explain device enrollment without changing preferences
+00:11 +22 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong subject stays editable without sending
+00:11 +23 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: cancelled biometric prompt leaves the switch unchanged
+00:11 +24 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:11 +25 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: native confirmation shows overlay and updates access only after success
+00:11 +26 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: valid Unicode subject limit uses code points without truncating the draft
+00:12 +27 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: valid Unicode subject limit uses code points without truncating the draft
+00:12 +28 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:12 +29 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:12 +30 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: missing created identity returns to requests without resending
+00:12 +31 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: biometric approvals require an enrolled device before authentication
+00:12 +32 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: cold ticket Back leads to Help before Home
+00:12 +33 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: confirmed password recovery signs out and opens the email reset flow
+00:13 +34 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: confirmed password recovery signs out and opens the email reset flow
+00:13 +35 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: reply failure remains visible after snackbar duration and preserves draft
+00:13 +36 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: reply success remains distinct from refresh failure and retry never resends
+00:13 +37 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: repeated send stays single flight and freezes the submitted draft
+00:13 +38 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: RESOLVED request cannot send a reply
+00:14 +39 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: UNKNOWN request cannot send a reply
+00:14 +40 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: empty conversation is explicit and keeps a valid reply entry
+00:14 +41 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: same-account revision retires an unfinished ticket read
+00:14 +42 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: account replacement removes contact draft and blocks late handoff
+00:14 +43 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_upload_test.dart: upload uses separate transport without account bearer before linking
+00:14 +44 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_upload_test.dart: uncertain linking checks current identity and does not upload again
+00:14 +45 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_upload_test.dart: read mismatch permits an explicit link retry using acknowledged upload
+00:14 +46 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_upload_test.dart: failed status read cannot release an uncertain link for blind retry
+00:14 +47 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_upload_test.dart: retired or wrong account cannot sign or link a draft
+00:14 +48 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_upload_test.dart: malformed signed URL never sends the selected bytes
+lib/features/profile/presentation/billing_screens.dart:185:33: Error: Not a constant expression.
+                          const BankTransferPaymentSheet(),
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+lib/features/profile/presentation/hosted_checkout_screen.dart:55:24: Error: The method 'stopLoading' isn't defined for the type 'WebViewController'.
+ - 'WebViewController' is from 'package:webview_flutter/src/webview_controller.dart' ('../../../.pub-cache/hosted/pub.dev/webview_flutter-4.14.1/lib/src/webview_controller.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'stopLoading'.
+      await controller.stopLoading();
+                       ^^^^^^^^^^^
+00:15 +49 -2: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart [E]
+  Failed to load "/home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart":
+  Compilation failed for testPath=/home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: lib/features/profile/presentation/billing_screens.dart:185:33: Error: Not a constant expression.
+                            const BankTransferPaymentSheet(),
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  lib/features/profile/presentation/hosted_checkout_screen.dart:55:24: Error: The method 'stopLoading' isn't defined for the type 'WebViewController'.
+   - 'WebViewController' is from 'package:webview_flutter/src/webview_controller.dart' ('../../../.pub-cache/hosted/pub.dev/webview_flutter-4.14.1/lib/src/webview_controller.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'stopLoading'.
+        await controller.stopLoading();
+                         ^^^^^^^^^^^
+  .
+00:15 +49 -2: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1009:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 733:19                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 726:19                      _CustomZone.run
+  dart:async/zone.dart 625:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 666:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+
+00:15 +49 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:17 +50 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: one pending mutation disables other choices and does not double-submit
+00:17 +51 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: uncertain save checks read-only and failed checks never resend
+00:17 +52 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: same-account replacement cannot apply a late preference acknowledgement
+00:17 +53 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: route cover retires a pending preference action even after return
+00:18 +54 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: language save is disabled until changed and only patches changed fields
+00:18 +55 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: language choices explain fixed currency and English fallback
+00:18 +56 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: an open regional choice list removes options after session replacement
+00:19 +57 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: initial push state never implies delivery while OS permission is denied
+00:19 +58 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: push denial never saves enabled or requests permission implicitly
+00:19 +59 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: failed push registration never presents a successful enable
+00:19 +60 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: Settings refreshes the regional summary on owned return
+00:20 +61 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: Settings refreshes the regional summary on owned return
+00:20 +62 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: Settings refreshes the regional summary on owned return
+00:20 +63 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: slow session bootstrap cannot replace a newer saved preference
+00:20 +64 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: same-account revision retires an earlier bootstrap read
+00:20 +65 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: theme radio exposes checked state and a minimum48px target
+00:20 +66 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: auto-lock 0 does not lock on an immediate resume
+00:20 +67 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: auto-lock 30 does not lock on an immediate resume
+00:20 +68 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: saved Europe/London honors summer and winter offsets
+00:20 +69 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: saved America/New_York honors summer and winter offsets
+00:20 +70 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: saved Africa/Lagos honors summer and winter offsets
+00:22 +71 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:25 +72 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:25 +73 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: expected native pause and resume retains only the opening session
+00:26 +74 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: late native selection cannot adopt another account
+00:26 +75 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: same-account revision clears a reviewed photo
+00:27 +76 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: background outside selection discards the local draft
+00:27 +77 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: cancel while saving remains actionable and cannot link late
+00:28 +78 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: save failure preserves review and offers explicit retry
+00:29 +79 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: uncertain link only checks current profile before another mutation
+00:30 +80 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: acknowledged save with read failure never uploads again
+00:31 +81 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: permission failure waits for native resume and preserves source choice
+00:31 +82 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: covering the editor irreversibly discards the selected photo
+00:32 +83 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: invalid decoded image is rejected before preparing an upload
+00:32 +84 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: avatar edit has a complete minimum touch target and button role
+00:32 +85 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: square export uses the same reviewed crop and produces distinct pixels
+00:32 +86 -2: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart

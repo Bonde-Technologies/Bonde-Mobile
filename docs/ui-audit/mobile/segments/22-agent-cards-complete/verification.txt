@@ -1,0 +1,18 @@
+Verified2026-12-27, Africa/Lagos. Controlled fixtures only.
+
+Flutter installed at /home/pappy-coder/snap/flutter/common/flutter/bin/flutter.
+
+Before main: flutter test --no-pub docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_before_test.dart —275 passed.
+After main and card/secure tests: flutter test --no-pub test/features/cards test/features/finance/secure_card_screen_test.dart docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart —442 passed at that run.
+Extra baseline/current states: both capture harnesses with --name 'Merchant setup|Card paused lifecycle' —132 passed.
+Regression: flutter test --no-pub test/features/cards test/features/finance test/features/chats test/features/home test/features/profile test/features/wallet test/core docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/baseline_regressions_test.dart —1234 passed.
+Responsive interactions: cards_screen_test.dart and after capture harness with --name 'disposing the list|responsive creation footer|responsive category search' —23 passed.
+Flutter analyze --no-pub —No issues found.
+Flutter analyze --no-pub test/features/cards/cards_screen_test.dart —No issues found after the last added test.
+Flutter build apk --debug --flavor dev --no-pub —passed. KGP migration warning for Firebase plugins recorded separately; no package upgrades performed.
+Git diff --check —passed.
+Integrity verifier —445 findings;442 previous objects exact;42 archived baseline sources;968 screenshot dimensions/hashes;current app source hashes;feature branch and unchanged main.
+
+Counts describe individual runs; some tests overlap. They must not be summed as unique test coverage. After capture harness now also contains the22 separately verified responsive interaction tests.
+
+Native device/WebView/provider and user visual sign-off remain pending. No live financial operation or sensitive-data copy was performed.

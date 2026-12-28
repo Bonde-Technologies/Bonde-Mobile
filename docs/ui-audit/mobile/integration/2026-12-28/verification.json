@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-28",
+  "baseline": "573d9a63",
+  "website_head_at_integration": "ce433f5ad8bddeb45d942c0486c03838a9c8283d",
+  "github_actions": "suspended_user_authorized_local_checks",
+  "signing": "deferred",
+  "deployment": "deferred",
+  "evidence_sha256": {
+    "docs/ui-audit/mobile/integration/2026-12-28/README.md": "e558367c708cb475df0202044cce692f863797a1d744c059eacdef0be4407c52",
+    "docs/ui-audit/mobile/integration/2026-12-28/analyze.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/ui-audit/mobile/integration/2026-12-28/analyze.log": "b1a5e830a1630977ac72ed6a3d87712a9a9be8b8d3b39567436c418affe04e5f",
+    "docs/ui-audit/mobile/integration/2026-12-28/codegen.log": "e755c6fea034f2b51991a8ddf09b5640906ab6440ebe194626d92cfa1beeb022",
+    "docs/ui-audit/mobile/integration/2026-12-28/flutter-tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/ui-audit/mobile/integration/2026-12-28/flutter-tests.log": "ed3187fabcca016994c5dc96154bba1ec37cfd8aede51c35e4bed51f5eb13677",
+    "docs/ui-audit/mobile/integration/2026-12-28/local-checks.json": "605b4f66f4a270cfa83a61856eaa323dd8821f44c4a7d3c4b57408de2e5c0b9a",
+    "docs/ui-audit/mobile/integration/2026-12-28/pub-get.log": "c87c95099cf3d579c7240721bc7ab3ed333179830ab14c8772e7dfcc06ccb09d",
+    "docs/ui-audit/mobile/integration/2026-12-28/session-override-tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/ui-audit/mobile/integration/2026-12-28/session-override-tests.log": "f6403a13f31053c554006058497f1a3e2fb30e43e50dd679737c265400bc0ee0",
+    "docs/ui-audit/mobile/integration/2026-12-28/tooling-tests.log": "4c8b49cc78e515737b29701acea746fd046cfcb2eb69c5ae668b0845f4241861",
+    "docs/ui-audit/mobile/integration/2026-12-28/unsigned-bundle.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/ui-audit/mobile/integration/2026-12-28/unsigned-bundle.log": "30a51e13240c781f3c75bcd3083646a536153313547dc3aa7119e4c8fdb03b25",
+    "docs/ui-audit/mobile/integration/2026-12-28/verify_integration.py": "66d835c2e01e7e927384a6c336a1ffc9f4754f7ae1083e34a5b16a5a470afa6d",
+    "docs/ui-audit/mobile/audit.json": "dac41008ade7282641ebcba280684153302fb9799a390cbb6240e45465559d8b",
+    "docs/ui-audit/mobile/remaining-mobile-checklist.md": "357e759589206418a30d3887904d4896b702b7ad674c0c6aeff7ab5a7de30f80"
+  }
+}

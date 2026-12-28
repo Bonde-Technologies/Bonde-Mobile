@@ -1,11 +1,8 @@
-// ignore_for_file: comment_references
-
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
+import '../../features/approvals/presentation/approval_action_owner.dart';
 import '../../features/approvals/presentation/approval_center_screen.dart';
 import '../../features/approvals/presentation/approval_detail_screen.dart';
 import '../../features/auth/presentation/forgot_password_otp_screen.dart';
@@ -20,6 +17,7 @@ import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/biometrics/presentation/enable_biometrics_screen.dart';
 import '../../features/biometrics/presentation/face_recognition_screen.dart';
 import '../../features/biometrics/presentation/fingerprint_scan_screen.dart';
+import '../../features/biometrics/presentation/widgets/biometric_scan_screen.dart';
 import '../../features/cards/presentation/card_activity_screen.dart';
 import '../../features/cards/presentation/card_details_screen.dart';
 import '../../features/cards/presentation/cards_screen.dart';
@@ -30,12 +28,13 @@ import '../../features/chats/presentation/chat_screen.dart';
 import '../../features/chats/presentation/service_orders_screen.dart';
 import '../../features/common/presentation/loading_screen.dart';
 import '../../features/finance/finance_setup_screen.dart';
+import '../../features/finance/kyc_entry_screen.dart';
 import '../../features/home/presentation/home_cubit.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/notifications/presentation/notification_permission_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
-import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/onboarding/presentation/session_splash_screen.dart';
 import '../../features/passcode/presentation/enter_passcode_screen.dart';
 import '../../features/passcode/presentation/passcode_setup_screen.dart';
 import '../../features/profile/presentation/billing_screens.dart';
@@ -57,7 +56,11 @@ import '../widgets/bonde_bottom_nav_bar.dart';
 import '../widgets/error_view.dart';
 import 'app_routes.dart';
 import 'onboarding_gate.dart';
+import 'public_app_links.dart';
+import 'session_branch.dart';
+import 'session_destination.dart';
 import 'session_refresh_adapter.dart';
+// ignore_for_file: comment_references
 
 /// Creates the application [GoRouter].
 ///
@@ -70,6 +73,7 @@ import 'session_refresh_adapter.dart';
 /// "integrated" — nothing flagged it because no test covered the redirect.
 GoRouter createRouter(SessionCubit sessionCubit) {
   final adapter = SessionRefreshAdapter(sessionCubit);
+  final destination = SessionDestination();
 
   return GoRouter(
     navigatorKey: AppGlobals.navigatorKey,
@@ -77,8 +81,16 @@ GoRouter createRouter(SessionCubit sessionCubit) {
     refreshListenable: adapter,
     routes: _routes,
     redirect: (context, state) {
+      // Normalize public ingress before any route/session decision. Keep this
+      // synchronous so session refreshes retain the established redirect flow.
+      if (state.uri.hasScheme || state.uri.hasAuthority) {
+        final path = PublicAppLinks.destination(state.uri);
+        if (path == null) destination.clear();
+        return path ?? AppRoutes.unavailableLink;
+      }
       final sessionState = sessionCubit.state;
       final location = state.matchedLocation;
+      destination.observe(sessionState, sessionCubit.enrollmentRevision);
 
       // Passcode unlock gate — runs FIRST, before onboarding.
       //
@@ -104,6 +116,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
             sessionState.isRestoredSession;
 
         if (needsUnlock && !onEnterPasscode && !onPasscodeSetup) {
+          destination.remember(
+            state.uri,
+            sessionState,
+            sessionCubit.enrollmentRevision,
+          );
           return AppRoutes.enterPasscode;
         }
       }
@@ -142,6 +159,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // auth gate below would only kick in once they moved.
           location != AppRoutes.login &&
           location != AppRoutes.register) {
+        destination.remember(
+          state.uri,
+          sessionState,
+          sessionCubit.enrollmentRevision,
+        );
         return step.location(
           email: sessionState is SessionAuthenticated
               ? sessionState.user?.email
@@ -155,6 +177,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
 
       switch (sessionState) {
         case SessionUnknown():
+          destination.remember(
+            state.uri,
+            sessionState,
+            sessionCubit.enrollmentRevision,
+          );
           // Restoring from storage is still in flight; hold on splash so no
           // protected screen flashes before we know who the user is.
           return location == AppRoutes.splash || location == AppRoutes.loading
@@ -189,6 +216,11 @@ GoRouter createRouter(SessionCubit sessionCubit) {
               AppRoutes.enterPasscode,
               AppRoutes.passcodeSetup,
             };
+            destination.remember(
+              state.uri,
+              sessionState,
+              sessionCubit.enrollmentRevision,
+            );
             return waitInPlace.contains(location) ? null : AppRoutes.home;
           }
           // An authenticated user has no business on login, register or the
@@ -198,6 +230,12 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           // Email verification is the exception: it is both an auth route and
           // an onboarding step. Bouncing it home would fight the step gate
           // above and trap the user in a redirect loop between the two.
+          final resume = destination.take(
+            sessionState,
+            sessionCubit.enrollmentRevision,
+            location: location,
+          );
+          if (resume != null && resume != location) return resume;
           final ownsActiveStep = step != null && step.owns(location);
           final isEnterPasscode = location == AppRoutes.enterPasscode;
           if (location == AppRoutes.loading) {
@@ -213,20 +251,25 @@ GoRouter createRouter(SessionCubit sessionCubit) {
           return null;
       }
     },
-    errorBuilder: (context, state) => _ErrorScreen(route: state.uri.toString()),
+    errorBuilder: (context, state) => const _ErrorScreen(),
   );
 }
 
 final List<RouteBase> _routes = [
   GoRoute(
+    path: AppRoutes.unavailableLink,
+    builder: (_, _) => const _ErrorScreen(),
+  ),
+  GoRoute(
     path: '/app/services/:orderId',
-    builder: (_, state) =>
-        ServiceOrdersScreen(orderId: state.pathParameters['orderId']),
+    builder: (_, state) => ServiceOrdersScreen(
+      key: ValueKey(state.pathParameters['orderId']),
+      orderId: state.pathParameters['orderId'],
+    ),
   ),
   GoRoute(
     path: AppRoutes.splash,
-    builder: (context, _) =>
-        SplashScreen(onFinished: () => context.go(AppRoutes.onboarding)),
+    builder: (context, _) => const SessionSplashScreen(),
   ),
   GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
   GoRoute(path: AppRoutes.register, builder: (_, _) => const SignUpScreen()),
@@ -239,12 +282,19 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.phoneVerification,
-    builder: (_, _) => const PhoneVerificationScreen(),
+    builder: (_, state) => PhoneVerificationScreen(
+      initialPhone: state.uri.queryParameters['phone'],
+    ),
   ),
   GoRoute(
     path: AppRoutes.phoneOtp,
     builder: (_, state) =>
         PhoneOtpScreen(phone: state.uri.queryParameters['phone'] ?? ''),
+  ),
+  GoRoute(
+    path: AppRoutes.deviceBiometrics,
+    builder: (_, _) =>
+        const BiometricScanScreen(method: BiometricScanMethod.device),
   ),
   GoRoute(
     path: AppRoutes.biometrics,
@@ -270,7 +320,8 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.forgotPassword,
-    builder: (_, _) => const ForgotPasswordScreen(),
+    builder: (_, state) =>
+        ForgotPasswordScreen(initialEmail: state.uri.queryParameters['email']),
   ),
   GoRoute(
     path: '${AppRoutes.verifyResetOtp}/:email',
@@ -279,9 +330,8 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: '${AppRoutes.resetPassword}/:resetToken',
-    builder: (_, state) => SetNewPasswordScreen(
-      resetToken: Uri.decodeComponent(state.pathParameters['resetToken']!),
-    ),
+    builder: (_, state) =>
+        SetNewPasswordScreen(resetToken: state.pathParameters['resetToken']!),
   ),
   GoRoute(
     path: AppRoutes.onboarding,
@@ -300,7 +350,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.home,
-            builder: (_, _) => const SessionHomeScreen(),
+            builder: (_, _) => const SessionBranch(child: SessionHomeScreen()),
           ),
         ],
       ),
@@ -308,7 +358,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.wallet,
-            builder: (_, _) => const WalletScreen(),
+            builder: (_, _) => const SessionBranch(child: WalletScreen()),
           ),
         ],
       ),
@@ -316,7 +366,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.cards,
-            builder: (_, _) => const CardsScreen(),
+            builder: (_, _) => const SessionBranch(child: CardsScreen()),
           ),
         ],
       ),
@@ -324,7 +374,7 @@ final List<RouteBase> _routes = [
         routes: [
           GoRoute(
             path: AppRoutes.transactions,
-            builder: (_, _) => const TransactionsScreen(),
+            builder: (_, _) => const SessionBranch(child: TransactionsScreen()),
           ),
         ],
       ),
@@ -335,8 +385,13 @@ final List<RouteBase> _routes = [
     builder: (_, state) => ChatScreen(
       key: state.pageKey,
       initialQuery: state.extra is String ? state.extra as String : null,
-      initialAction: state.extra is ChatEntryAction
+      initialAction: state.extra is ChatEntryRequest
+          ? (state.extra as ChatEntryRequest).action
+          : state.extra is ChatEntryAction
           ? state.extra as ChatEntryAction
+          : null,
+      initialDraft: state.extra is ChatEntryRequest
+          ? (state.extra as ChatEntryRequest).draft
           : null,
     ),
   ),
@@ -346,8 +401,11 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.chatDetail,
-    builder: (_, state) =>
-        ChatScreen(key: state.pageKey, chatId: state.pathParameters['chatId']!),
+    builder: (_, state) => ChatScreen(
+      key: ValueKey(state.pathParameters['chatId']),
+      chatId: state.pathParameters['chatId']!,
+      conversationTitle: state.extra is String ? state.extra as String : null,
+    ),
   ),
   GoRoute(
     path: AppRoutes.cardTransactions,
@@ -366,8 +424,10 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.cardDetail,
-    builder: (_, state) =>
-        CardDetailsScreen(cardId: state.pathParameters['id']!),
+    builder: (_, state) => CardDetailsScreen(
+      key: ValueKey(state.pathParameters['id']),
+      cardId: state.pathParameters['id']!,
+    ),
   ),
   GoRoute(
     path: AppRoutes.transactionReceipt,
@@ -414,12 +474,14 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.approvalDetail,
-    builder: (_, state) =>
-        ApprovalDetailScreen(approvalId: state.pathParameters['id']!),
+    builder: (_, state) => ApprovalDetailScreen(
+      key: ValueKey(state.pathParameters['id']),
+      approvalId: state.pathParameters['id']!,
+    ),
   ),
   GoRoute(
     path: AppRoutes.kycVerification,
-    builder: (_, _) => const FinanceSetupScreen(),
+    builder: (_, _) => const KycEntryScreen(),
   ),
   GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
   GoRoute(
@@ -459,8 +521,10 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: '${AppRoutes.profile}/support/:ticketId',
-    builder: (_, state) =>
-        SupportTicketScreen(id: state.pathParameters['ticketId']!),
+    builder: (_, state) => SupportTicketScreen(
+      key: ValueKey(state.pathParameters['ticketId']),
+      id: state.pathParameters['ticketId']!,
+    ),
   ),
   GoRoute(
     path: '${AppRoutes.profile}/about',
@@ -515,87 +579,159 @@ final List<RouteBase> _routes = [
 // ---------------------------------------------------------------------------
 
 class _ErrorScreen extends StatelessWidget {
-  const _ErrorScreen({required this.route});
-  final String route;
+  const _ErrorScreen();
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: ErrorView(
-      message: 'Page not found: $route',
-      onRetry: () => context.go(AppRoutes.home),
+    body: SafeArea(
+      child: SingleChildScrollView(
+        child: ErrorView(
+          message: 'This page is unavailable. Return to Home to continue.',
+          onRetry: () => context.go(AppRoutes.home),
+        ),
+      ),
     ),
   );
 }
 
-class _AppShell extends StatelessWidget {
+class _AppShell extends StatefulWidget {
   const _AppShell({required this.navigationShell});
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: navigationShell,
-    bottomNavigationBar: BondeBottomNavBar(
-      currentIndex: navigationShell.currentIndex,
-      onDestinationSelected: (index) {
-        navigationShell.goBranch(index);
-        final session = context.read<SessionCubit>().state;
-        if (index == 0 &&
-            session is SessionAuthenticated &&
-            session.passcodeSet == true &&
-            session.user?.isEmailVerified == true &&
-            (!session.isRestoredSession || session.passcodeUnlocked) &&
-            getIt<HomeCubit>().state is HomeLoaded) {
-          unawaited(getIt<HomeCubit>().load(accountId: session.user!.id));
-        }
-      },
-      onActionTap: () => context.push(AppRoutes.chatHistory),
-    ),
-  );
+  State<_AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<_AppShell> {
+  bool _openingChat = false;
+  bool _tabPending = false;
+  bool _canNavigate(int revision, String? account) {
+    if (!mounted ||
+        _openingChat ||
+        _tabPending ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return false;
+    }
+    final session = context.read<SessionCubit>();
+    final state = session.state;
+    return session.enrollmentRevision == revision &&
+        state is SessionAuthenticated &&
+        state.user?.id == account &&
+        account != null &&
+        state.user?.isEmailVerified == true &&
+        state.passcodeSet == true &&
+        (!state.isRestoredSession || state.passcodeUnlocked) &&
+        (WidgetsBinding.instance.lifecycleState == null ||
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.resumed);
+  }
+
+  Future<void> _openChat(int revision, String? account) async {
+    if (!_canNavigate(revision, account)) return;
+    _openingChat = true;
+    try {
+      await context.push<Object?>(AppRoutes.chat);
+    } finally {
+      if (mounted) _openingChat = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sessionOwner = context.read<SessionCubit>();
+    final revision = sessionOwner.enrollmentRevision;
+    final state = sessionOwner.state;
+    final account = state is SessionAuthenticated ? state.user?.id : null;
+    return Scaffold(
+      body: widget.navigationShell,
+      bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0
+          ? null
+          : BondeBottomNavBar(
+              currentIndex: widget.navigationShell.currentIndex,
+              onDestinationSelected: (index) {
+                if (!_canNavigate(revision, account)) return;
+                FocusManager.instance.primaryFocus?.unfocus();
+                _tabPending = true;
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => _tabPending = false,
+                );
+                WidgetsBinding.instance.scheduleFrame();
+                widget.navigationShell.goBranch(index);
+                final session = context.read<SessionCubit>().state;
+                if (index == 0 &&
+                    session is SessionAuthenticated &&
+                    session.passcodeSet == true &&
+                    session.user?.isEmailVerified == true &&
+                    (!session.isRestoredSession || session.passcodeUnlocked) &&
+                    getIt<HomeCubit>().state is HomeLoaded) {
+                  unawaited(
+                    getIt<HomeCubit>().load(accountId: session.user!.id),
+                  );
+                }
+              },
+              onActionTap: () => _openChat(revision, account),
+            ),
+    );
+  }
 }
 
 /// Central navigation action only exposes destinations implemented in the app.
 Future<void> showFeatureHub(BuildContext context) async {
   final router = GoRouter.of(context);
-  final destination = await showModalBottomSheet<String>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (context) => SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text(
-                'Quick actions',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
+  final owner = ApprovalActionOwner(context);
+  try {
+    if (!owner.active) return;
+    final destination = await owner.navigate(
+      () => showModalBottomSheet<String>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (context) => SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Text(
+                    'Quick actions',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                for (final item in const [
+                  (
+                    'Create a card',
+                    Icons.credit_card_outlined,
+                    AppRoutes.createCard,
+                  ),
+                  (
+                    'Approvals',
+                    Icons.verified_user_outlined,
+                    AppRoutes.approvals,
+                  ),
+                  (
+                    'Notifications',
+                    Icons.notifications_outlined,
+                    AppRoutes.notifications,
+                  ),
+                  ('Profile', Icons.person_outline, AppRoutes.profile),
+                  ('Settings', Icons.tune, AppRoutes.settings),
+                ])
+                  ListTile(
+                    leading: Icon(item.$2),
+                    title: Text(item.$1),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.pop(context, item.$3),
+                  ),
+              ],
             ),
-            for (final item in const [
-              (
-                'Create a card',
-                Icons.credit_card_outlined,
-                AppRoutes.createCard,
-              ),
-              ('Approvals', Icons.verified_user_outlined, AppRoutes.approvals),
-              (
-                'Notifications',
-                Icons.notifications_outlined,
-                AppRoutes.notifications,
-              ),
-              ('Profile', Icons.person_outline, AppRoutes.profile),
-              ('Settings', Icons.tune, AppRoutes.settings),
-            ])
-              ListTile(
-                leading: Icon(item.$2),
-                title: Text(item.$1),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.pop(context, item.$3),
-              ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
-  if (destination != null && context.mounted) await router.push(destination);
+    );
+    if (destination != null && owner.active) {
+      await owner.navigate(() => router.push<void>(destination));
+    }
+  } finally {
+    owner.dispose();
+  }
 }

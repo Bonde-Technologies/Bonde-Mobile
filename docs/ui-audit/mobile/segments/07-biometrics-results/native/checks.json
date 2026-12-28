@@ -1,0 +1,24 @@
+{
+  "platform": "Pixel_7 read-only emulator Android17/API37",
+  "passed": 14,
+  "checks": [
+    "Before face success actual Android sheet rendered",
+    "Before face failure actual Android sheet rendered",
+    "Before fingerprint success actual Android sheet rendered",
+    "Before fingerprint failure actual Android sheet rendered",
+    "After face success actual Android sheet rendered",
+    "After face failure actual Android sheet rendered",
+    "After fingerprint success actual Android sheet rendered",
+    "After fingerprint failure actual Android sheet rendered",
+    "Face confirmed synthetic success Continue reaches Home",
+    "Face failure Close returns to failed scan with accessible Retry",
+    "Face dismissed-scan Retry opens a fresh synthetic result",
+    "Fingerprint confirmed synthetic success Continue reaches Home",
+    "Fingerprint failure Close returns to failed scan with accessible Retry",
+    "Fingerprint dismissed-scan Retry opens a fresh synthetic result"
+  ],
+  "scope": "Isolated synthetic service/API and in-memory SharedPreferences. No actual OS biometric prompt, camera, secure-store enable, account, server request or real enrollment occurs.",
+  "ios_runtime": "unavailable_on_Linux",
+  "physical_device": false,
+  "emulator_cleanup": "Stopped owned read-only emulator after checks"
+}

@@ -1,0 +1,58 @@
+{
+  "lib/features/approvals/approval_center_cubit.dart": {
+    "sha256": "19a8ba05ebe033b095b3db1e83e439a69945d41fdbf0dee786d833436459aac6",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/approval_center_cubit.dart"
+  },
+  "lib/features/approvals/approval_detail_cubit.dart": {
+    "sha256": "0ea61acb4e37f600ffbc4cc27415efd1605e86235fadac34403afc272c0ace32",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/approval_detail_cubit.dart"
+  },
+  "lib/features/approvals/data/approval_item.dart": {
+    "sha256": "542496e937e86e850bb15beabd4634e121c814c87631b2cedaca211544a81201",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/data/approval_item.dart"
+  },
+  "lib/features/approvals/data/approvals_repository.dart": {
+    "sha256": "e846b96f61c238a2f52821af1f4ff67323995cb5aa34660ff630ecd785025637",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/data/approvals_repository.dart"
+  },
+  "lib/features/approvals/data/approval_item.freezed.dart": {
+    "sha256": "ed79ebfcf223a336f154c95ea4c568036d66244b4ee8dbb9dcf4f831b7cd763f",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/data/approval_item.freezed.dart"
+  },
+  "lib/features/approvals/presentation/approval_detail_screen.dart": {
+    "sha256": "4b0e69a2300916d14e6e0a9bb196920870e3b34c23c2659ae0381bd890d0e48d",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/approval_detail_screen.dart"
+  },
+  "lib/features/approvals/presentation/approval_center_screen.dart": {
+    "sha256": "73314bb9bf89c994bc93e89e58eff8538a5d7698a644747d204f9c86647af414",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/approval_center_screen.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_payment_details_card.dart": {
+    "sha256": "e5673430c05f8f631c52c51e4705020c9684b0bc2a3d866b6a583fa3985305d9",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_payment_details_card.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_card.dart": {
+    "sha256": "80cf2f6b8f3d2daf8517062586cae48a00e547367df1177f2e80e4fdcd930d05",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_card.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_ai_recommendation_card.dart": {
+    "sha256": "8f64fd343d15d8d1404cd3d788efd82afa3c32088d63c58ca6e43fd699a574aa",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_ai_recommendation_card.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_action_buttons.dart": {
+    "sha256": "9caad07302144f3ef9bf2e5a9c0fa564174a00e857c9630b0ca8951db6d55489",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_action_buttons.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_status_banner.dart": {
+    "sha256": "0609553fcf3a2476ffde1203abb2140fcf1aa2b1266684ec5829700ba7867125",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_status_banner.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_avatar.dart": {
+    "sha256": "b2d3c12dec3b2260923fda13a1f54bbee70948600764807612e95341391c57fa",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_avatar.dart"
+  },
+  "lib/features/approvals/presentation/widgets/approval_skeletons.dart": {
+    "sha256": "3ea101847df0bda1ce415e8010f34567f18ebbfc730b2cb7b6d294c80ad5930b",
+    "archive": "docs/ui-audit/mobile/segments/23-approval-center-complete/harness/before/lib/features/approvals/presentation/widgets/approval_skeletons.dart"
+  }
+}

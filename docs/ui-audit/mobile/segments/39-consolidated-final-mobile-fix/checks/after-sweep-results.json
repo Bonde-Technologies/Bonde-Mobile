@@ -1,0 +1,73 @@
+[
+  {
+    "batch": 1,
+    "harnesses": [
+      "01-splash-onboarding_test.dart",
+      "02-login-signup_test.dart",
+      "03-forgot-password_test.dart",
+      "04-email-phone-verification_test.dart",
+      "05-biometrics-setup_test.dart"
+    ],
+    "exit_code": 0,
+    "log": "checks/after-sweep-1.log"
+  },
+  {
+    "batch": 2,
+    "harnesses": [
+      "06-biometrics-scans_test.dart",
+      "07-biometrics-results_test.dart",
+      "10-biometrics-enrollment_test.dart",
+      "11-passcode-create-confirm_test.dart",
+      "12-passcode-entry_test.dart"
+    ],
+    "exit_code": 0,
+    "log": "checks/after-sweep-2.log"
+  },
+  {
+    "batch": 3,
+    "harnesses": [
+      "13-passcode-success_test.dart",
+      "14-kyc-entry_test.dart",
+      "15-kyc-submission_test.dart",
+      "17-unified-banking-details_test.dart",
+      "20-home-complete_test.dart"
+    ],
+    "exit_code": 0,
+    "log": "checks/after-sweep-3.log"
+  },
+  {
+    "batch": 4,
+    "harnesses": [
+      "21-ai-complete_test.dart",
+      "22-agent-cards-complete_test.dart",
+      "23-approval-center-complete_test.dart",
+      "24-notifications-complete_test.dart",
+      "25-wallet-complete_test.dart"
+    ],
+    "exit_code": 0,
+    "log": "checks/after-sweep-4.log"
+  },
+  {
+    "batch": 5,
+    "harnesses": [
+      "26-transactions-receipts-complete_test.dart",
+      "28-mobile-integration-signoff_test.dart",
+      "33-service-orders-subscription-assistance-capture_current_test_test.dart",
+      "33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart",
+      "34-support-ticket-contact-handoffs-capture_current_test_test.dart"
+    ],
+    "exit_code": 0,
+    "log": "checks/after-sweep-5.log"
+  },
+  {
+    "batch": 6,
+    "harnesses": [
+      "35-merchant-setup-confirmation-capture_current_test_test.dart",
+      "36-secure-card-display-return-capture_current_test_test.dart",
+      "37-profile-media-avatar-capture_current_test_test.dart",
+      "38-profile-appearance-preferences-capture_current_test_test.dart"
+    ],
+    "exit_code": 0,
+    "log": "checks/after-sweep-6.log"
+  }
+]

@@ -1,0 +1,25 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: cold order link has an owned route back to Home
+00:01 +1: receipt Back returns to the purchase history
+00:01 +2: order link opens its exact receipt without a second history tap or purchase
+00:01 +3: selected order mismatch is an error with retry, never another receipt
+00:01 +4: failed history refresh completes and explicit retry recovers
+00:02 +5: history discards a late response after account change
+00:02 +6: reminders discards a late response after account change
+00:02 +7: order-link discards a late response after account change
+00:02 +8: history discards a late response after same-account replacement
+00:02 +9: reminders discards a late response after same-account replacement
+00:02 +10: order-link discards a late response after same-account replacement
+00:02 +11: account replacement removes loaded receipt and stops polling
+00:02 +12: refresh rejects another order and never exposes its token
+00:02 +13: receipt refresh uses the returned quote for the same order
+00:02 +14: status refresh stays single flight under repeated activation
+00:02 +15: subscription merchant handoff navigates once under duplicate taps
+00:02 +16: subscription reminder management navigates once under duplicate taps
+00:02 +17: old subscription callbacks cannot open a new account merchant route
+00:03 +18: reminder cancellation has one selected action and preserves rows on failure
+00:03 +19: payment reminder can be cancelled before saving
+00:03 +20: payment reminder saves chosen time after confirmation
+00:03 +21: (tearDownAll)
+00:04 +21: All tests passed!

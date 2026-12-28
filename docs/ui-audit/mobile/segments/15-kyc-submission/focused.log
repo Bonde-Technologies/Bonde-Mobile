@@ -1,0 +1,65 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: entry has BVN card and explanatory NIN, no NIN collection or initiation
+00:03 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_submission_sheet_test.dart: home settles once after dismissal and retains presenter
+00:03 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: digits only, eleven maximum; invalid BVN cannot advance
+00:04 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: digits only, eleven maximum; invalid BVN cannot advance
+00:04 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_submission_sheet_test.dart: refresh settles once after dismissal and retains presenter
+00:04 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: BVN reveal keeps accessible edit actions and redacts value
+00:04 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_submission_sheet_test.dart: close settles once after dismissal and retains presenter
+00:05 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: matching complete details require consent and submit only supported BVN payload once
+00:05 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: matching complete details require consent and submit only supported BVN payload once
+00:05 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: matching complete details require consent and submit only supported BVN payload once
+00:06 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: matching complete details require consent and submit only supported BVN payload once
+00:06 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: matching complete details require consent and submit only supported BVN payload once
+00:06 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: matching complete details require consent and submit only supported BVN payload once
+00:06 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_submission_sheet_test.dart: account invalidation retires current receipt without handoff
+00:06 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: calendar is owned; selection returns to legal details without clearing BVN
+00:06 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: calendar is owned; selection returns to legal details without clearing BVN
+00:07 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: calendar is owned; selection returns to legal details without clearing BVN
+00:07 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: calendar is owned; selection returns to legal details without clearing BVN
+00:07 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: calendar is owned; selection returns to legal details without clearing BVN
+00:08 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: PROCESSING never offers a new initiation
+00:08 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: REVIEW never offers a new initiation
+00:08 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: READY never offers a new initiation
+00:08 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: UNKNOWN never offers a new initiation
+00:08 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: unavailable configuration can refresh; no initiation
+00:08 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: load failure is retryable without submission
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: delayed submission loses authority on background
+00:09 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: delayed submission loses authority on cover
+00:09 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: delayed submission loses authority on account
+00:10 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: delayed submission loses authority on dispose
+00:10 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: uncertain submission must reconcile before retrying; server pending request recovered
+00:11 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: explicit rejection retains details for deliberate correction and retry
+00:11 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: server status changed before Continue blocks duplicate initiation
+00:11 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: external consent return reconciles existing request and supports launcher failure retry
+00:11 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: consent URL host validation prevents unsafe launch
+00:11 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: leaving during delayed profile never initiates verification
+00:12 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: leaving during delayed phone never initiates verification
+00:12 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: explicit hosted consent return refreshes one existing request
+00:12 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: old account data from overview is rejected before profile or mutation
+00:13 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: ready banking status remains truthful when new setup capability is off
+00:13 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: system Back at a deep-linked root entry returns to Profile
+00:13 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: real repository boundary sends one consented BVN request with owned cancellation
+00:13 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: covering a status-only page does not invent a lost identity draft
+00:13 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: unconfirmed initiation {} never presents a receipt
+00:14 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: unconfirmed initiation {processing: false} never presents a receipt
+00:14 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: unconfirmed initiation {processing: null} never presents a receipt
+00:14 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: malformed customer {} cannot become pending or produce a receipt
+00:14 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: malformed customer {bankStatus: null} cannot become pending or produce a receipt
+00:14 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: malformed customer invalid cannot become pending or produce a receipt
+00:14 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: receipt Refresh replaces confirmed status with ready without another initiation
+00:15 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: failed receipt Refresh leaves cached status explicit and clears stale consent link
+00:15 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: consent failure keeps confirmed request recoverable without guessing provider completion
+00:15 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: receipt consent action launches only after dismissal,return reconciles and reopens updated receipt
+00:15 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: failed consent launch reopens receipt with explicit retry
+00:15 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: Home waits for dismissal and leaves confirmed KYC recoverable
+00:15 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: mixed Close and system Back during dismissal cannot exit the KYC presenter
+00:15 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: explicit absent customer record still allows new supported banking entry
+00:15 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: receipt delayed refresh is discarded after background
+00:15 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: receipt delayed refresh is discarded after cover
+00:16 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: receipt delayed refresh is discarded after account
+00:16 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: malformed consent {} keeps recorded request with refresh recovery
+00:16 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: malformed consent {processing: false, consentUrl: https://myflutterwave.com/fixture} keeps recorded request with refresh recovery
+00:16 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: malformed consent {processing: true, consentUrl: 123} keeps recorded request with refresh recovery
+00:16 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart: Back from details returns to identifiers; root entry Back returns to Profile
+00:16 +63: All tests passed!

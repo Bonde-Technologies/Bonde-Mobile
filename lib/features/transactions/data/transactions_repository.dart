@@ -1,10 +1,7 @@
 import '../../../core/constants/endpoints.dart';
 import '../../../core/di/di.dart';
-import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
-import '../../cards/data/card_models.dart';
-import '../../cards/data/cards_repository.dart';
 import 'transaction_record.dart';
 
 TransactionsRepository transactionsRepository() =>
@@ -31,37 +28,9 @@ class TransactionsRepository {
     );
     final json = response.data!;
     final record = TransactionRecord.fromJson(json);
-    if (record.cardId == null || record.card != null) return record;
-    // Use the existing owned-card API. No PAN or CVV endpoint is requested.
-    final cards = CardsRepository(api);
-    try {
-      final card = await cards.get(record.cardId!);
-      String? type;
-      try {
-        final locks = await cards.locks(record.cardId!);
-        type = cardVariantFromLocks(locks).label;
-      } on ApiFailure {
-        /* Card facts still render if optional locks cannot load. */
-      }
-      final checkout = record.metadata['bondeCheckout'];
-      final method = checkout is Map ? checkout['method'] : null;
-      return TransactionRecord.fromJson(
-        json,
-        cardSummary: TransactionCardSummary(
-          name: card.cardName,
-          last4: card.cardNumberLast4,
-          type: type,
-          origin: method == 'ONE_TIME'
-              ? 'Created for this purchase'
-              : method == 'EXISTING'
-              ? 'Existing card'
-              : null,
-          status: card.stateLabel,
-        ),
-      );
-    } on ApiFailure {
-      // A deleted/inaccessible card must not hide its transaction or receipt.
-      return record;
+    if (record.id != id) {
+      throw const FormatException('Transaction identity mismatch');
     }
+    return record;
   }
 }

@@ -67,3 +67,6 @@ ios/Runner/GoogleService-Info.plist
 # Private Vercel environment values; commit only the empty template.
 .env.vercel.json
 !.env.vercel.example.json
+
+# Preserve synthetic UI audit verification evidence with the remediation branch.
+!docs/ui-audit/**/*.log

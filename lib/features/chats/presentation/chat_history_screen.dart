@@ -14,10 +14,11 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/bonde_text_field.dart';
 import '../../../core/widgets/error_view.dart';
 import '../data/chat_models.dart';
 import '../data/chats_repository.dart';
+import 'ai_action_owner.dart';
+import 'widgets/ai_failure_view.dart';
 
 class ChatHistoryScreen extends StatefulWidget {
   const ChatHistoryScreen({super.key, this.repository});
@@ -47,17 +48,18 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
   }
 
   Future<void> _load() async {
+    final lease = AiSessionLease(context);
     final request = ++_request;
     try {
       final items = await _repo.history(query: _search.text);
-      if (mounted && request == _request) {
+      if (lease.active && request == _request) {
         setState(() {
           _items = items;
           _error = null;
         });
       }
     } catch (e) {
-      if (mounted && request == _request) {
+      if (lease.active && request == _request) {
         final error = e is ApiFailure
             ? e.message
             : 'Could not load your chat history.';
@@ -70,9 +72,19 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
     }
   }
 
-  Future<void> _open(String id) async {
-    await context.push(AppRoutes.chatDetail.withChatArg(id));
-    if (mounted) await _load();
+  Future<void> _open(ChatSummary item) async {
+    final owner = AiActionOwner(context);
+    try {
+      await owner.navigate(
+        () => context.push<void>(
+          AppRoutes.chatDetail.withChatArg(item.id),
+          extra: item.title,
+        ),
+      );
+      if (owner.active) await _load();
+    } finally {
+      owner.dispose();
+    }
   }
 
   @override
@@ -103,10 +115,23 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          BondeTextField(
+          TextField(
             controller: _search,
-            hint: 'Search history...',
-            prefixIcon: Icons.search,
+            decoration: InputDecoration(
+              hintText: 'Search history...',
+              prefixIcon: const Icon(Icons.search),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: Brand.outline),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 12,
+              ),
+            ),
             inputFormatters: [LengthLimitingTextInputFormatter(100)],
             onChanged: (_) {
               _debounce?.cancel();
@@ -118,7 +143,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
           Expanded(
             child: _items == null
                 ? _error != null
-                      ? ErrorView(message: _error!, onRetry: _load)
+                      ? AiFailureView(message: _error!, onRetry: _load)
                       : const BondePageSkeleton()
                 : RefreshIndicator(
                     onRefresh: _load,
@@ -166,7 +191,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
                                   borderRadius: BorderRadius.circular(16),
                                   child: InkWell(
                                     borderRadius: BorderRadius.circular(16),
-                                    onTap: () => _open(item.id),
+                                    onTap: () => _open(item),
                                     child: Padding(
                                       padding: const EdgeInsets.all(16),
                                       child: Row(
@@ -179,13 +204,13 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
                                                 Text(
                                                   item.title,
                                                   style: const TextStyle(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
                                                 ),
                                                 const SizedBox(height: 4),
                                                 Text(
-                                                  'Last active · ${DateFormat('MMM d, h:mm a').format(item.updatedAt.toLocal())}',
+                                                  _age(item.updatedAt),
                                                   style: const TextStyle(
                                                     color:
                                                         Brand.onSurfaceVariant,
@@ -222,6 +247,14 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       ),
     ),
   );
+  String _age(DateTime date) {
+    final age = DateTime.now().difference(date);
+    if (age.isNegative || age.inMinutes < 1) return 'Just now';
+    if (age.inMinutes < 60) return '${age.inMinutes}m ago';
+    if (age.inHours < 24) return '${age.inHours}h ago';
+    return DateFormat('MMM d, h:mm a').format(date.toLocal());
+  }
+
   String _group(DateTime date) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);

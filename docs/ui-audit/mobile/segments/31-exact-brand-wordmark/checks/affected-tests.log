@@ -1,0 +1,180 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: card creation receipt shows the inclusive charge as a debit
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: deposit details and receipts distinguish gross transfer, Bonde fee, provider fee, VAT and net credit
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: approval pending cannot produce a successful receipt
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: amount direction is based on transaction type, not a description
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: card returns use the server credit direction in details and receipts
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: PAYMENT_REVERSAL renders only supplied fields and never raw provider metadata
+00:00 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: PREMIUM_SUBSCRIPTION renders only supplied fields and never raw provider metadata
+00:00 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: AI_CREDIT_PURCHASE renders only supplied fields and never raw provider metadata
+00:00 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: AI_CREDIT_REFUND renders only supplied fields and never raw provider metadata
+00:00 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: missing metadata supports existing wallet and card transactions
+00:00 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: ONE_TIME_PURCHASE has its own design breakdown and a truthful total
+00:00 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: SUBSCRIPTION_RENEWAL has its own design breakdown and a truthful total
+00:00 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: ONLINE_SERVICE_PAYMENT has its own design breakdown and a truthful total
+00:00 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: WALLET_FUNDING has its own design breakdown and a truthful total
+00:00 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: PURCHASE_REFUND has its own design breakdown and a truthful total
+00:00 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: PREMIUM_SUBSCRIPTION has its own design breakdown and a truthful total
+00:00 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: PAYMENT_REVERSAL has its own design breakdown and a truthful total
+00:00 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: AI_CREDIT_PURCHASE has its own design breakdown and a truthful total
+00:00 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: AI_CREDIT_REFUND has its own design breakdown and a truthful total
+00:00 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: receipt contains a summary rather than the activity/card breakdown
+00:00 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_record_test.dart: card snapshots never render full PANs as last four digits
+00:00 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transactions_repository_test.dart: uses authenticated list pagination and selected transaction ID
+00:00 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transactions_repository_test.dart: missing historical snapshot is not filled from current card state
+00:00 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transactions_repository_test.dart: missing card cannot hide an owned transaction
+00:07 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: calendar filter uses the day displayed in the profile timezone
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: failed filter includes declined without treating it as completed
+00:08 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: new subscription uses supplied facts without inventing absent dates
+00:08 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: retired export cannot open native share after asynchronous PDF preparation
+00:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:08 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:08 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:08 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:08 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:08 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:08 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart: late private detail read is hidden on account replacement
+00:09 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_filter_bottom_sheet_test.dart: apply and reset are visible above the navigation inset
+00:09 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_filter_bottom_sheet_test.dart: apply and reset are visible above the navigation inset
+00:09 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_filter_bottom_sheet_test.dart: apply and reset are visible above the navigation inset
+00:09 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_filter_bottom_sheet_test.dart: apply and reset are visible above the navigation inset
+00:09 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:10 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:10 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:10 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:10 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:11 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:11 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:11 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:12 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: search and effective status filters include subsequent pages
+00:12 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: new phone is verified even when the old number was verified
+00:12 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: new phone is verified even when the old number was verified
+00:13 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: new phone is verified even when the old number was verified
+00:13 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: new phone is verified even when the old number was verified
+00:13 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: new phone is verified even when the old number was verified
+00:13 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: copy action sends the selected ID to the clipboard
+00:13 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: billing-disabled cached wallet cannot submit
+00:14 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: receipt shares real PNG and PDF bytes without sample content
+00:14 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: receipt shares real PNG and PDF bytes without sample content
+00:14 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: receipt shares real PNG and PDF bytes without sample content
+00:14 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_flow_test.dart: receipt shares real PNG and PDF bytes without sample content
+00:14 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:14 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:15 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:16 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:17 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: defaults to Nigeria and requires fields before saving
+00:17 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:17 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:18 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:19 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:19 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:20 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:20 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:20 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:20 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:20 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:20 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:21 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:21 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:21 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:21 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:21 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:21 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:22 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:22 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:22 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:22 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: failed auto-lock save keeps the picker open for retry
+00:22 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: failed auto-lock save keeps the picker open for retry
+00:22 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps a failed request visible and its draft editable
+00:23 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:23 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: direct profile entry provides a Home return
+00:23 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: direct profile entry provides a Home return
+00:23 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: confirmed password recovery signs out and opens the email reset flow
+00:23 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: confirmed password recovery signs out and opens the email reset flow
+00:23 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: annual Premium shows the yearly price and monthly credit cadence
+00:23 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: annual subscriber billing summary uses the annual tariff
+00:24 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: bank-transfer selection uses hosted checkout instead of raw card fields
+00:24 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: an unavailable annual offer cannot crash or start a purchase
+00:24 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: changing an unpaid wallet purchase cancels the existing order first
+00:24 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: a pending confirmation never reports failure or offers a new payment
+00:24 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:25 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:25 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:26 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:27 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:27 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:27 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:27 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:27 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:28 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:28 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:28 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: credit pack action stays visible while the choices scroll
+00:28 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: locked detail intent survives real router and explicit unlock Home handoff
+00:28 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: unknown cold restore retains read destination through hydration and unlock
+00:28 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: expiry discards queued destination before another login
+00:29 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: retained Wallet branch reloads for a replacement authenticated owner
+00:29 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: unavailable route omits raw query data and has a usable Home return
+00:29 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: central action sheet cannot continue after account replacement
+00:30 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: shell removes keyboard inset once before laying out the tab
+00:30 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: queued read cannot cross an account or session revision
+00:30 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: cold destination is discarded when restoration becomes a fresh login
+00:30 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy /app/transactions/example-transaction/receipt
+00:30 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy /app/cards/example-card
+00:30 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy /app/chat/example-chat
+00:30 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy /app/services/example-order
+00:30 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy /app/profile/support/example-ticket
+00:30 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy does not replay /app/profile/purchase/pack-50?consent=true
+00:30 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy does not replay /app/withdraw
+00:30 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy does not replay https://example.test/app/home
+00:30 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy does not replay //example.test/app/home
+00:30 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy does not replay /reset-password/example-secret
+00:30 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: read destination policy does not replay /app/chat/../withdraw
+00:30 +178: All tests passed!

@@ -1,0 +1,30 @@
+00:00 +0: loading /tmp/bonde-auth-audit/entry_audit_test.dart
+00:00 +0: capture splash after entrance animation
+AUDIT splash-dark image=Rect.fromLTRB(105.0, 376.3, 285.0, 433.0)
+AUDIT splash-dark text=AI-POWERED WALLET rect=Rect.fromLTRB(104.6, 451.0, 285.4, 469.0)
+00:01 +1: capture three onboarding pages and verify Next, Back, swipe, final Sign Up
+AUDIT onboarding-01 image=Rect.fromLTRB(54.6, 141.1, 335.4, 430.6)
+AUDIT onboarding-01 text=Skip rect=Rect.fromLTRB(341.5, 57.8, 372.0, 78.8)
+AUDIT onboarding-01 text=Your AI Wallet rect=Rect.fromLTRB(107.2, 482.1, 282.8, 518.1)
+AUDIT onboarding-01 text=Manage your money, automate everyday spending, and let BONDE handle payments with smart, secure controls built around you rect=Rect.fromLTRB(21.6, 528.9, 368.4, 582.9)
+AUDIT onboarding-01 text=Next rect=Rect.fromLTRB(178.6, 726.1, 211.4, 745.1)
+AUDIT onboarding-01 button=Rect.fromLTRB(21.6, 711.6, 368.4, 759.6)
+AUDIT onboarding-02 image=Rect.fromLTRB(54.6, 152.1, 335.4, 437.6)
+AUDIT onboarding-02 text=Skip rect=Rect.fromLTRB(341.5, 65.3, 372.0, 86.3)
+AUDIT onboarding-02 text=Spend your way rect=Rect.fromLTRB(95.6, 485.1, 294.4, 521.1)
+AUDIT onboarding-02 text=Create cards with rules that fit your needs. Set limits, lock merchants or categories, control when a card works, or let it expire when you're done. rect=Rect.fromLTRB(21.6, 531.9, 368.4, 585.9)
+AUDIT onboarding-02 text=Next rect=Rect.fromLTRB(178.6, 726.1, 211.4, 745.1)
+AUDIT onboarding-02 button=Rect.fromLTRB(21.6, 711.6, 368.4, 759.6)
+AUDIT onboarding-03 image=Rect.fromLTRB(54.6, 152.1, 335.4, 437.6)
+AUDIT onboarding-03 text=Skip rect=Rect.fromLTRB(341.5, 65.3, 372.0, 86.3)
+AUDIT onboarding-03 text=You're In Control rect=Rect.fromLTRB(92.0, 485.1, 298.0, 521.1)
+AUDIT onboarding-03 text=BONDE can suggest and automate payments, but you decide what gets approved. Review requests, set your preferences, and stay in control of every payment rect=Rect.fromLTRB(21.6, 531.9, 368.4, 585.9)
+AUDIT onboarding-03 text=Sign Up rect=Rect.fromLTRB(168.3, 726.1, 221.7, 745.1)
+AUDIT onboarding-03 text=Already have an account?  rect=Rect.fromLTRB(98.6, 775.8, 256.3, 793.8)
+AUDIT onboarding-03 text=Login rect=Rect.fromLTRB(256.3, 775.8, 291.4, 793.8)
+AUDIT onboarding-03 button=Rect.fromLTRB(21.6, 711.6, 368.4, 759.6)
+00:02 +2: Skip on onboarding page 1 reaches login
+00:03 +3: Skip on onboarding page 2 reaches login
+00:03 +4: Skip on onboarding page 3 reaches login
+00:03 +5: last onboarding page Login footer reaches login
+00:03 +6: All tests passed!

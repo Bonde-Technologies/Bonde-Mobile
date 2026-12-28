@@ -1,0 +1,29 @@
+Analyzing Bonde-Mobile...                                       
+
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/core/widgets/empty_state.dart:5:1 • directives_ordering
+   info • Place 'dart:' imports before other imports. Try sorting the directives • lib/features/biometrics/presentation/enable_biometrics_screen.dart:2:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/biometrics/presentation/enable_biometrics_screen.dart:4:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/biometrics/presentation/enable_biometrics_screen.dart:5:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/biometrics/presentation/enable_biometrics_screen.dart:6:1 • directives_ordering
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/features/biometrics/presentation/enable_biometrics_screen.dart:8:1 • directives_ordering
+   info • Place 'dart:' imports before other imports. Try sorting the directives • lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart:2:1 • directives_ordering
+   info • Place 'dart:' imports before other imports. Try sorting the directives • lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart:3:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart:5:1 • directives_ordering
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart:7:1 • directives_ordering
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/features/home/presentation/widgets/home_balance_card.dart:5:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/profile/presentation/billing_screens.dart:2:1 • directives_ordering
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/features/profile/presentation/billing_screens.dart:4:1 • directives_ordering
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/features/profile/presentation/billing_screens.dart:442:27 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/features/profile/presentation/billing_screens.dart:443:28 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/features/profile/presentation/billing_screens.dart:469:38 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/features/profile/presentation/billing_screens.dart:476:38 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/features/profile/presentation/billing_screens.dart:487:32 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/features/profile/presentation/billing_screens.dart:496:32 • prefer_const_constructors
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/features/profile/presentation/hosted_checkout_screen.dart:5:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/wallet/presentation/wallet_screen.dart:2:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/wallet/presentation/wallet_screen.dart:3:1 • directives_ordering
+   info • Place 'package:' imports before relative imports. Try sorting the directives • lib/features/wallet/presentation/wallet_screen.dart:4:1 • directives_ordering
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/features/wallet/presentation/wallet_screen.dart:6:1 • directives_ordering
+   info • Sort directive sections alphabetically. Try sorting the directives • test/helpers/avatar_fixture.dart:6:1 • directives_ordering
+
+25 issues found. (ran in 4.9s)

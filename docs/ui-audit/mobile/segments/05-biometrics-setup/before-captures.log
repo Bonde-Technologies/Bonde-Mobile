@@ -1,0 +1,12 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/05-biometrics-setup/harness/captures_test.dart
+00:00 +0: before setup 390x844
+00:02 +1: before setup 320x568
+00:03 +2: before setup 360x640-text150
+00:04 +3: before setup 414x896
+00:04 +4: before setup 430x932-text200
+00:06 +5: before setup 568x320-landscape
+00:06 +6: before setup 600x960-foldable
+00:07 +7: before setup 320x568-text200
+00:08 +8: before setup 844x390-notched
+00:09 +9: before setup 844x390-notched-text200
+00:10 +10: All tests passed!

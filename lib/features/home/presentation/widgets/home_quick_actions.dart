@@ -1,9 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
-import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
-
-/// A single tile in [HomeQuickActions].
+/// A shortcut opens its existing destination; it never performs a financial
+/// operation. A null callback renders an explicitly disabled control.
 class HomeQuickAction {
   const HomeQuickAction({
     required this.label,
@@ -12,112 +13,133 @@ class HomeQuickAction {
   });
 
   final String label;
-
-  /// Path of a monochrome PNG under `assets/icons/home/`.
   final String iconAsset;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 }
 
-/// Evenly spaced row of icon tiles — the home screen's shortcut grid.
-///
-/// Icons are tinted with the repo's PNG idiom (a `ColorFilter` over the source)
-/// so a single white asset serves every state.
+/// Figma's four shortcuts at the reference width. The available width and the
+/// actual scaled labels determine when the layout needs two columns or one.
 class HomeQuickActions extends StatelessWidget {
   const HomeQuickActions({super.key, required this.actions});
 
   final List<HomeQuickAction> actions;
-
-  // Matched to the notification tile in `HomeTopBar` so the two read as one
-  // family of tappable icons rather than two different scales.
-  static const double _tileSize = 42;
-  static const double _tileRadius = 12;
-  static const double _iconSize = 20;
-  static const double _labelGap = 6;
-  static const double _tilePadH = 2;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: <Widget>[
-      for (final HomeQuickAction action in actions)
-        Expanded(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.dsW(_tilePadH)),
-            child: _ActionItem(
-              action: action,
-              tileSize: context.dsR(_tileSize),
-              tileRadius: context.dsR(_tileRadius),
-              iconSize: context.dsR(_iconSize),
-            ),
-          ),
-        ),
-    ],
+  static const _labelStyle = TextStyle(
+    fontFamily: 'Geist',
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w400,
+    color: Colors.white,
   );
-}
-
-class _ActionItem extends StatelessWidget {
-  const _ActionItem({
-    required this.action,
-    required this.tileSize,
-    required this.tileRadius,
-    required this.iconSize,
-  });
-
-  final HomeQuickAction action;
-  final double tileSize;
-  final double tileRadius;
-  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(tileRadius);
-
-    return GestureDetector(
-      onTap: action.onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Material(
-            color: Theme.of(context).colorScheme.surfaceContainer,
-            borderRadius: borderRadius,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: action.onTap,
-              borderRadius: borderRadius,
-              child: SizedBox(
-                width: tileSize,
-                height: tileSize,
-                child: Center(
-                  child: ColorFiltered(
-                    colorFilter: const ColorFilter.mode(
-                      Brand.onSurface,
-                      BlendMode.srcIn,
-                    ),
-                    child: Image.asset(
-                      action.iconAsset,
-                      width: iconSize,
-                      height: iconSize,
-                      fit: BoxFit.contain,
+    if (actions.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : math.min(600.0, MediaQuery.sizeOf(context).width);
+        final available = math.max(0.0, width - 6);
+        var requiredWidth = 48.0;
+        for (final action in actions) {
+          final text = TextPainter(
+            text: TextSpan(text: action.label, style: _labelStyle),
+            textDirection: Directionality.of(context),
+            textScaler: MediaQuery.textScalerOf(context),
+          )..layout();
+          requiredWidth = math.max(requiredWidth, text.width + 2);
+          text.dispose();
+        }
+        var columns = math.min(4, actions.length);
+        double itemWidth() =>
+            math.max(0, (available - (columns - 1) * 12) / columns);
+        while (columns > 1 && itemWidth() < requiredWidth) {
+          columns = columns > 2 ? 2 : 1;
+        }
+        return FocusTraversalGroup(
+          policy: OrderedTraversalPolicy(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 16,
+              children: [
+                for (var index = 0; index < actions.length; index++)
+                  FocusTraversalOrder(
+                    order: NumericFocusOrder(index.toDouble()),
+                    child: SizedBox(
+                      width: itemWidth(),
+                      child: _ActionItem(action: actions[index], index: index),
                     ),
                   ),
-                ),
-              ),
+              ],
             ),
           ),
-          SizedBox(height: context.dsH(HomeQuickActions._labelGap)),
-          Text(
-            action.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontSize: context.dsSp(12),
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
+}
+
+class _ActionItem extends StatelessWidget {
+  const _ActionItem({required this.action, required this.index});
+  final HomeQuickAction action;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    key: ValueKey('home-quick-action-${action.label}'),
+    container: true,
+    excludeSemantics: true,
+    label: action.label,
+    button: true,
+    enabled: action.onTap != null,
+    focusable: action.onTap != null,
+    sortKey: OrdinalSortKey(index.toDouble()),
+    onTap: action.onTap,
+    child: Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: action.onTap,
+        canRequestFocus: action.onTap != null,
+        excludeFromSemantics: true,
+        borderRadius: BorderRadius.circular(12),
+        focusColor: Colors.white.withValues(alpha: .12),
+        child: Opacity(
+          opacity: action.onTap == null ? .45 : 1,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                key: ValueKey('home-quick-tile-${action.label}'),
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1B1B1D),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.white.withValues(alpha: .1)),
+                ),
+                alignment: Alignment.center,
+                child: Image.asset(
+                  action.iconAsset,
+                  width: 32,
+                  height: 32,
+                  fit: BoxFit.contain,
+                  color: Colors.white,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                action.label,
+                textAlign: TextAlign.center,
+                style: HomeQuickActions._labelStyle,
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

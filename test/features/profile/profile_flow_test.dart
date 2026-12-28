@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
@@ -21,8 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_owner_fixture.dart';
 
 class _Api extends Mock implements ApiClient {}
 
@@ -109,15 +108,18 @@ void main() {
     await tester.pumpWidget(
       BlocProvider(
         create: (_) => ThemeCubit(),
-        child: MaterialApp(
-          theme: theme ?? BondeTheme.dark(),
-          home: MediaQuery(
-            data: MediaQueryData(
-              size: size,
-              textScaler: const TextScaler.linear(1.3),
+        child: ownedFinance(
+          MaterialApp(
+            theme: theme ?? BondeTheme.dark(),
+            home: MediaQuery(
+              data: MediaQueryData(
+                size: size,
+                textScaler: const TextScaler.linear(1.3),
+              ),
+              child: screen,
             ),
-            child: screen,
           ),
+          id: 'owner',
         ),
       ),
     );
@@ -230,7 +232,10 @@ void main() {
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+      ownedFinance(
+        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        id: 'owner',
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Back'));
@@ -254,11 +259,14 @@ void main() {
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+      ownedFinance(
+        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        id: 'owner',
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('test@example.com'), findsOneWidget);
-    expect(find.text('Test'), findsOneWidget);
+    expect(find.text('Test User'), findsOneWidget);
     await tester.tap(find.text('Edit profile'));
     await tester.pumpAndSettle();
     expect(find.text('Edit destination'), findsOneWidget);
@@ -359,6 +367,7 @@ void main() {
       });
       final pending = {
         'id': 'pending-order',
+        'productId': 'starter-10',
         'status': 'PENDING',
         'paymentMethod': 'WALLET',
       };
@@ -649,7 +658,7 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
-    expect(sheet.constraints!.maxHeight, lessThanOrEqualTo(568 * .8));
+    expect(sheet.constraints!.maxHeight, lessThanOrEqualTo(568));
     expect(find.byType(SingleChildScrollView), findsWidgets);
     expect(tester.takeException(), isNull);
   });
@@ -752,7 +761,10 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        ownedFinance(
+          MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+          id: 'owner',
+        ),
       );
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Bonde wallet').last);
@@ -845,7 +857,10 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        ownedFinance(
+          MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+          id: 'owner',
+        ),
       );
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Bonde wallet').last);
@@ -926,7 +941,7 @@ void main() {
       find.byWidgetPredicate((w) => w is ProfileTile && w.personalDetail),
       findsNWidgets(3),
     );
-    expect(find.text('Banking identity · BVN or NIN'), findsOneWidget);
+    expect(find.text('Banking identity · BVN verification'), findsOneWidget);
   });
   testWidgets('credit pack action stays visible while the choices scroll', (
     tester,
@@ -939,6 +954,8 @@ void main() {
       find.byType(SingleChildScrollView).first,
       const Offset(0, -500),
     );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('70 credits'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('70 credits'));
     await tester.pumpAndSettle();

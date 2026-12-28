@@ -1,0 +1,565 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/27-profile-settings-complete/harness/capture_after_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 screen email
+00:01 +1: 390 screen payment-methods
+00:02 +2: 390 screen billing-history
+00:02 +3: 390 screen support-ticket
+00:02 +4: 390 screen purchase-rules
+00:03 +5: 390 screen funding-limit
+00:03 +6: 390 screen profile
+00:03 +7: 390 screen personal
+00:04 +8: 390 screen settings
+00:04 +9: 390 screen security
+00:04 +10: 390 screen password
+00:05 +11: 390 screen passcode-old
+00:05 +12: 390 screen sessions
+00:05 +13: 390 screen notifications
+00:06 +14: 390 screen appearance
+00:06 +15: 390 screen language
+00:06 +16: 390 screen addresses
+00:07 +17: 390 screen plan
+00:07 +18: 390 screen upgrade
+00:07 +19: 390 screen billing
+00:08 +20: 390 screen credits
+00:08 +21: 390 screen packs
+00:08 +22: 390 screen purchase-credits
+00:09 +23: 390 screen purchase-premium
+00:09 +24: 390 screen help
+00:09 +25: 390 screen about
+00:10 +26: 390 operational empty-addresses
+00:10 +27: 390 operational error
+00:10 +28: 390 operational loading
+00:10 +29: 390 operational light
+00:11 +30: 390 auto-lock picker
+00:11 +31: 390 address menu and edit
+00:12 +32: 390 new and confirm passcode
+00:13 +33: 390 picker Region
+00:13 +34: 390 picker Date format
+00:13 +35: 390 picker Time zone
+00:14 +36: 390 address removal confirmation
+00:14 +37: 390 purchase billing-disabled
+00:14 +38: 390 purchase pending-transfer
+00:15 +39: 390 purchase invalid-order
+00:15 +40: 390 edit name
+00:15 +41: 390 edit phone
+00:16 +42: 390 add address
+00:16 +43: 390 support form
+00:16 +44: 390 annual plan
+00:17 +45: 390 confirm Sign out
+00:17 +46: 390 confirm Delete account
+00:18 +47: 390 result pack-50 SUCCESS
+00:18 +48: 390 result pack-50 FAIL
+00:18 +49: 390 result premium-monthly SUCCESS
+00:19 +50: 390 result premium-monthly FAIL
+00:19 +51: 320 screen email
+00:19 +52: 320 screen payment-methods
+00:19 +53: 320 screen billing-history
+00:19 +54: 320 screen support-ticket
+00:20 +55: 320 screen purchase-rules
+00:20 +56: 320 screen funding-limit
+00:20 +57: 320 screen profile
+00:20 +58: 320 screen personal
+00:21 +59: 320 screen settings
+00:21 +60: 320 screen security
+00:21 +61: 320 screen password
+00:22 +62: 320 screen passcode-old
+00:22 +63: 320 screen sessions
+00:22 +64: 320 screen notifications
+00:22 +65: 320 screen appearance
+00:23 +66: 320 screen language
+00:23 +67: 320 screen addresses
+00:23 +68: 320 screen plan
+00:23 +69: 320 screen upgrade
+00:24 +70: 320 screen billing
+00:24 +71: 320 screen credits
+00:24 +72: 320 screen packs
+00:24 +73: 320 screen purchase-credits
+00:25 +74: 320 screen purchase-premium
+00:25 +75: 320 screen help
+00:25 +76: 320 screen about
+00:25 +77: 320 operational empty-addresses
+00:26 +78: 320 operational error
+00:26 +79: 320 operational loading
+00:26 +80: 320 operational light
+00:26 +81: 320 auto-lock picker
+00:27 +82: 320 address menu and edit
+00:27 +83: 320 new and confirm passcode
+00:28 +84: 320 picker Region
+00:28 +85: 320 picker Date format
+00:28 +86: 320 picker Time zone
+00:28 +87: 320 address removal confirmation
+00:29 +88: 320 purchase billing-disabled
+00:29 +89: 320 purchase pending-transfer
+00:29 +90: 320 purchase invalid-order
+00:30 +91: 320 edit name
+00:30 +92: 320 edit phone
+00:30 +93: 320 add address
+00:31 +94: 320 support form
+00:31 +95: 320 annual plan
+00:31 +96: 320 confirm Sign out
+00:32 +97: 320 confirm Delete account
+00:32 +98: 320 result pack-50 SUCCESS
+00:32 +99: 320 result pack-50 FAIL
+00:32 +100: 320 result premium-monthly SUCCESS
+00:33 +101: 320 result premium-monthly FAIL
+00:33 +102: 360150 screen email
+00:33 +103: 360150 screen payment-methods
+00:34 +104: 360150 screen billing-history
+00:34 +105: 360150 screen support-ticket
+00:34 +106: 360150 screen purchase-rules
+00:34 +107: 360150 screen funding-limit
+00:35 +108: 360150 screen profile
+00:35 +109: 360150 screen personal
+00:35 +110: 360150 screen settings
+00:35 +111: 360150 screen security
+00:36 +112: 360150 screen password
+00:36 +113: 360150 screen passcode-old
+00:36 +114: 360150 screen sessions
+00:37 +115: 360150 screen notifications
+00:37 +116: 360150 screen appearance
+00:37 +117: 360150 screen language
+00:37 +118: 360150 screen addresses
+00:38 +119: 360150 screen plan
+00:38 +120: 360150 screen upgrade
+00:38 +121: 360150 screen billing
+00:38 +122: 360150 screen credits
+00:39 +123: 360150 screen packs
+00:39 +124: 360150 screen purchase-credits
+00:39 +125: 360150 screen purchase-premium
+00:40 +126: 360150 screen help
+00:40 +127: 360150 screen about
+00:40 +128: 360150 operational empty-addresses
+00:40 +129: 360150 operational error
+00:41 +130: 360150 operational loading
+00:41 +131: 360150 operational light
+00:41 +132: 360150 auto-lock picker
+00:41 +133: 360150 address menu and edit
+00:42 +134: 360150 new and confirm passcode
+00:42 +135: 360150 picker Region
+00:43 +136: 360150 picker Date format
+00:43 +137: 360150 picker Time zone
+00:43 +138: 360150 address removal confirmation
+00:43 +139: 360150 purchase billing-disabled
+00:44 +140: 360150 purchase pending-transfer
+00:44 +141: 360150 purchase invalid-order
+00:44 +142: 360150 edit name
+00:44 +143: 360150 edit phone
+00:45 +144: 360150 add address
+00:45 +145: 360150 support form
+00:45 +146: 360150 annual plan
+00:46 +147: 360150 confirm Sign out
+00:46 +148: 360150 confirm Delete account
+00:46 +149: 360150 result pack-50 SUCCESS
+00:47 +150: 360150 result pack-50 FAIL
+00:47 +151: 360150 result premium-monthly SUCCESS
+00:47 +152: 360150 result premium-monthly FAIL
+00:48 +153: 414 screen email
+00:48 +154: 414 screen payment-methods
+00:48 +155: 414 screen billing-history
+00:48 +156: 414 screen support-ticket
+00:49 +157: 414 screen purchase-rules
+00:49 +158: 414 screen funding-limit
+00:49 +159: 414 screen profile
+00:50 +160: 414 screen personal
+00:50 +161: 414 screen settings
+00:50 +162: 414 screen security
+00:50 +163: 414 screen password
+00:51 +164: 414 screen passcode-old
+00:51 +165: 414 screen sessions
+00:51 +166: 414 screen notifications
+00:52 +167: 414 screen appearance
+00:52 +168: 414 screen language
+00:52 +169: 414 screen addresses
+00:53 +170: 414 screen plan
+00:53 +171: 414 screen upgrade
+00:53 +172: 414 screen billing
+00:54 +173: 414 screen credits
+00:54 +174: 414 screen packs
+00:54 +175: 414 screen purchase-credits
+00:54 +176: 414 screen purchase-premium
+00:55 +177: 414 screen help
+00:55 +178: 414 screen about
+00:55 +179: 414 operational empty-addresses
+00:56 +180: 414 operational error
+00:56 +181: 414 operational loading
+00:56 +182: 414 operational light
+00:56 +183: 414 auto-lock picker
+00:57 +184: 414 address menu and edit
+00:57 +185: 414 new and confirm passcode
+00:58 +186: 414 picker Region
+00:58 +187: 414 picker Date format
+00:59 +188: 414 picker Time zone
+00:59 +189: 414 address removal confirmation
+00:59 +190: 414 purchase billing-disabled
+00:59 +191: 414 purchase pending-transfer
+01:00 +192: 414 purchase invalid-order
+01:00 +193: 414 edit name
+01:00 +194: 414 edit phone
+01:01 +195: 414 add address
+01:01 +196: 414 support form
+01:01 +197: 414 annual plan
+01:02 +198: 414 confirm Sign out
+01:02 +199: 414 confirm Delete account
+01:02 +200: 414 result pack-50 SUCCESS
+01:03 +201: 414 result pack-50 FAIL
+01:03 +202: 414 result premium-monthly SUCCESS
+01:03 +203: 414 result premium-monthly FAIL
+01:04 +204: 430200 screen email
+01:04 +205: 430200 screen payment-methods
+01:04 +206: 430200 screen billing-history
+01:04 +207: 430200 screen support-ticket
+01:05 +208: 430200 screen purchase-rules
+01:05 +209: 430200 screen funding-limit
+01:05 +210: 430200 screen profile
+01:06 +211: 430200 screen personal
+01:06 +212: 430200 screen settings
+01:06 +213: 430200 screen security
+01:06 +214: 430200 screen password
+01:07 +215: 430200 screen passcode-old
+01:07 +216: 430200 screen sessions
+01:08 +217: 430200 screen notifications
+01:08 +218: 430200 screen appearance
+01:08 +219: 430200 screen language
+01:08 +220: 430200 screen addresses
+01:09 +221: 430200 screen plan
+01:09 +222: 430200 screen upgrade
+01:09 +223: 430200 screen billing
+01:10 +224: 430200 screen credits
+01:10 +225: 430200 screen packs
+01:10 +226: 430200 screen purchase-credits
+01:11 +227: 430200 screen purchase-premium
+01:11 +228: 430200 screen help
+01:11 +229: 430200 screen about
+01:12 +230: 430200 operational empty-addresses
+01:12 +231: 430200 operational error
+01:12 +232: 430200 operational loading
+01:12 +233: 430200 operational light
+01:13 +234: 430200 auto-lock picker
+01:13 +235: 430200 address menu and edit
+01:14 +236: 430200 new and confirm passcode
+01:14 +237: 430200 picker Region
+01:15 +238: 430200 picker Date format
+01:15 +239: 430200 picker Time zone
+01:16 +240: 430200 address removal confirmation
+01:16 +241: 430200 purchase billing-disabled
+01:17 +242: 430200 purchase pending-transfer
+01:17 +243: 430200 purchase invalid-order
+01:17 +244: 430200 edit name
+01:18 +245: 430200 edit phone
+01:18 +246: 430200 add address
+01:19 +247: 430200 support form
+01:19 +248: 430200 annual plan
+01:20 +249: 430200 confirm Sign out
+01:20 +250: 430200 confirm Delete account
+01:21 +251: 430200 result pack-50 SUCCESS
+01:21 +252: 430200 result pack-50 FAIL
+01:21 +253: 430200 result premium-monthly SUCCESS
+01:22 +254: 430200 result premium-monthly FAIL
+01:22 +255: landscape screen email
+01:22 +256: landscape screen payment-methods
+01:22 +257: landscape screen billing-history
+01:23 +258: landscape screen support-ticket
+01:23 +259: landscape screen purchase-rules
+01:23 +260: landscape screen funding-limit
+01:24 +261: landscape screen profile
+01:24 +262: landscape screen personal
+01:24 +263: landscape screen settings
+01:24 +264: landscape screen security
+01:25 +265: landscape screen password
+01:25 +266: landscape screen passcode-old
+01:25 +267: landscape screen sessions
+01:26 +268: landscape screen notifications
+01:26 +269: landscape screen appearance
+01:26 +270: landscape screen language
+01:26 +271: landscape screen addresses
+01:27 +272: landscape screen plan
+01:27 +273: landscape screen upgrade
+01:27 +274: landscape screen billing
+01:27 +275: landscape screen credits
+01:28 +276: landscape screen packs
+01:28 +277: landscape screen purchase-credits
+01:28 +278: landscape screen purchase-premium
+01:28 +279: landscape screen help
+01:29 +280: landscape screen about
+01:29 +281: landscape operational empty-addresses
+01:29 +282: landscape operational error
+01:29 +283: landscape operational loading
+01:29 +284: landscape operational light
+01:30 +285: landscape auto-lock picker
+01:30 +286: landscape address menu and edit
+01:30 +287: landscape new and confirm passcode
+01:31 +288: landscape picker Region
+01:31 +289: landscape picker Date format
+01:31 +290: landscape picker Time zone
+01:32 +291: landscape address removal confirmation
+01:32 +292: landscape purchase billing-disabled
+01:32 +293: landscape purchase pending-transfer
+01:32 +294: landscape purchase invalid-order
+01:33 +295: landscape edit name
+01:33 +296: landscape edit phone
+01:33 +297: landscape add address
+01:34 +298: landscape support form
+01:34 +299: landscape annual plan
+01:34 +300: landscape confirm Sign out
+01:34 +301: landscape confirm Delete account
+01:35 +302: landscape result pack-50 SUCCESS
+01:35 +303: landscape result pack-50 FAIL
+01:35 +304: landscape result premium-monthly SUCCESS
+01:35 +305: landscape result premium-monthly FAIL
+01:36 +306: foldable screen email
+01:36 +307: foldable screen payment-methods
+01:36 +308: foldable screen billing-history
+01:37 +309: foldable screen support-ticket
+01:37 +310: foldable screen purchase-rules
+01:37 +311: foldable screen funding-limit
+01:38 +312: foldable screen profile
+01:38 +313: foldable screen personal
+01:38 +314: foldable screen settings
+01:39 +315: foldable screen security
+01:39 +316: foldable screen password
+01:39 +317: foldable screen passcode-old
+01:40 +318: foldable screen sessions
+01:40 +319: foldable screen notifications
+01:41 +320: foldable screen appearance
+01:41 +321: foldable screen language
+01:41 +322: foldable screen addresses
+01:42 +323: foldable screen plan
+01:42 +324: foldable screen upgrade
+01:42 +325: foldable screen billing
+01:43 +326: foldable screen credits
+01:43 +327: foldable screen packs
+01:43 +328: foldable screen purchase-credits
+01:44 +329: foldable screen purchase-premium
+01:44 +330: foldable screen help
+01:44 +331: foldable screen about
+01:45 +332: foldable operational empty-addresses
+01:45 +333: foldable operational error
+01:45 +334: foldable operational loading
+01:45 +335: foldable operational light
+01:46 +336: foldable auto-lock picker
+01:46 +337: foldable address menu and edit
+01:47 +338: foldable new and confirm passcode
+01:47 +339: foldable picker Region
+01:48 +340: foldable picker Date format
+01:48 +341: foldable picker Time zone
+01:49 +342: foldable address removal confirmation
+01:49 +343: foldable purchase billing-disabled
+01:49 +344: foldable purchase pending-transfer
+01:50 +345: foldable purchase invalid-order
+01:50 +346: foldable edit name
+01:50 +347: foldable edit phone
+01:51 +348: foldable add address
+01:51 +349: foldable support form
+01:52 +350: foldable annual plan
+01:52 +351: foldable confirm Sign out
+01:52 +352: foldable confirm Delete account
+01:53 +353: foldable result pack-50 SUCCESS
+01:53 +354: foldable result pack-50 FAIL
+01:53 +355: foldable result premium-monthly SUCCESS
+01:54 +356: foldable result premium-monthly FAIL
+01:54 +357: 320200 screen email
+01:54 +358: 320200 screen payment-methods
+01:54 +359: 320200 screen billing-history
+01:55 +360: 320200 screen support-ticket
+01:55 +361: 320200 screen purchase-rules
+01:55 +362: 320200 screen funding-limit
+01:56 +363: 320200 screen profile
+01:56 +364: 320200 screen personal
+01:56 +365: 320200 screen settings
+01:56 +366: 320200 screen security
+01:57 +367: 320200 screen password
+01:57 +368: 320200 screen passcode-old
+01:57 +369: 320200 screen sessions
+01:58 +370: 320200 screen notifications
+01:58 +371: 320200 screen appearance
+01:58 +372: 320200 screen language
+01:58 +373: 320200 screen addresses
+01:59 +374: 320200 screen plan
+01:59 +375: 320200 screen upgrade
+01:59 +376: 320200 screen billing
+01:59 +377: 320200 screen credits
+02:00 +378: 320200 screen packs
+02:00 +379: 320200 screen purchase-credits
+02:00 +380: 320200 screen purchase-premium
+02:00 +381: 320200 screen help
+02:01 +382: 320200 screen about
+02:01 +383: 320200 operational empty-addresses
+02:01 +384: 320200 operational error
+02:01 +385: 320200 operational loading
+02:02 +386: 320200 operational light
+02:02 +387: 320200 auto-lock picker
+02:02 +388: 320200 address menu and edit
+02:03 +389: 320200 new and confirm passcode
+02:03 +390: 320200 picker Region
+02:03 +391: 320200 picker Date format
+02:04 +392: 320200 picker Time zone
+02:04 +393: 320200 address removal confirmation
+02:04 +394: 320200 purchase billing-disabled
+02:04 +395: 320200 purchase pending-transfer
+02:05 +396: 320200 purchase invalid-order
+02:05 +397: 320200 edit name
+02:05 +398: 320200 edit phone
+02:05 +399: 320200 add address
+02:06 +400: 320200 support form
+02:06 +401: 320200 annual plan
+02:06 +402: 320200 confirm Sign out
+02:07 +403: 320200 confirm Delete account
+02:07 +404: 320200 result pack-50 SUCCESS
+02:07 +405: 320200 result pack-50 FAIL
+02:08 +406: 320200 result premium-monthly SUCCESS
+02:08 +407: 320200 result premium-monthly FAIL
+02:08 +408: notched screen email
+02:08 +409: notched screen payment-methods
+02:09 +410: notched screen billing-history
+02:09 +411: notched screen support-ticket
+02:09 +412: notched screen purchase-rules
+02:09 +413: notched screen funding-limit
+02:10 +414: notched screen profile
+02:10 +415: notched screen personal
+02:10 +416: notched screen settings
+02:10 +417: notched screen security
+02:11 +418: notched screen password
+02:11 +419: notched screen passcode-old
+02:11 +420: notched screen sessions
+02:12 +421: notched screen notifications
+02:12 +422: notched screen appearance
+02:12 +423: notched screen language
+02:13 +424: notched screen addresses
+02:13 +425: notched screen plan
+02:13 +426: notched screen upgrade
+02:13 +427: notched screen billing
+02:14 +428: notched screen credits
+02:14 +429: notched screen packs
+02:14 +430: notched screen purchase-credits
+02:15 +431: notched screen purchase-premium
+02:15 +432: notched screen help
+02:15 +433: notched screen about
+02:16 +434: notched operational empty-addresses
+02:16 +435: notched operational error
+02:16 +436: notched operational loading
+02:16 +437: notched operational light
+02:16 +438: notched auto-lock picker
+02:17 +439: notched address menu and edit
+02:17 +440: notched new and confirm passcode
+02:18 +441: notched picker Region
+02:18 +442: notched picker Date format
+02:18 +443: notched picker Time zone
+02:19 +444: notched address removal confirmation
+02:19 +445: notched purchase billing-disabled
+02:19 +446: notched purchase pending-transfer
+02:20 +447: notched purchase invalid-order
+02:20 +448: notched edit name
+02:20 +449: notched edit phone
+02:20 +450: notched add address
+02:21 +451: notched support form
+02:21 +452: notched annual plan
+02:21 +453: notched confirm Sign out
+02:22 +454: notched confirm Delete account
+02:22 +455: notched result pack-50 SUCCESS
+02:22 +456: notched result pack-50 FAIL
+02:23 +457: notched result premium-monthly SUCCESS
+02:23 +458: notched result premium-monthly FAIL
+02:23 +459: notched200 screen email
+02:24 +460: notched200 screen payment-methods
+02:24 +461: notched200 screen billing-history
+02:24 +462: notched200 screen support-ticket
+02:24 +463: notched200 screen purchase-rules
+02:25 +464: notched200 screen funding-limit
+02:25 +465: notched200 screen profile
+02:25 +466: notched200 screen personal
+02:25 +467: notched200 screen settings
+02:26 +468: notched200 screen security
+02:26 +469: notched200 screen password
+02:26 +470: notched200 screen passcode-old
+02:27 +471: notched200 screen sessions
+02:27 +472: notched200 screen notifications
+02:27 +473: notched200 screen appearance
+02:28 +474: notched200 screen language
+02:28 +475: notched200 screen addresses
+02:28 +476: notched200 screen plan
+02:29 +477: notched200 screen upgrade
+02:29 +478: notched200 screen billing
+02:29 +479: notched200 screen credits
+02:30 +480: notched200 screen packs
+02:30 +481: notched200 screen purchase-credits
+02:30 +482: notched200 screen purchase-premium
+02:31 +483: notched200 screen help
+02:31 +484: notched200 screen about
+02:32 +485: notched200 operational empty-addresses
+02:32 +486: notched200 operational error
+02:32 +487: notched200 operational loading
+02:33 +488: notched200 operational light
+02:33 +489: notched200 auto-lock picker
+02:33 +490: notched200 address menu and edit
+02:34 +491: notched200 new and confirm passcode
+02:35 +492: notched200 picker Region
+02:36 +493: notched200 picker Date format
+02:36 +494: notched200 picker Time zone
+02:36 +495: notched200 address removal confirmation
+02:37 +496: notched200 purchase billing-disabled
+02:38 +497: notched200 purchase pending-transfer
+02:38 +498: notched200 purchase invalid-order
+02:38 +499: notched200 edit name
+02:39 +500: notched200 edit phone
+02:39 +501: notched200 add address
+02:40 +502: notched200 support form
+02:41 +503: notched200 annual plan
+02:41 +504: notched200 confirm Sign out
+02:41 +505: notched200 confirm Delete account
+02:42 +506: notched200 result pack-50 SUCCESS
+02:43 +507: notched200 result pack-50 FAIL
+02:44 +508: notched200 result premium-monthly SUCCESS
+02:44 +509: notched200 result premium-monthly FAIL
+02:45 +510: keyboard screen email
+02:46 +511: keyboard screen payment-methods
+02:46 +512: keyboard screen billing-history
+02:47 +513: keyboard screen support-ticket
+02:48 +514: keyboard screen purchase-rules
+02:48 +515: keyboard screen funding-limit
+02:49 +516: keyboard screen profile
+02:49 +517: keyboard screen personal
+02:50 +518: keyboard screen settings
+02:50 +519: keyboard screen security
+02:51 +520: keyboard screen password
+02:52 +521: keyboard screen passcode-old
+02:52 +522: keyboard screen sessions
+02:53 +523: keyboard screen notifications
+02:54 +524: keyboard screen appearance
+02:54 +525: keyboard screen language
+02:55 +526: keyboard screen addresses
+02:55 +527: keyboard screen plan
+02:56 +528: keyboard screen upgrade
+02:57 +529: keyboard screen billing
+02:58 +530: keyboard screen credits
+02:58 +531: keyboard screen packs
+02:59 +532: keyboard screen purchase-credits
+02:59 +533: keyboard screen purchase-premium
+03:00 +534: keyboard screen help
+03:01 +535: keyboard screen about
+03:01 +536: keyboard operational empty-addresses
+03:02 +537: keyboard operational error
+03:02 +538: keyboard operational loading
+03:02 +539: keyboard operational light
+03:03 +540: keyboard auto-lock picker
+03:03 +541: keyboard address menu and edit
+03:04 +542: keyboard new and confirm passcode
+03:05 +543: keyboard picker Region
+03:05 +544: keyboard picker Date format
+03:06 +545: keyboard picker Time zone
+03:06 +546: keyboard address removal confirmation
+03:07 +547: keyboard purchase billing-disabled
+03:07 +548: keyboard purchase pending-transfer
+03:08 +549: keyboard purchase invalid-order
+03:08 +550: keyboard edit name
+03:09 +551: keyboard edit phone
+03:09 +552: keyboard add address
+03:10 +553: keyboard support form
+03:11 +554: keyboard annual plan
+03:11 +555: keyboard confirm Sign out
+03:12 +556: keyboard confirm Delete account
+03:12 +557: keyboard result pack-50 SUCCESS
+03:13 +558: keyboard result pack-50 FAIL
+03:13 +559: keyboard result premium-monthly SUCCESS
+03:14 +560: keyboard result premium-monthly FAIL
+03:14 +561: (tearDownAll)
+03:15 +561: All tests passed!

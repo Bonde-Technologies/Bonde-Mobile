@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
+import 'bonde_heading.dart';
 
 /// Empty-state placeholder with icon, title and optional subtitle/action.
 class EmptyState extends StatelessWidget {
@@ -53,9 +54,12 @@ class EmptyState extends StatelessWidget {
                   ),
                 ),
             SizedBox(height: context.dsH(20)),
-            Text(
+            BondeHeading(
               title,
-              style: titleStyle ?? theme.textTheme.titleMedium,
+              style:
+                  titleStyle ??
+                  theme.textTheme.titleMedium ??
+                  const TextStyle(fontSize: 22),
               textAlign: TextAlign.center,
             ),
             if (subtitle != null) ...<Widget>[

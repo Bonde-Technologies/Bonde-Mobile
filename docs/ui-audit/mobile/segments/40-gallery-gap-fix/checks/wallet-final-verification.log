@@ -1,0 +1,66 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet action words stay whole in two columns at 320px/200%
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet keeps compact layout for banking status PENDING
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet keeps compact layout for banking status PROCESSING
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet keeps compact layout for banking status READY
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: wallet dashboard uses wallet icons and loads real balance
+00:01 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/wallet/wallet_screens_test.dart: (tearDownAll)
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/25-wallet-complete_test.dart: (setUpAll)
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+00:04 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:04 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:04 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:04 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:05 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:05 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:05 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:05 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:06 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:06 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:06 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:06 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:07 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:07 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:07 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:07 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:08 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 full shell tabs and back
+00:08 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/25-wallet-complete_test.dart: landscape activity recovery
+00:08 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 390 retained branch account replacement
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/25-wallet-complete_test.dart: foldable dashboard
+00:08 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:08 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:09 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:09 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:09 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:10 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:10 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 full shell tabs and back
+00:10 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/25-wallet-complete_test.dart: notched activity recovery
+00:10 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320 retained branch account replacement
+00:10 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/25-wallet-complete_test.dart: notched200 dashboard
+00:10 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+00:10 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+00:10 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+00:11 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+00:11 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+00:11 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 full shell tabs and back
+00:12 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 360150 retained branch account replacement
+00:12 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 414 full shell tabs and back
+00:13 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 414 retained branch account replacement
+00:14 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 full shell tabs and back
+00:15 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 430200 retained branch account replacement
+00:16 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: landscape full shell tabs and back
+00:17 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: landscape retained branch account replacement
+00:17 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: foldable full shell tabs and back
+00:19 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: foldable retained branch account replacement
+00:19 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320200 full shell tabs and back
+00:21 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: 320200 retained branch account replacement
+00:21 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: notched full shell tabs and back
+00:22 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: notched retained branch account replacement
+00:23 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: notched200 full shell tabs and back
+00:24 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: notched200 retained branch account replacement
+00:24 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: keyboard full shell tabs and back
+00:26 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: keyboard retained branch account replacement
+00:26 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart: (tearDownAll)
+00:26 +60: All tests passed!

@@ -1,0 +1,994 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Cards list empty capture
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 list all status tabs
+00:04 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 list all status tabs
+00:04 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card standard details capture
+00:04 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card standard details capture
+00:05 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card standard details capture
+00:05 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 list loading
+00:05 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card standard creation rules and review capture
+00:06 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card standard creation rules and review capture
+00:06 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 subscription detail and actions
+00:06 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card selfDestruct details capture
+00:07 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card selfDestruct details capture
+00:07 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 securityReview detail and actions
+00:08 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 securityReview detail and actions
+00:08 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card merchantLocked details capture
+00:08 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card merchantLocked details capture
+00:08 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 declined decision detail
+00:08 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card merchantLocked creation rules and review capture
+00:09 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card merchantLocked creation rules and review capture
+00:09 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 actual card authorization detail
+00:09 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card timeLocked details capture
+00:10 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 card rules disclosure
+00:10 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card timeLocked creation rules and review capture
+00:10 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card timeLocked creation rules and review capture
+00:11 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 decision pending recovery
+00:11 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card categoryLocked details capture
+00:11 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card categoryLocked details capture
+00:11 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 responsive flagged request opens detail instead of authorizing inline
+00:12 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card categoryLocked creation rules and review capture
+00:12 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 390 tab refresh loading failure and confirmed empty
+00:12 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card budgetLocked details capture
+00:12 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card budgetLocked details capture
+00:13 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 list all status tabs
+00:13 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card budgetLocked creation rules and review capture
+00:13 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 list empty
+00:13 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card pause confirmation capture
+00:14 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 list failure
+00:14 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card destroy confirmation capture
+00:14 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 list loading
+00:14 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card transactions capture
+00:14 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 purchase detail and actions
+00:14 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card history capture
+00:15 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card history capture
+00:15 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 renewal detail and actions
+00:15 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 renewal detail and actions
+00:15 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card capacity retained=true capture
+00:15 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 securityReview detail and actions
+00:16 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card merchant picker capture
+00:16 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 approved decision detail
+00:16 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card category picker capture
+00:16 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card category picker capture
+00:16 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 flagged pending feed
+00:17 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card secure reveal opens on the first eye tap
+00:17 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 actual card authorization detail
+00:17 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card edit rules capture
+00:17 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 card rules disclosure
+00:18 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Merchant setup new capture
+00:18 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 decision failed recovery
+00:18 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Merchant setup waiting capture
+00:18 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 decision pending recovery
+00:18 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Merchant setup candidate capture
+00:19 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Merchant setup candidate capture
+00:19 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 responsive flagged request opens detail instead of authorizing inline
+00:19 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Merchant setup expired capture
+00:19 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 tab refresh loading failure and confirmed empty
+00:20 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Merchant setup bound capture
+00:20 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320 detail failure
+00:20 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Card paused lifecycle capture
+00:20 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 list all status tabs
+00:21 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 responsive creation footer stays reachable above the keyboard
+00:21 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 list empty
+00:21 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 responsive category search selects and dismisses once
+00:21 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 responsive category search selects and dismisses once
+00:21 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 responsive category search selects and dismisses once
+00:21 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 purchase detail and actions
+00:22 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 390 Destroyed card capture
+00:22 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 subscription detail and actions
+00:22 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Cards list empty capture
+00:22 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 renewal detail and actions
+00:23 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Cards list populated capture
+00:23 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Cards list populated capture
+00:23 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 approved decision detail
+00:23 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card standard details capture
+00:24 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card standard details capture
+00:24 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 flagged pending feed
+00:24 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card standard creation rules and review capture
+00:24 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card standard creation rules and review capture
+00:24 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 card rules disclosure
+00:24 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card selfDestruct details capture
+00:25 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card selfDestruct details capture
+00:25 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 decision pending recovery
+00:25 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card selfDestruct creation rules and review capture
+00:25 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card selfDestruct creation rules and review capture
+00:26 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card selfDestruct creation rules and review capture
+00:26 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 tab refresh loading failure and confirmed empty
+00:26 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 360150 tab refresh loading failure and confirmed empty
+00:26 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card merchantLocked creation rules and review capture
+00:26 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card merchantLocked creation rules and review capture
+00:27 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 list all status tabs
+00:27 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card timeLocked details capture
+00:27 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 list empty
+00:27 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card timeLocked creation rules and review capture
+00:28 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card timeLocked creation rules and review capture
+00:28 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 list loading
+00:28 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card categoryLocked details capture
+00:28 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 purchase detail and actions
+00:28 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card categoryLocked creation rules and review capture
+00:29 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card categoryLocked creation rules and review capture
+00:29 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 renewal detail and actions
+00:29 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card budgetLocked details capture
+00:29 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 securityReview detail and actions
+00:30 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card budgetLocked creation rules and review capture
+00:30 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card budgetLocked creation rules and review capture
+00:30 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 declined decision detail
+00:30 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card pause confirmation capture
+00:30 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 flagged pending feed
+00:30 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 flagged pending feed
+00:30 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card transactions capture
+00:31 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 actual card authorization detail
+00:31 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card history capture
+00:31 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 card rules disclosure
+00:31 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card capacity retained=false capture
+00:31 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 decision failed recovery
+00:31 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card capacity retained=true capture
+00:31 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 decision pending recovery
+00:32 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card merchant picker capture
+00:32 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 missing card metadata
+00:32 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 missing card metadata
+00:32 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card secure reveal opens on the first eye tap
+00:32 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 responsive flagged request opens detail instead of authorizing inline
+00:32 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card edit rules capture
+00:32 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 tab refresh loading failure and confirmed empty
+00:33 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 414 tab refresh loading failure and confirmed empty
+00:33 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Merchant setup waiting capture
+00:33 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Merchant setup waiting capture
+00:33 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 list all status tabs
+00:33 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 list all status tabs
+00:33 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 list all status tabs
+00:34 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Merchant setup bound capture
+00:34 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 list empty
+00:34 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Card paused lifecycle capture
+00:34 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 list failure
+00:34 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 responsive creation footer stays reachable above the keyboard
+00:34 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 responsive creation footer stays reachable above the keyboard
+00:35 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 purchase detail and actions
+00:35 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 responsive category search selects and dismisses once
+00:35 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 subscription detail and actions
+00:35 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320 Destroyed card capture
+00:35 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 renewal detail and actions
+00:35 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 renewal detail and actions
+00:36 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Cards list populated capture
+00:36 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 securityReview detail and actions
+00:36 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card standard details capture
+00:36 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card standard details capture
+00:36 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 declined decision detail
+00:37 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card standard creation rules and review capture
+00:37 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card standard creation rules and review capture
+00:37 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 actual card authorization detail
+00:37 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card selfDestruct details capture
+00:38 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 card rules disclosure
+00:38 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card selfDestruct creation rules and review capture
+00:38 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card selfDestruct creation rules and review capture
+00:38 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card selfDestruct creation rules and review capture
+00:38 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 missing card metadata
+00:38 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card merchantLocked details capture
+00:39 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card merchantLocked details capture
+00:39 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 tab refresh loading failure and confirmed empty
+00:39 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 430200 tab refresh loading failure and confirmed empty
+00:39 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card timeLocked details capture
+00:39 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card timeLocked details capture
+00:40 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape list all status tabs
+00:40 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card timeLocked creation rules and review capture
+00:40 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape list empty
+00:40 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card categoryLocked details capture
+00:41 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card categoryLocked details capture
+00:41 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape list loading
+00:41 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card categoryLocked creation rules and review capture
+00:41 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card categoryLocked creation rules and review capture
+00:41 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape subscription detail and actions
+00:41 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card budgetLocked details capture
+00:42 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape renewal detail and actions
+00:42 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card budgetLocked creation rules and review capture
+00:42 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card budgetLocked creation rules and review capture
+00:42 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape approved decision detail
+00:42 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card pause confirmation capture
+00:43 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape declined decision detail
+00:43 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card destroy confirmation capture
+00:43 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape flagged pending feed
+00:43 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card transactions capture
+00:43 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape actual card authorization detail
+00:43 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card history capture
+00:44 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape card rules disclosure
+00:44 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card capacity retained=false capture
+00:44 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape decision failed recovery
+00:44 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card capacity retained=true capture
+00:44 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape decision pending recovery
+00:44 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card merchant picker capture
+00:44 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape missing card metadata
+00:44 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card category picker capture
+00:45 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card category picker capture
+00:45 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape tab refresh loading failure and confirmed empty
+00:45 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape tab refresh loading failure and confirmed empty
+00:45 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: landscape tab refresh loading failure and confirmed empty
+00:45 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Merchant setup new capture
+00:45 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Merchant setup new capture
+00:45 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable list all status tabs
+00:45 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable list all status tabs
+00:46 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable list all status tabs
+00:46 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Merchant setup expired capture
+00:46 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable list empty
+00:46 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Merchant setup bound capture
+00:46 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable list failure
+00:46 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Card paused lifecycle capture
+00:47 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable list loading
+00:47 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 responsive creation footer stays reachable above the keyboard
+00:47 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable purchase detail and actions
+00:47 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 responsive category search selects and dismisses once
+00:47 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable subscription detail and actions
+00:47 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 360150 Destroyed card capture
+00:47 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable renewal detail and actions
+00:48 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Cards list empty capture
+00:48 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable securityReview detail and actions
+00:48 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Cards list populated capture
+00:48 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable approved decision detail
+00:49 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card standard details capture
+00:49 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card standard details capture
+00:49 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable flagged pending feed
+00:49 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card standard creation rules and review capture
+00:49 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable actual card authorization detail
+00:50 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card selfDestruct details capture
+00:50 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable card rules disclosure
+00:50 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card selfDestruct creation rules and review capture
+00:50 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card selfDestruct creation rules and review capture
+00:50 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card selfDestruct creation rules and review capture
+00:50 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable missing card metadata
+00:51 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card merchantLocked details capture
+00:51 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card merchantLocked details capture
+00:51 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable tab refresh loading failure and confirmed empty
+00:51 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card merchantLocked creation rules and review capture
+00:51 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: foldable detail failure
+00:51 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card timeLocked details capture
+00:52 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 list all status tabs
+00:52 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card timeLocked creation rules and review capture
+00:52 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card timeLocked creation rules and review capture
+00:52 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card timeLocked creation rules and review capture
+00:52 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 list loading
+00:52 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card categoryLocked details capture
+00:53 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card categoryLocked details capture
+00:53 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 subscription detail and actions
+00:53 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card categoryLocked creation rules and review capture
+00:53 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card categoryLocked creation rules and review capture
+00:53 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 securityReview detail and actions
+00:54 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card budgetLocked details capture
+00:54 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card budgetLocked details capture
+00:54 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 declined decision detail
+00:54 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card budgetLocked creation rules and review capture
+00:54 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card budgetLocked creation rules and review capture
+00:54 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 actual card authorization detail
+00:54 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 actual card authorization detail
+00:54 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card destroy confirmation capture
+00:55 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 card rules disclosure
+00:55 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card transactions capture
+00:55 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 decision failed recovery
+00:55 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card history capture
+00:55 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 decision pending recovery
+00:55 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card capacity retained=false capture
+00:55 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card capacity retained=false capture
+00:55 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 responsive flagged request opens detail instead of authorizing inline
+00:56 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card capacity retained=true capture
+00:56 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 tab refresh loading failure and confirmed empty
+00:56 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card merchant picker capture
+00:56 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: 320200 detail failure
+00:56 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card category picker capture
+00:56 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched list all status tabs
+00:56 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched list all status tabs
+00:57 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched list all status tabs
+00:57 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Merchant setup new capture
+00:57 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched list empty
+00:57 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Merchant setup waiting capture
+00:57 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched list failure
+00:57 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Merchant setup candidate capture
+00:57 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Merchant setup candidate capture
+00:57 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched purchase detail and actions
+00:57 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Merchant setup expired capture
+00:58 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched subscription detail and actions
+00:58 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Merchant setup bound capture
+00:58 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched renewal detail and actions
+00:58 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Card paused lifecycle capture
+00:58 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched securityReview detail and actions
+00:58 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched securityReview detail and actions
+00:59 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 responsive category search selects and dismisses once
+00:59 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched approved decision detail
+00:59 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 414 Destroyed card capture
+00:59 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched declined decision detail
+00:59 +294: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Cards list empty capture
+00:59 +295: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Cards list empty capture
+00:59 +296: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched actual card authorization detail
+00:59 +297: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Cards list populated capture
+01:00 +298: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched card rules disclosure
+01:00 +299: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card standard details capture
+01:00 +300: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card standard details capture
+01:00 +301: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched decision pending recovery
+01:00 +302: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card standard creation rules and review capture
+01:00 +303: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card standard creation rules and review capture
+01:01 +304: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card standard creation rules and review capture
+01:01 +305: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched tab refresh loading failure and confirmed empty
+01:01 +306: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched tab refresh loading failure and confirmed empty
+01:01 +307: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card selfDestruct creation rules and review capture
+01:01 +308: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card selfDestruct creation rules and review capture
+01:02 +309: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 list all status tabs
+01:02 +310: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card merchantLocked details capture
+01:02 +311: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 list empty
+01:02 +312: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card merchantLocked creation rules and review capture
+01:03 +313: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card merchantLocked creation rules and review capture
+01:03 +314: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card merchantLocked creation rules and review capture
+01:03 +315: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 purchase detail and actions
+01:03 +316: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card timeLocked details capture
+01:03 +317: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 subscription detail and actions
+01:03 +318: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card timeLocked creation rules and review capture
+01:04 +319: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card timeLocked creation rules and review capture
+01:04 +320: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 securityReview detail and actions
+01:04 +321: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card categoryLocked details capture
+01:04 +322: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 approved decision detail
+01:04 +323: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card categoryLocked creation rules and review capture
+01:05 +324: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card categoryLocked creation rules and review capture
+01:05 +325: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card categoryLocked creation rules and review capture
+01:05 +326: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 actual card authorization detail
+01:05 +327: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card budgetLocked details capture
+01:05 +328: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 card rules disclosure
+01:05 +329: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card budgetLocked creation rules and review capture
+01:06 +330: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card budgetLocked creation rules and review capture
+01:06 +331: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card budgetLocked creation rules and review capture
+01:06 +332: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 missing card metadata
+01:06 +333: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card pause confirmation capture
+01:06 +334: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 responsive flagged request opens detail instead of authorizing inline
+01:06 +335: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card destroy confirmation capture
+01:07 +336: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 tab refresh loading failure and confirmed empty
+01:07 +337: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 tab refresh loading failure and confirmed empty
+01:07 +338: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card history capture
+01:07 +339: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: notched200 detail failure
+01:07 +340: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card capacity retained=false capture
+01:08 +341: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard list all status tabs
+01:08 +342: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard list all status tabs
+01:08 +343: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card merchant picker capture
+01:08 +344: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard list empty
+01:08 +345: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card category picker capture
+01:08 +346: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard list failure
+01:08 +347: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card secure reveal opens on the first eye tap
+01:09 +348: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard list loading
+01:09 +349: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card edit rules capture
+01:09 +350: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard purchase detail and actions
+01:09 +351: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Merchant setup new capture
+01:09 +352: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard subscription detail and actions
+01:09 +353: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Merchant setup waiting capture
+01:09 +354: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard renewal detail and actions
+01:10 +355: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Merchant setup candidate capture
+01:10 +356: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard securityReview detail and actions
+01:10 +357: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard securityReview detail and actions
+01:10 +358: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Merchant setup bound capture
+01:10 +359: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard approved decision detail
+01:10 +360: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card paused lifecycle capture
+01:10 +361: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Card paused lifecycle capture
+01:10 +362: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard flagged pending feed
+01:11 +363: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 responsive creation footer stays reachable above the keyboard
+01:11 +364: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard actual card authorization detail
+01:11 +365: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 responsive category search selects and dismisses once
+01:11 +366: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard card rules disclosure
+01:11 +367: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 430200 Destroyed card capture
+01:11 +368: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard decision failed recovery
+01:11 +369: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Cards list empty capture
+01:11 +370: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard decision pending recovery
+01:12 +371: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Cards list populated capture
+01:12 +372: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Cards list populated capture
+01:12 +373: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard responsive flagged request opens detail instead of authorizing inline
+01:12 +374: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card standard details capture
+01:12 +375: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/23-approval-center-complete_test.dart: keyboard tab refresh loading failure and confirmed empty
+01:12 +376: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card standard creation rules and review capture
+01:13 +377: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card standard creation rules and review capture
+01:13 +378: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card selfDestruct details capture
+01:13 +379: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card selfDestruct creation rules and review capture
+01:13 +380: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card merchantLocked details capture
+01:14 +381: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card merchantLocked creation rules and review capture
+01:14 +382: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card timeLocked details capture
+01:15 +383: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card timeLocked creation rules and review capture
+01:15 +384: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission introduction
+01:15 +385: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission introduction
+01:16 +386: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission introduction
+01:16 +387: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission introduction
+01:16 +388: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission introduction
+01:17 +389: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card pause confirmation capture
+01:17 +390: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed all unread
+01:17 +391: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed all unread
+01:17 +392: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed all unread
+01:17 +393: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed all unread
+01:18 +394: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed all unread
+01:18 +395: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed all unread
+01:18 +396: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card merchant picker capture
+01:18 +397: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed empty
+01:18 +398: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed empty
+01:18 +399: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card secure reveal opens on the first eye tap
+01:18 +400: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed failure
+01:19 +401: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 feed failure
+01:19 +402: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Merchant setup new capture
+01:19 +403: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission retry
+01:19 +404: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 permission retry
+01:19 +405: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Merchant setup candidate capture
+01:19 +406: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 read alert keeps review
+01:19 +407: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Merchant setup expired capture
+01:19 +408: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 read failure preserves notification
+01:20 +409: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 read failure preserves notification
+01:20 +410: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape Card paused lifecycle capture
+01:20 +411: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 count outage
+01:20 +412: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 count outage
+01:20 +413: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: landscape responsive category search selects and dismisses once
+01:20 +414: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 read all busy
+01:21 +415: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 read all busy
+01:21 +416: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 read all busy
+01:21 +417: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Cards list populated capture
+01:22 +418: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 full generic message
+01:22 +419: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card standard details capture
+01:22 +420: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card standard details capture
+01:22 +421: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 390 pagination failure
+01:23 +422: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card standard creation rules and review capture
+01:23 +423: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 permission introduction
+01:23 +424: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card selfDestruct details capture
+01:24 +425: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 feed all unread
+01:24 +426: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card selfDestruct creation rules and review capture
+01:24 +427: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 feed empty
+01:25 +428: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card merchantLocked details capture
+01:25 +429: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 feed failure
+01:25 +430: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card merchantLocked creation rules and review capture
+01:25 +431: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card merchantLocked creation rules and review capture
+01:26 +432: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card merchantLocked creation rules and review capture
+01:26 +433: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card timeLocked details capture
+01:26 +434: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card timeLocked details capture
+01:26 +435: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 count outage
+01:26 +436: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card timeLocked creation rules and review capture
+01:27 +437: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 read all busy
+01:27 +438: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card categoryLocked details capture
+01:27 +439: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card categoryLocked details capture
+01:27 +440: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 pagination pending
+01:28 +441: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card categoryLocked creation rules and review capture
+01:28 +442: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320 pagination failure
+01:28 +443: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card budgetLocked details capture
+01:28 +444: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card budgetLocked details capture
+01:29 +445: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 feed all unread
+01:29 +446: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 feed all unread
+01:29 +447: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card pause confirmation capture
+01:29 +448: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 feed empty
+01:29 +449: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card destroy confirmation capture
+01:30 +450: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card destroy confirmation capture
+01:30 +451: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 permission retry
+01:30 +452: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card transactions capture
+01:30 +453: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 read alert keeps review
+01:30 +454: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card history capture
+01:30 +455: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 read failure preserves notification
+01:30 +456: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card capacity retained=false capture
+01:30 +457: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 count outage
+01:31 +458: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card capacity retained=true capture
+01:31 +459: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 read all busy
+01:31 +460: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 read all busy
+01:31 +461: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card category picker capture
+01:31 +462: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 full generic message
+01:31 +463: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card secure reveal opens on the first eye tap
+01:31 +464: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 pagination pending
+01:32 +465: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 pagination pending
+01:32 +466: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Merchant setup new capture
+01:32 +467: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 360150 pagination failure
+01:32 +468: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Merchant setup waiting capture
+01:32 +469: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 permission introduction
+01:33 +470: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Merchant setup candidate capture
+01:33 +471: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 feed all unread
+01:33 +472: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 feed all unread
+01:33 +473: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Merchant setup bound capture
+01:33 +474: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 feed empty
+01:33 +475: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card paused lifecycle capture
+01:34 +476: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Card paused lifecycle capture
+01:34 +477: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 permission retry
+01:34 +478: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable responsive creation footer stays reachable above the keyboard
+01:34 +479: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 read alert keeps review
+01:34 +480: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable responsive category search selects and dismisses once
+01:34 +481: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 read failure preserves notification
+01:34 +482: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: foldable Destroyed card capture
+01:35 +483: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 count outage
+01:35 +484: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Cards list empty capture
+01:35 +485: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 read all busy
+01:35 +486: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Cards list populated capture
+01:35 +487: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 full generic message
+01:36 +488: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card standard details capture
+01:36 +489: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 pagination pending
+01:36 +490: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card standard creation rules and review capture
+01:36 +491: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 414 pagination failure
+01:36 +492: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card selfDestruct details capture
+01:37 +493: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 permission introduction
+01:37 +494: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card selfDestruct creation rules and review capture
+01:37 +495: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 feed all unread
+01:37 +496: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card merchantLocked details capture
+01:38 +497: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 feed empty
+01:38 +498: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card merchantLocked creation rules and review capture
+01:38 +499: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card merchantLocked creation rules and review capture
+01:38 +500: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 permission retry
+01:38 +501: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card timeLocked details capture
+01:38 +502: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 read alert keeps review
+01:39 +503: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card timeLocked creation rules and review capture
+01:39 +504: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card timeLocked creation rules and review capture
+01:39 +505: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 count outage
+01:39 +506: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card categoryLocked details capture
+01:39 +507: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 read all busy
+01:40 +508: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 read all busy
+01:40 +509: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card budgetLocked details capture
+01:40 +510: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 full generic message
+01:40 +511: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card budgetLocked creation rules and review capture
+01:41 +512: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card budgetLocked creation rules and review capture
+01:41 +513: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 pagination failure
+01:41 +514: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 430200 pagination failure
+01:41 +515: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card destroy confirmation capture
+01:42 +516: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape permission introduction
+01:42 +517: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card transactions capture
+01:42 +518: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape feed all unread
+01:42 +519: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape feed all unread
+01:42 +520: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card capacity retained=false capture
+01:42 +521: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape feed empty
+01:42 +522: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card capacity retained=true capture
+01:42 +523: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape feed failure
+01:42 +524: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card merchant picker capture
+01:43 +525: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card merchant picker capture
+01:43 +526: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape read alert keeps review
+01:43 +527: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card category picker capture
+01:43 +528: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape read failure preserves notification
+01:43 +529: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape read failure preserves notification
+01:43 +530: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card edit rules capture
+01:43 +531: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape count outage
+01:43 +532: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Merchant setup new capture
+01:43 +533: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape read all busy
+01:44 +534: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Merchant setup waiting capture
+01:44 +535: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape full generic message
+01:44 +536: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape full generic message
+01:44 +537: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Merchant setup expired capture
+01:44 +538: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape pagination pending
+01:44 +539: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Merchant setup bound capture
+01:44 +540: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: landscape pagination failure
+01:44 +541: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 Card paused lifecycle capture
+01:45 +542: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable permission introduction
+01:45 +543: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: 320200 responsive creation footer stays reachable above the keyboard
+01:45 +544: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable feed all unread
+01:45 +545: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable feed all unread
+01:45 +546: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable feed all unread
+01:45 +547: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Cards list empty capture
+01:46 +548: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable feed empty
+01:46 +549: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Cards list populated capture
+01:46 +550: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Cards list populated capture
+01:46 +551: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable permission retry
+01:46 +552: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card standard details capture
+01:47 +553: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable read alert keeps review
+01:47 +554: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card standard creation rules and review capture
+01:47 +555: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card standard creation rules and review capture
+01:47 +556: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable count outage
+01:47 +557: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card selfDestruct details capture
+01:48 +558: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable read all busy
+01:48 +559: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card selfDestruct creation rules and review capture
+01:48 +560: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable full generic message
+01:48 +561: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card merchantLocked details capture
+01:49 +562: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card merchantLocked details capture
+01:49 +563: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: foldable pagination failure
+01:49 +564: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card merchantLocked creation rules and review capture
+01:50 +565: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card merchantLocked creation rules and review capture
+01:50 +566: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 feed all unread
+01:50 +567: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card timeLocked details capture
+01:50 +568: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 feed empty
+01:50 +569: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card timeLocked creation rules and review capture
+01:51 +570: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card timeLocked creation rules and review capture
+01:51 +571: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 permission retry
+01:51 +572: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card categoryLocked details capture
+01:51 +573: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card categoryLocked details capture
+01:51 +574: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 read failure preserves notification
+01:51 +575: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card categoryLocked creation rules and review capture
+01:52 +576: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card categoryLocked creation rules and review capture
+01:52 +577: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 read all busy
+01:53 +578: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 read all busy
+01:53 +579: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card budgetLocked creation rules and review capture
+01:53 +580: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card budgetLocked creation rules and review capture
+01:53 +581: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 pagination pending
+01:53 +582: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card pause confirmation capture
+01:53 +583: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: 320200 pagination failure
+01:54 +584: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card destroy confirmation capture
+01:54 +585: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched permission introduction
+01:54 +586: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card transactions capture
+01:54 +587: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched feed all unread
+01:54 +588: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched feed all unread
+01:54 +589: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card capacity retained=false capture
+01:54 +590: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched feed empty
+01:55 +591: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card capacity retained=true capture
+01:55 +592: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched feed failure
+01:55 +593: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card merchant picker capture
+01:55 +594: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched permission retry
+01:55 +595: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card category picker capture
+01:55 +596: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched read alert keeps review
+01:55 +597: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched read alert keeps review
+01:55 +598: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card edit rules capture
+01:56 +599: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched read failure preserves notification
+01:56 +600: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Merchant setup new capture
+01:56 +601: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched count outage
+01:56 +602: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Merchant setup waiting capture
+01:56 +603: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched read all busy
+01:56 +604: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched read all busy
+01:56 +605: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Merchant setup expired capture
+01:57 +606: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched full generic message
+01:57 +607: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Merchant setup bound capture
+01:57 +608: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched pagination pending
+01:57 +609: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched Card paused lifecycle capture
+01:57 +610: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched pagination failure
+01:58 +611: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched responsive creation footer stays reachable above the keyboard
+01:58 +612: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 permission introduction
+01:58 +613: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched responsive category search selects and dismisses once
+01:58 +614: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 feed all unread
+01:58 +615: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 feed all unread
+01:58 +616: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Cards list empty capture
+01:59 +617: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 feed empty
+01:59 +618: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Cards list populated capture
+01:59 +619: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Cards list populated capture
+01:59 +620: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Cards list populated capture
+01:59 +621: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 read alert keeps review
+01:59 +622: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card standard details capture
+02:00 +623: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card standard details capture
+02:00 +624: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 count outage
+02:00 +625: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card standard creation rules and review capture
+02:01 +626: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 read all busy
+02:01 +627: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card selfDestruct details capture
+02:01 +628: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 full generic message
+02:01 +629: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card selfDestruct creation rules and review capture
+02:01 +630: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card selfDestruct creation rules and review capture
+02:02 +631: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: notched200 pagination failure
+02:02 +632: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card merchantLocked details capture
+02:02 +633: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard permission introduction
+02:02 +634: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card merchantLocked creation rules and review capture
+02:03 +635: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard feed all unread
+02:03 +636: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card timeLocked details capture
+02:03 +637: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card timeLocked details capture
+02:03 +638: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard feed failure
+02:03 +639: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card timeLocked creation rules and review capture
+02:03 +640: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card timeLocked creation rules and review capture
+02:04 +641: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard read alert keeps review
+02:04 +642: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card categoryLocked details capture
+02:04 +643: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card categoryLocked details capture
+02:04 +644: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard count outage
+02:04 +645: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card categoryLocked creation rules and review capture
+02:05 +646: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard read all busy
+02:05 +647: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card budgetLocked details capture
+02:05 +648: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card budgetLocked details capture
+02:05 +649: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/24-notifications-complete_test.dart: keyboard pagination pending
+02:06 +650: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card budgetLocked creation rules and review capture
+02:06 +651: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card budgetLocked creation rules and review capture
+02:06 +652: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card pause confirmation capture
+02:06 +653: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card destroy confirmation capture
+02:06 +654: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card transactions capture
+02:07 +655: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card history capture
+02:07 +656: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card capacity retained=false capture
+02:07 +657: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card capacity retained=true capture
+02:07 +658: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card merchant picker capture
+02:08 +659: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card category picker capture
+02:08 +660: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card secure reveal opens on the first eye tap
+02:08 +661: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card edit rules capture
+02:09 +662: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Merchant setup new capture
+02:09 +663: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Merchant setup waiting capture
+02:09 +664: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Merchant setup candidate capture
+02:09 +665: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Merchant setup expired capture
+02:09 +666: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Merchant setup bound capture
+02:10 +667: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Card paused lifecycle capture
+02:10 +668: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 responsive creation footer stays reachable above the keyboard
+02:10 +669: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 responsive category search selects and dismisses once
+02:10 +670: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: notched200 Destroyed card capture
+02:11 +671: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Cards list empty capture
+02:11 +672: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Cards list populated capture
+02:12 +673: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card standard details capture
+02:12 +674: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card standard creation rules and review capture
+02:13 +675: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card selfDestruct details capture
+02:13 +676: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card selfDestruct creation rules and review capture
+02:14 +677: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:14 +678: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:15 +679: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:15 +680: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:16 +681: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:17 +682: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:17 +683: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 dashboard
+02:17 +684: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card budgetLocked details capture
+02:18 +685: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding amount
+02:18 +686: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding amount
+02:19 +687: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card pause confirmation capture
+02:19 +688: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding review and status
+02:19 +689: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding review and status
+02:19 +690: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding review and status
+02:20 +691: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding review and status
+02:20 +692: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card capacity retained=false capture
+02:20 +693: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 saved recipients
+02:20 +694: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 saved recipients
+02:21 +695: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Card merchant picker capture
+02:21 +696: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:21 +697: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:21 +698: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:22 +699: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:22 +700: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:22 +701: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:22 +702: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank picker and verification
+02:22 +703: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Merchant setup expired capture
+02:23 +704: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw amount and review
+02:23 +705: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw amount and review
+02:23 +706: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw amount and review
+02:24 +707: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw amount and review
+02:24 +708: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw amount and review
+02:24 +709: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/22-agent-cards-complete_test.dart: keyboard Destroyed card capture
+02:24 +710: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 budget and allocations
+02:25 +711: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 budget editor
+02:25 +712: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 analytics and categories
+02:26 +713: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 standalone categories
+02:26 +714: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 category chooser
+02:26 +715: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 operation receipt
+02:27 +716: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 wallet recovery
+02:27 +717: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 funding recovery
+02:27 +718: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 activity recovery
+02:27 +719: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 budget recovery
+02:28 +720: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 bank verification error
+02:28 +721: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 budget confirmed update
+02:29 +722: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 analytics periods
+02:29 +723: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 category selected
+02:30 +724: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw outcome QUEUED
+02:31 +725: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw outcome PENDING
+02:32 +726: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw outcome SUCCEEDED
+02:33 +727: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw outcome FAILED
+02:34 +728: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw outcome REVERSED
+02:35 +729: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 390 withdraw outcome SUPERSEDED
+02:35 +730: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 dashboard
+02:36 +731: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 funding amount
+02:36 +732: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 funding review and status
+02:36 +733: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 saved recipients
+02:36 +734: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 bank picker and verification
+02:37 +735: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw amount and review
+02:37 +736: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 budget and allocations
+02:38 +737: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 budget editor
+02:38 +738: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 analytics and categories
+02:38 +739: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 standalone categories
+02:38 +740: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 category chooser
+02:39 +741: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 operation receipt
+02:39 +742: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 wallet recovery
+02:39 +743: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 funding recovery
+02:39 +744: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 activity recovery
+02:39 +745: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 budget recovery
+02:39 +746: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 bank verification error
+02:40 +747: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 budget confirmed update
+02:40 +748: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 analytics periods
+02:40 +749: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 category selected
+02:41 +750: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw outcome QUEUED
+02:41 +751: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw outcome PENDING
+02:42 +752: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw outcome SUCCEEDED
+02:42 +753: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw outcome FAILED
+02:43 +754: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw outcome REVERSED
+02:44 +755: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320 withdraw outcome SUPERSEDED
+02:44 +756: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 dashboard
+02:44 +757: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 funding amount
+02:45 +758: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 funding review and status
+02:45 +759: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 saved recipients
+02:45 +760: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 bank picker and verification
+02:45 +761: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw amount and review
+02:46 +762: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 budget and allocations
+02:46 +763: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 budget editor
+02:46 +764: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 analytics and categories
+02:47 +765: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 standalone categories
+02:47 +766: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 category chooser
+02:47 +767: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 operation receipt
+02:47 +768: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 wallet recovery
+02:47 +769: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 funding recovery
+02:47 +770: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 activity recovery
+02:48 +771: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 budget recovery
+02:48 +772: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 bank verification error
+02:48 +773: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 budget confirmed update
+02:48 +774: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 analytics periods
+02:49 +775: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 category selected
+02:49 +776: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw outcome QUEUED
+02:49 +777: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw outcome PENDING
+02:50 +778: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw outcome SUCCEEDED
+02:51 +779: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw outcome FAILED
+02:51 +780: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw outcome REVERSED
+02:52 +781: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 360150 withdraw outcome SUPERSEDED
+02:53 +782: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 dashboard
+02:53 +783: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 funding amount
+02:53 +784: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 funding review and status
+02:54 +785: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 saved recipients
+02:54 +786: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 bank picker and verification
+02:54 +787: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw amount and review
+02:55 +788: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 budget and allocations
+02:55 +789: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 budget editor
+02:55 +790: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 analytics and categories
+02:56 +791: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 standalone categories
+02:56 +792: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 category chooser
+02:56 +793: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 operation receipt
+02:56 +794: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 wallet recovery
+02:57 +795: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 funding recovery
+02:57 +796: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 activity recovery
+02:57 +797: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 budget recovery
+02:57 +798: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 bank verification error
+02:57 +799: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 budget confirmed update
+02:57 +800: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 analytics periods
+02:58 +801: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 category selected
+02:58 +802: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw outcome QUEUED
+02:59 +803: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw outcome PENDING
+02:59 +804: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw outcome SUCCEEDED
+03:00 +805: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw outcome FAILED
+03:01 +806: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw outcome REVERSED
+03:01 +807: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 414 withdraw outcome SUPERSEDED
+03:02 +808: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 dashboard
+03:03 +809: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 funding amount
+03:03 +810: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 funding review and status
+03:04 +811: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 saved recipients
+03:04 +812: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 bank picker and verification
+03:04 +813: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw amount and review
+03:05 +814: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 budget and allocations
+03:05 +815: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 budget editor
+03:05 +816: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 analytics and categories
+03:06 +817: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 standalone categories
+03:06 +818: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 category chooser
+03:06 +819: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 operation receipt
+03:06 +820: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 wallet recovery
+03:06 +821: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 funding recovery
+03:07 +822: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 activity recovery
+03:07 +823: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 budget recovery
+03:07 +824: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 bank verification error
+03:07 +825: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 budget confirmed update
+03:07 +826: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 analytics periods
+03:08 +827: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 category selected
+03:08 +828: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw outcome QUEUED
+03:08 +829: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw outcome PENDING
+03:09 +830: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw outcome SUCCEEDED
+03:10 +831: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw outcome FAILED
+03:10 +832: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw outcome REVERSED
+03:11 +833: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 430200 withdraw outcome SUPERSEDED
+03:11 +834: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape dashboard
+03:11 +835: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape funding amount
+03:12 +836: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape funding review and status
+03:12 +837: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape saved recipients
+03:12 +838: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape bank picker and verification
+03:12 +839: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw amount and review
+03:13 +840: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape budget and allocations
+03:13 +841: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape budget editor
+03:13 +842: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape analytics and categories
+03:14 +843: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape standalone categories
+03:14 +844: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape category chooser
+03:14 +845: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape operation receipt
+03:14 +846: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape wallet recovery
+03:14 +847: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape funding recovery
+03:15 +848: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape activity recovery
+03:15 +849: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape budget recovery
+03:15 +850: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape bank verification error
+03:15 +851: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape budget confirmed update
+03:15 +852: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape analytics periods
+03:15 +853: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape category selected
+03:15 +854: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw outcome QUEUED
+03:16 +855: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw outcome PENDING
+03:16 +856: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw outcome SUCCEEDED
+03:17 +857: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw outcome FAILED
+03:17 +858: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw outcome REVERSED
+03:18 +859: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: landscape withdraw outcome SUPERSEDED
+03:18 +860: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable dashboard
+03:19 +861: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable funding amount
+03:19 +862: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable funding review and status
+03:19 +863: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable saved recipients
+03:20 +864: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable bank picker and verification
+03:20 +865: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw amount and review
+03:20 +866: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable budget and allocations
+03:21 +867: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable budget editor
+03:21 +868: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable analytics and categories
+03:21 +869: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable standalone categories
+03:22 +870: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable category chooser
+03:22 +871: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable operation receipt
+03:22 +872: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable wallet recovery
+03:22 +873: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable funding recovery
+03:22 +874: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable activity recovery
+03:22 +875: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable budget recovery
+03:23 +876: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable bank verification error
+03:23 +877: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable budget confirmed update
+03:23 +878: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable analytics periods
+03:23 +879: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable category selected
+03:23 +880: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw outcome QUEUED
+03:24 +881: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw outcome PENDING
+03:24 +882: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw outcome SUCCEEDED
+03:25 +883: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw outcome FAILED
+03:25 +884: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw outcome REVERSED
+03:26 +885: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: foldable withdraw outcome SUPERSEDED
+03:26 +886: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 dashboard
+03:27 +887: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 funding amount
+03:27 +888: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 funding review and status
+03:27 +889: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 saved recipients
+03:27 +890: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 bank picker and verification
+03:28 +891: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw amount and review
+03:28 +892: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 budget and allocations
+03:28 +893: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 budget editor
+03:29 +894: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 analytics and categories
+03:29 +895: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 standalone categories
+03:29 +896: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 category chooser
+03:29 +897: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 operation receipt
+03:29 +898: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 wallet recovery
+03:30 +899: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 funding recovery
+03:30 +900: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 activity recovery
+03:30 +901: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 budget recovery
+03:30 +902: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 bank verification error
+03:30 +903: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 budget confirmed update
+03:30 +904: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 analytics periods
+03:31 +905: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 category selected
+03:31 +906: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw outcome QUEUED
+03:31 +907: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw outcome PENDING
+03:32 +908: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw outcome SUCCEEDED
+03:32 +909: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw outcome FAILED
+03:32 +910: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw outcome REVERSED
+03:33 +911: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: 320200 withdraw outcome SUPERSEDED
+03:33 +912: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched dashboard
+03:33 +913: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched funding amount
+03:34 +914: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched funding review and status
+03:34 +915: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched saved recipients
+03:34 +916: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched bank picker and verification
+03:34 +917: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw amount and review
+03:35 +918: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched budget and allocations
+03:35 +919: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched budget editor
+03:35 +920: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched analytics and categories
+03:36 +921: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched standalone categories
+03:36 +922: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched category chooser
+03:36 +923: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched operation receipt
+03:36 +924: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched wallet recovery
+03:36 +925: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched funding recovery
+03:36 +926: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched activity recovery
+03:36 +927: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched budget recovery
+03:36 +928: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched bank verification error
+03:37 +929: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched budget confirmed update
+03:37 +930: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched analytics periods
+03:37 +931: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched category selected
+03:37 +932: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw outcome QUEUED
+03:38 +933: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw outcome PENDING
+03:38 +934: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw outcome SUCCEEDED
+03:39 +935: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw outcome FAILED
+03:39 +936: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw outcome REVERSED
+03:40 +937: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched withdraw outcome SUPERSEDED
+03:40 +938: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 dashboard
+03:40 +939: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 funding amount
+03:40 +940: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 funding review and status
+03:41 +941: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 saved recipients
+03:41 +942: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 bank picker and verification
+03:41 +943: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw amount and review
+03:42 +944: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 budget and allocations
+03:42 +945: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 budget editor
+03:42 +946: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 analytics and categories
+03:43 +947: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 standalone categories
+03:43 +948: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 category chooser
+03:43 +949: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 operation receipt
+03:43 +950: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 wallet recovery
+03:43 +951: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 funding recovery
+03:43 +952: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 activity recovery
+03:43 +953: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 budget recovery
+03:43 +954: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 bank verification error
+03:44 +955: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 budget confirmed update
+03:44 +956: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 analytics periods
+03:44 +957: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 category selected
+03:44 +958: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw outcome QUEUED
+03:45 +959: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw outcome PENDING
+03:46 +960: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw outcome SUCCEEDED
+03:46 +961: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw outcome FAILED
+03:47 +962: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw outcome REVERSED
+03:47 +963: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: notched200 withdraw outcome SUPERSEDED
+03:48 +964: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard dashboard
+03:48 +965: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard funding amount
+03:48 +966: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard funding review and status
+03:49 +967: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard saved recipients
+03:49 +968: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard bank picker and verification
+03:49 +969: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw amount and review
+03:50 +970: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard budget and allocations
+03:50 +971: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard budget editor
+03:51 +972: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard analytics and categories
+03:51 +973: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard standalone categories
+03:51 +974: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard category chooser
+03:51 +975: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard operation receipt
+03:52 +976: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard wallet recovery
+03:52 +977: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard funding recovery
+03:52 +978: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard activity recovery
+03:52 +979: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard budget recovery
+03:52 +980: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard bank verification error
+03:53 +981: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard budget confirmed update
+03:53 +982: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard analytics periods
+03:53 +983: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard category selected
+03:53 +984: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw outcome QUEUED
+03:54 +985: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw outcome PENDING
+03:55 +986: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw outcome SUCCEEDED
+03:55 +987: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw outcome FAILED
+03:56 +988: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw outcome REVERSED
+03:56 +989: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: keyboard withdraw outcome SUPERSEDED
+03:57 +990: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/25-wallet-complete_test.dart: (tearDownAll)
+03:57 +990: All tests passed!

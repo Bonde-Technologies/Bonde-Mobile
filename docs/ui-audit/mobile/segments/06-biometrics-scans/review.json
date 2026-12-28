@@ -1,0 +1,151 @@
+{
+  "title": "Face and Fingerprint scan screens",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implementation_complete_visual_review_available",
+  "approval": "pending",
+  "branch": {
+    "name": "feat/mobile-figma-ui-remediation",
+    "base_ref": "main",
+    "base_commit": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "existing_work_checkpoint": "27bcb20",
+    "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
+    "audit_canonical_path": "docs/ui-audit/mobile",
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  },
+  "source_before_commit": "0c8f062",
+  "master_findings": 416,
+  "prior_410_records_preserved": true,
+  "new_findings": [
+    "BIO-030",
+    "BIO-031",
+    "BIO-032",
+    "BIO-033",
+    "BIO-034",
+    "BIO-035"
+  ],
+  "implemented_new_findings": [
+    "BIO-030",
+    "BIO-031",
+    "BIO-032",
+    "BIO-033"
+  ],
+  "remaining_new_findings": [
+    "BIO-034",
+    "BIO-035"
+  ],
+  "scope": "Scan UI/lifecycle only; result styling/settlement and native capability/enrollment reconciliation remain later parts.",
+  "changes": {
+    "BIO-009": "Both headings are explicit 18px Geist600 with 23px line boxes and normal system scaling. Supporting text is 14px Geist with 18px line boxes.",
+    "BIO-010": "Exported Figma portrait356-8441 is used proportionally in a 280px circular viewport. Visible Illustration label and semantics identify it as artwork; the app does not pretend to show a live feed.",
+    "BIO-011": "Face arc is 200px inside the 280px viewport, starts at the top and remains partial before confirmation. Success/failure rings and badges reflect actual mocked/OS outcomes only.",
+    "BIO-012": "Fingerprint outer ring 180px, inner 160px #16161F,56px fine-line Figma asset356-8966 exported at 4x; ring uses#FF6B00. Artwork scales proportionally only when constrained by available width.",
+    "BIO-013": "Remove Spacers/IntrinsicHeight and global compact sizing. Safe, centered 389.6px content cap; 44px Back; grouped header/viewport/instructions with 18px/32px gaps, scrolling on short/large-text views.",
+    "BIO-025": "Scan UI and accessible Retry use explicit Geist. Device-prompt copy is generic to avoid promising a particular OS modality; iOS usage-description/native capability work remains pending.",
+    "BIO-026": "Both scans now use the supplied original-alpha two-bloom background, as setup does. Result-sheet surface/backdrop remains for the next part.",
+    "BIO-030": "Shared scan attempts invalidate late replies on exit/disposal, guard each persistence handoff, block Back during the in-flight server/local commit, and provide a safe root fallback to setup.",
+    "BIO-031": "Pause preparation off-screen. Wait for foreground/current route before prompting and before starting persistence/outcome UI. Once an authorized commit starts, allow it to settle but defer the result/navigation until visible.",
+    "BIO-032": "Consume the result once after dismissal; a running/sheet guard owns retries. Add a visible keyboard/screen-reader-accessible Retry after failure dismissal. Both Back paths retain pushed setup selection.",
+    "BIO-033": "Use the exported portrait clearly labelled Illustration, actual device-prompt copy, distinct preparation/availability/prompt/saving states and a partial decorative arc until a confirmed result. No app camera or fake authentication is introduced.",
+    "BIO-034": "Track for the native enrollment part: define report/local ordering, compensation or reconciliation, re-enrollment and offline retry. Current failures do not show success or hand off Home, and late replies cannot enable local unlock.",
+    "BIO-035": "Add/verify a single-settlement guard for primary, close, barrier and system Back in the next result-sheet fix. Shared scan retry already prevents overlapping attempts; the sheet action itself remains a separate follow-up."
+  },
+  "figma": {
+    "file": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE",
+    "face_frame": "356-7728",
+    "fingerprint_frame": "356-8512",
+    "portrait_image": "356-8441",
+    "face_viewport_container": "356-8272",
+    "fingerprint_ring": "356-8962",
+    "fingerprint_inner": "356-8965",
+    "fingerprint_asset": "356-8966",
+    "fingerprint_arc": "356-8964",
+    "fingerprint_heading": "528-26862",
+    "portrait_export_size": "1024x1024",
+    "fingerprint_export_size": "224x224 (4x56px)",
+    "measured_geometry": "face280/arc200; fingerprint180/inner160/icon56; headings18Geist600 with 23px line boxes"
+  },
+  "assets": [
+    {
+      "path": "assets/icons/biometrics/scan-portrait.png",
+      "sha256": "681a0fc2b0d6128a678a73439257f3c0599e92dd1fdfeac559caf0d7875a4e8c"
+    },
+    {
+      "path": "assets/icons/biometrics/scan-fingerprint.png",
+      "sha256": "47031486be4e95839c456d04adc743d3d4d162949c7d57ae808b075e9e594235"
+    }
+  ],
+  "intentional_differences": [
+    "Portrait is visibly labelled Illustration and uses device-prompt copy; no live camera/face-coordinate capture is claimed",
+    "Preparation, availability checking, OS prompt and saving have distinct honest status copy",
+    "Decorative progress stays partial until a confirmed outcome; Figma automatic success after 1000ms is not treated as verification",
+    "Existing 2800ms preparation timing remains for later BIO-020 native-flow review",
+    "Explicit accessible Retry after failure dismissal and a 44px Back target are retained additions",
+    "Text wraps/scrolls and visual geometry adapts only when width-constrained"
+  ],
+  "verification": {
+    "regression_passed": 156,
+    "focused_flow_passed": 34,
+    "before_matrix_cases": 20,
+    "after_matrix_cases": 20,
+    "additional_failure_capture_cases_before": 2,
+    "additional_failure_capture_cases_after": 2,
+    "before_images": 62,
+    "after_images": 62,
+    "responsive_configurations": [
+      "390x844 text100% safe47/34",
+      "320x568 text100% safe20/0",
+      "360x640 text150% safe24/24",
+      "414x896 text100% safe44/34",
+      "430x932 text200% safe59/34",
+      "568x320 landscape text100% safe0/24",
+      "600x960 foldable text150% safe24/24",
+      "320x568 text200% safe20/0",
+      "844x390 landscape text100% safe0/21 sides44",
+      "844x390 landscape text200% safe0/21 sides44"
+    ],
+    "functional_checks": [
+      "No animation-only success",
+      "Back/root fallback and late availability/auth replies",
+      "Background preparation/availability/auth replies and covered routes",
+      "Authorized in-flight commit settles without background result UI",
+      "Saving Back guard/disposal before late local enable",
+      "Report/local-write failures do not hand off Home",
+      "Accessible Retry and repeated callback guard",
+      "Small/notched/landscape/foldable text scaling and reference geometry"
+    ],
+    "static_analysis": "No issues found",
+    "native_preview_build": true,
+    "normal_android_debug_build": true,
+    "native": {
+      "platform": "Pixel_7 read-only emulator Android17/API37",
+      "passed": 8,
+      "checks": [
+        "Before face native scan rendered with actual fonts, artwork and safe areas",
+        "Before fingerprint native scan rendered with actual fonts, artwork and safe areas",
+        "After face native scan rendered with actual fonts, artwork and safe areas",
+        "Face direct scan Back returns safely to setup",
+        "After fingerprint native scan rendered with actual fonts, artwork and safe areas",
+        "Fingerprint direct scan Back returns safely to setup",
+        "Setup-selected Fingerprint scan system Back preserves the selected method",
+        "Setup-selected Face scan system Back preserves the selected method"
+      ],
+      "scope": "Isolated UI/navigation preview. Availability never resolves, authentication/enrollment throw if called, and ApiClient is a mock with no network construction. No OS prompt, account or real enrollment operation.",
+      "ios_runtime": "unavailable_on_Linux",
+      "physical_device": false,
+      "emulator_cleanup": "Stopped owned read-only emulator after checks"
+    }
+  },
+  "limitations": [
+    "No real OS biometric authentication, account, network enrollment or camera operation was performed for preview/test evidence",
+    "iOS runtime and physical-device behavior remain unverified",
+    "Device modality support/accurate metadata, unavailable/not-enrolled/lockout handling and native prompt timing remain BIO-020,023–025",
+    "BIO-034: server/local partial-failure reconciliation remains pending; current failure does not show success",
+    "BIO-035: result primary settlement is a source-observed follow-up to reproduce/fix next",
+    "Result sheets retain existing styling and opaque backdrop until the next part",
+    "Before widget text may use test-renderer fallback; native pairs show actual fonts",
+    "Ten representative configurations do not certify every device; test totals overlap"
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-biometrics-results.md",
+  "review_page": "review.html"
+}

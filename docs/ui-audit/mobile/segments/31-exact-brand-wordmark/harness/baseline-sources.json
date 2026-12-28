@@ -1,0 +1,14 @@
+{
+  "baseline": "b0ea8ab",
+  "import_policy": "Baseline bodies unchanged;relative imports relocate to production package dependencies.",
+  "sources": {
+    "lib/features/profile/presentation/support_screens.dart": {
+      "source_sha256": "1a15667f83328022121638192184782ddd6c87137f0d1bcbab42a637fda1d5a5",
+      "archive_sha256": "f9f5be0afe1786be1311a39ab198de2cb8be04ff5590b13de8a0f4f44dc95cd0"
+    },
+    "lib/features/transactions/presentation/transaction_receipt_screen.dart": {
+      "source_sha256": "a4b78b0aa78474d4ea812bec30d67b39a7e0badd7f6307236e2906a932c8ef3b",
+      "archive_sha256": "23d4a0c533b0849992a5786b5f9603da887a0920b198ec3630e6fe648833382b"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual renewal opens guidance without cancellation command
+00:03 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: cancel race retains authoritative success and purchase identity
+00:04 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: unknown cancellation retains order until explicit status read
+00:05 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: confirmed cancellation clears ID and creates a fresh explicit intent
+00:05 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: pending cancellation disables duplicate controls
+00:05 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: selected packs expose checked semantics and empty catalogue guidance
+00:06 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: changed payment method clears verified cancelled order
+00:06 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:07 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: removed pack selection cannot continue after refreshed return
+00:08 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing history retains a completed cancellation race
+00:08 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: uncertain subscription cancellation requires a status read
+00:09 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual guidance remains available after a legacy cancellation flag
+00:30 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:34 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: uncompleted setup times out and late completion cannot load checkout
+00:34 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: background conceals provider and cannot revive checkout
+00:34 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: captured opening lease rejects account revision before mount
+00:35 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: explicit port return and unrelated destinations are blocked
+00:35 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: covering and uncovering checkout does not revive the provider
+00:36 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: page load without a finished callback reaches bounded recovery
+00:37 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: failed navigation presents persistent recovery
+00:37 +20: All tests passed!

@@ -1,0 +1,134 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart
+00:00 +0: 390 permission introduction
+00:02 +1: 390 feed all unread
+00:04 +2: 390 feed empty
+00:04 +3: 390 feed failure
+00:04 +4: 390 permission retry
+00:05 +5: 390 read alert keeps review
+00:06 +6: 390 read failure preserves notification
+00:06 +7: 390 count outage
+00:07 +8: 390 read all busy
+00:07 +9: 390 full generic message
+00:08 +10: 390 pagination pending
+00:09 +11: 390 pagination failure
+00:09 +12: 320 permission introduction
+00:09 +13: 320 feed all unread
+00:10 +14: 320 feed empty
+00:10 +15: 320 feed failure
+00:10 +16: 320 permission retry
+00:10 +17: 320 read alert keeps review
+00:11 +18: 320 read failure preserves notification
+00:11 +19: 320 count outage
+00:11 +20: 320 read all busy
+00:12 +21: 320 full generic message
+00:12 +22: 320 pagination pending
+00:13 +23: 320 pagination failure
+00:13 +24: 360150 permission introduction
+00:13 +25: 360150 feed all unread
+00:14 +26: 360150 feed empty
+00:14 +27: 360150 feed failure
+00:14 +28: 360150 permission retry
+00:14 +29: 360150 read alert keeps review
+00:15 +30: 360150 read failure preserves notification
+00:15 +31: 360150 count outage
+00:15 +32: 360150 read all busy
+00:16 +33: 360150 full generic message
+00:17 +34: 360150 pagination pending
+00:17 +35: 360150 pagination failure
+00:18 +36: 414 permission introduction
+00:18 +37: 414 feed all unread
+00:18 +38: 414 feed empty
+00:19 +39: 414 feed failure
+00:19 +40: 414 permission retry
+00:19 +41: 414 read alert keeps review
+00:19 +42: 414 read failure preserves notification
+00:19 +43: 414 count outage
+00:20 +44: 414 read all busy
+00:20 +45: 414 full generic message
+00:20 +46: 414 pagination pending
+00:21 +47: 414 pagination failure
+00:21 +48: 430200 permission introduction
+00:21 +49: 430200 feed all unread
+00:22 +50: 430200 feed empty
+00:22 +51: 430200 feed failure
+00:22 +52: 430200 permission retry
+00:22 +53: 430200 read alert keeps review
+00:23 +54: 430200 read failure preserves notification
+00:23 +55: 430200 count outage
+00:23 +56: 430200 read all busy
+00:24 +57: 430200 full generic message
+00:24 +58: 430200 pagination pending
+00:24 +59: 430200 pagination failure
+00:25 +60: landscape permission introduction
+00:25 +61: landscape feed all unread
+00:25 +62: landscape feed empty
+00:25 +63: landscape feed failure
+00:25 +64: landscape permission retry
+00:26 +65: landscape read alert keeps review
+00:26 +66: landscape read failure preserves notification
+00:26 +67: landscape count outage
+00:26 +68: landscape read all busy
+00:27 +69: landscape full generic message
+00:27 +70: landscape pagination pending
+00:27 +71: landscape pagination failure
+00:28 +72: foldable permission introduction
+00:28 +73: foldable feed all unread
+00:29 +74: foldable feed empty
+00:29 +75: foldable feed failure
+00:29 +76: foldable permission retry
+00:29 +77: foldable read alert keeps review
+00:30 +78: foldable read failure preserves notification
+00:30 +79: foldable count outage
+00:30 +80: foldable read all busy
+00:30 +81: foldable full generic message
+00:31 +82: foldable pagination pending
+00:31 +83: foldable pagination failure
+00:31 +84: 320200 permission introduction
+00:31 +85: 320200 feed all unread
+00:32 +86: 320200 feed empty
+00:32 +87: 320200 feed failure
+00:32 +88: 320200 permission retry
+00:32 +89: 320200 read alert keeps review
+00:32 +90: 320200 read failure preserves notification
+00:33 +91: 320200 count outage
+00:33 +92: 320200 read all busy
+00:33 +93: 320200 full generic message
+00:33 +94: 320200 pagination pending
+00:34 +95: 320200 pagination failure
+00:34 +96: notched permission introduction
+00:34 +97: notched feed all unread
+00:35 +98: notched feed empty
+00:35 +99: notched feed failure
+00:35 +100: notched permission retry
+00:36 +101: notched read alert keeps review
+00:36 +102: notched read failure preserves notification
+00:36 +103: notched count outage
+00:36 +104: notched read all busy
+00:37 +105: notched full generic message
+00:37 +106: notched pagination pending
+00:37 +107: notched pagination failure
+00:37 +108: notched200 permission introduction
+00:38 +109: notched200 feed all unread
+00:38 +110: notched200 feed empty
+00:38 +111: notched200 feed failure
+00:38 +112: notched200 permission retry
+00:39 +113: notched200 read alert keeps review
+00:39 +114: notched200 read failure preserves notification
+00:39 +115: notched200 count outage
+00:39 +116: notched200 read all busy
+00:40 +117: notched200 full generic message
+00:40 +118: notched200 pagination pending
+00:40 +119: notched200 pagination failure
+00:40 +120: keyboard permission introduction
+00:41 +121: keyboard feed all unread
+00:41 +122: keyboard feed empty
+00:42 +123: keyboard feed failure
+00:42 +124: keyboard permission retry
+00:42 +125: keyboard read alert keeps review
+00:42 +126: keyboard read failure preserves notification
+00:42 +127: keyboard count outage
+00:43 +128: keyboard read all busy
+00:43 +129: keyboard full generic message
+00:43 +130: keyboard pagination pending
+00:43 +131: keyboard pagination failure
+00:44 +132: All tests passed!

@@ -1,6 +1,7 @@
 import 'package:bonde/core/services/biometric_service.dart';
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:bonde/features/passcode/presentation/enter_passcode_screen.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
@@ -13,7 +14,10 @@ void registerFinanceConfirmation() {
   final services = GetIt.instance;
   if (!services.isRegistered<PasscodeRepository>()) {
     final passcodes = _Passcodes();
-    when(() => passcodes.validate('1234')).thenAnswer((_) async {});
+    registerFallbackValue(CancelToken());
+    when(
+      () => passcodes.validate('1234', cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
     services.registerSingleton<PasscodeRepository>(passcodes);
   }
   if (!services.isRegistered<BiometricService>()) {

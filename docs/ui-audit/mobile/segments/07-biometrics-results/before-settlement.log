@@ -1,0 +1,4 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/07-biometrics-results/harness/before_settlement_test.dart
+00:00 +0: baseline repeated primary activates twice
+Reproduced: duplicate primary callback count=2; underlying owner visible=false; base visible=true
+00:01 +1: All tests passed!

@@ -8,7 +8,6 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
-import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/auth/presentation/verify_email_screen.dart';
@@ -74,6 +73,8 @@ class _RecordingApiClient extends ApiClient {
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   final List<String> postedPaths = <String>[];
   Object? nextError;
+  Object? resendToken = 'reg-token-123';
+  bool verifiedReply = true;
 
   @override
   Future<Response<T>> get<T>(
@@ -116,14 +117,14 @@ class _RecordingApiClient extends ApiClient {
     final Map<String, dynamic> body = switch (path) {
       Endpoints.authResendVerificationOtp => <String, dynamic>{
         'status': 'sent',
-        'registrationToken': 'reg-token-123',
+        'registrationToken': resendToken,
       },
       Endpoints.authLogin => <String, dynamic>{
         'accessToken': 'access-token-123',
         'refreshToken': 'refresh-token-123',
         'expiresIn': 900,
       },
-      _ => <String, dynamic>{'status': 'verified'},
+      _ => <String, dynamic>{'verified': verifiedReply},
     };
     final result = Response<T>(
       requestOptions: RequestOptions(path: path),
@@ -167,6 +168,7 @@ class _Harness {
         GoRoute(
           path: AppRoutes.verifyEmail,
           builder: (_, state) => VerifyEmailScreen(
+            clock: tester.binding.clock.now,
             email: state.uri.queryParameters['email'] ?? '',
             registrationToken: state.uri.queryParameters['token'],
             bloc: bloc,
@@ -281,7 +283,7 @@ void main() {
         tester.widget<FilledButton>(find.byType(FilledButton));
     expect(verifyButton().enabled, isFalse);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
     await tester.pump();
     expect(harness.apiClient.postedBodies, isEmpty);
 
@@ -297,7 +299,7 @@ void main() {
       final harness = await pumpScreen(tester, registrationToken: 'reg-token');
       await fillDigits(tester, '8201');
 
-      await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 600));
@@ -324,7 +326,7 @@ void main() {
     );
     await fillDigits(tester, '8201');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -352,7 +354,7 @@ void main() {
     );
     await fillDigits(tester, '9999');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -394,4 +396,57 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+  for (final malformed in [null, ' ', 42]) {
+    testWidgets(
+      'malformed resend token $malformed never enables verification and remains retryable',
+      (tester) async {
+        final harness = await pumpScreen(
+          tester,
+          registrationToken: 'reg-token',
+        );
+        harness.apiClient.resendToken = malformed;
+        await tester.pump(const Duration(seconds: 60));
+        await tester.tap(find.text('Resend code'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Could not prepare email verification. Please request a new code.',
+          ),
+          findsOneWidget,
+        );
+        expect(
+          tester
+              .widget<FilledButton>(find.widgetWithText(FilledButton, 'Verify'))
+              .onPressed,
+          isNull,
+        );
+        expect(
+          tester
+              .widget<TextButton>(find.widgetWithText(TextButton, 'Send code'))
+              .onPressed,
+          isNotNull,
+        );
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+  testWidgets('unconfirmed email verification response does not advance', (
+    tester,
+  ) async {
+    final harness = await pumpScreen(tester, registrationToken: 'reg-token');
+    harness.apiClient.verifiedReply = false;
+    await fillDigits(tester, '8201');
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Could not confirm email verification. Please try again.'),
+      findsOneWidget,
+    );
+    expect(find.text('Verify Your Email'), findsOneWidget);
+    expect(
+      harness.apiClient.postedPaths.where((x) => x == Endpoints.authLogin),
+      isEmpty,
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
 }

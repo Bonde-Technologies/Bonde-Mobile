@@ -1,0 +1,6 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/25-wallet-complete/harness/baseline_regressions_test.dart
+00:00 +0: baseline duplicate Continue starts two fee lookups
+00:02 +1: baseline pending approval is labelled Successful
+00:02 +2: baseline activity failure becomes empty successful history
+00:03 +3: baseline withdrawal ignores inactive finance scope before quote
+00:03 +4: All tests passed!

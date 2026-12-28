@@ -1,0 +1,96 @@
+{
+  "segment": "Mobile integration and final sign-off",
+  "status": "eight_fixes_implemented_INT009_and_release_gates_open",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "baseline_commit": "7e3a5c2",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "canonical_findings": 471,
+  "prior_objects_exact": 462,
+  "source_sha256": {
+    "lib/app.dart": "f7a300a749db719b4b03d11683f6f4c5f0fc5eb7555c73af4c13c14b1d108e70",
+    "lib/core/network/api_client.dart": "3d4d231c4268a393f1af1ebca31cb808297d1d979a0ab595cdfe2b9d74b37cee",
+    "lib/core/network/auth_interceptor.dart": "6d7e384a3f312c1d3a21f759cd24c32734e740b3e405ac70ce11283afc5b4d83",
+    "lib/core/network/dio_provider.dart": "8e5527ee1626f6c9a880dc739915f6ec43722640dbe154b687f6278f1ccfbe0a",
+    "lib/core/network/request_session.dart": "434d385425b2db46c7901e2d4fb17bea7469e335509371dd8c2def08817b5c86",
+    "lib/core/network/token_refresh_interceptor.dart": "8362bca5d49add61ac6f0bcbdcb5fea4060f47543728a9f93dea89d0a861d729",
+    "lib/core/router/app_router.dart": "2fc8dab8361e4c02b719631d22b08a38025610d64b528f05971bcc6df9a706d7",
+    "lib/core/router/session_branch.dart": "9164deaa931026488983003f0035c5bf287648eb691f7be898be659369327b3e",
+    "lib/core/router/session_destination.dart": "c663f88e744b3f256dfcb6bd7297b851af7a60f1a57be0dc4f239e327c0176b6",
+    "lib/core/storage/token_storage.dart": "9cd9b298fde9e86406a66ccd55df5ddfaaa21f9895b0de14d924b23a06a78cd9",
+    "lib/core/widgets/bonde_app_text_scaling.dart": "74cd9993a7bf47d0fbc3bdfdef30044583f9882f468f3ae4a5be65720a194438",
+    "lib/features/auth/presentation/session_cubit.dart": "141653e4ce0d6dd8a4a962fcd3c1ea417e7799059d0ca46131c280b66d5607c4"
+  },
+  "capture_count": 396,
+  "configuration_count": 11,
+  "checks": {
+    "full_suite": {
+      "passed": 1944,
+      "skipped": 2,
+      "skipped_reason": "Existing dev/prod QA app-lock override tests require BONDE_TEST_DISABLE_APP_LOCK=true; default production-lock configuration retains those skips.",
+      "failed": 0,
+      "log": "checks/full-suite-current.log",
+      "resolution": "Initial run stopped at the command time limit after1472 passes and3 API-processing mock failures. Updated Dio matchers pass. A second run compiled while the keyboard assertion was being corrected and was superseded. This final complete run uses settled source, preserved IME behavior and cleanup guards."
+    },
+    "final_network": {
+      "passed": 11,
+      "log": "checks/final-network.log"
+    },
+    "targeted_with_baseline_reproductions": {
+      "passed": 33,
+      "log": "checks/targeted-regressions.log",
+      "note": "Historical targeted run:21 navigation/session cases,6 initial network cases,1 logout case,5 archive reproductions. Final full-suite run supersedes current tests, including preserved original keyboard behavior; final network run adds two cleanup guards."
+    },
+    "new_integration_regressions": {
+      "passed": 33,
+      "included_in_full_suite": true,
+      "scope": "21 router/policy,8 request/refresh cleanup,1 logout ownership,3 storage ordering cases"
+    },
+    "final_router": {
+      "passed": 21,
+      "log": "checks/final-router.log"
+    },
+    "storage_and_biometric_cleanup": {
+      "passed": 9,
+      "log": "checks/storage-regressions.log"
+    },
+    "captures": {
+      "passed": 132,
+      "images_per_phase": 198,
+      "configurations": 11,
+      "log": "checks/captures.log",
+      "strict_after_render_and_hit_testing": true,
+      "final_after_recapture": {
+        "passed": 66,
+        "log": "checks/capture-after-final.log",
+        "note": "Recaptured after preserving the original correct keyboard resizing."
+      }
+    },
+    "static_analysis": {
+      "result": "No issues found",
+      "log": "checks/analysis.log"
+    },
+    "development_android_build": {
+      "result": "passed",
+      "log": "checks/android-build.log"
+    },
+    "native_preview": {
+      "result": "unverified_launch",
+      "log": "native/launch-runtime.log",
+      "surface": "native/launch-unverified.png"
+    }
+  },
+  "limitations": [
+    "Public OS HTTPS links are unregistered; INT-009 remains open.",
+    "Synthetic full-shell widget captures simulate insets/scaling and omit native keyboard/system UI.",
+    "Native preview did not reach a stable Flutter screen; no native pass is claimed.",
+    "Physical/iOS,permissions/share and authorized provider lifecycle outcomes remain gates.",
+    "C01–C05, exact wordmark assets and unsupported integration contracts are not globally closed."
+  ],
+  "next_scope": "docs/ui-audit/mobile/next-segment-mobile-release-gates.md",
+  "apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "bytes": 252900165,
+    "sha256": "efe820a12c458fc7f00391921fb60884197e2edcfb4f3d1a1f2c3d5f2b34f919"
+  }
+}

@@ -4,8 +4,7 @@ import 'package:flutter/widgets.dart';
 
 /// Design-baseline, capped scaling for Bonde.
 ///
-/// Layout is authored against [designSize] (390×844), then rendered at
-/// [compactScale] to keep the original proportions with less visual bulk.
+/// Layout uses the authored Figma values at [designSize] (390×844).
 /// Smaller phones still adapt down; larger phones and tablets gain room
 /// instead of enlarging every component. Typography keeps a readable floor
 /// and leaves the platform's accessibility text scaling untouched.
@@ -21,9 +20,6 @@ abstract final class BondeMetrics {
 
   /// Narrowest fully-supported device (iPhone SE class).
   static const double minRealWidth = 320;
-
-  /// Compact density shared by typography, spacing, icons and surfaces.
-  static const double compactScale = 0.9;
 
   /// Beyond the design viewport, components stop growing.
   static const double maxRealWidth = 390;
@@ -47,10 +43,10 @@ abstract final class BondeMetrics {
   );
 
   static double _scaleWidth(BuildContext context) =>
-      _cappedSize(context).width / designSize.width * compactScale;
+      _cappedSize(context).width / designSize.width;
 
   static double _scaleHeight(BuildContext context) =>
-      _cappedSize(context).height / designSize.height * compactScale;
+      _cappedSize(context).height / designSize.height;
 
   /// Radius scale keeps round shapes round (uses the smaller axis).
   static double _scaleRadius(BuildContext context) =>
@@ -67,11 +63,7 @@ abstract final class BondeMetrics {
   static double r(BuildContext context, double dp) =>
       dp * _scaleRadius(context);
 
-  /// Compacts larger type while preserving existing small captions.
-  static double compactFontSize(double dp) =>
-      math.min(dp, math.max(12, dp * compactScale));
-
-  /// Main bottom-sheet illustrations stay prominent at compact UI density.
+  /// Main bottom-sheet illustrations stay prominent on smaller screens.
   /// Use width alone so short screens keep the same icon proportions.
   static double sheetIconSize(BuildContext context) =>
       (112 * _cappedSize(context).width / designSize.width).clamp(96, 112);
@@ -79,7 +71,7 @@ abstract final class BondeMetrics {
   /// Scales type independently of layout so small labels remain readable.
   static double sp(BuildContext context, double dp) => math.max(
     math.min(dp, 12),
-    compactFontSize(dp) * (_cappedSize(context).width / designSize.width),
+    dp * (_cappedSize(context).width / designSize.width),
   );
 
   /// The platform font scale as a plain multiplier (1.0 at the system default).

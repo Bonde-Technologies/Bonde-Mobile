@@ -147,6 +147,44 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'compact selection opens one details route and Back restores results',
+    (tester) async {
+      final routes = _Routes();
+      final speaker = Map<String, dynamic>.of(item)..['title'] = 'Speaker';
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          navigatorObservers: [routes],
+          home: Scaffold(body: ChatDiscoveryList(results: [item, speaker])),
+        ),
+      );
+      final tap = tester
+          .widget<InkWell>(
+            find
+                .ancestor(
+                  of: find.text('Speaker'),
+                  matching: find.byType(InkWell),
+                )
+                .first,
+          )
+          .onTap!;
+      tap();
+      tap();
+      await tester.pumpAndSettle();
+      expect(
+        routes.pushed.where(
+          (route) => route.settings.name == '/chat/item-details',
+        ),
+        hasLength(1),
+      );
+      expect(find.text('Item details'), findsOneWidget);
+      await tester.tap(find.byTooltip('Back to chat'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ChatDiscoveryList), findsOneWidget);
+      expect(find.byType(ChatItemDetailsScreen), findsNothing);
+    },
+  );
   for (final multiple in [false, true]) {
     testWidgets(
       '${multiple ? 'multiple' : 'single'} item opens its own merchant product page',
@@ -171,11 +209,19 @@ void main() {
               ? find.text('Speaker')
               : find.text('View item in merchant browser'),
         );
+        if (multiple) {
+          expect(routes.pushed.last.settings.name, '/chat/item-details');
+          expect(routes.pushed.last.settings.arguments, speaker['url']);
+          await tester.pumpAndSettle();
+          expect(find.text('Item details'), findsOneWidget);
+          expect(find.text('Speaker').hitTestable(), findsOneWidget);
+          await tester.tap(find.text('View item in merchant browser'));
+        }
         final route = routes.pushed.last as MaterialPageRoute;
         expect(route.settings.name, '/merchant/item');
         expect(route.settings.arguments, speaker['url']);
         final destination =
-            route.builder(tester.element(find.byType(ChatDiscoveryList)))
+            route.builder(tester.element(find.byType(Scaffold).last))
                 as MerchantBrowserScreen;
         expect(destination.url, speaker['url']);
         expect(find.byType(BottomSheet), findsNothing);

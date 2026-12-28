@@ -1,0 +1,384 @@
+Browser tab: 1, Title: "BONDE – Figma", URL: "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=165-5651&t=goomkmUvFKFxVCgi-0".
+0 AXWebArea BONDE – Figma, URL: figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=165-5651&t=goomkmUvFKFxVCgi-0
+	1 container react-page
+		2 container
+			3 container fullscreen-root
+				4 container (opacity: 0) Figma Design, 1 item selected
+			5 text Screenreader support for the board is currently disabled. To enable it via Accessibility settings, press Ctrl+K, type Accessibility Settings, and press Enter. To see available keyboard shortcuts, enter Ctrl+Shift+Question mark .
+			6 container Comments on canvas
+				7 button Create new comment
+			8 container Left sidebar
+				9 toolbar Navigation Bar
+					10 container
+						11 pop up button (collapsed) Description: Main menu, ID: :r9:-trigger, Secondary Actions: Expand
+							12 image
+					13 button (expanded) Description: File, Secondary Actions: Collapse
+						14 image
+						15 text File
+					16 pop up button (collapsed) Description: Agents, Secondary Actions: Expand
+						17 text Agents
+					18 pop up button (collapsed) Description: Review library updates, Secondary Actions: Expand
+				19 container left-panel-container
+					20 container
+						21 button BONDE, file name
+						22 text File name
+						23 pop up button (collapsed) Description: Edit file menu, ID: :re:, Secondary Actions: Expand
+						24 button Minimize UI
+						25 heading Pages Find, Value: 2
+							26 button (expanded) Pages, Secondary Actions: Collapse
+							27 button Description: Find, ID: canvas-search-icon-button
+						28 container
+							29 table
+								30 row (selectable) The UI Ready for dev
+									31 cell
+										32 button The UI Ready for dev
+											33 text The UI
+											34 image Ready for dev
+								35 row (selectable) Design System
+									36 cell
+										37 button Design System
+								38 row (selectable) Sandbox
+									39 cell
+										40 button Sandbox
+							41 slider Description: Resize handle, Value: 100
+						42 heading Layers Collapse layers, Value: 2
+							43 button (expanded) Layers, Secondary Actions: Collapse
+							307 button Collapse layers
+						44 table
+							45 container
+								106 row (selectable, collapsed) Shot 1, Secondary Actions: Expand
+									107 container
+										108 cell
+											109 text Shot 1
+								110 row (selectable, collapsed) Card 1, Secondary Actions: Expand
+									111 container
+										112 cell
+											113 text Card 1
+								114 row (selectable, collapsed) Favvvvvvv, Secondary Actions: Expand
+									115 container
+										116 cell
+											117 text Favvvvvvv
+								118 row (selectable, collapsed) Frame 1618871351, Secondary Actions: Expand
+									119 container
+										120 cell
+											121 text Frame 1618871351
+								122 row (selectable, collapsed) Frame 1618871350, Secondary Actions: Expand
+									123 container
+										124 cell
+											125 text Frame 1618871350
+								126 row (selectable, collapsed) Frame 1618871305, Secondary Actions: Expand
+									127 container
+										128 cell
+											129 text Frame 1618871305
+								130 row (selectable, collapsed) Background blur, Secondary Actions: Expand
+									131 container
+										132 cell
+											133 text Background blur
+								134 row (selectable, collapsed) Hero section, Secondary Actions: Expand
+									135 container
+										136 cell
+											137 text Hero section
+								138 row (selectable, collapsed) Hero section, Secondary Actions: Expand
+									139 container
+										140 cell
+											141 text Hero section
+								142 row (selectable, collapsed) Profilr/Setting, Secondary Actions: Expand
+									143 container
+										144 cell
+											145 text Profilr/Setting
+								146 row (selectable, collapsed) Agent card, Secondary Actions: Expand
+									147 container
+										148 cell
+											149 text Agent card
+								150 row (selectable, collapsed) Email Template, Secondary Actions: Expand
+									151 container
+										152 cell
+											153 text Email Template
+								154 row (selectable, collapsed) Component, Secondary Actions: Expand
+									155 container
+										156 cell
+											157 text Component
+								158 row (selectable, collapsed) Notification, Secondary Actions: Expand
+									159 container
+										160 cell
+											161 text Notification
+								162 row (selectable, collapsed) Wallet, Secondary Actions: Expand
+									163 container
+										164 cell
+											165 text Wallet
+								166 row (selectable, collapsed) Transaction Deails/ Receipt, Secondary Actions: Expand
+									167 container
+										168 cell
+											169 text Transaction Deails/ Receipt
+								170 row (selectable, collapsed) Transaction, Secondary Actions: Expand
+									171 container
+										172 cell
+											173 text Transaction
+								174 row (selectable, collapsed) Approval Center(Biometric Verification), Secondary Actions: Expand
+									175 container
+										176 cell
+											177 text Approval Center(Biometric Verification)
+								178 row (selectable, collapsed) Approval Center, Secondary Actions: Expand
+									179 container
+										180 cell
+											181 text Approval Center
+								182 row (selectable, collapsed) Note, Secondary Actions: Expand
+									183 container
+										184 cell
+											185 text Note
+								186 row (selectable, collapsed) AI, Secondary Actions: Expand
+									187 container
+										188 cell
+											189 text AI
+								190 row (selectable, collapsed) Home(Empty), Secondary Actions: Expand
+									191 container
+										192 cell
+											193 text Home(Empty)
+								194 row (selectable, collapsed) Home, Secondary Actions: Expand
+									195 container
+										196 cell
+											197 text Home
+								198 row (selectable, collapsed) verification, Secondary Actions: Expand
+									199 container
+										200 cell
+											201 text verification
+								202 row (selectable, collapsed) Forgot Password, Secondary Actions: Expand
+									203 container
+										204 cell
+											205 text Forgot Password
+								206 row (selectable, expanded) Login&Signup, Secondary Actions: Collapse
+									207 container
+										208 cell
+											209 text Login&Signup
+								308 row (selectable, collapsed) Sign up (Filled), Secondary Actions: Expand
+									309 container
+										310 cell
+											311 text Sign up (Filled)
+								312 row (selectable, expanded) Sign up (Empty), Secondary Actions: Collapse
+									313 container
+										314 cell
+											315 text Sign up (Empty)
+								316 row (selectable) FIXED
+									317 cell
+										318 text FIXED
+								319 row (selectable, collapsed) Home Indicator, Secondary Actions: Expand
+									320 container
+										321 cell
+											322 text Home Indicator
+								323 row (selectable) SCROLLS
+									324 cell
+										325 text SCROLLS
+								326 row (selectable, expanded) Frame 7, Secondary Actions: Collapse
+									327 container
+										328 cell
+											329 text Frame 7
+								378 row (selectable, collapsed) Status Bar, Secondary Actions: Expand
+									379 container
+										380 cell
+											381 text Status Bar
+								382 row (selectable, expanded) Frame 1618871263, Secondary Actions: Collapse
+									383 container
+										384 cell
+											385 text Frame 1618871263
+								386 row (selectable, collapsed) Bonde_Orange 1, Secondary Actions: Expand
+									387 container
+										388 cell
+											389 text Bonde_Orange 1
+								390 row (selectable, expanded) Frame, Secondary Actions: Collapse
+									391 container
+										392 cell
+											393 text Frame
+								394 row (selectable, expanded) Frame, Secondary Actions: Collapse
+									395 container
+										396 cell
+											397 text Frame
+								398 row (selected) Sign Up
+									399 container
+										400 cell
+											401 text Sign Up
+								402 row (selectable) Let’s Create your account
+									403 container
+										404 cell
+											405 text Let’s Create your account
+								406 row (selectable, collapsed) Frame, Secondary Actions: Expand
+									407 container
+										408 cell
+											409 text Frame
+								410 row (selectable, collapsed) Frame, Secondary Actions: Expand
+									411 container
+										412 cell
+											413 text Frame
+								330 row (selectable, collapsed) Background blur, Secondary Actions: Expand
+									331 container
+										332 cell
+											333 text Background blur
+								334 row (selectable, collapsed) Login(Filled), Secondary Actions: Expand
+									335 container
+										336 cell
+											337 text Login(Filled)
+								338 row (selectable, collapsed) Login(Empty), Secondary Actions: Expand
+									339 container
+										340 cell
+											341 text Login(Empty)
+								342 row (selectable, collapsed) KYC, Secondary Actions: Expand
+									343 container
+										344 cell
+											345 text KYC
+								346 row (selectable, collapsed) Passcode, Secondary Actions: Expand
+									347 container
+										348 cell
+											349 text Passcode
+								350 row (selectable, collapsed) Biometrics, Secondary Actions: Expand
+									351 container
+										352 cell
+											353 text Biometrics
+								354 row (selectable, collapsed) Onboarding, Secondary Actions: Expand
+									355 container
+										356 cell
+											357 text Onboarding
+								358 row (selectable) Brand mark
+									359 container
+										360 cell
+											361 text Brand mark
+								362 row (selectable, collapsed) Landing page(Mobile), Secondary Actions: Expand
+									363 container
+										364 cell
+											365 text Landing page(Mobile)
+								366 row (selectable, collapsed) Website (Desktop), Secondary Actions: Expand
+									367 container
+										368 cell
+											369 text Website (Desktop)
+								370 row (selectable, collapsed) Splash screen, Secondary Actions: Expand
+									371 container
+										372 cell
+											373 text Splash screen
+								374 row (selectable, collapsed) Transaction detail · In progress, Secondary Actions: Expand
+									375 container
+										376 cell
+											377 text Transaction detail · In progress
+					210 slider Description: Resize handle, Value: 240
+			211 container Right sidebar
+				212 container
+					213 container
+						214 pop up button (collapsed) Description: Multiplayer tools, ID: self-avatar-with-tools-container, Secondary Actions: Expand
+							215 image
+						216 container Prototype view
+							217 button Description: Present, ID: :r10:
+							218 pop up button (collapsed) Description: Prototype view, ID: :rv:, Secondary Actions: Expand
+						219 button Share
+						220 tab group
+							221 tab (selectable, settable, boolean) Comments, Value: 0, ID: tab:r13:-3-trigger
+							222 tab (selected, settable, boolean) Properties, Value: 1, ID: tab:r13:-2-trigger
+						223 pop up button (collapsed) Description: 91%, zoom and view options, ID: :r16:, Secondary Actions: Expand
+							224 text 91%
+							225 image
+						414 container
+							415 container
+								416 text Get coding, faster
+								417 button Close
+								418 image Mock box model and css code snippet
+								419 text Dev Mode simplifies handoff, speeds up inspection, and integrates with tools like VS Code and Storybook.
+								420 button Request access
+								421 container Text
+								422 text Text
+								423 button Sign Up
+								424 container properties-inspection-panel
+									425 heading Layout, Value: 3
+										426 text Layout
+									427 button Copy
+									428 button Copy Width: 357.6px
+										429 container Width
+											430 text Width
+										431 container 357.6px
+											432 text 357.6px
+									433 button Copy Height: 39px
+										434 container Height
+											435 text Height
+										436 container 39px
+											437 text 39px
+								438 container content-inspection-panel
+									439 heading Content, Value: 3
+										440 text Content
+									441 button Copy
+									442 button Sign Up
+										443 text Sign Up
+								444 container typography-inspection-panel
+									445 heading Typography, Value: 3
+										446 text Typography
+									447 button Copy
+									448 button Copy Font: Geist
+										449 container Font
+											450 text Font
+										451 container Geist
+											452 text Geist
+									453 button Copy Weight: 700
+										454 container Weight
+											455 text Weight
+										456 container 700
+											457 text 700
+									458 button Copy Style: Bold
+										459 container Style
+											460 text Style
+										461 container Bold
+											462 text Bold
+									463 button Copy Size: 30px
+										464 container Size
+											465 text Size
+										466 container 30px
+											467 text 30px
+									468 button Copy Line height: 100%
+										469 container Line height
+											470 text Line height
+										471 container 100%
+											472 text 100%
+									473 button Copy Letter spacing: 0%
+										474 container Letter spacing
+											475 text Letter spacing
+										476 container 0%
+											477 text 0%
+									478 button Copy Horizontal alignment: Center
+										479 container Horizontal alignment
+											480 text Horizontal alignment
+										481 container Center
+											482 text Center
+								483 container colors-inspection-panel
+									484 heading Colors, Value: 3
+										485 text Colors
+									486 text Color format
+									487 combo box (collapsed) Color format, Value: Hex, ID: :ra2:, Secondary Actions: Expand
+										488 text Hex
+										489 image
+									490 button Copy
+									491 button Neturals/Slate/White Neturals/Slate/White
+										492 container
+											493 container Neturals/Slate/White
+											494 button Neturals/Slate/White
+												495 container Neturals/Slate/White
+													496 text Neturals/Slate/White
+									497 button #FFFFFF
+										498 text #FFFFFF
+								499 container
+									500 button Export
+									501 button Add export settings
+					287 slider Description: Resize handle, Value: 241
+		288 container Application toolbar
+			289 toolbar Editor
+				290 checkbox Description: Move, Value: 1
+					291 image
+				292 checkbox Description: Hand tool, Value: 0
+					293 image
+				294 checkbox Description: Comment (6 unread), Value: 0
+					295 image
+				296 button Ask to edit
+				297 Toolbelt Mode
+					298 text Toolbelt Mode
+					299 radio button (settable, integer, opacity: 0) Description: Draw, Value: 0, ID: :r1c:-illustration
+					300 radio button (settable, integer, opacity: 0) Description: Design, Value: 1, ID: :r1c:-design
+					301 radio button (settable, integer, opacity: 0) Description: Motion, Value: 0, ID: :r1c:-metronome
+					302 radio button (settable, integer, opacity: 0) Description: Dev Mode, Value: 0, ID: :r1c:-handoff
+		303 container Help/zoom toolbar
+			304 toolbar Help/zoom toolbar
+				305 pop up button (collapsed) Description: Help, ID: :r2:, Secondary Actions: Expand
+					306 image
+
+The focused UI element is 4 container (opacity: 0) Figma Design, 1 item selected

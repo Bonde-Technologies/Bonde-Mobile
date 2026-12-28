@@ -1,0 +1,23 @@
+Computing fixes in finance...
+Applying fixes...
+
+secure_card_screen.dart
+  curly_braces_in_flow_control_structures - 2 fixes
+
+2 fixes made in 1 file.
+Computing fixes in finance...
+Applying fixes...
+
+secure_card_screen_test.dart
+  curly_braces_in_flow_control_structures - 1 fix
+  directives_ordering - 1 fix
+  prefer_const_constructors - 1 fix
+
+3 fixes made in 1 file.
+Computing fixes in cards...
+Applying fixes...
+
+card_details_screen_test.dart
+  directives_ordering - 1 fix
+
+1 fix made in 1 file.

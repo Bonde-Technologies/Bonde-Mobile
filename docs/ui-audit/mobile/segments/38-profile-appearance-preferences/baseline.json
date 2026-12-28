@@ -1,0 +1,27 @@
+{
+  "commit": "c6ce70d",
+  "original_sha256": {
+    "lib/features/profile/presentation/settings_screens.dart": "9b99a8d18afb45a7be2a58783285579149fd67f2e58a89044690b8cd6d8d5636",
+    "lib/features/profile/presentation/profile_session_preferences.dart": "3629315360e7910c48df315014bee230944ec94da15171aa61f6599bea090a2f",
+    "lib/core/services/profile_preferences.dart": "943715c0af9ea17bcfccb46317a1950917e49e68180c2927324f7aa3d104621c",
+    "lib/core/notifications/push_session_sync.dart": "03b45c5e4131c2d5b528e37f90314f536a65acdbd4cd37cf80301e10d550c7ac",
+    "lib/core/notifications/push_service.dart": "ec58b89ddeb3976eca028ed9ea689eac82048a665847b509e8d68b6ab609a56f",
+    "lib/core/utils/date_helpers.dart": "8cd26b2af208da78445b541d569fab4fa00887da2f7613047aefbc254ed9b09c",
+    "pubspec.yaml": "6a022815f8bc15434caeefd9c48afd4103ef91fc99dafb4fb7cf03ca56a2e3a6",
+    "pubspec.lock": "400c352edc601bb1584f67abe372a7e7797724f2d0d95dee608467014add6eb8",
+    "lib/features/profile/data/profile_repository.dart": "457d7413fe1ee1ff42700ad28dc0ce909c604d35098295a50aa18871c584e5fb",
+    "lib/features/profile/presentation/profile_widgets.dart": "dd223891fd7d183c56dcdc3d12193a475b9a0d37892f29fb426a3c440e8bab71"
+  },
+  "archive_sha256": {
+    "harness/before-settings.dart": "88f2baaa8f4631c6fb368bd448720f4bf0144ea417ce7f324c239b1e893d6f9a",
+    "harness/before-profile_session_preferences.dart.txt": "3629315360e7910c48df315014bee230944ec94da15171aa61f6599bea090a2f",
+    "harness/before-profile_preferences.dart.txt": "943715c0af9ea17bcfccb46317a1950917e49e68180c2927324f7aa3d104621c",
+    "harness/before-push_session_sync.dart.txt": "03b45c5e4131c2d5b528e37f90314f536a65acdbd4cd37cf80301e10d550c7ac",
+    "harness/before-push_service.dart.txt": "ec58b89ddeb3976eca028ed9ea689eac82048a665847b509e8d68b6ab609a56f",
+    "harness/before-date_helpers.dart.txt": "8cd26b2af208da78445b541d569fab4fa00887da2f7613047aefbc254ed9b09c",
+    "harness/before-pubspec.yaml.txt": "6a022815f8bc15434caeefd9c48afd4103ef91fc99dafb4fb7cf03ca56a2e3a6",
+    "harness/before-pubspec.lock.txt": "400c352edc601bb1584f67abe372a7e7797724f2d0d95dee608467014add6eb8",
+    "harness/before-profile_repository.dart.txt": "457d7413fe1ee1ff42700ad28dc0ce909c604d35098295a50aa18871c584e5fb",
+    "harness/before-profile_widgets.dart": "e02456f7472263bd119b02c72dc6db1b8ed4b81aee7e607a54f8ff4eb1828bad"
+  }
+}

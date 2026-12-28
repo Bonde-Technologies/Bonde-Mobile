@@ -1,0 +1,8 @@
+{'check': 'before synthetic prompt launch', 'result': 'passed', 'delay_ms': 3713, 'real_os_authentication': False}
+{'check': 'before Back native-rendered UI with synthetic service', 'result': 'passed', 'stop_requests': 0}
+{'check': 'after synthetic prompt launch', 'result': 'passed', 'delay_ms': 971, 'real_os_authentication': False}
+{'check': 'after Back native-rendered UI with synthetic service', 'result': 'passed', 'stop_requests': 1}
+{'check': 'background stops synthetic prompt; resume does not reopen it', 'result': 'passed'}
+{'check': 'explicit retry starts exactly one new synthetic attempt', 'result': 'passed'}
+ERROR: null root node returned by UiTestAutomationBridge.
+{'check': 'actual Android capability gate on unenrolled emulator does not launch authentication', 'result': 'passed', 'real_os_authentication': False}

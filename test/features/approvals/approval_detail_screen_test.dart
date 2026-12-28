@@ -14,6 +14,7 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 import 'approval_samples.dart';
 
@@ -50,6 +51,7 @@ void main() {
     when(() => repo.get('approval_1')).thenAnswer((_) async => item);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         navigatorKey: AppGlobals.navigatorKey,
@@ -78,8 +80,8 @@ void main() {
     expect(find.text('Upcoming Renewal'), findsOneWidget);
     expect(find.text('Renews on 01 Oct 2026'), findsOneWidget);
     expect(find.text('Apple Music'), findsOneWidget);
-    expect(find.text('Recurring Charge Scheduled'), findsOneWidget);
-    expect(find.text('Estimated annual cost: ₦168.00/yr'), findsOneWidget);
+    expect(find.text('Recurring cost estimate'), findsNothing);
+    expect(find.textContaining('Estimated annual cost'), findsNothing);
     expect(find.text('Approve Request'), findsOneWidget);
     expect(find.text('AI Context & Recommendation'), findsNothing);
   });
@@ -147,8 +149,8 @@ void main() {
     expect(find.text('Payment Details'), findsOneWidget);
     expect(find.text('Card to charge'), findsOneWidget);
     expect(find.text('Virtual •••• 4829'), findsOneWidget);
-    expect(find.text('Amount due'), findsOneWidget);
-    expect(find.text('ONE-TIME'), findsOneWidget);
+    expect(find.text('Request amount'), findsOneWidget);
+    expect(find.text('ONE-TIME PURCHASE'), findsOneWidget);
   });
 
   testWidgets('approving hides the buttons and shows the APPROVED chip', (
@@ -159,6 +161,8 @@ void main() {
     ).thenAnswer((_) async => sampleApproval(status: ApprovalStatus.approved));
     await pumpDetail(tester, item: sampleApproval());
 
+    await tester.ensureVisible(find.text('Approve Request'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Approve Request'));
     await tester.pumpAndSettle();
     await completeFinanceConfirmation(tester);
@@ -198,6 +202,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         navigatorKey: AppGlobals.navigatorKey,

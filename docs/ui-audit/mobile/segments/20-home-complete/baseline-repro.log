@@ -1,0 +1,6 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/20-home-complete/harness/baseline_repro_test.dart
+00:00 +0: archived Home view-all callback navigates from under a cover
+00:01 +1: archived Home detail callback navigates from under a cover
+00:01 +2: archived deferred media entry opens picker behind a covering page
+00:02 +3: archived shell already removes the Home bottom inset: duplicate-inset diagnosis disproved
+00:02 +4: All tests passed!

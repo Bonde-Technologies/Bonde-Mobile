@@ -1,0 +1,106 @@
+{
+  "segment": "Wallet",
+  "batch": "F31",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "0477523",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "user_visual_approval": "pending",
+  "finding_count": 41,
+  "total_audit_findings": 455,
+  "prior_451_objects_preserved": true,
+  "source_sha256": {
+    "lib/features/wallet/data/wallet_repository.dart": "1e6a5c11fa7cb02578cadaf56b992e45c8ac354d350419aa4d648a2c45aa04db",
+    "lib/features/wallet/data/wallet_insights.dart": "4688a59fa22753b7708a32fddec94e519507e73292e3e4ff7c49a3d8f3d913f7",
+    "lib/features/wallet/data/deposit_quote.dart": "a2f5287911f895ff360d489bf815b0b10aa3892971b4eb5ac39385cfe18096b1",
+    "lib/features/wallet/presentation/wallet_flow_screens.dart": "f6135bac685d07cd1f405096cb30840e995f6f57fb892fa3b8b8ce6187e526d2",
+    "lib/features/wallet/presentation/wallet_screen.dart": "7b7dfd6221391788aeae9952c5def131395873779a1b708955334e1b7287d622",
+    "lib/features/wallet/presentation/wallet_budget_screen.dart": "4acaa2b29f49cec13381aee290c7f5cbbbcb4a100c2c15402f0f9eb20fb414c4",
+    "lib/features/wallet/presentation/wallet_ownership.dart": "65f1ab3d5e8e7c7b6ccd5cc02c5784d64282b1e37d954dad3737b9eb8565727b",
+    "lib/features/wallet/presentation/wallet_analytics_screen.dart": "7c263116ff0e25122c44f45eedf8f8fd2729f2e729552add39f8fec6abdc14af",
+    "lib/features/wallet/presentation/widgets/wallet_transaction_tile.dart": "464ed20cd554e1df2aab3977ac89012b6d4a3d869063a724e724651512644d69",
+    "lib/features/wallet/presentation/widgets/wallet_widgets.dart": "6d7fee7810a5d90689b3bfa14dab2c605f26f5844f79461d2100cb753e457651"
+  },
+  "capture_count": 825,
+  "configuration_count": 11,
+  "checks": {
+    "affected_regressions": {
+      "passed": 1181,
+      "log": "checks/regressions.log",
+      "scope": "Wallet,Finance,Home,Cards,Approvals,Transactions and core. Preceded the final keypad/font and visible period-caption refinements."
+    },
+    "final_wallet_suite": {
+      "passed": 60,
+      "log": "checks/wallet-final.log",
+      "scope": "Final source including all13 ownership/identity/error/navigation regressions. Overlaps affected regression run;counts are not summed."
+    },
+    "archived_baseline_reproductions": {
+      "passed": 4,
+      "log": "checks/baseline-regressions.log",
+      "scope": "Duplicate fee calls,pending approval labelled successful,false empty history and ignored inactive scope."
+    },
+    "responsive_captures": {
+      "before_cases": 275,
+      "after_cases": 286,
+      "configurations": 11,
+      "before_images": 407,
+      "after_images": 418,
+      "current_strict_render_and_hit_testing": true,
+      "logs": [
+        "checks/capture-before.log",
+        "checks/capture-after.log"
+      ],
+      "limits": "Baseline original overflows/glyph fallback and two obscured category taps are preserved,not asserted as passing UX."
+    },
+    "primary_routed_recapture": {
+      "before_cases": 25,
+      "after_cases": 26,
+      "logs": [
+        "checks/routed-before.log",
+        "checks/routed-after.log"
+      ],
+      "scope": "Replaced primary390 isolated destination images with actual Navigator-stack images. Not additional unique state coverage."
+    },
+    "static_analysis": {
+      "result": "No issues found",
+      "log": "checks/analysis.log"
+    },
+    "android_dev_debug_build": {
+      "result": "passed",
+      "log": "checks/android-build.log",
+      "note": "Existing Firebase Kotlin Gradle Plugin migration warning remains;no dependency changes were made."
+    },
+    "audit_and_capture_integrity": {
+      "result": "passed",
+      "script": "harness/verify_integrity.py",
+      "prior_objects_unchanged": 451,
+      "total_findings": 455,
+      "wallet_progress_notes": 41,
+      "image_count": 825,
+      "baseline_sources": 9
+    },
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Widget captures simulate insets and omit OS bars,keyboard and retained shell navigation. Primary390 destination captures use a Navigator stack;other configurations mount isolated root screens and omit back controls. They do not certify device or full-shell behavior.",
+    "No live financial/provider/bank-account action was performed;fixtures are synthetic.",
+    "Available/pending ledger semantics,NGN-only bank rail,full server fees,passcode proof and fixed narration intentionally differ from reference illustrations.",
+    "Provider response has no linked transaction ID or bank settlement reference. Wallet receipt remains an operation record;unsupported share/download is not invented.",
+    "Verified bank logos are unavailable in repository/API;generic existing bank icons are used.",
+    "Native keyboards,font fallback,biometric-only financial authorization,live reconciliation and provider outcomes remain native/integration boundaries.",
+    "Baseline glyph fallback and logged original render overflow are evidence limits."
+  ],
+  "next_segment": {
+    "name": "Transactions and Receipts",
+    "finding_count": 29,
+    "status": "not_started",
+    "scope": "docs/ui-audit/mobile/next-segment-transactions.md"
+  },
+  "apk": {
+    "path": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "bytes": 252844860,
+    "sha256": "03b512b05c2b92be0eebee363f1a0a5239068d25a34a5dea232604a22ca50722",
+    "validation": "Built only;not installed or exercised against live providers."
+  }
+}

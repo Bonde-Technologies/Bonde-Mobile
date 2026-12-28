@@ -1,16 +1,10 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
-
-/// Swipeable home reminders for the remaining verification steps.
+/// One reminder uses its natural height. Multiple reminders preserve phone-first
+/// ordering and swipe navigation without constraining enlarged text to a fixed box.
 class VerificationBannerCarousel extends StatefulWidget {
   const VerificationBannerCarousel({super.key, required this.banners});
-
   final List<Widget> banners;
-
   @override
   State<VerificationBannerCarousel> createState() =>
       _VerificationBannerCarouselState();
@@ -18,73 +12,53 @@ class VerificationBannerCarousel extends StatefulWidget {
 
 class _VerificationBannerCarouselState
     extends State<VerificationBannerCarousel> {
-  late final PageController _pageController;
-  int _currentPage = 0;
-
+  int _page = 0;
+  void _select(int page) =>
+      setState(() => _page = page.clamp(0, widget.banners.length - 1));
   @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
+  void didUpdateWidget(covariant VerificationBannerCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_page >= widget.banners.length) _page = 0;
   }
 
   @override
   Widget build(BuildContext context) {
     if (widget.banners.isEmpty) return const SizedBox.shrink();
-
     return Column(
       mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        SizedBox(
-          // Allow three lines of reminder copy plus a full-sized action.
-          // Short viewports compact the padding, never the text container.
-          height:
-              math.max(
-                math.max(
-                  kMinInteractiveDimension,
-                  context.fitTextHeight(18, verticalPadding: 16),
-                ),
-                (MediaQuery.textScalerOf(context).scale(context.dsSp(12)) * 1.3)
-                            .ceilToDouble() *
-                        3 +
-                    context.dsH(2),
-              ) +
-              context.dsH(24),
-          child: PageView(
-            controller: _pageController,
-            onPageChanged: (int page) => setState(() => _currentPage = page),
-            children: widget.banners,
-          ),
+      children: [
+        GestureDetector(
+          onHorizontalDragEnd: (details) {
+            if ((details.primaryVelocity ?? 0) < -100) _select(_page + 1);
+            if ((details.primaryVelocity ?? 0) > 100) _select(_page - 1);
+          },
+          child: widget.banners[_page],
         ),
-        if (widget.banners.length > 1) ...<Widget>[
-          SizedBox(height: context.dsH(10)),
-          Semantics(
-            label: 'Reminder ${_currentPage + 1} of ${widget.banners.length}',
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List<Widget>.generate(widget.banners.length, (
-                int index,
-              ) {
-                final bool selected = index == _currentPage;
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  margin: EdgeInsets.symmetric(horizontal: context.dsW(3)),
-                  width: context.dsW(selected ? 18 : 6),
-                  height: context.dsH(6),
-                  decoration: BoxDecoration(
-                    color: selected ? Brand.primary : Colors.white24,
-                    borderRadius: BorderRadius.circular(context.dsR(99)),
-                  ),
-                );
-              }),
-            ),
+        if (widget.banners.length > 1)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                tooltip: 'Previous verification reminder',
+                onPressed: _page > 0 ? () => _select(_page - 1) : null,
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Flexible(
+                child: Text(
+                  'Reminder ${_page + 1} of ${widget.banners.length}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: 'Geist', fontSize: 12),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Next verification reminder',
+                onPressed: _page < widget.banners.length - 1
+                    ? () => _select(_page + 1)
+                    : null,
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
           ),
-        ],
       ],
     );
   }

@@ -1,0 +1,541 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 390x844
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 390x844
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 390x844
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 390x844
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 390x844
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 390x844
+00:04 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 390x844
+00:04 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 390x844
+00:04 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 390x844
+00:04 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 390x844
+00:05 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 320x568
+00:05 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 390x844
+00:06 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 390x844
+00:06 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 320x568
+00:06 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 320x568
+00:07 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 360x640-text150
+00:07 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 320x568
+00:07 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 360x640-text150
+00:07 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 320x568
+00:08 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 360x640-text150
+00:08 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 320x568
+00:08 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 414x896
+00:08 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 320x568
+00:08 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 414x896
+00:09 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 414x896
+00:09 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 320x568
+00:09 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 414x896
+00:10 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 320x568
+00:10 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 320x568
+00:10 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 430x932-text200
+00:11 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 430x932-text200
+00:11 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 360x640-text150
+00:11 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 430x932-text200
+00:11 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 360x640-text150
+00:12 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 568x320-landscape
+00:12 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 360x640-text150
+00:12 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 568x320-landscape
+00:12 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 568x320-landscape
+00:13 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 360x640-text150
+00:13 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 568x320-landscape
+00:13 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 360x640-text150
+00:13 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 600x960-foldable
+00:14 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 360x640-text150
+00:14 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 600x960-foldable
+00:14 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 414x896
+00:15 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 600x960-foldable
+00:15 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 414x896
+00:15 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 320x568-text200
+00:16 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 414x896
+00:16 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 320x568-text200
+00:16 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 414x896
+00:16 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 320x568-text200
+00:17 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 320x568-text200
+00:17 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 414x896
+00:17 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 414x896
+00:17 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 844x390-notched
+00:18 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 844x390-notched
+00:18 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 414x896
+00:18 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 414x896
+00:19 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 844x390-notched-text200
+00:19 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 430x932-text200
+00:19 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 844x390-notched-text200
+00:20 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 430x932-text200
+00:20 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 844x390-notched-text200
+00:20 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 844x390-notched-text200
+00:20 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 430x932-text200
+00:21 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-entry 390x844-keyboard
+00:21 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 430x932-text200
+00:21 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after bank-details 390x844-keyboard
+00:22 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 430x932-text200
+00:22 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/17-unified-banking-details_test.dart: after card-details 390x844-keyboard
+00:23 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 430x932-text200
+00:23 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 430x932-text200
+00:24 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 568x320-landscape
+00:24 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 568x320-landscape
+00:25 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 568x320-landscape
+00:25 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 568x320-landscape
+00:26 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 568x320-landscape
+00:26 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 568x320-landscape
+00:27 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 568x320-landscape
+00:27 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 568x320-landscape
+00:28 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 600x960-foldable
+00:29 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 600x960-foldable
+00:29 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 600x960-foldable
+00:30 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 600x960-foldable
+00:30 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 600x960-foldable
+00:31 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 600x960-foldable
+00:31 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 600x960-foldable
+00:32 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 600x960-foldable
+00:33 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 320x568-text200
+00:33 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 320x568-text200
+00:33 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 320x568-text200
+00:34 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 320x568-text200
+00:34 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 320x568-text200
+00:35 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 320x568-text200
+00:35 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 320x568-text200
+00:36 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 320x568-text200
+00:37 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-required 844x390-notched
+00:38 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 844x390-notched
+00:38 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after review 844x390-notched
+00:39 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 844x390-notched
+00:39 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after consent-error 844x390-notched
+00:40 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:40 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:41 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:42 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:43 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:43 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:44 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844
+00:44 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 844x390-notched-text200
+00:44 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844
+00:45 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844
+00:45 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844
+00:45 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after unknown-status 844x390-notched-text200
+00:46 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 390x844
+00:46 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 844x390-notched-text200
+00:47 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 390x844
+00:47 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 390x844
+00:48 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after awaiting-update 390x844-keyboard
+00:48 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 320x568
+00:48 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 320x568
+00:49 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after ready 390x844-keyboard
+00:49 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568
+00:50 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568
+00:50 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after stale-status 390x844-keyboard
+00:50 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 320x568
+00:51 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 320x568
+00:51 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/15-kyc-submission_test.dart: after accepted 390x844-keyboard
+00:52 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 320x568
+00:52 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 360x640-text150
+00:53 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 360x640-text150
+00:54 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI welcome and typed composer captures
+00:55 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI welcome and typed composer captures
+00:56 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI welcome and typed composer captures
+00:57 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 414x896
+00:57 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI pending response capture
+00:58 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 414x896
+00:59 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI single preview and approved item captures
+00:59 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 414x896
+00:59 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI multi-result review sheet capture
+01:00 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 414x896
+01:01 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI reopened approved item capture
+01:01 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 430x932-text200
+01:02 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 430x932-text200
+01:02 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI remaining credits 0 capture
+01:03 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 430x932-text200
+01:03 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI item preview FLIGHT capture
+01:03 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 430x932-text200
+01:04 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 430x932-text200
+01:05 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI item preview SOFTWARE capture
+01:05 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 430x932-text200
+01:06 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 430x932-text200
+01:06 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 390 AI Premium usage capture
+01:06 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 568x320-landscape
+01:07 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 568x320-landscape
+01:07 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320 AI welcome and typed composer captures
+01:07 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 568x320-landscape
+01:08 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 568x320-landscape
+01:08 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320 AI single preview and approved item captures
+01:09 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 568x320-landscape
+01:09 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320 AI multi-result review sheet capture
+01:09 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 568x320-landscape
+01:10 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 568x320-landscape
+01:10 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320 AI remaining credits 20 capture
+01:10 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 600x960-foldable
+01:11 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 600x960-foldable
+01:11 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 600x960-foldable
+01:12 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320 AI item preview SUBSCRIPTION capture
+01:12 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 600x960-foldable
+01:12 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 600x960-foldable
+01:13 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 600x960-foldable
+01:13 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 600x960-foldable
+01:13 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 600x960-foldable
+01:14 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 360150 AI welcome and typed composer captures
+01:14 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 600x960-foldable
+01:15 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 600x960-foldable
+01:15 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 360150 AI single preview and approved item captures
+01:15 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 600x960-foldable
+01:16 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 600x960-foldable
+01:16 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 600x960-foldable
+01:16 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 360150 AI remaining credits 20 capture
+01:16 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 320x568-text200
+01:17 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 320x568-text200
+01:17 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 360150 AI item preview FLIGHT capture
+01:17 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568-text200
+01:18 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568-text200
+01:18 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568-text200
+01:18 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 320x568-text200
+01:19 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 360150 AI Premium usage capture
+01:19 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 320x568-text200
+01:19 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 320x568-text200
+01:19 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI welcome and typed composer captures
+01:20 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 320x568-text200
+01:20 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 320x568-text200
+01:20 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI single preview and approved item captures
+01:21 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 844x390-notched
+01:21 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI multi-result review sheet capture
+01:21 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched
+01:22 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched
+01:22 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI remaining credits 20 capture
+01:22 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 844x390-notched
+01:23 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 844x390-notched
+01:23 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI item preview FLIGHT capture
+01:23 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched
+01:24 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched
+01:24 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI item preview SOFTWARE capture
+01:24 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 844x390-notched-text200
+01:25 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 844x390-notched-text200
+01:25 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 414 AI Premium usage capture
+01:25 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched-text200
+01:25 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched-text200
+01:26 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 844x390-notched-text200
+01:26 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 430200 AI pending response capture
+01:26 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 844x390-notched-text200
+01:27 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 844x390-notched-text200
+01:27 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 430200 AI multi-result review sheet capture
+01:27 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched-text200
+01:28 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched-text200
+01:28 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 844x390-notched-text200
+01:28 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 430200 AI remaining credits 0 capture
+01:29 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844-keyboard
+01:29 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell filled 390x844-keyboard
+01:29 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 430200 AI item preview SUBSCRIPTION capture
+01:30 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844-keyboard
+01:30 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell budgeted 390x844-keyboard
+01:30 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 430200 AI credits unavailable capture
+01:30 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 390x844-keyboard
+01:31 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 390x844-keyboard
+01:31 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell empty 390x844-keyboard
+01:31 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI welcome and typed composer captures
+01:32 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 390x844-keyboard
+01:32 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell long-copy 390x844-keyboard
+01:32 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI single preview and approved item captures
+01:32 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI single preview and approved item captures
+01:33 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state stale 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+01:33 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state stale 390x844
+01:33 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI reopened approved item capture
+01:33 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state failure 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+01:33 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state failure 390x844
+01:33 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI remaining credits 20 capture
+01:33 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state partial 390x844
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+01:34 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state partial 390x844
+01:34 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI remaining credits 0 capture
+01:34 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state hidden 390x844
+01:35 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state hidden 390x844
+01:35 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI item preview SUBSCRIPTION capture
+01:35 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state loading 320x568-text200
+01:35 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI item preview SOFTWARE capture
+01:35 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state stale 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+01:36 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state stale 320x568-text200
+01:36 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI Premium usage capture
+01:36 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state failure 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.profile (package:bonde/features/home/data/home_repository.dart:44:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] profile failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.recentTransactions (package:bonde/features/home/data/home_repository.dart:52:22)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] transactions failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   WalletRepository.cardSpend (package:bonde/features/wallet/data/wallet_repository.dart:154:19)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] cardSpend failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+01:36 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: landscape AI Premium usage capture
+01:36 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state partial 320x568-text200
+┌───────────────────────────────────────────────────────────────────────────────────────────────────
+│ Bad state: Controlled offline
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ #0   _FakeApiClient._respond (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart:139:7)
+│ #1   <asynchronous suspension>
+│ #2   HomeRepository.wallet (package:bonde/features/home/data/home_repository.dart:34:24)
+│ #3   <asynchronous suspension>
+│ #4   HomeCubit._guard (package:bonde/features/home/presentation/home_cubit.dart:223:14)
+│ #5   <asynchronous suspension>
+├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+│ ⛔ [home] wallet failed unexpectedly
+└───────────────────────────────────────────────────────────────────────────────────────────────────
+01:36 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state partial 320x568-text200
+01:37 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI welcome and typed composer captures
+01:37 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state hidden 320x568-text200
+01:37 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/20-home-complete_test.dart: after full shell state hidden 320x568-text200
+01:38 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI single preview and approved item captures
+01:38 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI multi-result review sheet capture
+01:38 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI reopened approved item capture
+01:39 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI remaining credits 20 capture
+01:39 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI remaining credits 0 capture
+01:40 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI item preview FLIGHT capture
+01:40 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI item preview SUBSCRIPTION capture
+01:41 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI item preview SOFTWARE capture
+01:41 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI credits unavailable capture
+01:42 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI Premium usage capture
+01:42 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: foldable AI chat history captures
+01:42 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI welcome and typed composer captures
+01:43 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI pending response capture
+01:43 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI single preview and approved item captures
+01:43 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI multi-result review sheet capture
+01:44 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI reopened approved item capture
+01:44 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI remaining credits 20 capture
+01:45 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI remaining credits 0 capture
+01:45 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI item preview FLIGHT capture
+01:45 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI item preview SUBSCRIPTION capture
+01:46 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI item preview SOFTWARE capture
+01:46 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI credits unavailable capture
+01:46 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI Premium usage capture
+01:47 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: 320200 AI chat history captures
+01:47 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI welcome and typed composer captures
+01:47 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI pending response capture
+01:48 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI single preview and approved item captures
+01:48 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI multi-result review sheet capture
+01:48 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI reopened approved item capture
+01:49 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI remaining credits 20 capture
+01:49 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI remaining credits 0 capture
+01:49 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI item preview FLIGHT capture
+01:50 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI item preview SUBSCRIPTION capture
+01:50 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI item preview SOFTWARE capture
+01:51 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI credits unavailable capture
+01:51 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI Premium usage capture
+01:51 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched AI chat history captures
+01:52 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI welcome and typed composer captures
+01:52 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI pending response capture
+01:52 +294: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI single preview and approved item captures
+01:53 +295: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI multi-result review sheet capture
+01:53 +296: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI reopened approved item capture
+01:53 +297: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI remaining credits 20 capture
+01:54 +298: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI remaining credits 0 capture
+01:54 +299: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI item preview FLIGHT capture
+01:55 +300: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI item preview SUBSCRIPTION capture
+01:55 +301: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI item preview SOFTWARE capture
+01:56 +302: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI credits unavailable capture
+01:56 +303: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI Premium usage capture
+01:56 +304: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: notched200 AI chat history captures
+01:56 +305: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI welcome and typed composer captures
+01:57 +306: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI pending response capture
+01:57 +307: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI single preview and approved item captures
+01:57 +308: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI multi-result review sheet capture
+01:58 +309: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI reopened approved item capture
+01:58 +310: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI remaining credits 20 capture
+01:59 +311: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI remaining credits 0 capture
+01:59 +312: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI item preview FLIGHT capture
+01:59 +313: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI item preview SUBSCRIPTION capture
+02:00 +314: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI item preview SOFTWARE capture
+02:00 +315: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI credits unavailable capture
+02:00 +316: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI Premium usage capture
+02:01 +317: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: keyboard AI chat history captures
+02:01 +318: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/sweep/21-ai-complete_test.dart: (tearDownAll)
+02:01 +318: All tests passed!

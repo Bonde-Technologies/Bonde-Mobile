@@ -1,0 +1,4 @@
+PASS471 prior canonical objects exact;one new discovery finding;four existing finding follow-ups;all other progress and C02-C05 preserved
+PASSfour exact standalone exports;four reproducible baseline sources;211 full-viewport captures across11 configurations
+PASS294 Home/AI regressions;33 baseline,44 current and33 final AI capture cases;clean production analysis;local development APK
+PASSsame branch;main refs unchanged;website clean;native/release/signing/deployment configurations unchanged

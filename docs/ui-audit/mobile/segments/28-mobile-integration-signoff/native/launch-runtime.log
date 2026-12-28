@@ -1,0 +1,12 @@
+--------- beginning of main
+D/AndroidRuntime( 3549): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 3549): Using default boot image
+I/AndroidRuntime( 3549): Leaving lock profiling enabled
+D/AndroidRuntime( 3549): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 3549): Shutting down VM
+I/flutter ( 4928): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+I/flutter ( 4928): The Dart VM service is listening on http://127.0.0.1:44615/LwgB-QaUzJY=/
+I/flutter ( 5956): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+I/flutter ( 5956): The Dart VM service is listening on http://127.0.0.1:42243/SpYj0y6iND8=/
+I/flutter (11002): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+I/flutter (11002): The Dart VM service is listening on http://127.0.0.1:39653/MwrdkUOhXvk=/

@@ -1,0 +1,29 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/login_screen_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/login_screen_test.dart: renders title, subtitle, fields, login button and footer
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: renders logo, fields, submit button and sign-in footer
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: renders logo, fields, submit button and sign-in footer
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: renders logo, fields, submit button and sign-in footer
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: renders logo, fields, submit button and sign-in footer
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:03 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:03 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:04 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:05 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal links open canonical website pages without accepting terms
+00:05 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: invalid fields show inline errors and never posts
+00:05 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/login_screen_test.dart: tap on Sign Up navigates to register
+00:05 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal launch failure stays on form (false)
+00:05 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: submitting without terms agreement is blocked
+00:05 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: legal launch failure stays on form (exception)
+00:05 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: register failure surfaces the server message
+00:06 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Signup keyboard cannot submit twice and missing token allows retry
+00:07 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/sign_up_screen_test.dart: missing registration token shows error and permits a successful retry
+00:07 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Login accepts email only and keyboard submission respects busy guard
+00:07 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Login accepts email only and keyboard submission respects busy guard
+00:07 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Login small screen text 1.0 keyboard remains scrollable
+00:07 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Login small screen text 2.0 keyboard remains scrollable
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Signup small screen text 1.0 keyboard remains scrollable
+00:08 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/auth_entry_flow_test.dart: Signup small screen text 2.0 keyboard remains scrollable
+00:08 +27: All tests passed!

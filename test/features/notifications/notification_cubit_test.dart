@@ -141,7 +141,8 @@ void main() {
       repo.markAllRead,
     ).thenAnswer((_) async => const MarkAllReadResult(updated: 30));
     await cubit.markAllRead();
-    expect(cubit.hasUnread.value, isFalse);
+    expect(cubit.hasUnread.value, isTrue);
+    expect(cubit.unreadCount.value, 30);
   });
 
   NotificationItem item(String id) => _item(id);
@@ -236,9 +237,7 @@ void main() {
       );
       await cubit.load(filter: 'status:UNREAD');
 
-      final state = cubit.state as NotificationsLoaded;
-      expect(state.error, 'Offline');
-      expect(state.items, hasLength(1));
+      expect(cubit.state, isA<NotificationsFailure>());
     },
   );
   test('a late filter response cannot replace the newest selection', () async {

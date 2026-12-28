@@ -1,9 +1,7 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import 'core/config/app_globals.dart';
 import 'core/di/di.dart';
 import 'core/models/session_state.dart';
@@ -17,9 +15,11 @@ import 'core/services/connectivity_cubit.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
+import 'core/widgets/bonde_app_text_scaling.dart';
 import 'core/widgets/bonde_processing_overlay.dart';
 import 'features/approvals/approval_center_cubit.dart';
 import 'features/auth/presentation/session_cubit.dart';
+import 'features/biometrics/presentation/biometric_recovery_banner.dart';
 import 'features/cards/cards_list_cubit.dart';
 import 'features/notifications/notification_cubit.dart';
 import 'features/profile/presentation/profile_session_preferences.dart';
@@ -60,6 +60,8 @@ class _BondeAppState extends State<BondeApp> {
     // session state. Without the first, a failed refresh wiped secure storage
     // while the UI went on rendering as authenticated with no usable token.
     final dioProvider = getIt<DioProvider>();
+    dioProvider.sessionEpoch = () =>
+        (_sessionCubit, _sessionCubit.enrollmentRevision);
     dioProvider.onSessionExpired = _sessionCubit.onSessionExpired;
     dioProvider.onTokensRefreshed = _sessionCubit.onTokensRefreshed;
 
@@ -78,6 +80,7 @@ class _BondeAppState extends State<BondeApp> {
   void dispose() {
     _router.routeInformationProvider.removeListener(_processingRouteChanged);
     _router.dispose();
+    getIt<DioProvider>().sessionEpoch = null;
     getIt<DioProvider>().onSessionExpired = null;
     getIt<DioProvider>().onTokensRefreshed = null;
     _sessionCubit.close();
@@ -127,14 +130,19 @@ class _BondeAppState extends State<BondeApp> {
           darkTheme: BondeTheme.dark(),
           themeMode: themeMode,
           routerConfig: _router,
-          builder: (context, child) => MediaQuery.withClampedTextScaling(
-            // Accessibility: honor system text scaling but cap it so
-            // layouts can't break from extreme fonts.
-            minScaleFactor: 1.0,
-            maxScaleFactor: 1.3,
+          builder: (context, child) => BondeAppTextScaling(
             child: ProfileSessionPreferences(
               child: BondeProcessingOverlay(
-                child: Stack(children: [?child, const PushMessageListener()]),
+                child: Stack(
+                  children: [
+                    BiometricRecoveryBanner(
+                      session: _sessionCubit,
+                      router: _router,
+                      child: child!,
+                    ),
+                    const PushMessageListener(),
+                  ],
+                ),
               ),
             ),
           ),

@@ -1,0 +1,79 @@
+{
+  "batch": "F42",
+  "baseline": "269cf1d",
+  "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+  "findings": [
+    {
+      "id": "PRF-055",
+      "area": "Credit pack selection",
+      "confirmed": "Cards lack keyboard/radio semantics; refreshed catalogue can leave stale selection actionable; no dedicated empty state. Panel tint/spacing need match owning pack frame.",
+      "fix": "Semantic, focusable radio cards with selected outline, catalogue-valid Continue and empty guidance; use existing Profile panel color."
+    },
+    {
+      "id": "PRF-056",
+      "area": "Billing returns",
+      "confirmed": "Billing, credits and plan parents do not refresh after nested purchases or billing-email edits.",
+      "fix": "Await owned navigation then refresh parent authoritative summary/catalogue."
+    },
+    {
+      "id": "PRF-057",
+      "area": "Manual renewal",
+      "confirmed": "EXTERNAL_MANUAL row invokes automatic-subscription cancellation endpoint.",
+      "fix": "Read-only manual-renewal guidance; persistent cancellation uncertainty with read-only summary recovery."
+    },
+    {
+      "id": "PRF-058",
+      "area": "Purchase outcome recovery",
+      "confirmed": "Cancel response is ignored and current order cleared even when server returns SUCCESS; Change retains cancelled ID; transient errors disappear. A remembered CARD selection is incorrectly labelled Bank transfer.",
+      "fix": "Validate latest and cancel responses; retain terminal outcomes and IDs on uncertainty; persistent read-only status recovery and busy controls. Retained unsupported cards stay labelled Bonde card with Pay disabled."
+    },
+    {
+      "id": "PRF-059",
+      "area": "Hosted checkout",
+      "confirmed": "Unawaited WebView setup/load has no caught failure/timeout; queued opening captures ownership only after mount; no explicit recovery action.",
+      "fix": "Capture opening session lease; await bounded setup, conceal on retire/cover/background, handle errors with return-to-purchase action; strict return origin."
+    },
+    {
+      "id": "PRF-060",
+      "area": "Billing history recovery",
+      "confirmed": "Pending-order cancellation has no selected current status recovery; terminal records without receipt are inert.",
+      "fix": "Related-pattern selected-order sheet with safe read-only refresh, explicit pending cancellation, persistent unknown state and correct terminal status. Historical CARD and unknown payment methods are labelled without guessing bank transfer."
+    },
+    {
+      "id": "PRF-061",
+      "area": "Currency typography",
+      "confirmed": "Bundled Geist cmap lacks U+20A6 while Inter contains it; inherited currency styles have no explicit bundled fallback and captures render missing glyphs.",
+      "fix": "Keep Geist, add bundled Inter fallback to the shared typography. Baseline theme hash matches the task baseline source manifest."
+    }
+  ],
+  "prior_followups": [
+    "PRF-026",
+    "PRF-027",
+    "PRF-028",
+    "PRF-029",
+    "PRF-030",
+    "PRF-042"
+  ],
+  "exceptions": [
+    "Orange splash selected by user; email-only login; legal links use website.",
+    "Email verification uses 4 digits and phone uses server-required 6; reference labels/copy are inconsistent.",
+    "Biometric illustrations never establish authentication. OS prompt, enrolled modality and authoritative server enrollment govern results.",
+    "BVN is active, NIN explanatory; existing bank endpoint requires legal details and Flutterwave consent, as approved.",
+    "AI uses supported assisted merchant/bill checkout; retail auto-checkout/account linking integrations unavailable. Inter Medium substitutes unavailable PP Neue York.",
+    "Agent Cards remain separated per user instruction. PAN/CVV stay protected rather than matching exposed Figma sample values.",
+    "Amounts, credits, entitlements, fees and availability come from API; reference per-credit arithmetic is inconsistent.",
+    "Bank transfer and wallet are supported billing methods; Figma new-card/account payment integration is not invented.",
+    "Loading/error/empty/recovery, secure hosted display, merchant setup, avatar and service/support extensions follow related design patterns where no exact dedicated frame was identified.",
+    "Light theme and responsive reflow extend dark fixed-size frames; no claim of dedicated Figma approval for every extension.",
+    "The app keeps currency precision (including .00) and supported server-derived product details rather than copying Figma sample amounts or inconsistent pack arithmetic."
+  ],
+  "acceptance_limits": [
+    "Physical Android/iOS native acceptance is not established by widget fixtures.",
+    "Live provider outcomes, delivery and permissions require authorized acceptance.",
+    "Signing, association publication, deployment and stores are deferred."
+  ],
+  "design_acceptance_notes": [
+    "Existing shared BondeMetrics.compactScale=0.9 and capped sizing are retained from the baseline. Responsive layout checks do not establish exact Figma pixel dimensions. Typography/spacing density requires explicit visual acceptance; this is not recorded as a user-approved exception.",
+    "Fresh references are owning frames. Not every light/loading/error/provider variant has a dedicated exact frame."
+  ]
+}

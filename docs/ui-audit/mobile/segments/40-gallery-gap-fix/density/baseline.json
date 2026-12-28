@@ -1,0 +1,9 @@
+{
+  "commit": "9426d4f2",
+  "production_source": "7841f768",
+  "before_images": "../sweep/after and ../billing/after",
+  "purpose": "Remove remaining global 0.9 compact density; preserve responsive scale/reflow.",
+  "approval": "User: I approve all that needs approval.",
+  "signing": "deferred",
+  "deployment": "deferred"
+}

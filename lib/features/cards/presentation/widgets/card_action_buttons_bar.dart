@@ -37,39 +37,51 @@ class CardActionButtonsBar extends StatelessWidget {
         card.status == CardStatus.cancelled || card.isRetired || card.isExpired;
     final bool paused = card.status == CardStatus.paused;
 
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: _ActionButton(
-            iconAsset: paused ? CardAssets.cardResumed : CardAssets.pause,
-            label: paused ? 'Resume' : 'Pause',
-            onTap: destroyed || busy || card.effectiveStatus == 'REVIEW'
-                ? null
-                : () => onPause?.call(!paused),
-            loading: busy && !destroyed,
-            dimmed: destroyed,
-          ),
-        ),
-        SizedBox(width: context.dsW(10)),
-        Expanded(
-          child: _ActionButton(
-            iconAsset: CardAssets.limitChanged,
-            label: 'Edit Rules',
-            onTap: destroyed || busy ? null : onEditRules,
-            dimmed: destroyed,
-          ),
-        ),
-        SizedBox(width: context.dsW(10)),
-        Expanded(
-          child: _ActionButton(
-            iconAsset: CardAssets.selfDestruct,
-            label: 'Destroy',
-            onTap: destroyed || busy ? null : onDestroy,
-            destructive: true,
-            dimmed: destroyed,
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        final single =
+            box.maxWidth < 310 ||
+            MediaQuery.textScalerOf(context).scale(14) > 20;
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: <Widget>[
+            SizedBox(
+              width: single ? box.maxWidth : (box.maxWidth - 16) / 3,
+              child: _ActionButton(
+                iconAsset: paused ? CardAssets.cardResumed : CardAssets.pause,
+                label: paused ? 'Resume' : 'Pause',
+                onTap: destroyed || busy || card.effectiveStatus == 'REVIEW'
+                    ? null
+                    : () => onPause?.call(!paused),
+                loading: false,
+                dimmed: destroyed,
+              ),
+            ),
+
+            SizedBox(
+              width: single ? box.maxWidth : (box.maxWidth - 16) / 3,
+              child: _ActionButton(
+                iconAsset: CardAssets.limitChanged,
+                label: 'Edit Rules',
+                onTap: destroyed || busy ? null : onEditRules,
+                dimmed: destroyed,
+              ),
+            ),
+
+            SizedBox(
+              width: single ? box.maxWidth : (box.maxWidth - 16) / 3,
+              child: _ActionButton(
+                iconAsset: CardAssets.selfDestruct,
+                label: 'Destroy',
+                onTap: destroyed || busy ? null : onDestroy,
+                destructive: true,
+                dimmed: destroyed,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -107,7 +119,8 @@ class _ActionButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(context.dsR(12)),
         child: Container(
-          height: context.dsH(44),
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: fill,
@@ -135,8 +148,7 @@ class _ActionButton extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+
                   style: TextStyle(
                     color: tint,
                     fontSize: context.dsSp(12),

@@ -1,0 +1,118 @@
+[
+  {
+    "family": "01-splash-onboarding",
+    "image": "sweep/after/01-splash-onboarding/after/onboarding-01-390x844.png"
+  },
+  {
+    "family": "02-login-signup",
+    "image": "sweep/after/02-login-signup/after/login-empty-390x844.png"
+  },
+  {
+    "family": "03-forgot-password",
+    "image": "sweep/after/03-forgot-password/after/code-empty-390x844.png"
+  },
+  {
+    "family": "04-email-phone-verification",
+    "image": "sweep/after/04-email-phone-verification/after/email-empty-390x844.png"
+  },
+  {
+    "family": "05-biometrics-setup",
+    "image": "sweep/after/05-biometrics-setup/after/face-top-390x844.png"
+  },
+  {
+    "family": "06-biometrics-scans",
+    "image": "sweep/after/06-biometrics-scans/after/face-instruction-390x844.png"
+  },
+  {
+    "family": "07-biometrics-results",
+    "image": "sweep/after/07-biometrics-results/after/face-success-top-390x844.png"
+  },
+  {
+    "family": "10-biometrics-enrollment",
+    "image": "sweep/after/10-biometrics-enrollment/after/device-canceled-existing-top-390x844.png"
+  },
+  {
+    "family": "11-passcode-create-confirm",
+    "image": "sweep/after/11-passcode-create-confirm/after/confirm-empty-top-390x844.png"
+  },
+  {
+    "family": "12-passcode-entry",
+    "image": "sweep/after/12-passcode-entry/after/checking-top-390x844.png"
+  },
+  {
+    "family": "13-passcode-success",
+    "image": "sweep/after/13-passcode-success/after/handoff-retry-top-390x844.png"
+  },
+  {
+    "family": "14-kyc-entry",
+    "image": "sweep/after/14-kyc-entry/after/filled-top-390x844.png"
+  },
+  {
+    "family": "15-kyc-submission",
+    "image": "sweep/after/15-kyc-submission/after/accepted-top-390x844.png"
+  },
+  {
+    "family": "17-unified-banking-details",
+    "image": "sweep/after/17-unified-banking-details/after/bank-details-top-390x844.png"
+  },
+  {
+    "family": "20-home-complete",
+    "image": "sweep/after/20-home-complete/after/filled-top-390x844.png"
+  },
+  {
+    "family": "21-ai-complete",
+    "image": "sweep/after/21-ai-complete/after/390x844-1.0-k0-ai-credit-panel-0.png"
+  },
+  {
+    "family": "22-agent-cards-complete",
+    "image": "sweep/after/22-agent-cards-complete/after/390x844-1.0-k0-cards-capacity-free.png"
+  },
+  {
+    "family": "23-approval-center-complete",
+    "image": "sweep/after/23-approval-center-complete/after/390x844-1.0-k0-approval-actual-authorization-detail.png"
+  },
+  {
+    "family": "24-notifications-complete",
+    "image": "sweep/after/24-notifications-complete/after/390x844-1.0-k0-count-unavailable.png"
+  },
+  {
+    "family": "25-wallet-complete",
+    "image": "sweep/after/25-wallet-complete/after/390x844-1.0-k0-allocation.png"
+  },
+  {
+    "family": "26-transactions-receipts-complete",
+    "image": "sweep/after/26-transactions-receipts-complete/after/390x844-1.0-k0-detail-ai_credit_purchase.png"
+  },
+  {
+    "family": "27-profile-settings-complete",
+    "image": "sweep/after/27-profile-settings-complete/after/390x844-1.0-k0-profile.png"
+  },
+  {
+    "family": "28-mobile-integration-signoff",
+    "image": "sweep/after/28-mobile-integration-signoff/after/390x844-1.0-k0-account-replacement.png"
+  },
+  {
+    "family": "33-service-orders-subscription-assistance",
+    "image": "sweep/after/33-service-orders-subscription-assistance/after/390-assistance-new-top.png"
+  },
+  {
+    "family": "34-support-ticket-contact-handoffs",
+    "image": "sweep/after/34-support-ticket-contact-handoffs/after/390-contact-form-top.png"
+  },
+  {
+    "family": "35-merchant-setup-confirmation",
+    "image": "sweep/after/35-merchant-setup-confirmation/after/390-confirmed-top.png"
+  },
+  {
+    "family": "36-secure-card-display-return",
+    "image": "sweep/after/36-secure-card-display-return/after/390-hidden-top.png"
+  },
+  {
+    "family": "37-profile-media-avatar",
+    "image": "sweep/after/37-profile-media-avatar/after/390-choose.png"
+  },
+  {
+    "family": "38-profile-appearance-preferences",
+    "image": "sweep/after/38-profile-appearance-preferences/after/390-appearance.png"
+  }
+]

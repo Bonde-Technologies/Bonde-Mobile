@@ -5,6 +5,7 @@ import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
 import '../../cards_list_cubit.dart';
 import '../../data/card_models.dart';
+import 'cards_design.dart';
 
 Future<CardsFilter?> showFilterCardsSheet(
   BuildContext context,
@@ -13,7 +14,7 @@ Future<CardsFilter?> showFilterCardsSheet(
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
-  builder: (_) => _FilterCardsBottomSheet(initial: initial),
+  builder: (_) => CardsDesign(child: _FilterCardsBottomSheet(initial: initial)),
 );
 
 class _FilterCardsBottomSheet extends StatefulWidget {
@@ -42,7 +43,7 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
         top: Radius.circular(context.dsR(28)),
       ),
     ),
-    padding: EdgeInsets.all(context.dsW(20)),
+    padding: const EdgeInsets.all(16.0),
     child: SafeArea(
       top: false,
       child: SingleChildScrollView(
@@ -53,7 +54,7 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
             Align(
               alignment: Alignment.centerLeft,
               child: SizedBox.square(
-                dimension: context.dsW(36),
+                dimension: 44.0,
                 child: IconButton(
                   tooltip: 'Close filter',
                   style: IconButton.styleFrom(
@@ -73,9 +74,10 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
             Text(
               'Filter cards',
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 color: Colors.white,
                 fontSize: context.dsSp(20),
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w500,
               ),
             ),
             SizedBox(height: context.dsH(20)),
@@ -96,7 +98,7 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
                   ),
               ],
             ),
-            SizedBox(height: context.dsH(24)),
+            const SizedBox(height: 18.0),
             const _SectionLabel('Card Status'),
             SizedBox(height: context.dsH(12)),
             _OptionGrid(
@@ -116,6 +118,8 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
             ),
             SizedBox(height: context.dsH(28)),
             BondeButton.primary(
+              borderRadius: 28,
+              showProcessing: false,
               label: 'Apply Filter',
               onPressed: () => Navigator.of(
                 context,
@@ -132,11 +136,12 @@ class _FilterCardsBottomSheetState extends State<_FilterCardsBottomSheet> {
                     vertical: context.dsH(8),
                   ),
                 ),
-                child: Text(
+                child: const Text(
                   'Reset',
                   style: TextStyle(
-                    fontSize: context.dsSp(15),
-                    fontWeight: FontWeight.w700,
+                    fontFamilyFallback: ['Inter'],
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -156,6 +161,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     text,
     style: TextStyle(
+      fontFamilyFallback: const ['Inter'],
       color: const Color(0xFF8E8E93),
       fontSize: context.dsSp(14),
       fontWeight: FontWeight.w500,
@@ -177,7 +183,14 @@ class _OptionGrid extends StatelessWidget {
         runSpacing: context.dsH(8),
         children: [
           for (final child in children)
-            SizedBox(width: (constraints.maxWidth - gap) / 2, child: child),
+            SizedBox(
+              width:
+                  MediaQuery.textScalerOf(context).scale(14) > 20 ||
+                      constraints.maxWidth < 310
+                  ? constraints.maxWidth
+                  : (constraints.maxWidth - gap) / 2,
+              child: child,
+            ),
         ],
       );
     },
@@ -202,14 +215,14 @@ class _RadioOption extends StatelessWidget {
       onTap: onSelect,
       borderRadius: BorderRadius.circular(context.dsR(8)),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: context.dsH(44)),
+        constraints: const BoxConstraints(minHeight: 44.0),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: context.dsH(6)),
           child: Row(
             children: [
               Container(
-                width: context.dsW(20),
-                height: context.dsW(20),
+                width: 16.0,
+                height: 16.0,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
@@ -235,6 +248,7 @@ class _RadioOption extends StatelessWidget {
                 child: Text(
                   label,
                   style: TextStyle(
+                    fontFamilyFallback: const ['Inter'],
                     color: Colors.white,
                     fontSize: context.dsSp(14),
                     fontWeight: FontWeight.w500,

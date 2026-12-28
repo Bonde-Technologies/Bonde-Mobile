@@ -1,0 +1,37 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "__VERIFIED_APP_ID_PREFIX__.com.bonde"
+        ],
+        "components": [
+          {
+            "/": "/app/home"
+          },
+          {
+            "/": "/app/wallet"
+          },
+          {
+            "/": "/app/cards"
+          },
+          {
+            "/": "/app/transactions"
+          },
+          {
+            "/": "/app/notifications"
+          },
+          {
+            "/": "/app/approvals"
+          },
+          {
+            "/": "/app/profile"
+          },
+          {
+            "/": "/app/settings"
+          }
+        ]
+      }
+    ]
+  }
+}

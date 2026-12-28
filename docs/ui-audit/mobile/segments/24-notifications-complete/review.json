@@ -1,0 +1,72 @@
+{
+  "segment": "Notifications",
+  "batch": "F30",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "292e9e4",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "user_visual_approval": "pending",
+  "finding_count": 26,
+  "total_audit_findings": 451,
+  "prior_448_objects_preserved": true,
+  "source_sha256": {
+    "lib/features/notifications/notification_cubit.dart": "4de826a83899b90323d3b5abd22b530e9d30ac025650142237e90c67a58f950a",
+    "lib/features/notifications/data/notification_item.dart": "ca7f2c55c88ec187698de4715ee3c81ffb90f82c75b84ebbe3126a2dc6097d8b",
+    "lib/features/notifications/data/notification_item.g.dart": "2acc714638963c30d483e6478580e26397ce61252ae068a33a62197509858dc8",
+    "lib/features/notifications/data/notification_item.freezed.dart": "6fe4ac8deea2a32ed6ba42c982aef8c11213c2f35a4fd50bf957b7f7bba49662",
+    "lib/features/notifications/data/notifications_repository.dart": "722a38cb585f360d02556720f35708235c1b0f2bf09c9a0e63a026fb442d6b5e",
+    "lib/features/notifications/presentation/notification_card.dart": "211a6df3058f397f72bf84be7c7bd3c6b0540d4a79713af27e8ac4ad2a3a588a",
+    "lib/features/notifications/presentation/notification_icon.dart": "55d3bf59a4e99a0892e2e971fd1c9977f3627e74b53ee8ba047ad64679b8d198",
+    "lib/features/notifications/presentation/notifications_screen.dart": "820ad9b50e51d7a6ef2c027b738c87494e965b9a4a39a045b6bc42c33c050775",
+    "lib/features/notifications/presentation/notification_permission_screen.dart": "6b09c05bfa58decb6ac75e6ded47ca0ec8cfaceb2718617d07427e0512d709f6",
+    "lib/core/notifications/notification_models.dart": "5ec3482a899fdb3f2975f8db616b34fc63221f9554aedca4f761165f31b98b9d",
+    "lib/core/notifications/push_message_listener.dart": "6657801724fcbdb1c32fc420a2487adcd2264f973b913a675a939676d14e4b25",
+    "lib/core/notifications/push_session_sync.dart": "03b45c5e4131c2d5b528e37f90314f536a65acdbd4cd37cf80301e10d550c7ac",
+    "lib/core/notifications/push_service.dart": "ec58b89ddeb3976eca028ed9ea689eac82048a665847b509e8d68b6ab609a56f",
+    "lib/core/router/app_router.dart": "85109558421899da38da2e1265518e99c0f5208fbb41b010178f0dbc3614a827"
+  },
+  "capture_count": 242,
+  "configuration_count": 11,
+  "checks": {
+    "baseline_capture_cases": 44,
+    "baseline_behavior_repros": 4,
+    "complete_segment_cases": 215,
+    "final_render_cases": 132,
+    "configuration_count": 11,
+    "before_images": 77,
+    "after_images": 165,
+    "broader_regressions": {
+      "passed": 1491,
+      "failed": 1,
+      "failure": "Old Home heading assertion;updated to Get Notified",
+      "home_chat_router_recheck_passed": 392,
+      "qualification": "Broad run preceded final Notifications-only refinements;final segment/render checks cover those. Counts overlap."
+    },
+    "analysis": "No issues found after final brace-only correction",
+    "dev_apk": "passed;existing Firebase KGP warning;subsequent brace-only correction has no runtime effect",
+    "diff_check": "passed",
+    "integrity": "451 findings;448 exact earlier objects;26 updates;14 archives;242 images;Wallet37 untouched;main unchanged",
+    "native_delivery": "pending"
+  },
+  "limitations": [
+    "Controlled widget evidence does not certify OS dialogs,lock-screen delivery,FCM registration,local tray taps or terminated-app full-shell navigation.",
+    "No live push,device-token registration,financial decision or account mutation occurred.",
+    "Approval decisions intentionally hand off to the audited Approval Center;no inline financial commands.",
+    "Native permission bool cannot distinguish first denial from permanent denial;both preserve in-app access and device-settings guidance.",
+    "Push data has no account recipient ID;token lifecycle and server destination authorization remain required boundaries.",
+    "Baseline test-font glyph blocks and recorded original render errors are evidence limitations,not new production defects.",
+    "Device keyboard,insets,system UI and font fallback require physical Android/iOS review."
+  ],
+  "next_segment": {
+    "name": "Wallet",
+    "finding_count": 37,
+    "status": "not_started",
+    "scope": "docs/ui-audit/mobile/next-segment-wallet.md"
+  },
+  "apk": {
+    "path": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "bytes": 252795903,
+    "sha256": "4b1bb6e9d9f2d402874950b40b376e4da51a0de1f9319654d493bac95718f44f"
+  }
+}

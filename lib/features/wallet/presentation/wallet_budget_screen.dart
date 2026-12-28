@@ -3,20 +3,18 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/di/di.dart';
+import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
-import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/error_view.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import '../../cards/presentation/card_assets.dart';
 import '../data/wallet_insights.dart';
 import '../data/wallet_repository.dart';
 import 'wallet_flow_screens.dart';
+import 'wallet_ownership.dart';
 import 'widgets/wallet_widgets.dart';
 
 class WalletBudgetScreen extends StatefulWidget {
@@ -26,7 +24,8 @@ class WalletBudgetScreen extends StatefulWidget {
   State<WalletBudgetScreen> createState() => _WalletBudgetScreenState();
 }
 
-class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
+class _WalletBudgetScreenState extends State<WalletBudgetScreen>
+    with WalletOwnedState<WalletBudgetScreen> {
   WalletBudget? _budget;
   String? _error;
   @override
@@ -36,28 +35,29 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
   }
 
   Future<void> _load() async {
+    final request = beginWalletRead();
+
     try {
       final budget = await widget.repository.budget();
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(() {
           _budget = budget;
           _error = null;
         });
       }
     } catch (e) {
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(() => _error = 'Could not load your budget.');
-        walletError(e);
       }
     }
   }
 
   Future<void> _edit() async {
-    final saved = await walletPush<bool>(
+    await walletPush<bool>(
       context,
       EditWalletBudgetScreen(repository: widget.repository, budget: _budget!),
     );
-    if (saved == true && mounted) await _load();
+    if (walletOwned) await _load();
   }
 
   Future<void> _allocation(WalletAllocation allocation) async {
@@ -69,11 +69,11 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
         currency: _budget!.currency,
       ),
     );
-    if (mounted) await _load();
+    if (walletOwned) await _load();
   }
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
+  Widget build(BuildContext context) => WalletScaffold(
     title: 'Budget',
     actions: [
       Padding(
@@ -94,7 +94,7 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
     ],
     body: _budget == null
         ? _error != null
-              ? ErrorView(message: _error!, onRetry: _load)
+              ? WalletErrorView(message: _error!, onRetry: _load)
               : const BondePageSkeleton()
         : RefreshIndicator(
             onRefresh: _load,
@@ -107,7 +107,7 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFE8E0),
+                    color: const Color(0xFFFFC9B2),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
@@ -220,13 +220,14 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
                                         Text(
                                           allocation.name,
                                           style: const TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.bold,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         Text(
                                           '${walletMoney(allocation.spent, _budget!.currency)} / ${walletMoney(allocation.limit, _budget!.currency)}',
                                           style: const TextStyle(
+                                            fontFamily: 'Inter',
                                             color: Brand.onSurfaceVariant,
                                             fontSize: 13,
                                           ),
@@ -262,7 +263,11 @@ class _WalletBudgetScreenState extends State<WalletBudgetScreen> {
                     ),
                   ),
                 if (_error != null)
-                  ErrorView(message: _error!, onRetry: _load, compact: true),
+                  WalletErrorView(
+                    message: _error!,
+                    onRetry: _load,
+                    compact: true,
+                  ),
               ],
             ),
           ),
@@ -277,47 +282,13 @@ class WalletBudgetSummary extends StatelessWidget {
     padding: const EdgeInsets.all(20),
     decoration: BoxDecoration(
       gradient: const LinearGradient(
-        colors: [Brand.primary, Brand.primaryDarker],
+        colors: [Color(0xFFFF4B00), Color(0xFFC83800)],
       ),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
     ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'TOTAL MONTHLY BUDGET',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.1,
-                ),
-              ),
-              const SizedBox(height: 8),
-              FittedBox(
-                child: Text(
-                  budget.limit == null
-                      ? 'Not set'
-                      : walletMoney(budget.limit!, budget.currency),
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${walletMoney(budget.spent, budget.currency)} used',
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 16),
-        SizedBox.square(
+    child: LayoutBuilder(
+      builder: (context, bounds) {
+        final ring = SizedBox.square(
           dimension: 64,
           child: Stack(
             alignment: Alignment.center,
@@ -325,22 +296,70 @@ class WalletBudgetSummary extends StatelessWidget {
               SizedBox.expand(
                 child: CircularProgressIndicator(
                   value: budget.progress,
-                  strokeWidth: 8,
-                  color: Colors.white,
-                  backgroundColor: Colors.white24,
+                  strokeWidth: 7,
+                  color: const Color(0xFFFFC9B2),
+                  backgroundColor: Colors.black26,
                 ),
               ),
               Text(
                 budget.limit == null ? '—' : '${budget.percent}%',
                 style: const TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 13,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
-        ),
-      ],
+        );
+        final summary = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'TOTAL MONTHLY BUDGET',
+              style: TextStyle(color: Colors.white70, fontSize: 11),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                Text(
+                  walletMoney(budget.spent, budget.currency),
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  budget.limit == null
+                      ? 'No monthly target set'
+                      : 'of ${walletMoney(budget.limit!, budget.currency)} used',
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 12,
+                    color: Colors.white70,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+        return MediaQuery.textScalerOf(context).scale(1) > 1.5
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [summary, const SizedBox(height: 16), ring],
+              )
+            : Row(
+                children: [
+                  Expanded(child: summary),
+                  const SizedBox(width: 16),
+                  ring,
+                ],
+              );
+      },
     ),
   );
 }
@@ -357,73 +376,81 @@ class EditWalletBudgetScreen extends StatefulWidget {
   State<EditWalletBudgetScreen> createState() => _EditWalletBudgetScreenState();
 }
 
-class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen> {
+class _EditWalletBudgetScreenState extends State<EditWalletBudgetScreen>
+    with WalletOwnedState<EditWalletBudgetScreen> {
   bool _busy = false;
   Future<void> _save(String amount) async {
-    if (_busy) return;
+    if (_busy || !walletOwned) return;
+    final owner = ApprovalActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() => _busy = true);
     try {
-      final budget = await widget.repository.updateBudget(amount);
-      if (!mounted) return;
-      setState(() => _busy = false);
-      walletRevision.value++;
-      getIt<UiFeedbackService>().showSnackBar(
-        'Monthly budget updated',
-        type: FeedbackType.success,
+      final budget = await withApprovalAction(
+        owner,
+        () => widget.repository.updateBudget(amount),
       );
-      await showWalletSheet<void>(
-        context,
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              'assets/icons/wallet/budget_updated.png',
-              width: BondeMetrics.sheetIconSize(context),
-              height: BondeMetrics.sheetIconSize(context),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Budget Updated',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 6),
-            Text.rich(
-              TextSpan(
-                text: 'Your monthly budget has been successfully updated to ',
-                children: [
-                  TextSpan(
-                    text: walletMoney(budget.limit!, budget.currency),
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ],
+      if (!mounted || !owner.active) return;
+      if (budget.limit != amount || budget.currency != widget.budget.currency) {
+        throw const ApiFailure(
+          kind: FailureKind.server,
+          message:
+              'The budget response could not be confirmed. Reopen Budget to check the current target.',
+        );
+      }
+      walletRevision.value++;
+      await owner.navigate(
+        () => showWalletActionSheet<bool>(
+          context,
+          (close) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                'assets/icons/wallet/budget_updated.png',
+                width: BondeMetrics.sheetIconSize(context),
+                height: BondeMetrics.sheetIconSize(context),
               ),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Brand.onSurfaceVariant,
-                fontSize: 13,
-                height: 1.4,
+              const SizedBox(height: 20),
+              const Text(
+                'Budget Updated',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
               ),
-            ),
-            const SizedBox(height: 24),
-            BondeButton.primary(
-              label: 'Back to budget',
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                'Your monthly planning budget has been updated to ${walletMoney(budget.limit!, budget.currency)}. Card spending controls remain in card rules.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 14,
+                  height: 1.5,
+                  color: Brand.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 24),
+              BondeButton.primary(
+                label: 'Back to budget',
+                borderRadius: 28,
+                onPressed: () => close(true),
+              ),
+            ],
+          ),
         ),
       );
-      if (mounted) Navigator.pop(context, true);
+      if (mounted && owner.active) Navigator.pop(context, true);
     } catch (e) {
-      if (mounted) walletError(e);
+      if (owner.active) walletError(e);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      owner.dispose();
+      if (walletOwned) setState(() => _busy = false);
     }
   }
 
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: !_busy,
-    child: BondeScaffold(
+    child: WalletScaffold(
       title: 'Budget',
       body: _MonthlyBudgetEditor(
         budget: widget.budget,
@@ -447,7 +474,8 @@ class _MonthlyBudgetEditor extends StatefulWidget {
   State<_MonthlyBudgetEditor> createState() => _MonthlyBudgetEditorState();
 }
 
-class _MonthlyBudgetEditorState extends State<_MonthlyBudgetEditor> {
+class _MonthlyBudgetEditorState extends State<_MonthlyBudgetEditor>
+    with WalletOwnedState<_MonthlyBudgetEditor> {
   static String displayAmount(String amount) {
     if (amount.isEmpty) return '';
     final parts = amount.replaceAll(',', '').split('.');
@@ -531,6 +559,7 @@ class _MonthlyBudgetEditorState extends State<_MonthlyBudgetEditor> {
                               widget.budget.currency,
                             ),
                       style: const TextStyle(
+                        fontFamily: 'Inter',
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                       ),
@@ -564,13 +593,18 @@ class _MonthlyBudgetEditorState extends State<_MonthlyBudgetEditor> {
                         TextInputFormatter.withFunction(formatAmount),
                       ],
                       onChanged: (_) => setState(() {}),
-                      style: const TextStyle(fontSize: 22),
+                      style: const TextStyle(fontFamily: 'Inter', fontSize: 22),
                       cursorColor: Brand.primary,
                       decoration: InputDecoration(
                         hintText: '0.00',
-                        prefixStyle: const TextStyle(fontSize: 22),
+                        prefixStyle: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 22,
+                        ),
                         prefixText: widget.budget.currency == 'NGN'
                             ? '₦'
+                            : widget.budget.currency == 'USD'
+                            ? r'$'
                             : '${widget.budget.currency} ',
                         filled: true,
                         fillColor: Brand.primary.withValues(alpha: .08),
@@ -600,9 +634,8 @@ class _MonthlyBudgetEditorState extends State<_MonthlyBudgetEditor> {
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
         child: BondeButton.primary(
-          label: 'Continue',
+          label: widget.busy ? 'Updating budget…' : 'Continue',
           borderRadius: 28,
-          isLoading: widget.busy,
           onPressed: widget.busy || minor <= 0
               ? null
               : () => widget.onContinue(moneyDecimal(minor)),
@@ -626,16 +659,26 @@ class WalletAllocationScreen extends StatefulWidget {
   State<WalletAllocationScreen> createState() => _WalletAllocationScreenState();
 }
 
-class _WalletAllocationScreenState extends State<WalletAllocationScreen> {
+class _WalletAllocationScreenState extends State<WalletAllocationScreen>
+    with WalletOwnedState<WalletAllocationScreen> {
   late WalletAllocation _allocation = widget.allocation;
+  bool _editing = false;
   Future<void> _edit() async {
-    final saved = await context.push<bool>(
-      AppRoutes.editCardRules.withArg(_allocation.id),
-    );
-    if (saved != true || !mounted) return;
+    if (_editing || !walletOwned) return;
+    final owner = ApprovalActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _editing = true);
     try {
+      await owner.navigate(
+        () =>
+            context.push<bool>(AppRoutes.editCardRules.withArg(_allocation.id)),
+      );
+      if (!mounted || !owner.active) return;
       final budget = await widget.repository.budget();
-      if (!mounted) return;
+      if (!mounted || !owner.active) return;
       final matching = budget.allocations.where(
         (allocation) => allocation.id == _allocation.id,
       );
@@ -646,12 +689,15 @@ class _WalletAllocationScreenState extends State<WalletAllocationScreen> {
       setState(() => _allocation = matching.first);
       walletRevision.value++;
     } catch (e) {
-      if (mounted) walletError(e);
+      if (owner.active) walletError(e);
+    } finally {
+      owner.dispose();
+      if (walletOwned) setState(() => _editing = false);
     }
   }
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
+  Widget build(BuildContext context) => WalletScaffold(
     title: 'Budget Allocation',
     body: ListView(
       padding: const EdgeInsets.all(16),
@@ -699,7 +745,7 @@ class _WalletAllocationScreenState extends State<WalletAllocationScreen> {
                   ),
                   IconButton(
                     tooltip: 'Edit allocation rules',
-                    onPressed: _edit,
+                    onPressed: _editing ? null : _edit,
                     icon: const Icon(
                       Icons.edit_outlined,
                       color: Brand.primary,
@@ -709,13 +755,43 @@ class _WalletAllocationScreenState extends State<WalletAllocationScreen> {
                 ],
               ),
               const Divider(height: 32),
-              WalletDetailRow(
-                'Spent',
-                walletMoney(_allocation.spent, widget.currency),
-              ),
-              WalletDetailRow(
-                'Remaining',
-                walletMoney(_allocation.remaining, widget.currency),
+              LayoutBuilder(
+                builder: (context, bounds) => Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
+                  children: [
+                    for (final row in [
+                      ('Spent', _allocation.spent),
+                      ('Remaining', _allocation.remaining),
+                    ])
+                      SizedBox(
+                        width: MediaQuery.textScalerOf(context).scale(1) > 1.3
+                            ? bounds.maxWidth
+                            : (bounds.maxWidth - 16) / 2,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              row.$1,
+                              style: const TextStyle(
+                                color: Brand.onSurfaceVariant,
+                                fontSize: 12,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              walletMoney(row.$2, widget.currency),
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
               LinearProgressIndicator(

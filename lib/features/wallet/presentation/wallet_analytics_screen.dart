@@ -8,24 +8,25 @@ import '../../../core/services/ui_feedback_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_segmented_control.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
 import '../../../core/widgets/bonde_text_field.dart';
-import '../../../core/widgets/error_view.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import '../data/wallet_insights.dart';
 import '../data/wallet_repository.dart';
 import 'wallet_flow_screens.dart';
+import 'wallet_ownership.dart';
+import 'wallet_screen.dart' show WalletTransactionsScreen;
 import 'widgets/wallet_transaction_tile.dart';
 import 'widgets/wallet_widgets.dart';
 
 const _categoryColors = [
-  Brand.primary,
-  Color(0xFFFFDAB9),
-  Color(0xFF64DDAD),
   Color(0xFFB388FF),
   Color(0xFF40C4FF),
+  Brand.primary,
   Color(0xFFFFD740),
+  Color(0xFFFFC9B2),
+  Color(0xFF43B02A),
 ];
 Color categoryColor(SpendingCategory category) =>
     _categoryColors[category.index];
@@ -36,20 +37,25 @@ class WalletAnalyticsScreen extends StatefulWidget {
     required this.repository,
     required this.currency,
     this.now,
+    this.categoriesOnly = false,
+    this.initialPeriod = AnalyticsPeriod.week,
   });
   final WalletRepository repository;
   final String currency;
   final DateTime? now;
+  final bool categoriesOnly;
+  final AnalyticsPeriod initialPeriod;
   @override
   State<WalletAnalyticsScreen> createState() => _WalletAnalyticsScreenState();
 }
 
-class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
+class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen>
+    with WalletOwnedState<WalletAnalyticsScreen> {
   List<WalletActivity>? _rows;
   String? _error;
-  AnalyticsPeriod _period = AnalyticsPeriod.week;
-  int _tab = 0;
-  bool _showAll = false;
+  late AnalyticsPeriod _period = widget.initialPeriod;
+  late int _tab = widget.categoriesOnly ? 1 : 0;
+  late bool _showAll = widget.categoriesOnly;
   bool _categorizing = false;
   @override
   void initState() {
@@ -58,18 +64,19 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
   }
 
   Future<void> _load() async {
+    final request = beginWalletRead();
+
     try {
       final rows = await widget.repository.activity();
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(() {
           _rows = rows;
           _error = null;
         });
       }
     } catch (e) {
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(() => _error = 'Could not load analytics.');
-        walletError(e);
       }
     }
   }
@@ -87,28 +94,43 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
       .where((row) => row.isSpend)
       .fold(0, (sum, row) => sum + moneyMinor(row.transaction.amount));
   Future<void> _categorize(WalletActivity row) async {
-    if (_categorizing) return;
-    final category = await showModalBottomSheet<SpendingCategory>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const WalletCategorySheet(),
-    );
-    if (category == null || !mounted) return;
+    if (_categorizing || !walletOwned) return;
+    final owner = ApprovalActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() => _categorizing = true);
     try {
-      await widget.repository.categorize(row.transaction.id, category);
-      if (!mounted) return;
+      final category = await owner.navigate(
+        () => showModalBottomSheet<SpendingCategory>(
+          context: context,
+          isScrollControlled: true,
+          useSafeArea: true,
+          backgroundColor: Colors.transparent,
+          builder: (_) => WalletSessionGuard(
+            child: WalletCategorySheet(initialSelection: row.category),
+          ),
+        ),
+      );
+      if (!owner.active || category == null) return;
+      await withApprovalAction(
+        owner,
+        () => widget.repository.categorize(row.transaction.id, category),
+      );
+      if (!owner.active) return;
       await _load();
+      if (!owner.active) return;
       walletRevision.value++;
       getIt<UiFeedbackService>().showSnackBar(
         'Transaction categorized',
         type: FeedbackType.success,
       );
     } catch (e) {
-      if (mounted) walletError(e);
+      if (owner.active) walletError(e);
     } finally {
-      if (mounted) setState(() => _categorizing = false);
+      owner.dispose();
+      if (walletOwned) setState(() => _categorizing = false);
     }
   }
 
@@ -122,11 +144,11 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
         ? null
         : ((spent - previous) * 100 / previous).abs().round();
     final periodName = _period.name;
-    return BondeScaffold(
+    return WalletScaffold(
       title: _tab == 0 ? 'Analytics' : 'Categories',
       body: _rows == null
           ? _error != null
-                ? ErrorView(message: _error!, onRetry: _load)
+                ? WalletErrorView(message: _error!, onRetry: _load)
                 : const BondePageSkeleton()
           : RefreshIndicator(
               onRefresh: _load,
@@ -134,132 +156,150 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(16),
                 children: [
-                  BondeSegmentedTabs(
-                    selectedColor: Brand.primary,
-                    selectedTextColor: Colors.white,
-                    backgroundColor: Brand.surfaceContainer,
-                    radius: 12,
-                    segmentRadius: 10,
-                    options: const [
-                      BondeSegmentOption('Week'),
-                      BondeSegmentOption('Month'),
-                      BondeSegmentOption('Year'),
-                    ],
-                    selectedIndex: _period.index,
-                    onChanged: (value) =>
-                        setState(() => _period = AnalyticsPeriod.values[value]),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    walletMoney(moneyDecimal(spent), widget.currency),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
+                  if (widget.categoriesOnly) ...[
+                    Text(
+                      '${_period.name[0].toUpperCase()}${_period.name.substring(1)} · ${widget.currency}',
+                      style: const TextStyle(color: Brand.onSurfaceVariant),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (change != null)
-                        Icon(
-                          spent > previous
-                              ? Icons.arrow_drop_up
-                              : Icons.arrow_drop_down,
-                          color: spent > previous
-                              ? Brand.primary
-                              : Brand.success,
-                          size: 16,
-                        ),
-                      Flexible(
-                        child: Text(
-                          change == null
-                              ? 'No spending recorded last $periodName'
-                              : spent == previous
-                              ? 'Same spending as last $periodName'
-                              : 'You spent $change% ${spent > previous ? 'more' : 'less'} than last $periodName',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Brand.onSurfaceVariant,
-                            fontSize: 12,
+                    const SizedBox(height: 16),
+                  ],
+                  if (!widget.categoriesOnly) ...[
+                    BondeSegmentedTabs(
+                      selectedColor: Brand.primary,
+                      selectedTextColor: Colors.white,
+                      backgroundColor: Brand.surfaceContainer,
+                      radius: 12,
+                      segmentRadius: 10,
+                      options: const [
+                        BondeSegmentOption('Week'),
+                        BondeSegmentOption('Month'),
+                        BondeSegmentOption('Year'),
+                      ],
+                      selectedIndex: _period.index,
+                      onChanged: (value) => setState(
+                        () => _period = AnalyticsPeriod.values[value],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      walletMoney(moneyDecimal(spent), widget.currency),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (change != null)
+                          Icon(
+                            spent > previous
+                                ? Icons.arrow_drop_up
+                                : Icons.arrow_drop_down,
+                            color: spent > previous
+                                ? Brand.success
+                                : Brand.error,
+                            size: 16,
+                          ),
+                        Flexible(
+                          child: Text(
+                            change == null
+                                ? 'No spending recorded last $periodName'
+                                : spent == previous
+                                ? 'Same spending as last $periodName'
+                                : 'You spent $change% ${spent > previous ? 'more' : 'less'} than last $periodName',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Brand.onSurfaceVariant,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  if (_tab == 0)
-                    _bars()
-                  else
-                    SizedBox(
-                      height: 200,
-                      child: Center(
-                        child: SizedBox.square(
-                          dimension: 200,
-                          child: CustomPaint(
-                            painter: WalletDonutPainter(
-                              values: [
-                                for (final category in SpendingCategory.values)
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    if (_tab == 0)
+                      _bars()
+                    else
+                      SizedBox(
+                        height: 200,
+                        child: Center(
+                          child: SizedBox.square(
+                            dimension: 200,
+                            child: CustomPaint(
+                              painter: WalletDonutPainter(
+                                values: [
+                                  for (final category
+                                      in SpendingCategory.values)
+                                    _sum(
+                                      _current.where(
+                                        (row) => row.category == category,
+                                      ),
+                                    ),
                                   _sum(
                                     _current.where(
-                                      (row) => row.category == category,
+                                      (row) => row.category == null,
                                     ),
                                   ),
-                                _sum(
-                                  _current.where((row) => row.category == null),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      for (final (index, label) in [
-                        (0, 'Transactions'),
-                        (1, 'Categories'),
-                      ])
-                        Expanded(
-                          child: TextButton(
-                            style: TextButton.styleFrom(
-                              foregroundColor: _tab == index
-                                  ? Brand.primary
-                                  : Colors.white,
-                              shape: const RoundedRectangleBorder(),
-                            ),
-                            onPressed: () => setState(() {
-                              _tab = index;
-                              _showAll = false;
-                            }),
-                            child: Column(
-                              children: [
-                                Text(
-                                  label,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        for (final (index, label) in [
+                          (0, 'Transactions'),
+                          (1, 'Categories'),
+                        ])
+                          Expanded(
+                            child: TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: _tab == index
+                                    ? Brand.primary
+                                    : Colors.white,
+                                shape: const RoundedRectangleBorder(),
+                              ),
+                              onPressed: () => setState(() {
+                                _tab = index;
+                                _showAll = widget.categoriesOnly;
+                              }),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    label,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 8),
-                                Container(
-                                  height: 2,
-                                  color: _tab == index
-                                      ? Brand.primary
-                                      : Colors.transparent,
-                                ),
-                              ],
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    height: 2,
+                                    color: _tab == index
+                                        ? Brand.primary
+                                        : Colors.transparent,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                  ],
                   if (_tab == 0) ..._transactionList() else ..._categories(),
                   if (_error != null)
-                    ErrorView(message: _error!, onRetry: _load, compact: true),
+                    WalletErrorView(
+                      message: _error!,
+                      onRetry: _load,
+                      compact: true,
+                    ),
                 ],
               ),
             ),
@@ -294,68 +334,79 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
       AnalyticsPeriod.month => (highlighted.day - 1) ~/ 7,
       AnalyticsPeriod.year => highlighted.month - 1,
     };
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final height = 180 + 40 * scale;
     return SizedBox(
-      height: 200,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (var i = 0; i < count; i++)
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Tooltip(
-                  message: walletMoney(
-                    moneyDecimal(buckets[i]),
-                    widget.currency,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        height: maxValue == 0
-                            ? 2
-                            : 2 + (buckets[i] / maxValue) * 158,
-                        width: _period == AnalyticsPeriod.year ? 20 : 38,
-                        decoration: BoxDecoration(
-                          color: i == active
-                              ? Brand.primary
-                              : const Color(0xFFFFDAB9),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      FittedBox(
-                        child: Text(
-                          switch (_period) {
-                            AnalyticsPeriod.week => [
-                              'Mon',
-                              'Tue',
-                              'Wed',
-                              'Thu',
-                              'Fri',
-                              'Sat',
-                              'Sun',
-                            ][i],
-                            AnalyticsPeriod.month =>
-                              '${i * 7 + 1}–${math.min(i * 7 + 7, DateTime(_window.start.year, _window.start.month + 1, 0).day)}',
-                            AnalyticsPeriod.year => DateFormat(
-                              'MMM',
-                            ).format(DateTime(_window.start.year, i + 1)),
-                          },
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: i == active
-                                ? Brand.primary
-                                : Brand.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+      height: height,
+      child: LayoutBuilder(
+        builder: (context, bounds) => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(
+            width: math.max(
+              bounds.maxWidth,
+              count * (scale > 1.2 ? 80.0 : 44.0),
             ),
-        ],
+            height: height,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (var i = 0; i < count; i++)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Semantics(
+                        label:
+                            '${_period == AnalyticsPeriod.week ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i] : 'Period ${i + 1}'}: ${walletMoney(moneyDecimal(buckets[i]), widget.currency)}',
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Container(
+                              height: maxValue == 0
+                                  ? 2
+                                  : 2 + (buckets[i] / maxValue) * 150,
+                              width: _period == AnalyticsPeriod.year ? 20 : 38,
+                              decoration: BoxDecoration(
+                                color: i == active
+                                    ? Brand.primary
+                                    : const Color(0xFFFFC9B2),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              switch (_period) {
+                                AnalyticsPeriod.week => [
+                                  'Mon',
+                                  'Tue',
+                                  'Wed',
+                                  'Thu',
+                                  'Fri',
+                                  'Sat',
+                                  'Sun',
+                                ][i],
+                                AnalyticsPeriod.month =>
+                                  '${i * 7 + 1}–${math.min(i * 7 + 7, DateTime(_window.start.year, _window.start.month + 1, 0).day)}',
+                                AnalyticsPeriod.year => DateFormat(
+                                  'MMM',
+                                ).format(DateTime(_window.start.year, i + 1)),
+                              },
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: i == active
+                                    ? Brand.primary
+                                    : Brand.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -370,7 +421,14 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
           ),
         ),
         TextButton(
-          onPressed: () => setState(() => _showAll = !_showAll),
+          onPressed: () => walletPush<void>(
+            context,
+            WalletTransactionsScreen(
+              repository: widget.repository,
+              window: _window,
+              currency: widget.currency,
+            ),
+          ),
           child: Text(_showAll ? 'Show less' : 'View all'),
         ),
       ],
@@ -408,10 +466,20 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ),
-          TextButton(
-            onPressed: () => setState(() => _showAll = !_showAll),
-            child: Text(_showAll ? 'Show less' : 'View all'),
-          ),
+          if (!widget.categoriesOnly)
+            TextButton(
+              onPressed: () => walletPush<void>(
+                context,
+                WalletAnalyticsScreen(
+                  repository: widget.repository,
+                  currency: widget.currency,
+                  now: widget.now,
+                  categoriesOnly: true,
+                  initialPeriod: _period,
+                ),
+              ),
+              child: const Text('View all'),
+            ),
         ],
       ),
       const SizedBox(height: 12),
@@ -429,7 +497,10 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
           child: WalletPanel(
             child: Column(
               children: [
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 8,
                   children: [
                     Image.asset(
                       category.asset,
@@ -437,32 +508,27 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
                       height: 20,
                       color: Colors.white,
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        category.label,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    Text(
+                      category.label,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Flexible(
-                      child: Text(
-                        walletMoney(moneyDecimal(value), widget.currency),
-                        style: TextStyle(
-                          color: categoryColor(category),
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    Text(
+                      walletMoney(moneyDecimal(value), widget.currency),
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        color: categoryColor(category),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(width: 6),
                     Text(
                       '${(value * 100 / total).round()}%',
                       style: const TextStyle(
-                        color: Brand.onSurfaceVariant,
                         fontSize: 11,
+                        color: Brand.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -516,51 +582,61 @@ class _WalletAnalyticsScreenState extends State<WalletAnalyticsScreen> {
           padding: const EdgeInsets.only(bottom: 10),
           child: WalletPanel(
             border: const BorderSide(color: Color(0xFF2C2C2E)),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        row.transaction.title,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
+            child: LayoutBuilder(
+              builder: (context, bounds) => Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  SizedBox(
+                    width: MediaQuery.textScalerOf(context).scale(1) > 1.3
+                        ? bounds.maxWidth
+                        : bounds.maxWidth - 128,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          row.transaction.title,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                      Text(
-                        walletMoney(row.transaction.amount, widget.currency),
-                        style: const TextStyle(
-                          color: Brand.onSurfaceVariant,
-                          fontSize: 12,
+                        Text(
+                          walletMoney(row.transaction.amount, widget.currency),
+                          style: const TextStyle(
+                            fontFamily: 'Inter',
+                            color: Brand.onSurfaceVariant,
+                            fontSize: 12,
+                          ),
                         ),
+                      ],
+                    ),
+                  ),
+
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Brand.primary,
+                      backgroundColor: Brand.primary.withValues(alpha: .06),
+                      minimumSize: const Size(104, 40),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Brand.primary,
-                    backgroundColor: Brand.primary.withValues(alpha: .06),
-                    minimumSize: const Size(104, 40),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      side: const BorderSide(color: Brand.primary),
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                    onPressed: _categorizing ? null : () => _categorize(row),
+                    child: const Text(
+                      'Categorize',
+                      style: TextStyle(fontSize: 12),
                     ),
-                    side: const BorderSide(color: Brand.primary),
                   ),
-                  onPressed: _categorizing ? null : () => _categorize(row),
-                  child: const Text(
-                    'Categorize',
-                    style: TextStyle(fontSize: 12),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -576,8 +652,8 @@ class WalletDonutPainter extends CustomPainter {
     final total = values.fold<int>(0, (sum, value) => sum + value);
     final rect = Rect.fromCenter(
       center: size.center(Offset.zero),
-      width: size.width - 24,
-      height: size.height - 24,
+      width: size.width - 60,
+      height: size.height - 60,
     );
     if (total == 0) {
       canvas.drawOval(
@@ -585,7 +661,7 @@ class WalletDonutPainter extends CustomPainter {
         Paint()
           ..color = Brand.surfaceContainerHigh
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 24,
+          ..strokeWidth = 60,
       );
       return;
     }
@@ -603,7 +679,7 @@ class WalletDonutPainter extends CustomPainter {
               ? _categoryColors[i]
               : Brand.onSurfaceVariant
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 24,
+          ..strokeWidth = 60,
       );
       start += sweep;
     }
@@ -623,14 +699,23 @@ bool listEquals(List<int> a, List<int> b) {
 }
 
 class WalletCategorySheet extends StatefulWidget {
-  const WalletCategorySheet({super.key});
+  const WalletCategorySheet({super.key, this.initialSelection});
+  final SpendingCategory? initialSelection;
   @override
   State<WalletCategorySheet> createState() => _WalletCategorySheetState();
 }
 
-class _WalletCategorySheetState extends State<WalletCategorySheet> {
+class _WalletCategorySheetState extends State<WalletCategorySheet>
+    with WalletOwnedState<WalletCategorySheet> {
   final _search = TextEditingController();
-  SpendingCategory? _selected;
+  late SpendingCategory? _selected = widget.initialSelection;
+  bool _closed = false;
+  void _close([SpendingCategory? category]) {
+    if (_closed || ModalRoute.of(context)?.isCurrent != true) return;
+    _closed = true;
+    Navigator.pop(context, category);
+  }
+
   @override
   void dispose() {
     _search.dispose();
@@ -640,121 +725,142 @@ class _WalletCategorySheetState extends State<WalletCategorySheet> {
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Container(
-      height: MediaQuery.sizeOf(context).height * .85,
-      padding: const EdgeInsets.all(20),
+      constraints: BoxConstraints(
+        maxHeight:
+            MediaQuery.sizeOf(context).height -
+            MediaQuery.viewInsetsOf(context).bottom -
+            MediaQuery.paddingOf(context).top,
+      ),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        16,
+        20,
+        20 + MediaQuery.viewInsetsOf(context).bottom,
+      ),
       decoration: const BoxDecoration(
-        color: Brand.surfaceContainer,
+        color: Color(0xFF1B1B1D),
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: IconButton(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
               tooltip: 'Close',
+              onPressed: _close,
               style: IconButton.styleFrom(
-                backgroundColor: Brand.surfaceContainerHigh,
+                backgroundColor: const Color(0xFF29292B),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.close, size: 16),
+              icon: const Icon(Icons.close, size: 18),
             ),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Choose Category',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            'Select a spending category for this transaction.',
-            style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
-          ),
-          const SizedBox(height: 16),
-          BondeTextField(
-            controller: _search,
-            hint: 'Search Category',
-            prefixIcon: Icons.search,
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: 20),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, bounds) => SingleChildScrollView(
-                child: Wrap(
+            const SizedBox(height: 16),
+            const Text(
+              'Choose Category',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Select a spending category for this transaction.',
+              style: TextStyle(fontSize: 12, color: Brand.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            BondeTextField(
+              controller: _search,
+              hint: 'Search Category',
+              prefixIcon: Icons.search,
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 20),
+            LayoutBuilder(
+              builder: (context, bounds) {
+                final columns =
+                    MediaQuery.textScalerOf(context).scale(1) > 1.3 ||
+                        bounds.maxWidth < 300
+                    ? 1
+                    : 2;
+                final categories = SpendingCategory.values
+                    .where(
+                      (e) => e.label.toLowerCase().contains(
+                        _search.text.trim().toLowerCase(),
+                      ),
+                    )
+                    .toList();
+                return Wrap(
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    for (final category in SpendingCategory.values.where(
-                      (category) => category.label.toLowerCase().contains(
-                        _search.text.toLowerCase(),
-                      ),
-                    ))
+                    if (categories.isEmpty) const Text('No categories found'),
+                    for (final category in categories)
                       SizedBox(
-                        width: (bounds.maxWidth - 12) / 2,
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.all(12),
-                            backgroundColor: Brand.surfaceContainerHigh,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            side: BorderSide(
-                              color: _selected == category
-                                  ? Brand.primary
-                                  : Brand.outline,
-                              width: _selected == category ? 1.5 : 1,
-                            ),
-                          ),
-                          onPressed: () => setState(() => _selected = category),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: _selected == category
-                                      ? Brand.primary
-                                      : Brand.surfaceContainer,
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Image.asset(
-                                  category.asset,
-                                  width: 16,
-                                  height: 16,
-                                  color: Colors.white,
-                                ),
+                        width: (bounds.maxWidth - (columns - 1) * 12) / columns,
+                        child: Semantics(
+                          selected: _selected == category,
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.all(12),
+                              backgroundColor: _selected == category
+                                  ? Brand.primary.withValues(alpha: .08)
+                                  : const Color(0xFF232225),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  category.label,
-                                  style: const TextStyle(
+                              side: BorderSide(
+                                color: _selected == category
+                                    ? Brand.primary
+                                    : const Color(0xFF353537),
+                              ),
+                            ),
+                            onPressed: () =>
+                                setState(() => _selected = category),
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: _selected == category
+                                        ? Brand.primary
+                                        : const Color(0xFF29292B),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Image.asset(
+                                    category.asset,
+                                    width: 18,
+                                    height: 18,
                                     color: Colors.white,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    category.label,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                   ],
-                ),
-              ),
+                );
+              },
             ),
-          ),
-          BondeButton.primary(
-            label: 'Done',
-            onPressed: _selected == null
-                ? null
-                : () => Navigator.pop(context, _selected),
-          ),
-          const SizedBox(height: 10),
-        ],
+            const SizedBox(height: 24),
+            BondeButton.primary(
+              label: 'Done',
+              borderRadius: 28,
+              onPressed: _selected == null ? null : () => _close(_selected),
+            ),
+          ],
+        ),
       ),
     ),
   );

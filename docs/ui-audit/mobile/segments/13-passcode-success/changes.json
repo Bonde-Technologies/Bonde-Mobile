@@ -1,0 +1,12 @@
+{
+  "PSC-013": "Tinted75% #141313 barrier preserves completed Confirm/keypad/glow underneath; opaque black removed.",
+  "PSC-014": "Explicit Geist28/36 bold heading and15/20 #C8C8C9 body with natural text scaling/wrapping.",
+  "PSC-015": "88px layered orange badge with52px bordered core and white rounded check; replaces112px shared badge.",
+  "PSC-016": "Dedicated #1B1B1D surface,32px top corners and #1F1F24 top border;16px horizontal inset;600px maximum width. Pinned labelled44px Close and flexible scrollable body respect safe areas/keyboard insets.",
+  "PSC-017": "Full-width56px minimum-height orange pill,16px Geist600 label and24px body-to-action gap; grows with text.",
+  "PSC-019": "Retain truthful confirmed four-dot Confirm state after successful server persistence. Do not recreate the reference three-dot Create progress behind Success.",
+  "PSC-021": "Explicit Geist Continue label avoids dependence on the shared unscoped button text style.",
+  "PSC-022": "Create/Confirm and Entry glow retained. Success now dims the underlying route instead of hiding it; completes this shared backdrop work.",
+  "PSC-029": "One-shot mounted/current-route settlement guards primary and Close. Back/barrier/drag normalize dismissed. show waits for TransitionRoute.completed; stale callbacks cannot pop presenter/cover. Receipt visibility loss abandons intent.",
+  "PSC-030": "Current route/session/account/visibility epoch gates every post-save async continuation. Background/cover discards late results and requires explicit Continue. Capability/read/write failures preserve saved PIN and retry without another POST. Capability checked before recording offer; a completed preference write remains once-per-device and is not rolled back."
+}

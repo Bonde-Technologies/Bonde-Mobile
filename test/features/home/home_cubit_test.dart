@@ -87,6 +87,24 @@ void main() {
 
   tearDown(() async => cubit.close());
 
+  test('Profile handoff cannot refresh another Home account', () async {
+    await cubit.load(accountId: 'owner');
+    clearInteractions(repository);
+    await cubit.refreshForAccount('other');
+    verifyNever(repository.profile);
+  });
+  test('Profile handoff refreshes the retained account avatar', () async {
+    await cubit.load(accountId: 'owner');
+    when(repository.profile).thenAnswer(
+      (_) async =>
+          _profile.copyWith(avatarUrl: 'https://fixture.example/new.png'),
+    );
+    await cubit.refreshForAccount('owner');
+    expect(
+      (cubit.state as HomeLoaded).profile?.avatarUrl,
+      'https://fixture.example/new.png',
+    );
+  });
   test(
     'cached dashboard survives a new cubit and updates after all reads',
     () async {

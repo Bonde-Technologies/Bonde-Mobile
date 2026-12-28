@@ -1,0 +1,3 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/15-kyc-submission/harness/baseline_repro_test.dart
+00:00 +0: archived non-null incomplete customer is inferred as fresh PENDING setup
+00:03 +1: All tests passed!

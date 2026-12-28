@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Credit packs \u00b7 typography, actions, surface and selection tokens",
+    "image": "comparisons/credit-packs.png",
+    "after": "billing/after/390-packs.png"
+  },
+  {
+    "title": "Agent Cards \u00b7 each card fully separated",
+    "image": "comparisons/cards-separated.png",
+    "after": "sweep/after/22-agent-cards-complete/after/390x844-1.0-k0-cards-list-filled.png"
+  },
+  {
+    "title": "Biometric setup \u00b7 whole words at 320px / 200%",
+    "image": "comparisons/biometrics-compact.png",
+    "after": "sweep/after/05-biometrics-setup/after/face-top-320x568-text200.png"
+  },
+  {
+    "title": "Biometric recovery \u00b7 whole words at 320px / 200%",
+    "image": "comparisons/biometric-result-compact.png",
+    "after": "sweep/after/07-biometrics-results/after/face-failure-top-320x568-text200.png"
+  },
+  {
+    "title": "Home \u00b7 complete value stays on one scrollable line",
+    "image": "comparisons/home-amount.png",
+    "after": "sweep/after/20-home-complete/after/budgeted-top-320x568-text200.png"
+  },
+  {
+    "title": "Wallet \u00b7 large-text amount and visible scroll affordance",
+    "image": "comparisons/wallet-amount.png",
+    "after": "sweep/after/28-mobile-integration-signoff/after/320x568-2.0-k0-wallet.png"
+  },
+  {
+    "title": "Transactions \u00b7 readable compact empty-state heading",
+    "image": "comparisons/transactions-empty.png",
+    "after": "sweep/after/26-transactions-receipts-complete/after/320x568-2.0-k0-feed-empty.png"
+  },
+  {
+    "title": "Operation receipt \u00b7 dark paper and exported Bonde wordmark",
+    "image": "comparisons/operation-receipt.png",
+    "after": "sweep/after/25-wallet-complete/after/390x844-1.0-k0-operation-receipt.png"
+  },
+  {
+    "title": "Checkout recovery \u00b7 readable bundled-font return action",
+    "image": "comparisons/checkout-return.png",
+    "after": "billing/after/390-checkout-error.png"
+  },
+  {
+    "title": "Adapted appearance states \u00b7 reference-sized grouped rows",
+    "image": "comparisons/appearance.png",
+    "after": "sweep/after/38-profile-appearance-preferences/after/390-appearance.png"
+  },
+  {
+    "title": "Light appearance \u00b7 consistent component geometry",
+    "image": "comparisons/appearance-light.png",
+    "after": "sweep/after/38-profile-appearance-preferences/after/390-light.png"
+  },
+  {
+    "title": "Support \u00b7 inherited Profile type, geometry and wrapping actions",
+    "image": "comparisons/support-ticket.png",
+    "after": "sweep/after/34-support-ticket-contact-handoffs/after/390-ticket-open-top.png"
+  }
+]

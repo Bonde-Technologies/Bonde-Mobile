@@ -1,0 +1,37 @@
+{
+  "platform": "Pixel_7 read-only emulator, Android17/API37",
+  "passed": 10,
+  "checks": [
+    "Native before/after views rendered for email verification, phone entry and SMS verification with actual Android fonts/insets",
+    "Missing email token disables Verify and exposes an enabled immediate preparation retry",
+    "Retry obtains a simulated replacement email token and re-enables empty code inputs",
+    "Native three-digit email input keeps Verify disabled",
+    "Native four-digit email keyboard Done returns to Login through simulated verification",
+    "Formatted international phone keyboard Done advances to six SMS cells after simulated send confirmation",
+    "Native five-digit SMS input keeps Verify disabled",
+    "Native six-digit SMS keyboard Done reaches Home only through simulated confirmation",
+    "Android system Back from SMS returns to editable phone entry with the actual recipient preserved",
+    "Existing phone Skip action reaches Home without sending or simulating verification"
+  ],
+  "scope": "Isolated in-memory preview, synthetic input; no API clients, real accounts, email/SMS delivery or verification",
+  "physical_device": false,
+  "ios_runtime": "unavailable_on_Linux",
+  "screenshots": [
+    "change-number-back-android.png",
+    "email-after-android.png",
+    "email-before-android.png",
+    "email-partial-keyboard-android.png",
+    "email-token-recovered-android.png",
+    "email-token-unavailable-android.png",
+    "email-verified-login-android.png",
+    "phone-after-android.png",
+    "phone-before-android.png",
+    "phone-entry-keyboard-android.png",
+    "sms-after-android.png",
+    "sms-before-android.png",
+    "sms-partial-keyboard-android.png",
+    "sms-verified-home-android.png"
+  ],
+  "emulator_cleanup": "Stopped owned read-only emulator after checks",
+  "execution_note": "Native flows completed across two runs; the long initial UI automation command ended before final checks, so SMS completion/Back/Skip were rerun independently. A transient Android UiTestAutomationBridge null-root dump recovered on retry."
+}

@@ -241,6 +241,33 @@ void main() {
     expect(spend.spent, '0.30');
     expect(spend.limit, '30.00');
   });
+  test(
+    'Home receives matching monthly wallet metrics without another request',
+    () async {
+      when(() => api.get<Map<String, dynamic>>('/wallet/budget')).thenAnswer(
+        (_) async => json({
+          'currency': 'NGN',
+          'cardSpent': '1200.00',
+          'cardLimit': '50000.00',
+          'monthlyBudget': '80000.00',
+          'spent': '20000.00',
+          'periodStart': '2026-12-01T00:00:00Z',
+          'resetAt': '2027-01-01T00:00:00Z',
+        }),
+      );
+      final spend = await repo.cardSpend('NGN');
+      expect(spend.spent, '1200.00');
+      expect(spend.limit, '50000.00');
+      expect(spend.monthlySpent, '20000.00');
+      expect(spend.monthlyBudget, '80000.00');
+      expect(spend.periodStart, DateTime.utc(2026, 12));
+      expect(spend.resetAt, DateTime.utc(2027));
+      verify(() => api.get<Map<String, dynamic>>('/wallet/budget')).called(1);
+      verifyNever(
+        () => api.patch<Map<String, dynamic>>(any(), data: any(named: 'data')),
+      );
+    },
+  );
   test('transactions follow pagination beyond first 100 records', () async {
     final row = {
       'id': 'tx',

@@ -1,0 +1,31 @@
+{
+  "platform": "Pixel_7 read-only Android emulator, Android17/API37",
+  "scope": "Isolated offline UI preview with current Login/Signup screens; no API clients, real account submissions or legal consent acceptance",
+  "passed": 7,
+  "checks": [
+    "Native Login shows email/password fields, recovery and Signup actions with actual Android system insets",
+    "Login email keyboard reflows the page; Login and footer remain visible above the settled IME",
+    "Login Sign Up action opens native Signup",
+    "Signup password keyboard focuses an obscured field; page reflows and remains scrollable",
+    "Terms launches ACTION_VIEW https://www.usebonde.com/terms in Chrome",
+    "Privacy launches ACTION_VIEW https://www.usebonde.com/privacy in Chrome",
+    "Returning from each legal link preserves Signup and leaves consent unchecked"
+  ],
+  "evidence": [
+    "login-android.png",
+    "login-keyboard-android.png",
+    "signup-android.png",
+    "signup-keyboard-android.png",
+    "terms-intent.txt",
+    "privacy-intent.txt",
+    "terms-return-ui.xml",
+    "privacy-return-ui.xml"
+  ],
+  "limitations": [
+    "No live account/backend/OTP operations",
+    "External browser handoff URL verified; legal page content availability separately checkedHTTP200 with curl",
+    "Temporary emulator had a System UI boot ANR under host load; Wait restored it before final captures. Not a Bonde app ANR.",
+    "iOS runtime and physical devices unverified"
+  ],
+  "emulator_cleanup": "Temporary read-only emulator stopped with adb emu kill; no saved AVD data changed."
+}

@@ -1,0 +1,5 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/19-home-quick-actions/harness/baseline_repro_test.dart
+00:00 +0: archived Activity callback replaces an unrelated covering route
+00:01 +1: archived labelled quick action lacks a button role
+00:01 +2: archived nearest-route guard misses a root overlay above the Home shell
+00:01 +3: All tests passed!

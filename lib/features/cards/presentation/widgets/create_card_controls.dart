@@ -26,7 +26,7 @@ class CreateCardSearchRow extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(context.dsR(12)),
       child: Container(
-        height: context.dsH(46),
+        constraints: const BoxConstraints(minHeight: 48),
         padding: EdgeInsets.symmetric(horizontal: context.dsW(14)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.dsR(12)),
@@ -40,11 +40,13 @@ class CreateCardSearchRow extends StatelessWidget {
               size: context.dsW(18),
             ),
             SizedBox(width: context.dsW(10)),
-            Text(
-              hint,
-              style: TextStyle(
-                color: Brand.onSurfaceVariant,
-                fontSize: context.dsSp(14),
+            Expanded(
+              child: Text(
+                hint,
+                style: TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: context.dsSp(14),
+                ),
               ),
             ),
           ],
@@ -78,7 +80,7 @@ class CreateCardCategoryTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(context.dsR(12)),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: context.dsW(10)),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.dsR(12)),
           border: Border.all(color: selected ? Brand.primary : Brand.outline),
@@ -104,8 +106,7 @@ class CreateCardCategoryTile extends StatelessWidget {
             Expanded(
               child: Text(
                 category.displayLabel,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+
                 style: TextStyle(
                   color: selected ? Brand.primary : Brand.onSurface,
                   fontSize: context.dsSp(13),
@@ -170,7 +171,7 @@ class CreateCardMerchantTile extends StatelessWidget {
                     style: TextStyle(
                       color: Brand.onSurface,
                       fontSize: context.dsSp(14),
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   Text(
@@ -226,7 +227,7 @@ class CreateCardSwitchRow extends StatelessWidget {
                 style: TextStyle(
                   color: Brand.onSurface,
                   fontSize: context.dsSp(14),
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: context.dsH(2)),
@@ -243,7 +244,8 @@ class CreateCardSwitchRow extends StatelessWidget {
         ),
         Switch(
           value: value,
-          activeThumbColor: Brand.primary,
+          activeThumbColor: Colors.white,
+          activeTrackColor: Brand.primary,
           onChanged: onChanged,
         ),
       ],
@@ -287,8 +289,8 @@ class CreateCardSheetCloseButton extends StatelessWidget {
       onTap: () => Navigator.of(context).pop(),
       borderRadius: BorderRadius.circular(context.dsR(10)),
       child: SizedBox(
-        width: context.dsW(32),
-        height: context.dsW(32),
+        width: 44,
+        height: 44,
         child: Icon(Icons.close, color: Brand.onSurface, size: context.dsW(16)),
       ),
     ),

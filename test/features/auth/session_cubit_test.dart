@@ -543,7 +543,9 @@ void main() {
         await Future<void>.delayed(settle);
         live.unlockPasscode();
         final before = live.state as SessionAuthenticated;
+        final enrollmentRevision = live.enrollmentRevision;
         live.lockPasscodeForInactivity();
+        expect(live.enrollmentRevision, greaterThan(enrollmentRevision));
         final locked = live.state as SessionAuthenticated;
         expect(locked.passcodeUnlocked, isFalse);
         expect(locked.isRestoredSession, isTrue);

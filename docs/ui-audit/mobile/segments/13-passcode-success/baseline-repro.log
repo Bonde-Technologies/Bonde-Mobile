@@ -1,0 +1,4 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/13-passcode-success/harness/baseline_repro_test.dart
+00:00 +0: baseline repeated primary pops the presenter during dismissal
+00:00 +1: baseline resumes abandoned continuation after cover is removed
+00:01 +2: All tests passed!

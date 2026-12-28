@@ -18,7 +18,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/viewport.dart';
 import 'transaction_design_samples.dart';
 import 'transaction_samples.dart';
@@ -76,10 +78,12 @@ void main() {
     }
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        home: child,
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          home: child,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -171,7 +175,9 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        ownedFinance(
+          MaterialApp.router(theme: BondeTheme.dark(), routerConfig: router),
+        ),
       );
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('View Receipt'));
@@ -399,19 +405,21 @@ void main() {
       setConstrainedViewport(tester);
       mockImageAssets(tester);
       await tester.pumpWidget(
-        MaterialApp(
-          theme: BondeTheme.dark(),
-          home: switch (screen) {
-            'list' => TransactionsScreen(repository: repo),
-            'detail' => TransactionDetailScreen(
-              transactionId: 'transaction-1',
-              repository: repo,
-            ),
-            _ => TransactionReceiptScreen(
-              transactionId: 'transaction-1',
-              repository: repo,
-            ),
-          },
+        ownedFinance(
+          MaterialApp(
+            theme: BondeTheme.dark(),
+            home: switch (screen) {
+              'list' => TransactionsScreen(repository: repo),
+              'detail' => TransactionDetailScreen(
+                transactionId: 'transaction-1',
+                repository: repo,
+              ),
+              _ => TransactionReceiptScreen(
+                transactionId: 'transaction-1',
+                repository: repo,
+              ),
+            },
+          ),
         ),
       );
       await tester.pump(const Duration(milliseconds: 200));

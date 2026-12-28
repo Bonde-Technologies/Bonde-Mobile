@@ -1,0 +1,5782 @@
+{
+  "renderer": "Archived/current actual Flutter widgets,controlled synthetic bank/financial fixtures and bundled app fonts",
+  "system_ui": "OS bars and keyboard omitted;safe-area/notch/keyboard insets and text scales simulated. Primary390 destination captures use an actual Navigator stack;other configurations mount isolated screens as root and omit back controls.",
+  "baseline_limits": "Original render overflows retained in before/render-notes.log;unspecified legacy fonts can show test glyph blocks and some original quick-action images do not paint in the test capture. These capture artifacts are excluded from production-defect claims. These are not fabricated production screenshots or defects.",
+  "records": [
+    {
+      "path": "before/320x568-1.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "d2ba7ea11abfc0bf051e50083d6a02ac32554fbe9519dfc92acf45d33aca7946"
+    },
+    {
+      "path": "before/320x568-1.0-k0-allocation.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "33fa012317ea73d834cc60d77b46ff2952049b7dc0e3203be1c86d8661a65346"
+    },
+    {
+      "path": "before/320x568-1.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "b5bb0983a67d1ed6f02c191d2bc7ce2bc38827579ddca4998943073248f5b5c2"
+    },
+    {
+      "path": "before/320x568-1.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "f4a27774efb3ca8c09975256f841093c379e4e2cc9c4da71072a8a9cddbf78b6"
+    },
+    {
+      "path": "before/320x568-1.0-k0-analytics.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4e4b20d321e68f8204f98dd62241a22259bde3593b0639ef6bf92eba99e1db0d"
+    },
+    {
+      "path": "before/320x568-1.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9960c368e9182e3247982ec915f26282467e3ae59227563dc1e671c884303a8b"
+    },
+    {
+      "path": "before/320x568-1.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "0f093de12a25a8a83bbd04fa377b191d28926db7a8fc3be3d8b8983ddcfef6fa"
+    },
+    {
+      "path": "before/320x568-1.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "aaa7bf8dc05ab4d893176d7e7eec1683148133b13dadf611d11f4616c0dcc484"
+    },
+    {
+      "path": "before/320x568-1.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "fda6433de36f8a2ada40c28cd7def554718fe57ed88c6e4206e4f8887a5dd156"
+    },
+    {
+      "path": "before/320x568-1.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "322d2aeebffd80563bf0f334033bf6a0f705a34b36216c63dc17e7c635b114ea"
+    },
+    {
+      "path": "before/320x568-1.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "1d919f910df78abe25d4047e1b977bbe1aa1944c69576666a9de1777e4f5411c"
+    },
+    {
+      "path": "before/320x568-1.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "c2bb945239aa187761195b0d102ce961096c00f5bba9766f18bfbcda1ba79246"
+    },
+    {
+      "path": "before/320x568-1.0-k0-budget.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a67975f72b66fb39a33db08620362e5f196395c3ca82b453db3f349bd79b12b9"
+    },
+    {
+      "path": "before/320x568-1.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "975c69d76894d3f529b6f6adc00224bf8f47b7e4518b03416db7b2b3cb2cda92"
+    },
+    {
+      "path": "before/320x568-1.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "7cb79c1984619154ea596a0dff60cff7c5e514b23b49baaa2314987bec362dd6"
+    },
+    {
+      "path": "before/320x568-1.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5b62c44ff0a191196539bb69845a531cc27ac4189e31090c9fc4d9c2a2c041e9"
+    },
+    {
+      "path": "before/320x568-1.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "026e9970c40f64d769e40f7e694427780ef2c33af92c3a1484803eba5a68fbe3"
+    },
+    {
+      "path": "before/320x568-1.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "768c2d25e409cf0c7dab4608c222525108a69863a155438ce84a13ce84218ad4"
+    },
+    {
+      "path": "before/320x568-1.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6f9798d4e67d067d9e4bdb86031bd383a3fcaf4a3220fe190340c7fa55f32c07"
+    },
+    {
+      "path": "before/320x568-1.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "02f9679ff24ae87eaea888b0b448608de34f2fe18c3c383220afbadd2807e427"
+    },
+    {
+      "path": "before/320x568-1.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "786af06c16ceb9a0d3b09fb5a9ecd7389290795b4af563759526d3bb33bb0a26"
+    },
+    {
+      "path": "before/320x568-1.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "883d039f1f665a3692b17dca8833599a78101bf8b7686529647a3080c006d0db"
+    },
+    {
+      "path": "before/320x568-1.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "05cde09a9436f592a0cc11058dae16ad6f695403e5b15d7bd44c781627be8e79"
+    },
+    {
+      "path": "before/320x568-1.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "b00cb9664be140af842bcb8e7203f43a1463e59fe3329878a1f223f8ea00d88f"
+    },
+    {
+      "path": "before/320x568-1.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6c6c1ed02054f39d8802fdefa2c9ec9cbddd60c761df2a81de9506ac5715623a"
+    },
+    {
+      "path": "before/320x568-1.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "0071061ec2937cd2852a8d24f62d8be4b8cc66c80d9b4ef891ab1f1fdf1e7d09"
+    },
+    {
+      "path": "before/320x568-1.0-k0-recipients.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "e2bc625443008c4d9b8561544da5a04956caa5f13b7413b9d7e2081717470b67"
+    },
+    {
+      "path": "before/320x568-1.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a9727e235416f4ac9b42208a4140995a5ae6d4427ed07ad9777e9784b179b354"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "012aa5fcd0837a2e670c4479381133dc53c6fddf3443f305a3deb08b4c72db42"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "fc434616620388b4eecf26cc12caa5a181cee1e94110e1fef7f461fa3f6431bd"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9d7a4772258a6cd95de0d4cbb9be505eac3f06f55d9327b4d75de87f34d1d7e5"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5f3919fac081af8c737552a8d8573b26fd5d0feda97981e5c6f42c83082ab088"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5f3919fac081af8c737552a8d8573b26fd5d0feda97981e5c6f42c83082ab088"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "fc434616620388b4eecf26cc12caa5a181cee1e94110e1fef7f461fa3f6431bd"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6ce4c7f4c127a1aed071ee3dfe39a05f6340de271b0a6174c838ede9049a19b2"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5d59d1a43564e68332f62c6a882f92386273f7be0e3110c71ef87f4ef066a980"
+    },
+    {
+      "path": "before/320x568-1.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5f3919fac081af8c737552a8d8573b26fd5d0feda97981e5c6f42c83082ab088"
+    },
+    {
+      "path": "before/320x568-2.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "bd116a6070654cc2014cff5a8fc9dce9c0d8b29c85c56b895b29b8927c24517c"
+    },
+    {
+      "path": "before/320x568-2.0-k0-allocation.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "949c50f457d6ffb11ab8275d5df462bab335127df134c0e3c0b6a87fefe7d642"
+    },
+    {
+      "path": "before/320x568-2.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "cc26fd8a32a34e753c0c29a102f7ce7be77fc90a607315c831a0f23b398d227b"
+    },
+    {
+      "path": "before/320x568-2.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "364044a9543f36829c6cd31f5c0b473378289a6caa01e8066f80fd9fe13b9fa3"
+    },
+    {
+      "path": "before/320x568-2.0-k0-analytics.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "db1bcdb57ec0169979d38c134bc6aaf4d61d74e9c0eac5acc1bc8f389379eeb9"
+    },
+    {
+      "path": "before/320x568-2.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "cf838f68e0230882b3738057c7f3d935fae903a9ac30f4a7049edf5411cb711e"
+    },
+    {
+      "path": "before/320x568-2.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ecd175548f625e9b7ffbc6b25f1c47b5812418efde6342dd4f26885d47b3feeb"
+    },
+    {
+      "path": "before/320x568-2.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "dbc6ae43ddd8c312f7976d4c7bcc06e9abf5260db29fd701ba5cd1d0f5bc1e51"
+    },
+    {
+      "path": "before/320x568-2.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "851906bdc3e11ae24d1e79f58ad3bbf724f07e7e0f632437c333c6fd9b999e13"
+    },
+    {
+      "path": "before/320x568-2.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9581066c597cd6c021ae4c261906a4aea509a2b313d7f88cb913f2341538fe37"
+    },
+    {
+      "path": "before/320x568-2.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "1048059b71fb0147a7367737dfa7e8121c25b4b41b7d0112ef935f0e6ac1b1ca"
+    },
+    {
+      "path": "before/320x568-2.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "532ec64ba0ea53ba5072abd216c195bb703195573743017d5230b874e4991faf"
+    },
+    {
+      "path": "before/320x568-2.0-k0-budget.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "02ad73acb4c695e7b8f896fedea5d9d6931e2eb3c6a334b90de033c9e275b068"
+    },
+    {
+      "path": "before/320x568-2.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "6502a13cf37267129dc421993d0feb99988bc07c1b0990733c3ecf80db6a8271"
+    },
+    {
+      "path": "before/320x568-2.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "92f358dd8bc304e011a4b257d78d0a6397209a69e8cfdd6988d7144f50b39151"
+    },
+    {
+      "path": "before/320x568-2.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "0e0c6aff585dff4e6e7c95ec9bdb7ea18d04c5a9f3752a58254cba3d41f3bd47"
+    },
+    {
+      "path": "before/320x568-2.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "839bbc3845ec710b4c834c528a813f4767ef3796efb6e07bfb1d9f3798c761a2"
+    },
+    {
+      "path": "before/320x568-2.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "180f8925ba4a765a34edf84567bce7aeae756e3169cce93fe621e91f18daf93e"
+    },
+    {
+      "path": "before/320x568-2.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4b4522ebfd49b777cc0f9e0e5599de4aea26878e89d9df26e279b193f96a7dbc"
+    },
+    {
+      "path": "before/320x568-2.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "903ee810dbf166971dd7c91e49039dedfefef917b9d2a5bd587d401856557135"
+    },
+    {
+      "path": "before/320x568-2.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "72129a556578b6cfa91ea0e75eb3b7f295899b4088c3bca2c7eaf2f0a98f9ca9"
+    },
+    {
+      "path": "before/320x568-2.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "bad782c9bd28ce6c588bfcbd725a3ba07537cce52833c1526bacd39589f3b6f6"
+    },
+    {
+      "path": "before/320x568-2.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "9cbad5916b31f7b070808965b10f2bb01577f18da061d64009243fa16be7ac99"
+    },
+    {
+      "path": "before/320x568-2.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4766f60ef6a79e1dded97de0d417060d846f71ed48352abc33adf5701f9fd40a"
+    },
+    {
+      "path": "before/320x568-2.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "3aec53760839e3640d84a64c92f6bf93b519f0208bf1b7c1239f81b4f97e26a5"
+    },
+    {
+      "path": "before/320x568-2.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a27ef29cfb3430b774bfacb03a67299157cbd4f4a5c29394383313cd68c416e5"
+    },
+    {
+      "path": "before/320x568-2.0-k0-recipients.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "c64b0b4ddcdf5850fe0e48817f94f632e74bf6ae3d1a09bd6918996b0778db4c"
+    },
+    {
+      "path": "before/320x568-2.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "dfc340a9f47d7d907c5d195558773079a6b8b9f49f4daaf091c23e500e44b71d"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ec6f9bddf1da9791edd61eaa64e82bc4e99b9f38af76c866686bc975b31028e7"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5d350320384bc8f839b0019db3b0d6371c9f67e67a20ab4514fb870340d7a3e5"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "77a408b4bede08325223b57209e75c85dae1594ad0eb0db4c8afa6f6d39e78b8"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "494dcef55ab94f7e8e624eee8f310f47bd70492245e1f38365b5dd61915b9e66"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "494dcef55ab94f7e8e624eee8f310f47bd70492245e1f38365b5dd61915b9e66"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "5d350320384bc8f839b0019db3b0d6371c9f67e67a20ab4514fb870340d7a3e5"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "bebbfa38a2d6a3bbbc09b71f02f8a2e73574c79d3759d53693b8e13b4d4c474e"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a97a23a4442f471f2b41b75151cdc5794a2f121be41709f16c585edef3593384"
+    },
+    {
+      "path": "before/320x568-2.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "494dcef55ab94f7e8e624eee8f310f47bd70492245e1f38365b5dd61915b9e66"
+    },
+    {
+      "path": "before/360x640-1.5-k0-activity-error.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "c92a8a556e8f04f30214bd05c2a349815d5a5f515a593e882695653343be6a18"
+    },
+    {
+      "path": "before/360x640-1.5-k0-allocation.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7bfaa7ca629bab542c26cb6875895a2038674cc54619eb0805bef3a54ff5c26d"
+    },
+    {
+      "path": "before/360x640-1.5-k0-analytics-month.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "3ea9b5993b007021394b42364d6a77e1a4549d9312aa7d4575d60e453cc9e78a"
+    },
+    {
+      "path": "before/360x640-1.5-k0-analytics-year.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "13ed1995a23f080148392888be0992e4cbc436aa8b3b7486065aaefc04ce8abe"
+    },
+    {
+      "path": "before/360x640-1.5-k0-analytics.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "40d4fe5ec68af4dbe57a4449a32088a62224c2fc13ab448e76f94902572f4fb2"
+    },
+    {
+      "path": "before/360x640-1.5-k0-bank-empty.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "65e8fc211a675e85ef98277625cd3f2f2e9729180f6c7536d4a975b52ec03ef6"
+    },
+    {
+      "path": "before/360x640-1.5-k0-bank-error.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "188a405bd3f5da1aebc738d62b37745ec442206d7c03b9bad41f36dca2f18824"
+    },
+    {
+      "path": "before/360x640-1.5-k0-bank-picker.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "07571fef8f7b281b35f2571713b6a344ff8bbf2cb97b1756b3d6f401ff49081a"
+    },
+    {
+      "path": "before/360x640-1.5-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "1d5045f4b97b7dc3826b603340bc37fd72a5a55df1e228548732e1ab13ba9548"
+    },
+    {
+      "path": "before/360x640-1.5-k0-budget-editor.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "33172ae1cdca6eb6f7bc3e2b28e5e60e4d2564a427a2cc1d65b712e5e4414425"
+    },
+    {
+      "path": "before/360x640-1.5-k0-budget-error.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "56b33d324da8e94bc0adb30bd223f88217eb06ba191b1e470df9133eeca393ab"
+    },
+    {
+      "path": "before/360x640-1.5-k0-budget-updated.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "e17aa551d44aa8d94eec17917307059f4cb0be6e6ff5faaf8b262a2360a8c444"
+    },
+    {
+      "path": "before/360x640-1.5-k0-budget.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "1df57e28c5ebf19f04ccbca4eb933f1662793933b2f613f4f1c7d362fea4cdb0"
+    },
+    {
+      "path": "before/360x640-1.5-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "47246049998b453a9d6795944da50a1f7651446e2d220c973d0cff3511b97a83"
+    },
+    {
+      "path": "before/360x640-1.5-k0-category-chart.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7a99d7dbabce8297ba838673702e04bdada0cd90edbdd33d511f1895cb9417b7"
+    },
+    {
+      "path": "before/360x640-1.5-k0-category-chooser.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "22f4099a4767affdee109be0264a14957c0bbd8dc0b4b6cbbe055c27e6142b21"
+    },
+    {
+      "path": "before/360x640-1.5-k0-category-selected.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "fd495cf3e5b0e780483c1dc11f6093a04a40e4c057f92f9b9c5d083e536ddc7b"
+    },
+    {
+      "path": "before/360x640-1.5-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "12db9fac435ec90b9c5e3eac5ffb016c8472bcf90004f09f60afb3bab32d3cac"
+    },
+    {
+      "path": "before/360x640-1.5-k0-dashboard.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "bf790cef9511dc73082637f1e5a8c46b57e57c3a9d6bc86c171b97a0f795266a"
+    },
+    {
+      "path": "before/360x640-1.5-k0-funding-actions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "d113361e6ff797d993fc75ea0258ff301c4f5e777f89738c03034887ff7b4d6e"
+    },
+    {
+      "path": "before/360x640-1.5-k0-funding-amount.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "9fd3abc761e406d2cbdd457ab49256efe5120d67f1775a1b3795f949ca91f1e6"
+    },
+    {
+      "path": "before/360x640-1.5-k0-funding-error.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "86538fa49a404ef2f9ad92baed148c75733e3b33688f12353d8ea018a37ab215"
+    },
+    {
+      "path": "before/360x640-1.5-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "1d5211d5e42a4458379c229489471edb715fed8582cc7ec3583785cde31917d7"
+    },
+    {
+      "path": "before/360x640-1.5-k0-funding-review.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "cd59eb3cc88baee4ee163acaaaaae5905bcef441069daf8664b8937fa9b1c098"
+    },
+    {
+      "path": "before/360x640-1.5-k0-funding-status.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "45cb228a4544f80cef84f7d17120d9fb62318a0ba1c8a172481cefd2a86cd990"
+    },
+    {
+      "path": "before/360x640-1.5-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "f7c8268fff6af0020f76c4ab0ae07369c1ec3d34193f340967bf697cd3977d08"
+    },
+    {
+      "path": "before/360x640-1.5-k0-recipients.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "dbfccb2cff5ce60cd5862ec1627db241f5f6d350a2b3808448fbb372b6e9baf3"
+    },
+    {
+      "path": "before/360x640-1.5-k0-wallet-error.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "68256b9b17adaee11ccb0e4c0cd2c21bdca236f1d61559a3d44b3bbd2ae20a1a"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "1c8ecedfc3ee7bdc07290ed4b10d67cb9acbf952a298813c3f6466a080c31cf2"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "39ced3e11487b6c06a37c2d30fc9aec06bb5e543f34eef7aee2b7d16ba995f9e"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "a808461ebb99c39f11cf8927d881476aa74e09b70bddeb54847bc9254e0b700b"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "af598d05ec6489357d7592adc67c5c58a8a65c164cee7941dc69b18d8db6bd10"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "af598d05ec6489357d7592adc67c5c58a8a65c164cee7941dc69b18d8db6bd10"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "39ced3e11487b6c06a37c2d30fc9aec06bb5e543f34eef7aee2b7d16ba995f9e"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "78ea76280a37318c03b6c422d3f3d931849c8bd64250226a0ec57fd2152ef763"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "27871f44c4658d7ffe40dc65b13eb39f3a1c552a5e073fb23ab137670e869275"
+    },
+    {
+      "path": "before/360x640-1.5-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "af598d05ec6489357d7592adc67c5c58a8a65c164cee7941dc69b18d8db6bd10"
+    },
+    {
+      "path": "before/390x844-1.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7d38dedde532264859ba38587610a792b3e1b81921a605e205064c9a87357b61"
+    },
+    {
+      "path": "before/390x844-1.0-k0-allocation.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3ea59baa5af527111b364cbbe271b93a5d9b2af24519be9bd7dd66c643e391b"
+    },
+    {
+      "path": "before/390x844-1.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d5f3fc8c3965cac4a658dbbe1d257ea22906ffb82de5299f7baf01284c2ee4d2"
+    },
+    {
+      "path": "before/390x844-1.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c539a308303310aa5a1e3288407c7bd819b560402bfc118b8cd1b186a275ee19"
+    },
+    {
+      "path": "before/390x844-1.0-k0-analytics.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "2c51952eafe6de1ca752d6e7af91bcb0304379d57207ed90e8e4d9848709a65a"
+    },
+    {
+      "path": "before/390x844-1.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "ed560358409afd36875beb5ad63b322202c71b02b718fe0fa9c06808ba32e891"
+    },
+    {
+      "path": "before/390x844-1.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "99d2a8675dbaeb739503f666fbb3dcd31493fdd7ab3dd71d850cb68375a1041e"
+    },
+    {
+      "path": "before/390x844-1.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "f393ec193200ed4c633566ad01b6eb1fbfbb7dce927be6b37037b08118adf2d6"
+    },
+    {
+      "path": "before/390x844-1.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "5f278e3605739e3c0d8972ef64d9f9f2ab8905cf45583b0fe41089f8104030b8"
+    },
+    {
+      "path": "before/390x844-1.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "36c39cd83d720d6f4adc6b734f9be386ec9bedea3ea8adeb67064aa40c0e9d97"
+    },
+    {
+      "path": "before/390x844-1.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b922f7aa214b769c702f30885e9847ac16670876466424517c8f965eb5e0841"
+    },
+    {
+      "path": "before/390x844-1.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a269d89abad8715def8bd5475c53e82bba286358ee800b46ac6331fe4343da68"
+    },
+    {
+      "path": "before/390x844-1.0-k0-budget.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "6596533495daedc272fd8eabc043dead1e3c605b6cea5da519ba45164c6fa823"
+    },
+    {
+      "path": "before/390x844-1.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "719fee37431fd2bdaf811a5f71f6456253764641bc779bb9d5ecd3474656c5cb"
+    },
+    {
+      "path": "before/390x844-1.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a3bd239659148d525bdfd9c11360cd713dd8de35ff2486367c992537eb3039ce"
+    },
+    {
+      "path": "before/390x844-1.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "52ba45c33f07221dac6651845af75ead9e0217f66c945a43344244cb9fab09a0"
+    },
+    {
+      "path": "before/390x844-1.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "68da2da177e099a20d91701447eb5f061a448837b68ccfc2408900c98c35dd84"
+    },
+    {
+      "path": "before/390x844-1.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "2ea4401b8b6de17bcd2a5a720335df81200c385625208d59e28ce671f5c81edc"
+    },
+    {
+      "path": "before/390x844-1.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "f3765d7b944bf62d2505ddd95b5c4015d2fde33ec0d3b97f08e109d9d876e9fc"
+    },
+    {
+      "path": "before/390x844-1.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "9c412a54a5f5082f7d1f8e959e8fc9c7607435396330daba158d17e64c8527c2"
+    },
+    {
+      "path": "before/390x844-1.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "022af2d509349ce457b8524710ede448057d0b9bf81a4c73a01c004e85ca4dda"
+    },
+    {
+      "path": "before/390x844-1.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b2040be28870aa77d20cd49d701b0fe2abc35b1e5dffb8f0573e4960c982d18a"
+    },
+    {
+      "path": "before/390x844-1.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "022af2d509349ce457b8524710ede448057d0b9bf81a4c73a01c004e85ca4dda"
+    },
+    {
+      "path": "before/390x844-1.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "9c412a54a5f5082f7d1f8e959e8fc9c7607435396330daba158d17e64c8527c2"
+    },
+    {
+      "path": "before/390x844-1.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "575134e6d690b4c083b6fff2ae39a9fa69ceb5b7fecf747089a7693edb199f09"
+    },
+    {
+      "path": "before/390x844-1.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "1a1a87ec8346c0f7554321916c6b84afa59adc7ad3b96743d926a43d4bf25439"
+    },
+    {
+      "path": "before/390x844-1.0-k0-recipients.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d944a451e62ad58a9b3756639cc63cae77c0308f997147248e5d28ef69ff7037"
+    },
+    {
+      "path": "before/390x844-1.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "12a989f20aac14f46bbd6c5f861c18394923ad4719e3b9bc3b1544cc2ddc31d7"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d43a0798cc7408afb23460725ad4e39b0883f960f3692cb27683abb6994d1545"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3e88689e72310cf0f83aad0aa32c42df8627cc4f75cdd2afba71cced8e34390"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "8bb23876a603780d74ac9d46249aa610cb883fc16b8f99d4baee7d06f3dc7b9e"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "cc281dd49071bb9d5ee65c38e69e9c5f5a821692290812541b543e00cdfd210e"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "cc281dd49071bb9d5ee65c38e69e9c5f5a821692290812541b543e00cdfd210e"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3e88689e72310cf0f83aad0aa32c42df8627cc4f75cdd2afba71cced8e34390"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "8a57c70b4015b5c9ac04d27b6fdc31d53c3067ea76bbc7b0e2e10c5c0c803d63"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4d7d4a3c42a435d3813cd665d62bf84b5214f7e18210afbea0ea6989f56d8ec0"
+    },
+    {
+      "path": "before/390x844-1.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "cc281dd49071bb9d5ee65c38e69e9c5f5a821692290812541b543e00cdfd210e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-activity-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "6c24a7943f3b59c4083e5031efefe51e5f1e04a02b659944f23990cd6dbda0e2"
+    },
+    {
+      "path": "before/390x844-1.0-k300-allocation.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3ea59baa5af527111b364cbbe271b93a5d9b2af24519be9bd7dd66c643e391b"
+    },
+    {
+      "path": "before/390x844-1.0-k300-analytics-month.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "36d022938bfb1f40cf64b7147a7235c642a55b90fc7281f29899ae714ce9f90a"
+    },
+    {
+      "path": "before/390x844-1.0-k300-analytics-year.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "99b32e57ea73a72e36875f62ee92656fbe774f52ffad0d5635a9ee60b4d4142a"
+    },
+    {
+      "path": "before/390x844-1.0-k300-analytics.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "04fc76b4b374b88c3b19935fe3821f565d2ff98e1bd770bc4d77e37d701920d1"
+    },
+    {
+      "path": "before/390x844-1.0-k300-bank-empty.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b823f2dd3a21236adb0612370e6728d6e43a12067a7471d86851571038e4ffc7"
+    },
+    {
+      "path": "before/390x844-1.0-k300-bank-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "80b8d8ce42355cd70171a1eabe964d3f3ea607152e672d06af7e2d49860ab623"
+    },
+    {
+      "path": "before/390x844-1.0-k300-bank-picker.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "f393ec193200ed4c633566ad01b6eb1fbfbb7dce927be6b37037b08118adf2d6"
+    },
+    {
+      "path": "before/390x844-1.0-k300-bank-resolved.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "20ed83622582e48505501ca53c952d46e67d4c166ed9880fbdc5d57f8f24206a"
+    },
+    {
+      "path": "before/390x844-1.0-k300-budget-editor.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "dabdac3ff023e22299022531d3d5c965ac59df4674d22b9dd01747c403be9264"
+    },
+    {
+      "path": "before/390x844-1.0-k300-budget-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "794d1c7d6dd01c0ebfee8c8aed12c1725bbb05dbac4fb66fa428fc220a814c45"
+    },
+    {
+      "path": "before/390x844-1.0-k300-budget-updated.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "6c4e4728012b4296328beea5994887618635e34dfa3f8304abea42553309f3b2"
+    },
+    {
+      "path": "before/390x844-1.0-k300-budget.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a4dcaec4d033535f7204df99d3a9c04019c42e12a9d096ec666920f854aa85fe"
+    },
+    {
+      "path": "before/390x844-1.0-k300-category-chart-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "abd0b7b93ab30a8560b0ef0e7ea5a6ff377c039123727396958881e231f34d21"
+    },
+    {
+      "path": "before/390x844-1.0-k300-category-chart.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c255aba16345353e0925dfd9dc23f937b9ac6dab178e05f222019c6ea462d79e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-category-chooser.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "e8975aa34bbf15324f53cc611ed0b9fad41eab60d22efb81898e702070a4f709"
+    },
+    {
+      "path": "before/390x844-1.0-k300-category-selected.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c78af0d2122e8bfe7597cca1a2fb0e9cc018711275d9f50eb795ac9faabac696"
+    },
+    {
+      "path": "before/390x844-1.0-k300-dashboard-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "9a5eea09194d54f8b38d660a7a94669028140308d8994eae416da1c549acc47e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-dashboard.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "138b9b1d6c9775918adb83d6d3094e4b87754bfb6aef22077e5ead69b8daebbf"
+    },
+    {
+      "path": "before/390x844-1.0-k300-funding-actions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d5642539f29ea16213b8e4c639aecea9c53463f16bcd44dcd8215de2e5c7366d"
+    },
+    {
+      "path": "before/390x844-1.0-k300-funding-amount.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "5eaf8b46b5d957fb9a65afecf2ca9f5076f32874c3006cdbe6af488317b46780"
+    },
+    {
+      "path": "before/390x844-1.0-k300-funding-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "6a151cf54520c1b7e718de5d315b08ddbdf74adeefb754b01d6d04398423eeec"
+    },
+    {
+      "path": "before/390x844-1.0-k300-funding-keypad.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "cd0e003e6c575566460e95ab69b0235418413ef8cc06def721d94383d244df9d"
+    },
+    {
+      "path": "before/390x844-1.0-k300-funding-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "9959af43bbc626e6c769d3351e07e6720f30f40a01d3950d45f8a6341ac43ab4"
+    },
+    {
+      "path": "before/390x844-1.0-k300-funding-status.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d781327f14d993f2b6159793fcdc972bd3df056e17e0c0b30831fd6049896802"
+    },
+    {
+      "path": "before/390x844-1.0-k300-operation-receipt.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "1db6a5d14c15bf5ee585f4aa7832c636c870f439d90f01d885628313d4d5335e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-recipients.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "889fb75fcaa17fb9f40b013a345bdb87a6e984a74720e45727d53290c263f969"
+    },
+    {
+      "path": "before/390x844-1.0-k300-wallet-error.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7a0d8b4e7e52969e1f82cafb8b59d59250d9300f4b589cdb653c623cffae4bff"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-amount.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "191cfe94e039a144b93858c95ff1d16be17c6e8977456f27d17b829f80384049"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-failed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "04c91708116c822bb33138a8386699cf10d58c5ffb3d998e3033e8ee32fae82f"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-passcode.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4598fa15323ec02a57606fa8a3e5529fae492c3b0c9743ea1c3f4e7d3dc9b742"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-pending.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "2f92d7def4dbb39830e3c963f26cfd18f20f62c9e5c37a7117efc71d541d684d"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-queued.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "2f92d7def4dbb39830e3c963f26cfd18f20f62c9e5c37a7117efc71d541d684d"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-reversed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "04c91708116c822bb33138a8386699cf10d58c5ffb3d998e3033e8ee32fae82f"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-review.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "363ae289a8d4316929341565b4a9d58ecd141cf6992c05ff77155264b5efc513"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c233cf07425216a3d78aa42fabc3db322ee01a29ecf80ca5d2d4101f67f87c7a"
+    },
+    {
+      "path": "before/390x844-1.0-k300-withdraw-superseded.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "2f92d7def4dbb39830e3c963f26cfd18f20f62c9e5c37a7117efc71d541d684d"
+    },
+    {
+      "path": "before/414x896-1.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2a33285f0474a2312b9101c7fdd4487a14eac33473b49731a6cf0a1df183b46b"
+    },
+    {
+      "path": "before/414x896-1.0-k0-allocation.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "35cc379e88ce24fd845b80413ea7b46aa9447fd843893b021cf4a04a9773d713"
+    },
+    {
+      "path": "before/414x896-1.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "40cbbdf39b70a2e2042f8da44a2cae92efa11af9d616d00761550c878698a5fe"
+    },
+    {
+      "path": "before/414x896-1.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "c09e14d82725d6463d5cf3579065cdf76bb58c9dfef6d3ebafbaff701fc61254"
+    },
+    {
+      "path": "before/414x896-1.0-k0-analytics.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "04dc8b63378562d30e73756dfbe66f322ce6a6a8ef371538912c11cdc0fdbf83"
+    },
+    {
+      "path": "before/414x896-1.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "d8145d1096c36945025e49e63554001e8dbbd136492478806a49689d37a7bf67"
+    },
+    {
+      "path": "before/414x896-1.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "a38619efd50e7b1f650d8b609293e155fdefbe704fd069aa314184b4cb7defb5"
+    },
+    {
+      "path": "before/414x896-1.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "4b38952c0da645af6a92614ab9848c0ca70369992be3c21ba85de6851542a505"
+    },
+    {
+      "path": "before/414x896-1.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "fc98bb68f834e5e607465ed3584fae7c23b0634228cccfde873230f0c6c378d6"
+    },
+    {
+      "path": "before/414x896-1.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "e0efdeaa3ac65f433e8db11bae6a51f33172dd0938c5730c0ee3fba131ac5e65"
+    },
+    {
+      "path": "before/414x896-1.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "ebd238bf266f70111c7e3a7d905b672ed44a2152340444f0156c9c93218b66e2"
+    },
+    {
+      "path": "before/414x896-1.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "30617a74e84ffa1a7cee82fbae5d782e09792c6302abc24555f7ad6d4fceb0a1"
+    },
+    {
+      "path": "before/414x896-1.0-k0-budget.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "089f750cc7e03bd9329afc2df710e22dff7cd3df88cbd6ff9ab3f9824be91f62"
+    },
+    {
+      "path": "before/414x896-1.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "ebc21008d16895a3b699c4fff9203aa852851bc2fb3eaee392e63e4cc0b2273b"
+    },
+    {
+      "path": "before/414x896-1.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "148af7bd7c5f81b6df39a55d296a2e84e1dba1f77a06445b4eab9042662479f6"
+    },
+    {
+      "path": "before/414x896-1.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1e9cd44780e05387132a14025a884abcb46c425e31694c8d2cc7a6b3bf1a6123"
+    },
+    {
+      "path": "before/414x896-1.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "cc76174fbbdac9eb597aa7704a74d0844f8e275c81056def8c75d291e638b698"
+    },
+    {
+      "path": "before/414x896-1.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1ca44714896dfd4619c4e7b11c3a89cc1da428498844b99f8a83725e8368c45d"
+    },
+    {
+      "path": "before/414x896-1.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "7af8d8539b4bf67f998db09a7bb71f985d34cb0ac72adbc30e758d6ae58a1905"
+    },
+    {
+      "path": "before/414x896-1.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "0c0062fdfdaf8107d359390ab5f2c8d573bb871c0dce70e0551d0437b7844a68"
+    },
+    {
+      "path": "before/414x896-1.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "885095ed53456026438a2bb5809a72b73b934476f93c4c4f3dc758278cd553b5"
+    },
+    {
+      "path": "before/414x896-1.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1656246d85e5f5192cc6c6517da0371bf2393a2cc23f5dc7294e77b186b60293"
+    },
+    {
+      "path": "before/414x896-1.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "885095ed53456026438a2bb5809a72b73b934476f93c4c4f3dc758278cd553b5"
+    },
+    {
+      "path": "before/414x896-1.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "0c0062fdfdaf8107d359390ab5f2c8d573bb871c0dce70e0551d0437b7844a68"
+    },
+    {
+      "path": "before/414x896-1.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "7ed0a32f2db75c2e6facd9a2a4a6d8892c13e358887abcc60a697731e1678fed"
+    },
+    {
+      "path": "before/414x896-1.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "ac266f3d81c92f3f9d45c11d0cbdf63a7116c6bcb9cb6656c1464f0481242c02"
+    },
+    {
+      "path": "before/414x896-1.0-k0-recipients.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "f4dc83a5ee553a991c108542b866ba41cb7d76bced8a706af01e684e05138dba"
+    },
+    {
+      "path": "before/414x896-1.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "bb36704be232004b788e08c7825f1ac1a99cdeb47f2a7468c8149c4dd111521a"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "008796a2f6f570baf2102a606b2fdbe4f336a0f2eb84dcf19f0cd1f09bb7bd8d"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "15669342ed8cc7e9ce929050be576c43f4f0c81b656df3e02181043be448f328"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "84d2b02fca88ba87f0af961784d006f4611af6129213e757c30fde336281b89f"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "18385c1c31be0c9d201e82c19d67b5e2a0bf7e35f53a1a51d612d218bb4ba8ff"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "18385c1c31be0c9d201e82c19d67b5e2a0bf7e35f53a1a51d612d218bb4ba8ff"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "15669342ed8cc7e9ce929050be576c43f4f0c81b656df3e02181043be448f328"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "be0a86ecefb1869c62e95c5e1c00468c75b244cba477f92e1d6a55beae9f503b"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "6785d5bb46614554f71159f1bf4acc4c98796578a0df56083e17825d9d1360e8"
+    },
+    {
+      "path": "before/414x896-1.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "18385c1c31be0c9d201e82c19d67b5e2a0bf7e35f53a1a51d612d218bb4ba8ff"
+    },
+    {
+      "path": "before/430x932-2.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "bc4fbebf62303377517efcec4a39295201ac8ed707a5758b613602468b9de1a9"
+    },
+    {
+      "path": "before/430x932-2.0-k0-allocation.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "7edd8bb5deabde9881296d653c86c939df4a9bd6b51930796c2e3a3bdc0e5a89"
+    },
+    {
+      "path": "before/430x932-2.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "56779b7e0c4eddffa1548cb27bca80de1eea5e0204026eee1726c049fc332626"
+    },
+    {
+      "path": "before/430x932-2.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "e887e2125e06b7b44f9056d994147bbc7797267c59a3a9ee6a4ac77e247c15a8"
+    },
+    {
+      "path": "before/430x932-2.0-k0-analytics.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "0a8aaded36109f9adbbb3d9d379daaff30243a7a39b07cd3ccca874bf5322cef"
+    },
+    {
+      "path": "before/430x932-2.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "7d7c588b0c0ab25530da61df2ab24115f5080dca47661348eb7a4d5d58838741"
+    },
+    {
+      "path": "before/430x932-2.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "dc15a344974eb141c5c628ec1f1eba7f48ef47638f4ad7f0899c77d6e21ccdc9"
+    },
+    {
+      "path": "before/430x932-2.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "9bfd9728dd9c3a878b005cad54aff4a02bcca983b14b8ecd8256dd6cf3015cb8"
+    },
+    {
+      "path": "before/430x932-2.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "45dfd08778e998e35f9c86e651ec3123baed946192443c5fc3064f439bbc2533"
+    },
+    {
+      "path": "before/430x932-2.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "1cdd4abae2cca6aa9dcf51bc05218bc189a11db96433fc1e38949ddd14212633"
+    },
+    {
+      "path": "before/430x932-2.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "9042f466d54d664fb4c14272f50136cc1b62cb733472a81a44df84a59a8d50f1"
+    },
+    {
+      "path": "before/430x932-2.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "ee00af2391824149a55b68d2725235132274222d94fe5ceb22db5d6083a2a07d"
+    },
+    {
+      "path": "before/430x932-2.0-k0-budget.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "5782be74f92b39e59594a253c1f27992146d3ea31f074e804e625d48d9fc20f6"
+    },
+    {
+      "path": "before/430x932-2.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "4efea1c55354cc373c2cc60b659e53dfa15611f00dcc55f290487c57b418564c"
+    },
+    {
+      "path": "before/430x932-2.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "bc7260edebb03597b2bcfc78f64fb2823846328af037bb565f633566fc66f0e6"
+    },
+    {
+      "path": "before/430x932-2.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "2115224f001df79943dfef61c27620c736b4bc28ce7cc1263e8299a7f1c0ef31"
+    },
+    {
+      "path": "before/430x932-2.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "13242da15c9680b7e956ea48c7ec54541dda1a3c7a617665e0389f64516d825f"
+    },
+    {
+      "path": "before/430x932-2.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "619c79dd2e64f3af5a42b33f0a078be3bacddecf28b3e922d4d5fe9db1a1c9ed"
+    },
+    {
+      "path": "before/430x932-2.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "f1bbcb01245bd203e0e423c825aeee688b656fa386f54f8a6fa0601c75beaf16"
+    },
+    {
+      "path": "before/430x932-2.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "f90106cefc3feb65b9cd0d8305b120cad4c866345742b3bad0fa677e18686f0d"
+    },
+    {
+      "path": "before/430x932-2.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "403d64ac078742d9cd3f6133ecf56c41b9542d944de042af73f3f00f8bed021c"
+    },
+    {
+      "path": "before/430x932-2.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "520b3ce26553d06dcaa90c485dcadc049abb9cc8b775c5e6b605e312a8f3931d"
+    },
+    {
+      "path": "before/430x932-2.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "47a2c2afef425aa6d11489d4ee7bfb4433c9256f822504a2f98472668542a544"
+    },
+    {
+      "path": "before/430x932-2.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "b4e3a7977fa490f2962451aa0b82d69f45290ad6c550ae331143d8fa142af0a7"
+    },
+    {
+      "path": "before/430x932-2.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "87a5702567fd1851ac305a71e9f65d0441f9c4ee40b46d06a7f9ee411a1d0592"
+    },
+    {
+      "path": "before/430x932-2.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "f28f71c0754ee1a0e6744e20873724f461d1aa2e46f27c2eded36152c55d5f21"
+    },
+    {
+      "path": "before/430x932-2.0-k0-recipients.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "ab761a3800f7157a798f4c805df8534e5211cfb7622cb3402c6734e566736258"
+    },
+    {
+      "path": "before/430x932-2.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "ad9e4b3fbcbed9c14bf6ef131425a635e09948d3a2dd202f0966238c7554ccb5"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "b2c959f2bc442acdf3d8570f361f6de73cd277fd5fe3b8e4ba5fd0bc31454574"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "4df3c516d18f280717d5d32e459a5a469462879f581e938f1284b25920d16116"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "bc4d1dabb1b03e7f6499439208f7b7ac602762f3def1c4b0fc2e8761d049a84c"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a9ece8d48049d0389de00d506a44bdbb07606b797895e2846a9fe42d295d8ba8"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a9ece8d48049d0389de00d506a44bdbb07606b797895e2846a9fe42d295d8ba8"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "4df3c516d18f280717d5d32e459a5a469462879f581e938f1284b25920d16116"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "baa910974d245508b0a2ad6f43a9da27f49ac2f8bfb572dbc69e3ef1375676b6"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "033e6a60f5babaa866998e094800b9bc1b143189de3c8d66ad47163ae7187adb"
+    },
+    {
+      "path": "before/430x932-2.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a9ece8d48049d0389de00d506a44bdbb07606b797895e2846a9fe42d295d8ba8"
+    },
+    {
+      "path": "before/568x320-1.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "c8339197ed37e33cb13dcfc7911e8434f8a47ef61ad7d9b84c7fb9169f9fca01"
+    },
+    {
+      "path": "before/568x320-1.0-k0-allocation.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "c95a0dc1bde7618798a8c70ed5a14063744944c1f05f750ee397c32c5f05663c"
+    },
+    {
+      "path": "before/568x320-1.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "f1683083f00bfc88aa12d67cf21c0625fd908e637a39f93949d620db01154847"
+    },
+    {
+      "path": "before/568x320-1.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "ccfd31ae554b32f56cf81b3f5a23179f51cbc0c776e98aec77b9edd22fb68f59"
+    },
+    {
+      "path": "before/568x320-1.0-k0-analytics.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e0bf72a071fc49655c145b8a17f0dd713378ad34d8be8d30d5c46963a007b247"
+    },
+    {
+      "path": "before/568x320-1.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "4fb56cff4ad78c2d2a07c26e0c1cb33955c021a3c50fc1a526f25e8b870e30c6"
+    },
+    {
+      "path": "before/568x320-1.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "7be70e01018d46c4f4f59f5808aa3d427bb18a96f8451a3a21d8d468cbe457a1"
+    },
+    {
+      "path": "before/568x320-1.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "f2728c157f325595fc05fe4490cba274c364fa6723a42a63b582fb01c82e28a3"
+    },
+    {
+      "path": "before/568x320-1.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "65e4edb61715385d28f3e0390ec63a50fc587a93d2eeb6efa5f017b3d28b2026"
+    },
+    {
+      "path": "before/568x320-1.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "d9791546940d2f1ceeb04ed7a63073fdceb15637aab9f4e86edacd31634a7a87"
+    },
+    {
+      "path": "before/568x320-1.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "8f2bedded1e3b1d1c68df932c63671bd4998fb71a1b13d5881c6d3f80ff66f23"
+    },
+    {
+      "path": "before/568x320-1.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "f72a901695f9e0f57f17441389337c592c917838260ac1e703def3b5ca20dd20"
+    },
+    {
+      "path": "before/568x320-1.0-k0-budget.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "9d2878a836be6f21829fd5f6dfca6f2af883d1a2fbc64ab7761d0a23ebcac9fc"
+    },
+    {
+      "path": "before/568x320-1.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "fb83b0cd000ebc9b1db8d4e212d4b82182fa429d3da23b61cd7edd4b9690f239"
+    },
+    {
+      "path": "before/568x320-1.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "3e7dd631c1b2bea8e04e873e97fdd3d338621df35b367b25851bb08c470bb639"
+    },
+    {
+      "path": "before/568x320-1.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "7d77fdad07c4841a8dbbc34cede074853db63442c3f1fa7094f4d3d0cb687b46"
+    },
+    {
+      "path": "before/568x320-1.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "7d77fdad07c4841a8dbbc34cede074853db63442c3f1fa7094f4d3d0cb687b46"
+    },
+    {
+      "path": "before/568x320-1.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "aa9b90c8e8355615cc5f2de8c37948489780250640a69b9df9b690c2bdce861e"
+    },
+    {
+      "path": "before/568x320-1.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "6f3f57ce756127e580bb4ade984475b167f099b4423b005005c4c89555a6aa35"
+    },
+    {
+      "path": "before/568x320-1.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "d9466d5a7d0c0a49a9b16de86a79b63a610853e93a282d334b64fa19243f9f4a"
+    },
+    {
+      "path": "before/568x320-1.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "594f101f732ef12ddab2c446524a3977f3be2d028d6582ede138be2b8c4cb890"
+    },
+    {
+      "path": "before/568x320-1.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "dbdc6241c895782521d0a146f1c28719963a128e9b3351f61f09704f64597ea4"
+    },
+    {
+      "path": "before/568x320-1.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "85d1cacf748094599315ad693ccf30d54053c122931c2d1dc3a3a5a582786a31"
+    },
+    {
+      "path": "before/568x320-1.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "8add9bb73734f88bb095c81cb272de13bbd097ca837d51cc5616597cbf2d9522"
+    },
+    {
+      "path": "before/568x320-1.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0277b68ddc1af3099ea846bfa52d203e041349ea7d562c08406780d6fdb14785"
+    },
+    {
+      "path": "before/568x320-1.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "432e2edec2a7199b16d416fdf1228a6dc2a7820e69ecbaaabe914326bbe7fd34"
+    },
+    {
+      "path": "before/568x320-1.0-k0-recipients.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "c46f296f14d66880658e129ec4a674e5b8920c831020a816ef62b07397c4cf61"
+    },
+    {
+      "path": "before/568x320-1.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "5b445109492529b323ad7b1a7dca58999a815ba22f4cb98394788f4a3e195880"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "b5efbcc2e90422914cdd22939724df99c412cfe5d7d7fbb180b761d3e83f2b44"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0665f2318544d53ceff67c20271161c95203c112859815530fdffd78bca6549f"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "d41e93e241cbcd4c51b8ab104cc649a22b5c2d493241f0a35363c377b2bb5a14"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "f3b3bc05eabe80fe90221c80936407a17ba7c3d947bcea82e549ac2d9506b9f8"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "f3b3bc05eabe80fe90221c80936407a17ba7c3d947bcea82e549ac2d9506b9f8"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0665f2318544d53ceff67c20271161c95203c112859815530fdffd78bca6549f"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "bb6125da754e90a68c2b168ab5e537c44a2d5a761dc029e8649c638fd6bb6963"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "71335cef54304a5a06b9608460087ad3ae1454dc866ac0de65ca8b551f1076fd"
+    },
+    {
+      "path": "before/568x320-1.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "f3b3bc05eabe80fe90221c80936407a17ba7c3d947bcea82e549ac2d9506b9f8"
+    },
+    {
+      "path": "before/600x960-1.5-k0-activity-error.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "0a6699e0ecddb60fff2078c04b0fb45c97a985d16e05719811635fdb764c0e0e"
+    },
+    {
+      "path": "before/600x960-1.5-k0-allocation.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "6ff7b9eded2b84d12231d1b8505e02a4b206ea8027e0ede7500a6f8628cb43da"
+    },
+    {
+      "path": "before/600x960-1.5-k0-analytics-month.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "ddfb88d4d2ddacb22aa64eef5eee2be7d007f1c5495fbdf385ef06a7fe82fbdf"
+    },
+    {
+      "path": "before/600x960-1.5-k0-analytics-year.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "5640e24e18dc639d776c8bbd52b5a8b287dc5d79c1ad687748ab748cb4f5598d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-analytics.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "42155f7298f3910f221737bb7ae4a759920d0027a0567c875d40615c85955622"
+    },
+    {
+      "path": "before/600x960-1.5-k0-bank-empty.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "0d95d82cafe52ef112d098ec10c45d86192ee3e7722f2631bf6aec703e7d88be"
+    },
+    {
+      "path": "before/600x960-1.5-k0-bank-error.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "2e40bf0edc26752515863d98518a50903c6120d0074938d77f4fa2d9d23ca6ac"
+    },
+    {
+      "path": "before/600x960-1.5-k0-bank-picker.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "b487bcc75db5aa85c0a4ffa39d4dd5085df8d26c8d20feb235e01ac1b4e1596a"
+    },
+    {
+      "path": "before/600x960-1.5-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "426f008d193d36083b4298bb783775918f90c0d4e989bfb99bc9939ba2278c2a"
+    },
+    {
+      "path": "before/600x960-1.5-k0-budget-editor.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "9326a5d60ac8952113bcb1d734973a531f2f09a8d3fe8534acca49a803865ecb"
+    },
+    {
+      "path": "before/600x960-1.5-k0-budget-error.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "6419af65b277126a4714a468a34c615b02e05aeb483635b5fb55cb21bd90af67"
+    },
+    {
+      "path": "before/600x960-1.5-k0-budget-updated.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "46e0764c360cd87a6d93c235b8b7bc4215ab5ead6cb41eb2d44ff97a3bd79286"
+    },
+    {
+      "path": "before/600x960-1.5-k0-budget.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "69c62c866ecc00fa4eb971f259344136eab3c968f8bc584104b06edde8c4253f"
+    },
+    {
+      "path": "before/600x960-1.5-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "bbd5fa3393adfb40a03d1fcb7c95f234cedc1a36229a328a045b50cbbc788288"
+    },
+    {
+      "path": "before/600x960-1.5-k0-category-chart.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "8dbec71b20e9ca356f89d820a2550ab1c068d55fea9d9f85daa1f67ee315cf92"
+    },
+    {
+      "path": "before/600x960-1.5-k0-category-chooser.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "07d5700dd1c258ec22f77a41d68babc7e94f0b7dae634423df11e5360db68694"
+    },
+    {
+      "path": "before/600x960-1.5-k0-category-selected.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "92ce9e591fde06626b279440a2df4725e5fa63d05519766d48e2184e564b3f1c"
+    },
+    {
+      "path": "before/600x960-1.5-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "5edb08af57655440367480acec3e8420c8ed4cabd3e06c6746eb94eed5ec462d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-dashboard.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "7cf2d7a0c05a1adadf52bafdaa91cbd214aed316beb42832f36ea6850c8d36f0"
+    },
+    {
+      "path": "before/600x960-1.5-k0-funding-actions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "b9164f3691dd2284f694e94f339d7ea5d16b6ba5653d3d3f8a9b0a73d9f1ab1c"
+    },
+    {
+      "path": "before/600x960-1.5-k0-funding-amount.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "f2f30f83e09ffb95ddceef54e9f2755d00910b00f836c8b88bdf87e81d2059b3"
+    },
+    {
+      "path": "before/600x960-1.5-k0-funding-error.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "805106228afb23263b96ea1bf739dbc2af624bbb5ab03ddd49da5bdc6a3b3c0d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "f2f30f83e09ffb95ddceef54e9f2755d00910b00f836c8b88bdf87e81d2059b3"
+    },
+    {
+      "path": "before/600x960-1.5-k0-funding-review.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "b9164f3691dd2284f694e94f339d7ea5d16b6ba5653d3d3f8a9b0a73d9f1ab1c"
+    },
+    {
+      "path": "before/600x960-1.5-k0-funding-status.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "b96887bbe9483af0823a8d57a308c9020e54fe363ca7b7e7b052c86490156aab"
+    },
+    {
+      "path": "before/600x960-1.5-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "3d2bf9a9b2b0606f1c45335f987cbb1cd9b647347bdda06ce9fd32d460e81514"
+    },
+    {
+      "path": "before/600x960-1.5-k0-recipients.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "047a3144fab12a2dd3a89cab8895f25815a4962efb4be9e3de74e423b2b8dae0"
+    },
+    {
+      "path": "before/600x960-1.5-k0-wallet-error.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "ffef3ea316b58f004f5415e2fe7fe874ea3af8abbd42d9f8ebb1b0b6ddb59e3f"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "f4f30b6608b561cb9d15cf417832bdb5dc7b5d991f0354039d85077edd7caa19"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "75b8bce4a624b401e39289e241ee841c02b43be212b0ec3c8655a384ea74aad9"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "84fd751eb52fa66717b0f992dd6998020b02d54eb05386ef699ccdce25cf9997"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "782b455ae01238944e4884ff68766405f9917118b36a14464d69c9bd7038521d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "782b455ae01238944e4884ff68766405f9917118b36a14464d69c9bd7038521d"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "75b8bce4a624b401e39289e241ee841c02b43be212b0ec3c8655a384ea74aad9"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "4a3bb0a0a330d92852878e211bacebbcf043e9b54eff9bff36612d9e39cf5825"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "ceb28951eaa0caeae7e32cafb260c7530244384c0bc03bef837d21ea423316d2"
+    },
+    {
+      "path": "before/600x960-1.5-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "782b455ae01238944e4884ff68766405f9917118b36a14464d69c9bd7038521d"
+    },
+    {
+      "path": "before/844x390-1.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "33f473ae0f68fba97ad9a61467a89cbfa440844693dbabaaab58926a64fe783a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-allocation.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a1c2c1b7ae33f359ae4c8ecced39ec49f30ffd428844eda394fe6b31921cd278"
+    },
+    {
+      "path": "before/844x390-1.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3a16e092238895328783501a8bee024d677796b4ed4e1378dd1efe72f18cb30a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "89800f9863462ef3d382f79290c317ec591322be734ee5b8e1beab70c2656ce2"
+    },
+    {
+      "path": "before/844x390-1.0-k0-analytics.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a502c26fb40ade02398882748781c227d1d0dff46d5de0312bc88fe77be9fb94"
+    },
+    {
+      "path": "before/844x390-1.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "34ef6bda4f0922ba09889882c7f7277af3d12a6fe8c3c0d13b73105f7cf6ac42"
+    },
+    {
+      "path": "before/844x390-1.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "bccdb74d3bb2436bc5f0a2aa8523b0c00c5e906578dc541d8e27006ad139e137"
+    },
+    {
+      "path": "before/844x390-1.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ee723eca57d05389c866b6f455d66d4b70de3edca69a7899c5352c718a19b03c"
+    },
+    {
+      "path": "before/844x390-1.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "bfccd4a095d0cd536201ef6e7417e46018d1c4edc6e1cbf71517f899b72ff759"
+    },
+    {
+      "path": "before/844x390-1.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2c019fabc9b75a2c2bc959088ad9c060f43334942a2da75c8eddb7326bb8ab27"
+    },
+    {
+      "path": "before/844x390-1.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "96edec92f49b07f8eeb4cf110d44d194cac7761c48bf7266e91712fa640c7bc7"
+    },
+    {
+      "path": "before/844x390-1.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6fbb34884bdf90638c5145b150d3091c6da6c59dcadd7364a1fd56a0dcfaec7e"
+    },
+    {
+      "path": "before/844x390-1.0-k0-budget.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "fb57aefca9af5b1ebd210be5de50f2f99c3723f7cbc266c14d881ef75f7f456e"
+    },
+    {
+      "path": "before/844x390-1.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b475d5189ff7892e4547d0c3b2cbb9d0671fdb97b66132d175a811c13a5512ec"
+    },
+    {
+      "path": "before/844x390-1.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "44bca4d163630ddd192bdb979bbd2d315256765cebdaeebffa3ffa1d9842f7f7"
+    },
+    {
+      "path": "before/844x390-1.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6e47615a2cdcd5bf35de8684c2661c7bd37235ab37dfea185c24b78b79e833d2"
+    },
+    {
+      "path": "before/844x390-1.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "e01d260bb3d9bd0ff070c18e14276282b88a6df9c5995f9a758ce12b23b3e559"
+    },
+    {
+      "path": "before/844x390-1.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2c77a4cb71e67bbbab5185e12f53d27ab561bde5b5794ab561fde659e3c37bc4"
+    },
+    {
+      "path": "before/844x390-1.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "cee89e2a0a4e7a7ff06dbfed0150c87b79ce266e4b66e8da11da6cdd3ad7dc26"
+    },
+    {
+      "path": "before/844x390-1.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "62e479637c32ee5e1b7b156cc57a0e95046e9b28f5c8afa6f37fe585ec44d0ea"
+    },
+    {
+      "path": "before/844x390-1.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2955c3b45b08f8ff71bd1c6381119e721f76408bead6de35693575b0c2edc470"
+    },
+    {
+      "path": "before/844x390-1.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "cf9083323fcbb5a12174ee6b1ad983a44c2a1a22caa016a23c6ea43a67c897f9"
+    },
+    {
+      "path": "before/844x390-1.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "9417f3b8f057579c9a0cd35ab8da99b829c06f2574dc18accbf5e2f1140653be"
+    },
+    {
+      "path": "before/844x390-1.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d2a0022a6848aace228ec202259657aaf09a65c6a3fc1d96e984d1da850e23fb"
+    },
+    {
+      "path": "before/844x390-1.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "72047497d43992b3f795e905ddb013bed91580fa943834576f9734386a49aafc"
+    },
+    {
+      "path": "before/844x390-1.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "7e48986bdcf09007931baa31ccba1379ec80ab7b4abd01350000dc3eb9a84d47"
+    },
+    {
+      "path": "before/844x390-1.0-k0-recipients.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2d3227582e72151bc3fa77c32611c7ebeab5003adaa5b141151ac50807d3b43a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "821c2847ead95a86859307912e61ee6226f21ad9d4c7f015161cb4b9e7a22c3e"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d852524b5b9484a97e058daadd1792ec7fbfd9ee123f69ab55282c3f4c34e28a"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "f6e43b9da72cf5afcd6b8a975dec180328bf5f9a455ab137fd38782bfb5f017c"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "9a350c620c0068193ebeacb04130865b3c8d3f8704100e86cdffbd4efe071bb1"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "76b29cb1b12cc74b8b5c719a36242d8e43b2a7bd1f6d38f679a12e606b529cdc"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "76b29cb1b12cc74b8b5c719a36242d8e43b2a7bd1f6d38f679a12e606b529cdc"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "f6e43b9da72cf5afcd6b8a975dec180328bf5f9a455ab137fd38782bfb5f017c"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0b5da055512acba3904e31c0c474b9c6a1112574d35564f1464aa4c18cc2e540"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "336dd6791df062d01d3be09f7cd2f12ba34e0ac1cbda497781ceef4928364d04"
+    },
+    {
+      "path": "before/844x390-1.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "76b29cb1b12cc74b8b5c719a36242d8e43b2a7bd1f6d38f679a12e606b529cdc"
+    },
+    {
+      "path": "before/844x390-2.0-k0-activity-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "02cb8ed3ef8e1d0763240ef43f9c2975f205e1fb0ad2487168b42d2ccf7d2812"
+    },
+    {
+      "path": "before/844x390-2.0-k0-allocation.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "22dfd3498453f94a395465b88e9def8ec1636203165eb5874dbf2a52dc74ce93"
+    },
+    {
+      "path": "before/844x390-2.0-k0-analytics-month.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3a93410f7b07ea08d60dcfa6c834f4a560940acb30ea66f92cd3fb89d8f7514b"
+    },
+    {
+      "path": "before/844x390-2.0-k0-analytics-year.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3acf0e0cdaa410e852fd1b62516afc90159a318b2654e0e5cc2ba8743c9b53c5"
+    },
+    {
+      "path": "before/844x390-2.0-k0-analytics.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ded59f21ccc033411bdf3468d32c8ecd6ab184324a8b7c778d33ab3bd301a656"
+    },
+    {
+      "path": "before/844x390-2.0-k0-bank-empty.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6a99b8a385222ab5979225df34c33dc1173d9c51c28f9eec0f32f0e8a7ee9cc4"
+    },
+    {
+      "path": "before/844x390-2.0-k0-bank-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "cc9db8e47022c1c7888d4fb646cf266a7e7f69787a035f4ed4d9115536f27115"
+    },
+    {
+      "path": "before/844x390-2.0-k0-bank-picker.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "c165043dee5d6ac989c3bc27abe1ccae3f6a5d95b0973c3d6b51fe7b35313f0e"
+    },
+    {
+      "path": "before/844x390-2.0-k0-bank-resolved.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "3e195d93a8c6d98b8bcc6c4da43d1c57de7b02be5d12baab83c9385f3d50cde2"
+    },
+    {
+      "path": "before/844x390-2.0-k0-budget-editor.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "bb0a27068f444d74b7f88b05848ee50a875260d552f070741e49b5f770a51c2a"
+    },
+    {
+      "path": "before/844x390-2.0-k0-budget-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "cbd7d1cf69b3e67df1144593bfc20b02308e73d5f7931ca6a3188e02fddc34ae"
+    },
+    {
+      "path": "before/844x390-2.0-k0-budget-updated.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "785faabee72d9aef4153d1161d29e9e64de18177aafa4bcd0de7e14de1e7fc0b"
+    },
+    {
+      "path": "before/844x390-2.0-k0-budget.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "56c8c90155ad15af7de1b1dd5a5e0fcd0c6726717e241eeec1e5381fdd513306"
+    },
+    {
+      "path": "before/844x390-2.0-k0-category-chart-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "5c0b9f85a6c50886ebe55c1c17f366919260f0b4cce8fef696f01f9b1d8ceb45"
+    },
+    {
+      "path": "before/844x390-2.0-k0-category-chart.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "96fa95c1c683c4fc9c757a3f176d0aec8eaae9df6d8e9ca706210829fcfe98f5"
+    },
+    {
+      "path": "before/844x390-2.0-k0-category-chooser.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "e4ca9337ad1fe531c953b5cac73cac7c6ae88e82fc0f83727eaeeff4d704c95b"
+    },
+    {
+      "path": "before/844x390-2.0-k0-category-selected.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "e4ca9337ad1fe531c953b5cac73cac7c6ae88e82fc0f83727eaeeff4d704c95b"
+    },
+    {
+      "path": "before/844x390-2.0-k0-dashboard-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "f4b2280121edaec718201bd3160c71573d8c40a5c8b1324185c4ab8ec5132703"
+    },
+    {
+      "path": "before/844x390-2.0-k0-dashboard.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ebbaf063c4f6a92d4d98a96bd42b45aca1ad292b3ed0e4107417a0cebc4631f8"
+    },
+    {
+      "path": "before/844x390-2.0-k0-funding-actions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b2dcd3428f34c96b9b151991e78c97836d5dc6b64dc0b69571c8b5d5fcb61879"
+    },
+    {
+      "path": "before/844x390-2.0-k0-funding-amount.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "1b9fb8c765830e11a0cd79550264fa77c5d7e0a92968c3fb8fbc2b4e469b2a52"
+    },
+    {
+      "path": "before/844x390-2.0-k0-funding-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "bcff37962ed69c4789cf99cff051bf96dbabea69348c4e4d54fb7c845e2fda22"
+    },
+    {
+      "path": "before/844x390-2.0-k0-funding-keypad.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "bf1d7dac78050bbbc26b792395e21de6c9f6bd5f249befbad99c99cdc6f9c72d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-funding-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2c36acb8050c57d478b94a0df7a1bf76f244c40a6c5a20f1f3a5b70708e965e2"
+    },
+    {
+      "path": "before/844x390-2.0-k0-funding-status.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a69bf9f336f6dfc078cb9a5e9db1bb5a25b1f21fd52f0f4812aeab3574c37837"
+    },
+    {
+      "path": "before/844x390-2.0-k0-operation-receipt.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "2b194ff8fe1998080bca4b6b6023ceb4be7bea42804da43030a02952fcce3b13"
+    },
+    {
+      "path": "before/844x390-2.0-k0-recipients.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0e3af8b3275f80ca3393e521450916081115b2ca1797a9a3b9c6e59186eefcd0"
+    },
+    {
+      "path": "before/844x390-2.0-k0-wallet-error.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d93e5432442c473ebec81f79b316eac7525daefc96413fc8397abd09c1426c13"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-amount.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "fda965f23dd984ba00719bb690176e3f983e47a2fa9e85ac3aa3a45c714f215d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-failed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "493451db74135024a7bcb0cd0ba13fce433f1ea3c312e8033c7342ed1d3256dc"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-passcode.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b5ed1fe990435c7e5cb79860ca2d2df4bc18d8dd8087830d293c3d5699996b8b"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-pending.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "dd861b745a6298461d2c7838d70566f0a689498ca8ae89801cb70e43ccc44dde"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-queued.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "dd861b745a6298461d2c7838d70566f0a689498ca8ae89801cb70e43ccc44dde"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-reversed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "493451db74135024a7bcb0cd0ba13fce433f1ea3c312e8033c7342ed1d3256dc"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-review.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "963ea3890270e9d1a092940c8ae47ded61c314db562ecd14785de7ddd0f79678"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-succeeded.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "f2064e62f9fb6a921f46a3d92ab57edc8967906bd2b01e199ce29b202e1f62bd"
+    },
+    {
+      "path": "before/844x390-2.0-k0-withdraw-superseded.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "dd861b745a6298461d2c7838d70566f0a689498ca8ae89801cb70e43ccc44dde"
+    },
+    {
+      "path": "after/320x568-1.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8954fe698b551299c5b287f5d85c07744d3d3f84d2083f1b4a94e8688bf306c6"
+    },
+    {
+      "path": "after/320x568-1.0-k0-allocation.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "6a3bb02e31495951a042edfb8325102ee4e852b794f605cf3ab2d8309380ba90"
+    },
+    {
+      "path": "after/320x568-1.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "94dca37e0271cd12998634b5f9cccfb1f3b19a7a62b1aeb85c0878f078983f73"
+    },
+    {
+      "path": "after/320x568-1.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "46d7d98e2c22faaed7177d56fe4d4d23364067e33ab78445f605407b56dad68c"
+    },
+    {
+      "path": "after/320x568-1.0-k0-analytics.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3b9c68d9c17f3f66647a8b4ffe28a8c1a3255dfa3daa8f11dc95c930079ed7b8"
+    },
+    {
+      "path": "after/320x568-1.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "ed6471d76787bf4520e69dcee3b4ef164c9ec83fbd81aa85e71f6b21f6cf029a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "f281d2c135c4fff7c2487ec15e8449cde24926219c633e0b42537493d3368b92"
+    },
+    {
+      "path": "after/320x568-1.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "cd3b2e2d91dedb3d6b3db5604befe1072d4347b1c42ea99e6bc5fc9562774873"
+    },
+    {
+      "path": "after/320x568-1.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "4e0e013080c2b2139d05b2cc353f76864fc3f5f24108fb4cca689a24f27ee3bb"
+    },
+    {
+      "path": "after/320x568-1.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3775b304325e99969801e4dd88d1e9aa417502aeadca4cfb1ed6b67d0db4625a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "301a9d039e4af7bea1b568d0203f1503f9b8977f76a192ec8972cd79f35f32d3"
+    },
+    {
+      "path": "after/320x568-1.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "fc862c41b9b94ab85550867a7b4ef2a07f5e7428c78e2d11a894c48cd3077a49"
+    },
+    {
+      "path": "after/320x568-1.0-k0-budget.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "2e9d221c50e78a0330d2094b777f97c7171bc96a4076d90f6b760665a2b9cad9"
+    },
+    {
+      "path": "after/320x568-1.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "f8f5d926c2f9c88911759bca9d5172ab68f1b39a1f3c6a94bac1151641146ba9"
+    },
+    {
+      "path": "after/320x568-1.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1e59ceee7108cefe574d08ea7e0af5b3f3150a7e24e04fec59d80ace17b69791"
+    },
+    {
+      "path": "after/320x568-1.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "ce94182eae060c095dbb13d94056ba7397126e02f24d2d99737002ba1e283e61"
+    },
+    {
+      "path": "after/320x568-1.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1afda5980500e5c925e4344f3d8f571dd8bab5998996f43290fa215efb397877"
+    },
+    {
+      "path": "after/320x568-1.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "839db7a4f56cb21ac3f11f381bd89ccc49fed64ed75469f309162f01710eb176"
+    },
+    {
+      "path": "after/320x568-1.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "c0ae76d4b1651cf8558fb8c3f60a0d8183f8ee4379fc1b5583c1b6e564760a97"
+    },
+    {
+      "path": "after/320x568-1.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "c8530b1d5871567d1b4a442136f0d36498e0c5845c754a0a7aae92b19f948faf"
+    },
+    {
+      "path": "after/320x568-1.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5ecf2df2d6e79af6e2ab56449c25caf436d7294109f458f01f5ddfbb9b33d83"
+    },
+    {
+      "path": "after/320x568-1.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "fa165331bf84536e0119ec7b10b42f52e6a7d8ee82babefe075742da0e18d025"
+    },
+    {
+      "path": "after/320x568-1.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "baaaedf30dd5b2985ce2e1470c040a7ae7fa8e839ccfc0f1e527648addb5b5a7"
+    },
+    {
+      "path": "after/320x568-1.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1910b7b4679190dc959a48c82845fb614dbd5ca157640629dc7a440e89e888fe"
+    },
+    {
+      "path": "after/320x568-1.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "7c07d7ccec43cb107c7cdeabd0ed250fb67551903c95dc8de890dcb083073859"
+    },
+    {
+      "path": "after/320x568-1.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "015f61ab1cfeb05cc03194b0306a6da7bcbd79d7e05b9d22e72df99d4587652a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "ba8f71a807f16b66a024eb8cd4b59a24cde2321692ca37d13ea9b6ccff6ddb63"
+    },
+    {
+      "path": "after/320x568-1.0-k0-recipients.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8148c4ba9479bffbb1b2a77fe45b6c16b2b5b0384e5a5e3777a7282c2875ae80"
+    },
+    {
+      "path": "after/320x568-1.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3d476249d715ae7613a76e8e23d428d2f16eb3ad466d5099242bfa264036428a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3232f06d90e1f2bf765da36d70e8074af98f8ecb23bb6c2c2e42ce27b8cf3958"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d0ee9fc31888e4dc7f1bf563f35ee1caf38af345227218b3f821991971c7a5e5"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "fd0a3b0fd61d3c3eef5be2cf849d3a94e8643c3b8c3469297a9bc8334721da3d"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "79e2e58c58477e6c4540e0790912b24b46099b408ddd3f67b53349d2683604d5"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "79e2e58c58477e6c4540e0790912b24b46099b408ddd3f67b53349d2683604d5"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "18fee76f3ca636b915357727d8b8de890c5cbbaace404a613e90aa22576cc397"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "0ac41af239bec605064ea6aa9815c286090724f2ea6d762d32cb699c14b971f5"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "976195a9b18d87afc5aad21e1e873a78d09e4177ba7dfa201bfefe893682a36f"
+    },
+    {
+      "path": "after/320x568-1.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "476831bf49c47ba9ab028ac615e5d69b6e5f60d3a221c8a56db65b204b8257ae"
+    },
+    {
+      "path": "after/320x568-2.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "892325b532755e33509a8e2a848dca5cb515eafd18dc8884b406f87c0ba1b826"
+    },
+    {
+      "path": "after/320x568-2.0-k0-allocation.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "24fbc56bf308bbc9115f3eea11381dba8ad5ea3a475dc0a944932da0d81d75e8"
+    },
+    {
+      "path": "after/320x568-2.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e1a0d8f10c3a0b3dafa170a6fe0fca7bc1d63983fb84536fd6cda9adcfdba140"
+    },
+    {
+      "path": "after/320x568-2.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9ecab001ab2b66f079d27f46575134a911733a89ddc8589dc408d579d49bb83e"
+    },
+    {
+      "path": "after/320x568-2.0-k0-analytics.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a146feb87eb49fe18e8cd389db8ec47d3dbf34e4aafbc8e1c0f9d843d4404945"
+    },
+    {
+      "path": "after/320x568-2.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "616194c6d46df71ae4826521504162504e735919d8d0991db67916a796e8d868"
+    },
+    {
+      "path": "after/320x568-2.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "79dbaec251db38db4e8373e8676c5fecc013d93aefc5aca35438f55ed4107add"
+    },
+    {
+      "path": "after/320x568-2.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "6313ab7689b6743d06149e1e935231493b38f9b7ed1a1c08acb784954a9f3974"
+    },
+    {
+      "path": "after/320x568-2.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e88c7d426f93d9565f82632e46e468084ac452d3390688e738d0b1c3fd94adc8"
+    },
+    {
+      "path": "after/320x568-2.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a902b6d53fe6cbd858f78b7fc0486409c3a1215e8cdbfc018a2d4c6c4e4ab57f"
+    },
+    {
+      "path": "after/320x568-2.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b3f74b7309364c180986638a0ccc7cb41daa6b25604e5bbfb58c20397caa30f5"
+    },
+    {
+      "path": "after/320x568-2.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9b1ec8faa196e11ec3108360b7818e31ce458abbe7a8b3de3398cc09171b8447"
+    },
+    {
+      "path": "after/320x568-2.0-k0-budget.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "6be78304dd47ca257948346c6a8b8d83f8feb8d715a8816d57834868b21827b3"
+    },
+    {
+      "path": "after/320x568-2.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "988e6d5accae796712b7a20138b714f7be5a45197e87d31fd74084134a9a14f7"
+    },
+    {
+      "path": "after/320x568-2.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "212a4bbfd43a7b28f4267a1bb4ba4bc007d34a8e7e85128689e60504b66cc6ff"
+    },
+    {
+      "path": "after/320x568-2.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "20391cce64e6944b420e56ce724df499ec17fefa79c4e7bca5862dae5be84465"
+    },
+    {
+      "path": "after/320x568-2.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "6f3dcc5aa431a29571f63bae516caac158bb934aba57bd3a8991774499ed3e75"
+    },
+    {
+      "path": "after/320x568-2.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1ec34b5a2c2b288b2af8748ed3835d513bcb46441bf2ff2d0487765957a5ed55"
+    },
+    {
+      "path": "after/320x568-2.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "232ab1bd78b2aff6c0b5d4b620505bab718181c3cf89fad0e00d215189f5aaa7"
+    },
+    {
+      "path": "after/320x568-2.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "892325b532755e33509a8e2a848dca5cb515eafd18dc8884b406f87c0ba1b826"
+    },
+    {
+      "path": "after/320x568-2.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "72eaacc0a9081e8b73d81472ff4838b492563a29da33903cfcbbee28d62f4722"
+    },
+    {
+      "path": "after/320x568-2.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3ed96b91ea912bdef51a62fb62e63411830c984a79afc28c7e7e0dff44e90539"
+    },
+    {
+      "path": "after/320x568-2.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "7ac7b7c7dec9ec6b73b097cc87694425d5b9e78ee65eb58da4ca5328d3b469e0"
+    },
+    {
+      "path": "after/320x568-2.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "bdc63153bea96da0a42367d6592e37a8130e96ca1cba59efc91b1d9c2f625465"
+    },
+    {
+      "path": "after/320x568-2.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3ebda7df647d630ff2bd5a8dc9d531dd2ae68c24c9f12df00b6088c5bbb7cb67"
+    },
+    {
+      "path": "after/320x568-2.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "7150fe9e7b2dbdaf8bbd2ca13a93bad9a41434e22a2f17acd0e6d57fd0adecd4"
+    },
+    {
+      "path": "after/320x568-2.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9baf599eed8d415a6fa9bdd11aa2ffd508fda0276ec7e10139fc85e2da5d397f"
+    },
+    {
+      "path": "after/320x568-2.0-k0-recipients.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "382ee44465f6adcb919e847373c0eb7208abff959d34c69c43e934200e5ee764"
+    },
+    {
+      "path": "after/320x568-2.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "727474d6708c76b557873d0bd1d0da83caec4f953dea6be173be1cf7fd8eb503"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1be7f8af5d74a9103713b6b61d6927346eba1ba7a757ed4691d5195527e132d0"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "c71b0eda9b94c8e4221e3f716cfa468570c11b4c8e587edc96a22f33a88ee071"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "56fc167c20af4f115b4f625a0bb2b7ead3a8451291f80ea567569d9d4ec0d980"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1d3c63b194ae337f22d43dc1614a3e0f113c604cba95b5b263f3d938bd28a39a"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "1d3c63b194ae337f22d43dc1614a3e0f113c604cba95b5b263f3d938bd28a39a"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "3dc32aff24a92ce6c315603e6b4681b52ea1f8874128aaa3da75f1c8010f07c8"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "78f07de3bde715853d0f5f28dc8e8c03d9c699261c9baa526ef4c24732cfdd23"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d16cd2e311d6f6573ab7d7d22998ff76bebe9bfdc802bb3cd0b648f074a5d984"
+    },
+    {
+      "path": "after/320x568-2.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "74da5fb7cf89b98a080e608bf9065bb37b13b86f539c051f810605283bdd6f9f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-activity-error.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a0a30aba8f58aa55b70d4eff05810fc440761a278a9688dcb4e0516621459763"
+    },
+    {
+      "path": "after/360x640-1.5-k0-allocation.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "2307b32d061682495a843f3226f2975224670d5babf2b911a4fd647dac1c8b69"
+    },
+    {
+      "path": "after/360x640-1.5-k0-analytics-month.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a67e3e1e4ba60fdcd9bfcc06cc5a9ad970c92e08c5f5dd2c751769c1324c4f5e"
+    },
+    {
+      "path": "after/360x640-1.5-k0-analytics-year.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "1866bc860612b75a0b643fdd1ab82d65812fc5ff3ea8991aae9ff97992bc74be"
+    },
+    {
+      "path": "after/360x640-1.5-k0-analytics.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "5329de047654add6806bff0a98197d622395109258828db02ad51d886209a215"
+    },
+    {
+      "path": "after/360x640-1.5-k0-bank-empty.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "655ba39d498be9b19662c66087e760749ad5890d068ecc337c59fb7ffef35ffe"
+    },
+    {
+      "path": "after/360x640-1.5-k0-bank-error.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "44f772fb30de6ccc72efbaf09a2589409d37c8f1ddfef4a5424f293a7a74272a"
+    },
+    {
+      "path": "after/360x640-1.5-k0-bank-picker.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "8c665bdc97175eb9158e6a9990ea366e56d86296295f9ecff2dfd78cbdb7e7cd"
+    },
+    {
+      "path": "after/360x640-1.5-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "06162cb027d7d67e07898ecc6551ed47445db8feacc219acbb90cb3ba56b8e0f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-budget-editor.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "de2e44a47668443fa73caa802e3c410a0d927baa3ce38bdd9181c3151ff19766"
+    },
+    {
+      "path": "after/360x640-1.5-k0-budget-error.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "3064a4d7f9205e642512c6c4508121e643aba3b6d3c55ba9a9002cc8bbb7eaff"
+    },
+    {
+      "path": "after/360x640-1.5-k0-budget-updated.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "1cc21cb31d29dc8d1358e3a6a923c4b489f8aba2cb62ab8ac15245c33da42fd0"
+    },
+    {
+      "path": "after/360x640-1.5-k0-budget.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "5c3261824dcab4dfc099bd3245a5ed3069a542268aa1b5f9d88d67498ceb5c3d"
+    },
+    {
+      "path": "after/360x640-1.5-k0-categories-all.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "e865cafe870098b02c66a8e635137b400174f7bd03d2b38890e45b1e953ac343"
+    },
+    {
+      "path": "after/360x640-1.5-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "03e331c935bdceb9293a2d07996fc7ffe5699f97273487c25aae2d0abaa81b0e"
+    },
+    {
+      "path": "after/360x640-1.5-k0-category-chart.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "2c83eedd5856772ba320892d8b7bd87d92eb71a3b4f7f166db986bb44c43d52f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-category-chooser.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "6a63b953703e58fb22c75ae18f907c021ad2553488143870db9d9cbdd96efecd"
+    },
+    {
+      "path": "after/360x640-1.5-k0-category-selected.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "cdc9479beaa8b106b5364aaf494cdbe9dac088efe6ac2368728b0a2e770aa06c"
+    },
+    {
+      "path": "after/360x640-1.5-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "e46b681451ea158d651d90742595d5bc8a8426e6aa0c3c41fafb10422e693885"
+    },
+    {
+      "path": "after/360x640-1.5-k0-dashboard.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "0e7ab06bcc224b94ab39bfd2b5d95dedc334b169c8d3dfa277ad499358c4106a"
+    },
+    {
+      "path": "after/360x640-1.5-k0-funding-actions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7565f3452d861e7c336758d1aeb818f056eee68ba0ffdbee2b46513ce9166836"
+    },
+    {
+      "path": "after/360x640-1.5-k0-funding-amount.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "28c56b8263a0ac22b183f02da87f48cd20904f20c8b4e7a3f953cdb80c440b0c"
+    },
+    {
+      "path": "after/360x640-1.5-k0-funding-error.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7817f8cdd05e36dc6f0f52e6e9f179b26362e62db2d3f4b13498667a6b469bd9"
+    },
+    {
+      "path": "after/360x640-1.5-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "ccc8f9e72d84b3d5bf6882e68707f374a1d78efea6999b29d81d4953834e8e5b"
+    },
+    {
+      "path": "after/360x640-1.5-k0-funding-review.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a51d0e12ed8b0e9fc32f66f4de76c3f1092b61847d5287ec85cc59447287efed"
+    },
+    {
+      "path": "after/360x640-1.5-k0-funding-status.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "c7a74bc7198a859f8fe9e6ff82e70caa506a5c7e6e68a79ed62fb9554962e2cd"
+    },
+    {
+      "path": "after/360x640-1.5-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "eebeb9c28d288842e76646819f55e7c219b10629bd3b4d4faf6f2a27c987a0c2"
+    },
+    {
+      "path": "after/360x640-1.5-k0-recipients.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7681c56cddb088ec3ad76175ee61ec9eb2d14f56789fbbd48493e54fcb60f3ea"
+    },
+    {
+      "path": "after/360x640-1.5-k0-wallet-error.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "deb4eddd441ac01a71c17645236a5229fa375f2b2469c91973e3aa7fce146e05"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "69b346e89cf9e6ce6acbeec411e9edd14b506ce362a7fafe8cf18469e1856318"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "7c1126699cad1717c081c8a7a013c0ec2d68c74df0ebba897920ff0c77412f89"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "2df15742d6c659ad2d4f5dd356159c1c58d6d5783ae8424e5d78ca433bd2d9d1"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "c06a2c89faf6f0d3154c2eb83405620c2bb03a820de683f933443627f9a538ba"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "c06a2c89faf6f0d3154c2eb83405620c2bb03a820de683f933443627f9a538ba"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "0c3b8aabb6937e06a611ba6ba7d51ba241459915cba7b19ced150283ed6fcee2"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "e8f731025d316d463fcc1b435d6fd980f5385ff0f720024e3c5d7a3eabc05fa5"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "498001a71dabb91f1db16826753e936b394af20d8ab2b122243fa1d6f153be9f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "f171a1304afc1e16bf2d6d934f2c04f273ca990defd01d03747e58444b56a90a"
+    },
+    {
+      "path": "after/390x844-1.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "dbca3315e96f30c9e3961a9719226b5d9d67b3a1d533b649cc32cf9a50102462"
+    },
+    {
+      "path": "after/390x844-1.0-k0-allocation.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3bfd9df2c455a9f3a33c97ec9bf8f834e1102a2718edc47a4989223df04c0bf"
+    },
+    {
+      "path": "after/390x844-1.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "d98b3fce23e49faa4fce9470f0861420241a72adfe37e5f7182508a21ab47a7a"
+    },
+    {
+      "path": "after/390x844-1.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2723ecc0659b2699c3263d0d3da1b58789ada339330d22c1e44769ba70b2efbb"
+    },
+    {
+      "path": "after/390x844-1.0-k0-analytics.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "817112706ce696b0a773393a160653daca021c1d9c9101d3fad3743f8a18de8a"
+    },
+    {
+      "path": "after/390x844-1.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ed10627842662dcda551a39d8aef9c19cc48b29e6ecd8a35e4b711b7a34dcb63"
+    },
+    {
+      "path": "after/390x844-1.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e1fc825cf87d892f11c5b7ab50e2d47ad449e814a348896af6f365b17c7bf71a"
+    },
+    {
+      "path": "after/390x844-1.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6beaf58bb1ca75a9d1eac986d0410079f760e50ac9d998a154aaf8aae26b60b6"
+    },
+    {
+      "path": "after/390x844-1.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "676b2a1915d57a8fe554403a914b3f8df147867e9033d516d140f2499e9fbb86"
+    },
+    {
+      "path": "after/390x844-1.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b531cd6eea2407d877a96d1e97154a9275bdc31996f94c17f1d7369148f49685"
+    },
+    {
+      "path": "after/390x844-1.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "868d331d01115b8c6ca09e9444d406b9c2ccfd3fedd4cbaf65448eae9ed068f3"
+    },
+    {
+      "path": "after/390x844-1.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "9c97aa9ee55c29adbd31a6cb8238742f591b280debddc413ef37bb8960afec16"
+    },
+    {
+      "path": "after/390x844-1.0-k0-budget.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "30c476e64feadc64d3020abcc0fa5a2373098e1a6b8dab0bd2af73d3b1796d39"
+    },
+    {
+      "path": "after/390x844-1.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "511cfbbf763544bfd45811e6d507cc1804e8aed2258298d85f6befc63cbef276"
+    },
+    {
+      "path": "after/390x844-1.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "cccf79c1148b49d856c16ff733a443edcc608599784d25452160b6b36dfc0876"
+    },
+    {
+      "path": "after/390x844-1.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "3f934c30b0a72caed8e02faf5449bac03935da60dc5efca3ff74bc227da8c851"
+    },
+    {
+      "path": "after/390x844-1.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c41a8faff8b9ef88cd416920aa68fa434d7b4daad6ba08806373911a36c05b48"
+    },
+    {
+      "path": "after/390x844-1.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "69cb61e3c2e25308212edb3c2f1f4a730d8a39c5b4440f7b0857db71dd0ca8e9"
+    },
+    {
+      "path": "after/390x844-1.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "3889c1d8302604d8c2ea1b27d11f70999d3f43d747e693ce6fd6a9a81aef3841"
+    },
+    {
+      "path": "after/390x844-1.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b5184e4643daa27731b988ed0aae146e3a478092e22a5ba63dfa0fb202a7af8"
+    },
+    {
+      "path": "after/390x844-1.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "dbd034517886d9ba2a39a13d2ea1e52746e045748fab4c1d1cf9ef2aa30be4f9"
+    },
+    {
+      "path": "after/390x844-1.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "094e81ae47b7fdae70955179f14abdf2e4201aa1bd87b8c8ba02fe07cb29bfca"
+    },
+    {
+      "path": "after/390x844-1.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fcd396e4cc5eb7d5bdec902d44bab06c7f931701602245ab9399cebd76c9700a"
+    },
+    {
+      "path": "after/390x844-1.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "094e81ae47b7fdae70955179f14abdf2e4201aa1bd87b8c8ba02fe07cb29bfca"
+    },
+    {
+      "path": "after/390x844-1.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "f01280edc6d12f0c1f368523daa59d5f058dbccca5f139a6cc2f533b20d64f59"
+    },
+    {
+      "path": "after/390x844-1.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b88ecf2ba8ab3c898e5090128a1dc1c1b9bf809e4f8ebd33ca7c7a9e4d6e192"
+    },
+    {
+      "path": "after/390x844-1.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "df4bcc25cc16480ccaaca1f16b33429b7958f95f2011599b093e3aa3699fd34c"
+    },
+    {
+      "path": "after/390x844-1.0-k0-recipients.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c8bc2b43b02576590889369de9e8a654363ace519622a7b3db903d1819c72066"
+    },
+    {
+      "path": "after/390x844-1.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "eb00028fd355be88ee8302b4345ddebcc12e9662883914624d2014e5fd7c25f0"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e187eb118f95f58dd4e9d829d952fd5d30518b59923da0bf2c4fddda4dde1cbf"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "aa3eb60595e05d2c9fb7eb6b0566f8924b615d608f2a2f7c3987f943e1231481"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "cb11a1b2ab07ebcd35dbb6075cc3c32d40fee77127c535430336395a6ea868ac"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ac31faf4eae01740c267732d9f1981ae7157d8618692f805b7837ca15deb2d14"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ac31faf4eae01740c267732d9f1981ae7157d8618692f805b7837ca15deb2d14"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "80d09028a8f60a4c5c14b1b4d7f783a237a3c1a3595ebe3c009457575da88a22"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7237ce958e367b683601ce98ac9d4a2f96c10f30bf6aef14a562329fce7f7579"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4abfc60cd78cd25c59f246dbf77bb5520791ef3c55b49edaa41b18e8a4873708"
+    },
+    {
+      "path": "after/390x844-1.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "839eb8de3b3bcda45a825cf22f2d55141d29912f221ecac4706cbc7538d8a365"
+    },
+    {
+      "path": "after/390x844-1.0-k300-activity-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fa0b251e00752061604bee34ac84ed6d5b8e9f376c4671fd50b0658664bf2e8c"
+    },
+    {
+      "path": "after/390x844-1.0-k300-allocation.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3bfd9df2c455a9f3a33c97ec9bf8f834e1102a2718edc47a4989223df04c0bf"
+    },
+    {
+      "path": "after/390x844-1.0-k300-analytics-month.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "a483c497b4e513db5c1bb12f3864d14344293f58851cb9964e12e27b4e5d0ac7"
+    },
+    {
+      "path": "after/390x844-1.0-k300-analytics-year.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "16ce093777e0ed6485848a50b547c4b39fbbd778ed4869336318503ee0416245"
+    },
+    {
+      "path": "after/390x844-1.0-k300-analytics.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2643f332ca830cab6c8ae885018f158ad983af4914ba5271a62b680c02d75c6e"
+    },
+    {
+      "path": "after/390x844-1.0-k300-bank-empty.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "27697a87caacdbe3eb4a4cb3953636a442cd775cb78eee337cd64da6612a93f2"
+    },
+    {
+      "path": "after/390x844-1.0-k300-bank-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "490d510c4b48d1d253e0504e4e12249bfbba2c6e0535dd8dae39802b0f04efad"
+    },
+    {
+      "path": "after/390x844-1.0-k300-bank-picker.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6beaf58bb1ca75a9d1eac986d0410079f760e50ac9d998a154aaf8aae26b60b6"
+    },
+    {
+      "path": "after/390x844-1.0-k300-bank-resolved.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6f7618d449367612fcc1336fff210602b3300ec386689f6bfcb486dd4b76ae18"
+    },
+    {
+      "path": "after/390x844-1.0-k300-budget-editor.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4fb1dd6b3e848c29db2e67cb5ab08506d3c04477b56f765b3ded0c866ea9d876"
+    },
+    {
+      "path": "after/390x844-1.0-k300-budget-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "9f2755fb836fbda0870d782f85243285d021082c2eeeddf75a50dd5052ad725e"
+    },
+    {
+      "path": "after/390x844-1.0-k300-budget-updated.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c26fc80f265ab3ac8c415e3aba3cc2d240029580060c9f2ec0a1c4ea4c456960"
+    },
+    {
+      "path": "after/390x844-1.0-k300-budget.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3507193f74ffca2c64d2dc296eb62bbb8ff3ffb12205f3c84acb72c242b9f17"
+    },
+    {
+      "path": "after/390x844-1.0-k300-categories-all.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "cd4c561450e6ae3846d5c8f42382e0de8254cc8848cc88374dc13faaee9e4a92"
+    },
+    {
+      "path": "after/390x844-1.0-k300-category-chart-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "5b452aef3e50b782b279a6b429492a6a8e594b03aa38e6920d827ca97e56614a"
+    },
+    {
+      "path": "after/390x844-1.0-k300-category-chart.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "0e0f6c024a138d599d89ddfdd4022eee63fd224295a7fc9467d14a83196ae8e5"
+    },
+    {
+      "path": "after/390x844-1.0-k300-category-chooser.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4c499aa240f1262f9897c614f75d4954e102d11acc04600041da3e598796df32"
+    },
+    {
+      "path": "after/390x844-1.0-k300-category-selected.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "21cf0839d349fac41b79fe14281dedae4ec849683a17b9f1f82818f0d593045d"
+    },
+    {
+      "path": "after/390x844-1.0-k300-dashboard-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "a5c402405d8dfe96dd89442c7e585e00cd2f65107c044bfbcfde927cbc053637"
+    },
+    {
+      "path": "after/390x844-1.0-k300-dashboard.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c47c32169905d8b75137da994fdf40a8bb02e42e23ace260e110d4ed279ce24f"
+    },
+    {
+      "path": "after/390x844-1.0-k300-funding-actions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4a6246c66f4a56a1cdafc88cecf1074c8c4fc61b2492aba14e0270fcc4ac0866"
+    },
+    {
+      "path": "after/390x844-1.0-k300-funding-amount.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "3f16c3cc4f31636ea277789eb1326f393c7a1d19509fc34af08615624123cb70"
+    },
+    {
+      "path": "after/390x844-1.0-k300-funding-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "988039b6e49015c472880c6fcc675e7643dc97927d735b83ba3b82188ab22adc"
+    },
+    {
+      "path": "after/390x844-1.0-k300-funding-keypad.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "3b28c97802cca8d1545ded04aa9888a7881473204540d104e58f6a37be6c13c5"
+    },
+    {
+      "path": "after/390x844-1.0-k300-funding-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e789cbffa69264935ac72ff84cc14f9c39a27aebf3eb44ab9fa095b2e7cae623"
+    },
+    {
+      "path": "after/390x844-1.0-k300-funding-status.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "3b3df0e3644b5262f66ba554c03167e49bad88a0689c24ba1e100849dac675ec"
+    },
+    {
+      "path": "after/390x844-1.0-k300-operation-receipt.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "aa9f6fa762b1b06d6e6db2a9b49e1516e15efb5de66cb54906c32d0168ae3743"
+    },
+    {
+      "path": "after/390x844-1.0-k300-recipients.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "0d5d0cbe1fc99096ec487dfb60d8927c89feddff8921c48d991cd076ec730a5e"
+    },
+    {
+      "path": "after/390x844-1.0-k300-wallet-error.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "eb00028fd355be88ee8302b4345ddebcc12e9662883914624d2014e5fd7c25f0"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-amount.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "0aaf770ce5912056de0e0c296ab954a44cba1bf344e2bf86f129c62bce7b73ef"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-failed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ec28f560aa2a1107938bbf06da3dcc4f14735cfdcbf7d1a740409f63cec8f721"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-passcode.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6205621561ae455141044f4e5ba03ab674d08bb92183612d707611fd0a107e43"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-pending.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fd8fa3200e7671054c7954757cca60c0599d3febab0f545b5ca2b3cb032ed999"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-queued.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fd8fa3200e7671054c7954757cca60c0599d3febab0f545b5ca2b3cb032ed999"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-reversed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "9a3f2cbc40ac10d082ddc39691f26a644cafb2909c6bae51a77bf3511287de1a"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-review.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "ab5e20a47ad7544337a2f540e6673dae5260d75a9e98204b0321e8e016eaf81b"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "076834ef66b6275fa64309e45c52c5ed09029beb73d32a72e0735800cf7f19a4"
+    },
+    {
+      "path": "after/390x844-1.0-k300-withdraw-superseded.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "37ff4c0c2ed0a2cfefd2afb6e7b00e681569ef934b6a746a78e22962e2dbf6c6"
+    },
+    {
+      "path": "after/414x896-1.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "eb3a5fa4d0082ce8c186ee2fd817d8b03923580abc71efaa7e7cf7e94ee3f563"
+    },
+    {
+      "path": "after/414x896-1.0-k0-allocation.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "93a65c46d93d2daab707c01d077bd6cf288e8f9ee159b9c5ba3d21f9e6483202"
+    },
+    {
+      "path": "after/414x896-1.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "7e9c4f26d27fe98fbb38ed384c6bf9e207c29d2aa1267ce9be981084ceed2681"
+    },
+    {
+      "path": "after/414x896-1.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "b40dad89be0984695d3f216325a08dcdeb97751533d6789c4489dcf2890c7b94"
+    },
+    {
+      "path": "after/414x896-1.0-k0-analytics.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "ee751abdc4251a51ed2056175f8af774b054523bad15fba60f0c36be16892a50"
+    },
+    {
+      "path": "after/414x896-1.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "0ef400a32611cf46b2fee53a7cdbfc1b6ee05e97e65e79495986fe217e1c60c2"
+    },
+    {
+      "path": "after/414x896-1.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "f84a11fb01d78d2617f08e83cdbe655b2d1e5327b150a3502871fe4a3b82ddf6"
+    },
+    {
+      "path": "after/414x896-1.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "70a3af8f09c7235fdae714936aa74b17b96ae9e1553e0f0f9b2d8314fd148a49"
+    },
+    {
+      "path": "after/414x896-1.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "3d773a0bb36b8fe041ae280385283ab93d0fd215c96de4a6d84a525f0ab128a8"
+    },
+    {
+      "path": "after/414x896-1.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "69d3c6d0f46445e06072002152ceb2f073ae025e3f1f1d32e935f387700cc91f"
+    },
+    {
+      "path": "after/414x896-1.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "d0f424a2e2fce6f2e3128d2d56cca73423246d8941b877a2338a23f96aabd42e"
+    },
+    {
+      "path": "after/414x896-1.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "7f174ae0049e78d46fa2ec47e8af7ed66507d92a9792901edf738eb5c9d36829"
+    },
+    {
+      "path": "after/414x896-1.0-k0-budget.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "e3265b2cf14c1736a537f5da74096ccaf11b9054955bdd700922376da30b0404"
+    },
+    {
+      "path": "after/414x896-1.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "e49c69bb642d81218e14e58e1bd1ac8dc0629974940158f8ed4ebbf16f066677"
+    },
+    {
+      "path": "after/414x896-1.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "49aa40e8f56ea5110e17321d5da3063658a1afddcff29bb3cd254d226d5f1bfd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "ea27a2807d43fd007fdc231997492321b9bdcd744efb098d2a78318a8c4e33b2"
+    },
+    {
+      "path": "after/414x896-1.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "c7bf2ce63a6fb7c672ffc7f24fba6e9559cc38257e1255738fe75a8df6ee6143"
+    },
+    {
+      "path": "after/414x896-1.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "42a95f656eaa0788f20dadeee3859172f1dab35489465908a6e147e6e23987e6"
+    },
+    {
+      "path": "after/414x896-1.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "893572dcd8cfc8468ee962f59303d9293c3fe27d46fe35e7e832176a4f377836"
+    },
+    {
+      "path": "after/414x896-1.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "067d4add16ea4df334be1a52cbad26b7782faab9d097efbb3dbe74adf815e3f6"
+    },
+    {
+      "path": "after/414x896-1.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "d88cc697797e535cc1fcc63759372a9dbee0c608e5809f551605b207ac58c790"
+    },
+    {
+      "path": "after/414x896-1.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "8d65fa4a6ec4f7fcb2651365f3b2d85baad40912cf0c93276496bd082b3dfcbd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "97065a893c0fff0bd96f12990dc404c56827bc7a2e913527ffa6c39227ea1b54"
+    },
+    {
+      "path": "after/414x896-1.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "8d65fa4a6ec4f7fcb2651365f3b2d85baad40912cf0c93276496bd082b3dfcbd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "d88cc697797e535cc1fcc63759372a9dbee0c608e5809f551605b207ac58c790"
+    },
+    {
+      "path": "after/414x896-1.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "cde6fef912c00e0b89c959dd6d0b8b53bb95d3015a35e07908a4a70f38b0c5a4"
+    },
+    {
+      "path": "after/414x896-1.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "a870c24452886e548eed01002fcdfa5ee61db17423b237c5fb3d357f58f7f7de"
+    },
+    {
+      "path": "after/414x896-1.0-k0-recipients.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "3b40713624985ba427df27ad729fba22b388bb9fc56daa5dd30df16da7e7df13"
+    },
+    {
+      "path": "after/414x896-1.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "cbcd4c8b2fefa5458bce5fe44e0f6862d54ab5d473b44bdc608bfe4d8189f758"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "fcfc1fe170f33cf9e4d8f234d7830e852b56d2be2fda03e7a11a81fd2d8e1701"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "fbdb4f80dea88ebb85cd5262af3e74de8dee5d5bcd0cd4e2d896aa813fe8c964"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "ccf61cfede0bef9c95bfc895c3cc21a8ec5292d606dfa5ed611b5d864ec5bf19"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "a2480bdfb6cf412d8f73e6502c52935c203f90197c2f705e09c7697062089a49"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "a2480bdfb6cf412d8f73e6502c52935c203f90197c2f705e09c7697062089a49"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "b0dccb9a0525f7885a8be75764bace9915fcd78daba4617802f321b1722de721"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "6f5b65abb5e6a83073a7c43e6ab36021d562d184ce4671e32486a256c2116e3b"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "9b343c3afade237bc6a54da19080446b703b4a5b7d19fa3621bdb1b7bbda4ac7"
+    },
+    {
+      "path": "after/414x896-1.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "6e5372dac8f41878fb597fed7b5defad8e46f76b9f5eb65ec7935277497c17a9"
+    },
+    {
+      "path": "after/430x932-2.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "13693de65f36e038bf6edc6934e9f233b3ccb0c10d8fd6c6f946e621f2bd4175"
+    },
+    {
+      "path": "after/430x932-2.0-k0-allocation.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "de4a761ce43735b1d8a30718dced309a93470b75e1541894e942962ccbd5fc39"
+    },
+    {
+      "path": "after/430x932-2.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "793a3161c2ff035923c638abdb0a0e3ff4f504f9b6414f9ca109b7346cdf596b"
+    },
+    {
+      "path": "after/430x932-2.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "14892e99bb6438caddbfefef083f7e5cdf55b9e04ddc28e0a82e1936f7e28970"
+    },
+    {
+      "path": "after/430x932-2.0-k0-analytics.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "22783b1d1a2b43f3f6cf37148610739888471f5a6dcb4df4ab27d02074fcca77"
+    },
+    {
+      "path": "after/430x932-2.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "1f2d2c81a36220a5d5982b8846c76d0875c5c59ccf8ebc654fc3c573b63bece6"
+    },
+    {
+      "path": "after/430x932-2.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "e9cc14e8e6081957771377af691fc7ff0133b5c31eab32bce12063c4887898e0"
+    },
+    {
+      "path": "after/430x932-2.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "1c8c8aae69587e589aae6928557bb2e293b45fdaac4e3726e104f60a424f9f5d"
+    },
+    {
+      "path": "after/430x932-2.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "7e201cb4013ab112e34b394def071ea266910580b6d65899a6af0d1c20595372"
+    },
+    {
+      "path": "after/430x932-2.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "2d0d8afc6c1cf64ef404102debca8f8c7b06c9d461d88566955de14fb2035802"
+    },
+    {
+      "path": "after/430x932-2.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "7df49f8f53a0a09611974d0071e9d844d0369d7e348a92ade2316eed99bebde2"
+    },
+    {
+      "path": "after/430x932-2.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "a6518214a5a57b15725b97024fb89e6e43ea8de24128411dc0de656395db7c08"
+    },
+    {
+      "path": "after/430x932-2.0-k0-budget.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "04bb6fb0fafe50634788d980a06fb546d7e19c031f6eaa4b66791f1a61b51e70"
+    },
+    {
+      "path": "after/430x932-2.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "ece820710c04437e4ffa33c9c9e3d4e3077bf10ffc63061210e362d9f2befe9d"
+    },
+    {
+      "path": "after/430x932-2.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "8e6f32f9510811271ad7e3fb17bc4157de16854ec3f0c051d85b1809c383099b"
+    },
+    {
+      "path": "after/430x932-2.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "bc9c9f3a57493bb4a07e53051d178b39b7bd9d01b1763e44ce4ab8f94c67ba2b"
+    },
+    {
+      "path": "after/430x932-2.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "593a28dcfbf42d37f59456bdc3cc689e8f99df073ba312b142324e340908aa04"
+    },
+    {
+      "path": "after/430x932-2.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "7177e0ad8b304346067fe3c2c5e018175d4a4161cf65f13cd7e456f5b99dfc1a"
+    },
+    {
+      "path": "after/430x932-2.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "3afbcffdfdcf4c14dfaff5825d91325013a9b28fd97191e1c0e4cd49e99ca829"
+    },
+    {
+      "path": "after/430x932-2.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "719e05d1d5f329ea8be7211c3ddfc81716fbcf1661f526ea5b53df824a0de64a"
+    },
+    {
+      "path": "after/430x932-2.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "1548620d6c57feda653778ce0d2653344d1e0a28c762820be6891e1f511a6b06"
+    },
+    {
+      "path": "after/430x932-2.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "379882e7265a12f69c68f5899f42bbfe9fec53dd910f0530fef915cc164b5559"
+    },
+    {
+      "path": "after/430x932-2.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "ed8ff7ad8f04665085f246231e184ab4a880bff4819d95143e0943926912b04c"
+    },
+    {
+      "path": "after/430x932-2.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "094739abac0059b1f2e0481ebb928aa6020fa997073c4f6ceb9cd61696739c8c"
+    },
+    {
+      "path": "after/430x932-2.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "c37eb8b92f2ad9dcf641eebc09c263ca2be3248ad5dc9175a70560d5e510e3a6"
+    },
+    {
+      "path": "after/430x932-2.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "b3c2289036556fdfa1b98a8f169467d90309d37d0c59d8f9476f97b1cc33b3e3"
+    },
+    {
+      "path": "after/430x932-2.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "686d4709f0e89a7869d13fa90c2ef4d89a8aa0679d2e29ebd4676b6d6120388a"
+    },
+    {
+      "path": "after/430x932-2.0-k0-recipients.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "1becb743a2f91de1502680bbbc37e5e3c84158a19b4a60a211e2d282d45f6a9b"
+    },
+    {
+      "path": "after/430x932-2.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "10aef3d14d5eda4ad4ad2db3179f6da24ef21886582aa79c8887d58d9fbb9ddd"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "59717ff823d023e3462a280e7514b633ab28389aedd7ef1e047de4db8ef7d9ed"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "5a53a80773f3bd8ac2317af98263073ff007a8a61becff2caa904eaf1b14196a"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "9908c98b999acb76a76a2977c76a959107526aea7af2dc9597ec0a0e64d9c3f8"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "5023b3301b0fe92a79c5684d5569077ab797c1bd4f263c9d85ac7f2f77685aba"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "5023b3301b0fe92a79c5684d5569077ab797c1bd4f263c9d85ac7f2f77685aba"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "71fde4cbac922a273d71d41fddbf0c2e64c0e9fd4d1e6e57993591bfbc95ca5a"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "44dfd01bdc55729f81c4c0940d3c22fbdda664a4f26a016fc0692edc7e6f67b5"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "9cf7a752334fb206ae98f1f73902511d3711794f00870f2c1d46a31caef4862a"
+    },
+    {
+      "path": "after/430x932-2.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "6111bee917d483dd1a9b17673d5ca59165d706692295b5f24cef31368b545540"
+    },
+    {
+      "path": "after/568x320-1.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "274b4e546b7e0f1732cd2de160069dc7e9e3b8ee113cf935d2039f8d2858b014"
+    },
+    {
+      "path": "after/568x320-1.0-k0-allocation.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "f23217be8e9519cb17f5780cfeba60c980a14ed7e78df4ea92857a230a2a81c2"
+    },
+    {
+      "path": "after/568x320-1.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "75bf3e33d5c75ec7ac01d8dd2cdae6e3843f640a7fe2493fa12cf471e4c7b5d8"
+    },
+    {
+      "path": "after/568x320-1.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "a99ae91d3dbd206bdc649e0dd3ea55dd11c5b5e7b8c64472718666aacfb1c63d"
+    },
+    {
+      "path": "after/568x320-1.0-k0-analytics.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "56f306fb0246e323b12dbb56ad6c6b59c2e8866e02df234c8a4e7d40dced5309"
+    },
+    {
+      "path": "after/568x320-1.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "93ba337c554a0d75982a664e05f5b8b283a7119c5a98e92a084b9313339a7f43"
+    },
+    {
+      "path": "after/568x320-1.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "a944abd08f933c37f5240f202bd06aad3566a02ce8b2303f33df7ece503cb056"
+    },
+    {
+      "path": "after/568x320-1.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "3e1d6abb98b27c051707efb97b92d4a916c96b1c6f7cca9d165ae865b30e97b3"
+    },
+    {
+      "path": "after/568x320-1.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "0135c6c3183fcd78667f2498b523bc2b405486de5d18338806f44fa923d424ed"
+    },
+    {
+      "path": "after/568x320-1.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "a1363295606205730bd29ea72d32e54b71351385ee47412ac5410dea7163b7e7"
+    },
+    {
+      "path": "after/568x320-1.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "f29a047b9ca306e74dfe6c5a748a5bfe8f301b2a0e32caefd1d418478ad084ae"
+    },
+    {
+      "path": "after/568x320-1.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "3540d41fc5fb6fa026702aced084aa5ca8129b7ecf63569b9496138a2187e552"
+    },
+    {
+      "path": "after/568x320-1.0-k0-budget.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "064087ed39f0980957960b4b856a5b4cbf698ac228ec9ac169791a400d820e08"
+    },
+    {
+      "path": "after/568x320-1.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "481f53e861d392dc5bf21ac166c3639fb243e510e24d17088f1a006f195fd46a"
+    },
+    {
+      "path": "after/568x320-1.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "92a1dbd41e4be66b81bca453e0d1e70b051d52236fafd1a8dd4f3dd2331efdfd"
+    },
+    {
+      "path": "after/568x320-1.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "83a0cd929dcdbbf2b6a274091b31749f4d98603774a40e8f84ad508c5e6b533f"
+    },
+    {
+      "path": "after/568x320-1.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "7114db705dc1ebe6666858724033cbe1215728391639e460f82e32a05a867c3f"
+    },
+    {
+      "path": "after/568x320-1.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "73a3c34c02b4bbadffbe66392086f2869f29c8fce174bc2897ada85958e88b85"
+    },
+    {
+      "path": "after/568x320-1.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "8a3a25760a8a319612454e4677e7b1d52748401fda2fa67c375705a47ef26a66"
+    },
+    {
+      "path": "after/568x320-1.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "5be3b2ad5f3bd9bcfebb89b83e78b9b4ef8d8f63006aae64572da1e2293dd6dc"
+    },
+    {
+      "path": "after/568x320-1.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "1caa4cb008da76ebd23e66d300cbb60c414cd8eccf69ab0b8621609cbbe1168f"
+    },
+    {
+      "path": "after/568x320-1.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "790fd53adaca14e1bd28349084f80b308fa46bf13617889cf6cce0e19d26738b"
+    },
+    {
+      "path": "after/568x320-1.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "a599916b1e6efe260cf9d6ba6d313cc01b3e3cd96cd1ed49bf996646f5fa58c9"
+    },
+    {
+      "path": "after/568x320-1.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "94ea70cd29e4caf0923e090e0fb8b1f686b9ca9410e3c0f31bbfe850d750f639"
+    },
+    {
+      "path": "after/568x320-1.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "3e6e1b7bbc4a7fa80e3174eaf4aa80c66bfe2dcab4b38a6a105e30762bedd2a9"
+    },
+    {
+      "path": "after/568x320-1.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "6bd2b49e20461556aa5ae7318bb8dc0960d394c0c64d95bd07bfb90d82107f75"
+    },
+    {
+      "path": "after/568x320-1.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "c9ed9541a4cdc73bb39a7ba4225e9085b179267e963df381457a1fe67161634f"
+    },
+    {
+      "path": "after/568x320-1.0-k0-recipients.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "f191e8e72f96334a998848fdbf715d031c41ef9badabb8f70ffa4d09fdb07da8"
+    },
+    {
+      "path": "after/568x320-1.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "cebe7d88ee1520e15cf60a9f1fb268ff891615736929a43ae33ff5aaa89f0d07"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "e0e81069f081712af9892f8a4d1b92ff6867acb487c33e4313e4299e885e4844"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "adc2c668f245767bab526e0784fb6e1cd45506153f41d98036a25c19c171e03a"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "7c106d58046a89400caec65ffbdca058f4119b749db7e6c5603b89431b3e9194"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "ba83d4a1ef9c5966fc10b622118e9ca41f6986e25c4b79ec88914a2bc1cc8e4a"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "ba83d4a1ef9c5966fc10b622118e9ca41f6986e25c4b79ec88914a2bc1cc8e4a"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "c2cc1410660aeb7eb934577fdaf06fdbd58808659de12e96a9194ff3881758f4"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "64063182ca33bf5dc9f52217445b9c749e324eb07d1cdb90b570eb6fef3d8a06"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "d6db81413028b9c4823bf6397719d976c4ba923808d9c929ebe1bd11ee713c62"
+    },
+    {
+      "path": "after/568x320-1.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "501a7af849eef96d124f7ed87593791d54a41a41bb7d773a79e4467ede7a4c05"
+    },
+    {
+      "path": "after/600x960-1.5-k0-activity-error.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "6527d205bd7f1fc624659435e07dedcef5e5361fc9aa763294900736d972909e"
+    },
+    {
+      "path": "after/600x960-1.5-k0-allocation.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "29840f4392973f6b20d5f0e88424a3de69c751c0727e0b4e1aae3e71604c0950"
+    },
+    {
+      "path": "after/600x960-1.5-k0-analytics-month.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "40fdb2a3bbb48dabef3d929704d58296420f34e820281356822a670cd9bed913"
+    },
+    {
+      "path": "after/600x960-1.5-k0-analytics-year.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "7e30104bbb9601b69295b5ad968496f42c23301269430450e29a9511f6efb0ba"
+    },
+    {
+      "path": "after/600x960-1.5-k0-analytics.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "1fb3fa26b91678e991915818c1d12e3a1cbf2387fb826e0f0d4cf23635b4d301"
+    },
+    {
+      "path": "after/600x960-1.5-k0-bank-empty.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "4010e1375b6dfb077d21322cc36471aa6dff94db8a969deae436234e83b63e58"
+    },
+    {
+      "path": "after/600x960-1.5-k0-bank-error.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "cb1915042a29839499aa168836386c14351b470791b0f1c7960d8f87c40f7a88"
+    },
+    {
+      "path": "after/600x960-1.5-k0-bank-picker.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "455228957704cd8509b8672a3892684d1f6a34a1214090859bd0bbda01a8d8ae"
+    },
+    {
+      "path": "after/600x960-1.5-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "84ad2ef8236b17abafa5b629540b66e70ad82cedb1ef6fbc7ea012701cbd58d3"
+    },
+    {
+      "path": "after/600x960-1.5-k0-budget-editor.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "be072cd1d12c4b7dff460f60368b08eb775a8642cf917dbd5801ff9d5129c9d9"
+    },
+    {
+      "path": "after/600x960-1.5-k0-budget-error.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "555b61989a0bd1e6daa62d08e6d486b3662912d4a797afeb47ead4fc7af9efe0"
+    },
+    {
+      "path": "after/600x960-1.5-k0-budget-updated.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "de964dba8c49a6f596c3ef7dd0d3d6851efe8d96187e4d06a5adb75d0e574375"
+    },
+    {
+      "path": "after/600x960-1.5-k0-budget.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "de8e8d64dac30a8c3187d3d9143a7fa56a64600808c01afd18307fb0553e4083"
+    },
+    {
+      "path": "after/600x960-1.5-k0-categories-all.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "ba1f7e2e082879391830fd38d94fc014a8004dc7e5baa30522f234b3d73e2e57"
+    },
+    {
+      "path": "after/600x960-1.5-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "67ac3138093b6435bd70a85d8c6d07d86f5e3fd8c48b038dd7d8eef2568fb893"
+    },
+    {
+      "path": "after/600x960-1.5-k0-category-chart.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "d93a4704c9dff1b975a32f9991008e776743db79fd4de2b0e9c89890daf229e4"
+    },
+    {
+      "path": "after/600x960-1.5-k0-category-chooser.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "ad0f0e845174edeed7307cc99af6008c180bbb930115111a96d702e6336f1d60"
+    },
+    {
+      "path": "after/600x960-1.5-k0-category-selected.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "fc00c470279287bb2904e840e4dfa5fe593e4ed52474a49e518a9dbb4a913cd7"
+    },
+    {
+      "path": "after/600x960-1.5-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "3cb7de4366eb2517165bf3a2923d7d1b2eb6372c88d554f92e1791db187b6ece"
+    },
+    {
+      "path": "after/600x960-1.5-k0-dashboard.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "db8eb0fca27dbdd46560cb5b92fb69e22e7634f83b6850d3b0f7ae30ea577ba3"
+    },
+    {
+      "path": "after/600x960-1.5-k0-funding-actions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "d2b4da4b2eb55ffed1af8e6ffd2cde53d48d1fd5368b256884d08475042ee985"
+    },
+    {
+      "path": "after/600x960-1.5-k0-funding-amount.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b1d1ab24843dc209e077e1ebde645f5903b9a42026f9f9cceadd0808892be00d"
+    },
+    {
+      "path": "after/600x960-1.5-k0-funding-error.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "7de811dd15dd771a4dcda9fc43893355af00dc7913dde9b7aaa1111e6a8e5f2f"
+    },
+    {
+      "path": "after/600x960-1.5-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b1d1ab24843dc209e077e1ebde645f5903b9a42026f9f9cceadd0808892be00d"
+    },
+    {
+      "path": "after/600x960-1.5-k0-funding-review.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "66939fb2bb2179455243f7c3ccd34ec8efcf088cd55e1d4c672e82e4c8c2e482"
+    },
+    {
+      "path": "after/600x960-1.5-k0-funding-status.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "26c127f40783a2d366fb327be08c0ad7c8b37b803fc5f66eb2d1cec0e193dc86"
+    },
+    {
+      "path": "after/600x960-1.5-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "73963392ee11b6427e7a56e57eef482cb5ab4ad220e84f60e38c78372e1bc42e"
+    },
+    {
+      "path": "after/600x960-1.5-k0-recipients.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "4b613e676cad64d17278916d942ee1d6da4eba05fe346c9407fa30cbcdbb580b"
+    },
+    {
+      "path": "after/600x960-1.5-k0-wallet-error.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "3b350e6a9ed189340b4c48ab6121b21ac57ae9c8e9cf859898dd38a19bae192f"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "62ec055151a4762fd09c9cee04f08bcf7d470b18ea6189789aacfb7f79628274"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "17dcc464c046c5dacbcdc20f03f009d573415e6299c0628387bfad5b1fa058af"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "960c88efd2ca00f258cce039e914cd6e4f3129f36e648d9bb2b4085ccdc75eec"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "8e45d2a4fe0ecfae810035cbd215e62a9a0d24b185f8ac72638b795b7947fd49"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "8e45d2a4fe0ecfae810035cbd215e62a9a0d24b185f8ac72638b795b7947fd49"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "c8c61d48895611016eb17fdc3d3f92207954ca657979974cf2aa835fa52cb167"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "d5612556fa805fded0dd004821e1925d31145503adb3a293cb414ff6571d32e1"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b98a34b14327d67542f057bea651d2264ae4da516ffdcd23e63ecc218ce8fc6e"
+    },
+    {
+      "path": "after/600x960-1.5-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "dada06dba9e0d6dd5ddae816d7457a07b7d4daf10a9333b9fe954ecd58e51a39"
+    },
+    {
+      "path": "after/844x390-1.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "16a29eb120b2b908fe28336fb53ecd8f60a1cb6624df0c20f5ca708c540c04ea"
+    },
+    {
+      "path": "after/844x390-1.0-k0-allocation.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "44a7cd469c1f2dd6a26f7c0fe20de306a1c5a196cb1993b94733f7d44f61b189"
+    },
+    {
+      "path": "after/844x390-1.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9b692cc2da7a6d78bb35412514bf70c36410f640220e25f8106577bacee4940c"
+    },
+    {
+      "path": "after/844x390-1.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "af492105eb72d3acc6f2d714003bc7f927e4cdd36e6d2833f91ba138c4e1aa35"
+    },
+    {
+      "path": "after/844x390-1.0-k0-analytics.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "41421b526a4492e089ed5afa1291ab4db257765bd0dd138b98165e1fea30550f"
+    },
+    {
+      "path": "after/844x390-1.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "96e3cfdeeaa21385f391193d2273745a7b48917be8f51f3f164d8755bfe967ed"
+    },
+    {
+      "path": "after/844x390-1.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f8596b74a7266ca0786e288a4686df0943c66b79ee4f2b57b50c7979e5e1cdb9"
+    },
+    {
+      "path": "after/844x390-1.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "282c3f1fa00b79ebbbf95e71cfb6c9c07f7c1f72cba6d797040648f18c10a6a4"
+    },
+    {
+      "path": "after/844x390-1.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7efc5e3cc38e7134a1c12a93af5f1b10f5555a6856c3e1a46ac8026652756b29"
+    },
+    {
+      "path": "after/844x390-1.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "eededb924a5a37a4813f8bb34d02af02ad6edca64d6f8eecb71714918feaa646"
+    },
+    {
+      "path": "after/844x390-1.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bba44fb0e5fbc0b2117534b397c58b3ce74730a6f484b39950cfc363e9aef8b1"
+    },
+    {
+      "path": "after/844x390-1.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7a7592c14b736a276f52b2c37e051012a5f5d61e0561ba75f021d4f5a4f9e657"
+    },
+    {
+      "path": "after/844x390-1.0-k0-budget.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f30a9fd481a18fa6d4bdc67c2da55fc68d30b094cb0f9fe062cb063ab867c424"
+    },
+    {
+      "path": "after/844x390-1.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d0723da8e1579c840f5795ba4d4696af3f681c6dd5e006ac3b0f08c186b3e5c4"
+    },
+    {
+      "path": "after/844x390-1.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "668c10145b0256fb715d00ac422db7fd0c1696ff6a4d0b3029220ab6fa6de75f"
+    },
+    {
+      "path": "after/844x390-1.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "88159cd7c85f1b608248479791b985035a5ee3c3dc1a25cf70ce898c0be94556"
+    },
+    {
+      "path": "after/844x390-1.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "660f345d22f985d9f9e92a551514f36e1e3881738ccee0e618e98d83607967d9"
+    },
+    {
+      "path": "after/844x390-1.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "1b162819b663a2a1891bef2919426c6d0bfd38387c5de37a2d96bb276fc4b724"
+    },
+    {
+      "path": "after/844x390-1.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "3ca516f731f606bd7a8ac99477825cda914109119163c5e722949e033d983dfc"
+    },
+    {
+      "path": "after/844x390-1.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "c50ec2b735dc6b1979f5a2e694e36e40e352ec3ba80e36ad6f09458bcecf2749"
+    },
+    {
+      "path": "after/844x390-1.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ce913f75e42b4305290363c5116b8f724be36649f64e0946d2413f1a3da93546"
+    },
+    {
+      "path": "after/844x390-1.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "4d690dc43616571d40ae31ebd57f10bd1c135860e2f245e73f580af42632babf"
+    },
+    {
+      "path": "after/844x390-1.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0d467f041f2923cead1af8fcf8b3016a1c3df3a03eeb27a2c4a1ce849297bb55"
+    },
+    {
+      "path": "after/844x390-1.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "62b0e8a036bcc9895ed245e9b93e44cd314a75ab80af192746dbaad39c77a7e8"
+    },
+    {
+      "path": "after/844x390-1.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "cdd9c056cfb356cdc88cf49209bfa615981ac3121cb55e3d202fc8b85c85924e"
+    },
+    {
+      "path": "after/844x390-1.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9d500619e9cec83f2c066b87c32cba2a83f971d2b7bb6c5192aaa05a10166e0f"
+    },
+    {
+      "path": "after/844x390-1.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "db88369798583c857f7679dbbe23b0eb37d2e748d418d531139671a9e9d4965a"
+    },
+    {
+      "path": "after/844x390-1.0-k0-recipients.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "6be3eee47bda1ae3d1870ce7dd8f61e21058cc841a3ed76a98ce07efc4e011f7"
+    },
+    {
+      "path": "after/844x390-1.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7f55207c7a65f23fe5dccd0bbb11acafe98030f479d5eab9856a9baefdc8b230"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "a2613def321eb9e0d678edaa4ff4d2338d47b4bb2d1829f279f289e5bd20a328"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f219c7fbe2447c09a017c44b26ec06ffc0a5a9cb4cfb41b0cdbf34ae1671f173"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "73b35e97a0068d6f136149f76da8b2b370ef418e3721ba3bd7fa5c6f61e74c30"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9fe5ed28ecbd540e383c831c5671412c1a0b65c5a568c7fb8b9ba13008c99346"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9fe5ed28ecbd540e383c831c5671412c1a0b65c5a568c7fb8b9ba13008c99346"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ed75138b48466211c22c6eb1c5af3949e53d9ea4ed44a950981c104cda977411"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e26a39cc715cfb11d4a53e13bb0ff3efcc345521f256f03b28bd9d499d5f43a8"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ba8483dbe5ec7e7b57716816cfeed2fc05db6e7bb327f8901db4000713890134"
+    },
+    {
+      "path": "after/844x390-1.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "fa6c151cfc347fd6d7f3c0ac7397926feafd6f00dde8e108596f71654126af51"
+    },
+    {
+      "path": "after/844x390-2.0-k0-activity-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0a65ea176d9cf58671f9f5b465ee0bfca4fc32c35b3cf50635b48c8d1a0da403"
+    },
+    {
+      "path": "after/844x390-2.0-k0-allocation.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0db1c78a6c62800c1d1247e150c71553f1bdac4b8435e6761d738ab20f31b30a"
+    },
+    {
+      "path": "after/844x390-2.0-k0-analytics-month.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "44a63620d55b7a857a525414048a63f610aa39fde22b797cabb45d1eefa27b0f"
+    },
+    {
+      "path": "after/844x390-2.0-k0-analytics-year.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "24da1e74cc4f9495fc6a20c3c1b45eeab0a3db5749f672cac054941e3c66676b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-analytics.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "a5a8e082fb9c8f4d5a7c01867e0277a6f3a25b07900bcd80032e8bae26cd50b9"
+    },
+    {
+      "path": "after/844x390-2.0-k0-bank-empty.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "4d13968afa35f83866ca0fd9d78dd170cb38520e224833b2800536087aebd2da"
+    },
+    {
+      "path": "after/844x390-2.0-k0-bank-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "9b084afb31cf94e048996ea4f8190ecff2729df2ed303ce2e970ba48f80462d0"
+    },
+    {
+      "path": "after/844x390-2.0-k0-bank-picker.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "32c8704796adaf4be0963cb575bb2f166a7ee1ea3d368510ebd84a1302590491"
+    },
+    {
+      "path": "after/844x390-2.0-k0-bank-resolved.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "8e438ecd845756db4e8938a72055924572b4eb657ea9f45e3f6892ef198bffed"
+    },
+    {
+      "path": "after/844x390-2.0-k0-budget-editor.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0c3b5ce71823e6e4cdf77bde07ee049f84408eb44a7c4cc928f0f47e052db0ee"
+    },
+    {
+      "path": "after/844x390-2.0-k0-budget-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "a69c1db275c15916756c3d02df64edb2b96002e060c10fb40afd279ddf99d8f6"
+    },
+    {
+      "path": "after/844x390-2.0-k0-budget-updated.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "66fd2d357698dc13947542dfe6263eb989d90109439dd423cafdab660c6a41e7"
+    },
+    {
+      "path": "after/844x390-2.0-k0-budget.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b61e56abc44f48f6663956ac19eedd3f956762efe07da6ce2394a7c73ef0d560"
+    },
+    {
+      "path": "after/844x390-2.0-k0-categories-all.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "2d1f86651eb3a1fa766be417c81d452fa4367a724ef23565aeee0dc50227c0e2"
+    },
+    {
+      "path": "after/844x390-2.0-k0-category-chart-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "10c383a6d3bc51a56aef144c392f262b357d2bda908cb201bbbca27149fb1178"
+    },
+    {
+      "path": "after/844x390-2.0-k0-category-chart.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bd62f17cbedb95ee8e41056e13070fce797ea9b3b6bb65f9e917cedc102afa39"
+    },
+    {
+      "path": "after/844x390-2.0-k0-category-chooser.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b41f0f1529279cc2e570bfd53d6deaa534ffe328180e5a24645b8a8cb633dd63"
+    },
+    {
+      "path": "after/844x390-2.0-k0-category-selected.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "26e49d882a4375132d8f39fa09eb80b1881223c4149265ae34a049c425c7aeb9"
+    },
+    {
+      "path": "after/844x390-2.0-k0-dashboard-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "cac48b82566ea1e71a60624858a86e61389124fab2569ba0a3a9feeb6dc2baa5"
+    },
+    {
+      "path": "after/844x390-2.0-k0-dashboard.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0a65ea176d9cf58671f9f5b465ee0bfca4fc32c35b3cf50635b48c8d1a0da403"
+    },
+    {
+      "path": "after/844x390-2.0-k0-funding-actions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "78a7ba98352f74c047ecb51747881345abab9536de3b9325b02c62068a09f853"
+    },
+    {
+      "path": "after/844x390-2.0-k0-funding-amount.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d8296aaeaca9fbafdd568102592fb99473b0d7ce2d8f9281fd2f92141853a718"
+    },
+    {
+      "path": "after/844x390-2.0-k0-funding-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "549cfb1856fb8ed1c5f4392b3d0b65150b2c520853e01330c57610811ed8d4bd"
+    },
+    {
+      "path": "after/844x390-2.0-k0-funding-keypad.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "bcda8a83fcf56e9711d9f913574e4c9c3e377f5bb5c636e57fecdcab743fb8d9"
+    },
+    {
+      "path": "after/844x390-2.0-k0-funding-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "5642d18e4f06c2bd5715aeb8138163c121de4ffdf3afdc27400717861ffd1c66"
+    },
+    {
+      "path": "after/844x390-2.0-k0-funding-status.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "5d0886fbe8b2761b71c81e8d9900bd7759c8ffb354d04f1edb1b2ed6ca6d72ec"
+    },
+    {
+      "path": "after/844x390-2.0-k0-operation-receipt.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f5c23a25fb045d1841dc6b2a1f5487f93fa768b1b30736104a10293ff186380b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-recipients.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "f6ed232f16aaa77a7fdf4e551ad2d5d8a82bd778edbe3999768ac94e72e0c89a"
+    },
+    {
+      "path": "after/844x390-2.0-k0-wallet-error.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "e0773856b5b3d4780a2f1cc3675594234fdeed82318d12a4f5172b91887fffcc"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-amount.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "339232ed6f9ab4f689149c7782ab07b19f268dc532154f5a955ddc60a5365e4b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-failed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "8ce04a5f1f69301a98426950f8884fd689afbf7c329da93d159d9af04a418b94"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-passcode.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "1f5f8e123d9b90b43af41113f472a9518163ee41d94985e56b0a997f1ab1e23e"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-pending.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "234adf490edccc6e8d3492bbd174ded6721364f9cf6359a5ff5c5730582214cd"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-queued.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "234adf490edccc6e8d3492bbd174ded6721364f9cf6359a5ff5c5730582214cd"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-reversed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7eedcfbf0f4a304037cd81091e62a1eaaa1db45019863ac76ca1872e9f448e1b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-review.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "4ad799eb7f9f362fe3c6b2b44c8f73f8a68bb39fa48278d63b14ab77eeeca912"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-succeeded.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "5180de9bdab19e0343887aabf19dbbba6289931cbf237a7d5b8118a8f6be05b3"
+    },
+    {
+      "path": "after/844x390-2.0-k0-withdraw-superseded.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "88ca959f5bff13e437ba165315406d4726913928edd25320b5a5b70d304f8295"
+    }
+  ]
+}

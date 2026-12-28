@@ -1,0 +1,4 @@
+PASS471 unique findings;462 prior objects exact;9 progress notes;counts and hashes
+PASS10 archived baseline bodies with dependency import relocation only
+PASS396 full-screen captures;11 configurations;regressions;analysis;APK/source hashes
+PASSreview links;same branch;main unchanged;diff clean;native gate explicitly open

@@ -1,0 +1,142 @@
+{
+  "checked_utc": "2026-12-27T13:28:45.365840+00:00",
+  "scope": "Read-only unauthenticated public HTTP probes; no cookies,credentials,form submission or deployment. First responses only; no origin/hosting diagnosis inferred from error pages.",
+  "records": [
+    {
+      "url": "https://www.usebonde.com/",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 38503,
+      "body_sha256": "32b35d8d93d43c002a9ede75c21b8c7d6cc9e014ed4bcb369c27bc53755b8efd",
+      "html_title": "Bonde \u2014 Your money, with an AI that actually gets you.",
+      "json_valid": false
+    },
+    {
+      "url": "https://www.usebonde.com/.well-known/assetlinks.json",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 23778,
+      "body_sha256": "ad6d767645fa4e05b80b2f568ed0fd27bb468a029024af48e6a4152f9752cbfe",
+      "html_title": "Bonde \u2014 Your money, with an AI that actually gets you.",
+      "json_valid": false
+    },
+    {
+      "url": "https://www.usebonde.com/.well-known/apple-app-site-association",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 23778,
+      "body_sha256": "ad6d767645fa4e05b80b2f568ed0fd27bb468a029024af48e6a4152f9752cbfe",
+      "html_title": "Bonde \u2014 Your money, with an AI that actually gets you.",
+      "json_valid": false
+    },
+    {
+      "url": "https://www.usebonde.com/app/home",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 23778,
+      "body_sha256": "ad6d767645fa4e05b80b2f568ed0fd27bb468a029024af48e6a4152f9752cbfe",
+      "html_title": "Bonde \u2014 Your money, with an AI that actually gets you.",
+      "json_valid": false
+    },
+    {
+      "url": "https://usebonde.com/",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 308,
+      "content_type": "text/plain",
+      "location": "https://www.usebonde.com/",
+      "body_bytes_read": 15,
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "json_valid": false
+    },
+    {
+      "url": "https://usebonde.com/.well-known/assetlinks.json",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 308,
+      "content_type": "text/plain",
+      "location": "https://www.usebonde.com/.well-known/assetlinks.json",
+      "body_bytes_read": 15,
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "json_valid": false
+    },
+    {
+      "url": "https://usebonde.com/.well-known/apple-app-site-association",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 308,
+      "content_type": "text/plain",
+      "location": "https://www.usebonde.com/.well-known/apple-app-site-association",
+      "body_bytes_read": 15,
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "json_valid": false
+    },
+    {
+      "url": "https://usebonde.com/app/home",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 308,
+      "content_type": "text/plain",
+      "location": "https://www.usebonde.com/app/home",
+      "body_bytes_read": 15,
+      "body_sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "json_valid": false
+    },
+    {
+      "url": "https://staging.usebonde.com/",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 107,
+      "body_sha256": "292460ea10dc6aafcb433b5a76e9edcea101490b92e64d5091c45964f5804d57",
+      "json_valid": false
+    },
+    {
+      "url": "https://staging.usebonde.com/.well-known/assetlinks.json",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 107,
+      "body_sha256": "cff2c6fa99d981b4557693a0a5b15ba97392fb0408049b547086aff1a8029559",
+      "json_valid": false
+    },
+    {
+      "url": "https://staging.usebonde.com/.well-known/apple-app-site-association",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 107,
+      "body_sha256": "7924845e759b2f52bed4e6d3c53581576c7d450df57e8f8e61a3f0f2030c0c3f",
+      "json_valid": false
+    },
+    {
+      "url": "https://staging.usebonde.com/app/home",
+      "method": "GET",
+      "redirect_policy": "do not follow; record first response",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "location": null,
+      "body_bytes_read": 107,
+      "body_sha256": "f39d52636aa5f9cd6fd834af950b91dd952f4538b085cdc54939614ca56f89bb",
+      "json_valid": false
+    }
+  ]
+}

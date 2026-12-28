@@ -45,26 +45,20 @@ class AgentCardWidget extends StatelessWidget {
               size: 12,
             ),
             detailsLayout: true,
+            agentStyle: true,
+            onSecureReveal: onReveal ?? onTap,
+            revealLabel: onReveal != null
+                ? 'Reveal card details'
+                : 'Open card details',
+            onCopyCardNumber: onReveal,
+            onCopyCvv: onReveal,
+            showCopyControls: !showStatus,
+            statusLabel: showStatus ? card.stateLabel : null,
             height: 200,
             onVisibilityToggled: (blurred) {
               if (!blurred) onReveal?.call();
             },
           ),
-          if (showStatus)
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                context.dsW(12),
-                context.dsH(8),
-                context.dsW(12),
-                context.dsH(4),
-              ),
-              child: Text(
-                card.stateLabel,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
         ],
       ),
     ),

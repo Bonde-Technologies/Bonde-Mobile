@@ -1,0 +1,22 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/10-biometrics-enrollment/harness/captures_test.dart
+00:00 +0: after device pending-setup 390x844
+00:01 +1: after face pending-setup 390x844
+00:01 +2: after device pending-setup 320x568
+00:02 +3: after face pending-setup 320x568
+00:02 +4: after device pending-setup 360x640-text150
+00:02 +5: after face pending-setup 360x640-text150
+00:03 +6: after device pending-setup 414x896
+00:03 +7: after face pending-setup 414x896
+00:03 +8: after device pending-setup 430x932-text200
+00:04 +9: after face pending-setup 430x932-text200
+00:04 +10: after device pending-setup 568x320-landscape
+00:05 +11: after face pending-setup 568x320-landscape
+00:05 +12: after device pending-setup 600x960-foldable
+00:05 +13: after face pending-setup 600x960-foldable
+00:06 +14: after device pending-setup 320x568-text200
+00:06 +15: after face pending-setup 320x568-text200
+00:06 +16: after device pending-setup 844x390-notched
+00:07 +17: after face pending-setup 844x390-notched
+00:07 +18: after device pending-setup 844x390-notched-text200
+00:07 +19: after face pending-setup 844x390-notched-text200
+00:08 +20: All tests passed!

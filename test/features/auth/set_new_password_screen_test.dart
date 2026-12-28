@@ -7,7 +7,6 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
-import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/auth/presentation/set_new_password_screen.dart';
@@ -213,12 +212,12 @@ void main() {
     expect(find.byType(Image), findsWidgets);
     expect(find.text('Set New Password'), findsOneWidget);
     expect(
-      find.text('Choose a password with at least 8 characters.'),
+      find.text('Choose a new password with\nat least 8 characters.'),
       findsOneWidget,
     );
     expect(find.byType(TextField), findsNWidgets(2));
     expect(find.text('Change Password'), findsOneWidget);
-    expect(find.byIcon(Icons.visibility_off_outlined), findsNWidgets(2));
+    expect(find.byTooltip('Show password'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 
@@ -233,16 +232,16 @@ void main() {
     expect(passwordField().obscureText, isTrue);
     expect(confirmField().obscureText, isTrue);
 
-    await tester.tap(find.byIcon(Icons.visibility_off_outlined).first);
+    await tester.tap(find.byTooltip('Show password').first);
     await tester.pump();
     expect(passwordField().obscureText, isFalse);
     expect(confirmField().obscureText, isTrue);
 
-    await tester.tap(find.byIcon(Icons.visibility_outlined).first);
+    await tester.tap(find.byTooltip('Hide password').first);
     await tester.pump();
     expect(passwordField().obscureText, isTrue);
 
-    await tester.tap(find.byIcon(Icons.visibility_off_outlined).last);
+    await tester.tap(find.byTooltip('Show password').last);
     await tester.pump();
     expect(confirmField().obscureText, isFalse);
   });
@@ -254,7 +253,7 @@ void main() {
     await fillPasswords(tester, password: 'newpass123', confirm: 'different99');
     expect(changePasswordButton(tester).enabled, isFalse);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Change Password'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Change Password'));
     await tester.pump();
     expect(find.text('Passwords do not match'), findsOneWidget);
     expect(harness.apiClient.patchBodies, isEmpty);
@@ -267,7 +266,7 @@ void main() {
     await fillPasswords(tester, password: 'short', confirm: 'short');
     expect(changePasswordButton(tester).enabled, isFalse);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Change Password'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Change Password'));
     await tester.pump();
     expect(find.text('Password must be at least 8 characters'), findsWidgets);
     expect(harness.apiClient.patchBodies, isEmpty);
@@ -284,7 +283,7 @@ void main() {
       );
       expect(changePasswordButton(tester).enabled, isTrue);
 
-      await tester.tap(find.widgetWithText(BondeButton, 'Change Password'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Change Password'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 600));
@@ -306,7 +305,7 @@ void main() {
     );
     await fillPasswords(tester, password: 'newpass123', confirm: 'newpass123');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Change Password'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Change Password'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));

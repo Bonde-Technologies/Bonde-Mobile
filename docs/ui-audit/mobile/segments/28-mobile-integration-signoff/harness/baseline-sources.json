@@ -1,0 +1,46 @@
+{
+  "baseline": "7e3a5c2",
+  "import_policy": "All relative dependencies use production package types, so archived router/listener tests share the real fixture session and unchanged feature screens. Bodies are unchanged.",
+  "sources": {
+    "lib/app.dart": {
+      "sha256": "6656f6901eb6fdb8c8324ee8dcec8c445521ad3b4a44eb24ef3d60342d61da4e",
+      "archive_sha256": "165ba61c702888083e0dc4887b5fdd953e591ca2bd137900dd6a01d7fab96a63"
+    },
+    "lib/core/router/app_router.dart": {
+      "sha256": "85109558421899da38da2e1265518e99c0f5208fbb41b010178f0dbc3614a827",
+      "archive_sha256": "e4eeac8ac4b2f6b1b35fcfcb7059bcc35adc690ab9e69b2dff088d9ac977b61c"
+    },
+    "lib/core/router/session_refresh_adapter.dart": {
+      "sha256": "3a8484151c16c2ec382c7a0e47915c475cd66e3a41efa42a751fa9cd74f6dac2",
+      "archive_sha256": "065f3c5906f880c49ec642ddf90c47929c99a8a40813fc9f1457f3a890173a61"
+    },
+    "lib/core/notifications/push_message_listener.dart": {
+      "sha256": "6657801724fcbdb1c32fc420a2487adcd2264f973b913a675a939676d14e4b25",
+      "archive_sha256": "8cc3bc056ab8ab9c756c7266df9c6208afeb699bfa6eb9830facf7742ee6c6d2"
+    },
+    "lib/features/auth/presentation/session_cubit.dart": {
+      "sha256": "ce988d6289c30076ed86cea078720f81e3199c0c280903c18b47c1cbcdbc7c6a",
+      "archive_sha256": "ad269b811ab7f0d5769025b17d95ca9cab622ac1ca61175ef57782b5dea90b0a"
+    },
+    "lib/core/network/auth_interceptor.dart": {
+      "sha256": "ccbb15df9324e07011a89ee7802bf65cadecea968dac417e296551bc1c53acce",
+      "archive_sha256": "d8d96bf49082c60fbc17433cfe2d63c5f0c2604d8f5f1d3d8ff6dcd344443bc4"
+    },
+    "lib/core/network/token_refresh_interceptor.dart": {
+      "sha256": "ee117e7177f15f386994f430c5d3cdaab8c161f821197cd86d13fbca5326de38",
+      "archive_sha256": "e46cd0b506d6bf73b55c2ee4f03ce974785827e878e3edce2d13a2e8f96fd340"
+    },
+    "lib/core/network/dio_provider.dart": {
+      "sha256": "d6dc558a74f6a0c826b43e5f136328cec6b77187c93d5aab9b33be93bdbe04c7",
+      "archive_sha256": "25668bd06bf07aabbcfb26e15921a6d9efcc3d23cc79e5b0e414d6de28479f3a"
+    },
+    "lib/core/network/api_client.dart": {
+      "sha256": "1c7a49ee578191316c6b92b39ac919c48d0470186cfe1c36650731cceb4b1218",
+      "archive_sha256": "9a8c03e04f5a4078ccb9a52318b4129ef0f331651fb1e4a3ddd5699e3c0af09b"
+    },
+    "lib/core/storage/token_storage.dart": {
+      "sha256": "1156c81b0f894f0409d44cfc3d44e327a7ad0262fddc96f2352c286cad241449",
+      "archive_sha256": "b6b13cf471c4733e1792e4419ebc2aada89d25e4bd3f8266abe5874ba929e943"
+    }
+  }
+}

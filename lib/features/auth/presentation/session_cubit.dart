@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/config/app_globals.dart';
 import '../../../core/config/app_lock_policy.dart';
 import '../../../core/constants/endpoints.dart';
@@ -11,7 +9,6 @@ import '../../../core/network/api_client.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../passcode/data/passcode_repository.dart';
-
 /// Bootstraps and manages the global authentication session.
 ///
 /// On startup: restores session from [TokenStorage] → emits
@@ -66,6 +63,21 @@ class SessionCubit extends Cubit<SessionState> {
   /// session the watchdog has already torn down.
   bool _bootSettled = false;
   int _generation = 0;
+
+  /// Invalidates an enrollment lease across logout/login, even for the same user.
+  int _enrollmentLockRevision = 0;
+  int get enrollmentRevision => _generation + _enrollmentLockRevision;
+
+  @override
+  void emit(SessionState state) {
+    final previous = this.state;
+    if (previous is SessionAuthenticated &&
+        previous.passcodeUnlocked &&
+        (state is! SessionAuthenticated || !state.passcodeUnlocked)) {
+      _enrollmentLockRevision++;
+    }
+    super.emit(state);
+  }
 
   /// Emits [state] unless the boot already settled while this awaited.
   ///
@@ -173,6 +185,7 @@ class SessionCubit extends Cubit<SessionState> {
     if (getIt.isRegistered<PushSessionSync>()) {
       await getIt<PushSessionSync>().stop();
     }
+    if (isClosed || generation != _generation) return;
     try {
       await _apiClient.post<dynamic>(Endpoints.authLogout);
     } on Exception {
@@ -409,6 +422,21 @@ class SessionCubit extends Cubit<SessionState> {
     final current = state;
     if (current is SessionAuthenticated) {
       emit(current.copyWith(passcodeUnlocked: true));
+    }
+  }
+
+  /// A conflict proves a passcode exists, not that this setup entry matches it.
+  /// Keep protected routes locked until the existing unlock flow verifies it.
+  void requireExistingPasscodeUnlock() {
+    final current = state;
+    if (current is SessionAuthenticated) {
+      emit(
+        current.copyWith(
+          passcodeSet: true,
+          passcodeUnlocked: false,
+          isRestoredSession: true,
+        ),
+      );
     }
   }
 

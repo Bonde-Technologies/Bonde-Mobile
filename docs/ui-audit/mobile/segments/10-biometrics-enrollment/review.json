@@ -1,0 +1,105 @@
+{
+  "title": "BIO-034 enrollment consistency and recovery",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "enrollment_recovery_implemented_pending_visual_review_live_persistence_pending",
+  "visual_approval": "pending",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "b5184d6",
+  "master_findings": 420,
+  "all_420_records_preserved": true,
+  "new_findings": [],
+  "finding_ids": [
+    "BIO-034"
+  ],
+  "flow_policy": "Account-scoped secure journal records report intent/acknowledgement before local enable. Acknowledged reports resume without another POST; uncertain reports replay the same installation-scoped DEVICE upsert. Fresh OS success and the original unlocked session lease are required on each enable/recovery; no stored authorization replay. Started commits survive UI disposal, while logout/account/lock revokes the lease and cancels transport. Already-enabled access is reused without rewriting its preference. Local setting remains unchanged on enable report failure; cleanup failure preserves confirmed enabled state with truthful recovery copy. Startup/Home, setup and Security surface unfinished work; explicit disable removes local access before syncing. Controlled failure-injection and responsive evidence only; live process-kill/backend and physical/iOS persistence remain unverified.",
+  "verification": {
+    "regression": {
+      "passed": 375,
+      "log": "regression.log",
+      "skipped": 2,
+      "skipped_scope": "Existing QA-only override cases; app-lock override is not enabled in this run."
+    },
+    "responsive": {
+      "before_cases": 140,
+      "after_cases": 140,
+      "additional_entrypoint_cases": 20,
+      "configurations": 10,
+      "methods": [
+        "device",
+        "face"
+      ],
+      "scenes": [
+        "saving",
+        "failed-new",
+        "failed-existing",
+        "canceled-existing",
+        "recover-saving",
+        "pending-setup",
+        "success"
+      ],
+      "captures": 600,
+      "fonts": [
+        "Geist",
+        "Inter",
+        "MaterialIcons"
+      ],
+      "scope": "Actual Flutter renders with controlled native outcomes/API/storage. Action reachability/scrolled captures at 320px, standard/notched phones, foldable and landscape with150%/200% text.",
+      "font_followup": {
+        "before_cases": 20,
+        "after_cases": 20,
+        "overlap": "These pending-setup cases overlap the140 per phase. Final modality-card PNGs were regenerated with bundled Inter loaded; all20 entrypoints were also rerendered.",
+        "logs": [
+          "before-fonts.log",
+          "after-fonts.log"
+        ]
+      }
+    },
+    "analysis": "analysis.log",
+    "normal_app_build": "app-build.log",
+    "target": "Normal lib/main.dart dev debug APK; Android ARM/ARM64/x64"
+  },
+  "recovery_checks": [
+    "No journal or write from canceled/unrecognized verification",
+    "Durable intent before any side effects",
+    "Report failure preserves false/true prior preference",
+    "Acknowledged report survives coordinator recreation and skips POST on fresh verification",
+    "Lost acknowledgement repeats identical account/installation DEVICE upsert",
+    "Cleanup failure preserves enabled state and durable progress",
+    "Uncertain timeout cancels transport; late result cannot enable; stable-ID retry",
+    "Global commit exclusion across screens/coordinators",
+    "Account replacement, same-account new login and lock invalidate captured authorization lease",
+    "Revocation during request cancels transport; during local write removes abandoned access",
+    "Foreign/corrupt journal fails closed",
+    "Offline disable keeps access off and inactive report retryable",
+    "Startup recovery requires unlock/explicit navigation and does not replay native auth",
+    "Started commit completes after route disposal without stale result UI",
+    "Logout clears secure journal and biometric preference",
+    "Already-enabled preference is never redundantly rewritten during re-enrollment/lock",
+    "Unreadable initial progress does not start OS authentication; uncertain local write/read never falsely claims access is off"
+  ],
+  "source_files": {
+    "lib/app.dart": "6656f6901eb6fdb8c8324ee8dcec8c445521ad3b4a44eb24ef3d60342d61da4e",
+    "lib/core/constants/storage_keys.dart": "36c9ba60432b35b322eeaf910c264a432b9cbf83aa545ad05b6c3dcbf0120416",
+    "lib/core/storage/token_storage.dart": "1156c81b0f894f0409d44cfc3d44e327a7ad0262fddc96f2352c286cad241449",
+    "lib/core/services/biometric_enrollment_recovery.dart": "befe438203eb6b0fb16f0aad27c5972fa9be02c582d914a0298bb98be13e7c7d",
+    "lib/features/auth/presentation/session_cubit.dart": "15ee8716628a3bd85c22d5fde6993194b42b17b903c3ec3aebfcd12f69ead628",
+    "lib/features/biometrics/presentation/biometric_enrollment_scope.dart": "0e5c4e0c3f2370c238a10f78576d534335dff0abebba3d08a6de4b3ccb0f171d",
+    "lib/features/biometrics/presentation/biometric_recovery_banner.dart": "0223adac633df97d50899481cf5c504e702f46e8690758cdad8fadadf4c01069",
+    "lib/features/biometrics/presentation/enable_biometrics_screen.dart": "acafe8e5636812d89f665875e26520a0efe074ca0453c7d4c10e6a778e1dd500",
+    "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart": "a7b590defc473f30096478e178182e6563c548149bd4f1b3a80da94a6737c90c",
+    "lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart": "859a9c0dbfdcef97b31b45ef8031a5ee4d419e4fc8a154e6beeb92b46a34fe66",
+    "lib/features/profile/presentation/security_screens.dart": "7acc8da79a3794442cf1df69ef3ff4c4f0a31229476ae39cb1598cce87f5e849",
+    "lib/features/biometrics/presentation/face_recognition_screen.dart": "469d9bbe49aa69ccf2a1de6b80224a9f9c417caa9bd90ad848ed6484f546528c",
+    "lib/features/biometrics/presentation/fingerprint_scan_screen.dart": "5285ce622de1c1a5c33d3c54526a79b3c88dbc011e9af45de8588a49d0ddc2a4"
+  },
+  "backend_contract_reference": "Bonde-Backend/src/modules/biometrics/biometrics.service.ts recordLocal: userId_deviceId upsert; backend unchanged",
+  "limitations": [
+    "Physical Android/iOS and BIO-025 wording remain pending. Native prompt code is unchanged; this batch did not repeat genuine OS enrollment.",
+    "Process interruption is simulated through durable phases/fresh coordinator instances; no physical process-kill/secure-storage fault or live server mutation executed.",
+    "HTTP delivery is not exactly-once. Uncertain reports may be repeated against the same scoped upsert. Remote metadata may remain pending until explicit recovery; it does not authorize local access.",
+    "Legacy split states without a journal can be re-enrolled with fresh native verification and the stable installation ID. Corrupt or foreign-account journal fails closed; signing out clears secure progress.",
+    "Home-banner captures isolate the production banner over labelled placeholder content; they are not a new Home design. Existing Android native proof and prior captures remain historical evidence."
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-passcode-create-confirm.md"
+}

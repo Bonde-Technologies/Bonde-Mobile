@@ -1,0 +1,19 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_repository_ownership_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_repository_ownership_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_repository_ownership_test.dart: late proof cannot submit or adopt a newly rebound owner scope
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_repository_ownership_test.dart: accepted operation after retirement keeps the persisted recovery key
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_repository_ownership_test.dart: late rejection lookup cannot delete a retired owners recovery key
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_repository_ownership_test.dart: (tearDownAll)
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: (setUpAll)
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: retries the same financial command with the original encrypted idempotency key
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: recovers an existing SUCCEEDED operation without another proof or POST
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: recovers an existing PENDING operation without another proof or POST
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: recovers an existing REVERSED operation without another proof or POST
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: safely fences a missing old payment key: SUPERSEDED
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: safely fences a missing old payment key: PENDING
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: safely fences a missing old payment key: NETWORK_ERROR
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: secure display contains only the scoped provider token and escapes script injection
+00:02 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: secure provider frames cannot navigate the app to other sites
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: banking setup respects provider availability and exposes recovery activity
+00:04 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/finance_test.dart: (tearDownAll)
+00:04 +13: All tests passed!

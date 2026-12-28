@@ -1,0 +1,211 @@
+{
+  "segment": "Public app links readiness",
+  "mode": "read_only_configuration_and_public_HTTP_audit",
+  "status": "INT-009_open_pending_details_no_runtime_changes",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "mobile_branch": "feat/mobile-figma-ui-remediation",
+  "mobile_baseline": "edfd6bbb797d1ea9eb66350539d9ba3cb0b8e41a",
+  "website_commit": "1f95676917ce7ddb4ab2cca786e771571a756757",
+  "canonical_findings": 471,
+  "all_471_canonical_objects_preserved": true,
+  "public_website_configuration": {
+    "NEXT_PUBLIC_SITE_URL": "https://www.usebonde.com",
+    "NEXT_PUBLIC_APP_STORE_URL": "",
+    "NEXT_PUBLIC_PLAY_STORE_URL": "",
+    "stagingDomain": "staging.usebonde.com"
+  },
+  "checked_files": [
+    {
+      "repo": "mobile",
+      "path": "android/app/build.gradle.kts",
+      "sha256": "473db666861385fb8f463ea68cb062c8582a0f0855a51e69623aeff36489c2b5"
+    },
+    {
+      "repo": "mobile",
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "9c19571bc801331ac24e1bd4ea2bda5d4072ae298655e1e9b25c8856e186c2c8"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Runner/Runner.entitlements",
+      "sha256": "07745be3355d60593a80b028be06d37653eb391ba7e24fa6fba0c8fe67c437d9"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Runner/Info.plist",
+      "sha256": "313288e145f471de66930277da047e272298cd507ee23727614fbfa998affdcc"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Runner.xcodeproj/project.pbxproj",
+      "sha256": "1c4295b7f1f87ab064845db226b545567e61bee53494077f3da94000cf3ed459"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Flutter/Release-prod.xcconfig",
+      "sha256": "e30d97451efc39d1ebcf7a957748d6254afba7ab661d927e462351b6554545ad"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Flutter/Release-dev.xcconfig",
+      "sha256": "d86ab0f33ceb3f791085054504018ab8837291fd300ef3e9683cf9c8ea1f80b2"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Runner/AppDelegate.swift",
+      "sha256": "3e3947995b3ee02ff0e8d73159e8c1d9e0dff9c1cc0d60baa27e2cd5358745aa"
+    },
+    {
+      "repo": "mobile",
+      "path": "ios/Runner/SceneDelegate.swift",
+      "sha256": "add68b905971dedfcc0d0b5b7118030de5925ba8c081ad9815463699e3a444ad"
+    },
+    {
+      "repo": "mobile",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "de2237cfb34aca10c970fd6731d3fd746174fc75b696f903f98e69df1d526c83"
+    },
+    {
+      "repo": "mobile",
+      "path": "README.md",
+      "sha256": "e1efd532655dc6113dac47b46ad83eddfe0fb3761cf5a27a299469e585f12d20"
+    },
+    {
+      "repo": "mobile",
+      "path": "lib/core/router/app_router.dart",
+      "sha256": "2fc8dab8361e4c02b719631d22b08a38025610d64b528f05971bcc6df9a706d7"
+    },
+    {
+      "repo": "mobile",
+      "path": "lib/core/router/session_destination.dart",
+      "sha256": "c663f88e744b3f256dfcb6bd7297b851af7a60f1a57be0dc4f239e327c0176b6"
+    },
+    {
+      "repo": "mobile",
+      "path": "lib/core/router/app_routes.dart",
+      "sha256": "9a1832fc54373dd2f3554624e06c862163e9e6b4d3f2e8331d797a3a4a4f8721"
+    },
+    {
+      "repo": "website",
+      "path": "AGENTS.md",
+      "sha256": "e826354eabba00942da892982069f936dbb118e9c8dc094c2e6894d03ca35814"
+    },
+    {
+      "repo": "website",
+      "path": "src/config/site.ts",
+      "sha256": "4263473ea1f33828f54c08903ebcf41f8dda1ed4b22da6ab58bdf74f010662bf"
+    },
+    {
+      "repo": "website",
+      "path": "next.config.ts",
+      "sha256": "6258dbb4d7416aafe1835c906f706a22a31a612f86c8521ec69ffa0c8e457b55"
+    },
+    {
+      "repo": "website",
+      "path": "vercel.json",
+      "sha256": "b2ca3677c797f6006864cf604eee0ad15713d2d2b5f8b8b8b6f74a683095f428"
+    },
+    {
+      "repo": "website",
+      "path": "src/app/not-found.tsx",
+      "sha256": "d5a60df01e3ed4fbe7d6d34092862d14db7d3d604a3e807c6dda713a977c0c7f"
+    },
+    {
+      "repo": "website",
+      "path": "src/components/marketing/store-buttons.tsx",
+      "sha256": "5c7fa4b8ea5317a548a11fdbdbdcfb96ac1053e9d68837cc025c0212eb7badb6"
+    },
+    {
+      "repo": "website",
+      "path": ".env.example",
+      "sha256": "9c04f01626046ac844c4daa0ef5926efc32b94509319ee790363c0df3e2111b6"
+    },
+    {
+      "repo": "website",
+      "path": ".env.vercel.example.json",
+      "sha256": "453555369a8cfcff8301c8e8bbad3c0d649f4611c0e0689b8bfddda7078d33d3"
+    }
+  ],
+  "http_evidence": "public-http-evidence.json",
+  "http_evidence_sha256": "725d2b65da0fbc022bedead40d7cb85ce48f10426a3cc5572b62562a0cdc224c",
+  "readiness_items": [
+    {
+      "id": "INT-009-W01",
+      "area": "Website host policy",
+      "needed": "Confirm www.usebonde.com only, or also apex/staging. Recommendation: www production first; do not claim apex or staging until each serves direct association responses.",
+      "known": "Configured public site URL is https://www.usebonde.com; apex redirects308 to www; staging returns404.",
+      "blocking": "Host decision"
+    },
+    {
+      "id": "INT-009-W02",
+      "area": "Public URL and fallback contract",
+      "needed": "Approve supported read-only paths and browser fallback, signed-out behavior, and whether website legal/marketing pages always stay in browser. Decide separately whether auth/reset/provider callbacks are in scope.",
+      "known": "No website /app route exists; /app/home returns404. Internal read paths exist, but are not an approved public URL contract. Existing recovery deliberately drops destinations on fresh login.",
+      "blocking": "Product path/session/fallback decisions"
+    },
+    {
+      "id": "INT-009-A01",
+      "area": "Android release identity",
+      "needed": "Confirm production package com.bonde against Play Console and supply public SHA-256 app-signing certificate fingerprint(s), including active rotation certificates if applicable. Identify Play App Signing vs direct-distributed release certificate. Select the existing secure release-signing setup.",
+      "known": "Prod com.bonde; dev com.bonde.dev. Gradle release explicitly uses debug signing. CI environment builds produce debug APKs, including prod. No release-signing lane is established by inspected source.",
+      "blocking": "Authoritative public release certificate and signing configuration; upload/debug fingerprints are not substitutes for Play-delivered app signing"
+    },
+    {
+      "id": "INT-009-I01",
+      "area": "Apple identity and provisioning",
+      "needed": "Confirm the Apple team, registered com.bonde App ID and actual application-identifier prefix; enable Associated Domains on the App ID and matching profiles on the signing Mac. Confirm whether dev should keep sharing the production bundle ID.",
+      "known": "Both dev/prod use com.bonde; no DEVELOPMENT_TEAM is set in project; shared entitlement only specifies aps-environment=development. README requires external Mac signing. No signed archive/profile was available for validation.",
+      "blocking": "Authoritative Apple app identifier and capability/provisioning setup"
+    },
+    {
+      "id": "INT-009-W03",
+      "area": "Association delivery",
+      "needed": "Implement assetlinks.json and apple-app-site-association for the approved host(s), direct HTTPS200 responses and correct content types, without redirect or authentication. Confirm deployment destination and provide deployment verification at rollout.",
+      "known": "Neither association file exists in inspected website source; both www endpoints return404 HTML. Only /api/* rewrite exists. Vercel git deployment is disabled in checked-in config, so a code push alone does not establish a deployment.",
+      "blocking": "Implementation and explicit deployment step after details are settled"
+    },
+    {
+      "id": "INT-009-M01",
+      "area": "Mobile URL ingress",
+      "needed": "Add host/path platform declarations and verify incoming absolute HTTPS URLs map to approved internal read destinations before restoration. Test unknown hosts, encoded paths, query/fragment stripping and current login/unlock/account-boundary policy.",
+      "known": "Android only registers MAIN/LAUNCHER; iOS has no associated-domains entitlement. GoRouter is present and native delegates inherit Flutter behavior; no new deep-link plugin is established as necessary. readDestination deliberately accepts relative URIs only.",
+      "blocking": "Implementation after host/path identity decisions; actual OS delivery remains unverified"
+    },
+    {
+      "id": "INT-009-S01",
+      "area": "Optional store fallback",
+      "needed": "Provide public App Store/Google Play listing URLs only if the approved browser fallback should offer store installation; otherwise choose the current waitlist or another explicit fallback.",
+      "known": "Selected local public store URL settings are empty; store buttons omit missing links. No authenticated store console was inspected.",
+      "blocking": "Conditional; store listing URLs are not required to associate an already-installed app"
+    },
+    {
+      "id": "INT-009-V01",
+      "area": "Release acceptance",
+      "needed": "Validate installed release-signed Android and provisioned iOS builds: terminated/background/foreground, locked/unlocked, signed-out/expired/restored, wrong account, unknown URL and no-app browser fallback. Check Android verification status and Apple associated-domain delivery after deployment.",
+      "known": "Previous synthetic router tests and dev APK are not OS association/release proof. This Linux workspace has no Xcode/iOS signing runtime.",
+      "blocking": "Acceptance evidence after implementation/deployment; no live account/provider mutations needed for read-only link tests"
+    }
+  ],
+  "references": [
+    {
+      "title": "Android website association requirements",
+      "url": "https://developer.android.com/training/app-links/configure-assetlinks"
+    },
+    {
+      "title": "Apple associated domains requirements",
+      "url": "https://developer.apple.com/documentation/xcode/supporting-associated-domains"
+    },
+    {
+      "title": "Flutter deep linking",
+      "url": "https://docs.flutter.dev/ui/navigation/deep-linking"
+    }
+  ],
+  "limitations": [
+    "No release/Play/Apple account or signing profile inspected; absence in repository is not proof an external account or certificate does not exist.",
+    "No private keystore,password,token or certificate private key was read or requested. Only explicit public URL fields were extracted from website deployment configuration.",
+    "HTTP observations are time-bound first responses, not a full hosting diagnosis. Public staging returned404; underlying cause is not established.",
+    "No app/website/native runtime code, signing, deployment, DNS or app-store configuration changed. No before/after screenshots are needed for this documentation-only review.",
+    "No Android/iOS native association or public-link acceptance is claimed."
+  ]
+}

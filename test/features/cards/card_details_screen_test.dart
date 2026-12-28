@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
@@ -19,15 +20,20 @@ import 'package:bonde/features/cards/presentation/edit_card_rules_screen.dart';
 import 'package:bonde/features/cards/presentation/widgets/card_action_confirmation_sheet.dart';
 import 'package:bonde/features/cards/presentation/widgets/card_variant_details.dart';
 import 'package:bonde/features/cards/presentation/widgets/limit_amount_field.dart';
+import 'package:bonde/features/finance/finance_repository.dart';
+import 'package:bonde/features/finance/secure_card_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
+import '../finance/secure_card_screen_test.dart' as secure;
 import 'cards_samples.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -35,6 +41,8 @@ final GetIt getIt = GetIt.instance;
 class _MockRepo extends Mock implements CardsRepository {}
 
 class _MockLog extends Mock implements LoggingService {}
+
+class _MockFinance extends Mock implements FinanceRepository {}
 
 void main() {
   late _MockRepo repo;
@@ -123,6 +131,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       MaterialApp.router(
+        builder: (_, child) => ownedFinance(child!),
         routerConfig: router,
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
@@ -132,6 +141,78 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
+  for (final mode in ['close', 'expire', 'invalid']) {
+    final invalid = mode == 'invalid';
+    testWidgets(
+      'secure reveal validates identity and returns refreshed details: mode=$mode',
+      (tester) async {
+        stubLoaded(externalReferenceId: 'provider-card');
+        final finance = _MockFinance();
+        final platform = secure.TestWebViewPlatform();
+        WebViewPlatform.instance = platform;
+        when(() => repo.finance).thenReturn(finance);
+        when(finance.overview).thenAnswer(
+          (_) async => {
+            'capabilities': {'environment': 'sandbox'},
+          },
+        );
+        when(
+          () => finance.post('cards/card_1/display-session', {
+            'passcode': '1234',
+          }),
+        ).thenAnswer(
+          (_) async => {
+            'token': 'synthetic',
+            'cardId': invalid ? 'wrong-card' : 'provider-card',
+          },
+        );
+        getIt.registerSingleton<CardsRepository>(repo);
+        getIt.registerSingleton<AppConfig>(
+          const AppConfig(
+            apiBaseUrl: 'https://api.example.test/api',
+            supabaseUrl: '',
+            socketUrl: '',
+            flavor: AppFlavor.dev,
+            appName: 'Bonde',
+          ),
+        );
+        await pumpScreen(tester);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Reveal card details'));
+        await tester.pumpAndSettle();
+        await completeFinanceConfirmation(tester);
+        if (invalid) {
+          expect(platform.creations, 0);
+          expect(find.byType(SecureCardScreen), findsNothing);
+          expect(
+            find.text('Could not open card details. Please try again.'),
+            findsOneWidget,
+          );
+        } else {
+          expect(find.byType(SecureCardScreen), findsOneWidget);
+          expect(platform.controller.origin, 'https://api.example.test');
+          if (mode == 'expire') {
+            await tester.pump(const Duration(seconds: 90));
+          } else {
+            await tester.tap(find.byTooltip('Back'));
+          }
+          await tester.pump();
+          platform.controller.cleared.complete();
+          await tester.pumpAndSettle();
+          expect(find.byType(SecureCardScreen), findsNothing);
+          expect(
+            find.text(
+              mode == 'expire'
+                  ? 'Secure display expired. View card details again for a new session.'
+                  : 'Secure card details hidden. View again to open a new session.',
+            ),
+            findsOneWidget,
+          );
+          verify(() => repo.get('card_1')).called(2);
+        }
+      },
+    );
+  }
   testWidgets(
     'confirmed return sends the reviewed amount through the financial command',
     (tester) async {
@@ -195,7 +276,7 @@ void main() {
 
     expect(find.text('Recent transaction'), findsOneWidget);
     expect(find.text('Spotify'), findsOneWidget);
-    expect(find.text('₦14.00'), findsOneWidget);
+    expect(find.textContaining('₦14.00'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -251,9 +332,7 @@ void main() {
     expect(find.text('Travel & Hotels'), findsOneWidget);
   });
 
-  testWidgets('pause flips the label optimistically and confirms', (
-    tester,
-  ) async {
+  testWidgets('pause displays the provider-confirmed state', (tester) async {
     stubLoaded();
     when(() => repo.pause('card_1', passcode: '1234')).thenAnswer(
       (_) async => sampleCard(id: 'card_1', status: CardStatus.paused),
@@ -612,6 +691,7 @@ void main() {
     mockImageAssets(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: CardDetailsScreen(cardId: 'card_1', cubit: cubit),

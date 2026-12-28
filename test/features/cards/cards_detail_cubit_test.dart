@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
 import 'package:bonde/core/services/logging_service.dart';
@@ -55,6 +56,40 @@ void main() {
     ).thenAnswer((_) async => const <CardHistoryDto>[]);
     when(() => repo.transactions(id)).thenAnswer((_) async => txnPage());
   }
+
+  test(
+    'pending pause keeps the real state and rejects duplicate mutation',
+    () async {
+      stubHappyPath();
+      await cubit.load('card_1');
+      final pending = Completer<CardDto>();
+      when(
+        () => repo.pause('card_1', passcode: '1234'),
+      ).thenAnswer((_) => pending.future);
+      final first = cubit.setPaused(paused: true, passcode: '1234');
+      expect((cubit.state as CardDetailLoaded).card.status, CardStatus.active);
+      expect(await cubit.setPaused(paused: true, passcode: '1234'), false);
+      pending.complete(sampleCard());
+      expect(await first, true);
+      expect((cubit.state as CardDetailLoaded).card.status, CardStatus.active);
+      verify(() => repo.pause('card_1', passcode: '1234')).called(1);
+    },
+  );
+  test(
+    'disposed detail discards the fatal read before subresource fanout',
+    () async {
+      final gate = Completer<CardDto>();
+      when(() => repo.get('card_1')).thenAnswer((_) => gate.future);
+      var alive = true;
+      cubit.isSessionActive = () => alive;
+      final pending = cubit.load('card_1');
+      alive = false;
+      gate.complete(sampleCard());
+      await pending;
+      expect(cubit.state, isA<CardDetailLoading>());
+      verifyNever(() => repo.locks(any()));
+    },
+  );
 
   test(
     'load fans out the card and all sub-resources into one loaded state',
@@ -134,7 +169,7 @@ void main() {
     expect(state.variant, CardVariant.standard);
   });
 
-  test('setPaused optimistically flips the status and confirms', () async {
+  test('setPaused publishes the confirmed provider state', () async {
     stubHappyPath();
     await cubit.load('card_1');
 
@@ -150,27 +185,24 @@ void main() {
     verify(() => repo.pause('card_1', passcode: '1234')).called(1);
   });
 
-  test(
-    'a failed pause reverts the optimistic status and returns false',
-    () async {
-      stubHappyPath();
-      await cubit.load('card_1');
+  test('a failed pause preserves the real state and returns false', () async {
+    stubHappyPath();
+    await cubit.load('card_1');
 
-      when(() => repo.pause('card_1', passcode: '1234')).thenThrow(
-        const ApiFailure(
-          kind: FailureKind.business,
-          message: 'Card is cancelled',
-        ),
-      );
+    when(() => repo.pause('card_1', passcode: '1234')).thenThrow(
+      const ApiFailure(
+        kind: FailureKind.business,
+        message: 'Card is cancelled',
+      ),
+    );
 
-      final ok = await cubit.setPaused(paused: true, passcode: '1234');
+    final ok = await cubit.setPaused(paused: true, passcode: '1234');
 
-      expect(ok, isFalse);
-      final state = cubit.state as CardDetailLoaded;
-      expect(state.card.status, CardStatus.active);
-      expect(state.error, 'Card is cancelled');
-    },
-  );
+    expect(ok, isFalse);
+    final state = cubit.state as CardDetailLoaded;
+    expect(state.card.status, CardStatus.active);
+    expect(state.error, 'Card is cancelled');
+  });
 
   test('destroy replaces the card with the server CANCELLED record', () async {
     stubHappyPath(externalReferenceId: 'flw-1');

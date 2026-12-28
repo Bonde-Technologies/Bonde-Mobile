@@ -1,0 +1,24 @@
+Before face/fingerprint selections captured with actual Android fonts and safe areas
+After face/fingerprint selections captured with actual Android fonts and safe areas
+Fingerprint Continue opens its inert destination; Android Back preserves selection and re-enables Continue
+Changing to Face opens the corresponding inert destination
+Not Right Now reaches Home without authenticating or enrolling
+Android system Back from setup declines the optional offer and reaches Home
+{
+  "platform": "Pixel_7 read-only emulator Android17/API37",
+  "passed": 6,
+  "checks": [
+    "Before face/fingerprint selections captured with actual Android fonts and safe areas",
+    "After face/fingerprint selections captured with actual Android fonts and safe areas",
+    "Fingerprint Continue opens its inert destination; Android Back preserves selection and re-enables Continue",
+    "Changing to Face opens the corresponding inert destination",
+    "Not Right Now reaches Home without authenticating or enrolling",
+    "Android system Back from setup declines the optional offer and reaches Home"
+  ],
+  "scope": "Isolated setup preview; scan destinations are inert labels. No biometric service, OS prompt, API client, account, real authentication or enrollment is created.",
+  "ios_runtime": "unavailable_on_Linux",
+  "physical_device": false,
+  "emulator_cleanup": "pending"
+}
+
+Cleanup: stopped owned read-only emulator after checks.

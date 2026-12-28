@@ -1,16 +1,21 @@
 import 'dart:convert';
 
 import 'package:bonde/core/network/api_client.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
+import 'package:bonde/features/chats/presentation/ai_account_scope.dart';
 import 'package:bonde/features/chats/presentation/merchant_browser_screen.dart';
 import 'package:bonde/features/chats/presentation/service_orders_screen.dart';
 import 'package:bonde/features/chats/presentation/subscription_reminders_screen.dart';
 import 'package:bonde/features/chats/presentation/widgets/chat_subscription_card.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../helpers/passcode_entry_fakes.dart';
 
 class _Repository extends Mock implements ChatsRepository {}
 
@@ -99,6 +104,9 @@ ChatMessage message(Map<String, dynamic> card, {String role = 'ASSISTANT'}) =>
     });
 
 void main() {
+  late EntrySession aiSession;
+  setUp(() => aiSession = EntrySession(unlocked: true));
+  tearDown(() async => aiSession.close());
   setUpAll(() => registerFallbackValue(DateTime(2026)));
   testWidgets('purchase history refresh completes without a state error', (
     tester,
@@ -106,7 +114,13 @@ void main() {
     final repo = _Repository();
     when(repo.serviceOrders).thenAnswer((_) async => []);
     await tester.pumpWidget(
-      MaterialApp(home: ServiceOrdersScreen(repository: repo)),
+      MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: aiSession.cubit,
+          child: child!,
+        ),
+        home: ServiceOrdersScreen(repository: repo),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView), const Offset(0, 400));
@@ -128,6 +142,10 @@ void main() {
       ).thenAnswer((_) async {});
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: aiSession.cubit,
+            child: child!,
+          ),
           home: Scaffold(
             body: SingleChildScrollView(
               child: ChatSubscriptionCard(
@@ -234,6 +252,10 @@ void main() {
         final routes = _Routes();
         await tester.pumpWidget(
           MaterialApp(
+            builder: (_, child) => BlocProvider<SessionCubit>.value(
+              value: aiSession.cubit,
+              child: child!,
+            ),
             navigatorObservers: [routes],
             home: Scaffold(
               body: SingleChildScrollView(
@@ -259,9 +281,10 @@ void main() {
           route.settings.arguments,
           expectedServices[service]![intent == 'NEW' ? 1 : 2],
         );
-        final destination =
+        final scope =
             route.builder(tester.element(find.byType(ChatSubscriptionCard)))
-                as MerchantBrowserScreen;
+                as AiAccountScope;
+        final destination = scope.child as MerchantBrowserScreen;
         expect(destination.merchant, expectedServices[service]![0]);
         expect(destination.url, route.settings.arguments);
       });
@@ -271,6 +294,10 @@ void main() {
       (tester) async {
         await tester.pumpWidget(
           MaterialApp(
+            builder: (_, child) => BlocProvider<SessionCubit>.value(
+              value: aiSession.cubit,
+              child: child!,
+            ),
             home: Scaffold(
               body: SingleChildScrollView(
                 child: ChatSubscriptionCard(
@@ -345,11 +372,17 @@ void main() {
           cancelled = true;
         });
         await tester.pumpWidget(
-          MaterialApp(home: SubscriptionRemindersScreen(repository: repo)),
+          MaterialApp(
+            builder: (_, child) => BlocProvider<SessionCubit>.value(
+              value: aiSession.cubit,
+              child: child!,
+            ),
+            home: SubscriptionRemindersScreen(repository: repo),
+          ),
         );
         await tester.pumpAndSettle();
         expect(find.text(expectedServices[service]![0]), findsOneWidget);
-        await tester.tap(find.byTooltip('Cancel reminder'));
+        await tester.tap(find.text('Cancel reminder'));
         await tester.pumpAndSettle();
         verify(() => repo.cancelSubscriptionReminder('reminder-1')).called(1);
         verifyNever(repo.credits);

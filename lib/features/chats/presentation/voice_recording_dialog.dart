@@ -1,7 +1,12 @@
 import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+
+import 'ai_action_owner.dart';
+import 'widgets/ai_checkout_widgets.dart';
 
 /// Recording starts only after an explicit tap and stops when the app leaves foreground.
 class VoiceRecordingDialog extends StatefulWidget {
@@ -13,7 +18,10 @@ class VoiceRecordingDialog extends StatefulWidget {
 
 class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
     with WidgetsBindingObserver {
-  late final _recorder = widget.recorder ?? AudioRecorder();
+  AudioRecorder? _device;
+  AudioRecorder get _recorder => _device ??= widget.recorder ?? AudioRecorder();
+  AiActionOwner? _owner;
+  bool _cancelled = false, _delivered = false;
   Timer? _timer;
   String? _path, _error;
   bool _recording = false, _busy = false;
@@ -33,17 +41,24 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
   }
 
   Future<void> _start() async {
+    if (_busy || _recording || _cancelled) return;
+    _owner?.dispose();
+    final owner = _owner = AiActionOwner(context);
+    if (!owner.active) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      if (!await _recorder.hasPermission()) {
+      final permitted = await _recorder.hasPermission();
+      if (!owner.active || _cancelled) return;
+      if (!permitted) {
         throw const FormatException(
           'Microphone permission is required to record.',
         );
       }
       final temp = await getTemporaryDirectory();
+      if (!owner.active || _cancelled) return;
       _path =
           '${temp.path}/bonde-voice-${DateTime.now().microsecondsSinceEpoch}.m4a';
       await _recorder.start(
@@ -55,7 +70,7 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
         ),
         path: _path!,
       );
-      if (!mounted) {
+      if (!owner.active || _cancelled) {
         await _recorder.cancel();
         return;
       }
@@ -77,6 +92,8 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
               : 'Recording could not start. Please try again.';
         });
       }
+    } finally {
+      if (mounted && !_recording) setState(() => _busy = false);
     }
   }
 
@@ -86,7 +103,17 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
     _timer?.cancel();
     try {
       final path = await _recorder.stop();
-      if (mounted) Navigator.pop(context, path);
+      if (mounted &&
+          _owner?.active == true &&
+          !_cancelled &&
+          ModalRoute.of(context)?.isCurrent == true) {
+        _delivered = path != null;
+        Navigator.pop(context, path);
+      } else if (path != null) {
+        try {
+          await File(path).delete();
+        } catch (_) {}
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -98,16 +125,25 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
   }
 
   Future<void> _cancel() async {
+    _cancelled = true;
     _timer?.cancel();
-    await _recorder.cancel().catchError((_) {});
-    if (mounted) Navigator.pop(context);
+    _owner?.retire();
+    await _device?.cancel().catchError((_) {});
+    if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.pop(context);
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
-    unawaited(_recorder.dispose());
+    _cancelled = true;
+    _owner?.dispose();
+    unawaited(_device?.dispose().catchError((_) {}));
+    if (!_delivered && _path != null) {
+      unawaited(File(_path!).delete().then((_) {}).catchError((_) {}));
+    }
     // A completed recording is deleted by the uploader after transcription.
     super.dispose();
   }
@@ -117,20 +153,22 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
     canPop: !_recording && !_busy,
     child: AlertDialog(
       title: const Text('Voice request'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            _recording
-                ? 'Recording · ${_seconds}s / 60s'
-                : 'Record up to one minute. You can edit the transcript before sending.',
-          ),
-          if (_error != null)
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
             Text(
-              _error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              _recording
+                  ? 'Recording · ${_seconds}s / 60s'
+                  : 'Record up to one minute. You can edit the transcript before sending.',
             ),
-        ],
+            if (_error != null)
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+          ],
+        ),
       ),
       actions: [
         TextButton(
@@ -138,6 +176,7 @@ class _VoiceRecordingDialogState extends State<VoiceRecordingDialog>
           child: const Text('Cancel'),
         ),
         FilledButton(
+          style: aiPrimaryStyle(),
           onPressed: _busy
               ? null
               : _recording

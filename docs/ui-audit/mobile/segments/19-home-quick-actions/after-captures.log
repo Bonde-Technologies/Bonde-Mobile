@@ -1,0 +1,37 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/19-home-quick-actions/harness/captures_test.dart
+00:00 +0: after default 390x844
+00:00 +1: after keyboard-focus 390x844
+00:01 +2: after long-labels 390x844
+00:01 +3: after default 320x568
+00:01 +4: after keyboard-focus 320x568
+00:01 +5: after long-labels 320x568
+00:02 +6: after default 360x640-text150
+00:02 +7: after keyboard-focus 360x640-text150
+00:02 +8: after long-labels 360x640-text150
+00:03 +9: after default 414x896
+00:03 +10: after keyboard-focus 414x896
+00:03 +11: after long-labels 414x896
+00:03 +12: after default 430x932-text200
+00:04 +13: after keyboard-focus 430x932-text200
+00:04 +14: after long-labels 430x932-text200
+00:04 +15: after default 568x320-landscape
+00:04 +16: after keyboard-focus 568x320-landscape
+00:05 +17: after long-labels 568x320-landscape
+00:05 +18: after default 600x960-foldable
+00:05 +19: after keyboard-focus 600x960-foldable
+00:05 +20: after long-labels 600x960-foldable
+00:06 +21: after default 320x568-text200
+00:06 +22: after keyboard-focus 320x568-text200
+00:06 +23: after long-labels 320x568-text200
+00:06 +24: after default 844x390-notched
+00:07 +25: after keyboard-focus 844x390-notched
+00:07 +26: after long-labels 844x390-notched
+00:07 +27: after default 844x390-notched-text200
+00:07 +28: after keyboard-focus 844x390-notched-text200
+00:08 +29: after long-labels 844x390-notched-text200
+00:08 +30: after default 390x844-keyboard
+00:08 +31: after keyboard-focus 390x844-keyboard
+00:08 +32: after long-labels 390x844-keyboard
+00:09 +33: after integrated Home filled
+00:10 +34: after integrated Home empty-kyc
+00:10 +35: All tests passed!

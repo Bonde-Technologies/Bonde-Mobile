@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/profile_preferences.dart';
 import '../../../core/theme/app_palette.dart';
-import '../../../core/utils/responsive.dart';
-import '../../../core/widgets/bonde_balance_card.dart';
+import '../../../core/widgets/bonde_amount.dart';
 import '../../../core/widgets/bonde_page_skeleton.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_status_chip.dart';
-import '../../../core/widgets/error_view.dart';
-import '../../finance/finance_setup_screen.dart';
 import '../../home/data/home_models.dart';
 import '../data/wallet_insights.dart';
 import '../data/wallet_repository.dart';
 import 'wallet_analytics_screen.dart';
 import 'wallet_budget_screen.dart';
 import 'wallet_flow_screens.dart';
+import 'wallet_ownership.dart';
 import 'widgets/wallet_transaction_tile.dart';
 import 'widgets/wallet_widgets.dart';
 
@@ -28,15 +26,12 @@ class WalletScreen extends StatefulWidget {
 }
 
 class _WalletScreenState extends State<WalletScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, WalletOwnedState<WalletScreen> {
   late final _repo = widget.repository ?? walletRepository();
   Map<String, dynamic>? _wallet;
-  List<HomeTransaction> _transactions = [];
+  List<HomeTransaction>? _transactions;
   WalletBudget? _budget;
-  String? _budgetError;
-  String? _error;
-  bool _loading = false;
-  Map<String, dynamic>? _banking;
+  String? _error, _activityError, _budgetError;
   @override
   void initState() {
     super.initState();
@@ -54,15 +49,25 @@ class _WalletScreenState extends State<WalletScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _load();
+    if (state == AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      _load();
+    }
   }
 
   Future<void> _load() async {
-    if (_loading) return;
-    _loading = true;
+    if (!walletOwned) return;
+    final request = beginWalletRead();
     try {
       final wallet = await _repo.wallet();
-      if (!mounted) return;
+      if (!walletReadCurrent(request)) return;
+      if (wallet['balance'] is! String ||
+          wallet['currency'] is! String ||
+          !RegExp(
+            r'^\d{1,12}(\.\d{1,2})?$',
+          ).hasMatch(wallet['balance'] as String)) {
+        throw const FormatException('Invalid wallet balance');
+      }
       setState(() {
         _wallet = wallet;
         _error = null;
@@ -70,251 +75,339 @@ class _WalletScreenState extends State<WalletScreen>
       await Future.wait<void>([
         () async {
           try {
-            final overview = await _repo.bankingOverview();
-            if (mounted) {
-              setState(
-                () => _banking =
-                    overview['customer'] as Map<String, dynamic>? ?? {},
-              );
+            final items = await _repo.transactions();
+            if (walletReadCurrent(request)) {
+              setState(() {
+                _transactions = items;
+                _activityError = null;
+              });
             }
           } catch (_) {
-            if (mounted) setState(() => _banking = null);
-          }
-        }(),
-        () async {
-          try {
-            final transactions = await _repo.transactions();
-            if (mounted) setState(() => _transactions = transactions);
-          } catch (e) {
-            if (mounted) walletError(e);
+            if (walletReadCurrent(request)) {
+              setState(
+                () =>
+                    _activityError = 'Recent activity could not be refreshed.',
+              );
+            }
           }
         }(),
         () async {
           try {
             final budget = await _repo.budget();
-            if (mounted) {
+            if (walletReadCurrent(request)) {
               setState(() {
                 _budget = budget;
                 _budgetError = null;
               });
             }
-          } catch (e) {
-            if (mounted) {
-              setState(() => _budgetError = 'Monthly budget unavailable');
-              walletError(e);
+          } catch (_) {
+            if (walletReadCurrent(request)) {
+              setState(() => _budgetError = 'Monthly budget unavailable.');
             }
           }
         }(),
       ]);
     } catch (e) {
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(
           () => _error = e is ApiFailure
               ? e.message
               : 'Could not load your wallet.',
         );
-        walletError(e);
       }
-    } finally {
-      _loading = false;
     }
   }
 
   Future<void> _open(String route) async {
-    await context.push(route);
-    if (mounted) await _load();
+    await ownedWalletNavigate<Object?>(
+      context,
+      () => context.push<Object?>(route),
+      onReturn: _load,
+    );
   }
 
-  Widget _action(String name, String asset, VoidCallback onTap) => Expanded(
-    child: Column(
-      children: [
-        SizedBox.square(
-          dimension: context.dsW(60),
-          child: IconButton(
-            tooltip: name,
-            style: IconButton.styleFrom(
-              backgroundColor: Brand.surfaceContainer,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+  Widget _action(String label, String asset, VoidCallback tap) => Semantics(
+    button: true,
+    label: label,
+    child: InkWell(
+      onTap: tap,
+      borderRadius: BorderRadius.circular(16),
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          child: Column(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF232225),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Image.asset('assets/icons/wallet/$asset.png'),
               ),
-            ),
-            onPressed: onTap,
-            icon: Image.asset(
-              'assets/icons/wallet/$asset.png',
-              width: context.dsW(26),
-              height: context.dsW(26),
-            ),
+              const SizedBox(height: 8),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, height: 1.2),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          name,
-          style: const TextStyle(fontSize: 12),
-          textAlign: TextAlign.center,
-        ),
-      ],
+      ),
     ),
   );
   @override
-  Widget build(BuildContext context) => BondeScaffold(
+  Widget build(BuildContext context) => WalletScaffold(
     showBack: false,
     body: _wallet == null
-        ? _error != null
-              ? ErrorView(message: _error!, onRetry: _load)
-              : const BondePageSkeleton()
+        ? (_error != null
+              ? SingleChildScrollView(
+                  child: WalletErrorView(message: _error!, onRetry: _load),
+                )
+              : const BondePageSkeleton())
         : RefreshIndicator(
             onRefresh: _load,
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: EdgeInsets.all(context.dsW(16)),
+              padding: const EdgeInsets.fromLTRB(16, 36, 16, 16),
               children: [
-                BondeBalanceCard(
-                  label: 'Available Wallet Balance',
-                  balance: walletMoney(
-                    _wallet!['balance'] as String,
-                    _wallet!['currency'] as String,
-                  ),
-                  showFooter: false,
-                  gain: '',
-                  tag: null,
-                ),
-                const SizedBox(height: 12),
-                Semantics(
-                  button: true,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
-                    onTap: () async {
-                      await walletPush<void>(
-                        context,
-                        const FinanceSetupScreen(),
-                      );
-                      if (mounted) await _load();
-                    },
-                    child: WalletPanel(
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.verified_user_outlined,
-                            color: Brand.primary,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Banking verification',
-                                  style: Theme.of(context).textTheme.titleSmall,
-                                ),
-                                const SizedBox(height: 6),
-                                BondeStatusChip(
-                                  label: _banking == null
-                                      ? 'Check status'
-                                      : _banking!['bankStatus'] == 'READY'
-                                      ? 'Verified'
-                                      : _banking!['bankStatus'] == 'PROCESSING'
-                                      ? 'Processing'
-                                      : 'Action required',
-                                  color: _banking?['bankStatus'] == 'READY'
-                                      ? Brand.success
-                                      : Brand.warning,
-                                  compact: true,
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  _banking?['bankStatus'] == 'READY'
-                                      ? 'View bank account and card setup'
-                                      : 'Verify your identity to receive deposits',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Icon(Icons.chevron_right),
-                        ],
+                ValueListenableBuilder<Map<String, dynamic>>(
+                  valueListenable: ProfilePreferences.instance,
+                  builder: (context, prefs, _) => Container(
+                    padding: const EdgeInsets.all(20),
+                    constraints: const BoxConstraints(minHeight: 108),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFFF4B00), Color(0xFFCB3800)],
                       ),
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    _action(
-                      'Fund wallet',
-                      'fund_wallet',
-                      () => _open(AppRoutes.fundWallet),
-                    ),
-                    _action(
-                      'Withdraw',
-                      'withdraw',
-                      () => _open(AppRoutes.withdrawWallet),
-                    ),
-                    _action(
-                      'Budgeting',
-                      'budgeting',
-                      () => walletPush<void>(
-                        context,
-                        WalletBudgetScreen(repository: _repo),
-                      ),
-                    ),
-                    _action(
-                      'Analytics',
-                      'analytics',
-                      () => walletPush<void>(
-                        context,
-                        WalletAnalyticsScreen(
-                          repository: _repo,
-                          currency: _wallet!['currency'] as String,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                WalletPanel(
-                  child: Row(
-                    children: [
-                      _breakdown(
-                        'Available',
-                        _wallet!['balance'] as String,
-                        Brand.success,
-                      ),
-                      _breakdown(
-                        'Pending',
-                        _total(
-                          _transactions.where(
-                            (e) =>
-                                e.type == HomeTransactionType.deposit &&
-                                e.status == HomeTransactionStatus.pending &&
-                                e.currency == _wallet!['currency'],
+                    child: Column(
+                      children: [
+                        const Text(
+                          'AVAILABLE WALLET BALANCE',
+                          style: TextStyle(
+                            fontSize: 11,
+                            height: 1.2,
+                            color: Colors.white70,
                           ),
                         ),
-                        Brand.warning,
-                      ),
-                      _breakdown(
-                        'Reserved',
-                        _total(
-                          _transactions.where(
-                            (e) =>
-                                e.type == HomeTransactionType.withdrawal &&
-                                e.status == HomeTransactionStatus.pending &&
-                                e.currency == _wallet!['currency'],
+                        const SizedBox(height: 10),
+                        BondeAmount(
+                          prefs['hideBalances'] == true
+                              ? '••••••'
+                              : walletMoney(
+                                  _wallet!['balance'] as String,
+                                  _wallet!['currency'] as String,
+                                ),
+                          center: true,
+                          style: const TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 34,
+                            height: 1.1,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        Brand.info,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
-                _budget != null
-                    ? WalletSpendingPanel(budget: _budget!)
-                    : WalletPanel(
-                        child: _budgetError != null
-                            ? Text(_budgetError!)
-                            : const LinearProgressIndicator(),
+                LayoutBuilder(
+                  builder: (context, bounds) {
+                    final actions = <Widget>[
+                      _action(
+                        'Fund wallet',
+                        'fund_wallet',
+                        () => _open(AppRoutes.fundWallet),
                       ),
+                      _action(
+                        'Withdraw',
+                        'withdraw',
+                        () => _open(AppRoutes.withdrawWallet),
+                      ),
+                      _action(
+                        'Budgeting',
+                        'budgeting',
+                        () => walletPush<void>(
+                          context,
+                          WalletBudgetScreen(repository: _repo),
+                        ),
+                      ),
+                      _action(
+                        'Analytics',
+                        'analytics',
+                        () => walletPush<void>(
+                          context,
+                          WalletAnalyticsScreen(
+                            repository: _repo,
+                            currency: _wallet!['currency'] as String,
+                          ),
+                        ),
+                      ),
+                    ];
+                    const labels = [
+                      'Fund wallet',
+                      'Withdraw',
+                      'Budgeting',
+                      'Analytics',
+                    ];
+                    final style = DefaultTextStyle.of(
+                      context,
+                    ).style.merge(const TextStyle(fontSize: 12, height: 1.2));
+                    double wordWidth = 60;
+                    for (final label in labels) {
+                      for (final text in label.split(' ')) {
+                        final painter = TextPainter(
+                          text: TextSpan(text: text, style: style),
+                          textDirection: Directionality.of(context),
+                          textScaler: MediaQuery.textScalerOf(context),
+                        )..layout();
+                        final width = painter.width + 8;
+                        if (width > wordWidth) wordWidth = width;
+                        painter.dispose();
+                      }
+                    }
+                    if (wordWidth * 4 <= bounds.maxWidth) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final action in actions) Expanded(child: action),
+                        ],
+                      );
+                    }
+                    final columns = wordWidth * 2 + 12 <= bounds.maxWidth
+                        ? 2
+                        : 1;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (final action in actions)
+                          SizedBox(
+                            width:
+                                (bounds.maxWidth - 12 * (columns - 1)) /
+                                columns,
+                            child: action,
+                          ),
+                      ],
+                    );
+                  },
+                ),
                 const SizedBox(height: 20),
+                ValueListenableBuilder<Map<String, dynamic>>(
+                  valueListenable: ProfilePreferences.instance,
+                  builder: (context, prefs, _) => WalletPanel(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    child: LayoutBuilder(
+                      builder: (context, bounds) {
+                        final fields = [
+                          (
+                            'Available',
+                            _wallet!['balance'] as String,
+                            Brand.success,
+                          ),
+                          (
+                            'Pending in',
+                            _transactions == null || _activityError != null
+                                ? null
+                                : _total(
+                                    _transactions!.where(
+                                      (e) =>
+                                          e.type ==
+                                              HomeTransactionType.deposit &&
+                                          e.status ==
+                                              HomeTransactionStatus.pending &&
+                                          e.currency == _wallet!['currency'],
+                                    ),
+                                  ),
+                            Brand.warning,
+                          ),
+                          (
+                            'Pending out',
+                            _transactions == null || _activityError != null
+                                ? null
+                                : _total(
+                                    _transactions!.where(
+                                      (e) =>
+                                          e.type ==
+                                              HomeTransactionType.withdrawal &&
+                                          e.status ==
+                                              HomeTransactionStatus.pending &&
+                                          e.currency == _wallet!['currency'],
+                                    ),
+                                  ),
+                            Brand.info,
+                          ),
+                        ];
+                        final stacked =
+                            MediaQuery.textScalerOf(context).scale(1) > 1.3;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 16,
+                          children: [
+                            for (final field in fields)
+                              SizedBox(
+                                width: stacked
+                                    ? bounds.maxWidth
+                                    : (bounds.maxWidth - 24) / 3,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      field.$1,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        height: 1.0,
+                                        color: Brand.onSurfaceVariant,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      prefs['hideBalances'] == true
+                                          ? '••••'
+                                          : field.$2 == null
+                                          ? 'Unavailable'
+                                          : walletMoney(
+                                              field.$2!,
+                                              _wallet!['currency'] as String,
+                                            ),
+                                      style: const TextStyle(
+                                        fontFamily: 'Inter',
+                                        fontSize: 14,
+                                        height: 1.1,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Container(
+                                      width: 18,
+                                      height: 2,
+                                      color: field.$3,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                if (_budget != null)
+                  WalletSpendingPanel(budget: _budget!)
+                else
+                  WalletPanel(
+                    child: Text(_budgetError ?? 'Loading monthly budget…'),
+                  ),
+                const SizedBox(height: 8),
                 Row(
                   children: [
                     const Expanded(
@@ -322,56 +415,53 @@ class _WalletScreenState extends State<WalletScreen>
                         'Recent transaction',
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                     TextButton(
-                      onPressed: () => walletPush<void>(
-                        context,
-                        WalletTransactionsScreen(repository: _repo),
-                      ),
+                      onPressed: () => _open(AppRoutes.transactions),
                       child: const Text('View all'),
                     ),
                   ],
                 ),
-                if (_transactions.isEmpty)
+                if (_activityError != null)
+                  WalletPanel(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(_activityError!),
+                        TextButton(
+                          onPressed: _load,
+                          child: const Text('Retry activity'),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (_transactions == null && _activityError == null)
+                  const WalletPanel(child: Text('Loading activity…')),
+                if (_transactions?.isEmpty == true && _activityError == null)
                   const WalletPanel(
                     child: Text(
                       'No transactions yet',
                       textAlign: TextAlign.center,
                     ),
                   ),
-                for (final transaction in _transactions.take(5))
+                for (final item
+                    in (_transactions ?? const <HomeTransaction>[]).take(5))
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: walletTransactionTile(transaction),
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: walletTransactionTile(item),
                   ),
                 if (_error != null)
-                  ErrorView(message: _error!, onRetry: _load, compact: true),
+                  WalletErrorView(
+                    message: _error!,
+                    onRetry: _load,
+                    compact: true,
+                  ),
               ],
             ),
           ),
-  );
-  Widget _breakdown(String label, String amount, Color color) => Expanded(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(color: Brand.onSurfaceVariant, fontSize: 11),
-        ),
-        const SizedBox(height: 6),
-        FittedBox(
-          child: Text(
-            walletMoney(amount, _wallet!['currency'] as String),
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Container(width: 16, height: 2, color: color),
-      ],
-    ),
   );
 }
 
@@ -380,8 +470,9 @@ class WalletSpendingPanel extends StatelessWidget {
   final WalletBudget budget;
   @override
   Widget build(BuildContext context) => WalletPanel(
-    color: Brand.primary.withValues(alpha: 0.12),
-    border: BorderSide(color: Brand.primary.withValues(alpha: 0.4)),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+    color: Brand.primary.withValues(alpha: 0.10),
+    border: BorderSide(color: Brand.primary.withValues(alpha: 0.24)),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -389,8 +480,12 @@ class WalletSpendingPanel extends StatelessWidget {
           children: [
             const Expanded(
               child: Text(
-                'Spending Limit',
-                style: TextStyle(color: Brand.onSurfaceVariant, fontSize: 13),
+                'Monthly budget',
+                style: TextStyle(
+                  color: Brand.onSurfaceVariant,
+                  fontSize: 13,
+                  height: 1.2,
+                ),
               ),
             ),
             Flexible(
@@ -400,6 +495,7 @@ class WalletSpendingPanel extends StatelessWidget {
                     : '${walletMoney(budget.limit!, budget.currency)}/Month',
                 textAlign: TextAlign.end,
                 style: const TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
@@ -407,33 +503,35 @@ class WalletSpendingPanel extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(
             value: budget.progress,
             color: Brand.primary,
             backgroundColor: Brand.surfaceContainerHigh,
-            minHeight: 6,
+            minHeight: 5,
           ),
         ),
         const SizedBox(height: 10),
-        Row(
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 12,
+          runSpacing: 8,
           children: [
-            Expanded(
-              child: Text(
-                walletMoney(budget.spent, budget.currency),
-                style: const TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: 12,
-                ),
+            Text(
+              walletMoney(budget.spent, budget.currency),
+              style: const TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 12,
+                color: Brand.onSurfaceVariant,
               ),
             ),
             Text(
               'Reset in ${budget.daysRemaining} days',
               style: const TextStyle(
-                color: Brand.onSurfaceVariant,
                 fontSize: 12,
+                color: Brand.onSurfaceVariant,
               ),
             ),
           ],
@@ -455,14 +553,22 @@ String _total(Iterable<HomeTransaction> rows) {
 }
 
 class WalletTransactionsScreen extends StatefulWidget {
-  const WalletTransactionsScreen({super.key, required this.repository});
+  const WalletTransactionsScreen({
+    super.key,
+    required this.repository,
+    this.window,
+    this.currency,
+  });
+  final AnalyticsWindow? window;
+  final String? currency;
   final WalletRepository repository;
   @override
   State<WalletTransactionsScreen> createState() =>
       _WalletTransactionsScreenState();
 }
 
-class _WalletTransactionsScreenState extends State<WalletTransactionsScreen> {
+class _WalletTransactionsScreenState extends State<WalletTransactionsScreen>
+    with WalletOwnedState<WalletTransactionsScreen> {
   List<HomeTransaction>? _items;
   String? _error;
   @override
@@ -472,31 +578,40 @@ class _WalletTransactionsScreenState extends State<WalletTransactionsScreen> {
   }
 
   Future<void> _load() async {
+    final request = beginWalletRead();
+
     try {
       final items = await widget.repository.transactions();
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(() {
-          _items = items;
+          _items = items
+              .where(
+                (item) =>
+                    (widget.currency == null ||
+                        item.currency == widget.currency) &&
+                    (widget.window == null ||
+                        widget.window!.contains(item.createdAt.toLocal())),
+              )
+              .toList();
           _error = null;
         });
       }
     } catch (e) {
-      if (mounted) {
+      if (walletReadCurrent(request)) {
         setState(
           () => _error = e is ApiFailure
               ? e.message
               : 'Could not load transactions.',
         );
-        walletError(e);
       }
     }
   }
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
-    title: 'Wallet Transactions',
+  Widget build(BuildContext context) => WalletScaffold(
+    title: 'Transactions',
     body: _error != null
-        ? ErrorView(message: _error!, onRetry: _load)
+        ? WalletErrorView(message: _error!, onRetry: _load)
         : _items == null
         ? const BondePageSkeleton()
         : RefreshIndicator(
@@ -505,6 +620,13 @@ class _WalletTransactionsScreenState extends State<WalletTransactionsScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(16),
               children: [
+                if (widget.window != null) ...[
+                  Text(
+                    '${widget.currency ?? ''} · ${DateFormat.yMMMd().format(widget.window!.start)} – ${DateFormat.yMMMd().format(widget.window!.end.subtract(const Duration(days: 1)))}',
+                    style: const TextStyle(color: Brand.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 if (_items!.isEmpty)
                   const WalletPanel(
                     child: Text(

@@ -9,21 +9,17 @@ import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_palette.dart';
-import 'package:bonde/core/utils/date_helpers.dart';
 import 'package:bonde/core/utils/money_formatter.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_balance_card.dart';
-import 'package:bonde/core/widgets/bonde_insight_overlay.dart';
 import 'package:bonde/core/widgets/bonde_refreshable.dart';
 import 'package:bonde/core/widgets/bonde_scaffold.dart';
 import 'package:bonde/core/widgets/bonde_snackbar.dart';
-import 'package:bonde/core/widgets/bonde_transaction_card.dart';
-import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/empty_state.dart';
 import 'package:bonde/core/widgets/error_view.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/home/data/home_models.dart';
+import 'package:bonde/features/home/presentation/widgets/home_balance_card.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:bonde/features/home/presentation/widgets/home_section_header.dart';
 import 'package:bonde/features/home/presentation/widgets/home_top_bar.dart';
@@ -37,7 +33,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../chats/presentation/chat_screen.dart';
+import 'home_action_owner.dart';
 import 'home_cubit.dart';
+import 'widgets/home_insight_copy.dart';
+import 'widgets/home_insight_talk.dart';
+import 'widgets/home_transaction_card.dart';
 
 /// Home owns the waiting UI while session checks resolve. Dashboard reads and
 /// cached account data are only exposed after the existing gates are satisfied.
@@ -54,7 +55,9 @@ class SessionHomeScreen extends StatelessWidget {
         return const BondeScaffold(showBack: false, body: _HomeSkeleton());
       }
       return HomeScreen(
-        key: ValueKey(state.user!.id),
+        key: ValueKey(
+          '${state.user!.id}:${context.read<SessionCubit>().enrollmentRevision}',
+        ),
         accountId: state.user!.id,
       );
     },
@@ -82,12 +85,27 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final HomeCubit _cubit;
+  StreamSubscription<SessionState>? _sessionChanges;
 
   @override
   void initState() {
     super.initState();
     _cubit = widget.cubit ?? getIt<HomeCubit>();
     _cubit.load(accountId: widget.accountId);
+    if (widget.accountId != null) {
+      final session = context.read<SessionCubit>();
+      final revision = session.enrollmentRevision;
+      _sessionChanges = session.stream.listen((state) {
+        if (session.enrollmentRevision != revision ||
+            state is! SessionAuthenticated ||
+            state.user?.id != widget.accountId ||
+            state.user?.isEmailVerified != true ||
+            state.passcodeSet != true ||
+            (state.isRestoredSession && !state.passcodeUnlocked)) {
+          _cubit.detach(accountId: widget.accountId);
+        }
+      });
+    }
     walletRevision.addListener(_refresh);
   }
 
@@ -96,6 +114,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     walletRevision.removeListener(_refresh);
+    _sessionChanges?.cancel();
+    _cubit.detach(accountId: widget.accountId);
     super.dispose();
   }
 
@@ -110,18 +130,23 @@ class _HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BondeScaffold(
     showBack: false,
-    body: BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, state) => switch (state) {
-        HomeInitial() || HomeLoading() => const _HomeSkeleton(),
-        HomeFailure(:final failure) => BondeRefreshable(
-          onRefresh: () => context.read<HomeCubit>().refresh(),
-          child: ErrorView(
-            message: failure.message,
-            onRetry: () => context.read<HomeCubit>().refresh(),
-          ),
+    body: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) => switch (state) {
+            HomeInitial() || HomeLoading() => const _HomeSkeleton(),
+            HomeFailure(:final failure) => BondeRefreshable(
+              onRefresh: () => context.read<HomeCubit>().refresh(),
+              child: ErrorView(
+                message: failure.message,
+                onRetry: () => context.read<HomeCubit>().refresh(),
+              ),
+            ),
+            HomeLoaded() => _HomeContent(state: state),
+          },
         ),
-        HomeLoaded() => _HomeContent(state: state),
-      },
+      ),
     ),
   );
 }
@@ -138,7 +163,9 @@ class _HomeContent extends StatefulWidget {
 class _HomeContentState extends State<_HomeContent>
     with WidgetsBindingObserver {
   bool _isVerifying = false;
+  final _draft = TextEditingController();
   NotificationCubit? _notifications;
+  HomeActionOwner? _headerIntent;
 
   @override
   void initState() {
@@ -165,6 +192,8 @@ class _HomeContentState extends State<_HomeContent>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _headerIntent?.dispose();
+    _draft.dispose();
     _notifications?.hasUnread.removeListener(_unreadChanged);
     super.dispose();
   }
@@ -176,32 +205,91 @@ class _HomeContentState extends State<_HomeContent>
     ]);
   }
 
+  HomeActionOwner? _beginAction() {
+    if (!mounted || (_headerIntent?.owned ?? false)) return null;
+    _headerIntent?.dispose();
+    final owner = _headerIntent = HomeActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return null;
+    }
+    return owner;
+  }
+
   Future<void> _openPage(String route) async {
-    await context.push(route);
-    if (mounted) await context.read<HomeCubit>().refresh();
+    final owner = _beginAction();
+    if (owner == null) return;
+    try {
+      await owner.navigate(() => context.push<Object?>(route));
+      if (mounted && owner.active) await context.read<HomeCubit>().refresh();
+    } finally {
+      owner.dispose();
+    }
+  }
+
+  void _openTab(String route) {
+    final owner = _beginAction();
+    if (owner == null) return;
+    try {
+      if (owner.active) context.go(route);
+    } finally {
+      // Hold this intent through the frame that applies the tab change.
+      WidgetsBinding.instance.addPostFrameCallback((_) => owner.dispose());
+      WidgetsBinding.instance.scheduleFrame();
+    }
+  }
+
+  Future<void> _openChat({bool send = false, ChatEntryAction? action}) async {
+    if (!mounted) return;
+    if (send && _draft.text.trim().isEmpty) return;
+    final owner = _beginAction();
+    if (owner == null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    final text = _draft.text.trim();
+    try {
+      final opened = owner.navigate(
+        () => context.push<Object?>(
+          AppRoutes.chat,
+          extra: send
+              ? text
+              : ChatEntryRequest(draft: _draft.value, action: action),
+        ),
+      );
+      // Explicit send transfers this message to Chat, including retry/error UI.
+      // Merely opening Chat or a media picker retains the Home draft.
+      if (send) _draft.clear();
+      await opened;
+    } finally {
+      owner.dispose();
+    }
   }
 
   /// `POST /auth/resend-verification-otp` always answers "sent" and is rate
   /// limited, so the button is single-shot and disabled while in flight.
   Future<void> _resendVerification(String email) async {
+    if (_isVerifying) return;
+    final owner = _beginAction();
+    if (owner == null) return;
     setState(() => _isVerifying = true);
     try {
       await getIt<ApiClient>().post<void>(
         Endpoints.authResendVerificationOtp,
         data: <String, dynamic>{'email': email},
+        cancelToken: owner.cancel,
       );
-      if (!mounted) return;
+      if (!mounted || !owner.active) return;
       getIt<UiFeedbackService>().showSnackBar(
-        'Verification link sent to $email',
+        'Verification code sent to $email',
         type: FeedbackType.success,
       );
     } on ApiFailure catch (failure) {
-      if (!mounted) return;
+      if (!mounted || !owner.active) return;
       getIt<UiFeedbackService>().showSnackBar(
         failure.message,
         type: FeedbackType.error,
       );
     } finally {
+      owner.dispose();
       if (mounted) setState(() => _isVerifying = false);
     }
   }
@@ -210,19 +298,25 @@ class _HomeContentState extends State<_HomeContent>
   /// auto-request already ran (see `PushSessionSync.start`), so a granted user
   /// goes straight to the list and only a denied/disabled one meets the prompt.
   Future<void> _openNotifications() async {
-    bool enabled = true;
+    final owner = _beginAction();
+    if (owner == null) return;
     try {
-      enabled = await getIt<PushService>().checkPermission();
-    } catch (_) {
-      // Unknown state reads as "not enabled": the pre-prompt is the safe place
-      // to land, it still reaches the list on either answer.
-      enabled = false;
+      bool enabled;
+      try {
+        enabled = await getIt<PushService>().checkPermission();
+      } catch (_) {
+        enabled = false;
+      }
+      if (!mounted || !owner.active) return;
+      await owner.navigate(
+        () => context.push<Object?>(
+          enabled ? AppRoutes.notifications : AppRoutes.notificationPermission,
+        ),
+      );
+      if (mounted && owner.active) await _notifications?.refreshUnread();
+    } finally {
+      owner.dispose();
     }
-    if (!mounted) return;
-    await context.push(
-      enabled ? AppRoutes.notifications : AppRoutes.notificationPermission,
-    );
-    if (mounted) await _notifications?.refreshUnread();
   }
 
   @override
@@ -233,134 +327,118 @@ class _HomeContentState extends State<_HomeContent>
 
     return BondeRefreshable(
       onRefresh: _refresh,
-      padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(20),
-        vertical: context.dsH(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          HomeTopBar(
-            hasUnreadNotifications: _notifications?.hasUnread.value ?? false,
-            firstName: profile?.firstName ?? 'there',
-            initials: profile?.initials ?? '?',
-            avatarUrl: profile?.avatarUrl,
-            onNotificationsTap: _openNotifications,
-            onProfileTap: () async {
-              await context.push(AppRoutes.profile);
-              if (context.mounted) await context.read<HomeCubit>().refresh();
-            },
-          ),
-          SizedBox(height: context.dsH(24)),
-          if (state.error case final message?) ...[
-            Semantics(
-              liveRegion: true,
-              child: Padding(
-                padding: EdgeInsets.only(bottom: context.dsH(16)),
-                child: Text(
-                  message,
-                  style: Theme.of(context).textTheme.bodyMedium,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            HomeTopBar(
+              hasUnreadNotifications: _notifications?.hasUnread.value ?? false,
+              firstName: profile?.firstName ?? 'there',
+              initials: profile?.initials ?? '?',
+              avatarUrl: profile?.avatarUrl,
+              onNotificationsTap: _openNotifications,
+              onProfileTap: () => _openPage(AppRoutes.profile),
+            ),
+            const SizedBox(height: 18),
+            if (state.error case final message?) ...[
+              Semantics(
+                liveRegion: true,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: context.dsH(16)),
+                  child: Text(
+                    message,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
                 ),
               ),
+            ],
+            HomeBalanceCard(
+              balance: state.balance == null
+                  ? '—'
+                  : MoneyFormatter.format(
+                      state.balance!.balance,
+                      prefix: _symbolFor(state.balance!.currency),
+                    ),
+              active:
+                  state.balance?.isActive == true &&
+                  !RegExp(r'^-?0+(?:\.0+)?$').hasMatch(state.balance!.balance),
             ),
-          ],
-          BondeBalanceCard(
-            label: 'Total Balance',
-            balance: state.balance == null
-                ? '—'
-                : MoneyFormatter.format(
-                    state.balance!.balance,
-                    prefix: _symbolFor(state.balance!.currency),
-                  ),
-            // The API exposes no balance delta, so there is nothing honest to
-            // show here and the row is left blank.
-            gain: '',
-          ),
-          if (profile != null && !profile.emailVerified) ...<Widget>[
-            SizedBox(height: context.dsH(16)),
-            HomeVerifyBanner(
-              isLoading: _isVerifying,
-              onAction: () => _resendVerification(profile.email),
-            ),
-          ],
-          if (profile != null &&
-              (!profile.phoneVerified ||
-                  !profile.identityVerified)) ...<Widget>[
-            SizedBox(height: context.dsH(24)),
-            VerificationBannerCarousel(
-              banners: <Widget>[
-                if (!profile.phoneVerified)
-                  PhoneVerificationBanner(
-                    isPhoneVerified: profile.phoneVerified,
-                    onVerifyPressed: () =>
-                        context.push(AppRoutes.phoneVerification),
-                    onSkipPressed: () {},
-                    onCancelPressed: () {},
-                  ),
-                if (!profile.identityVerified)
-                  KycBanner(
-                    onAction: () => _openPage(AppRoutes.kycVerification),
-                  ),
-              ],
-            ),
-          ],
-          SizedBox(height: context.dsH(24)),
-          HomeQuickActions(
-            actions: <HomeQuickAction>[
-              HomeQuickAction(
-                label: 'Fund Wallet',
-                iconAsset: 'assets/icons/home/fund_wallet.png',
-                onTap: () => _openPage(AppRoutes.fundWallet),
-              ),
-              HomeQuickAction(
-                label: 'Create Card',
-                iconAsset: 'assets/icons/home/create_card.png',
-                onTap: () => _openPage(AppRoutes.createCard),
-              ),
-              HomeQuickAction(
-                label: 'Approvals',
-                iconAsset: 'assets/icons/home/approvals.png',
-                onTap: () => _openPage(AppRoutes.approvals),
-              ),
-              HomeQuickAction(
-                label: 'Activity',
-                iconAsset: 'assets/icons/home/activity.png',
-                onTap: () => context.go(AppRoutes.transactions),
+            if (profile != null && !profile.emailVerified) ...<Widget>[
+              SizedBox(height: context.dsH(16)),
+              HomeVerifyBanner(
+                isLoading: _isVerifying,
+                onAction: () => _resendVerification(profile.email),
               ),
             ],
-          ),
-          SizedBox(height: context.dsH(24)),
-          BondeInsightOverlay(
-            insightTitle: 'Bonde Insight',
-            insightBody: _insightBody(spend),
-            talkTitle: 'Talk to Bonde',
-            talkSubtitle:
-                'Ask about your finance, budget management, or subscriptions.',
-            interactive: false,
-          ),
-          SizedBox(height: context.dsH(28)),
-          _RecentTransactions(
-            transactions: state.transactions,
-            onViewAll: () => context.go(AppRoutes.transactions),
-            onTransactionTap: (transaction) => context.push(
-              AppRoutes.transactionDetail.withArg(transaction.id),
+            if (profile != null &&
+                (!profile.phoneVerified ||
+                    !profile.identityVerified)) ...<Widget>[
+              const SizedBox(height: 16),
+              VerificationBannerCarousel(
+                banners: <Widget>[
+                  if (!profile.phoneVerified)
+                    PhoneVerificationBanner(
+                      isPhoneVerified: profile.phoneVerified,
+                      onVerifyPressed: () =>
+                          _openPage(AppRoutes.phoneVerification),
+                      onSkipPressed: () {},
+                      onCancelPressed: () {},
+                    ),
+                  if (!profile.identityVerified)
+                    KycBanner(
+                      onAction: () => _openPage(AppRoutes.kycVerification),
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 18),
+            HomeQuickActions(
+              actions: <HomeQuickAction>[
+                HomeQuickAction(
+                  label: 'Fund Wallet',
+                  iconAsset: 'assets/icons/home/fund_wallet.png',
+                  onTap: () => _openPage(AppRoutes.fundWallet),
+                ),
+                HomeQuickAction(
+                  label: 'Create Card',
+                  iconAsset: 'assets/icons/home/create_card.png',
+                  onTap: () => _openPage(AppRoutes.createCard),
+                ),
+                HomeQuickAction(
+                  label: 'Approvals',
+                  iconAsset: 'assets/icons/home/approvals.png',
+                  onTap: () => _openPage(AppRoutes.approvals),
+                ),
+                HomeQuickAction(
+                  label: 'Activity',
+                  iconAsset: 'assets/icons/home/activity.png',
+                  onTap: () => _openTab(AppRoutes.transactions),
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 18),
+            HomeInsightTalk(
+              insight: homeInsightBody(spend),
+              controller: _draft,
+              onOpen: () => _openChat(),
+              onSend: () => _openChat(send: true),
+              onAdd: () => _openChat(action: ChatEntryAction.attachment),
+              onMic: () => _openChat(action: ChatEntryAction.voice),
+            ),
+            const SizedBox(height: 18),
+            _RecentTransactions(
+              transactions: state.transactions,
+              onViewAll: () => _openTab(AppRoutes.transactions),
+              onTransactionTap: (transaction) => _openPage(
+                AppRoutes.transactionDetail.withArg(transaction.id),
+              ),
+            ),
+          ],
+        ),
       ),
     );
-  }
-
-  /// Spending covers all cards; budgets cover only active budgeted cards.
-  /// Keep these separate so unrelated purchases do not appear to exceed a cap.
-  String _insightBody(CardSpend? spend) {
-    if (spend == null) return 'Add a card to track your spending.';
-    final purchases =
-        'Card purchases this month: ${MoneyFormatter.format(spend.spent)}.';
-    if (!spend.hasLimit) {
-      return '$purchases Set a card budget to manage monthly spending.';
-    }
-    return '$purchases Active monthly card budgets: ${MoneyFormatter.format(spend.limit)}.';
   }
 }
 
@@ -368,24 +446,6 @@ class _HomeContentState extends State<_HomeContent>
 /// to the code so an unexpected currency is still legible.
 String _symbolFor(String currency) =>
     currency.toUpperCase() == 'NGN' ? '₦' : '$currency ';
-
-IconData _iconFor(HomeTransactionType type) => switch (type) {
-  HomeTransactionType.deposit => Icons.south_west_rounded,
-  HomeTransactionType.withdrawal => Icons.north_east_rounded,
-  HomeTransactionType.payment => Icons.shopping_bag_outlined,
-  HomeTransactionType.transfer => Icons.swap_horiz_rounded,
-};
-
-BondeTransactionStatus? _badgeFor(HomeTransaction transaction) {
-  if (transaction.status == HomeTransactionStatus.fail) {
-    return BondeTransactionStatus.failed;
-  }
-  if (transaction.approvalStatus == HomeApprovalStatus.declined) {
-    return BondeTransactionStatus.declined;
-  }
-  if (!transaction.isSettled) return BondeTransactionStatus.pending;
-  return BondeTransactionStatus.successful;
-}
 
 /// Recent transactions list on the home screen.
 class _RecentTransactions extends StatelessWidget {
@@ -408,24 +468,13 @@ class _RecentTransactions extends StatelessWidget {
         actionLabel: 'View all',
         onAction: onViewAll,
       ),
-      SizedBox(height: context.dsH(16)),
       if (transactions.isNotEmpty)
         for (final HomeTransaction transaction in transactions)
           Padding(
             padding: EdgeInsets.only(bottom: context.dsH(10)),
-            child: BondeTransactionCard(
+            child: HomeTransactionCard(
               key: ValueKey<String>(transaction.id),
-              title: transaction.title,
-              subtitle:
-                  '${DateHelpers.relative(transaction.createdAt)}, '
-                  '${DateHelpers.time(transaction.createdAt)}',
-              amount: MoneyFormatter.format(
-                transaction.amount,
-                prefix: _symbolFor(transaction.currency),
-              ),
-              leadingIcon: _iconFor(transaction.type),
-              isPositive: transaction.isPositive,
-              status: _badgeFor(transaction),
+              transaction: transaction,
               onTap: () => onTransactionTap(transaction),
             ),
           )
@@ -473,7 +522,7 @@ class _HomeSkeleton extends StatelessWidget {
         SkeletonBox(height: context.dsH(60), radius: context.dsR(16)),
         SizedBox(height: context.dsH(24)),
         SkeletonBox(height: context.dsH(180), radius: context.dsR(24)),
-        SizedBox(height: context.dsH(28)),
+        const SizedBox(height: 28),
         SkeletonBox(height: context.dsH(20), radius: context.dsR(8)),
         SizedBox(height: context.dsH(16)),
         for (int i = 0; i < 3; i++) ...<Widget>[

@@ -1,0 +1,36 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_scan_flow_test.dart
+00:00 +0: face animation never grants success or enables enrollment
+00:00 +1: face Back before preparation completes never prompts
+00:01 +2: face late availability reply after system Back cannot prompt
+00:01 +3: face background pauses preparation until foreground
+00:01 +4: face availability cannot open a prompt behind another route
+00:01 +5: face a completed OS reply waits for foreground before persistence
+00:01 +6: face an in-flight commit settles in background but shows no result until resume
+00:02 +7: face late successful OS reply after exit cannot enroll
+00:02 +8: face saving blocks Back until the server/local commit settles
+00:02 +9: face disposal during a server reply prevents a late local enable
+00:02 +10: face report failure does not enable or navigate home
+00:02 +11: face local storage failure remains a failed enrollment with no Home handoff
+00:02 +12: face accessible Retry after dismissal starts exactly one new attempt
+00:02 +13: face instructions and Back remain reachable Size(320.0, 568.0) text2.0
+00:02 +14: face instructions and Back remain reachable Size(844.0, 390.0) text2.0
+00:02 +15: face instructions and Back remain reachable Size(600.0, 960.0) text1.5
+00:03 +16: face reference viewport, ring and text dimensions
+00:03 +17: fingerprint animation never grants success or enables enrollment
+00:03 +18: fingerprint Back before preparation completes never prompts
+00:03 +19: fingerprint late availability reply after system Back cannot prompt
+00:03 +20: fingerprint background pauses preparation until foreground
+00:03 +21: fingerprint availability cannot open a prompt behind another route
+00:03 +22: fingerprint a completed OS reply waits for foreground before persistence
+00:03 +23: fingerprint an in-flight commit settles in background but shows no result until resume
+00:03 +24: fingerprint late successful OS reply after exit cannot enroll
+00:03 +25: fingerprint saving blocks Back until the server/local commit settles
+00:03 +26: fingerprint disposal during a server reply prevents a late local enable
+00:03 +27: fingerprint report failure does not enable or navigate home
+00:03 +28: fingerprint local storage failure remains a failed enrollment with no Home handoff
+00:04 +29: fingerprint accessible Retry after dismissal starts exactly one new attempt
+00:04 +30: fingerprint instructions and Back remain reachable Size(320.0, 568.0) text2.0
+00:04 +31: fingerprint instructions and Back remain reachable Size(844.0, 390.0) text2.0
+00:04 +32: fingerprint instructions and Back remain reachable Size(600.0, 960.0) text1.5
+00:04 +33: fingerprint reference viewport, ring and text dimensions
+00:04 +34: All tests passed!

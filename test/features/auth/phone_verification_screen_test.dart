@@ -10,8 +10,6 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
-import 'package:bonde/core/widgets/bonde_button.dart';
-import 'package:bonde/core/widgets/bonde_text_field.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/phone_verification_screen.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
@@ -222,7 +220,7 @@ void main() {
   }
 
   Future<void> enterPhone(WidgetTester tester, String phone) async {
-    await tester.enterText(find.byType(BondeTextField).first, phone);
+    await tester.enterText(find.byType(TextField).first, phone);
     await tester.pump();
   }
 
@@ -232,8 +230,8 @@ void main() {
     await pumpScreen(tester);
 
     expect(find.byType(Image), findsWidgets);
-    expect(find.text('Verify Your Phone Number'), findsOneWidget);
-    expect(find.byType(BondeTextField), findsOneWidget);
+    expect(find.text('Verify Your Phone'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Send Code'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -259,7 +257,7 @@ void main() {
       );
       expect(sendButton().enabled, isFalse);
 
-      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
       await tester.pump();
       expect(harness.apiClient.patchedBodies, isEmpty);
 
@@ -273,7 +271,7 @@ void main() {
       final harness = await pumpScreen(tester);
       await enterPhone(tester, '+2348012345678');
 
-      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 600));
@@ -299,7 +297,7 @@ void main() {
       final harness = await pumpScreen(tester);
       harness.apiClient.sendGate = Completer<void>();
       await enterPhone(tester, '+2348012345678');
-      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
       await tester.pump(const Duration(milliseconds: 400));
       expect(harness.apiClient.patchedPaths, hasLength(1));
       expect(find.text('Phone OTP'), findsNothing);
@@ -319,7 +317,7 @@ void main() {
         message: 'Unable to send verification code',
       );
       await enterPhone(tester, '+2348012345678');
-      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Phone OTP'), findsNothing);
@@ -330,7 +328,7 @@ void main() {
       expect(find.textContaining('updated successfully'), findsNothing);
       expect(harness.apiClient.postedPaths, [Endpoints.otpSend]);
       harness.apiClient.sendError = null;
-      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Phone OTP'), findsOneWidget);
@@ -342,7 +340,7 @@ void main() {
       final harness = await pumpScreen(tester);
       harness.apiClient.sendStatus = 'ok';
       await enterPhone(tester, '+2348012345678');
-      await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Phone OTP'), findsNothing);
@@ -388,13 +386,13 @@ void main() {
     );
     await enterPhone(tester, '+2348012345678');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Send Code'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Send Code'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.text('Invalid phone number'), findsOneWidget);
-    expect(find.text('Verify Your Phone Number'), findsOneWidget);
+    expect(find.text('Verify Your Phone'), findsOneWidget);
     expect(find.text('Phone OTP'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());

@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/router/app_routes.dart';
@@ -13,8 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-
 import '../../helpers/asset_mock.dart';
+import '../../helpers/finance_owner_fixture.dart';
 
 class _Api extends Mock implements ApiClient {}
 
@@ -51,6 +50,12 @@ void main() {
     api = _Api();
     getIt.registerSingleton<ApiClient>(api);
     stored = [];
+    when(() => api.get<dynamic>('/profile/preferences')).thenAnswer(
+      (_) async => Response<dynamic>(
+        requestOptions: RequestOptions(),
+        data: <String, dynamic>{},
+      ),
+    );
     when(() => api.get<dynamic>('/profile/addresses')).thenAnswer(
       (_) async => Response<dynamic>(
         requestOptions: RequestOptions(),
@@ -111,9 +116,12 @@ void main() {
   Future<void> pump(WidgetTester tester, {Widget? home}) async {
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        builder: (_, child) => BondeProcessingOverlay(child: child!),
-        home: home ?? const SavedAddressesScreen(),
+      ownedFinance(
+        MaterialApp(
+          builder: (_, child) => BondeProcessingOverlay(child: child!),
+          home: home ?? const SavedAddressesScreen(),
+        ),
+        id: 'owner',
       ),
     );
     await tester.pumpAndSettle();
@@ -349,8 +357,11 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(
+      ownedFinance(MaterialApp.router(routerConfig: router), id: 'owner'),
+    );
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Saved addresses'));
     await tester.tap(find.text('Saved addresses'));
     await tester.pumpAndSettle();
     expect(find.text('Saved address'), findsOneWidget);

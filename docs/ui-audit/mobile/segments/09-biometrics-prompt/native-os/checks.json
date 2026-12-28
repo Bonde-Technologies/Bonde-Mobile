@@ -1,0 +1,684 @@
+{
+  "platform": "Android17 Pixel_7 x86_64 disposable -read-only -no-snapshot emulator",
+  "authorization": "User approved dummy PIN and virtual fingerprint in this emulator only.",
+  "baseline_source": "5f17341 archived scan/service; fixed current production source (source hashes in review record)",
+  "scope": "Genuine local_auth/SystemUI biometric prompts; dummy virtual fingerprint. No real account/API/persistent app preference writes.",
+  "capture_protection": "SystemUI BiometricPrompt has SECURE flag. Native dialog captures are black and are not reconstructed; post-cancellation/success app screenshots and OS window metadata are supplied.",
+  "timing_method": "Dart request logs and SystemUI accessibility window-state events. EventTime aligned with emulator epoch and /proc/uptime (10ms resolution); emulator stayed awake. Window event is a visibility signal, not a physical-display benchmark.",
+  "timing_summary": {
+    "before": {
+      "request_delay_ms": [
+        3244,
+        2992,
+        2979
+      ],
+      "systemui_window_event_delay_ms": [
+        3794,
+        3247,
+        3315
+      ],
+      "median_request_delay_ms": 2992,
+      "median_systemui_window_event_delay_ms": 3315
+    },
+    "after": {
+      "request_delay_ms": [
+        94,
+        107,
+        61
+      ],
+      "systemui_window_event_delay_ms": [
+        436,
+        418,
+        484
+      ],
+      "median_request_delay_ms": 94,
+      "median_systemui_window_event_delay_ms": 436
+    }
+  },
+  "timing_trials": [
+    {
+      "scenario": "before",
+      "request_delay_ms": 3244,
+      "systemui_window_event_delay_ms": 3794,
+      "systemui_event": "12-26 17:38:10.361 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1322146; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+      "clock_offset_epoch_ms": 1798301768166,
+      "clock_resolution_ms": 10,
+      "trace": [
+        {
+          "epoch_ms": 1798303086518,
+          "seq": 1,
+          "scenario": "before",
+          "event": "continue",
+          "elapsed_ms": 1
+        },
+        {
+          "epoch_ms": 1798303089760,
+          "seq": 1,
+          "scenario": "before",
+          "event": "capability_ready",
+          "elapsed_ms": 3243
+        },
+        {
+          "epoch_ms": 1798303089761,
+          "seq": 1,
+          "scenario": "before",
+          "event": "native_authenticate",
+          "elapsed_ms": 3244
+        },
+        {
+          "epoch_ms": 1798303090017,
+          "seq": 1,
+          "scenario": "before",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 3500
+        }
+      ],
+      "secure_capture": true,
+      "after_cancel_trace": [
+        {
+          "epoch_ms": 1798303086518,
+          "seq": 1,
+          "scenario": "before",
+          "event": "continue",
+          "elapsed_ms": 1
+        },
+        {
+          "epoch_ms": 1798303089760,
+          "seq": 1,
+          "scenario": "before",
+          "event": "capability_ready",
+          "elapsed_ms": 3243
+        },
+        {
+          "epoch_ms": 1798303089761,
+          "seq": 1,
+          "scenario": "before",
+          "event": "native_authenticate",
+          "elapsed_ms": 3244
+        },
+        {
+          "epoch_ms": 1798303090017,
+          "seq": 1,
+          "scenario": "before",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 3500
+        },
+        {
+          "epoch_ms": 1798303091732,
+          "seq": 1,
+          "scenario": "before",
+          "event": "native_result_canceled",
+          "elapsed_ms": 5215
+        },
+        {
+          "epoch_ms": 1798303091865,
+          "seq": 1,
+          "scenario": "before",
+          "event": "lifecycle_resumed",
+          "elapsed_ms": 5348
+        }
+      ]
+    },
+    {
+      "scenario": "after",
+      "request_delay_ms": 94,
+      "systemui_window_event_delay_ms": 436,
+      "systemui_event": "12-26 17:38:23.562 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1335377; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+      "clock_offset_epoch_ms": 1798301768160,
+      "clock_resolution_ms": 10,
+      "trace": [
+        {
+          "epoch_ms": 1798303103101,
+          "seq": 2,
+          "scenario": "after",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303103193,
+          "seq": 2,
+          "scenario": "after",
+          "event": "capability_ready",
+          "elapsed_ms": 92
+        },
+        {
+          "epoch_ms": 1798303103195,
+          "seq": 2,
+          "scenario": "after",
+          "event": "native_authenticate",
+          "elapsed_ms": 94
+        },
+        {
+          "epoch_ms": 1798303103445,
+          "seq": 2,
+          "scenario": "after",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 344
+        }
+      ],
+      "secure_capture": true,
+      "after_cancel_trace": [
+        {
+          "epoch_ms": 1798303103101,
+          "seq": 2,
+          "scenario": "after",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303103193,
+          "seq": 2,
+          "scenario": "after",
+          "event": "capability_ready",
+          "elapsed_ms": 92
+        },
+        {
+          "epoch_ms": 1798303103195,
+          "seq": 2,
+          "scenario": "after",
+          "event": "native_authenticate",
+          "elapsed_ms": 94
+        },
+        {
+          "epoch_ms": 1798303103445,
+          "seq": 2,
+          "scenario": "after",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 344
+        },
+        {
+          "epoch_ms": 1798303105063,
+          "seq": 2,
+          "scenario": "after",
+          "event": "native_result_canceled",
+          "elapsed_ms": 1962
+        },
+        {
+          "epoch_ms": 1798303105191,
+          "seq": 2,
+          "scenario": "after",
+          "event": "lifecycle_resumed",
+          "elapsed_ms": 2090
+        }
+      ]
+    },
+    {
+      "scenario": "before",
+      "request_delay_ms": 2992,
+      "systemui_window_event_delay_ms": 3247,
+      "systemui_event": "12-26 17:38:40.015 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1351816; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+      "clock_offset_epoch_ms": 1798301768127,
+      "clock_resolution_ms": 10,
+      "trace": [
+        {
+          "epoch_ms": 1798303116696,
+          "seq": 3,
+          "scenario": "before",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303119687,
+          "seq": 3,
+          "scenario": "before",
+          "event": "capability_ready",
+          "elapsed_ms": 2991
+        },
+        {
+          "epoch_ms": 1798303119688,
+          "seq": 3,
+          "scenario": "before",
+          "event": "native_authenticate",
+          "elapsed_ms": 2992
+        },
+        {
+          "epoch_ms": 1798303119871,
+          "seq": 3,
+          "scenario": "before",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 3175
+        }
+      ],
+      "secure_capture": true,
+      "after_cancel_trace": [
+        {
+          "epoch_ms": 1798303116696,
+          "seq": 3,
+          "scenario": "before",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303119687,
+          "seq": 3,
+          "scenario": "before",
+          "event": "capability_ready",
+          "elapsed_ms": 2991
+        },
+        {
+          "epoch_ms": 1798303119688,
+          "seq": 3,
+          "scenario": "before",
+          "event": "native_authenticate",
+          "elapsed_ms": 2992
+        },
+        {
+          "epoch_ms": 1798303119871,
+          "seq": 3,
+          "scenario": "before",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 3175
+        },
+        {
+          "epoch_ms": 1798303121426,
+          "seq": 3,
+          "scenario": "before",
+          "event": "native_result_canceled",
+          "elapsed_ms": 4730
+        },
+        {
+          "epoch_ms": 1798303121547,
+          "seq": 3,
+          "scenario": "before",
+          "event": "lifecycle_resumed",
+          "elapsed_ms": 4851
+        }
+      ]
+    },
+    {
+      "scenario": "after",
+      "request_delay_ms": 107,
+      "systemui_window_event_delay_ms": 418,
+      "systemui_event": "12-26 17:38:53.783 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1365367; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+      "clock_offset_epoch_ms": 1798301768165,
+      "clock_resolution_ms": 10,
+      "trace": [
+        {
+          "epoch_ms": 1798303133114,
+          "seq": 4,
+          "scenario": "after",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303133221,
+          "seq": 4,
+          "scenario": "after",
+          "event": "capability_ready",
+          "elapsed_ms": 107
+        },
+        {
+          "epoch_ms": 1798303133221,
+          "seq": 4,
+          "scenario": "after",
+          "event": "native_authenticate",
+          "elapsed_ms": 107
+        },
+        {
+          "epoch_ms": 1798303133415,
+          "seq": 4,
+          "scenario": "after",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 301
+        }
+      ],
+      "secure_capture": true,
+      "after_cancel_trace": [
+        {
+          "epoch_ms": 1798303133114,
+          "seq": 4,
+          "scenario": "after",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303133221,
+          "seq": 4,
+          "scenario": "after",
+          "event": "capability_ready",
+          "elapsed_ms": 107
+        },
+        {
+          "epoch_ms": 1798303133221,
+          "seq": 4,
+          "scenario": "after",
+          "event": "native_authenticate",
+          "elapsed_ms": 107
+        },
+        {
+          "epoch_ms": 1798303133415,
+          "seq": 4,
+          "scenario": "after",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 301
+        },
+        {
+          "epoch_ms": 1798303135201,
+          "seq": 4,
+          "scenario": "after",
+          "event": "native_result_canceled",
+          "elapsed_ms": 2087
+        },
+        {
+          "epoch_ms": 1798303135280,
+          "seq": 4,
+          "scenario": "after",
+          "event": "lifecycle_resumed",
+          "elapsed_ms": 2166
+        }
+      ]
+    },
+    {
+      "scenario": "before",
+      "request_delay_ms": 2979,
+      "systemui_window_event_delay_ms": 3315,
+      "systemui_event": "12-26 17:39:09.837 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1381640; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+      "clock_offset_epoch_ms": 1798301768158,
+      "clock_resolution_ms": 10,
+      "trace": [
+        {
+          "epoch_ms": 1798303146483,
+          "seq": 5,
+          "scenario": "before",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303149462,
+          "seq": 5,
+          "scenario": "before",
+          "event": "capability_ready",
+          "elapsed_ms": 2979
+        },
+        {
+          "epoch_ms": 1798303149462,
+          "seq": 5,
+          "scenario": "before",
+          "event": "native_authenticate",
+          "elapsed_ms": 2979
+        },
+        {
+          "epoch_ms": 1798303149586,
+          "seq": 5,
+          "scenario": "before",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 3103
+        }
+      ],
+      "secure_capture": true,
+      "after_cancel_trace": [
+        {
+          "epoch_ms": 1798303146483,
+          "seq": 5,
+          "scenario": "before",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303149462,
+          "seq": 5,
+          "scenario": "before",
+          "event": "capability_ready",
+          "elapsed_ms": 2979
+        },
+        {
+          "epoch_ms": 1798303149462,
+          "seq": 5,
+          "scenario": "before",
+          "event": "native_authenticate",
+          "elapsed_ms": 2979
+        },
+        {
+          "epoch_ms": 1798303149586,
+          "seq": 5,
+          "scenario": "before",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 3103
+        },
+        {
+          "epoch_ms": 1798303151240,
+          "seq": 5,
+          "scenario": "before",
+          "event": "native_result_canceled",
+          "elapsed_ms": 4757
+        },
+        {
+          "epoch_ms": 1798303151361,
+          "seq": 5,
+          "scenario": "before",
+          "event": "lifecycle_resumed",
+          "elapsed_ms": 4878
+        }
+      ]
+    },
+    {
+      "scenario": "after",
+      "request_delay_ms": 61,
+      "systemui_window_event_delay_ms": 484,
+      "systemui_event": "12-26 17:39:23.251 EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 1394982; PackageName: com.android.systemui; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: []; TextChangeTypes: [] [ ClassName: android.widget.LinearLayout; Text: [Cancel, App logo, Bonde, Authentication required, Verify identity, Confirm biometric sign-in on Bonde using your device prompt., Cancel, Fingerprint sensor, Touch the fingerprint sensor, Cancel]; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; ImportantForAccessibility: false; AccessibilityDataSensitive: true; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0",
+      "clock_offset_epoch_ms": 1798301768146,
+      "clock_resolution_ms": 10,
+      "trace": [
+        {
+          "epoch_ms": 1798303162644,
+          "seq": 6,
+          "scenario": "after",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303162705,
+          "seq": 6,
+          "scenario": "after",
+          "event": "capability_ready",
+          "elapsed_ms": 61
+        },
+        {
+          "epoch_ms": 1798303162705,
+          "seq": 6,
+          "scenario": "after",
+          "event": "native_authenticate",
+          "elapsed_ms": 61
+        },
+        {
+          "epoch_ms": 1798303162981,
+          "seq": 6,
+          "scenario": "after",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 337
+        }
+      ],
+      "secure_capture": true,
+      "after_cancel_trace": [
+        {
+          "epoch_ms": 1798303162644,
+          "seq": 6,
+          "scenario": "after",
+          "event": "continue",
+          "elapsed_ms": 0
+        },
+        {
+          "epoch_ms": 1798303162705,
+          "seq": 6,
+          "scenario": "after",
+          "event": "capability_ready",
+          "elapsed_ms": 61
+        },
+        {
+          "epoch_ms": 1798303162705,
+          "seq": 6,
+          "scenario": "after",
+          "event": "native_authenticate",
+          "elapsed_ms": 61
+        },
+        {
+          "epoch_ms": 1798303162981,
+          "seq": 6,
+          "scenario": "after",
+          "event": "lifecycle_inactive",
+          "elapsed_ms": 337
+        },
+        {
+          "epoch_ms": 1798303164741,
+          "seq": 6,
+          "scenario": "after",
+          "event": "native_result_canceled",
+          "elapsed_ms": 2097
+        },
+        {
+          "epoch_ms": 1798303165052,
+          "seq": 6,
+          "scenario": "after",
+          "event": "lifecycle_resumed",
+          "elapsed_ms": 2409
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "before native timing and OS Back cancellation run1",
+      "result": "passed",
+      "request_delay_ms": 3244,
+      "systemui_window_event_delay_ms": 3794,
+      "no_enrollment_effects": true
+    },
+    {
+      "check": "after native timing and OS Back cancellation run1",
+      "result": "passed",
+      "request_delay_ms": 94,
+      "systemui_window_event_delay_ms": 436,
+      "no_enrollment_effects": true
+    },
+    {
+      "check": "before native timing and OS Back cancellation run2",
+      "result": "passed",
+      "request_delay_ms": 2992,
+      "systemui_window_event_delay_ms": 3247,
+      "no_enrollment_effects": true
+    },
+    {
+      "check": "after native timing and OS Back cancellation run2",
+      "result": "passed",
+      "request_delay_ms": 107,
+      "systemui_window_event_delay_ms": 418,
+      "no_enrollment_effects": true
+    },
+    {
+      "check": "before native timing and OS Back cancellation run3",
+      "result": "passed",
+      "request_delay_ms": 2979,
+      "systemui_window_event_delay_ms": 3315,
+      "no_enrollment_effects": true
+    },
+    {
+      "check": "after native timing and OS Back cancellation run3",
+      "result": "passed",
+      "request_delay_ms": 61,
+      "systemui_window_event_delay_ms": 484,
+      "no_enrollment_effects": true
+    },
+    {
+      "check": "native Cancel button and explicit retry open exactly one new prompt",
+      "result": "passed"
+    },
+    {
+      "check": "native background cancellation, no auto-resume prompt, explicit retry works",
+      "result": "passed"
+    },
+    {
+      "check": "after-exit cancels the owned native prompt once and never enrolls",
+      "result": "passed"
+    },
+    {
+      "check": "after-cover cancels the owned native prompt once and never enrolls",
+      "result": "passed"
+    },
+    {
+      "check": "unmatched virtual fingerprint does not grant app success or enrollment",
+      "result": "passed"
+    },
+    {
+      "check": "matched virtual fingerprint reaches one mocked report/preference only after genuine OS success",
+      "result": "passed"
+    }
+  ],
+  "success_trace": [
+    {
+      "epoch_ms": 1798303269507,
+      "seq": 12,
+      "scenario": "after",
+      "event": "continue",
+      "elapsed_ms": 0
+    },
+    {
+      "epoch_ms": 1798303269562,
+      "seq": 12,
+      "scenario": "after",
+      "event": "capability_ready",
+      "elapsed_ms": 55
+    },
+    {
+      "epoch_ms": 1798303269562,
+      "seq": 12,
+      "scenario": "after",
+      "event": "native_authenticate",
+      "elapsed_ms": 55
+    },
+    {
+      "epoch_ms": 1798303269788,
+      "seq": 12,
+      "scenario": "after",
+      "event": "lifecycle_inactive",
+      "elapsed_ms": 281
+    },
+    {
+      "epoch_ms": 1798303272278,
+      "seq": 12,
+      "scenario": "after",
+      "event": "native_result_success",
+      "elapsed_ms": 2771
+    },
+    {
+      "epoch_ms": 1798303272288,
+      "seq": 12,
+      "scenario": "after",
+      "event": "lifecycle_resumed",
+      "elapsed_ms": 2781
+    },
+    {
+      "epoch_ms": 1798303272304,
+      "seq": 12,
+      "scenario": "after",
+      "event": "mock_metadata_report",
+      "elapsed_ms": 2797
+    },
+    {
+      "epoch_ms": 1798303272331,
+      "seq": 12,
+      "scenario": "after",
+      "event": "in_memory_preference",
+      "elapsed_ms": 2825
+    }
+  ],
+  "limitations": [
+    "Virtual fingerprint and emulator only; physical Android and iOS remain unverified.",
+    "App enrollment effects mocked; BIO-034 server/local persistence recovery remains separate."
+  ],
+  "cleanup": "Stopped owned -read-only -no-snapshot emulator after checks; no snapshot saved. Dummy PIN and virtual fingerprint were used only in its disposable state.",
+  "timing_alignment_note": {
+    "epoch_to_uptime_offset_spread_ms": 39,
+    "note": "Approximate OS accessibility-window timing; sequential clock reads and scheduling add uncertainty. Native request delay uses one app clock. Neither value is a physical-device benchmark."
+  },
+  "runtime": {
+    "android_release": "17",
+    "api_level": 37,
+    "architecture": "x86_64"
+  },
+  "production_sources": {
+    "lib/core/services/biometric_service.dart": "9573f60bdfc04c3dbb0ad507ed385d53b0415f1c70798422fa6425107effbb45",
+    "lib/core/services/biometric_prompt.dart": "6579a11876bda740637b82c73448c1b0890b1d1465c27318cca728f631f67057",
+    "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart": "863f157fe8a0826db439ecb2a561e0a0e5e47dde41cb2194c70a89189469fd31"
+  },
+  "fixed_preview_apk_sha256": "b9d5c76a4261d6cad9f0761d84317aadd57fe4ad9eae108b8d0b36895b51821b"
+}

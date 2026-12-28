@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-12-27T13:38:27.281529+00:00",
+  "method": "Android SDK apksigner verify --print-certs on existing APKs; public certificate metadata only. No key/password read, no build or signing performed.",
+  "records": [
+    {
+      "artifact": "build/app/outputs/flutter-apk/app-prod-debug.apk",
+      "artifact_sha256": "0956242aabb79980739511f3e12dfd848f1ef20d22c9935b03bca5e71625c727",
+      "verification_exit_code": 0,
+      "certificate_subject": "C=US, O=Android, CN=Android Debug",
+      "certificate_sha256": "EE:43:A9:81:FA:2B:BC:0C:90:68:52:D9:2C:09:01:01:FE:47:57:05:4B:08:18:A4:CF:96:59:7E:00:60:C9:56",
+      "classification": "local_debug_only",
+      "approved_for_production_association": false
+    },
+    {
+      "artifact": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+      "artifact_sha256": "efe820a12c458fc7f00391921fb60884197e2edcfb4f3d1a1f2c3d5f2b34f919",
+      "verification_exit_code": 0,
+      "certificate_subject": "C=US, O=Android, CN=Android Debug",
+      "certificate_sha256": "EE:43:A9:81:FA:2B:BC:0C:90:68:52:D9:2C:09:01:01:FE:47:57:05:4B:08:18:A4:CF:96:59:7E:00:60:C9:56",
+      "classification": "local_debug_only",
+      "approved_for_production_association": false
+    }
+  ],
+  "release_identity_status": "unavailable_from_local_artifacts; must obtain authoritative app-signing certificate from the owning Play developer account or approved direct-release setup"
+}

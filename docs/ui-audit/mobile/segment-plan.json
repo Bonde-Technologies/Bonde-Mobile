@@ -1,0 +1,2402 @@
+{
+  "title": "Figma segment-by-segment mobile remediation",
+  "status": "implemented_verified_pending_visual_native_provider_release_gates",
+  "user_instruction": "One screen-level segment contains all of its UI, flow, state, responsiveness and accessibility gaps. Component work and evidence batches are internal tasks, not separately approved segments. Show a consolidated screen review before moving to the next screen; keep unresolved decisions explicit.",
+  "workflow": [
+    "Inventory all remaining current UI,flow and design gaps across the whole mobile app into the final manifest",
+    "Map each screen/state to an exact Figma frame or explicit design/contract exception",
+    "Implement all confirmed locally fixable gaps together on the existing branch",
+    "Verify navigation,session recovery,responsiveness and relevant regressions",
+    "Deliver one combined before/after and remaining-acceptance report"
+  ],
+  "active_segments": [
+    "Profile and Settings"
+  ],
+  "active_review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+  "sequence": [
+    {
+      "order": 1,
+      "segment": "Splash",
+      "figma_groups": [
+        "Splash screen"
+      ],
+      "status": "implementation_complete_visual_review_available",
+      "finding_ids": [
+        "SPL-001",
+        "SPL-002",
+        "SPL-003",
+        "SPL-004",
+        "SPL-005",
+        "SPL-006",
+        "SPL-007",
+        "SPL-008"
+      ],
+      "ui_content_or_feature_ids": [
+        "SPL-001",
+        "SPL-002",
+        "SPL-003",
+        "SPL-004"
+      ],
+      "functional_ids": [
+        "SPL-008"
+      ],
+      "decision_or_verification_ids": [
+        "SPL-005",
+        "SPL-006",
+        "SPL-007"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/01-splash-onboarding/review.html"
+      ]
+    },
+    {
+      "order": 2,
+      "segment": "Onboarding",
+      "figma_groups": [
+        "Onboarding"
+      ],
+      "status": "implementation_complete_visual_review_available",
+      "finding_ids": [
+        "ONB-001",
+        "ONB-002",
+        "ONB-003",
+        "ONB-004",
+        "ONB-005",
+        "ONB-006",
+        "ONB-007",
+        "ONB-008",
+        "ONB-009",
+        "ONB-010",
+        "ONB-011",
+        "ONB-012",
+        "ONB-013"
+      ],
+      "ui_content_or_feature_ids": [
+        "ONB-001",
+        "ONB-002",
+        "ONB-003",
+        "ONB-004",
+        "ONB-005",
+        "ONB-007",
+        "ONB-008",
+        "ONB-009",
+        "ONB-010",
+        "ONB-011"
+      ],
+      "functional_ids": [
+        "ONB-012",
+        "ONB-013"
+      ],
+      "decision_or_verification_ids": [
+        "ONB-006"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/01-splash-onboarding/review.html"
+      ]
+    },
+    {
+      "order": 3,
+      "segment": "Login & Signup",
+      "figma_groups": [
+        "Login&Signup"
+      ],
+      "status": "implementation_complete_visual_review_available",
+      "finding_ids": [
+        "AUTH-001",
+        "AUTH-002",
+        "AUTH-003",
+        "AUTH-004",
+        "AUTH-005",
+        "AUTH-006",
+        "AUTH-007",
+        "AUTH-008",
+        "AUTH-009",
+        "AUTH-010",
+        "AUTH-011",
+        "AUTH-012",
+        "AUTH-013",
+        "AUTH-014",
+        "AUTH-015",
+        "AUTH-016"
+      ],
+      "ui_content_or_feature_ids": [
+        "AUTH-001",
+        "AUTH-002",
+        "AUTH-003",
+        "AUTH-004",
+        "AUTH-005",
+        "AUTH-006",
+        "AUTH-007",
+        "AUTH-008",
+        "AUTH-009",
+        "AUTH-010",
+        "AUTH-011",
+        "AUTH-012"
+      ],
+      "functional_ids": [
+        "AUTH-013",
+        "AUTH-015",
+        "AUTH-016"
+      ],
+      "decision_or_verification_ids": [
+        "AUTH-014"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/02-login-signup/review.html"
+      ]
+    },
+    {
+      "order": 4,
+      "segment": "Forgot Password",
+      "figma_groups": [
+        "Forgot Password"
+      ],
+      "status": "implementation_complete_visual_review_available",
+      "finding_ids": [
+        "FGP-001",
+        "FGP-002",
+        "FGP-003",
+        "FGP-004",
+        "FGP-005",
+        "FGP-006",
+        "FGP-007",
+        "FGP-008",
+        "FGP-009",
+        "FGP-010",
+        "FGP-011",
+        "FGP-012",
+        "FGP-013",
+        "FGP-014",
+        "FGP-015",
+        "FGP-016",
+        "FGP-017",
+        "FGP-018",
+        "FGP-019",
+        "FGP-020",
+        "FGP-021",
+        "FGP-022"
+      ],
+      "ui_content_or_feature_ids": [
+        "FGP-001",
+        "FGP-002",
+        "FGP-003",
+        "FGP-004",
+        "FGP-005",
+        "FGP-006",
+        "FGP-007",
+        "FGP-008",
+        "FGP-009",
+        "FGP-010",
+        "FGP-013",
+        "FGP-015"
+      ],
+      "functional_ids": [
+        "FGP-016",
+        "FGP-017",
+        "FGP-018",
+        "FGP-019",
+        "FGP-020",
+        "FGP-021",
+        "FGP-022"
+      ],
+      "decision_or_verification_ids": [
+        "FGP-011",
+        "FGP-012",
+        "FGP-014"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/03-forgot-password/review.html"
+      ]
+    },
+    {
+      "order": 5,
+      "segment": "Email/Phone Verification",
+      "figma_groups": [
+        "verification"
+      ],
+      "status": "implementation_complete_visual_review_available",
+      "finding_ids": [
+        "VFY-001",
+        "VFY-002",
+        "VFY-003",
+        "VFY-004",
+        "VFY-005",
+        "VFY-006",
+        "VFY-007",
+        "VFY-008",
+        "VFY-009",
+        "VFY-010",
+        "VFY-011",
+        "VFY-012",
+        "VFY-013",
+        "VFY-014",
+        "VFY-015",
+        "VFY-016",
+        "VFY-017",
+        "VFY-018",
+        "VFY-019",
+        "VFY-020",
+        "VFY-021",
+        "VFY-022",
+        "VFY-023",
+        "VFY-024",
+        "VFY-025"
+      ],
+      "ui_content_or_feature_ids": [
+        "VFY-001",
+        "VFY-002",
+        "VFY-003",
+        "VFY-004",
+        "VFY-005",
+        "VFY-007",
+        "VFY-008",
+        "VFY-009",
+        "VFY-014",
+        "VFY-016",
+        "VFY-017"
+      ],
+      "functional_ids": [
+        "VFY-015",
+        "VFY-018",
+        "VFY-019",
+        "VFY-020",
+        "VFY-021",
+        "VFY-022",
+        "VFY-023",
+        "VFY-024",
+        "VFY-025"
+      ],
+      "decision_or_verification_ids": [
+        "VFY-006",
+        "VFY-010",
+        "VFY-011",
+        "VFY-012",
+        "VFY-013"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/04-email-phone-verification/review.html"
+      ]
+    },
+    {
+      "order": 6,
+      "segment": "Biometrics",
+      "figma_groups": [
+        "Biometrics"
+      ],
+      "status": "implementation_complete_pending_visual_and_physical_ios_review",
+      "finding_ids": [
+        "BIO-001",
+        "BIO-002",
+        "BIO-003",
+        "BIO-004",
+        "BIO-005",
+        "BIO-006",
+        "BIO-007",
+        "BIO-008",
+        "BIO-009",
+        "BIO-010",
+        "BIO-011",
+        "BIO-012",
+        "BIO-013",
+        "BIO-014",
+        "BIO-015",
+        "BIO-016",
+        "BIO-017",
+        "BIO-018",
+        "BIO-019",
+        "BIO-020",
+        "BIO-021",
+        "BIO-022",
+        "BIO-023",
+        "BIO-024",
+        "BIO-025",
+        "BIO-026",
+        "BIO-027",
+        "BIO-028",
+        "BIO-029",
+        "BIO-030",
+        "BIO-031",
+        "BIO-032",
+        "BIO-033",
+        "BIO-034",
+        "BIO-035",
+        "BIO-036",
+        "BIO-037",
+        "BIO-038",
+        "BIO-039"
+      ],
+      "ui_content_or_feature_ids": [
+        "BIO-001",
+        "BIO-002",
+        "BIO-003",
+        "BIO-004",
+        "BIO-005",
+        "BIO-006",
+        "BIO-007",
+        "BIO-008",
+        "BIO-009",
+        "BIO-010",
+        "BIO-011",
+        "BIO-012",
+        "BIO-013",
+        "BIO-014",
+        "BIO-015",
+        "BIO-016",
+        "BIO-017",
+        "BIO-018",
+        "BIO-019",
+        "BIO-026"
+      ],
+      "functional_ids": [
+        "BIO-023",
+        "BIO-027",
+        "BIO-028",
+        "BIO-029",
+        "BIO-030",
+        "BIO-031",
+        "BIO-032",
+        "BIO-033",
+        "BIO-034",
+        "BIO-035",
+        "BIO-036",
+        "BIO-037",
+        "BIO-038",
+        "BIO-039"
+      ],
+      "decision_or_verification_ids": [
+        "BIO-020",
+        "BIO-021",
+        "BIO-022",
+        "BIO-024",
+        "BIO-025"
+      ],
+      "current_part": "BIO-034 enrollment consistency and recovery",
+      "next_part": "Passcode — Create/Confirm",
+      "part_review": "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/05-biometrics-setup/review.html",
+        "docs/ui-audit/mobile/segments/06-biometrics-scans/review.html",
+        "docs/ui-audit/mobile/segments/07-biometrics-results/review.html",
+        "docs/ui-audit/mobile/segments/08-biometrics-capability/review.html",
+        "docs/ui-audit/mobile/segments/09-biometrics-prompt/review.html",
+        "docs/ui-audit/mobile/segments/10-biometrics-enrollment/review.html"
+      ]
+    },
+    {
+      "order": 7,
+      "segment": "Passcode",
+      "figma_groups": [
+        "Passcode"
+      ],
+      "status": "implemented_pending_visual_native_live_review",
+      "finding_ids": [
+        "PSC-001",
+        "PSC-002",
+        "PSC-003",
+        "PSC-004",
+        "PSC-005",
+        "PSC-006",
+        "PSC-007",
+        "PSC-008",
+        "PSC-009",
+        "PSC-010",
+        "PSC-011",
+        "PSC-012",
+        "PSC-013",
+        "PSC-014",
+        "PSC-015",
+        "PSC-016",
+        "PSC-017",
+        "PSC-018",
+        "PSC-019",
+        "PSC-020",
+        "PSC-021",
+        "PSC-022",
+        "PSC-023",
+        "PSC-024",
+        "PSC-025",
+        "PSC-026",
+        "PSC-027",
+        "PSC-028",
+        "PSC-029",
+        "PSC-030"
+      ],
+      "ui_content_or_feature_ids": [
+        "PSC-001",
+        "PSC-002",
+        "PSC-003",
+        "PSC-004",
+        "PSC-005",
+        "PSC-006",
+        "PSC-007",
+        "PSC-008",
+        "PSC-009",
+        "PSC-010",
+        "PSC-011",
+        "PSC-012",
+        "PSC-013",
+        "PSC-014",
+        "PSC-015",
+        "PSC-016",
+        "PSC-017",
+        "PSC-022"
+      ],
+      "functional_ids": [
+        "PSC-020",
+        "PSC-024",
+        "PSC-025",
+        "PSC-026",
+        "PSC-027",
+        "PSC-028",
+        "PSC-029",
+        "PSC-030"
+      ],
+      "decision_or_verification_ids": [
+        "PSC-018",
+        "PSC-019",
+        "PSC-021",
+        "PSC-023"
+      ],
+      "current_part": "Success sheet and post-save handoff",
+      "next_part": "KYC entry and identifier cards",
+      "part_review": "docs/ui-audit/mobile/segments/13-passcode-success/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/11-passcode-create-confirm/review.html",
+        "docs/ui-audit/mobile/segments/12-passcode-entry/review.html",
+        "docs/ui-audit/mobile/segments/13-passcode-success/review.html"
+      ]
+    },
+    {
+      "order": 8,
+      "segment": "KYC",
+      "figma_groups": [
+        "KYC"
+      ],
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review",
+      "finding_ids": [
+        "KYC-001",
+        "KYC-002",
+        "KYC-003",
+        "KYC-004",
+        "KYC-005",
+        "KYC-006",
+        "KYC-007",
+        "KYC-008",
+        "KYC-009",
+        "KYC-010",
+        "KYC-011",
+        "KYC-012",
+        "KYC-013",
+        "KYC-014",
+        "KYC-015",
+        "KYC-016",
+        "KYC-017",
+        "KYC-018",
+        "KYC-019",
+        "KYC-020",
+        "KYC-021",
+        "KYC-022"
+      ],
+      "ui_content_or_feature_ids": [
+        "KYC-001",
+        "KYC-002",
+        "KYC-003",
+        "KYC-004",
+        "KYC-005",
+        "KYC-006",
+        "KYC-007",
+        "KYC-008",
+        "KYC-010",
+        "KYC-011",
+        "KYC-012"
+      ],
+      "functional_ids": [
+        "KYC-018",
+        "KYC-019",
+        "KYC-020",
+        "KYC-021",
+        "KYC-022"
+      ],
+      "decision_or_verification_ids": [
+        "KYC-009",
+        "KYC-013",
+        "KYC-014",
+        "KYC-015",
+        "KYC-016",
+        "KYC-017"
+      ],
+      "current_part": "Unified BVN journey and shared prefilled required details",
+      "next_part": "Home header,balance and verification reminder",
+      "part_review": "docs/ui-audit/mobile/segments/17-unified-banking-details/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/14-kyc-entry/review.html",
+        "docs/ui-audit/mobile/segments/15-kyc-submission/review.html",
+        "docs/ui-audit/mobile/segments/16-legacy-banking-handoff/review.html",
+        "docs/ui-audit/mobile/segments/17-unified-banking-details/review.html"
+      ]
+    },
+    {
+      "order": 9,
+      "segment": "Home",
+      "figma_groups": [
+        "Home",
+        "Home(Empty)"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_data_exceptions",
+      "finding_ids": [
+        "HOM-001",
+        "HOM-002",
+        "HOM-003",
+        "HOM-004",
+        "HOM-005",
+        "HOM-006",
+        "HOM-007",
+        "HOM-008",
+        "HOM-009",
+        "HOM-010",
+        "HOM-011",
+        "HOM-012",
+        "HOM-013",
+        "HOM-014",
+        "HOM-015",
+        "HOM-016",
+        "HOM-017",
+        "HOM-018",
+        "HOM-019",
+        "HOM-020",
+        "HOM-021",
+        "HOM-022",
+        "HOM-023",
+        "HOM-024",
+        "HOM-025",
+        "HOM-026",
+        "HOM-027",
+        "HOM-028",
+        "HOM-029",
+        "HOM-030",
+        "HOM-031",
+        "HOM-032"
+      ],
+      "ui_content_or_feature_ids": [
+        "HOM-001",
+        "HOM-002",
+        "HOM-003",
+        "HOM-004",
+        "HOM-005",
+        "HOM-006",
+        "HOM-008",
+        "HOM-011",
+        "HOM-013",
+        "HOM-014",
+        "HOM-015",
+        "HOM-017",
+        "HOM-018",
+        "HOM-020",
+        "HOM-023"
+      ],
+      "functional_ids": [
+        "HOM-016",
+        "HOM-027",
+        "HOM-028",
+        "HOM-029",
+        "HOM-030",
+        "HOM-031",
+        "HOM-032"
+      ],
+      "decision_or_verification_ids": [
+        "HOM-007",
+        "HOM-009",
+        "HOM-010",
+        "HOM-012",
+        "HOM-019",
+        "HOM-021",
+        "HOM-022",
+        "HOM-024",
+        "HOM-025",
+        "HOM-026"
+      ],
+      "current_part": "Complete Home screen and related states/flows",
+      "next_part": "AI after consolidated Home visual review",
+      "part_review": "docs/ui-audit/mobile/segments/20-home-complete/review.json",
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/18-home-header-balance/review.html",
+        "docs/ui-audit/mobile/segments/19-home-quick-actions/review.html",
+        "docs/ui-audit/mobile/segments/20-home-complete/review.html"
+      ],
+      "consolidated_review": "docs/ui-audit/mobile/next-segment-home.md",
+      "remaining_scope_ids": [],
+      "upstream_data_exceptions_ids": [
+        "HOM-007",
+        "HOM-021"
+      ]
+    },
+    {
+      "order": 10,
+      "segment": "AI",
+      "figma_groups": [
+        "AI"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions",
+      "finding_ids": [
+        "AI-001",
+        "AI-002",
+        "AI-003",
+        "AI-004",
+        "AI-005",
+        "AI-006",
+        "AI-007",
+        "AI-008",
+        "AI-009",
+        "AI-010",
+        "AI-011",
+        "AI-012",
+        "AI-013",
+        "AI-014",
+        "AI-015",
+        "AI-016",
+        "AI-017",
+        "AI-018",
+        "AI-019",
+        "AI-020",
+        "AI-021",
+        "AI-022",
+        "AI-023",
+        "AI-024",
+        "AI-025",
+        "AI-026",
+        "AI-027",
+        "AI-028",
+        "AI-029",
+        "AI-030",
+        "AI-031",
+        "AI-032",
+        "AI-033",
+        "AI-034",
+        "AI-035",
+        "AI-036",
+        "AI-037",
+        "AI-038",
+        "AI-039",
+        "AI-040",
+        "AI-041",
+        "AI-042",
+        "AI-043"
+      ],
+      "ui_content_or_feature_ids": [
+        "AI-001",
+        "AI-002",
+        "AI-003",
+        "AI-005",
+        "AI-006",
+        "AI-007",
+        "AI-008",
+        "AI-009",
+        "AI-010",
+        "AI-011",
+        "AI-012",
+        "AI-013",
+        "AI-014",
+        "AI-015",
+        "AI-016",
+        "AI-020",
+        "AI-021",
+        "AI-022",
+        "AI-023",
+        "AI-028",
+        "AI-030",
+        "AI-032",
+        "AI-039",
+        "AI-042"
+      ],
+      "functional_ids": [
+        "AI-019",
+        "AI-024",
+        "AI-025",
+        "AI-026",
+        "AI-027",
+        "AI-031",
+        "AI-036",
+        "AI-037",
+        "AI-038",
+        "AI-040",
+        "AI-041",
+        "AI-043"
+      ],
+      "decision_or_verification_ids": [
+        "AI-004",
+        "AI-017",
+        "AI-018",
+        "AI-029",
+        "AI-033",
+        "AI-034",
+        "AI-035"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/21-ai-complete/review.html",
+        "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.html",
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.html"
+      ],
+      "current_part": "Service-order details and subscription assistance follow-up",
+      "next_part": "Support ticket details after user review",
+      "part_review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "upstream_integration_exceptions_ids": [
+        "AI-002",
+        "AI-012",
+        "AI-017",
+        "AI-019",
+        "AI-024",
+        "AI-025",
+        "AI-026",
+        "AI-027",
+        "AI-029"
+      ],
+      "remaining_scope_ids": [],
+      "standalone_follow_up": {
+        "status": "implemented_pending_visual_native_acceptance_with_contract_exceptions",
+        "review": "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+        "all_471_prior_objects_exact": true,
+        "canonical_findings": 472,
+        "finding_ids": [
+          "AI-014",
+          "AI-015",
+          "AI-017",
+          "AI-040",
+          "AI-039"
+        ],
+        "references": [
+          {
+            "name": "Home(Filled open)",
+            "node": "2095:29196",
+            "reference": "home-2095-29196.png",
+            "owning_screen": "Home",
+            "conclusion": "Distinct filled dashboard variant;existing structure already implemented. Missing daily delta/eligible promotions remain upstream data exceptions.",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29196"
+          },
+          {
+            "name": "Streaming purchase",
+            "node": "2095:29045",
+            "reference": "streaming-2095-29045.png",
+            "owning_screen": "AI subscription purchase review",
+            "conclusion": "Review header/attributes corrected. Assisted subscription offers remain unpriced/unactivated until merchant checkout;reference mixed-currency samples are not copied.",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045"
+          },
+          {
+            "name": "AI multi option scenerio",
+            "node": "2158:18994",
+            "reference": "ai-multi-2158-18994.png",
+            "owning_screen": "AI product proposals and sourced discoveries",
+            "conclusion": "Distinct multi-result layout. Grouped separate rows retained;conversation owns scrolling for accessibility;selected discovery now opens details.",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-18994"
+          },
+          {
+            "name": "AI multi option scenerio(details)",
+            "node": "2158:19151",
+            "reference": "ai-details-2158-19151.png",
+            "owning_screen": "AI review / discovery item details",
+            "conclusion": "Reviewable products retain approval modal;unapproved discoveries show factual Item details and explicit merchant action. No invented total/approval.",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-19151"
+          }
+        ]
+      },
+      "service_management_follow_up": {
+        "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "canonical_findings": 475,
+        "all_472_prior_objects_exact": true,
+        "finding_ids": [
+          "AI-041",
+          "AI-042",
+          "AI-043",
+          "AI-035",
+          "AI-036"
+        ],
+        "reference_scope": "related_patterns_only_dedicated_service_and_reminder_frames_not_identified",
+        "references": [
+          {
+            "node": "1371:24989",
+            "name": "Reopened chat · Purchase in progress",
+            "scope": "Related status/date/panel hierarchy only;not a bill order detail frame.",
+            "evidence": "reference/purchase-progress-figma.png",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1371-24989"
+          },
+          {
+            "node": "2095:29045",
+            "name": "Streaming purchase",
+            "scope": "Related streaming review hierarchy only;assisted offers have no verified price or activation.",
+            "evidence": "reference/streaming-2095-29045.png",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045"
+          }
+        ]
+      }
+    },
+    {
+      "order": 11,
+      "segment": "Agent Cards",
+      "figma_groups": [
+        "Agent card"
+      ],
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+      "finding_ids": [
+        "CARD-001",
+        "CARD-002",
+        "CARD-003",
+        "CARD-004",
+        "CARD-005",
+        "CARD-006",
+        "CARD-007",
+        "CARD-008",
+        "CARD-009",
+        "CARD-010",
+        "CARD-011",
+        "CARD-012",
+        "CARD-013",
+        "CARD-014",
+        "CARD-015",
+        "CARD-016",
+        "CARD-017",
+        "CARD-018",
+        "CARD-019",
+        "CARD-020",
+        "CARD-021",
+        "CARD-022",
+        "CARD-023",
+        "CARD-024",
+        "CARD-025",
+        "CARD-026",
+        "CARD-027",
+        "CARD-028",
+        "CARD-029",
+        "CARD-030",
+        "CARD-031",
+        "CARD-032",
+        "CARD-033",
+        "CARD-034",
+        "CARD-035",
+        "CARD-036",
+        "CARD-037",
+        "CARD-038",
+        "CARD-039",
+        "CARD-040",
+        "CARD-041",
+        "CARD-042",
+        "CARD-043",
+        "CARD-044",
+        "CARD-045",
+        "CARD-046"
+      ],
+      "ui_content_or_feature_ids": [
+        "CARD-001",
+        "CARD-002",
+        "CARD-003",
+        "CARD-004",
+        "CARD-005",
+        "CARD-009",
+        "CARD-011",
+        "CARD-012",
+        "CARD-013",
+        "CARD-015",
+        "CARD-016",
+        "CARD-017",
+        "CARD-019",
+        "CARD-021",
+        "CARD-023",
+        "CARD-026",
+        "CARD-027",
+        "CARD-029",
+        "CARD-030",
+        "CARD-033",
+        "CARD-034",
+        "CARD-037",
+        "CARD-043",
+        "CARD-046"
+      ],
+      "functional_ids": [
+        "CARD-007",
+        "CARD-008",
+        "CARD-038",
+        "CARD-039",
+        "CARD-040",
+        "CARD-041",
+        "CARD-042",
+        "CARD-044",
+        "CARD-045"
+      ],
+      "decision_or_verification_ids": [
+        "CARD-006",
+        "CARD-010",
+        "CARD-014",
+        "CARD-018",
+        "CARD-020",
+        "CARD-022",
+        "CARD-024",
+        "CARD-025",
+        "CARD-028",
+        "CARD-031",
+        "CARD-032",
+        "CARD-035",
+        "CARD-036"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/22-agent-cards-complete/review.html",
+        "docs/ui-audit/mobile/segments/35-merchant-setup-confirmation/review.html",
+        "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.html"
+      ],
+      "current_part": "Complete secure card display and return owning flow",
+      "next_part": "Profile media and avatar handoffs after secure-display review",
+      "part_review": "docs/ui-audit/mobile/segments/36-secure-card-display-return/review.json",
+      "contract_exception_ids": [
+        "CARD-006",
+        "CARD-007",
+        "CARD-010",
+        "CARD-014",
+        "CARD-018",
+        "CARD-020",
+        "CARD-021",
+        "CARD-022",
+        "CARD-024",
+        "CARD-025",
+        "CARD-028",
+        "CARD-031",
+        "CARD-032",
+        "CARD-035",
+        "CARD-036"
+      ],
+      "remaining_scope_ids": [
+        "CARD-006",
+        "CARD-035"
+      ],
+      "remaining_scope_note": "Dedicated secure-provider designs and actual native/provider acceptance;not a claim that sensitive data belongs on ordinary card faces."
+    },
+    {
+      "order": 12,
+      "segment": "Approval Center",
+      "figma_groups": [
+        "Approval Center",
+        "Approval Center(Biometric Verification)"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "finding_ids": [
+        "APR-001",
+        "APR-002",
+        "APR-003",
+        "APR-004",
+        "APR-005",
+        "APR-006",
+        "APR-007",
+        "APR-008",
+        "APR-009",
+        "APR-010",
+        "APR-011",
+        "APR-012",
+        "APR-013",
+        "APR-014",
+        "APR-015",
+        "APR-016",
+        "APR-017",
+        "APR-018",
+        "APR-019",
+        "APR-020",
+        "APR-021",
+        "APR-022",
+        "APR-023",
+        "APR-024",
+        "APR-025",
+        "APR-026",
+        "APR-027",
+        "APR-028",
+        "APR-029",
+        "APR-030",
+        "APR-031",
+        "APR-032",
+        "APR-033",
+        "APR-034"
+      ],
+      "ui_content_or_feature_ids": [
+        "APR-001",
+        "APR-002",
+        "APR-003",
+        "APR-004",
+        "APR-005",
+        "APR-006",
+        "APR-007",
+        "APR-008",
+        "APR-009",
+        "APR-010",
+        "APR-011",
+        "APR-012",
+        "APR-027",
+        "APR-028"
+      ],
+      "functional_ids": [
+        "APR-014",
+        "APR-016",
+        "APR-019",
+        "APR-020",
+        "APR-021",
+        "APR-032",
+        "APR-033",
+        "APR-034"
+      ],
+      "decision_or_verification_ids": [
+        "APR-013",
+        "APR-015",
+        "APR-017",
+        "APR-018",
+        "APR-022",
+        "APR-023",
+        "APR-024",
+        "APR-025",
+        "APR-026",
+        "APR-029",
+        "APR-030",
+        "APR-031"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/23-approval-center-complete/review.html"
+      ],
+      "current_part": "Complete Approval Center feed,details,decision,authentication and recovery flows",
+      "next_part": "Notifications after Approval Center review",
+      "part_review": "docs/ui-audit/mobile/segments/23-approval-center-complete/review.json",
+      "contract_exception_ids": [
+        "APR-003",
+        "APR-009",
+        "APR-010",
+        "APR-011",
+        "APR-013",
+        "APR-014",
+        "APR-015",
+        "APR-016",
+        "APR-017",
+        "APR-018",
+        "APR-022",
+        "APR-023",
+        "APR-024",
+        "APR-025",
+        "APR-026",
+        "APR-029",
+        "APR-030"
+      ],
+      "remaining_scope_ids": []
+    },
+    {
+      "order": 13,
+      "segment": "Notifications",
+      "figma_groups": [
+        "Notification"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "finding_ids": [
+        "NTF-001",
+        "NTF-002",
+        "NTF-003",
+        "NTF-004",
+        "NTF-005",
+        "NTF-006",
+        "NTF-007",
+        "NTF-008",
+        "NTF-009",
+        "NTF-010",
+        "NTF-011",
+        "NTF-012",
+        "NTF-013",
+        "NTF-014",
+        "NTF-015",
+        "NTF-016",
+        "NTF-017",
+        "NTF-018",
+        "NTF-019",
+        "NTF-020",
+        "NTF-021",
+        "NTF-022",
+        "NTF-023",
+        "NTF-024",
+        "NTF-025",
+        "NTF-026"
+      ],
+      "ui_content_or_feature_ids": [
+        "NTF-001",
+        "NTF-002",
+        "NTF-003",
+        "NTF-004",
+        "NTF-008",
+        "NTF-009",
+        "NTF-010",
+        "NTF-011",
+        "NTF-012",
+        "NTF-013",
+        "NTF-014",
+        "NTF-015",
+        "NTF-023"
+      ],
+      "functional_ids": [
+        "NTF-005",
+        "NTF-016",
+        "NTF-017",
+        "NTF-024",
+        "NTF-025",
+        "NTF-026"
+      ],
+      "decision_or_verification_ids": [
+        "NTF-006",
+        "NTF-007",
+        "NTF-018",
+        "NTF-019",
+        "NTF-020",
+        "NTF-021",
+        "NTF-022"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/24-notifications-complete/review.html"
+      ],
+      "current_part": "Complete permission introduction,feed,read/count/recovery and owned notification destination flows",
+      "next_part": "Wallet after Notifications review",
+      "part_review": "docs/ui-audit/mobile/segments/24-notifications-complete/review.json",
+      "contract_exception_ids": [
+        "NTF-006",
+        "NTF-015",
+        "NTF-019",
+        "NTF-020",
+        "NTF-021",
+        "NTF-022"
+      ],
+      "remaining_scope_ids": []
+    },
+    {
+      "order": 14,
+      "segment": "Wallet",
+      "figma_groups": [
+        "Wallet"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "finding_ids": [
+        "WAL-001",
+        "WAL-002",
+        "WAL-003",
+        "WAL-004",
+        "WAL-005",
+        "WAL-006",
+        "WAL-007",
+        "WAL-008",
+        "WAL-009",
+        "WAL-010",
+        "WAL-011",
+        "WAL-012",
+        "WAL-013",
+        "WAL-014",
+        "WAL-015",
+        "WAL-016",
+        "WAL-017",
+        "WAL-018",
+        "WAL-019",
+        "WAL-020",
+        "WAL-021",
+        "WAL-022",
+        "WAL-023",
+        "WAL-024",
+        "WAL-025",
+        "WAL-026",
+        "WAL-027",
+        "WAL-028",
+        "WAL-029",
+        "WAL-030",
+        "WAL-031",
+        "WAL-032",
+        "WAL-033",
+        "WAL-034",
+        "WAL-035",
+        "WAL-036",
+        "WAL-037",
+        "WAL-038",
+        "WAL-039",
+        "WAL-040",
+        "WAL-041"
+      ],
+      "ui_content_or_feature_ids": [
+        "WAL-001",
+        "WAL-002",
+        "WAL-003",
+        "WAL-005",
+        "WAL-006",
+        "WAL-011",
+        "WAL-013",
+        "WAL-015",
+        "WAL-016",
+        "WAL-017",
+        "WAL-019",
+        "WAL-021",
+        "WAL-022",
+        "WAL-026",
+        "WAL-027",
+        "WAL-028",
+        "WAL-030",
+        "WAL-031",
+        "WAL-032",
+        "WAL-033",
+        "WAL-035"
+      ],
+      "functional_ids": [
+        "WAL-007",
+        "WAL-008",
+        "WAL-018",
+        "WAL-020",
+        "WAL-023",
+        "WAL-024",
+        "WAL-038",
+        "WAL-039",
+        "WAL-040",
+        "WAL-041"
+      ],
+      "decision_or_verification_ids": [
+        "WAL-004",
+        "WAL-009",
+        "WAL-010",
+        "WAL-012",
+        "WAL-014",
+        "WAL-025",
+        "WAL-029",
+        "WAL-034",
+        "WAL-036",
+        "WAL-037"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/25-wallet-complete/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/25-wallet-complete/review.json",
+      "current_part": "Complete Wallet,funding,withdrawal,bank accounts,budget,allocations,analytics and categories",
+      "next_part": "Transactions and Receipts after Wallet review",
+      "contract_exception_ids": [
+        "WAL-004",
+        "WAL-010",
+        "WAL-011",
+        "WAL-012",
+        "WAL-014",
+        "WAL-016",
+        "WAL-020",
+        "WAL-023",
+        "WAL-025",
+        "WAL-029",
+        "WAL-036",
+        "WAL-037"
+      ],
+      "remaining_scope_ids": []
+    },
+    {
+      "order": 15,
+      "segment": "Transactions and Receipts",
+      "figma_groups": [
+        "Transaction",
+        "Transaction Deails/ Receipt"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "finding_ids": [
+        "TXN-001",
+        "TXN-002",
+        "TXN-003",
+        "TXN-004",
+        "TXN-005",
+        "TXN-006",
+        "TXN-007",
+        "TXN-008",
+        "TXN-009",
+        "TXN-010",
+        "TXN-011",
+        "TXN-012",
+        "TXN-013",
+        "TXN-014",
+        "TXN-015",
+        "TXN-016",
+        "TXN-017",
+        "TXN-018",
+        "TXN-019",
+        "TXN-020",
+        "TXN-021",
+        "TXN-022",
+        "TXN-023",
+        "TXN-024",
+        "TXN-025",
+        "TXN-026",
+        "TXN-027",
+        "TXN-028",
+        "TXN-029",
+        "TXN-030",
+        "TXN-031",
+        "TXN-032"
+      ],
+      "ui_content_or_feature_ids": [
+        "TXN-001",
+        "TXN-003",
+        "TXN-004",
+        "TXN-005",
+        "TXN-007",
+        "TXN-010",
+        "TXN-011",
+        "TXN-014",
+        "TXN-015",
+        "TXN-016",
+        "TXN-018",
+        "TXN-019",
+        "TXN-020"
+      ],
+      "functional_ids": [
+        "TXN-012",
+        "TXN-013",
+        "TXN-024",
+        "TXN-030",
+        "TXN-031",
+        "TXN-032"
+      ],
+      "decision_or_verification_ids": [
+        "TXN-002",
+        "TXN-006",
+        "TXN-008",
+        "TXN-009",
+        "TXN-017",
+        "TXN-021",
+        "TXN-022",
+        "TXN-023",
+        "TXN-025",
+        "TXN-026",
+        "TXN-027",
+        "TXN-028",
+        "TXN-029"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/26-transactions-receipts-complete/review.json",
+      "current_part": "Complete feed,search/filters,all supplied detail kinds,receipt/image/PDF/help and owned record recovery",
+      "next_part": "Profile and Settings after this review",
+      "contract_exception_ids": [
+        "TXN-002",
+        "TXN-007",
+        "TXN-008",
+        "TXN-009",
+        "TXN-014",
+        "TXN-017",
+        "TXN-019",
+        "TXN-021",
+        "TXN-022",
+        "TXN-023",
+        "TXN-027",
+        "TXN-028",
+        "TXN-029"
+      ],
+      "remaining_scope_ids": [
+        "TXN-019"
+      ],
+      "asset_follow_up_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json"
+    },
+    {
+      "order": 16,
+      "segment": "Profile and Settings",
+      "figma_groups": [
+        "Profilr/Setting"
+      ],
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+      "finding_ids": [
+        "PRF-001",
+        "PRF-002",
+        "PRF-003",
+        "PRF-004",
+        "PRF-005",
+        "PRF-006",
+        "PRF-007",
+        "PRF-008",
+        "PRF-009",
+        "PRF-010",
+        "PRF-011",
+        "PRF-012",
+        "PRF-013",
+        "PRF-014",
+        "PRF-015",
+        "PRF-016",
+        "PRF-017",
+        "PRF-018",
+        "PRF-019",
+        "PRF-020",
+        "PRF-021",
+        "PRF-022",
+        "PRF-023",
+        "PRF-024",
+        "PRF-025",
+        "PRF-026",
+        "PRF-027",
+        "PRF-028",
+        "PRF-029",
+        "PRF-030",
+        "PRF-031",
+        "PRF-032",
+        "PRF-033",
+        "PRF-034",
+        "PRF-035",
+        "PRF-036",
+        "PRF-037",
+        "PRF-038",
+        "PRF-039",
+        "PRF-040",
+        "PRF-041",
+        "PRF-042",
+        "PRF-043",
+        "PRF-044",
+        "PRF-045",
+        "PRF-046",
+        "PRF-047",
+        "PRF-048",
+        "PRF-049",
+        "PRF-050",
+        "PRF-051",
+        "PRF-052",
+        "PRF-053",
+        "PRF-054"
+      ],
+      "ui_content_or_feature_ids": [
+        "PRF-001",
+        "PRF-002",
+        "PRF-003",
+        "PRF-004",
+        "PRF-007",
+        "PRF-008",
+        "PRF-009",
+        "PRF-012",
+        "PRF-014",
+        "PRF-015",
+        "PRF-017",
+        "PRF-018",
+        "PRF-019",
+        "PRF-021",
+        "PRF-022",
+        "PRF-023",
+        "PRF-025",
+        "PRF-026",
+        "PRF-028",
+        "PRF-029",
+        "PRF-031",
+        "PRF-033",
+        "PRF-035",
+        "PRF-036",
+        "PRF-045",
+        "PRF-049",
+        "PRF-054"
+      ],
+      "functional_ids": [
+        "PRF-005",
+        "PRF-024",
+        "PRF-030",
+        "PRF-040",
+        "PRF-041",
+        "PRF-042",
+        "PRF-043",
+        "PRF-044",
+        "PRF-046",
+        "PRF-047",
+        "PRF-048",
+        "PRF-050",
+        "PRF-051",
+        "PRF-052",
+        "PRF-053"
+      ],
+      "decision_or_verification_ids": [
+        "PRF-006",
+        "PRF-010",
+        "PRF-011",
+        "PRF-013",
+        "PRF-016",
+        "PRF-020",
+        "PRF-027",
+        "PRF-032",
+        "PRF-034",
+        "PRF-037",
+        "PRF-038",
+        "PRF-039"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/27-profile-settings-complete/review.html",
+        "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.html",
+        "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.html",
+        "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+      "current_part": "Profile appearance and preferences",
+      "next_part": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started.",
+      "contract_exception_ids": [
+        "PRF-002",
+        "PRF-006",
+        "PRF-010",
+        "PRF-011",
+        "PRF-013",
+        "PRF-016",
+        "PRF-020",
+        "PRF-021",
+        "PRF-022",
+        "PRF-025",
+        "PRF-027",
+        "PRF-028",
+        "PRF-031",
+        "PRF-032",
+        "PRF-034",
+        "PRF-035",
+        "PRF-037",
+        "PRF-038",
+        "PRF-039"
+      ],
+      "remaining_scope_ids": [
+        "PRF-035",
+        "PRF-039"
+      ],
+      "asset_follow_up_review": "docs/ui-audit/mobile/segments/31-exact-brand-wordmark/review.json",
+      "support_follow_up": {
+        "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/review.json",
+        "canonical_findings": 478,
+        "all_475_prior_objects_exact": true,
+        "finding_ids": [
+          "PRF-044",
+          "PRF-045",
+          "PRF-046",
+          "PRF-034",
+          "PRF-040",
+          "PRF-041"
+        ],
+        "reference_scope": "Help_exact_ticket_contact_states_related_profile_patterns",
+        "references": [
+          {
+            "name": "Help & support",
+            "node": "1764:23289",
+            "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23289",
+            "size": [
+              390,
+              1046
+            ],
+            "minimum_height": 847,
+            "radius": 16,
+            "background": "#141313",
+            "scope": "Exact Help reference;ticket/form/reply states use related profile patterns. Dedicated ticket/reply designs not identified in the inspected profile inventory.",
+            "evidence": "reference/help-support-figma.jpg"
+          }
+        ]
+      },
+      "media_follow_up": {
+        "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+        "review": "docs/ui-audit/mobile/segments/37-profile-media-avatar/review.json",
+        "canonical_findings": 487,
+        "all_484_prior_objects_exact": true,
+        "finding_ids": [
+          "PRF-047",
+          "PRF-048",
+          "PRF-049",
+          "PRF-040",
+          "PRF-041"
+        ],
+        "reference_scope": "exact_edit_profile_entry_related_media_editor_states",
+        "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started."
+      },
+      "appearance_preferences_follow_up": {
+        "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+        "review": "docs/ui-audit/mobile/segments/38-profile-appearance-preferences/review.json",
+        "canonical_findings": 492,
+        "all_487_prior_objects_exact": true,
+        "finding_ids": [
+          "PRF-050",
+          "PRF-051",
+          "PRF-052",
+          "PRF-053",
+          "PRF-054",
+          "PRF-007",
+          "PRF-016",
+          "PRF-040",
+          "PRF-041"
+        ],
+        "reference_scope": "exact_appearance_language_notifications_related_feedback_light_native_states",
+        "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started."
+      }
+    },
+    {
+      "order": 17,
+      "segment": "Mobile integration and final sign-off",
+      "figma_groups": [
+        "Cross-segment mobile shell and platform entry"
+      ],
+      "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation",
+      "finding_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009"
+      ],
+      "ui_content_or_feature_ids": [
+        "INT-001",
+        "INT-004"
+      ],
+      "functional_ids": [
+        "INT-002",
+        "INT-003",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008"
+      ],
+      "decision_or_verification_ids": [
+        "INT-009"
+      ],
+      "review_unit": "screen_segment",
+      "evidence_batches": [
+        "docs/ui-audit/mobile/segments/28-mobile-integration-signoff/review.html",
+        "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.html"
+      ],
+      "part_review": "docs/ui-audit/mobile/segments/30-pre-release-app-links/review.json",
+      "current_part": "Pre-release exact read-only public links and website fallback",
+      "remaining_scope_ids": [
+        "INT-009"
+      ],
+      "next_part": "Deferred signing,association publication/deployment and native OS acceptance",
+      "readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+      "readiness_status": "INT-009_open_pending_details_no_runtime_changes"
+    }
+  ],
+  "global_components": "Change shared widgets only when needed for the active segment, with all affected consumers checked. Cross-cut categories are dependency references, not execution order.",
+  "all_original_finding_ids_retained": true,
+  "original_record_count": 387,
+  "additional_current_review_items": [
+    {
+      "id": "ENTRY-R01",
+      "kind": "design_question",
+      "area": "Orange Splash caption contrast",
+      "status": "implemented_verified",
+      "detail": "White text with subtle orange-brown backing gives5.51:1–8.10:1 endpoint contrast; regression test checks both stops at least4.5:1."
+    },
+    {
+      "id": "ENTRY-R02",
+      "kind": "native_verification",
+      "area": "Native launch and system UI",
+      "status": "android_verified_ios_runtime_pending",
+      "detail": "Native launch uses the same generated gradient for iOS/legacy Android, with orange Android12+ system splash and matching Android NormalTheme fallback. Android emulator verifies cold-start entry flow and system UI. iOS runtime and physical-device startup performance are not certified."
+    },
+    {
+      "id": "AUTH-015",
+      "kind": "implementation_flow_gap",
+      "area": "Repeated Signup keyboard submission",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "AUTH-016",
+      "kind": "implementation_flow_gap",
+      "area": "Missing or malformed registration token leaves Signup stuck",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-016",
+      "kind": "implementation_flow_gap",
+      "area": "Duplicate requests and mutable pending form",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-017",
+      "kind": "implementation_flow_gap",
+      "area": "Resend failure, concurrency and elapsed background time",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-018",
+      "kind": "implementation_flow_gap",
+      "area": "Pasted and autofilled reset codes truncated",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-019",
+      "kind": "implementation_flow_gap",
+      "area": "Recovery back and restart paths",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-020",
+      "kind": "implementation_flow_gap",
+      "area": "Unconfirmed send response and malformed reset ticket",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-021",
+      "kind": "implementation_flow_gap",
+      "area": "New-password length differs from API contract",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "FGP-022",
+      "kind": "implementation_flow_gap",
+      "area": "Reset ticket decoded twice by the production route",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "AUTH-R01",
+      "kind": "implementation_follow_up",
+      "segment": "Login & Signup",
+      "area": "API length limits and Unicode lengths in entry forms",
+      "status": "open_outside_current_segment",
+      "detail": "The shared Validators.email/password helpers and entry-screen name validation do not fully enforce backend email254/name255/password128 maxima; Signup minimum length also counts UTF16 code units instead of Unicode scalar characters. Recovery now has scoped contract-aligned checks. Review Login/Signup/shared verification validation in a separate scoped follow-up; do not silently change later segments.",
+      "evidence": [
+        "lib/core/utils/validators.dart",
+        "lib/features/auth/presentation/login_screen.dart",
+        "lib/features/auth/presentation/sign_up_screen.dart",
+        "Bonde-Backend/src/modules/auth/auth.dto.ts"
+      ]
+    },
+    {
+      "id": "VFY-018",
+      "kind": "implementation_flow_gap",
+      "area": "Unconfirmed verification replies and outdated test contract",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-019",
+      "kind": "implementation_flow_gap",
+      "area": "Resend races, failed-send cooldown and elapsed background time",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-020",
+      "kind": "implementation_flow_gap",
+      "area": "Full pasted/autofilled codes truncated",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-021",
+      "kind": "implementation_flow_gap",
+      "area": "Spent email code reused after automatic sign-in/MFA failure",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-022",
+      "kind": "implementation_flow_gap",
+      "area": "Recipient correction and safe verification exits",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-023",
+      "kind": "implementation_flow_gap",
+      "area": "Formatted international phone input rejected",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-024",
+      "kind": "implementation_flow_gap",
+      "area": "Invalid recipient deep links and editable pending input",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "VFY-025",
+      "kind": "implementation_flow_gap",
+      "area": "Foreground verification could strand a stale session after profile refresh failure",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-027",
+      "kind": "implementation_flow_gap",
+      "area": "Duplicate setup Continue navigation",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-028",
+      "kind": "implementation_flow_gap",
+      "area": "Shrunk card text and inaccessible selection state",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-029",
+      "kind": "implementation_flow_gap",
+      "area": "Optional setup system Back exit",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-030",
+      "kind": "implementation_flow_gap",
+      "area": "Scan attempt ownership and late callbacks",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-031",
+      "kind": "implementation_flow_gap",
+      "area": "Background/covered-route prompts and result presentation",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-032",
+      "kind": "implementation_flow_gap",
+      "area": "Retry ownership and accessible dismissed-failure recovery",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-033",
+      "kind": "implementation_flow_gap",
+      "area": "Misleading camera/progress and pending-state copy",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-034",
+      "kind": "implementation_flow_gap",
+      "area": "Server/local enrollment reconciliation after partial failure",
+      "status": "pending_native_enrollment_part"
+    },
+    {
+      "id": "BIO-035",
+      "kind": "implementation_flow_gap",
+      "area": "Result-sheet primary action can pop more than once",
+      "status": "confirmed_reproduced_and_implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-036",
+      "kind": "implementation_flow_gap",
+      "area": "Result control accessibility and system insets",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-037",
+      "kind": "implementation_flow_gap",
+      "area": "Result callback timing and owner lifetime",
+      "status": "implemented_pending_visual_review"
+    },
+    {
+      "id": "BIO-038",
+      "kind": "implementation_flow_gap",
+      "area": "Native prompt ownership and stale retry intent",
+      "status": "implemented_pending_visual_review_native_prompt_verification"
+    },
+    {
+      "id": "BIO-039",
+      "kind": "implementation_flow_gap",
+      "area": "Acknowledged native stop with missing authentication callback",
+      "status": "android_native_verified_pending_visual_review_ios_physical_pending"
+    },
+    {
+      "id": "PSC-024",
+      "kind": "implementation_flow_gap",
+      "area": "Already-existing passcode response releases the session without verification",
+      "status": "create_confirm_implemented_pending_visual_review"
+    },
+    {
+      "id": "PSC-025",
+      "kind": "implementation_flow_gap",
+      "area": "Uncertain saving, input ownership and post-save continuation recovery",
+      "status": "create_confirm_implemented_pending_visual_review"
+    },
+    {
+      "id": "PSC-026",
+      "kind": "implementation_flow_gap",
+      "area": "Native fallback ignores enrollment policy and can hand off an empty PIN",
+      "status": "entry_implemented_pending_visual_native_review"
+    },
+    {
+      "id": "PSC-027",
+      "kind": "implementation_flow_gap",
+      "area": "Mounted but abandoned Entry results retain unlock/callback authority",
+      "status": "entry_implemented_pending_visual_native_review"
+    },
+    {
+      "id": "PSC-028",
+      "kind": "implementation_flow_gap",
+      "area": "PIN validation infers success from HTTP completion without confirmation body",
+      "status": "entry_implemented_pending_visual_native_review"
+    },
+    {
+      "id": "PSC-029",
+      "segment": "Passcode",
+      "area": "Success dismissal can pop its presenter and completes before reverse transition",
+      "status": "success_implemented_pending_visual_review"
+    },
+    {
+      "id": "PSC-030",
+      "segment": "Passcode",
+      "area": "Post-save handoff resumes after visibility loss and consumes capability errors",
+      "status": "success_implemented_pending_visual_review"
+    },
+    {
+      "id": "KYC-018",
+      "kind": "implementation_flow_gap",
+      "area": "KYC initiation can outlive its entry owner",
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "KYC-019",
+      "kind": "implementation_flow_gap",
+      "area": "Settings verification entry is missing and Profile copy suggests unsupported NIN banking",
+      "status": "kyc_entry_implemented_pending_visual_review"
+    },
+    {
+      "id": "KYC-020",
+      "kind": "implementation_flow_gap",
+      "area": "Incomplete customer data is inferred as a fresh banking setup",
+      "status": "legacy_handoff_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "KYC-021",
+      "kind": "implementation_flow_gap",
+      "area": "Readiness and caller continuation outlive their original owner",
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "KYC-022",
+      "kind": "implementation_flow_gap",
+      "area": "Duplicate banking form and incomplete profile prefilling",
+      "status": "unified_banking_details_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-027",
+      "kind": "implementation_flow_gap",
+      "area": "Header and reminder continuations outlive their original Home intent",
+      "status": "home_header_balance_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-028",
+      "kind": "implementation_flow_gap",
+      "area": "Disposed Home requests can still publish into the shared feed",
+      "status": "home_header_balance_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-029",
+      "kind": "implementation_flow_gap",
+      "area": "Activity bypasses owned navigation and shortcut callbacks can outlive Home",
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-030",
+      "kind": "implementation_flow_gap",
+      "area": "Labelled quick-action semantics omit the button role",
+      "status": "home_quick_actions_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-031",
+      "kind": "implementation_flow_gap",
+      "area": "Recent activity handoffs bypass the live Home owner",
+      "status": "home_screen_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "HOM-032",
+      "kind": "implementation_flow_gap",
+      "area": "Deferred Home media-entry intention lacks route/session ownership",
+      "status": "home_screen_implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "AI-036",
+      "kind": "implementation_flow_gap",
+      "area": "Ongoing assistant actions continue after route/session abandonment",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions"
+    },
+    {
+      "id": "AI-037",
+      "kind": "implementation_flow_gap",
+      "area": "Billing failure is presented as exhausted AI credits",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions"
+    },
+    {
+      "id": "AI-038",
+      "kind": "implementation_flow_gap",
+      "area": "Saving a checkout address does not attach its purchase snapshot",
+      "status": "implemented_pending_visual_native_live_review_with_integration_exceptions"
+    },
+    {
+      "id": "AI-039",
+      "kind": "visual_difference",
+      "area": "Missing Naira glyph in AI quotes and bill totals",
+      "status": "implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "CARD-038",
+      "kind": "implementation_flow_gap",
+      "area": "Card action continuations and duplicate intents outlive the original route",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "CARD-039",
+      "kind": "implementation_flow_gap",
+      "area": "Shared card reads lack screen/session ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "CARD-040",
+      "kind": "implementation_flow_gap",
+      "area": "Secure provider frame remains available after session replacement or route cover",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "APR-032",
+      "kind": "implementation_flow_gap",
+      "area": "Approval continuations and delayed reads lack route/session lifetime ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "APR-033",
+      "kind": "implementation_flow_gap",
+      "area": "Approval financial commands drop ownership and ignore operation outcome",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "APR-034",
+      "kind": "implementation_flow_gap",
+      "area": "Incomplete approval payloads manufacture actionable defaults",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "NTF-024",
+      "kind": "implementation_flow_gap",
+      "area": "Permission callbacks outlive their route and account intent",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "NTF-025",
+      "kind": "implementation_flow_gap",
+      "area": "Push destinations and private feedback lack complete lifecycle ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "NTF-026",
+      "kind": "implementation_flow_gap",
+      "area": "Concurrent reads, paging and filter failures can misrepresent server state",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-038",
+      "kind": "implementation_flow_gap",
+      "area": "Wallet continuations and private reads lack route/session ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-039",
+      "kind": "implementation_flow_gap",
+      "area": "Wallet financial commands lose the active request scope",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-040",
+      "kind": "implementation_flow_gap",
+      "area": "Verification and result identity mismatches can appear successful",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "WAL-041",
+      "kind": "implementation_flow_gap",
+      "area": "Read failures become empty or zero financial state",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "TXN-030",
+      "kind": "implementation_flow_gap",
+      "area": "Transaction reads and navigation lack record/session ownership",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "TXN-031",
+      "kind": "implementation_flow_gap",
+      "area": "Receipt sharing outlives the original record and route",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "TXN-032",
+      "kind": "implementation_flow_gap",
+      "area": "Present-day card state is substituted for historical transaction facts",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-040",
+      "kind": "implementation_flow_gap",
+      "area": "Private account reads, avatar and preference continuations outlive their owner",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-041",
+      "kind": "implementation_flow_gap",
+      "area": "Profile navigation and async actions lack one originating intent",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-042",
+      "kind": "implementation_flow_gap",
+      "area": "Billing action lifetime and recovery can duplicate or misattribute a purchase",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-043",
+      "kind": "implementation_flow_gap",
+      "area": "Record changes reuse cached Profile subflow state",
+      "status": "implemented_pending_visual_native_live_review_with_contract_exceptions"
+    },
+    {
+      "id": "INT-001",
+      "kind": "implementation_flow_gap",
+      "area": "App root suppresses the audited accessibility scale",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-002",
+      "kind": "implementation_flow_gap",
+      "area": "Restoration and unlock discard protected read destinations",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-003",
+      "kind": "implementation_flow_gap",
+      "area": "Retained tabs remain retired after account replacement",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-004",
+      "kind": "implementation_flow_gap",
+      "area": "Unavailable-route fallback exposes URI data and can overflow",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-005",
+      "kind": "implementation_flow_gap",
+      "area": "Central quick actions continue after their originating session retires",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-006",
+      "kind": "implementation_flow_gap",
+      "area": "Late push unregister can send logout for a replacement session",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-007",
+      "kind": "implementation_flow_gap",
+      "area": "Old authenticated requests and refresh retries can cross sessions",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-008",
+      "kind": "implementation_flow_gap",
+      "area": "Concurrent token saves and cleanup can interleave",
+      "status": "implemented_verified_pending_visual_native_provider_release_gates"
+    },
+    {
+      "id": "INT-009",
+      "kind": "implementation_flow_gap",
+      "area": "Public OS app/universal links lack platform registration",
+      "status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation"
+    },
+    {
+      "id": "AI-040",
+      "kind": "implementation_flow_gap",
+      "area": "Discovery selection bypasses sourced item details",
+      "status": "implemented_pending_visual_native_live_review"
+    },
+    {
+      "id": "AI-041",
+      "kind": "implementation_flow_gap",
+      "area": "Service-order destinations and read recovery",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "AI-042",
+      "kind": "confirmed_difference",
+      "area": "Service-order receipt presentation and source metadata",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "AI-043",
+      "kind": "implementation_flow_gap",
+      "area": "Bill reminders save at an undisclosed fixed time",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-044",
+      "kind": "implementation_flow_gap",
+      "area": "Support creation discards the returned request identity",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-045",
+      "kind": "confirmed_difference",
+      "area": "Support details and reply feedback lack explicit recovery context",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-046",
+      "kind": "implementation_flow_gap",
+      "area": "Support history errors hide FAQ and contact entry",
+      "status": "implemented_pending_visual_native_backend_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-041",
+      "kind": "implementation_flow_gap",
+      "area": "Merchant setup can adopt a replaced account or session",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-042",
+      "kind": "implementation_flow_gap",
+      "area": "Merchant setup allows actions after failed or uncertain reads",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-043",
+      "kind": "confirmed_difference",
+      "area": "Merchant setup lacks explicit state hierarchy and identity-review controls",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-044",
+      "kind": "implementation_flow_gap",
+      "area": "Secure display initialization and provider failures lack bounded recovery",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-045",
+      "kind": "implementation_flow_gap",
+      "area": "Queued secure display and session lifetime are not bound at request time",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "CARD-046",
+      "kind": "confirmed_difference",
+      "area": "Secure display state hierarchy and return handoff are incomplete",
+      "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-047",
+      "kind": "implementation_flow_gap",
+      "area": "Photo selection skips review and loses native picker ownership",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-048",
+      "kind": "implementation_flow_gap",
+      "area": "Partial avatar upload/link and refreshed return lack explicit recovery",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-049",
+      "kind": "confirmed_difference",
+      "area": "Avatar edit target, image fallback and media state hierarchy are incomplete",
+      "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions"
+    },
+    {
+      "id": "PRF-050",
+      "kind": "implementation_flow_gap",
+      "area": "Preference writes lack persistent confirmation and read-only recovery",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-051",
+      "kind": "implementation_flow_gap",
+      "area": "Regional drafts overwrite unchanged fields and Settings return stays stale",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-052",
+      "kind": "implementation_flow_gap",
+      "area": "Device push enable can falsely succeed after permission or registration failure",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-053",
+      "kind": "implementation_flow_gap",
+      "area": "Preference bootstrap and cache continuations can replace newer saved settings",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-054",
+      "kind": "confirmed_difference",
+      "area": "Preference selection states and feedback lack accessible targets and persistent hierarchy",
+      "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions"
+    },
+    {
+      "id": "PRF-055",
+      "kind": "confirmed_difference",
+      "area": "Credit pack selection",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-056",
+      "kind": "confirmed_difference",
+      "area": "Billing returns",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-057",
+      "kind": "confirmed_difference",
+      "area": "Manual renewal",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-058",
+      "kind": "confirmed_difference",
+      "area": "Purchase outcome recovery",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-059",
+      "kind": "confirmed_difference",
+      "area": "Hosted checkout",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-060",
+      "kind": "confirmed_difference",
+      "area": "Billing history recovery",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    },
+    {
+      "id": "PRF-061",
+      "kind": "confirmed_difference",
+      "area": "Currency typography",
+      "status": "implemented_locally_pending_user_visual_native_provider_acceptance"
+    }
+  ],
+  "last_implementation_review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+  "total_record_count": 499,
+  "remediation_branch": {
+    "name": "feat/mobile-figma-ui-remediation",
+    "base_ref": "main",
+    "base_commit": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "existing_work_checkpoint": "27bcb20",
+    "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
+    "audit_canonical_path": "docs/ui-audit/mobile",
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  },
+  "next_segment_review": "Combined visual/native/provider acceptance; no new reconciliation segment",
+  "review_unit": "one_consolidated_final_mobile_fix",
+  "consolidated_segment_index": "docs/ui-audit/mobile/screen-segments.md",
+  "last_readiness_review": "docs/ui-audit/mobile/segments/29-public-app-links-readiness/review.json",
+  "public_link_identity_status": "pre_release_prepared_locally_pending_signing_association_deployment_and_OS_validation",
+  "final_consolidated_fix": {
+    "manifest": "docs/ui-audit/mobile/final-mobile-fix.json",
+    "brief": "docs/ui-audit/mobile/final-mobile-fix.md",
+    "status": "implemented_locally_pending_user_visual_native_provider_acceptance",
+    "review": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.json",
+    "gallery": "docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/review.html",
+    "historical_findings": 499,
+    "new_confirmed_findings": 7,
+    "prior_canonical_objects_preserved": 492,
+    "remaining_named_local_reconciliations": 0,
+    "acceptance": "User visual approval,related-pattern design decisions,physical/iOS/native and authorized provider acceptance remain open.",
+    "signing_and_deployment": "deferred"
+  },
+  "previous_segment_workflow": [
+    "Inventory all UI and non-UI gaps across the complete screen and its states",
+    "Resolve necessary design/product ambiguities and capture the screen baseline",
+    "Implement the screen scope, including component and navigation tasks",
+    "Check responsiveness, accessibility, loading/empty/error states and route ownership",
+    "Show consolidated screen before/after, checks and explicit remaining decisions",
+    "Show the next screen scope before proceeding and wait for user review"
+  ],
+  "sequence_scope_note": "This manifest supersedes earlier next-segment suggestions. Previous review batches and sequence next_part labels are history,not separate future tasks."
+}

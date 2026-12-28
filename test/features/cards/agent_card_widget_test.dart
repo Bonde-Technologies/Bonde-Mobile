@@ -71,8 +71,8 @@ void main() {
       );
       expect(face.cardNumber, card.maskedNumber);
       expect(face.cvv, '—');
-      expect(face.onCopyCardNumber, isNull);
-      expect(face.onCopyCvv, isNull);
+      expect(face.onCopyCardNumber, isNotNull);
+      expect(face.onCopyCvv, isNotNull);
       face.onVisibilityToggled?.call(false);
       expect(revealed, isTrue);
     },

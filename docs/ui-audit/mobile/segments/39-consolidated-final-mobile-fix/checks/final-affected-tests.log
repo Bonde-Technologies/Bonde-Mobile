@@ -1,0 +1,166 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: new phone is verified even when the old number was verified
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: valid limit uses passcode-bound command and does not debit money
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: annual notice and benefits use the same catalog allowance
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: invalid amount is rejected before saving
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: invalid amount is rejected before saving
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: late profile response never renders after account replacement
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: cancel leaves the current limit unchanged
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: cancel leaves the current limit unchanged
+00:02 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_remediation_test.dart: another account profile payload is rejected
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: zero limit is allowed to block funding
+00:02 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: zero limit is allowed to block funding
+00:02 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: zero limit is allowed to block funding
+00:02 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/card_funding_limit_screen_test.dart: zero limit is allowed to block funding
+00:02 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:02 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: empty state shows the hero and the add-address card
+00:03 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:04 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:04 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: default screen creates its finance repository without a DI registration
+00:05 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:05 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:05 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:06 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:06 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:06 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: history outage keeps FAQ and contact available
+00:06 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: saving stays in the form and returns with snackbar feedback
+00:06 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: saving stays in the form and returns with snackbar feedback
+00:06 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/approval_settings_screen_test.dart: failed save reports failure and allows retry
+00:07 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:07 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:07 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:07 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:07 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:07 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: created request opens the returned ticket and Back restores Help
+00:07 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/saved_addresses_test.dart: the menu deletes an address after confirmation
+00:08 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:08 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:08 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:08 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:08 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: overlong message stays editable without sending
+00:09 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: confirmed password recovery signs out and opens the email reset flow
+00:09 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: valid Unicode subject limit uses code points without truncating the draft
+00:09 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: cancelled contact form sends nothing
+00:09 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: missing created identity returns to requests without resending
+00:10 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: cold ticket Back leads to Help before Home
+00:10 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: mismatched selected ticket never renders another request
+00:10 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: reply failure remains visible after snackbar duration and preserves draft
+00:10 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:11 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:11 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:11 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:11 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:11 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:11 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:12 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/support_handoff_test.dart: account replacement removes contact draft and blocks late handoff
+00:12 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: one pending mutation disables other choices and does not double-submit
+00:12 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: uncertain save checks read-only and failed checks never resend
+00:12 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: same-account replacement cannot apply a late preference acknowledgement
+00:12 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: route cover retires a pending preference action even after return
+00:13 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: language save is disabled until changed and only patches changed fields
+00:13 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: language choices explain fixed currency and English fallback
+00:14 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: an open regional choice list removes options after session replacement
+00:15 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:15 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:16 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:16 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:16 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:16 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:18 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:18 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:18 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:18 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:18 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:18 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:19 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:19 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:19 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: support sheet keeps empty-form validation visible until edited without sending
+00:21 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual renewal opens guidance without cancellation command
+00:22 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:23 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:23 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:23 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:23 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:24 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:24 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:25 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:26 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:26 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:26 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:26 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:26 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:27 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:27 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: selection is reviewed and never uploaded before explicit Save
+00:27 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:27 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:28 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:28 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:28 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:28 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:28 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:28 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:28 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:29 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:29 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: native picker cancellation does not mutate Profile
+00:29 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: a pending confirmation never reports failure or offers a new payment
+00:29 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing history retains a completed cancellation race
+00:29 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: expected native pause and resume retains only the opening session
+00:30 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:30 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:31 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:31 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(320.0, 568.0) with accessibility text
+00:31 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: history labels CARD without guessing another payment method
+00:31 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: same-account revision clears a reviewed photo
+00:31 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: same-account revision clears a reviewed photo
+00:32 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: same-account revision clears a reviewed photo
+00:32 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(390.0, 844.0) with accessibility text
+00:32 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(390.0, 844.0) with accessibility text
+00:32 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: background outside selection discards the local draft
+00:33 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: background outside selection discards the local draft
+00:33 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: background outside selection discards the local draft
+00:33 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(1024.0, 1366.0) with accessibility text
+00:33 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(1024.0, 1366.0) with accessibility text
+00:33 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: plan, credits and packs fit Size(1024.0, 1366.0) with accessibility text
+00:34 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: cancel while saving remains actionable and cannot link late
+00:34 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: cancel while saving remains actionable and cannot link late
+00:34 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: cancel while saving remains actionable and cannot link late
+00:35 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: cancel while saving remains actionable and cannot link late
+00:35 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: cancel while saving remains actionable and cannot link late
+00:35 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:35 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:35 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:36 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:36 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:36 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: save failure preserves review and offers explicit retry
+00:36 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: save failure preserves review and offers explicit retry
+00:36 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: save failure preserves review and offers explicit retry
+00:36 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: save failure preserves review and offers explicit retry
+00:37 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: wallet payment grants the quoted credits and opens the real transaction receipt
+00:37 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: uncertain link only checks current profile before another mutation
+00:38 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: uncertain link only checks current profile before another mutation
+00:38 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: uncertain link only checks current profile before another mutation
+00:38 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/profile_flow_test.dart: settings and notification rows include the reference subtitles
+00:38 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: acknowledged save with read failure never uploads again
+00:38 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: acknowledged save with read failure never uploads again
+00:39 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: acknowledged save with read failure never uploads again
+00:39 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: permission failure waits for native resume and preserves source choice
+00:40 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: covering the editor irreversibly discards the selected photo
+00:40 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: invalid decoded image is rejected before preparing an upload
+00:41 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: avatar edit has a complete minimum touch target and button role
+00:41 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/avatar_handoff_test.dart: square export uses the same reviewed crop and produces distinct pixels
+00:41 +164: All tests passed!

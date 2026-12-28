@@ -1,0 +1,11 @@
+{
+  "codepoint": "U+20A6",
+  "checked_cmap": {
+    "Geist-Variable.ttf": false,
+    "Inter-Variable.ttf": true
+  },
+  "fonts": {
+    "assets/fonts/Inter-Variable.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "assets/fonts/Geist-Variable.ttf": "73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659"
+  }
+}

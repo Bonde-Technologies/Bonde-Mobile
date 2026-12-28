@@ -1,439 +1,575 @@
-import 'package:bonde/core/config/app_config.dart';
-import 'package:bonde/core/config/app_globals.dart';
-import 'package:bonde/core/config/app_lock_policy.dart';
+import 'dart:async';
+
+import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/errors/api_failure.dart';
-import 'package:bonde/core/network/api_client.dart';
-import 'package:bonde/core/network/dio_provider.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/biometric_service.dart';
-import 'package:bonde/core/services/ui_feedback_service.dart';
-import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/theme/app_theme.dart';
-import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/passcode/data/passcode_repository.dart';
 import 'package:bonde/features/passcode/presentation/enter_passcode_screen.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/asset_mock.dart';
-import '../../helpers/viewport.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 
-final GetIt getIt = GetIt.instance;
-
-const AppConfig _kConfig = AppConfig(
-  apiBaseUrl: 'http://localhost:3001/api',
-  supabaseUrl: '',
-  socketUrl: '',
-  flavor: AppFlavor.dev,
-  appName: 'Bonde',
-);
-
-class _InMemoryTokenStorage implements TokenStorage {
-  @override
-  Future<void> saveTokens({
-    required String accessToken,
-    required String refreshToken,
-    required DateTime expiry,
-  }) async {}
-
-  @override
-  Future<String?> readAccessToken() async => null;
-
-  @override
-  Future<String?> readRefreshToken() async => null;
-
-  @override
-  Future<DateTime?> readExpiry() async => null;
-
-  @override
-  Future<void> clearAll() async {}
-}
-
-class _RecordingApiClient extends ApiClient {
-  _RecordingApiClient(TokenStorage tokenStorage)
-    : super(DioProvider(config: _kConfig, tokenStorage: tokenStorage));
-
-  final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
-  final List<String> postedPaths = <String>[];
-  Object? nextError;
-
-  @override
-  Future<Response<T>> post<T>(
-    String path, {
-    Object? data,
-    Map<String, dynamic>? queryParameters,
-    CancelToken? cancelToken,
-    bool showProcessing = true,
+void main() {
+  late EntryApi api;
+  late EntryBiometrics bio;
+  late EntrySession session;
+  late GoRouter router;
+  final delivered = <String>[];
+  setUp(() {
+    api = EntryApi();
+    bio = EntryBiometrics();
+    session = EntrySession();
+    delivered.clear();
+    getIt.registerSingleton<PasscodeRepository>(PasscodeRepository(api));
+    getIt.registerSingleton<BiometricService>(bio);
+  });
+  tearDown(() async {
+    bio.finish();
+    await session.close();
+    await getIt.reset();
+  });
+  Future<void> pump(
+    WidgetTester t, {
+    bool callback = true,
+    bool allow = true,
+    bool provideSession = true,
+    Size size = const Size(390, 844),
+    double scale = 1,
   }) async {
-    if (data is Map<String, dynamic>) {
-      postedBodies.add(data);
-      postedPaths.add(path);
-    }
-    final error = nextError;
-    if (error != null) throw error;
-    final result = Response<T>(
-      requestOptions: RequestOptions(path: path),
-      statusCode: 200,
-      data: <String, dynamic>{'valid': true} as T,
-    );
-    await null;
-    return result;
-  }
-}
-
-ApiFailure _serverLockout() => const ApiFailure(
-  kind: FailureKind.unauthorized,
-  statusCode: 401,
-  message: 'Passcode is incorrect',
-);
-
-class _FakeBiometricService implements BiometricService {
-  bool allowScan = false;
-  int authCalls = 0;
-  String? lastReason;
-
-  @override
-  Future<bool> isBiometricAvailable() async => allowScan;
-
-  @override
-  Future<bool> authenticate({required String reason}) async {
-    authCalls += 1;
-    lastReason = reason;
-    return allowScan;
-  }
-
-  @override
-  Future<bool> isBiometricEnabled() async => allowScan;
-
-  @override
-  Future<void> setBiometricEnabled(bool enabled) async {}
-}
-
-class _Harness {
-  _Harness() {
-    tokenStorage = _InMemoryTokenStorage();
-    apiClient = _RecordingApiClient(tokenStorage);
-    biometric = _FakeBiometricService();
-  }
-
-  late final _InMemoryTokenStorage tokenStorage;
-  late final _RecordingApiClient apiClient;
-  late final _FakeBiometricService biometric;
-
-  String? validated;
-  int validationCallbacks = 0;
-
-  late final GoRouter router;
-
-  void build({void Function(String)? onValidated}) {
+    if (callback) session.state = EntrySession.ready(unlocked: true);
+    t.view.physicalSize = size;
+    t.view.devicePixelRatio = 1;
+    t.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    addTearDown(t.view.reset);
+    mockImageAssets(t);
     router = GoRouter(
       initialLocation: AppRoutes.enterPasscode,
       routes: [
         GoRoute(
           path: AppRoutes.enterPasscode,
           builder: (_, _) => EnterPasscodeScreen(
-            onValidated:
-                onValidated ??
-                (code) {
-                  validationCallbacks++;
-                  validated = code;
-                },
+            allowBiometrics: allow,
+            onValidated: callback ? (code) => delivered.add(code) : null,
           ),
+        ),
+        GoRoute(
+          path: AppRoutes.home,
+          builder: (_, _) => const Scaffold(body: Text('HOME')),
+        ),
+        GoRoute(
+          path: '/cover',
+          builder: (_, _) => const Scaffold(body: Text('COVER')),
+        ),
+        GoRoute(
+          path: '/origin',
+          builder: (_, _) => const Scaffold(body: Text('ORIGIN')),
         ),
       ],
     );
-  }
-}
-
-void main() {
-  /// Pumps the screen, optionally at a constrained viewport and platform font
-  /// scale. Both default to the design size / scale 1.0 happy path.
-  ///
-  /// Flutter turns a `RenderFlex` overflow into a caught test-framework error,
-  /// so simply laying the screen out at these sizes *is* the overflow
-  /// assertion — there is nothing extra to assert about the pixels.
-  Future<_Harness> pumpScreen(
-    WidgetTester tester, {
-    Size? size,
-    double textScale = 1.0,
-  }) async {
-    setViewport(tester, size ?? BondeMetrics.designSize);
-    if (textScale != 1.0) setTextScale(tester, textScale);
-    mockImageAssets(tester);
-    if (!getIt.isRegistered<UiFeedbackService>()) {
-      getIt.registerLazySingleton<UiFeedbackService>(UiFeedbackService.new);
-    }
-    final harness = _Harness();
-    getIt.registerSingleton<AppConfig>(_kConfig);
-    getIt.registerLazySingleton<ApiClient>(() => harness.apiClient);
-    getIt.registerLazySingleton<PasscodeRepository>(
-      () => PasscodeRepository(harness.apiClient),
-    );
-    getIt.registerLazySingleton<BiometricService>(() => harness.biometric);
-    harness.build();
-    addTearDown(() {
-      getIt.unregister<AppConfig>();
-      getIt.unregister<ApiClient>();
-      getIt.unregister<PasscodeRepository>();
-      getIt.unregister<BiometricService>();
-    });
-
-    await tester.pumpWidget(
-      MaterialApp.router(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        routerConfig: harness.router,
+    addTearDown(router.dispose);
+    Widget app = MaterialApp.router(
+      theme: BondeTheme.dark(),
+      routerConfig: router,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(scale)),
+        child: child!,
       ),
     );
-    await tester.pump(const Duration(milliseconds: 300));
-    return harness;
+    if (provideSession) {
+      app = BlocProvider<SessionCubit>.value(value: session.cubit, child: app);
+    }
+    await t.pumpWidget(app);
+    await t.pumpAndSettle();
   }
 
-  Future<void> tapDigits(WidgetTester tester, String digits) async {
-    for (int i = 0; i < digits.length; i++) {
-      await tester.tap(find.text(digits[i]));
-      await tester.pump();
+  Future<void> digits(WidgetTester t, String code) async {
+    for (final digit in code.split('')) {
+      final f = find.byKey(ValueKey('passcode-entry-key-$digit'));
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pump();
     }
   }
 
-  Future<void> tapScan(WidgetTester tester) async {
-    await tester.tap(find.byKey(const ValueKey('passcode-scan-button')));
-    await tester.pump();
+  Future<void> scan(WidgetTester t) async {
+    final f = find.byKey(const ValueKey('passcode-scan-button'));
+    await t.ensureVisible(f);
+    await t.tap(f);
+    await t.pump();
   }
 
-  BoxDecoration dotDecoration(WidgetTester tester, int index) =>
-      tester
-              .widget<AnimatedContainer>(
-                find.byType(AnimatedContainer).at(index),
+  Color? dot(WidgetTester t, int n) =>
+      (t
+                  .widget<Container>(
+                    find.byKey(ValueKey('passcode-entry-dot-$n')),
+                  )
+                  .decoration!
+              as BoxDecoration)
+          .color;
+
+  testWidgets(
+    'reference geometry, glyphs and masked count semantics without editable input',
+    (t) async {
+      await pump(t);
+      expect(find.text('Enter Passcode'), findsOneWidget);
+      expect(find.byType(EditableText), findsNothing);
+      expect(find.byIcon(Icons.backspace_rounded), findsOneWidget);
+      expect(
+        t.getSize(find.byKey(const ValueKey('passcode-entry-key-1'))),
+        const Size(86, 86),
+      );
+      expect(
+        t.getSize(
+          find
+              .descendant(
+                of: find.byKey(const ValueKey('passcode-entry-dot-0')),
+                matching: find.byType(DecoratedBox),
               )
-              .decoration
-          as BoxDecoration;
-
-  testWidgets('renders title, reason, keypad, scan asset and back button', (
-    tester,
-  ) async {
-    await pumpScreen(tester);
-
-    expect(find.text('Enter Passcode'), findsOneWidget);
-    expect(
-      find.text('Passcode is required to complete the transaction'),
-      findsOneWidget,
-    );
-    for (final digit in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']) {
-      expect(find.text(digit), findsOneWidget);
-    }
-    final image = tester.widget<Image>(
-      find.byWidgetPredicate((w) => w is Image && w.image is AssetImage),
-    );
-    expect(
-      (image.image as AssetImage).assetName,
-      'assets/icons/passcode/scan.png',
-    );
-    expect(find.byIcon(Icons.backspace_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets(
-    'keypad stays roomier than the original without stretching on tall screens',
-    (tester) async {
-      await pumpScreen(tester, size: const Size(390, 1000));
-      final firstSpacing =
-          tester.getCenter(find.text('4')).dy -
-          tester.getCenter(find.text('1')).dy;
-      expect(firstSpacing, inExclusiveRange(90, 105));
-
-      tester.view.physicalSize = const Size(390, 1200);
-      await tester.pump();
-      final tallerSpacing =
-          tester.getCenter(find.text('4')).dy -
-          tester.getCenter(find.text('1')).dy;
-      expect(tallerSpacing, closeTo(firstSpacing, .1));
-      expect(tester.takeException(), isNull);
+              .first,
+        ),
+        const Size(16.08, 16.08),
+      );
+      final text = t.widget<Text>(find.text('1'));
+      expect(text.style!.fontFamily, 'Geist');
+      expect(text.style!.fontSize, 34.4);
+      await digits(t, '246');
+      expect(find.text('246'), findsNothing);
+      expect(
+        t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+        '3 of 4 digits entered',
+      );
     },
   );
-
-  testWidgets('a completed passcode calls the validate endpoint', (
-    tester,
-  ) async {
-    final harness = await pumpScreen(tester);
-    expect(
-      sessionLockDisabledForTesting,
-      const bool.fromEnvironment('BONDE_TEST_DISABLE_APP_LOCK'),
-    );
-
-    await tapDigits(tester, '1234');
-    await tester.pump();
-
-    expect(harness.apiClient.postedPaths, contains('/passcode/validate'));
-    expect(harness.apiClient.postedBodies.last['passcode'], '1234');
-    expect(
-      harness.apiClient.postedPaths
-          .where((p) => p == '/passcode/validate')
-          .length,
-      1,
-    );
-  });
-
   testWidgets(
-    'a valid passcode shows a green flash then resets without navigating',
-    (tester) async {
-      final harness = await pumpScreen(tester);
-
-      await tapDigits(tester, '1234');
-      await tester.pump();
-
-      // Green confirmation flash while the digits are still entered.
-      for (int i = 0; i < 4; i++) {
-        expect(dotDecoration(tester, i).color, Brand.success);
-      }
-      expect(find.text('Enter Passcode'), findsOneWidget);
-      expect(harness.validated, isNull);
-
-      // After the flash the dots reset for another attempt.
-      await tester.pump(const Duration(milliseconds: 700));
-      for (int i = 0; i < 4; i++) {
-        expect(dotDecoration(tester, i).color, Colors.transparent);
-      }
-      expect(find.text('Enter Passcode'), findsOneWidget);
-      // Still the passcode that was just verified. Resetting before invoking
-      // the callback used to hand the transaction flow an empty string.
-      expect(harness.validated, '1234');
-      expect(harness.validationCallbacks, 1);
+    'PIN callback hides biometric control even when flag and preference are enabled',
+    (t) async {
+      await pump(t);
+      expect(find.byKey(const ValueKey('passcode-scan-button')), findsNothing);
+      expect(bio.reads, 0);
+      expect(bio.checks, 0);
+      expect(bio.replies, isEmpty);
     },
   );
-
+  testWidgets('hardware keys and delete edit only the masked value', (t) async {
+    await pump(t);
+    await t.sendKeyEvent(LogicalKeyboardKey.digit2, character: '2');
+    await t.sendKeyEvent(LogicalKeyboardKey.digit4, character: '4');
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.backspace);
+    await t.pump();
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+      '1 of 4 digits entered',
+    );
+    expect(find.bySemanticsLabel('Delete last digit'), findsOneWidget);
+  });
+  testWidgets('one verified PIN is delivered once; success cannot be reused', (
+    t,
+  ) async {
+    await pump(t);
+    await digits(t, '2468');
+    expect(api.paths, hasLength(1));
+    expect(delivered, isEmpty);
+    expect(dot(t, 0), Brand.success);
+    await t.pump(const Duration(milliseconds: 700));
+    expect(delivered, ['2468']);
+    await digits(t, '1357');
+    await t.pump(const Duration(seconds: 1));
+    expect(delivered, ['2468']);
+    expect(api.paths, hasLength(1));
+    expect(session.unlocks, 0);
+  });
+  testWidgets('standalone callback still requires explicit API confirmation', (
+    t,
+  ) async {
+    await pump(t, provideSession: false);
+    await digits(t, '2468');
+    await t.pump(const Duration(milliseconds: 700));
+    expect(delivered, ['2468']);
+    expect(bio.replies, isEmpty);
+  });
   testWidgets(
-    'an invalid passcode flags the error and surfaces the server message',
-    (tester) async {
-      final harness = await pumpScreen(tester);
-      harness.apiClient.nextError = _serverLockout();
-
-      await tapDigits(tester, '1234');
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(find.text('Passcode is incorrect'), findsOneWidget);
-      for (int i = 0; i < 4; i++) {
-        expect(dotDecoration(tester, i).color, Brand.error);
-      }
-
-      // Error clears and the dots reset after a beat.
-      await tester.pump(const Duration(milliseconds: 700));
-      for (int i = 0; i < 4; i++) {
-        expect(dotDecoration(tester, i).color, Colors.transparent);
-      }
-      // Let the snackbar's auto-dismiss timer elapse.
-      await tester.pump(const Duration(seconds: 4));
+    'session unlock cannot proceed without an authenticated session owner',
+    (t) async {
+      await pump(t, callback: false, provideSession: false);
+      await digits(t, '2468');
+      expect(api.paths, isEmpty);
+      expect(bio.replies, isEmpty);
+      expect(find.text('HOME'), findsNothing);
     },
   );
-
-  testWidgets('a passed biometric scan confirms without calling validate', (
-    tester,
-  ) async {
-    final harness = await pumpScreen(tester);
-    harness.biometric.allowScan = true;
-
-    await tapScan(tester);
-    await tester.pump(const Duration(milliseconds: 300));
-
-    expect(harness.biometric.authCalls, 1);
-    expect(harness.biometric.lastReason, 'Confirm your identity to continue');
-    expect(harness.apiClient.postedPaths, isEmpty);
-    for (int i = 0; i < 4; i++) {
-      expect(dotDecoration(tester, i).color, Brand.success);
-    }
-    await tester.pump(const Duration(milliseconds: 700));
-  });
-
-  testWidgets('a failed scan shows the error state and never navigates', (
-    tester,
-  ) async {
-    final harness = await pumpScreen(tester);
-    harness.biometric.allowScan = false;
-
-    await tapScan(tester);
-    await tester.pump(const Duration(milliseconds: 300));
-
-    expect(harness.biometric.authCalls, 1);
-    expect(
-      find.text('Biometric authentication failed. Please try again.'),
-      findsOneWidget,
-    );
-    for (int i = 0; i < 4; i++) {
-      expect(dotDecoration(tester, i).color, Brand.error);
-    }
-    await tester.pump(const Duration(milliseconds: 700));
-    await tester.pump(const Duration(seconds: 4));
-  });
-
-  // This is the cold-start gate: every returning user sees it before anything
-  // else. Its keypad is a fixed 4x3 grid, which makes it the most likely place
-  // in the app to overflow — on a short viewport, in landscape, or at a large
-  // system font size.
-  group('overflow', () {
-    for (final viewport in kConstrainedViewports) {
-      testWidgets('lays out on a ${viewport.label}', (tester) async {
-        await pumpScreen(tester, size: viewport.size);
-        expect(find.text('Enter Passcode'), findsOneWidget);
-      });
-
-      for (final scale in kTextScales) {
-        testWidgets('lays out on a ${viewport.label} at ${scale.label} text', (
-          tester,
-        ) async {
-          await pumpScreen(tester, size: viewport.size, textScale: scale.scale);
-          expect(find.text('Enter Passcode'), findsOneWidget);
-        });
-      }
-    }
-
-    // The reason the keypad is pinned rather than left to scroll: on a merely
-    // short portrait screen the digits should already be on screen, so the user
-    // never has to scroll to type a passcode.
+  for (final result in [
+    <String, dynamic>{'valid': false},
+    <String, dynamic>{},
+    null,
+  ]) {
+    testWidgets('non-confirming200 result never succeeds: $result', (t) async {
+      api.result = result;
+      await pump(t);
+      await digits(t, '2468');
+      await t.pump(const Duration(seconds: 1));
+      expect(delivered, isEmpty);
+      expect(dot(t, 0), Colors.transparent);
+      expect(find.text('Identity verified'), findsNothing);
+      expect(
+        find.textContaining('Could not verify your passcode'),
+        findsOneWidget,
+      );
+    });
+  }
+  testWidgets(
+    'pending validation blocks duplicate keys/delete and is cancelable',
+    (t) async {
+      api.gate = Completer<void>();
+      await pump(t);
+      await digits(t, '2468');
+      expect(find.text('Checking passcode…'), findsOneWidget);
+      expect(
+        t
+            .widget<InkWell>(find.byKey(const ValueKey('passcode-entry-key-1')))
+            .onTap,
+        isNull,
+      );
+      api.gate!.complete();
+      await t.pumpAndSettle();
+      expect(delivered, ['2468']);
+      expect(api.paths, hasLength(1));
+    },
+  );
+  testWidgets(
+    'incorrect input clears immediately and guidance persists until fresh input',
+    (t) async {
+      api.error = const ApiFailure(
+        kind: FailureKind.unauthorized,
+        statusCode: 401,
+        code: 'PASSCODE_INVALID',
+        message: 'Invalid passcode',
+      );
+      await pump(t);
+      await digits(t, '2468');
+      await t.pump(const Duration(seconds: 2));
+      expect(
+        find.text('Incorrect passcode. Enter all four digits again.'),
+        findsOneWidget,
+      );
+      expect(delivered, isEmpty);
+      expect(
+        t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+        '0 of 4 digits entered',
+      );
+      api.error = null;
+      await digits(t, '1357');
+      await t.pump(const Duration(milliseconds: 700));
+      expect(delivered, ['1357']);
+    },
+  );
+  testWidgets(
+    'server lockout has explicit manual retry and never resets server attempts',
+    (t) async {
+      api.error = const ApiFailure(
+        kind: FailureKind.unauthorized,
+        statusCode: 401,
+        code: 'PASSCODE_LOCKED',
+        message: 'Too many failed attempts. Passcode locked for5 minutes',
+      );
+      await pump(t);
+      await digits(t, '2468');
+      expect(find.text('Try Again'), findsOneWidget);
+      expect(api.paths, hasLength(1));
+      await digits(t, '1357');
+      expect(api.paths, hasLength(1));
+      await t.ensureVisible(find.text('Try Again'));
+      await t.tap(find.text('Try Again'));
+      await t.pump();
+      expect(api.paths, hasLength(1));
+      api.error = null;
+      await digits(t, '1357');
+      await t.pump(const Duration(milliseconds: 700));
+      expect(delivered, ['1357']);
+    },
+  );
+  for (final error in <Object>[
+    const ApiFailure(kind: FailureKind.network, message: 'Offline'),
+    StateError('Unexpected transport'),
+  ]) {
     testWidgets(
-      'keeps the keypad on screen without scrolling on a small phone',
-      (tester) async {
-        await pumpScreen(tester, size: const Size(360, 640));
-
-        for (final digit in const ['1', '5', '9']) {
-          expect(find.text(digit), findsOneWidget);
-        }
-
-        final viewportHeight =
-            tester.view.physicalSize.height / tester.view.devicePixelRatio;
-        final lowest = tester.getBottomLeft(find.text('9')).dy + 38;
-        expect(
-          lowest,
-          lessThanOrEqualTo(viewportHeight),
-          reason: 'the keypad should not require scrolling on a short phone',
-        );
+      'transport failure is actionable and never authorizes: ${error.runtimeType}',
+      (t) async {
+        api.error = error;
+        await pump(t);
+        await digits(t, '2468');
+        await t.pump(const Duration(seconds: 1));
+        expect(delivered, isEmpty);
+        expect(find.textContaining('Check your connection'), findsOneWidget);
       },
     );
-
-    // Landscape is the genuinely hopeless case: the keypad alone is taller than
-    // the body. The screen must scroll rather than clip.
-    testWidgets('scrolls instead of clipping in landscape', (tester) async {
-      await pumpScreen(tester, size: const Size(640, 360));
-
-      expect(find.text('Enter Passcode'), findsOneWidget);
-
-      final scrollable = find.byType(Scrollable).first;
-      final state = tester.state<ScrollableState>(scrollable);
-      expect(
-        state.position.maxScrollExtent,
-        greaterThan(0),
-        reason: 'landscape content should overflow into a scroll view',
-      );
-
-      // And the digits are reachable by scrolling to the bottom.
-      await tester.drag(scrollable, const Offset(0, -600));
-      await tester.pumpAndSettle();
-      expect(find.text('9'), findsOneWidget);
-    });
+  }
+  for (final enabled in [false, true]) {
+    testWidgets(
+      'session scan requires preference and capability: enabled=$enabled',
+      (t) async {
+        bio.enabled = enabled;
+        await pump(t, callback: false);
+        expect(
+          find.byKey(const ValueKey('passcode-scan-button')),
+          enabled ? findsOneWidget : findsNothing,
+        );
+        expect(bio.replies, isEmpty);
+      },
+    );
+  }
+  testWidgets(
+    'unavailable device and denied preference read fail closed to PIN',
+    (t) async {
+      bio.available = false;
+      await pump(t, callback: false);
+      expect(find.byKey(const ValueKey('passcode-scan-button')), findsNothing);
+      expect(bio.replies, isEmpty);
+      await digits(t, '2468');
+      await t.pump(const Duration(milliseconds: 700));
+      expect(session.unlocks, 1);
+    },
+  );
+  testWidgets('preference storage failure never opens native auth', (t) async {
+    bio.failPreference = true;
+    await pump(t, callback: false);
+    expect(find.byKey(const ValueKey('passcode-scan-button')), findsNothing);
+    expect(
+      find.textContaining('Biometric access could not be checked'),
+      findsOneWidget,
+    );
+    expect(bio.replies, isEmpty);
   });
+  testWidgets(
+    'explicitly disallowed session fallback never probes or prompts',
+    (t) async {
+      await pump(t, callback: false, allow: false);
+      expect(find.byKey(const ValueKey('passcode-scan-button')), findsNothing);
+      expect(bio.reads, 0);
+    },
+  );
+  testWidgets(
+    'session native success unlocks once without a PIN callback or validate request',
+    (t) async {
+      await pump(t, callback: false);
+      await scan(t);
+      expect(bio.replies, hasLength(1));
+      bio.complete();
+      await t.pump();
+      expect(session.unlocks, 0);
+      await t.pump(const Duration(milliseconds: 700));
+      await t.pumpAndSettle();
+      expect(session.unlocks, 1);
+      expect(api.paths, isEmpty);
+      expect(delivered, isEmpty);
+      expect(find.text('HOME'), findsOneWidget);
+    },
+  );
+  for (final changed in ['preference', 'capability']) {
+    testWidgets(
+      'scan rechecks $changed at explicit intent before native auth',
+      (t) async {
+        await pump(t, callback: false);
+        if (changed == 'preference') {
+          bio.enabled = false;
+        } else {
+          bio.available = false;
+        }
+        await scan(t);
+        await t.pumpAndSettle();
+        expect(bio.replies, isEmpty);
+        expect(session.unlocks, 0);
+        expect(api.paths, isEmpty);
+      },
+    );
+  }
+  testWidgets('preference revoked during native prompt cannot unlock', (
+    t,
+  ) async {
+    await pump(t, callback: false);
+    await scan(t);
+    bio.enabled = false;
+    bio.complete();
+    await t.pumpAndSettle();
+    expect(session.unlocks, 0);
+    expect(find.textContaining('Biometric access is off'), findsOneWidget);
+  });
+  testWidgets(
+    'native inactive result waits for resume, with no automatic new prompt',
+    (t) async {
+      await pump(t, callback: false);
+      await scan(t);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      bio.complete();
+      await t.pump();
+      expect(session.unlocks, 0);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 700));
+      await t.pumpAndSettle();
+      expect(session.unlocks, 1);
+      expect(bio.replies, hasLength(1));
+    },
+  );
+  testWidgets(
+    'Cancel permits explicit retry but does not automatically retry on resume',
+    (t) async {
+      await pump(t, callback: false);
+      await scan(t);
+      bio.complete(BiometricIssue.canceled);
+      await t.pumpAndSettle();
+      expect(find.textContaining('Verification canceled'), findsOneWidget);
+      expect(session.unlocks, 0);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.pumpAndSettle();
+      expect(bio.replies, hasLength(1));
+      await scan(t);
+      expect(bio.replies, hasLength(2));
+      bio.complete(BiometricIssue.notRecognized);
+      await t.pumpAndSettle();
+      expect(session.unlocks, 0);
+    },
+  );
+  for (final native in [false, true]) {
+    testWidgets(
+      'background cancels ${native ? 'native' : 'PIN'} result and clears secrets; resume never completes it',
+      (t) async {
+        api.gate = Completer<void>();
+        await pump(t, callback: !native);
+        if (native) {
+          await scan(t);
+        } else {
+          await digits(t, '2468');
+        }
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await t.pump();
+        if (native) {
+          expect(bio.stops, 1);
+          bio.complete();
+        } else {
+          expect(api.lastCancel!.isCancelled, isTrue);
+          api.gate!.complete();
+        }
+        await t.pump();
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await t.pumpAndSettle();
+        expect(session.unlocks, 0);
+        expect(delivered, isEmpty);
+        expect(find.text('Identity verified'), findsNothing);
+      },
+    );
+  }
+  testWidgets('cover during success feedback discards pending callback', (
+    t,
+  ) async {
+    await pump(t);
+    await digits(t, '2468');
+    unawaited(router.push('/cover'));
+    await t.pumpAndSettle();
+    expect(find.text('COVER'), findsOneWidget);
+    await t.pump(const Duration(seconds: 1));
+    expect(delivered, isEmpty);
+    router.pop();
+    await t.pumpAndSettle();
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+      '0 of 4 digits entered',
+    );
+  });
+  testWidgets('disposal cancels owned native prompt and ignores late success', (
+    t,
+  ) async {
+    await pump(t, callback: false);
+    await scan(t);
+    router.go('/origin');
+    await t.pumpAndSettle();
+    expect(bio.stops, 1);
+    bio.complete();
+    await t.pumpAndSettle();
+    expect(session.unlocks, 0);
+    expect(find.text('ORIGIN'), findsOneWidget);
+  });
+  for (final id in ['entry-test', 'another-account']) {
+    testWidgets(
+      'session revision/account replacement rejects a late PIN reply: $id',
+      (t) async {
+        api.gate = Completer<void>();
+        await pump(t);
+        await digits(t, '2468');
+        session.replace(id: id);
+        await t.pump();
+        expect(api.lastCancel!.isCancelled, isTrue);
+        api.gate!.complete();
+        await t.pumpAndSettle();
+        expect(delivered, isEmpty);
+        expect(session.unlocks, 0);
+      },
+    );
+  }
+  testWidgets('stale callbacks cannot seed input after interruption', (
+    t,
+  ) async {
+    await pump(t);
+    final old = t
+        .widget<InkWell>(find.byKey(const ValueKey('passcode-entry-key-2')))
+        .onTap!;
+    old();
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await t.pump();
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump();
+    old();
+    await t.pump();
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Passcode entry')).value,
+      '0 of 4 digits entered',
+    );
+    expect(api.paths, isEmpty);
+  });
+  testWidgets(
+    'Navigator-only PIN caller can cancel pending validation without a GoRouter',
+    (t) async {
+      api.gate = Completer<void>();
+      mockImageAssets(t);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        EnterPasscodeScreen(onValidated: delivered.add),
+                  ),
+                ),
+                child: const Text('OPEN'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('OPEN'));
+      await t.pumpAndSettle();
+      await digits(t, '2468');
+      await t.ensureVisible(find.byTooltip('Back'));
+      await t.tap(find.byTooltip('Back'));
+      await t.pumpAndSettle();
+      expect(api.lastCancel!.isCancelled, isTrue);
+      expect(find.text('OPEN'), findsOneWidget);
+      api.gate!.complete();
+      await t.pumpAndSettle();
+      expect(delivered, isEmpty);
+    },
+  );
 }

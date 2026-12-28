@@ -18,6 +18,7 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 import 'approval_samples.dart';
 
@@ -74,6 +75,7 @@ void main() {
     setDesignSize(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: ApprovalCenterScreen(cubit: cubit),
@@ -110,7 +112,7 @@ void main() {
     expect(find.text('Declined'), findsOneWidget);
     expect(find.text('Google Play'), findsOneWidget);
     expect(find.text('Apple Music'), findsOneWidget);
-    expect(find.text('REQUESTED'), findsOneWidget);
+    expect(find.text('REQUESTED'), findsNothing);
     expect(find.text('APPROVED'), findsOneWidget);
     expect(find.text('DECLINED'), findsOneWidget);
     expect(find.text('MONTHLY'), findsOneWidget);
@@ -128,7 +130,7 @@ void main() {
     verify(
       () => repo.list(page: 1, pageSize: 20, filter: 'status:PENDING'),
     ).called(1);
-    expect(find.text('REQUESTED'), findsOneWidget);
+    expect(find.text('REQUESTED'), findsNothing);
     expect(find.byType(ApprovalCard), findsOneWidget);
   });
 
@@ -186,6 +188,7 @@ void main() {
     setDesignSize(tester);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => ownedFinance(child!),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: ApprovalCenterScreen(cubit: cubit),

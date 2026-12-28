@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/config/app_globals.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/theme/app_palette.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/utils/validators.dart';
-import '../../../core/widgets/bonde_button.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
-import 'widgets/auth_page_header.dart';
+import 'widgets/auth_entry_widgets.dart';
+import 'widgets/auth_website.dart';
 
 /// Sign-up screen: collects name/email/password + terms acceptance and
 /// submits an [AuthRegisterRequested] through [AuthBloc].
@@ -25,11 +21,14 @@ import 'widgets/auth_page_header.dart';
 /// On success the backend emails a 4-digit OTP and the bloc emits
 /// [AuthNeedsVerification], which routes the user to `/verify-email`.
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key, this.bloc});
+  const SignUpScreen({super.key, this.bloc, this.openLegalUrl});
 
   /// Optional pre-built [AuthBloc]; defaults to a fresh one wired from the
   /// service locator + [SessionCubit]. Injected in tests.
   final AuthBloc? bloc;
+
+  /// Optional launcher for isolated previews and tests.
+  final Future<bool> Function(Uri)? openLegalUrl;
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -91,7 +90,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   void _submit() {
-    if (!_canSubmit) return;
+    if (_submitting) return;
+    if (!_canSubmit) {
+      setState(() {
+        _nameTouched = true;
+        _emailTouched = true;
+        _passwordTouched = true;
+        _termsTouched = true;
+      });
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    AppGlobals.pendingAutoLogin = null;
     setState(() => _submitting = true);
     _bloc.add(
       AuthRegisterRequested(
@@ -99,6 +109,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
         password: _passwordController.text,
         fullName: _nameController.text.trim(),
       ),
+    );
+  }
+
+  Future<void> _openLegal(Uri url) async {
+    try {
+      final opened =
+          await (widget.openLegalUrl?.call(url) ??
+              launchUrl(url, mode: LaunchMode.externalApplication));
+      if (opened || !mounted) return;
+    } on Exception {
+      if (!mounted) return;
+    }
+    if (!mounted) return;
+    getIt<UiFeedbackService>().showSnackBar(
+      'Could not open the page. Please try again.',
+      type: FeedbackType.error,
     );
   }
 
@@ -118,7 +144,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
           );
         case AuthNeedsVerification():
           if (!mounted) return;
-          final token = state.registrationToken;
+          setState(() => _submitting = false);
+          final token = state.registrationToken?.trim();
           if (token == null || token.isEmpty) {
             getIt<UiFeedbackService>().showSnackBar(
               'We could not start verification. Please try again.',
@@ -126,7 +153,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
             );
             return;
           }
-          setState(() => _submitting = false);
           // Hold the credentials in memory (never persisted) so the verified
           // user is auto-logged-in without an extra login step.
           AppGlobals.pendingAutoLogin = (
@@ -142,91 +168,83 @@ class _SignUpScreenState extends State<SignUpScreen> {
           break;
       }
     },
-    child: BondeScaffold(
-      showBack: false,
-      background: const BondeBlurBackground(),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(24),
-          vertical: context.dsH(36),
+    child: AuthEntryPage(
+      title: 'Sign Up',
+      subtitle: "Let's Create your account",
+      children: [
+        AuthEntryField(
+          controller: _nameController,
+          hint: 'Name',
+          iconAsset: 'assets/icons/input/user.png',
+          keyboardType: TextInputType.name,
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.name],
+          enabled: !_submitting,
+          errorText: _nameError,
+          onChanged: (_) => setState(() => _nameTouched = true),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const AuthPageHeader(
-              title: 'Sign Up',
-              subtitle: "Let's Create your account",
-            ),
-            // Name
-            BondeTextField.name(
-              controller: _nameController,
-              hint: 'Name',
-              errorText: _nameError,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.name],
-              onChanged: (_) => setState(() => _nameTouched = true),
-            ),
-            SizedBox(height: context.dsH(16)),
-            // Email
-            BondeTextField.emailOrPhone(
-              controller: _emailController,
-              hint: 'Email',
-              errorText: _emailError,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.email],
-              onChanged: (_) => setState(() => _emailTouched = true),
-            ),
-            SizedBox(height: context.dsH(16)),
-            // Password
-            BondeTextField.password(
-              controller: _passwordController,
-              hint: 'Password',
-              errorText: _passwordError,
-              onSubmitted: (_) => _submit(),
-              autofillHints: const [AutofillHints.newPassword],
-              onChanged: (_) => setState(() => _passwordTouched = true),
-            ),
-            SizedBox(height: context.dsH(20)),
-            AuthTermsRow(
-              isAgreed: _isAgreed,
-              hasError: _termsError,
-              onChanged: (value) {
-                setState(() {
-                  _isAgreed = value;
-                  _termsTouched = true;
-                });
-              },
-            ),
-            if (_termsError)
-              Padding(
-                padding: EdgeInsets.only(
-                  top: context.dsH(6),
-                  left: context.dsW(36),
-                ),
-                child: Text(
-                  'Please accept the terms to continue',
-                  style: TextStyle(
-                    color: Brand.error,
-                    fontSize: context.dsSp(12),
-                  ),
-                ),
+        const SizedBox(height: 16),
+        AuthEntryField(
+          controller: _emailController,
+          hint: 'Email',
+          iconAsset: 'assets/icons/input/email.png',
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.email],
+          enabled: !_submitting,
+          errorText: _emailError,
+          onChanged: (_) => setState(() => _emailTouched = true),
+        ),
+        const SizedBox(height: 16),
+        AuthEntryField(
+          controller: _passwordController,
+          hint: 'Password',
+          iconAsset: 'assets/icons/input/padlock.png',
+          isPassword: true,
+          textInputAction: TextInputAction.done,
+          autofillHints: const [AutofillHints.newPassword],
+          enabled: !_submitting,
+          errorText: _passwordError,
+          onSubmitted: (_) => _submit(),
+          onChanged: (_) => setState(() => _passwordTouched = true),
+        ),
+        const SizedBox(height: 32),
+        AuthEntryTerms(
+          isAgreed: _isAgreed,
+          hasError: _termsError,
+          enabled: !_submitting,
+          onTerms: () => _openLegal(AuthWebsite.terms),
+          onPrivacy: () => _openLegal(AuthWebsite.privacy),
+          onChanged: (value) => setState(() {
+            _isAgreed = value;
+            _termsTouched = true;
+          }),
+        ),
+        if (_termsError)
+          const Padding(
+            padding: EdgeInsets.only(top: 6, left: 30),
+            child: Text(
+              'Please accept the terms to continue',
+              style: TextStyle(
+                fontFamily: 'Geist',
+                color: Color(0xFFE53935),
+                fontSize: 12,
               ),
-            SizedBox(height: context.dsH(28)),
-            BondeButton.primary(
-              onPressed: (_submitting || !_canSubmit) ? null : _submit,
-              label: 'Sign Up',
-              isLoading: _submitting,
             ),
-            SizedBox(height: context.dsH(24)),
-            AuthFooterLink(
-              prompt: 'Already have an account? ',
-              action: 'Sign In',
-              onTap: () => context.go(AppRoutes.login),
-            ),
-            SizedBox(height: context.dsH(24)),
-          ],
+          ),
+        const SizedBox(height: 24),
+        AuthEntryButton(
+          label: 'Sign Up',
+          isLoading: _submitting,
+          onPressed: _canSubmit ? _submit : null,
         ),
-      ),
+        const SizedBox(height: 20),
+        AuthEntryFooter(
+          prompt: 'Already have an account? ',
+          action: 'Sign In',
+          onTap: () => context.go(AppRoutes.login),
+        ),
+      ],
     ),
   );
 }

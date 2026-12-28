@@ -1,0 +1,9 @@
+{
+  "groups_rendered": 14,
+  "images_loaded": 57,
+  "broken_images": 0,
+  "first_group": "APP-001",
+  "last_group_checked": "APP-014",
+  "preview": "localhost only; no deployment",
+  "method": "DOM-backed read-only observation after group-link navigation"
+}

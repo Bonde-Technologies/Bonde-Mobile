@@ -4,6 +4,8 @@ import 'package:bonde/features/transactions/data/transaction_filter.dart';
 import 'package:bonde/features/transactions/presentation/transaction_filter_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/viewport.dart';
 
 void main() {
@@ -20,15 +22,17 @@ void main() {
       setDesignViewport(tester);
     }
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        home: Scaffold(
-          body: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async {
-                result = await showTransactionFilterSheet(context, initial);
-              },
-              child: const Text('Open'),
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async {
+                  result = await showTransactionFilterSheet(context, initial);
+                },
+                child: const Text('Open'),
+              ),
             ),
           ),
         ),

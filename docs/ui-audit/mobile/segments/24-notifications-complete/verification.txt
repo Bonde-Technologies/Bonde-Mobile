@@ -1,0 +1,17 @@
+Verified2026-12-27, Africa/Lagos. Controlled notification fixtures only.
+
+Baseline292e9e4 capture:44 cases passed,77 before images. The combined initial capture log has88 cases because it also includes an earlier44-case current pass;only the archived half is baseline evidence. Four historical regressions reproduce read-approval controls disappearing,encoded route separators,late permission navigation through a covering route,and stale approval details after entity-ID replacement.
+
+Complete segment: flutter test --no-pub test/features/notifications test/core/notifications docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart docs/ui-audit/mobile/segments/24-notifications-complete/harness/baseline_regressions_test.dart docs/ui-audit/mobile/segments/24-notifications-complete/harness/baseline_router_regressions_test.dart —215 passed (includes4 historical repros).
+Final render: flutter test --no-pub docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart —132 passed after the final14px title measurement.165 after images. Current captures fail on render errors and missed taps;no suppression.
+
+Broader affected regression run:1491 passed,1 failed. The sole failure expected the previous Home notification heading Stay in the loop. That assertion was updated to the Figma heading Get Notified. The subsequent complete Home/chat/router rerun passed392 tests. Final Notifications/core-push cases and screenshots passed separately as recorded above. The broad run preceded the last Notifications-only paging/menu/type refinements;these were covered by the final segment and render runs. Counts overlap and must not be summed as unique coverage.
+
+Flutter analyze --no-pub —No issues found after the final brace-only lint correction.
+Flutter build apk --debug --flavor dev --no-pub —passed. Output build/app/outputs/flutter-apk/app-dev-debug.apk. Existing Firebase Kotlin Gradle Plugin migration warning remains;no dependency upgrades. The final formatting/brace-only change does not alter runtime behavior.
+Git diff --check —passed.
+Integrity verifier —451 findings;448 earlier objects exact;26 Notifications progress notes;14 archived292e9e4 source bodies with import relocation only;242 screenshot dimensions/hashes;current app source hashes;Wallet37 not started;same feature branch and unchanged main.
+
+Responsive matrix:390x844@1.0,320x568@1.0,360x640@1.5,414x896@1.0,430x932@2.0,568x320@1.0,600x960@1.5,320x568@2.0,844x390@1.0 and2.0 with44px side notches,390x844@1.0 with300px keyboard inset. Safe areas and text scale are simulated;actual system bars/keyboard are omitted.
+
+No live push,device-token registration,financial decision,payment or account mutation occurred. Native permission dialog appearance,lock-screen delivery,local tray taps,actual terminated-app full-shell restoration,physical keyboard/font fallback and iOS runtime remain unverified. Review request deliberately uses the existing Approval Center;notification metadata never authorizes a financial command. Read versus approval status remains separate. Baseline test-font glyph blocks and recorded original render errors remain explicit harness limitations,not production defects.

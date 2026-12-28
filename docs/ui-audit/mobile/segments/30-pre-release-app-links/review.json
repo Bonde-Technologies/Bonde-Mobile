@@ -1,0 +1,107 @@
+{
+  "segment": "Pre-release public app links",
+  "status": "prepared_locally_pending_signing_association_deployment_and_native_validation",
+  "scope": "INT-009; HTTPS www only; eight exact read-only roots; website fallback; no deployment",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "mobile_baseline": "6da1a93",
+  "website_baseline": "1f95676917ce7ddb4ab2cca786e771571a756757",
+  "website_commit": "f7070018e699bfa796f69aed9c9a38b78e4a1cbc",
+  "main_unchanged": {
+    "mobile": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "website": "1f95676917ce7ddb4ab2cca786e771571a756757"
+  },
+  "paths": [
+    "/app/home",
+    "/app/wallet",
+    "/app/cards",
+    "/app/transactions",
+    "/app/notifications",
+    "/app/approvals",
+    "/app/profile",
+    "/app/settings"
+  ],
+  "canonical_findings": 471,
+  "all_471_objects_preserved": true,
+  "source_sha256": {
+    "mobile": {
+      "lib/core/router/public_app_links.dart": "25b5904b36fe52910fad957f1ee2d50b1a7714a126e6519b070d2ca7fe7169b4",
+      "lib/core/router/app_router.dart": "5c09a3f6ffac6c5b774373dcd184b19951bf03e3cb7c8351e56f129d44dbcdb0",
+      "lib/core/router/app_routes.dart": "3d588ebd3e9820520292dc318aedf389f1e21cd7c976715a0e3d01da2eb13de2",
+      "android/app/src/main/AndroidManifest.xml": "53200bbc6f5e357db4da9b29600b1cf1e4473e84889191ad0d4988e8615ef7a1",
+      "ios/Runner/Runner.entitlements": "e01ae17d503a944a6d156d93ec3d2d2975ef7bc84f423e93da8745291addfc04",
+      "test/core/router/public_app_links_test.dart": "abd1e102894dd0e18048770c3a6ac47c8ec09abc86a470fee88809e316d218f4"
+    },
+    "website": {
+      "next.config.ts": "e92eb61266e29cc60e2bb0264d8911b87eee81b62fc92429a09a37aac065d30e",
+      "package.json": "f6480c17df53ab59c4d7533fa9f84e5d9a0ec294a243b9706a3634d50c1062a9",
+      "src/config/public-app-links.json": "c9573a8673c1e592defaa04d869fc0926e061681fc0e40cabc8d7d1d0c38bfaa",
+      "src/app/app/[...path]/page.tsx": "078f161baa5f24cae5983276328ceaf98305c807b3f327a597ac69bef4e72b0f",
+      "src/proxy.ts": "9bc0eb18e09b84e97d3e371f4e8cc78a2eaf3c6632d1909c15ac2bded446b74f",
+      "scripts/test-app-links.mjs": "8b3cce2796a8c75ff41f0f5d7282612722e1c1521ae75830426ec9766a5da19b",
+      "docs/pre-release-app-links.md": "d5f754916ecb499646243fc56e8b3d4536d01aca0dea59f595ac96194bc2663a"
+    }
+  },
+  "checks": {
+    "mobile_routing": {
+      "passed": 150,
+      "new_public_cases": 47,
+      "new_public_cases_included": true,
+      "log": "checks/mobile-routing.log"
+    },
+    "website_http": {
+      "passed": 21,
+      "failed": 0,
+      "log": "checks/website-http.log"
+    },
+    "mobile_analysis": {
+      "result": "No issues found",
+      "log": "checks/mobile-analysis.log"
+    },
+    "android_debug_build": {
+      "result": "passed;not signature/domain verification",
+      "log": "checks/android-build.log"
+    },
+    "website_build": {
+      "result": "passed with supported --webpack compiler",
+      "log": "checks/website-build-webpack.log",
+      "environment_limit": "Default Turbopack worker port was blocked with EPERM in this environment. No runtime/deployment compiler configuration changed."
+    },
+    "website_lint": {
+      "result": "passed",
+      "log": "checks/website-lint.log"
+    },
+    "website_typecheck": {
+      "result": "passed",
+      "log": "checks/website-types.log"
+    },
+    "browser_responsiveness": {
+      "configurations": 4,
+      "geometry": "browser-layout-checks.json",
+      "navigation": "browser-navigation-checks.json",
+      "raw_images": 8,
+      "comparison_images": 4,
+      "result": "No horizontal overflow;44px actions;help/contact and website/root links verified without form submission."
+    },
+    "scope_parity": "verify_contract.py"
+  },
+  "deferred": [
+    "Authoritative Android release signing certificate and actual app-link domain verification.",
+    "Apple application identifier prefix,team/App ID/capability/profile and signed-device verification.",
+    "Replacing unserved template placeholders and serving actual association files on www after separate authorization.",
+    "Deployment and actual terminated/background/foreground locked/signed-out/expired OS acceptance.",
+    "Public detail/action/auth/payment/provider callback paths are outside this initial exact-root scope."
+  ],
+  "notes": [
+    "Store publication and console sign-in are not prerequisites for this local preparation.",
+    "No real account,bank/payment,credential,signing,external account,DNS or deployment mutation occurred.",
+    "Query/fragment data is removed from mobile navigation; website queries redirect to a clean path before HTML rendering. First incoming URL can still exist in browser/server/OS request history; no broader logging/privacy guarantee is claimed.",
+    "Rejected new public intents clear prior queued read destinations. Existing fresh-login and account-replacement recovery policy stays intact."
+  ],
+  "apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "d77e16fadc1daa90787137e620c9dfd546d2aeb40b25db95cf25e48966a6f457",
+    "bytes": 252906489
+  }
+}

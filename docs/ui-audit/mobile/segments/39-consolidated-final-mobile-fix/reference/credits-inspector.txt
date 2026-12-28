@@ -1,0 +1,339 @@
+Browser tab: 1, Title: "BONDE – Figma", URL: "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1805-24616&t=PO8kjzqqhBGN6VNH-0".
+0 AXWebArea BONDE – Figma, URL: figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1805-24616&t=PO8kjzqqhBGN6VNH-0
+	1 container react-page
+		174 container
+			175 container fullscreen-root
+				176 container (opacity: 0) Figma Design, 1 item selected
+			177 text Screenreader support for the board is currently disabled. To enable it via Accessibility settings, press Ctrl+K, type Accessibility Settings, and press Enter. To see available keyboard shortcuts, enter Ctrl+Shift+Question mark .
+			178 container Comments on canvas
+				179 button Create new comment
+			180 container Left sidebar
+				181 toolbar Navigation Bar
+					182 container
+						183 pop up button (collapsed) Description: Main menu, ID: :r9:-trigger, Secondary Actions: Expand
+							184 image
+					185 button (expanded) Description: File, Secondary Actions: Collapse
+						186 image
+						187 text File
+					188 pop up button (collapsed) Description: Agents, Secondary Actions: Expand
+						189 text Agents
+					190 pop up button (collapsed) Description: Review library updates, Secondary Actions: Expand
+				191 container left-panel-container
+					192 container
+						193 button BONDE, file name
+						194 text File name
+						195 pop up button (collapsed) Description: Edit file menu, ID: :re:, Secondary Actions: Expand
+						196 button Minimize UI
+						197 text Find
+						198 image
+						199 text entry area (settable) Find, Value: credit, ID: :r37:
+						200 pop up button (collapsed) Description: Settings, ID: :r39:-trigger, Secondary Actions: Expand
+						201 button Close
+						202 text 150 results
+						203 text AI Credit purchase, result 75 of 150
+						204 text ·
+						205 pop up button (collapsed) Description: Search scope set to This page, ID: :r5p:, Secondary Actions: Expand
+							206 text This page
+							207 image
+						208 button Previous result
+						209 button Next result
+						210 list Search results
+							211 Value: Text AI credits, ID: search-result-option-page-3:2-index-53
+								212 container Text
+								213 text AI 
+								214 text credit
+								215 text s
+							216 ID: search-result-option-page-3:2-index-54, Value: Text Credit purchases are separate from your subscription. Use them for AI workflows without upgrading your plan.
+								217 container Text
+								218 text Credit
+								219 text  purchases are separate from your subscription. Use them for AI workflows without upgrading your plan.
+							220 Value: Auto layout Buy AI credits Your plan, ID: search-result-option-page-3:2-index-55
+								221 container Auto layout
+								222 text Buy AI 
+								223 text credit
+								224 text s
+								225 text Your plan
+							226 Value: Text Buy more credits when you need them, even on Free. No recurring plan required., ID: search-result-option-page-3:2-index-56
+								227 container Text
+								228 text Buy more 
+								229 text credit
+								230 text s when you need them, even on Free. No recurring plan required.
+							231 Value: Text AI credits, ID: search-result-option-page-3:2-index-57
+								232 container Text
+								233 text AI 
+								234 text credit
+								235 text s
+							236 Value: Text 8,000 AI credits each monthly billing period (illustrative), ID: search-result-option-page-3:2-index-58
+								237 container Text
+								238 text 8,000 AI 
+								239 text credit
+								240 text s each monthly billing period (illustrative)
+							241 Value: Text ₦6,000/month. Active subscription with AI credits and card allowance., ID: search-result-option-page-3:2-index-59
+								242 container Text
+								243 text ₦6,000/month. Active subscription with AI 
+								244 text credit
+								245 text s and card allowance.
+							246 Value: Text Manage AI credits, ID: search-result-option-page-3:2-index-60
+								247 container Text
+								248 text Manage AI 
+								249 text credit
+								250 text s
+							251 Value: Frame credit-card Subscription & billing, ID: search-result-option-page-3:2-index-61
+								252 container Frame
+								253 text credit
+								254 text -card
+								255 text Subscription & billing
+							256 Value: Text AI CREDITS, ID: search-result-option-page-3:2-index-62
+								257 container Text
+								258 text AI 
+								259 text CREDIT
+								260 text S
+							261 Value: Text 8,000 credits • 1,580 used • 6,420 remaining, ID: search-result-option-page-3:2-index-63
+								262 container Text
+								263 text 8,000 
+								264 text credit
+								265 text s • 1,580 used • 6,420 remaining
+							266 Value: Text Purchased credits, ID: search-result-option-page-3:2-index-64
+								267 container Text
+								268 text Purchased 
+								269 text credit
+								270 text s
+							271 Value: Text 0 credits, ID: search-result-option-page-3:2-index-65
+								272 container Text
+								273 text 0 
+								274 text credit
+								275 text s
+							276 Value: Text 6,420 credits, ID: search-result-option-page-3:2-index-66
+								277 container Text
+								278 text 6,420 
+								279 text credit
+								280 text s
+							281 Value: Text Buy more credits, ID: search-result-option-page-3:2-index-67
+								282 container Text
+								283 text Buy more 
+								284 text credit
+								285 text s
+							286 Value: Text Add purchased credits separately, ID: search-result-option-page-3:2-index-68
+								287 container Text
+								288 text Add purchased 
+								289 text credit
+								290 text s separately
+							291 ID: search-result-option-page-3:2-index-69, Value: Text … unused plan credits expire at period end. Purchased credits are separate; proposed no expiry. Consume expiring plan grant first, then purchases. Plans and AI purchases are not wallet money. Deposit fee remains 2%, even on Premium. Free is ₦0/month with one-time 100-credit welcome grant and no recurring renewal. No unlimited claims.
+								292 container Text
+								293 text …
+								294 text  unused plan 
+								295 text credit
+								296 text s expire at period end. Purchased credits are separate; proposed no expiry. Consume expiring plan grant first, then purchases. Plans and AI purchases are not wallet money. Deposit fee remains 2%, even on Premium. Free is ₦0/month with one-time 100-credit welcome grant and no recurring renewal. No unlimited claims.
+							297 ID: search-result-option-page-3:2-index-70, Value: Text … end. Purchased credits are separate; proposed no expiry. Consume expiring plan grant first, then purchases. Plans and AI purchases are not wallet money. Deposit fee remains 2%, even on Premium. Free is ₦0/month with one-time 100-credit welcome grant and no recurring renewal. No unlimited claims.
+								298 container Text
+								299 text …
+								300 text  end. Purchased 
+								301 text credit
+								302 text s are separate; proposed no expiry. Consume expiring plan grant first, then purchases. Plans and AI purchases are not wallet money. Deposit fee remains 2%, even on Premium. Free is ₦0/month with one-time 100-credit welcome grant and no recurring renewal. No unlimited claims.
+							303 Value: Text … with one-time 100-credit welcome grant and no recurring renewal. No unlimited claims., ID: search-result-option-page-3:2-index-71
+								304 container Text
+								305 text …
+								306 text  with one-time 100-
+								307 text credit
+								308 text  welcome grant and no recurring renewal. No unlimited claims.
+							309 Value: Frame AI Credit, ID: search-result-option-page-3:2-index-72
+								310 container Frame
+								311 text AI 
+								312 text Credit
+							313 Value: Text AI Credit, ID: search-result-option-page-3:2-index-73
+								314 container Text
+								315 text AI 
+								316 text Credit
+							317 (selected) Value: Auto layout AI Credit purchase, ID: search-result-option-page-3:2-index-74
+								318 container Auto layout
+								319 text AI 
+								320 text Credit
+								321 text  purchase
+							322 Value: Text AI Credit, ID: search-result-option-page-3:2-index-75
+								323 container Text
+								324 text AI 
+								325 text Credit
+							326 Value: Text Your AI Credit, at a glance, ID: search-result-option-page-3:2-index-76
+								327 container Text
+								328 text Your AI 
+								329 text Credit
+								330 text , at a glance
+							331 Value: Text … used your credits, and get more whenever you need them., ID: search-result-option-page-3:2-index-77
+								332 container Text
+								333 text …
+								334 text  used your 
+								335 text credit
+								336 text s, and get more whenever you need them.
+							337 Value: Text Total available credits, ID: search-result-option-page-3:2-index-78
+								338 container Text
+								339 text Total available 
+								340 text credit
+								341 text s
+							342 Value: Text Credit breakdown, ID: search-result-option-page-3:2-index-79
+								343 container Text
+								344 text Credit
+								345 text  breakdown
+							346 Value: Text Plan credits, ID: search-result-option-page-3:2-index-80
+								347 container Text
+								348 text Plan 
+								349 text credit
+								350 text s
+							351 Value: Text Purchased credits, ID: search-result-option-page-3:2-index-81
+								352 container Text
+								353 text Purchased 
+								354 text credit
+								355 text s
+							356 Value: Text Credits bought separately, ID: search-result-option-page-3:2-index-82
+								357 container Text
+								358 text Credit
+								359 text s bought separately
+							360 Value: Text You haven’t purchased AI credit, ID: search-result-option-page-3:2-index-83
+								361 container Text
+								362 text You haven’t purchased AI 
+								363 text credit
+							364 Value: Text Plan credits renew with your subscription. Purchased credits follow their own expiry policy, ID: search-result-option-page-3:2-index-84
+								365 container Text
+								366 text Plan 
+								367 text credit
+								368 text s renew with your subscription. Purchased credits follow their own expiry policy
+							369 Value: Text … subscription. Purchased credits follow their own expiry policy, ID: search-result-option-page-3:2-index-85
+								370 container Text
+								371 text …
+								372 text  subscription. Purchased 
+								373 text credit
+								374 text s follow their own expiry policy
+							375 Value: Text Buy Credits, ID: search-result-option-page-3:2-index-86
+								376 container Text
+								377 text Buy 
+								378 text Credit
+								379 text s
+							380 Value: Auto layout AI Credit purchase, ID: search-result-option-page-3:2-index-87
+								381 container Auto layout
+								382 text AI 
+								383 text Credit
+								384 text  purchase
+							385 Value: Text Buy Credit, ID: search-result-option-page-3:2-index-88
+								386 container Text
+								387 text Buy 
+								388 text Credit
+							389 Value: Text Choose a credit pack that works for you. Your puchases is separate from your subscription., ID: search-result-option-page-3:2-index-89
+								390 container Text
+								391 text Choose a 
+								392 text credit
+								393 text  pack that works for you. Your puchases is separate from your subscription.
+							394 Value: Text 10 credits, ID: search-result-option-page-3:2-index-90
+								395 container Text
+								396 text 10 
+								397 text credit
+								398 text s
+							399 Value: Text ₦500 per credit, ID: search-result-option-page-3:2-index-91
+								400 container Text
+								401 text ₦500 per 
+								402 text credit
+							403 Value: Text 50 credits, ID: search-result-option-page-3:2-index-92
+								404 container Text
+								405 text 50 
+								406 text credit
+								407 text s
+							408 Value: Text ₦120 per credit, ID: search-result-option-page-3:2-index-93
+								409 container Text
+								410 text ₦120 per 
+								411 text credit
+					412 slider Description: Resize handle, Value: 240
+			413 container Right sidebar
+				414 container
+					415 container
+						416 pop up button (collapsed) Description: Multiplayer tools, ID: self-avatar-with-tools-container, Secondary Actions: Expand
+							417 image
+						418 container Prototype view
+							419 button Description: Present, ID: :r10:
+							420 pop up button (collapsed) Description: Prototype view, ID: :rv:, Secondary Actions: Expand
+						421 button Share
+						422 tab group
+							423 tab (selectable, settable, boolean) Comments, Value: 0, ID: tab:r13:-3-trigger
+							424 tab (selected, settable, boolean) Properties, Value: 1, ID: tab:r13:-2-trigger
+						425 pop up button (collapsed) Description: 90%, zoom and view options, ID: :r16:, Secondary Actions: Expand
+							426 text 90%
+							427 image
+						428 container
+							429 text Get coding, faster
+							430 button Close
+							431 image Mock box model and css code snippet
+							432 text Dev Mode simplifies handoff, speeds up inspection, and integrates with tools like VS Code and Storybook.
+							433 button Request access
+							434 container Auto layout
+							435 button AI Credit purchase
+							436 container modes-inspection-panel
+								437 heading Modes, Value: 3
+									438 text Modes
+								439 button Copy [01.01] Foundation [Dark Mode]: Dark Mode
+									440 container [01.01] Foundation [Dark Mode]
+										441 text [01.01] Foundation [Dark Mode]
+									442 container Dark Mode
+										443 text Dark Mode
+							444 container properties-inspection-panel
+								445 heading Layout, Value: 3
+									446 text Layout
+								447 button Copy
+								448 button Copy Flow: Vertical
+									449 container Flow
+										450 text Flow
+									451 container Vertical
+										452 text Vertical
+								453 button Copy Width: Fixed (390px)
+									454 container Width
+										455 text Width
+									456 container Fixed (390px)
+										457 text Fixed (390px)
+								458 button Copy Height: Hug (847px)
+									459 container Height
+										460 text Height
+									461 container Hug (847px)
+										462 text Hug (847px)
+								463 button Copy Min height: 847px
+									464 container Min height
+										465 text Min height
+									466 container 847px
+										467 text 847px
+								468 button Copy Radius: 16px
+									469 container Radius
+										470 text Radius
+									471 container 16px
+										472 text 16px
+							473 container colors-inspection-panel
+								474 heading Colors, Value: 3
+									475 text Colors
+								476 text Color format
+								477 combo box (collapsed) Color format, Value: Hex, ID: :r3h:, Secondary Actions: Expand
+									478 text Hex
+									479 image
+								480 button Copy
+								481 button #141313
+									482 text #141313
+							483 container
+								484 button Export
+								485 button Add export settings
+					486 slider Description: Resize handle, Value: 241
+		165 container Application toolbar
+			166 toolbar Editor
+				487 checkbox Description: Move, Value: 1
+					488 image
+				489 checkbox Description: Hand tool, Value: 0
+					490 image
+				491 checkbox Description: Comment (6 unread), Value: 0
+					492 image
+				173 button Ask to edit
+				493 Toolbelt Mode
+					494 text Toolbelt Mode
+					495 radio button (settable, integer, opacity: 0) Description: Draw, Value: 0, ID: :r1c:-illustration
+					496 radio button (settable, integer, opacity: 0) Description: Design, Value: 1, ID: :r1c:-design
+					497 radio button (settable, integer, opacity: 0) Description: Motion, Value: 0, ID: :r1c:-metronome
+					498 radio button (settable, integer, opacity: 0) Description: Dev Mode, Value: 0, ID: :r1c:-handoff
+		499 container Help/zoom toolbar
+			500 toolbar Help/zoom toolbar
+				501 pop up button (collapsed) Description: Help, ID: :r2:, Secondary Actions: Expand
+					502 image
+		503 container
+			504 text Zoom/view options
+
+The focused UI element is 176 container (opacity: 0) Figma Design, 1 item selected

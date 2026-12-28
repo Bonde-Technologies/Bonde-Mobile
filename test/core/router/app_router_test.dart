@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
@@ -8,7 +10,18 @@ import 'package:bonde/core/router/app_router.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/storage/offline_cache.dart';
 import 'package:bonde/core/storage/token_storage.dart';
+import 'package:bonde/core/widgets/bonde_bottom_nav_bar.dart';
+import 'package:bonde/core/widgets/bonde_scaffold.dart';
+import 'package:bonde/features/approvals/presentation/approval_center_screen.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
+import 'package:bonde/features/auth/presentation/set_new_password_screen.dart';
+import 'package:bonde/features/cards/presentation/create_card_screen.dart';
+import 'package:bonde/features/chats/presentation/chat_screen.dart';
+import 'package:bonde/features/finance/kyc_entry_screen.dart';
+import 'package:bonde/features/home/presentation/widgets/home_insight_talk.dart';
+import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
+import 'package:bonde/features/transactions/presentation/transactions_screen.dart';
+import 'package:bonde/features/wallet/presentation/wallet_flow_screens.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,6 +89,19 @@ class _FakeApiClient extends ApiClient {
 
   static final Map<String, dynamic> _payloads = <String, dynamic>{
     Endpoints.chats: <String, dynamic>{'items': <dynamic>[], 'total': 0},
+    '/profile/preferences': <String, dynamic>{
+      'language': 'en',
+      'region': 'NG',
+      'theme': 'dark',
+    },
+    '/finance/overview': <String, dynamic>{
+      'userId': 'u-1',
+      'capabilities': {
+        'bankingProvider': 'flutterwave',
+        'bankingConfigured': true,
+      },
+      'customer': {'bankStatus': 'PENDING'},
+    },
     '/notifications': <String, dynamic>{
       'items': <dynamic>[],
       'total': 0,
@@ -100,6 +126,8 @@ class _FakeApiClient extends ApiClient {
     Endpoints.passcode: <String, dynamic>{'hasPasscode': true},
   };
 
+  static final writes = <String>[];
+
   Future<Response<T>> _respond<T>(String path) async => Response<T>(
     requestOptions: RequestOptions(path: path),
     data: _payloads[path] as T?,
@@ -119,7 +147,20 @@ class _FakeApiClient extends ApiClient {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
     bool showProcessing = true,
-  }) => _respond<T>(path);
+  }) {
+    writes.add(path);
+    return _respond<T>(path);
+  }
+
+  @override
+  Future<Response<T>> postIdempotent<T>(
+    String path, {
+    required Object data,
+    required String key,
+  }) {
+    writes.add(path);
+    return _respond<T>(path);
+  }
 
   @override
   Future<Response<T>> patch<T>(
@@ -128,14 +169,20 @@ class _FakeApiClient extends ApiClient {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
     bool showProcessing = true,
-  }) => _respond<T>(path);
+  }) {
+    writes.add(path);
+    return _respond<T>(path);
+  }
 
   @override
   Future<Response<T>> put<T>(
     String path, {
     Object? data,
     CancelToken? cancelToken,
-  }) => _respond<T>(path);
+  }) {
+    writes.add(path);
+    return _respond<T>(path);
+  }
 
   @override
   Future<Response<T>> delete<T>(
@@ -143,7 +190,10 @@ class _FakeApiClient extends ApiClient {
     Object? data,
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
-  }) => _respond<T>(path);
+  }) {
+    writes.add(path);
+    return _respond<T>(path);
+  }
 }
 
 /// Exposes `emit` so a test can place the cubit in a specific state without
@@ -225,7 +275,316 @@ void main() {
     di.registerSingleton<ApiClient>(_FakeApiClient());
   });
 
-  testWidgets('center navbar button opens the chat list directly', (
+  final quickDestinations = [
+    ('Fund Wallet', AppRoutes.fundWallet, FundWalletScreen),
+    ('Create Card', AppRoutes.createCard, CreateCardScreen),
+    ('Approvals', AppRoutes.approvals, ApprovalCenterScreen),
+    ('Activity', AppRoutes.transactions, TransactionsScreen),
+  ];
+  Map<String, dynamic> quickPayloads() => {
+    Endpoints.wallet: {
+      'balance': '100.00',
+      'currency': 'NGN',
+      'isActive': true,
+    },
+    Endpoints.walletBudget: {
+      'currency': 'NGN',
+      'cardSpent': '0.00',
+      'cardLimit': '0.00',
+    },
+    Endpoints.transactionsRecent: <dynamic>[],
+    Endpoints.transactions: {
+      'items': <dynamic>[],
+      'total': 0,
+      'page': 1,
+      'pageSize': 20,
+      'totalPages': 0,
+    },
+    Endpoints.approvals: {
+      'items': <dynamic>[],
+      'total': 0,
+      'page': 1,
+      'pageSize': 20,
+      'totalPages': 0,
+    },
+    '${Endpoints.cards}/creation-access': {
+      'plan': 'FREE',
+      'standard': {'active': 0, 'limit': 3},
+      'ruleBased': {'active': 0, 'limit': 3},
+      'canCreateStandard': true,
+      'canCreateRuleBased': true,
+      'configured': true,
+      'customerReady': false,
+      'issueFee': '0.00',
+      'defaultBrand': 'Verve',
+      'programmes': [
+        {'brand': 'Verve', 'issueFee': '0.00'},
+      ],
+    },
+  };
+  void installQuickPayloads() {
+    final extra = quickPayloads();
+    final previous = {
+      for (final key in extra.keys) key: _FakeApiClient._payloads[key],
+    };
+    _FakeApiClient._payloads.addAll(extra);
+    _FakeApiClient.writes.clear();
+    addTearDown(() {
+      for (final entry in previous.entries) {
+        if (entry.value == null) {
+          _FakeApiClient._payloads.remove(entry.key);
+        } else {
+          _FakeApiClient._payloads[entry.key] = entry.value!;
+        }
+      }
+    });
+  }
+
+  for (final destination in quickDestinations) {
+    testWidgets(
+      'Home shortcut ${destination.$1} opens its real route without a financial mutation',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        installQuickPayloads();
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(AppRoutes.home);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final control = find.descendant(
+          of: find.byType(HomeQuickActions),
+          matching: find.text(destination.$1),
+        );
+        await tester.ensureVisible(control);
+        await tester.tap(control);
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, destination.$2);
+        expect(find.byType(destination.$3), findsOneWidget);
+        expect(
+          _FakeApiClient.writes,
+          isEmpty,
+          reason:
+              'Opening a shortcut must not initiate setup,proof,issue or payment',
+        );
+        if (destination.$1 != 'Activity') {
+          _FakeApiClient._payloads[Endpoints.wallet] = {
+            'balance': '200.00',
+            'currency': 'NGN',
+            'isActive': true,
+          };
+          router.pop();
+          await tester.pumpAndSettle();
+          expect(router.state.uri.path, AppRoutes.home);
+          expect(find.text('₦200.00'), findsOneWidget);
+        }
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+    testWidgets(
+      '${destination.$1} keeps the actual restored-session passcode gate',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        installQuickPayloads();
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(
+          _authenticated(isRestoredSession: true, passcodeUnlocked: false),
+        );
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(destination.$2);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, AppRoutes.enterPasscode);
+        expect(find.byType(destination.$3), findsNothing);
+        expect(_FakeApiClient.writes, isEmpty);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+  for (final cover in [AppRoutes.approvals, AppRoutes.transactions]) {
+    testWidgets(
+      'offstage Home shortcut cannot cross the real shell boundary at $cover',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        installQuickPayloads();
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(AppRoutes.home);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final callback = tester
+            .widget<HomeQuickActions>(find.byType(HomeQuickActions))
+            .actions
+            .first
+            .onTap!;
+        if (cover == AppRoutes.transactions) {
+          router.go(cover);
+        } else {
+          unawaited(router.push(cover));
+        }
+        await tester.pumpAndSettle();
+        callback();
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, cover);
+        expect(find.byType(FundWalletScreen), findsNothing);
+        expect(_FakeApiClient.writes, isEmpty);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+
+  for (final source in [
+    AppRoutes.home,
+    AppRoutes.settings,
+    '${AppRoutes.profile}/edit',
+  ]) {
+    testWidgets(
+      'confirmed KYC receipt from $source returns Home after dismissal',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        final oldOverview = _FakeApiClient._payloads['/finance/overview'];
+        _FakeApiClient._payloads['/finance/overview'] = {
+          'userId': 'u-1',
+          'capabilities': {
+            'bankingProvider': 'flutterwave',
+            'bankingConfigured': true,
+          },
+          'customer': {'bankStatus': 'READY'},
+        };
+        addTearDown(
+          () => _FakeApiClient._payloads['/finance/overview'] = oldOverview,
+        );
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(source);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        unawaited(router.push<void>(AppRoutes.kycVerification));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('kyc-view-receipt')));
+        await tester.pumpAndSettle();
+        final home = find.byKey(const ValueKey('kyc-receipt-home'));
+        await tester.ensureVisible(home);
+        await tester.tap(home);
+        await tester.pump();
+        expect(router.state.uri.path, AppRoutes.kycVerification);
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, AppRoutes.home);
+        expect(find.byType(KycEntryScreen), findsNothing);
+      },
+    );
+  }
+
+  for (final source in [AppRoutes.settings, AppRoutes.profile]) {
+    testWidgets(
+      'Identity verification from $source opens KYC entry and Back returns to source',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(source);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (source == AppRoutes.profile) {
+          // The verification control is in Edit profile's personal details.
+          unawaited(router.push<void>('${AppRoutes.profile}/edit'));
+          await tester.pumpAndSettle();
+        }
+        final action = find.text('Identity verification');
+        await tester.ensureVisible(action);
+        await tester.tap(action);
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, AppRoutes.kycVerification);
+        expect(find.byType(KycEntryScreen), findsOneWidget);
+        expect(find.byKey(const ValueKey('kyc-bvn')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('kyc-back')));
+        await tester.pumpAndSettle();
+        expect(
+          router.state.uri.path,
+          source == AppRoutes.profile ? '${AppRoutes.profile}/edit' : source,
+        );
+      },
+    );
+  }
+
+  testWidgets(
+    'reset route preserves the opaque ticket without decoding it twice',
+    (tester) async {
+      setDesignSize(tester);
+      mockImageAssets(tester);
+      final cubit = _ControllableSessionCubit();
+      addTearDown(cubit.close);
+      cubit.forceState(const SessionState.loggedOut());
+      final router = createRouter(cubit);
+      addTearDown(router.dispose);
+      const ticket = 'opaque%2Fticket+with/slash';
+      router.go('${AppRoutes.resetPassword}/${Uri.encodeComponent(ticket)}');
+      await tester.pumpWidget(
+        BlocProvider<SessionCubit>.value(
+          value: cubit,
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SetNewPasswordScreen>(find.byType(SetNewPasswordScreen))
+            .resetToken,
+        ticket,
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets('center navbar button opens AI directly without a mutation', (
     tester,
   ) async {
     setDesignSize(tester);
@@ -246,9 +605,116 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('bonde-nav-action')));
     await tester.pumpAndSettle();
-    expect(find.text('Chat History'), findsOneWidget);
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(router.state.uri.path, AppRoutes.chat);
     expect(find.text('Quick actions'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  for (final entry in ['draft', 'send', 'center', 'covered-center']) {
+    testWidgets(
+      'Home $entry uses the real AI route and preserves intended payload',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        installQuickPayloads();
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(_authenticated());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        router.go(AppRoutes.home);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final talk = tester.widget<HomeInsightTalk>(
+          find.byType(HomeInsightTalk),
+        );
+        final center = tester
+            .widget<BondeBottomNavBar>(find.byType(BondeBottomNavBar))
+            .onActionTap!;
+        _FakeApiClient.writes.clear();
+        if (entry == 'covered-center') {
+          unawaited(router.push<Object?>(AppRoutes.approvals));
+          await tester.pumpAndSettle();
+          center();
+          await tester.pumpAndSettle();
+          expect(router.state.uri.path, AppRoutes.approvals);
+          expect(find.byType(ChatScreen), findsNothing);
+          expect(_FakeApiClient.writes, isEmpty);
+        } else {
+          talk.controller.value = const TextEditingValue(
+            text: '  Explain my budget  ',
+            selection: TextSelection(baseOffset: 2, extentOffset: 9),
+          );
+          if (entry == 'center') {
+            center();
+            center();
+            center();
+          } else if (entry == 'send') {
+            talk.onSend();
+            talk.onSend();
+          } else {
+            talk.onOpen();
+            talk.onOpen();
+          }
+          await tester.pumpAndSettle();
+          expect(router.state.uri.path, AppRoutes.chat);
+          expect(find.byType(ChatScreen), findsOneWidget);
+          final chat = tester.widget<ChatScreen>(find.byType(ChatScreen));
+          if (entry == 'draft') {
+            expect(chat.initialDraft?.text, '  Explain my budget  ');
+            expect(
+              chat.initialDraft?.selection,
+              const TextSelection(baseOffset: 2, extentOffset: 9),
+            );
+            expect(chat.initialQuery, isNull);
+          }
+          if (entry == 'send') {
+            expect(chat.initialQuery, 'Explain my budget');
+            expect(
+              _FakeApiClient.writes.where((path) => path == Endpoints.chats),
+              hasLength(1),
+            );
+          } else {
+            expect(_FakeApiClient.writes, isEmpty);
+          }
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump();
+      },
+    );
+  }
+
+  testWidgets('Home shell consumes the bottom safe inset once', (tester) async {
+    setDesignSize(tester);
+    mockImageAssets(tester);
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    installQuickPayloads();
+    final cubit = _ControllableSessionCubit();
+    addTearDown(cubit.close);
+    await tester.pump();
+    cubit.forceState(_authenticated());
+    final router = createRouter(cubit);
+    addTearDown(router.dispose);
+    router.go(AppRoutes.home);
+    await tester.pumpWidget(
+      BlocProvider<SessionCubit>.value(
+        value: cubit,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final home = find.byType(BondeScaffold).first;
+    expect(MediaQuery.paddingOf(tester.element(home)).bottom, 0);
+    final nav = find.byType(BondeBottomNavBar);
+    expect(MediaQuery.paddingOf(tester.element(nav)).bottom, 34);
+    await tester.pumpWidget(const SizedBox());
   });
 
   /// Pumps the real router from [from] with the cubit pre-loaded to [state],
@@ -442,6 +908,39 @@ void main() {
   });
 
   group('session still restoring', () {
+    testWidgets(
+      'slow restore holds the completed splash and then opens onboarding',
+      (tester) async {
+        setDesignSize(tester);
+        mockImageAssets(tester);
+        final cubit = _ControllableSessionCubit();
+        addTearDown(cubit.close);
+        await tester.pump();
+        cubit.forceState(const SessionState.unknown());
+        final router = createRouter(cubit);
+        addTearDown(router.dispose);
+        await tester.pumpWidget(
+          BlocProvider<SessionCubit>.value(
+            value: cubit,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 1400));
+        await tester.pump();
+        expect(
+          router.routerDelegate.currentConfiguration.uri.path,
+          AppRoutes.splash,
+        );
+        cubit.forceState(const SessionState.loggedOut());
+        await tester.pumpAndSettle();
+        expect(
+          router.routerDelegate.currentConfiguration.uri.path,
+          AppRoutes.onboarding,
+        );
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+
     testWidgets(
       'any protected route holds on the loading screen until the state is known',
       (tester) async {
@@ -770,6 +1269,27 @@ void main() {
       expect(location, AppRoutes.passcodeSetup);
     });
   });
+
+  testWidgets(
+    'existing-passcode conflict relocks an unlocked setup and blocks protected routes',
+    (tester) async {
+      final cubit = _ControllableSessionCubit();
+      addTearDown(cubit.close);
+      await tester.pump();
+      cubit.forceState(_authenticated(passcodeSet: false));
+      cubit.requireExistingPasscodeUnlock();
+      final locked = cubit.state as SessionAuthenticated;
+      expect(locked.passcodeSet, isTrue);
+      expect(locked.passcodeUnlocked, isFalse);
+      expect(locked.isRestoredSession, isTrue);
+      for (final destination in [AppRoutes.home, AppRoutes.profile]) {
+        expect(
+          await resolve(tester, locked, destination),
+          AppRoutes.enterPasscode,
+        );
+      }
+    },
+  );
 
   group('unhydrated session', () {
     // Home is reachable while hydration runs, but only its skeleton is shown;

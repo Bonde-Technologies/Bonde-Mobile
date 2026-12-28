@@ -1,0 +1,4 @@
+PASS all430 previous canonical finding objects preserved;431 unique records
+PASS dependency mapping,count/hash agreement;KYC21;Home not started
+PASS source hashes,352 original screenshots,4 contact sheets and both88-case matrices
+PASS regression,analyzer,normal Android build,branch/main and whitespace checks

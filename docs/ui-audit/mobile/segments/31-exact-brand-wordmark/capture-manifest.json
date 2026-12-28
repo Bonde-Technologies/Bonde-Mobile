@@ -1,0 +1,799 @@
+{
+  "records": [
+    {
+      "path": "before/320-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "593975643f2a9e94e8c2dcfd75517135cb098d01c73d17c29a70f39be234dd40"
+    },
+    {
+      "path": "before/320-about.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "76a6742f7a7d6b5ccfe8b5d6985dc927c87859b62e1c62a7bba50bf5486898f5"
+    },
+    {
+      "path": "before/320-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "5199114b09ec84161d0751671a20dae6cb72cd8efdfcf3a326ab3e037e4e231a"
+    },
+    {
+      "path": "before/320-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "c5066a54858cf99e8f8848ab4ec205efb86147bc8e46e18e474b8d3d692fe301"
+    },
+    {
+      "path": "before/320200-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "acdf8facdc429d933e235a168da28d9d50292551ad141ab633b526d0ef6487f4"
+    },
+    {
+      "path": "before/320200-about.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "70ad85f077e6d9cc12ee83c11020612fb4caa7b0be9addb99daa9f5e1fdaf8bd"
+    },
+    {
+      "path": "before/320200-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "b5d3094aabc8954f482188cc74628a1722d6427647b98db7a12e060d761109b3"
+    },
+    {
+      "path": "before/320200-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "97190b86f8ae039ee9d87806fc257a4cfac6d8533b7477bdf8121448ea5c0824"
+    },
+    {
+      "path": "before/360150-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "f18d3c4af10c42b2bbec981c9e4c0eec7460ec035ac11ac745fabfd23a2c3501"
+    },
+    {
+      "path": "before/360150-about.png",
+      "phase": "before",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "94dc68893fd2e357822cabc0a2dce67380924fcdc27241005c42b7748df0abc1"
+    },
+    {
+      "path": "before/360150-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "697e2c8a307897b49c9870b2f0387aa77577430b3c39bde96729d576f747dffe"
+    },
+    {
+      "path": "before/360150-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "23951e2c0cde53e8f6dd3f8d23da5eb64180f0b052097fc289bdd7ad584f6215"
+    },
+    {
+      "path": "before/390-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "1c8434d53281c9ba3546020a4674ddc76dd299aae43e7e36b01c2a11bceab0e4"
+    },
+    {
+      "path": "before/390-about.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "1c8434d53281c9ba3546020a4674ddc76dd299aae43e7e36b01c2a11bceab0e4"
+    },
+    {
+      "path": "before/390-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "68e5c7febdc4bdb45a05dd16043943e890cffd5a867b34383be14fe27552f0b4"
+    },
+    {
+      "path": "before/390-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "61d01f07efdc2eb172a3163f11d774e5308b59f59786d5c180840f8651135da7"
+    },
+    {
+      "path": "before/414-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "0c7f497f8ca534dcc0757370e26b21a486073e830d63d6f69b54c8dc047b47ec"
+    },
+    {
+      "path": "before/414-about.png",
+      "phase": "before",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "0c7f497f8ca534dcc0757370e26b21a486073e830d63d6f69b54c8dc047b47ec"
+    },
+    {
+      "path": "before/414-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "ba980cb4a604a82e519525cd9c3ca7d59affbb5fc930ef6ccbaad41ff877e315"
+    },
+    {
+      "path": "before/414-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "ba980cb4a604a82e519525cd9c3ca7d59affbb5fc930ef6ccbaad41ff877e315"
+    },
+    {
+      "path": "before/430200-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "8cd8b0bf9709fd08ee5e796fb1f2f20e10c2a9a0fc5f718c0d6bef369675a299"
+    },
+    {
+      "path": "before/430200-about.png",
+      "phase": "before",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "8e57c7ebe44154af603197faa997a97f9dff444ba6a0888b8b58d57c2fe8ee1b"
+    },
+    {
+      "path": "before/430200-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "a1714e867ae00768e484a4e3e9df84524094fe49698807b91e136684b04f96a3"
+    },
+    {
+      "path": "before/430200-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "35c94d1848a3b06041448fb6496284a1fd1369dec542a4ae2f9b4a18bd4f7506"
+    },
+    {
+      "path": "before/foldable-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "9d37ad957e23caa1fb2c52c7d85655a05c108d804b1836cbcb999788a4c6f385"
+    },
+    {
+      "path": "before/foldable-about.png",
+      "phase": "before",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "9d37ad957e23caa1fb2c52c7d85655a05c108d804b1836cbcb999788a4c6f385"
+    },
+    {
+      "path": "before/foldable-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "fb2d74be9609762808b0d95efc16dca674016fd1b10589639db51f525a7ba41f"
+    },
+    {
+      "path": "before/foldable-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "6713f14bc489f9529c26715445db7d4f0a5eba14da8db4c88f67dc6cafbcdc6e"
+    },
+    {
+      "path": "before/keyboard-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "f7eb175bee71e1f2ccdcca1c0c218d57512efcdee3fc25fa3bd3b2d0984c4629"
+    },
+    {
+      "path": "before/keyboard-about.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "8fb68650d3a505d72df690486bd67a327bfb6c287e38c555cb071ca989c7f6d4"
+    },
+    {
+      "path": "before/keyboard-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "27e3d9b244bdec376e6698a889b0291a9c8d4aa9ef0900535bb36b762345d545"
+    },
+    {
+      "path": "before/keyboard-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "db3ed8438ba54a35e29ea2767fba9c14de03d77c052602fae9e525e9015baa08"
+    },
+    {
+      "path": "before/landscape-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "49faae68f085a9ae6be31683ff5207ed2bdeb41ac83deb5abc606c5fed765509"
+    },
+    {
+      "path": "before/landscape-about.png",
+      "phase": "before",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "25290a6c681ead97b8cd9526b9f3d3a30a1691c17ba35159e42a78ee1dd97bb6"
+    },
+    {
+      "path": "before/landscape-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "63ae401b440b2a523527a30f2a95887e93ef5ecfcc7c8ba6a8b1603490d700b9"
+    },
+    {
+      "path": "before/landscape-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "8aa6082acff5878f0a1ac3ba921f43bb81d724325b7388e7d8c2bac08b98b37a"
+    },
+    {
+      "path": "before/notched-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "f57a938e35de75df8fd4e2f02f773194dae95905ec34bab0a5787478783759c8"
+    },
+    {
+      "path": "before/notched-about.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "3a945a79992513b1d0cf5725725873425b9c35aa3bb8353c50f5e6a21d07a45e"
+    },
+    {
+      "path": "before/notched-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "d34811602a563a7459535c6f1e5292e084e1abbb9603c2660e6ff66cf072a33e"
+    },
+    {
+      "path": "before/notched-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "814be083be8689f13d4e9df57f5610abf60d323e7616e79c9e1c951170e8c7f1"
+    },
+    {
+      "path": "before/notched200-about-lower.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "b48b331ddddfa8f230aa9c39b4ee33a5843044cef24473af62052fd9f107e369"
+    },
+    {
+      "path": "before/notched200-about.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "ce75a853d561bc189e549bde0da236159940b9dbd061f1787d40da6d996eb006"
+    },
+    {
+      "path": "before/notched200-receipt-lower.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "c3b8a70bcc83aeab5e849739be368e171f12ae10f122d5ea2112f74577b3d57f"
+    },
+    {
+      "path": "before/notched200-receipt.png",
+      "phase": "before",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "faa1929123a9623b88dc5e8b562a5f7db6654891b0bbf6358c0304e3cda73615"
+    },
+    {
+      "path": "after/320-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "3b76943385665c25487ab0107d3f5d781eba241dfdcce1660eee16e27f3b8bf4"
+    },
+    {
+      "path": "after/320-about.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "21e3572bc904ecc4e602366d67110cb106477cc92e06680127395699f98789ca"
+    },
+    {
+      "path": "after/320-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "5199114b09ec84161d0751671a20dae6cb72cd8efdfcf3a326ab3e037e4e231a"
+    },
+    {
+      "path": "after/320-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "76c88a5c8420b49101a94e914fb38da9f39b8e0d35e1ff2496b89ea8f2914590"
+    },
+    {
+      "path": "after/320200-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "acdf8facdc429d933e235a168da28d9d50292551ad141ab633b526d0ef6487f4"
+    },
+    {
+      "path": "after/320200-about.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "0496cce5f2db0f27cf9def8d3a39c1269b51cd9ab096f3c4b4a1abaa9779e534"
+    },
+    {
+      "path": "after/320200-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "b5d3094aabc8954f482188cc74628a1722d6427647b98db7a12e060d761109b3"
+    },
+    {
+      "path": "after/320200-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        320,
+        568
+      ],
+      "sha256": "c17664fb03617e60dc5157b488b09cf6722aefa0a27bcb5c277013e04db32c70"
+    },
+    {
+      "path": "after/360150-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "f18d3c4af10c42b2bbec981c9e4c0eec7460ec035ac11ac745fabfd23a2c3501"
+    },
+    {
+      "path": "after/360150-about.png",
+      "phase": "after",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "9769b30b152e0f9e8f0b5a1307d9b6cc9c29cd6259cc4fdfaac5ed4c990b25bd"
+    },
+    {
+      "path": "after/360150-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "697e2c8a307897b49c9870b2f0387aa77577430b3c39bde96729d576f747dffe"
+    },
+    {
+      "path": "after/360150-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        360,
+        640
+      ],
+      "sha256": "3c5bf011fea15686ebd6f06a23a11d12fcac7ec4842b469dbdc9defc950f73c5"
+    },
+    {
+      "path": "after/390-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "88857a08397e07d5a88f2843def2ea35fecf81afb8d6b66c238563195a5d215b"
+    },
+    {
+      "path": "after/390-about.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "88857a08397e07d5a88f2843def2ea35fecf81afb8d6b66c238563195a5d215b"
+    },
+    {
+      "path": "after/390-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "f0c336f5115c2e4791fd55f082725f990ce587deef4b63e0bf03ad885bf6004f"
+    },
+    {
+      "path": "after/390-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "0195d4b8df02ef1c377a1d58912c451339d29ccdcb3ce51fb2b3021a2d69630d"
+    },
+    {
+      "path": "after/414-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "2822143603ee42f3c95e1b8a293612ffdc822605d5bedc20595cd1835fc2febf"
+    },
+    {
+      "path": "after/414-about.png",
+      "phase": "after",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "2822143603ee42f3c95e1b8a293612ffdc822605d5bedc20595cd1835fc2febf"
+    },
+    {
+      "path": "after/414-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "88acda211870a62b57dbb3c4424c2545f280c33673b47e8c8fb545a7c6c9f743"
+    },
+    {
+      "path": "after/414-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        414,
+        896
+      ],
+      "sha256": "88acda211870a62b57dbb3c4424c2545f280c33673b47e8c8fb545a7c6c9f743"
+    },
+    {
+      "path": "after/430200-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "8cd8b0bf9709fd08ee5e796fb1f2f20e10c2a9a0fc5f718c0d6bef369675a299"
+    },
+    {
+      "path": "after/430200-about.png",
+      "phase": "after",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "6e6692eefa7783974ae51a353eecf45de14404fdd130ff8262c3d0ea326e071a"
+    },
+    {
+      "path": "after/430200-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "a1714e867ae00768e484a4e3e9df84524094fe49698807b91e136684b04f96a3"
+    },
+    {
+      "path": "after/430200-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sha256": "c360ab428b3a3047fa98aa8377080f813c50877af94acaa7b3dbbcf9e73a00be"
+    },
+    {
+      "path": "after/foldable-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "7b64478356771e6b53a9c96b7f9c3a8d326bc0864e1d25202d8c9b8e2e80319e"
+    },
+    {
+      "path": "after/foldable-about.png",
+      "phase": "after",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "7b64478356771e6b53a9c96b7f9c3a8d326bc0864e1d25202d8c9b8e2e80319e"
+    },
+    {
+      "path": "after/foldable-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "fb2d74be9609762808b0d95efc16dca674016fd1b10589639db51f525a7ba41f"
+    },
+    {
+      "path": "after/foldable-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        600,
+        960
+      ],
+      "sha256": "486e9cf218e24e951b1b82cab0f108647a534d36de0dc84eafb9c947e4455f20"
+    },
+    {
+      "path": "after/keyboard-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "f7eb175bee71e1f2ccdcca1c0c218d57512efcdee3fc25fa3bd3b2d0984c4629"
+    },
+    {
+      "path": "after/keyboard-about.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "924f42a82a1da344010ce7abc36cb41801dd74ca3a94249c8371ffca6516ec71"
+    },
+    {
+      "path": "after/keyboard-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "27e3d9b244bdec376e6698a889b0291a9c8d4aa9ef0900535bb36b762345d545"
+    },
+    {
+      "path": "after/keyboard-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        390,
+        844
+      ],
+      "sha256": "06268e18226509ad79ce8a3e37d9d124b55c3e5e1e4abf3a99117a194f585b9a"
+    },
+    {
+      "path": "after/landscape-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "49faae68f085a9ae6be31683ff5207ed2bdeb41ac83deb5abc606c5fed765509"
+    },
+    {
+      "path": "after/landscape-about.png",
+      "phase": "after",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "af5fe6fdcddabb7d277729771a21b0642fc4039a60c4417d95c32efe395f4755"
+    },
+    {
+      "path": "after/landscape-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "63ae401b440b2a523527a30f2a95887e93ef5ecfcc7c8ba6a8b1603490d700b9"
+    },
+    {
+      "path": "after/landscape-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        568,
+        320
+      ],
+      "sha256": "9bd22c24f0ba01ff665d762be4e438712553965d27fa6c57460e2ae73486788e"
+    },
+    {
+      "path": "after/notched-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "f57a938e35de75df8fd4e2f02f773194dae95905ec34bab0a5787478783759c8"
+    },
+    {
+      "path": "after/notched-about.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "19caab1f9d421d776e8f0e2d5c222ed26bda7644ed741c4382f196b835a040c9"
+    },
+    {
+      "path": "after/notched-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "d34811602a563a7459535c6f1e5292e084e1abbb9603c2660e6ff66cf072a33e"
+    },
+    {
+      "path": "after/notched-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "5b1636eef250c086a317c84aaba3425c5b44de0437a3898e6f9600823ab801b5"
+    },
+    {
+      "path": "after/notched200-about-lower.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "b48b331ddddfa8f230aa9c39b4ee33a5843044cef24473af62052fd9f107e369"
+    },
+    {
+      "path": "after/notched200-about.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "bdb355d266b1164f3a82fa2b5a650eaca02ba6f802d860b1f894f7401d6f663c"
+    },
+    {
+      "path": "after/notched200-receipt-lower.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "c3b8a70bcc83aeab5e849739be368e171f12ae10f122d5ea2112f74577b3d57f"
+    },
+    {
+      "path": "after/notched200-receipt.png",
+      "phase": "after",
+      "dimensions": [
+        844,
+        390
+      ],
+      "sha256": "6999651d1265ad79ed369f087302317b74d6038a2ba0fa0bacf973cf9cf06048"
+    }
+  ],
+  "renderer": "Actual archived/current Flutter screen bodies,identical synthetic fixtures,real bundled assets/fonts and the existing2.0 app-root text cap.",
+  "limits": "Safe areas,notches,keyboard insets and text scaling are simulated. No actual OS bars,keyboard,share destination or physical/iOS proof. Top/lower images each preserve the full viewport,not a stitched tall screen.",
+  "baseline": "b0ea8ab;two exact source bodies with dependency import relocation only."
+}

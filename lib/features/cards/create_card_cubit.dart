@@ -173,10 +173,13 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   CreateCardState get _state => state;
 
   Future<bool> checkAccess() async {
+    final handoff = _handoffActive;
+    bool owned() => !isClosed && (handoff?.call() ?? true);
+    if (!owned()) return false;
     emit(state.copyWith(checkingAccess: true, clearError: true));
     try {
       final access = await _repository.creationAccess();
-      if (isClosed) return false;
+      if (!owned()) return false;
       final available = access.programmes;
       final defaultBrand = available.any((p) => p.brand == access.defaultBrand)
           ? access.defaultBrand
@@ -191,7 +194,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       return !state.creationBlocked;
     } catch (error, stack) {
       _log.error('[cards] creation access failed', error, stack);
-      if (!isClosed) {
+      if (owned()) {
         emit(
           state.copyWith(
             checkingAccess: false,
@@ -361,7 +364,15 @@ class CreateCardCubit extends Cubit<CreateCardState> {
   /// Creates the card and its complete rule configuration in one transaction.
   /// Returns whether the card was created. The screen turns a `true` result
   /// into the success snackbar + pop; the cards list refreshes on its return.
+  bool Function()? _handoffActive;
+  void bindHandoff(bool Function()? active) {
+    _handoffActive = active;
+  }
+
   Future<bool> submit({required String passcode, String? quotedFee}) async {
+    final handoff = _handoffActive;
+    bool owned() => !isClosed && (handoff?.call() ?? true);
+    if (!owned()) return false;
     if (_state.isSubmitting || _state.checkingAccess) return false;
 
     final String? validation = _validateStep(_state.step);
@@ -372,7 +383,7 @@ class CreateCardCubit extends Cubit<CreateCardState> {
       return false;
     }
 
-    if (!await checkAccess()) return false;
+    if (!await checkAccess() || !owned()) return false;
     final refreshedError = _validateBasics();
     if (refreshedError != null ||
         (quotedFee != null && quotedFee != state.issueFee)) {
@@ -408,25 +419,25 @@ class CreateCardCubit extends Cubit<CreateCardState> {
         passcode: passcode,
         quotedFee: quotedFee ?? _state.issueFee,
       );
-      if (isClosed) return false;
+      if (!owned()) return false;
       emit(_state.copyWith(isSubmitting: false));
       return true;
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] create failed', failure, stackTrace);
-      if (failure.statusCode == 403 && !isClosed) {
+      if (failure.statusCode == 403 && owned()) {
         await checkAccess();
-        if (!isClosed && state.creationBlocked) {
+        if (owned() && state.creationBlocked) {
           emit(state.copyWith(isSubmitting: false, clearError: true));
           return false;
         }
       }
-      if (!isClosed) {
+      if (owned()) {
         emit(_state.copyWith(isSubmitting: false, error: failure.message));
       }
       return false;
     } catch (error, stackTrace) {
       _log.error('[cards] create failed unexpectedly', error, stackTrace);
-      if (!isClosed) {
+      if (owned()) {
         emit(
           _state.copyWith(
             isSubmitting: false,

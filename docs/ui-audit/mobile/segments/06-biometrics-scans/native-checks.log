@@ -1,0 +1,28 @@
+Before face native scan rendered with actual fonts, artwork and safe areas
+Before fingerprint native scan rendered with actual fonts, artwork and safe areas
+After face native scan rendered with actual fonts, artwork and safe areas
+Face direct scan Back returns safely to setup
+After fingerprint native scan rendered with actual fonts, artwork and safe areas
+Fingerprint direct scan Back returns safely to setup
+Setup-selected Fingerprint scan system Back preserves the selected method
+Setup-selected Face scan system Back preserves the selected method
+{
+  "platform": "Pixel_7 read-only emulator Android17/API37",
+  "passed": 8,
+  "checks": [
+    "Before face native scan rendered with actual fonts, artwork and safe areas",
+    "Before fingerprint native scan rendered with actual fonts, artwork and safe areas",
+    "After face native scan rendered with actual fonts, artwork and safe areas",
+    "Face direct scan Back returns safely to setup",
+    "After fingerprint native scan rendered with actual fonts, artwork and safe areas",
+    "Fingerprint direct scan Back returns safely to setup",
+    "Setup-selected Fingerprint scan system Back preserves the selected method",
+    "Setup-selected Face scan system Back preserves the selected method"
+  ],
+  "scope": "Isolated UI/navigation preview. Availability never resolves, authentication/enrollment throw if called, and ApiClient is a mock with no network construction. No OS prompt, account or real enrollment operation.",
+  "ios_runtime": "unavailable_on_Linux",
+  "physical_device": false,
+  "emulator_cleanup": "pending"
+}
+
+Cleanup: stopped owned read-only emulator after checks.

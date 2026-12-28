@@ -33,6 +33,11 @@ class BondeVirtualCard extends StatefulWidget {
     this.lockIcon,
     this.onCopyCardNumber,
     this.onCopyCvv,
+    this.agentStyle = false,
+    this.onSecureReveal,
+    this.statusLabel,
+    this.showCopyControls = true,
+    this.revealLabel = 'Reveal card details',
   });
 
   /// Card fill. Null selects a random color from [Brand.virtualCardColors].
@@ -46,6 +51,10 @@ class BondeVirtualCard extends StatefulWidget {
   final Widget? lockIcon;
   final VoidCallback? onCopyCardNumber;
   final VoidCallback? onCopyCvv;
+  final bool agentStyle, showCopyControls;
+  final VoidCallback? onSecureReveal;
+  final String? statusLabel;
+  final String revealLabel;
   final String brandLabel;
   final double width;
   final double height;
@@ -101,6 +110,13 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
       final double height = widget.height * (width / widget.width);
       final Color cardColor = widget.cardColor ?? _fallbackColor;
 
+      if (widget.agentStyle) {
+        return _agentFace(
+          context,
+          available.isFinite ? available : width,
+          cardColor,
+        );
+      }
       return Container(
         width: width,
         height: height,
@@ -420,4 +436,200 @@ class _BondeVirtualCardState extends State<BondeVirtualCard> {
       );
     },
   );
+  Widget _agentFace(BuildContext context, double width, Color color) {
+    Widget target(String label, IconData icon, VoidCallback? onTap) =>
+        IconButton(
+          tooltip: label,
+          onPressed: onTap,
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          padding: const EdgeInsets.all(10),
+          icon: Icon(
+            icon,
+            size: 18,
+            color: onTap == null ? Colors.white54 : Colors.white,
+          ),
+        );
+    const type = TextStyle(
+      color: Colors.white,
+      fontFamily: 'Geist',
+      fontFamilyFallback: ['Inter'],
+    );
+    return Container(
+      width: width,
+      constraints: BoxConstraints(minHeight: width * 204 / 356),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: .1),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Opacity(
+                  opacity: .18,
+                  child: Image.asset(
+                    'assets/images/card/card_pattern.png',
+                    fit: BoxFit.cover,
+                    color: Colors.white,
+                    colorBlendMode: BlendMode.srcIn,
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 12, 12),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: width * 204 / 356 - 22),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.brandLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: type.copyWith(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              fontStyle: FontStyle.italic,
+                            ),
+                          ),
+                        ),
+                        if (widget.onSecureReveal != null)
+                          target(
+                            widget.revealLabel,
+                            Icons.visibility_outlined,
+                            widget.onSecureReveal,
+                          ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: .14),
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  widget.lockType,
+                                  style: type.copyWith(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                if (widget.statusLabel != null)
+                                  Text(
+                                    widget.statusLabel!,
+                                    style: type.copyWith(fontSize: 10),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.cardNumber,
+                            style: type.copyWith(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
+                        ),
+                        if (widget.showCopyControls)
+                          target(
+                            'View card number securely',
+                            Icons.copy_outlined,
+                            widget.onCopyCardNumber,
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.cardName,
+                                style: type.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                'Exp ${widget.expiryDate}',
+                                style: type.copyWith(
+                                  fontSize: 11,
+                                  color: Colors.white70,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'CVV',
+                              style: type.copyWith(
+                                fontSize: 10,
+                                color: Colors.white70,
+                              ),
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  widget.cvv,
+                                  style: type.copyWith(fontSize: 12),
+                                ),
+                                if (widget.showCopyControls)
+                                  target(
+                                    'View CVV securely',
+                                    Icons.copy_outlined,
+                                    widget.onCopyCvv,
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

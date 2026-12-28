@@ -1,0 +1,6 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/receipt_amount_layout_test.dart
+00:00 +0: 125000.50: complete receipt amount at 320px/200%, exporting=false
+00:06 +1: 125000.50: complete receipt amount at 320px/200%, exporting=true
+00:06 +2: -9999999999.99: complete receipt amount at 320px/200%, exporting=false
+00:06 +3: -9999999999.99: complete receipt amount at 320px/200%, exporting=true
+00:06 +4: All tests passed!

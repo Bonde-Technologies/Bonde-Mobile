@@ -1,0 +1,392 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: renders brand, number, name, expiry, cvv and lock badge
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: renders brand, number, name, expiry, cvv and lock badge
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: renders brand, number, name, expiry, cvv and lock badge
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: is 360x210 by default and honors an explicit color
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: omitted color is picked from the virtual card palette
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: eye toggle blurs number and details, then unblurs
+00:01 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: starts blurred when initiallyBlurred is true
+00:01 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_virtual_card_test.dart: renders a custom brand label and the pattern image
+00:01 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/grain_painter_test.dart: GrainPainter shouldRepaint is true when any property changes
+00:01 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/grain_painter_test.dart: GrainPainter mounts as a CustomPaint with the configured painter
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_header_test.dart: renders primary title and insight body text
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a numeric value within <0.01> of <16.2>
+  Actual: <18.0>
+   Which:  differs by <1.8000000000000007>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_header_test.dart:29:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_header_test.dart line 29
+The test description was:
+  renders primary title and insight body text
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +10 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_header_test.dart: renders primary title and insight body text [E]
+  Test failed. See exception logs above.
+  The test description was: renders primary title and insight body text
+  
+00:02 +10 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: renders the label
+00:03 +11 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: selected pill uses brand primary and w600 white text
+00:03 +12 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: unselected pill uses pillInactive and hint w400 text
+00:03 +13 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: fires onTap when tapped
+00:03 +14 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: null onTap is not tappable
+00:03 +15 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: renders icon and count badge
+00:03 +16 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: custom colors override palette defaults
+00:03 +17 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_pill_test.dart: animates color transition on selection change
+00:03 +18 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/widgets_responsive_test.dart: no overflow at 320x568
+00:04 +19 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_talk_card_test.dart: renders title, subtitle and input box
+00:05 +20 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_talk_card_test.dart: renders title, subtitle and input box
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a numeric value within <0.01> of <19.8>
+  Actual: <22.0>
+   Which:  differs by <2.1999999999999993>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_talk_card_test.dart:24:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_talk_card_test.dart line 24
+The test description was:
+  renders title, subtitle and input box
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +20 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_talk_card_test.dart: renders title, subtitle and input box [E]
+  Test failed. See exception logs above.
+  The test description was: renders title, subtitle and input box
+  
+00:06 +20 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: (setUpAll)
+00:06 +20 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: Enable Biometrics keeps words whole at 320px/200%
+00:06 +21 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: headers center titles and use the shared rounded back control
+00:06 +22 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: headers center titles and use the shared rounded back control
+00:06 +23 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: headers center titles and use the shared rounded back control
+00:07 +24 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: headers center titles and use the shared rounded back control
+00:07 +25 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: headers center titles and use the shared rounded back control
+00:07 +26 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: headers center titles and use the shared rounded back control
+00:07 +27 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_scaffold_test.dart: tapping outside a focused text field dismisses focus
+00:07 +28 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:08 +29 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_notification_banner_test.dart: renders title, body, app icon and timestamp
+00:08 +30 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_notification_banner_test.dart: renders title, body, app icon and timestamp
+00:08 +31 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: notifies parent when a tab is tapped
+00:08 +32 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_notification_banner_test.dart: defaults the timestamp to Just now
+00:08 +33 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: does not overflow on a narrow screen
+00:08 +34 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_notification_banner_test.dart: renders body-only when the title is absent
+00:09 +35 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: fires onActionTap when the center action is tapped
+00:09 +36 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_notification_banner_test.dart: invokes onTap when the banner is tapped
+00:09 +37 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: 200% labels remain whole and every destination scrolls into view
+00:09 +38 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: 200% labels remain whole and every destination scrolls into view
+00:09 +39 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: keyboard traverses Home Wallet AI Card Transaction in order
+00:09 +40 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: large-text navigation reveals selected destination on open and change
+00:09 +41 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_overlay_test.dart: renders the full stacked overlay
+00:10 +42 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_approval_card_button_test.dart: renders default labels per variant
+00:11 +43 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_overlay_test.dart: chat input inside overlay sends and clears
+00:11 +44 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_overlay_test.dart: chat input inside overlay sends and clears
+00:11 +45 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_overlay_test.dart: chat input inside overlay sends and clears
+00:11 +46 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_overlay_test.dart: chat input inside overlay sends and clears
+00:11 +47 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_overlay_test.dart: chat input inside overlay sends and clears
+00:11 +48 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_approval_card_button_test.dart: fires onPressed when tapped
+00:11 +49 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_approval_card_button_test.dart: shows spinner while loading and suppresses taps
+00:11 +50 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_approval_card_button_test.dart: is disabled when onPressed is null
+00:11 +51 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_approval_card_button_test.dart: expanded false sizes intrinsically
+00:11 +52 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: content renders title and formatted amount
+00:12 +53 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: solid background paints the app base color
+00:12 +54 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: solid background paints the app base color
+00:12 +55 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: solid background paints the app base color
+00:12 +56 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: solid background paints the app base color
+00:12 +57 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: solid background paints the app base color
+00:12 +58 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: amount direction negative amount uses onSurface
+00:12 +59 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: blur background paints the radial glow over the base
+00:12 +60 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: leading renders the leading icon inside the badge
+00:12 +61 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: blur background can be disabled with zero opacity
+00:12 +62 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: leading renders a leading asset image
+00:12 +63 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: scaffold defaults to solid and honors a custom background
+00:12 +64 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_screen_background_test.dart: scaffold defaults to solid and honors a custom background
+00:13 +65 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: leading no leading renders no badge
+00:13 +66 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: status badge is hidden when status is null
+00:13 +67 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: status badge pending renders a warning badge
+00:13 +68 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: status badge successful renders a success badge
+00:13 +69 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: status badge failed renders an error badge
+00:13 +70 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: status badge declined renders an error badge
+00:13 +71 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: chevron and divider chevron is hidden by default
+00:13 +72 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: chevron and divider renders the chevron when enabled
+00:13 +73 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: chevron and divider divider is hidden by default
+00:13 +74 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: chevron and divider renders the divider when enabled
+00:13 +75 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: chevron and divider long text and amount do not overflow
+00:13 +76 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: interaction fires onTap when tapped
+00:13 +77 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_transaction_tile_test.dart: interaction null onTap is inert
+00:13 +78 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_processing_overlay_test.dart: overlapping work stays busy until every operation finishes
+00:13 +79 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_processing_overlay_test.dart: a failed operation always releases processing
+00:13 +80 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_processing_overlay_test.dart: overlay blocks page and sheet actions until work finishes
+00:14 +81 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: renders hint text and both chat images
+00:14 +82 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: renders hint text and both chat images
+00:15 +83 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: renders hint text and both chat images
+00:15 +84 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: renders hint text and both chat images
+00:15 +85 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: send button fires onSendPressed and clears the field
+00:15 +86 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: composer actions have accessible labels and send availability
+00:15 +87 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_chat_input_box_test.dart: submitting from the keyboard also sends
+00:15 +88 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders month header, weekdays and day cells
+00:15 +89 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders month header, weekdays and day cells
+00:16 +90 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders month header, weekdays and day cells
+00:16 +91 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders month header, weekdays and day cells
+00:17 +92 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_time_picker_dialog_test.dart: renders title and the initial wheel values
+00:17 +93 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_time_picker_dialog_test.dart: renders title and the initial wheel values
+00:17 +94 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders one event dot per event date
+00:18 +95 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders one event dot per event date
+00:18 +96 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders one event dot per event date
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly 2 matching candidates
+  Actual: _WidgetPredicateWidgetFinder:<Found 0 widgets with widget matching predicate: []>
+   Which: means none were found but some were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart:80:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart line 80
+The test description was:
+  renders one event dot per event date
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:18 +96 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_time_picker_dialog_test.dart: scrolling the minute wheel changes the saved value
+00:18 +96 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders one event dot per event date [E]
+  Test failed. See exception logs above.
+  The test description was: renders one event dot per event date
+  
+00:18 +97 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: next/previous chevrons change the displayed month
+00:18 +98 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: next/previous chevrons change the displayed month
+00:18 +99 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: header toggle opens months view, then years view
+00:19 +100 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: selecting a month returns to the day grid
+00:19 +101 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: Cancel pops null
+00:19 +102 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:19 +103 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:20 +104 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at large text scale
+00:20 +105 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at largest text scale
+00:20 +106 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at accessibility text scale
+00:20 +107 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at the default scale
+00:20 +108 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at large text scale
+00:20 +109 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at largest text scale
+00:20 +110 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at accessibility text scale
+00:20 +111 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at the default scale
+00:20 +112 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at large text scale
+00:20 +113 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at largest text scale
+00:20 +114 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +115 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +116 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +117 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +118 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +119 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +120 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:20 +121 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:21 +122 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:21 +123 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:21 +124 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders the app icon pulse and an optional label
+00:21 +125 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: renders with no label
+00:21 +126 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_loading_indicator_test.dart: LoadingView uses skeleton rows
+00:21 +127 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_text_field_test.dart: long validation messages wrap without truncation
+00:22 +128 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_dropdown_field_test.dart: renders label, hint and chevron
+00:22 +129 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_dropdown_field_test.dart: renders label, hint and chevron
+00:23 +130 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_dropdown_field_test.dart: renders label, hint and chevron
+00:23 +131 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_dropdown_field_test.dart: renders label, hint and chevron
+00:23 +132 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_text_field_test.dart: password constructor obscures and toggles visibility
+00:23 +133 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_text_field_test.dart: password constructor obscures and toggles visibility
+00:23 +134 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_dropdown_field_test.dart: opening the sheet and picking an item fires onChanged
+00:23 +135 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_dropdown_field_test.dart: disabled field does not open the sheet
+00:24 +136 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_filter_bar_test.dart: renders all option labels and counts
+00:25 +137 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out at the design size
+00:25 +138 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out at the design size
+00:25 +139 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out on a iPhone SE (smallest supported)
+00:25 +140 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out on a small Android
+00:25 +141 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out on a short/landscape phone
+00:25 +142 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out at large text scale
+00:25 +143 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out at largest text scale
+00:25 +144 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out at accessibility text scale
+00:25 +145 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeAppBar lays out small and at accessibility text together
+00:25 +146 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBottomNavBar lays out at the design size
+00:26 +147 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBottomNavBar lays out on a iPhone SE (smallest supported)
+00:26 +148 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBottomNavBar lays out on a small Android
+00:26 +149 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +150 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +151 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +152 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +153 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +154 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +155 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +156 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +157 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +158 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +159 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +160 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +161 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +162 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +163 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:26 +164 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTransactionTile lays out on a iPhone SE (smallest supported)
+00:26 +165 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:26 +166 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:26 +167 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:26 +168 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +169 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +170 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +171 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +172 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +173 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +174 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +175 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +176 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +177 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +178 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +179 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:27 +180 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: EmptyState lays out at the design size
+00:27 +181 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in dark mode
+00:27 +182 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in dark mode
+00:27 +183 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: EmptyState lays out on a small Android
+00:27 +184 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +185 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +186 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +187 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +188 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +189 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +190 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +191 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +192 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +193 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +194 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +195 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:27 +196 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: ErrorView lays out at accessibility text scale
+00:27 +197 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 2.0x text
+00:27 +198 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 2.0x text
+00:28 +199 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out at the design size
+00:28 +200 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out on a iPhone SE (smallest supported)
+00:28 +201 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out on a small Android
+00:28 +202 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out on a short/landscape phone
+00:28 +203 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out at large text scale
+00:28 +204 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out at largest text scale
+00:28 +205 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out at accessibility text scale
+00:28 +206 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: LoadingView lays out small and at accessibility text together
+00:28 +207 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out at the design size
+00:28 +208 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out on a iPhone SE (smallest supported)
+00:28 +209 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out on a small Android
+00:28 +210 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out on a short/landscape phone
+00:28 +211 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out at large text scale
+00:28 +212 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out at largest text scale
+00:28 +213 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out at accessibility text scale
+00:28 +214 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeBalanceCard lays out small and at accessibility text together
+00:28 +215 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeVirtualCard lays out at the design size
+00:28 +216 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeVirtualCard lays out on a iPhone SE (smallest supported)
+00:28 +217 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:28 +218 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +219 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +220 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +221 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +222 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +223 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +224 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +225 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +226 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +227 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +228 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +229 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: hidden balances and gains are excluded from accessibility
+00:29 +230 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeOtpFields lays out at accessibility text scale
+00:29 +231 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: renders label, balance, gain and tag
+00:29 +232 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeOtpFields lays out small and at accessibility text together
+00:30 +233 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: is unblurred by default and shows the eye-open icon
+00:30 +234 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out at the design size
+00:30 +235 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: tapping the eye blurs amount and row, then unblurs
+00:30 +236 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: tapping the eye blurs amount and row, then unblurs
+00:30 +237 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out on a small Android
+00:30 +238 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: starts blurred when initiallyBlurred is true
+00:30 +239 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out on a short/landscape phone
+00:30 +240 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_balance_card_test.dart: card uses the primary-to-darker gradient and a grain painter
+00:30 +241 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out at large text scale
+00:30 +242 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out at largest text scale
+00:30 +243 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out at accessibility text scale
+00:30 +244 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeTextField lays out small and at accessibility text together
+00:30 +245 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out at the design size
+00:30 +246 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out on a iPhone SE (smallest supported)
+00:30 +247 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out on a small Android
+00:30 +248 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out on a short/landscape phone
+00:30 +249 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out at large text scale
+00:30 +250 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out at largest text scale
+00:30 +251 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out at accessibility text scale
+00:30 +252 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeDropdownField lays out small and at accessibility text together
+00:30 +253 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out at the design size
+00:30 +254 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out on a iPhone SE (smallest supported)
+00:30 +255 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out on a small Android
+00:30 +256 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out on a short/landscape phone
+00:30 +257 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out at large text scale
+00:30 +258 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out at largest text scale
+00:30 +259 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out at accessibility text scale
+00:30 +260 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeFilterBar lays out small and at accessibility text together
+00:30 +261 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeApprovalCardButton lays out at the design size
+00:30 +262 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeApprovalCardButton lays out on a iPhone SE (smallest supported)
+00:30 +263 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeApprovalCardButton lays out on a small Android
+00:31 +264 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeApprovalCardButton lays out on a short/landscape phone
+00:31 +265 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeApprovalCardButton lays out at large text scale
+00:31 +266 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +267 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +268 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +269 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +270 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +271 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +272 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +273 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +274 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +275 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +276 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +277 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +278 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +279 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +280 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +281 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +282 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +283 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +284 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +285 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +286 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +287 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +288 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +289 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +290 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton renders label and spinner when loading
+00:31 +291 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: SkeletonListRow lays out at largest text scale
+00:31 +292 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton blocks taps while loading
+00:31 +293 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeButton blocks taps while loading
+00:31 +294 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: SkeletonListRow lays out small and at accessibility text together
+00:31 +295 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:31 +296 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +297 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +298 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +299 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +300 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +301 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +302 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField shows label, hint and error
+00:32 +303 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/responsive_sweep_test.dart: BondeSnackBar lays out small and at accessibility text together
+00:32 +304 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: BondeTextField obscures passwords and toggles visibility
+00:32 +305 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/shared_widgets_test.dart: SkeletonBox and SkeletonListRow render
+00:32 +306 -3: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_calendar_picker_dialog_test.dart: renders one event dot per event date
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_insight_header_test.dart: renders primary title and insight body text
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_talk_card_test.dart: renders title, subtitle and input box

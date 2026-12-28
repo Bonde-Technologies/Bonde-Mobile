@@ -9,16 +9,19 @@ class ProfilePreferences extends ValueNotifier<Map<String, dynamic>> {
   static final instance = ProfilePreferences._();
   String? _userId;
   int _generation = 0;
+  int _revision = 0;
+  int get revision => _revision;
   Future<void> bind(String? userId) async {
     if (_userId == userId) return;
     _userId = userId;
     final generation = ++_generation;
+    final revision = ++_revision;
     value = const {};
     if (userId == null) return;
     final prefs = await SharedPreferences.getInstance();
     try {
       final raw = prefs.getString('profile.preferences.$userId');
-      if (raw != null && generation == _generation) {
+      if (raw != null && generation == _generation && revision == _revision) {
         value = Map<String, dynamic>.from(
           jsonDecode(raw) as Map<String, dynamic>,
         );
@@ -31,12 +34,13 @@ class ProfilePreferences extends ValueNotifier<Map<String, dynamic>> {
   Future<void> update(Map<String, dynamic> settings) async {
     final userId = _userId;
     if (userId == null) return;
+    final generation = _generation;
+    final revision = ++_revision;
     value = {...value, ...settings};
     final encoded = jsonEncode(value);
-    await (await SharedPreferences.getInstance()).setString(
-      'profile.preferences.$userId',
-      encoded,
-    );
+    final prefs = await SharedPreferences.getInstance();
+    if (generation != _generation || revision != _revision) return;
+    await prefs.setString('profile.preferences.$userId', encoded);
   }
 
   Future<void> local(String key, dynamic setting) => update({key: setting});

@@ -1,0 +1,10 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: Enable Biometrics keeps words whole at 320px/200%
+00:03 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:03 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:04 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:05 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:05 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:05 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:09 +7: All tests passed!

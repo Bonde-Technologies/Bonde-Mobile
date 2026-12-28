@@ -52,7 +52,7 @@ void main() {
     },
   );
   test(
-    'card-linked details use owned card and lock APIs without reading credentials',
+    'missing historical snapshot is not filled from current card state',
     () async {
       final api = _Api();
       final repo = TransactionsRepository(api);
@@ -94,10 +94,9 @@ void main() {
         ),
       );
       final record = await repo.get('owned-id');
-      expect(record.card!.name, 'Purchase Card');
-      expect(record.card!.last4, '9057');
-      expect(record.card!.origin, 'Existing card');
-      expect(record.card!.status, 'Active');
+      expect(record.card, isNull);
+      verifyNever(() => api.get<Map<String, dynamic>>('/cards/owned-card'));
+      verifyNever(() => api.get<List<dynamic>>('/cards/owned-card/locks'));
       verifyNever(
         () => api.get<Map<String, dynamic>>('/cards/owned-card/credentials'),
       );

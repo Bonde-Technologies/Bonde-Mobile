@@ -1,0 +1,88 @@
+{
+  "segment": "Approval Center",
+  "batch": "F29",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "23faf27",
+  "status": "implemented_pending_visual_native_live_review_with_contract_exceptions",
+  "user_visual_approval": "pending",
+  "finding_count": 34,
+  "total_audit_findings": 448,
+  "prior_445_objects_preserved": true,
+  "source_sha256": {
+    "lib/features/approvals/approval_center_cubit.dart": "b5b907c625934400d0f6549d1e7b3cbcf7a7c3e32ae25c21e3f7d8523a5bfeaa",
+    "lib/features/approvals/approval_detail_cubit.dart": "4bb91719dfe26ca78420fef40ca3679659bb6c76727c0ac893d78e5a4bafeb86",
+    "lib/features/approvals/data/approval_item.dart": "aaaf07a16d9d14b89fa3263ebd2a885689bb149882ba0f491da18ea3214a3784",
+    "lib/features/approvals/data/approvals_repository.dart": "be57c8f1c25fb7226dc54f664c4b38c8a7a9e3c1d681b179dae80ac61611bd24",
+    "lib/features/approvals/data/approval_item.freezed.dart": "bfb910bc40cd6ccfc198465b8151540141353a046e996a4a79a7fffdae310618",
+    "lib/features/approvals/presentation/approval_detail_screen.dart": "ef78e65f6f475c18648a4f3967b39ad938e562c349e4ce07d18e837fbad6083a",
+    "lib/features/approvals/presentation/approval_center_screen.dart": "36bd531e48a1ecb3fc4a7449efcaabc00c31024ea0a1388a42f7ff1c5c631688",
+    "lib/features/approvals/presentation/approval_action_owner.dart": "2c5a0181fa28f3534a46f2dd25fb6c5adf579e68c9083a8bcd9ba6ecaa50bcd4",
+    "lib/features/approvals/presentation/widgets/approval_payment_details_card.dart": "7496fbb1da32b9201b27c0164d3e42617e30f8720b8a8f0c5afa8baec3863a9e",
+    "lib/features/approvals/presentation/widgets/approval_card.dart": "0e6540110088225f23eaa8176c471949102e8a9fcacbc9169466dfd4fb912b37",
+    "lib/features/approvals/presentation/widgets/approval_ai_recommendation_card.dart": "b4f0027bdb2a0252ba14bf5317fc6d11963edd3df468de4b5cc9d4cec493fd86",
+    "lib/features/approvals/presentation/widgets/approval_action_buttons.dart": "651bc465ab6c6dfd867a0ffd15e41b99aff9107b7c7ef852c3c953b03649dbf0",
+    "lib/features/approvals/presentation/widgets/approval_status_banner.dart": "e73032dd00aff8fb9232feb2124ad3376ba589457638e2935fb8b6a1ffc9a77a",
+    "lib/features/approvals/presentation/widgets/approval_avatar.dart": "f78f0bb97716e636fd5824f8bab1eaf228faa6675f9129c91d1be67ca8f10e51",
+    "lib/features/approvals/presentation/widgets/approval_skeletons.dart": "3ea101847df0bda1ce415e8010f34567f18ebbfc730b2cb7b6d294c80ad5930b",
+    "lib/features/approvals/presentation/widgets/approval_design.dart": "025d39670f81aca5fd6cedbfdd5277d6679caa2a0e23d6f8deb1a2f5a1d43feb"
+  },
+  "capture_count": 561,
+  "configuration_count": 11,
+  "checks": {
+    "baseline_capture": {
+      "result": "passed",
+      "test_count": 132,
+      "log_sha256": "80653ae7df3dd46b8c89c12d1711a8cdaec1dcb898ee1ac2f8345be55e409d32"
+    },
+    "additional_actual_authorization_baseline": {
+      "result": "passed",
+      "test_count": 11,
+      "log_sha256": "989ca1589caee20bba3d83a6689334929b6178889b3e4d6549f510420969d878"
+    },
+    "final_approval_segment_and_responsive_capture": {
+      "result": "passed",
+      "test_count": 288,
+      "log_sha256": "daf4bf33e7d618f3e388664832312bd3237b7027faa0ef5422a032724116dffb"
+    },
+    "broader_affected_regression_suites": {
+      "result": "passed",
+      "test_count": 1308,
+      "log_sha256": "9ae555de3b595575a49481ce47bedc1113ca6da89ddbbad0c31ca28e5d4462db",
+      "note": "This broader run preceded the last Approval-only filter/error/preflight refinements. The final288-check segment rerun verifies those changes. Counts overlap and are not unique totals."
+    },
+    "full_app_static_analysis": {
+      "result": "passed",
+      "output": "Analyzing Bonde-Mobile...                                       \nNo issues found! (ran in 22.7s)"
+    },
+    "dev_debug_apk": {
+      "result": "passed",
+      "path": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+      "warning": "Existing Firebase plugins emit a Kotlin Gradle Plugin migration warning. No dependency upgrades were performed. The last analyzer correction adds braces only;behavior is unchanged."
+    },
+    "audit_and_source_image_integrity": {
+      "result": "passed",
+      "audit_findings": 448,
+      "unchanged_prior_findings": 445,
+      "archived_sources": 14,
+      "full_resolution_images": 561,
+      "before": 242,
+      "after": 319
+    }
+  },
+  "limitations": [
+    "Widget evidence does not certify native-device keyboards,system UI,font fallback,full-shell push/deep links or financial/provider execution.",
+    "No live authorization decision,payment,card-rule mutation or biometric financial proof was performed.",
+    "Direct pending-request edits,AI recommendation/fraud factors and biometric-only proof remain unsupported.",
+    "Recurring screenshots are compatibility fixtures;the current server emits one-time card authorizations.",
+    "Approved status does not reveal used-versus-unused retry or prove completed payment.",
+    "Original before overflows are recorded rather than suppressed from the evidence."
+  ],
+  "next_segment": {
+    "name": "Notifications",
+    "finding_count": 23,
+    "status": "not_started",
+    "scope": "docs/ui-audit/mobile/next-segment-notifications.md"
+  }
+}

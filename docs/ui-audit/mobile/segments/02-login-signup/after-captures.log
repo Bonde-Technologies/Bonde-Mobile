@@ -1,0 +1,20 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/02-login-signup/harness/captures_test.dart
+00:00 +0: after login 390x844
+00:09 +1: after signup 390x844
+00:11 +2: after login 320x568
+00:13 +3: after signup 320x568
+00:15 +4: after login 360x640-text150
+00:16 +5: after signup 360x640-text150
+00:17 +6: after login 414x896
+00:18 +7: after signup 414x896
+00:19 +8: after login 430x932-text200
+00:21 +9: after signup 430x932-text200
+00:22 +10: after login 568x320-landscape
+00:24 +11: after signup 568x320-landscape
+00:25 +12: after login 600x960-foldable
+00:27 +13: after signup 600x960-foldable
+00:29 +14: after login 320x568-text200
+00:30 +15: after signup 320x568-text200
+00:31 +16: after login 844x390-notched
+00:32 +17: after signup 844x390-notched
+00:33 +18: All tests passed!

@@ -1,75 +1,115 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/di.dart';
 import '../../../core/errors/api_failure.dart';
+import '../../../core/models/session_state.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_back_button.dart';
-import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_refreshable.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../data/profile_repository.dart';
+import '../data/profile_request_scope.dart';
+import 'profile_actions.dart';
+import 'profile_button.dart';
+import 'profile_preferences.dart';
+
 export '../../../core/utils/responsive.dart';
 export '../../../core/widgets/bonde_button.dart';
 export '../../../core/widgets/bonde_text_field.dart';
+export 'profile_actions.dart';
+export 'profile_button.dart';
 
-String profileError(Object e) => e is ApiFailure
+String profileError(Object e) => e is ProfileRequestRetired
+    ? 'Your session changed. Reopen this screen to continue.'
+    : e is ApiFailure
     ? e.message
     : e is FormatException
     ? e.message
     : 'Unable to complete this request. Please try again.';
-void profileMessage(BuildContext context, String message) =>
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+void profileMessage(BuildContext context, String message) {
+  if (!context.mounted || (profileAction != null && !profileAction!.active)) {
+    return;
+  }
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        message,
+        style: const TextStyle(
+          fontFamily: 'Geist',
+          fontFamilyFallback: ['Inter'],
+        ),
+      ),
+    ),
+  );
+}
+
 Future<T?> profileSheet<T>(
   BuildContext context,
   Widget child, {
   String? title,
-}) => showModalBottomSheet<T>(
-  context: context,
-  isScrollControlled: true,
-  backgroundColor: Theme.of(context).brightness == Brightness.dark
-      ? const Color(0xFF1B1B1D)
-      : Theme.of(context).colorScheme.surface,
-  showDragHandle: false,
-  constraints: BoxConstraints(
-    maxHeight: MediaQuery.sizeOf(context).height * .8,
-    maxWidth: BondeMetrics.maxContentWidth,
-  ),
-  builder: (context) => SafeArea(
-    child: Padding(
-      padding: EdgeInsets.only(
-        left: context.dsW(20),
-        right: context.dsW(20),
-        bottom: MediaQuery.viewInsetsOf(context).bottom + context.dsH(20),
-      ),
-      child: SingleChildScrollView(
+  bool scrollBody = true,
+}) => profileNavigate<T>(
+  context,
+  () => showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Theme.of(context).brightness == Brightness.dark
+        ? const Color(0xFF1B1B1D)
+        : Theme.of(context).colorScheme.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    ),
+    constraints: BoxConstraints(
+      maxHeight:
+          MediaQuery.sizeOf(context).height - MediaQuery.paddingOf(context).top,
+      maxWidth: BondeMetrics.maxContentWidth,
+    ),
+    builder: (context) => SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          8,
+          20,
+          MediaQuery.viewInsetsOf(context).bottom + 20,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                IconButton(
-                  tooltip: 'Close',
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close, size: 20),
-                ),
-                if (title != null)
-                  Expanded(
-                    child: Text(
-                      title,
-                      textAlign: TextAlign.end,
-                      style: TextStyle(fontSize: context.dsSp(12)),
-                    ),
-                  ),
-              ],
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconButton(
+                tooltip: 'Close',
+                onPressed: () {
+                  final route = ModalRoute.of(context);
+                  if (route?.isCurrent == true) Navigator.pop(context);
+                },
+                icon: const Icon(Icons.close, size: 20),
+              ),
             ),
-            child,
+            if (title != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            Flexible(
+              child: scrollBody ? SingleChildScrollView(child: child) : child,
+            ),
           ],
         ),
       ),
@@ -82,6 +122,8 @@ class ProfilePage extends StatefulWidget {
   const ProfilePage({
     super.key,
     required this.title,
+    this.backFallback = AppRoutes.home,
+    this.titleBuilder,
     required this.load,
     required this.builder,
     this.showHeader = true,
@@ -89,6 +131,7 @@ class ProfilePage extends StatefulWidget {
     this.background,
   });
   final String title;
+  final String Function(Map<String, dynamic>)? titleBuilder;
   final Widget? background;
   final Widget Function(
     BuildContext,
@@ -98,6 +141,7 @@ class ProfilePage extends StatefulWidget {
   )?
   footer;
   final bool showHeader;
+  final String backFallback;
   final Future<Map<String, dynamic>> Function(ProfileRepository) load;
   final Widget Function(
     BuildContext,
@@ -111,28 +155,77 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  late final repository = ProfileRepository(getIt<ApiClient>());
+  late final session = profileSession(context);
+  late final int? revision;
+  late final String? account = _account();
+  late final repository = ProfileRepository(
+    getIt<ApiClient>(),
+    scope: ProfileRequestScope(() => mounted && _sameAccount, account: account),
+  );
+  StreamSubscription<dynamic>? subscription;
+  String? _account() {
+    final state = session?.state;
+    return state is SessionAuthenticated ? state.user?.id : null;
+  }
+
+  bool retired = false;
+  bool get _sameAccount {
+    final state = session?.state;
+    return !retired &&
+        session?.enrollmentRevision == revision &&
+        account != null &&
+        session?.isClosed == false &&
+        state is SessionAuthenticated &&
+        state.user?.id == account &&
+        state.user?.isEmailVerified == true &&
+        state.passcodeSet == true &&
+        (!state.isRestoredSession || state.passcodeUnlocked);
+  }
+
+  @override
+  void dispose() {
+    generation++;
+    subscription?.cancel();
+    super.dispose();
+  }
+
   Map<String, dynamic>? data;
   String? error;
   int generation = 0;
   @override
   void initState() {
     super.initState();
+    revision = session?.enrollmentRevision;
+    subscription = session?.stream.listen((_) {
+      if (!_sameAccount && mounted) {
+        generation++;
+        setState(() {
+          retired = true;
+          data = null;
+          error = null;
+        });
+      }
+    });
     refresh();
   }
 
   Future<void> refresh() async {
     final request = ++generation;
     try {
-      final next = await widget.load(repository);
-      if (mounted && request == generation) {
+      final upstream = ProfileRequestScope.current;
+      final readScope = ProfileRequestScope(
+        () => repository.scope!.isCurrent() && (upstream?.isCurrent() ?? true),
+        account: account,
+      );
+      final next = await readScope.run(() => widget.load(repository));
+      if (mounted && _sameAccount && request == generation) {
         setState(() {
           data = next;
           error = null;
         });
       }
     } catch (e) {
-      if (mounted && request == generation) {
+      if (mounted && _sameAccount && request == generation) {
         setState(() => error = profileError(e));
       }
     }
@@ -140,7 +233,11 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) => BondeScaffold(
-    title: widget.showHeader ? widget.title : null,
+    title: widget.showHeader
+        ? (data != null && _sameAccount
+              ? widget.titleBuilder?.call(data!) ?? widget.title
+              : widget.title)
+        : null,
     showBack: widget.showHeader,
     leading: widget.showHeader
         ? Center(
@@ -149,7 +246,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 if (context.canPop()) {
                   context.pop();
                 } else {
-                  context.go(AppRoutes.home);
+                  context.go(widget.backFallback);
                 }
               },
             ),
@@ -159,47 +256,43 @@ class _ProfilePageState extends State<ProfilePage> {
         widget.background ??
         BondeSolidBackground(
           color: Theme.of(context).brightness == Brightness.dark
-              ? const Color(0xFF121212)
+              ? const Color(0xFF141313)
               : Theme.of(context).scaffoldBackgroundColor,
         ),
-    toolbarHeight: context.dsH(76),
-    titleStyle: TextStyle(
-      fontSize: context.dsSp(16),
-      fontWeight: FontWeight.w500,
-    ),
-    bottomNavigationBar: data != null && widget.footer != null
+    toolbarHeight: 76.0,
+    titleStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
+    bottomNavigationBar: _sameAccount && data != null && widget.footer != null
         ? SafeArea(
             top: false,
             child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                context.dsW(20),
-                context.dsH(8),
-                context.dsW(20),
-                context.dsH(20),
-              ),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 20.0),
               child: widget.footer!(context, data!, repository, refresh),
             ),
           )
         : null,
     body: BondeRefreshable(
       onRefresh: refresh,
-      padding: EdgeInsets.all(context.dsW(20)),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (error != null) ...[
+          if (!_sameAccount)
+            const ProfileNotice(
+              'Your session changed. Reopen Profile to continue.',
+            ),
+          if (_sameAccount && error != null) ...[
             ProfileNotice(error!),
-            BondeButton.text(onPressed: refresh, label: 'Try again'),
+            ProfileButton.text(onPressed: refresh, label: 'Try again'),
           ],
-          if (data != null)
+          if (_sameAccount && data != null)
             widget.builder(context, data!, repository, refresh)
-          else if (error == null)
+          else if (_sameAccount && error == null)
             for (var i = 0; i < 6; i++)
               Padding(
-                padding: EdgeInsets.only(bottom: context.dsH(16)),
+                padding: const EdgeInsets.only(bottom: 16.0),
                 child: SkeletonBox(
                   height: context.dsH(i == 0 ? 120 : 64),
-                  radius: context.dsR(16),
+                  radius: 16.0,
                 ),
               ),
         ],
@@ -221,17 +314,17 @@ class ProfileGroup extends StatelessWidget {
   final List<Widget> children;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: context.dsH(22)),
+    padding: const EdgeInsets.only(bottom: 22.0),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (title != null)
           Padding(
-            padding: EdgeInsets.only(bottom: context.dsH(10)),
+            padding: const EdgeInsets.only(bottom: 10.0),
             child: Text(
               uppercaseTitle ? title!.toUpperCase() : title!,
               style: TextStyle(
-                fontSize: context.dsSp(12),
+                fontSize: 12.0,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 letterSpacing: .8,
               ),
@@ -242,7 +335,7 @@ class ProfileGroup extends StatelessWidget {
             color: Theme.of(context).brightness == Brightness.dark
                 ? const Color(0xFF1B1B1D)
                 : Theme.of(context).colorScheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(context.dsR(16)),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: Theme.of(context).colorScheme.outlineVariant,
             ),
@@ -253,8 +346,8 @@ class ProfileGroup extends StatelessWidget {
                 if (dividers && i > 0)
                   Divider(
                     height: 1,
-                    indent: context.dsW(16),
-                    endIndent: context.dsW(16),
+                    indent: 16.0,
+                    endIndent: 16.0,
                     color: Theme.of(context).colorScheme.outlineVariant,
                   ),
                 children[i],
@@ -284,96 +377,117 @@ class ProfileTile extends StatelessWidget {
   final String? icon, subtitle, value;
   final IconData? iconData;
   final bool personalDetail;
-  final VoidCallback? onTap;
+  final FutureOr<void> Function()? onTap;
   final Widget? trailing;
   final bool danger;
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(context.dsR(16)),
-    child: Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.dsW(16),
-        vertical: context.dsH(12),
-      ),
-      child: Row(
-        children: [
-          if (icon != null || iconData != null) ...[
-            if (iconData != null)
-              Icon(iconData, size: context.dsR(20))
-            else
-              Image.asset(
-                'assets/icons/profile/$icon.png',
-                width: context.dsR(20),
-                height: context.dsR(20),
-              ),
-            SizedBox(width: context.dsW(12)),
-          ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: context.dsSp(personalDetail ? 12 : 14),
-                    fontWeight: FontWeight.w500,
-                    color: danger
-                        ? Theme.of(context).colorScheme.error
-                        : personalDetail
-                        ? Theme.of(context).colorScheme.onSurfaceVariant
-                        : null,
-                  ),
+  Widget build(BuildContext context) {
+    final stackTrailing =
+        trailing != null && MediaQuery.textScalerOf(context).scale(14) > 20;
+    return InkWell(
+      onTap: onTap == null ? null : () => runProfileAction(context, onTap!),
+      borderRadius: BorderRadius.circular(16.0),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        child: Row(
+          children: [
+            if (icon != null || iconData != null) ...[
+              if (iconData != null)
+                Icon(iconData, size: 20.0)
+              else
+                Image.asset(
+                  'assets/icons/profile/$icon.png',
+                  color: Theme.of(context).brightness == Brightness.light
+                      ? Theme.of(context).colorScheme.onSurfaceVariant
+                      : null,
+                  width: 20.0,
+                  height: 20.0,
                 ),
-                if (subtitle != null)
-                  Padding(
-                    padding: EdgeInsets.only(top: context.dsH(4)),
-                    child: Text(
-                      subtitle!,
-                      style: TextStyle(
-                        fontSize: context.dsSp(personalDetail ? 14 : 12),
-                        color: personalDetail
-                            ? Theme.of(context).colorScheme.onSurface
-                            : Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+              const SizedBox(width: 12.0),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: personalDetail ? 12 : 14,
+                      fontWeight: FontWeight.w500,
+                      color: danger
+                          ? Theme.of(context).colorScheme.error
+                          : personalDetail
+                          ? Theme.of(context).colorScheme.onSurfaceVariant
+                          : null,
                     ),
                   ),
-              ],
-            ),
-          ),
-          if (value != null)
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth:
-                    (MediaQuery.sizeOf(
-                      context,
-                    ).width.clamp(0, BondeMetrics.maxContentWidth)) *
-                    .42,
+                  if (value != null &&
+                      (MediaQuery.textScalerOf(context).scale(1) > 1.4 ||
+                          MediaQuery.sizeOf(context).width < 350))
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(value!, style: const TextStyle(fontSize: 12)),
+                    ),
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4.0),
+                      child: Text(
+                        subtitle!,
+                        style: TextStyle(
+                          fontSize: personalDetail ? 14 : 12,
+                          color: personalDetail
+                              ? Theme.of(context).colorScheme.onSurface
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  if (stackTrailing)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: trailing!,
+                      ),
+                    ),
+                ],
               ),
-              child: Padding(
-                padding: EdgeInsets.only(left: context.dsW(8)),
-                child: Text(
-                  value!,
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                    fontSize: context.dsSp(12),
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            if (value != null &&
+                MediaQuery.textScalerOf(context).scale(1) <= 1.4 &&
+                MediaQuery.sizeOf(context).width >= 350)
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      (MediaQuery.sizeOf(
+                        context,
+                      ).width.clamp(0, BondeMetrics.maxContentWidth)) *
+                      .42,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: Text(
+                    value!,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontSize: 12.0,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ),
-            ),
-          if (trailing != null)
-            trailing!
-          else if (onTap != null)
-            Icon(
-              Icons.chevron_right,
-              size: context.dsR(18),
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-        ],
+            if (trailing != null && !stackTrailing)
+              trailing!
+            else if (trailing == null && onTap != null)
+              Icon(
+                Icons.chevron_right,
+                size: 18.0,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class ProfileNotice extends StatelessWidget {
@@ -382,11 +496,11 @@ class ProfileNotice extends StatelessWidget {
   final String? title, icon;
   @override
   Widget build(BuildContext context) => Container(
-    margin: EdgeInsets.only(bottom: context.dsH(20)),
-    padding: EdgeInsets.all(context.dsW(14)),
+    margin: const EdgeInsets.only(bottom: 20.0),
+    padding: const EdgeInsets.all(14.0),
     decoration: BoxDecoration(
       color: const Color(0xFFF87933).withValues(alpha: .09),
-      borderRadius: BorderRadius.circular(context.dsR(12)),
+      borderRadius: BorderRadius.circular(12.0),
       border: Border.all(color: const Color(0xFFF87933).withValues(alpha: .3)),
     ),
     child: Row(
@@ -395,17 +509,13 @@ class ProfileNotice extends StatelessWidget {
         if (icon != null)
           Image.asset(
             'assets/icons/profile/$icon.png',
-            width: context.dsR(20),
-            height: context.dsR(20),
+            width: 20.0,
+            height: 20.0,
             color: const Color(0xFFFF4500),
           )
         else
-          Icon(
-            Icons.info_outline,
-            size: context.dsR(18),
-            color: const Color(0xFFF87933),
-          ),
-        SizedBox(width: context.dsW(10)),
+          const Icon(Icons.info_outline, size: 18.0, color: Color(0xFFF87933)),
+        const SizedBox(width: 10.0),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,17 +523,17 @@ class ProfileNotice extends StatelessWidget {
               if (title != null) ...[
                 Text(
                   title!,
-                  style: TextStyle(
-                    fontSize: context.dsSp(14),
+                  style: const TextStyle(
+                    fontSize: 14.0,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: context.dsH(6)),
+                const SizedBox(height: 6.0),
               ],
               Text(
                 text,
                 style: TextStyle(
-                  fontSize: context.dsSp(12),
+                  fontSize: 12.0,
                   height: 1.5,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -442,11 +552,11 @@ class ProfileCopy extends StatelessWidget {
   final bool heading;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: context.dsH(16)),
+    padding: const EdgeInsets.only(bottom: 16.0),
     child: Text(
       text,
       style: TextStyle(
-        fontSize: context.dsSp(heading ? 20 : 12),
+        fontSize: heading ? 20 : 12,
         height: 1.5,
         fontWeight: heading ? FontWeight.w600 : FontWeight.normal,
         color: heading ? null : Theme.of(context).colorScheme.onSurfaceVariant,
@@ -467,25 +577,22 @@ class ProfileCheckRow extends StatelessWidget {
   final bool satisfied, accent;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(
-      horizontal: context.dsW(16),
-      vertical: context.dsH(10),
-    ),
+    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
     child: Row(
       children: [
         Icon(
           Icons.check,
-          size: context.dsR(20),
+          size: 20.0,
           color: satisfied && accent
               ? Colors.deepOrange
               : Theme.of(context).colorScheme.onSurfaceVariant,
         ),
-        SizedBox(width: context.dsW(12)),
+        const SizedBox(width: 12.0),
         Expanded(
           child: Text(
             text,
             style: TextStyle(
-              fontSize: context.dsSp(12),
+              fontSize: 12.0,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
@@ -496,32 +603,58 @@ class ProfileCheckRow extends StatelessWidget {
 }
 
 /// Compact visual switch with a full touch target for profile preferences.
-class ProfileSwitch extends StatelessWidget {
+class ProfileSwitch extends StatefulWidget {
   const ProfileSwitch({
     super.key,
     required this.value,
     required this.onChanged,
   });
   final bool value;
-  final ValueChanged<bool>? onChanged;
+  final FutureOr<void> Function(bool)? onChanged;
+  @override
+  State<ProfileSwitch> createState() => _ProfileSwitchState();
+}
+
+class _ProfileSwitchState extends State<ProfileSwitch> {
+  bool busy = false;
+  Future<void> change(bool value) async {
+    if (busy || widget.onChanged == null) return;
+    setState(() => busy = true);
+    try {
+      await runProfileAction(context, () => widget.onChanged!(value));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => SizedBox(
     width: 48,
     height: 48,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onChanged == null ? null : () => onChanged!(!value),
+      onTap: busy || widget.onChanged == null
+          ? null
+          : () => change(!widget.value),
       child: Center(
         child: Transform.scale(
           scale: .7,
           child: Switch.adaptive(
             activeThumbColor: Colors.white,
             activeTrackColor: const Color(0xFFFF4500),
-            value: value,
-            onChanged: onChanged,
+            value: widget.value,
+            onChanged: busy || widget.onChanged == null ? null : change,
           ),
         ),
       ),
     ),
   );
 }
+
+Future<void> profilePreferencesUpdate(Map<String, dynamic> values) {
+  ProfileRequestScope.current?.check();
+  return ProfilePreferences.instance.update(values);
+}
+
+Future<void> profileLocal(String key, dynamic value) =>
+    profilePreferencesUpdate({key: value});

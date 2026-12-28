@@ -1,0 +1,48 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 390 before about
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 390 after about
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 390 after about
+00:03 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 320 before about
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 390 after receipt
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 390 after receipt
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 360150 before about
+00:04 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 320 after about
+00:04 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 360150 before receipt
+00:04 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 320 after receipt
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 414 before about
+00:05 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 360150 after about
+00:05 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 414 before receipt
+00:05 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 360150 after receipt
+00:05 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 430200 before about
+00:06 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 414 after about
+00:06 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 430200 before receipt
+00:06 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 414 after receipt
+00:06 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: landscape before about
+00:07 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 430200 after about
+00:07 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: landscape before receipt
+00:07 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 430200 after receipt
+00:08 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: foldable before about
+00:08 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: landscape after about
+00:08 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: foldable before receipt
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: landscape after receipt
+00:09 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 320200 before about
+00:09 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: foldable after about
+00:09 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: 320200 before receipt
+00:09 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: foldable after receipt
+00:10 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: notched before about
+00:10 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 320200 after about
+00:10 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: notched before receipt
+00:10 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: 320200 after receipt
+00:11 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: notched200 before about
+00:11 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: notched after about
+00:11 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: notched200 before receipt
+00:11 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: notched after receipt
+00:11 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: keyboard before about
+00:12 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: notched200 after about
+00:12 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_before_test.dart: keyboard before receipt
+00:12 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: notched200 after receipt
+00:12 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: keyboard after about
+00:13 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: keyboard after receipt
+00:13 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart: (tearDownAll)
+00:13 +44: All tests passed!

@@ -1,61 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/utils/responsive.dart';
-import '../../../core/widgets/bonde_button.dart';
-import '../../../core/widgets/bonde_otp_fields.dart';
-import '../../../core/widgets/bonde_resend_countdown.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_screen_background.dart';
-import '../../../core/widgets/bonde_snackbar.dart';
+import '../../../core/utils/validators.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
+import 'widgets/auth_entry_widgets.dart';
+import 'widgets/recovery_widgets.dart';
+import 'widgets/verification_widgets.dart';
 
-/// Phone-OTP screen: collects the 6-digit SMS code sent to [phone] and submits
-/// it through [AuthVerifyPhoneOtpRequested]. On success the session profile is
-/// refreshed (so the onboarding gate releases) and the user lands on home.
+/// Keeps the existing six-digit SMS contract, with confirmed resend feedback
+/// and an explicit way to correct the recipient without marking it verified.
 class PhoneOtpScreen extends StatefulWidget {
-  const PhoneOtpScreen({super.key, required this.phone, this.bloc});
-
-  /// Phone number the code was sent to (passed from the phone-verification
-  /// screen).
+  const PhoneOtpScreen({super.key, required this.phone, this.bloc, this.clock});
   final String phone;
-
-  /// Optional pre-built [AuthBloc]; defaults to a fresh one wired from the
-  /// service locator + [SessionCubit]. Injected in tests.
   final AuthBloc? bloc;
-
+  final DateTime Function()? clock;
   @override
   State<PhoneOtpScreen> createState() => _PhoneOtpScreenState();
 }
 
 class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
-  final List<TextEditingController> _controllers = List.generate(
-    6,
-    (_) => TextEditingController(),
-  );
-  final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
-
+  final _controllers = List.generate(6, (_) => TextEditingController());
+  final _focusNodes = List.generate(6, (_) => FocusNode());
   late final AuthBloc _bloc;
   late final bool _ownsBloc;
-
-  bool _submitting = false;
-
-  bool get _canSubmit => _controllers.every((c) => c.text.isNotEmpty);
-
+  late final VerificationCountdown _countdown;
+  bool _submitting = false, _resending = false;
+  String? _error;
+  String get _phone => normalizeVerificationPhone(widget.phone);
+  bool get _phoneValid => Validators.phone(_phone) == null;
+  bool get _busy => _submitting || _resending;
+  bool get _canSubmit =>
+      _phoneValid &&
+      _controllers.every((c) => RegExp(r'^\d$').hasMatch(c.text));
   String get _maskedPhone {
-    final String digits = widget.phone.replaceAll(RegExp(r'\D'), '');
-    if (digits.length <= 6) return widget.phone;
+    if (!_phoneValid) return 'your phone number';
+    final digits = _phone.substring(1);
+    return '+${digits.substring(0, 4)} ${List.filled(digits.length - 6, '•').join()} ${digits.substring(digits.length - 2)}';
+  }
 
-    final String prefix = widget.phone.startsWith('+') ? '+' : '';
-    final int hiddenLength = digits.length - 6;
-    final String hiddenDigits = List.filled(hiddenLength, '•').join();
-    return '$prefix${digits.substring(0, 4)}$hiddenDigits${digits.substring(digits.length - 2)}';
+  void _clockUpdated() {
+    if (mounted) setState(() {});
   }
 
   @override
@@ -69,147 +58,136 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
           session: context.read<SessionCubit>(),
           feedback: getIt<UiFeedbackService>(),
         );
+    _countdown = VerificationCountdown(clock: widget.clock)
+      ..addListener(_clockUpdated);
   }
 
   @override
   void dispose() {
-    for (final controller in _controllers) {
-      controller.dispose();
+    _countdown.removeListener(_clockUpdated);
+    _countdown.dispose();
+    for (final c in _controllers) {
+      c.dispose();
     }
-    for (final node in _focusNodes) {
-      node.dispose();
+    for (final n in _focusNodes) {
+      n.dispose();
     }
     if (_ownsBloc) _bloc.close();
     super.dispose();
   }
 
   void _submit() {
-    if (!_canSubmit || _submitting) return;
-    setState(() => _submitting = true);
+    if (_busy || !_canSubmit) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
     _bloc.add(
       AuthVerifyPhoneOtpRequested(
-        phone: widget.phone,
+        phone: _phone,
         otp: _controllers.map((c) => c.text).join(),
       ),
     );
   }
 
   void _resend() {
-    _bloc.add(AuthResendPhoneOtp(phone: widget.phone));
+    _countdown.refresh();
+    if (_busy || !_countdown.ready || !_phoneValid) return;
+    setState(() {
+      _resending = true;
+      _error = null;
+    });
+    _bloc.add(AuthResendPhoneOtp(phone: _phone));
+  }
+
+  void _changePhone() {
+    if (_busy) return;
+    context.go(
+      '${AppRoutes.phoneVerification}?phone=${Uri.encodeQueryComponent(_phone)}',
+    );
   }
 
   @override
   Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
     bloc: _bloc,
-    listenWhen: (previous, current) =>
-        previous.runtimeType != current.runtimeType,
     listener: (context, state) {
+      if (!mounted) return;
       switch (state) {
         case AuthFailure():
-          if (!mounted) return;
-          setState(() => _submitting = false);
-          getIt<UiFeedbackService>().showSnackBar(
-            state.message,
-            type: FeedbackType.error,
-          );
+          final wasResending = _resending;
+          setState(() {
+            _submitting = false;
+            _resending = false;
+            _error = state.message;
+          });
+          if (wasResending) _countdown.allowRetry();
+        case AuthPhoneCodeSent():
+          if (normalizeVerificationPhone(state.phone) != _phone) return;
+          setState(() => _resending = false);
+          for (final c in _controllers) {
+            c.clear();
+          }
+          _countdown.restart();
         case AuthSuccess():
-          if (!mounted) return;
           setState(() => _submitting = false);
           context.go(AppRoutes.home);
         default:
           break;
       }
     },
-    child: BondeScaffold(
-      showBack: false,
-      background: const BondeBlurBackground(),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(24),
-          vertical: context.dsH(36),
+    child: RecoveryBackScope(
+      onBack: _changePhone,
+      child: VerificationPage(
+        title: 'Verify Your Phone',
+        icon: 'assets/icons/verification/phone.png',
+        subtitle: Text.rich(
+          TextSpan(
+            style: verificationBody,
+            children: [
+              const TextSpan(text: 'Enter the 6-digit code we sent to\n'),
+              TextSpan(
+                text: _maskedPhone,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          textAlign: TextAlign.center,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(height: context.dsH(64)),
-            // Phone badge header
-            Center(
-              child: Container(
-                width: context.dsW(72),
-                height: context.dsW(72),
-                decoration: BoxDecoration(
-                  color: Colors.transparent,
-                  borderRadius: BorderRadius.circular(context.dsR(20)),
-                ),
-                child: Center(
-                  child: Container(
-                    padding: EdgeInsets.all(context.dsW(12)),
-                    child: Image.asset(
-                      'assets/icons/verification/phone.png',
-                      width: context.dsW(48),
-                      height: context.dsW(48),
-                    ),
-                  ),
-                ),
-              ),
+        children: [
+          VerificationCodeFields(
+            controllers: _controllers,
+            focusNodes: _focusNodes,
+            enabled: !_busy && _phoneValid,
+            onChanged: () => setState(() {}),
+            onSubmitted: _submit,
+          ),
+          if (!_phoneValid)
+            const VerificationFeedback(
+              'Enter a valid phone number to receive a code.',
             ),
-            SizedBox(height: context.dsH(32)),
-            // Title & subtitle
-            Center(
-              child: Text(
-                'Enter Code',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: context.dsSp(32),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(12)),
-            Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
-                child: RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    style: TextStyle(
-                      color: Colors.white60,
-                      fontSize: context.dsSp(14),
-                      height: 1.4,
-                    ),
-                    children: [
-                      const TextSpan(
-                        text: 'Enter the 6-digit code we sent to\n',
-                      ),
-                      TextSpan(
-                        text: _maskedPhone,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: context.dsH(36)),
-            BondeOtpFields(
-              controllers: _controllers,
-              focusNodes: _focusNodes,
-              onChanged: (_, _) => setState(() {}),
-              onSubmittedLast: () => _submit(),
-            ),
-            SizedBox(height: context.dsH(36)),
-            BondeButton.primary(
-              onPressed: (_submitting || !_canSubmit) ? null : _submit,
-              label: 'Verify',
-              isLoading: _submitting,
-            ),
-            SizedBox(height: context.dsH(24)),
-            Center(child: BondeResendCountdown(onResend: _resend)),
-            SizedBox(height: context.dsH(24)),
-          ],
-        ),
+          if (_error != null) VerificationFeedback(_error!),
+          const SizedBox(height: 32),
+          AuthEntryButton(
+            label: 'Verify',
+            onPressed: _canSubmit && !_busy ? _submit : null,
+            isLoading: _submitting,
+          ),
+          const SizedBox(height: 20),
+          VerificationResend(
+            countdown: _countdown,
+            onPressed: _resend,
+            sending: _resending,
+            enabled: !_submitting && _phoneValid,
+          ),
+          VerificationAction(
+            label: 'Change phone number',
+            onPressed: _busy ? null : _changePhone,
+          ),
+        ],
       ),
     ),
   );

@@ -1,0 +1,26 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/28-mobile-integration-signoff_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 full shell tabs and back
+00:03 +1: 390 retained branch account replacement
+00:03 +2: 320 full shell tabs and back
+00:05 +3: 320 retained branch account replacement
+00:05 +4: 360150 full shell tabs and back
+00:07 +5: 360150 retained branch account replacement
+00:07 +6: 414 full shell tabs and back
+00:08 +7: 414 retained branch account replacement
+00:09 +8: 430200 full shell tabs and back
+00:10 +9: 430200 retained branch account replacement
+00:11 +10: landscape full shell tabs and back
+00:12 +11: landscape retained branch account replacement
+00:12 +12: foldable full shell tabs and back
+00:14 +13: foldable retained branch account replacement
+00:14 +14: 320200 full shell tabs and back
+00:16 +15: 320200 retained branch account replacement
+00:16 +16: notched full shell tabs and back
+00:17 +17: notched retained branch account replacement
+00:17 +18: notched200 full shell tabs and back
+00:19 +19: notched200 retained branch account replacement
+00:19 +20: keyboard full shell tabs and back
+00:21 +21: keyboard retained branch account replacement
+00:21 +22: (tearDownAll)
+00:21 +22: All tests passed!

@@ -14,8 +14,6 @@ import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_transaction_card.dart';
-import 'package:bonde/core/widgets/bonde_transaction_tile.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/home/data/home_models.dart';
@@ -23,6 +21,7 @@ import 'package:bonde/features/home/data/home_repository.dart';
 import 'package:bonde/features/home/presentation/home_cubit.dart';
 import 'package:bonde/features/home/presentation/home_screen.dart';
 import 'package:bonde/features/home/presentation/widgets/home_quick_actions.dart';
+import 'package:bonde/features/home/presentation/widgets/home_transaction_card.dart';
 import 'package:bonde/features/home/presentation/widgets/home_verify_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/kyc_banner.dart';
 import 'package:bonde/features/home/presentation/widgets/phone_verification_banner.dart';
@@ -40,6 +39,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/fake_push_service.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -208,6 +208,7 @@ void main() {
     (tester) async {
       mockImageAssets(tester);
       final session = _MockSessionCubit();
+      when(() => session.enrollmentRevision).thenReturn(0);
       final changes = StreamController<SessionState>.broadcast(sync: true);
       addTearDown(changes.close);
       final auth = AuthSessionData(
@@ -332,11 +333,16 @@ void main() {
     );
     addTearDown(router.dispose);
 
+    final owner = EntrySession(unlocked: true);
+    addTearDown(owner.close);
     await tester.pumpWidget(
-      MaterialApp.router(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        routerConfig: router,
+      BlocProvider<SessionCubit>.value(
+        value: owner.cubit,
+        child: MaterialApp.router(
+          theme: BondeTheme.dark(),
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          routerConfig: router,
+        ),
       ),
     );
     await tester.pump();
@@ -419,35 +425,31 @@ void main() {
     expect(badge().isLabelVisible, isTrue);
   });
 
-  testWidgets('home chat card and controls stay inactive', (tester) async {
-    await pumpHome(tester);
-    final targets = [
-      find.text('Talk to Bonde'),
-      find.byType(TextField),
-      find.byIcon(Icons.add),
-      find.byTooltip('Voice input'),
-      find.bySemanticsLabel('Send message'),
-    ];
-    for (final target in targets) {
-      await tester.ensureVisible(target);
-      await tester.tap(target, warnIfMissed: false);
+  testWidgets(
+    'Home composer accepts a draft and sends only on explicit submission',
+    (tester) async {
+      await pumpHome(tester);
+      final field = find.byKey(const Key('home-chat-draft'));
+      expect(tester.widget<TextField>(field).enabled, isNot(false));
+      await tester.ensureVisible(field);
+      await tester.enterText(field, '  Explain my budget  ');
       await tester.pumpAndSettle();
-      expect(
-        router.routerDelegate.currentConfiguration.uri.path,
-        AppRoutes.home,
-      );
-      expect(router.canPop(), isFalse);
-      expect(tester.testTextInput.isVisible, isFalse);
-    }
-    expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
-  });
+      expect(router.state.uri.path, AppRoutes.home);
+      final send = find.byTooltip('Send message');
+      await tester.ensureVisible(send);
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, AppRoutes.chat);
+      expect(find.text('Chat: Explain my budget'), findsOneWidget);
+    },
+  );
   testWidgets('greets the user and shows the balance and recent activity', (
     tester,
   ) async {
     await pumpHome(tester);
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
     expect(find.text('Total Balance'), findsOneWidget);
     expect(find.textContaining('125,000'), findsOneWidget);
     expect(find.text('Recent transaction'), findsOneWidget);
@@ -472,12 +474,7 @@ void main() {
 
     final label = tester.getRect(find.text('Fund Wallet'));
     final tile = tester.getRect(
-      find
-          .ancestor(
-            of: find.byType(Image).first,
-            matching: find.byType(Material),
-          )
-          .first,
+      find.byKey(const ValueKey('home-quick-tile-Fund Wallet')),
     );
 
     // The tile is only ever the icon's background; a label rendered inside it
@@ -485,22 +482,17 @@ void main() {
     expect(label.top, greaterThanOrEqualTo(tile.bottom));
   });
 
-  testWidgets('tiles match the notification tile scale', (tester) async {
+  testWidgets('quick-action tiles use the measured Figma dimensions', (
+    tester,
+  ) async {
     await pumpHome(tester);
 
     final tile = tester.getRect(
-      find
-          .ancestor(
-            of: find.byType(Image).first,
-            matching: find.byType(Material),
-          )
-          .first,
+      find.byKey(const ValueKey('home-quick-tile-Fund Wallet')),
     );
 
-    // The notification and action tiles share the compact 42dp baseline; a
-    // mismatch is what made the quick actions read as a different control.
-    expect(tile.size.width, closeTo(37.8, 0.5));
-    expect(tile.size.height, closeTo(37.8, 0.5));
+    expect(tile.size.width, closeTo(48, .01));
+    expect(tile.size.height, closeTo(48, .01));
     expect(
       tile.width,
       closeTo(tile.height, 0.01),
@@ -542,7 +534,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(NotificationPermissionScreen), findsOneWidget);
-    expect(find.text('Stay in the loop'), findsOneWidget);
+    expect(find.text('Get Notified'), findsOneWidget);
   });
 
   testWidgets('hides the verification banner once email is verified', (
@@ -561,7 +553,7 @@ void main() {
     await pumpHome(tester);
 
     expect(find.byType(HomeVerifyBanner), findsOneWidget);
-    expect(find.text('Complete your verification'), findsOneWidget);
+    expect(find.text('Verify your email'), findsOneWidget);
   });
 
   testWidgets('Verify posts the profile email and shows success feedback', (
@@ -576,7 +568,7 @@ void main() {
     expect(apiClient.postedPaths, hasLength(1));
     expect(apiClient.postedBodies.single['email'], 'ada@example.com');
     expect(
-      find.textContaining('Verification link sent to ada@example.com'),
+      find.textContaining('Verification code sent to ada@example.com'),
       findsOneWidget,
     );
   });
@@ -708,7 +700,7 @@ void main() {
       await pumpHome(tester);
 
       expect(find.byType(KycBanner), findsOneWidget);
-      expect(find.text('Verify your identity'), findsOneWidget);
+      expect(find.text('Complete your verification'), findsOneWidget);
     });
 
     testWidgets('Verify opens the identity verification flow', (tester) async {
@@ -780,13 +772,12 @@ void main() {
 
     await pumpHome(tester);
 
-    expect(find.byType(BondeTransactionCard), findsNWidgets(4));
-    expect(find.byType(BondeTransactionTile), findsNWidgets(4));
+    expect(find.byType(HomeTransactionCard), findsNWidgets(4));
     expect(find.text('Pending'), findsOneWidget);
     expect(find.text('Failed'), findsOneWidget);
     expect(find.text('Declined'), findsOneWidget);
-    // Home uses the same settled-status badge as the transaction list.
-    expect(find.text('Successful'), findsOneWidget);
+    // The compact settled preview needs no status chip; exceptions remain explicit.
+    expect(find.text('Successful'), findsNothing);
   });
 
   testWidgets('an empty feed renders the empty state, not an error', (
@@ -812,7 +803,7 @@ void main() {
     await pumpHome(tester);
 
     // Balance and activity survive; the greeting falls back to a neutral word.
-    expect(find.text('there'), findsOneWidget);
+    expect(find.text('Hi, there'), findsOneWidget);
     expect(find.textContaining('125,000'), findsOneWidget);
     expect(find.text('Airtime purchase'), findsOneWidget);
   });
@@ -836,7 +827,7 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
   });
 
   testWidgets('tapping a transaction opens its detail route', (tester) async {
@@ -874,7 +865,14 @@ void main() {
     await pumpHome(tester);
 
     expect(find.byType(RefreshIndicator), findsOneWidget);
-    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is SingleChildScrollView &&
+            widget.scrollDirection == Axis.vertical,
+      ),
+      findsOneWidget,
+    );
   });
   testWidgets('renders without overflow on a small phone', (tester) async {
     when(repository.recentTransactions).thenAnswer(
@@ -888,14 +886,14 @@ void main() {
     await pumpHome(tester, size: const Size(320, 568));
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
   });
 
   testWidgets('renders without overflow on a tablet', (tester) async {
     await pumpHome(tester, size: const Size(768, 1024));
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Ada'), findsOneWidget);
+    expect(find.text('Hi, Ada'), findsOneWidget);
   });
 }
 

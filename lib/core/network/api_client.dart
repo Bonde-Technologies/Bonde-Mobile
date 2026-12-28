@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-
 import '../errors/api_failure.dart';
 import '../services/app_processing.dart';
 import 'dio_provider.dart';
+import 'request_session.dart';
 
 /// Typed HTTP gateway for feature code.
 ///
@@ -17,6 +17,10 @@ class ApiClient {
   final DioProvider _dioProvider;
 
   Dio get _dio => _dioProvider.apiDio;
+  Options _sessionOptions({Map<String, dynamic>? headers}) => Options(
+    headers: headers,
+    extra: {requestSessionEpoch: _dioProvider.sessionEpoch?.call()},
+  );
 
   Future<Response<T>> get<T>(
     String path, {
@@ -27,6 +31,7 @@ class ApiClient {
       path,
       queryParameters: queryParameters,
       cancelToken: cancelToken,
+      options: _sessionOptions(),
     ),
     showProcessing: false,
   );
@@ -43,6 +48,7 @@ class ApiClient {
       data: data,
       queryParameters: queryParameters,
       cancelToken: cancelToken,
+      options: _sessionOptions(),
     ),
     showProcessing: showProcessing,
   );
@@ -56,7 +62,7 @@ class ApiClient {
     () => _dio.post<T>(
       path,
       data: data,
-      options: Options(headers: {'Idempotency-Key': key}),
+      options: _sessionOptions(headers: {'Idempotency-Key': key}),
     ),
   );
 
@@ -72,6 +78,7 @@ class ApiClient {
       data: data,
       queryParameters: queryParameters,
       cancelToken: cancelToken,
+      options: _sessionOptions(),
     ),
     showProcessing: showProcessing,
   );
@@ -80,7 +87,14 @@ class ApiClient {
     String path, {
     Object? data,
     CancelToken? cancelToken,
-  }) => _safe(() => _dio.put<T>(path, data: data, cancelToken: cancelToken));
+  }) => _safe(
+    () => _dio.put<T>(
+      path,
+      data: data,
+      cancelToken: cancelToken,
+      options: _sessionOptions(),
+    ),
+  );
 
   Future<Response<T>> delete<T>(
     String path, {
@@ -93,6 +107,7 @@ class ApiClient {
       data: data,
       queryParameters: queryParameters,
       cancelToken: cancelToken,
+      options: _sessionOptions(),
     ),
   );
 

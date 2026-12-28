@@ -1,0 +1,4 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/auth/verification_profile_refresh_test.dart
+00:00 +0: email confirmed verification requires fail-closed profile refresh before handing off
+00:00 +1: phone confirmed verification requires fail-closed profile refresh before handing off
+00:00 +2: All tests passed!

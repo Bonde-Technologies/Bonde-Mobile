@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_routes.dart';
+import '../../../core/theme/app_palette.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import 'billing_common.dart';
+import 'payment_method_screens.dart';
 import 'profile_widgets.dart';
 
 export 'payment_method_screens.dart';
 export 'plan_screens.dart';
 export 'purchase_screen.dart';
 
-class BillingScreen extends StatelessWidget {
+class BillingScreen extends StatefulWidget {
   const BillingScreen({super.key});
+  @override
+  State<BillingScreen> createState() => _BillingScreenState();
+}
+
+class _BillingScreenState extends State<BillingScreen> {
+  bool cancelling = false;
+  String? cancellationError;
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Subscription & billing',
@@ -26,6 +35,31 @@ class BillingScreen extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (cancellationError != null) ...[
+            BillingFeedback(cancellationError!),
+            ProfileButton.text(
+              label: 'Check subscription status',
+              onPressed: cancelling
+                  ? null
+                  : () async {
+                      setState(() => cancelling = true);
+                      try {
+                        await r.get('/billing/summary');
+                        await refresh();
+                        if (mounted) setState(() => cancellationError = null);
+                      } catch (_) {
+                        if (mounted) {
+                          setState(
+                            () => cancellationError =
+                                'Subscription status is still unavailable. Check again before retrying cancellation.',
+                          );
+                        }
+                      } finally {
+                        if (mounted) setState(() => cancelling = false);
+                      }
+                    },
+            ),
+          ],
           ProfileGroup(
             children: [
               Padding(
@@ -53,9 +87,10 @@ class BillingScreen extends StatelessWidget {
                           ? '${price}Active subscription with AI credits and card allowance.'
                           : 'Basic wallet and cards. ${welcomeCreditsDescription(p)}. No monthly plan charge.',
                     ),
-                    BondeButton.primary(
+                    ProfileButton.primary(
                       borderRadius: 28,
-                      onPressed: () => context.push('/app/profile/credits'),
+                      onPressed: () =>
+                          billingOpen(context, '/app/profile/credits', refresh),
                       label: 'Manage AI credits',
                     ),
                   ],
@@ -80,13 +115,18 @@ class BillingScreen extends StatelessWidget {
                 'Payment methods',
                 icon: 'card',
                 subtitle: 'Wallet and secure bank-transfer payments',
-                onTap: () => context.push('/app/profile/payment-methods'),
+                onTap: () => billingOpen(
+                  context,
+                  '/app/profile/payment-methods',
+                  refresh,
+                ),
               ),
               ProfileTile(
                 'Billing email',
                 icon: 'email',
                 subtitle: '${p['billingEmail']}',
-                onTap: () => context.push('/app/profile/email'),
+                onTap: () =>
+                    billingOpen(context, '/app/profile/email', refresh),
               ),
             ],
           ),
@@ -128,7 +168,8 @@ class BillingScreen extends StatelessWidget {
                 'Buy more credits',
                 icon: 'ai_credit',
                 subtitle: 'Add purchased credits separately',
-                onTap: () => context.push('/app/profile/buy-credits'),
+                onTap: () =>
+                    billingOpen(context, '/app/profile/buy-credits', refresh),
               ),
               if (p['renewalRequiresReview'] == true)
                 const ProfileNotice(
@@ -145,8 +186,17 @@ class BillingScreen extends StatelessWidget {
                   subtitle: p['renewalMethod'] == 'EXTERNAL_MANUAL'
                       ? 'Your bank-transfer covers this paid period. Start a new checkout to renew.'
                       : 'Stops future renewals. Premium benefits remain until ${billingDate(p['periodEnd'])}.',
-                  onTap: p['cancelAtPeriodEnd'] == true
+                  onTap:
+                      cancelling ||
+                          cancellationError != null ||
+                          (p['cancelAtPeriodEnd'] == true &&
+                              p['renewalMethod'] != 'EXTERNAL_MANUAL')
                       ? null
+                      : p['renewalMethod'] == 'EXTERNAL_MANUAL'
+                      ? () => profileSheet<void>(
+                          context,
+                          const BankTransferPaymentSheet(),
+                        )
                       : () async {
                           final answer = await profileSheet<bool>(
                             context,
@@ -160,12 +210,12 @@ class BillingScreen extends StatelessWidget {
                                 ProfileCopy(
                                   'Your benefits will remain active until ${billingDate(p['periodEnd'])}. Your subscription will not renew.',
                                 ),
-                                BondeButton.primary(
+                                ProfileButton.primary(
                                   borderRadius: 28,
                                   onPressed: () => Navigator.pop(context, true),
                                   label: 'Cancel subscription',
                                 ),
-                                BondeButton.text(
+                                ProfileButton.text(
                                   onPressed: () =>
                                       Navigator.pop(context, false),
                                   label: 'Keep Premium',
@@ -174,13 +224,20 @@ class BillingScreen extends StatelessWidget {
                             ),
                           );
                           if (answer != true) return;
+                          if (!mounted) return;
+                          setState(() => cancelling = true);
                           try {
                             await r.post('/billing/cancel-subscription');
                             await refresh();
                           } catch (e) {
                             if (context.mounted) {
-                              profileMessage(context, profileError(e));
+                              setState(
+                                () => cancellationError =
+                                    'The cancellation result could not be confirmed. Check your subscription status before trying again.',
+                              );
                             }
+                          } finally {
+                            if (mounted) setState(() => cancelling = false);
                           }
                         },
                 ),
@@ -188,7 +245,8 @@ class BillingScreen extends StatelessWidget {
                 ProfileTile(
                   'Upgrade your plan',
                   icon: 'renew',
-                  onTap: () => context.push('/app/profile/plan'),
+                  onTap: () =>
+                      billingOpen(context, '/app/profile/plan', refresh),
                 ),
             ],
           ),
@@ -199,7 +257,11 @@ class BillingScreen extends StatelessWidget {
                 'Billing history',
                 icon: 'file',
                 subtitle: 'View invoices and renewal records',
-                onTap: () => context.push('/app/profile/billing-history'),
+                onTap: () => billingOpen(
+                  context,
+                  '/app/profile/billing-history',
+                  refresh,
+                ),
               ),
             ],
           ),
@@ -218,9 +280,10 @@ class CreditsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ProfilePage(
     title: 'AI Credit',
     load: loadBilling,
-    footer: (context, p, r, refresh) => BondeButton.primary(
+    footer: (context, p, r, refresh) => ProfileButton.primary(
       borderRadius: 28,
-      onPressed: () => context.push('/app/profile/buy-credits'),
+      onPressed: () =>
+          billingOpen(context, '/app/profile/buy-credits', refresh),
       label: 'Buy Credits',
     ),
     builder: (context, p, r, refresh) {
@@ -338,11 +401,19 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Buy Credit',
     load: (r) => r.get('/billing/catalog'),
-    footer: (context, p, r, refresh) => BondeButton.primary(
+    footer: (context, p, r, refresh) => ProfileButton.primary(
       borderRadius: 28,
-      onPressed: selected == null
+      onPressed:
+          selected == null ||
+              !(p['packs'] as List).any(
+                (pack) => (pack as Map<String, dynamic>)['id'] == selected,
+              )
           ? null
-          : () => context.push('/app/profile/purchase/$selected'),
+          : () => billingOpen(
+              context,
+              '/app/profile/purchase/$selected',
+              refresh,
+            ),
       label: 'Continue',
     ),
     builder: (context, p, r, refresh) {
@@ -353,60 +424,79 @@ class _CreditPacksScreenState extends State<CreditPacksScreen> {
           const ProfileCopy(
             'Choose a credit pack that works for you. Your purchase is separate from your subscription.',
           ),
+          if (packs.isEmpty)
+            const ProfileNotice(
+              'No credit packs are available right now. Pull down to refresh or return to your AI credits.',
+            ),
           for (final pack in packs)
-            GestureDetector(
-              onTap: () => setState(() => selected = pack['id'] as String),
-              child: Container(
-                margin: EdgeInsets.only(bottom: context.dsH(16)),
-                padding: EdgeInsets.all(context.dsW(20)),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(context.dsR(16)),
-                  border: Border.all(
-                    color: selected == pack['id']
-                        ? Colors.deepOrange
-                        : Theme.of(context).colorScheme.outlineVariant,
+            Semantics(
+              checked: selected == pack['id'],
+              inMutuallyExclusiveGroup: true,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () => setState(() => selected = pack['id'] as String),
+                child: Container(
+                  constraints: BoxConstraints(
+                    minHeight: selected == pack['id'] ? 127 : 147,
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            pack == packs.first
-                                ? 'Starter pack'
-                                : 'Larger pack',
-                            style: TextStyle(
-                              color: Colors.deepOrange,
-                              fontSize: context.dsSp(12),
+                  margin: const EdgeInsets.only(bottom: 16),
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0xFF1B1B1D)
+                        : Theme.of(context).colorScheme.surfaceContainer,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: selected == pack['id']
+                          ? Brand.primary
+                          : Theme.of(context).colorScheme.outlineVariant,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          spacing: 16,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              pack == packs.first
+                                  ? 'Starter pack'
+                                  : 'Larger pack',
+                              style: const TextStyle(
+                                color: Brand.primary,
+                                fontSize: 12,
+                              ),
                             ),
-                          ),
+                            Text(
+                              billingMoney(pack['amount']),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          billingMoney(pack['amount']),
-                          style: TextStyle(
-                            fontSize: context.dsSp(16),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: context.dsH(12)),
-                    Text(
-                      '${pack['credits']} credits',
-                      style: TextStyle(
-                        fontSize: context.dsSp(24),
-                        fontWeight: FontWeight.w700,
                       ),
-                    ),
-                    SizedBox(height: context.dsH(6)),
-                    Text(
-                      '${billingMoney((double.parse('${pack['amount']}') / (pack['credits'] as num)).toStringAsFixed(2))} per credit',
-                      style: TextStyle(fontSize: context.dsSp(11)),
-                    ),
-                  ],
+                      SizedBox(height: selected == pack['id'] ? 6 : 16),
+                      Text(
+                        '${pack['credits']} credits',
+                        style: const TextStyle(
+                          fontSize: 28,
+                          height: 1,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: selected == pack['id'] ? 6 : 16),
+                      Text(
+                        '${billingMoney((double.parse('${pack['amount']}') / (pack['credits'] as num)).toStringAsFixed(2))} per credit',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -436,45 +526,29 @@ class BillingHistoryScreen extends StatelessWidget {
             icon: o['kind'] == 'PREMIUM' ? 'renew' : 'ai_credit',
             subtitle: '${billingDate(o['createdAt'])} · ${o['status']}',
             value: billingMoney(o['amount']),
-            onTap: o['transactionId'] == null
-                ? o['status'] == 'PENDING'
-                      ? () async {
-                          final cancel = await profileSheet<bool>(
-                            context,
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                const ProfileCopy(
-                                  'Pending purchase',
-                                  heading: true,
-                                ),
-                                const ProfileCopy(
-                                  'No confirmed payment has been recorded for this order.',
-                                ),
-                                BondeButton.primary(
-                                  borderRadius: 28,
-                                  onPressed: () => Navigator.pop(context, true),
-                                  label: 'Cancel pending purchase',
-                                ),
-                              ],
-                            ),
-                          );
-                          if (cancel != true) return;
-                          try {
-                            await r.post('/billing/orders/${o['id']}/cancel');
-                            await refresh();
-                          } catch (e) {
-                            if (context.mounted) {
-                              profileMessage(context, profileError(e));
-                            }
-                          }
-                        }
-                      : null
-                : () => context.push(
+            onTap: o['transactionId'] != null
+                ? () => billingOpen(
+                    context,
                     AppRoutes.transactionDetail.withArg(
                       o['transactionId'] as String,
                     ),
-                  ),
+                    refresh,
+                  )
+                : () async {
+                    final lease = ApprovalSessionLease(context);
+                    await profileNavigate<void>(
+                      context,
+                      () => Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => BillingOrderScreen(
+                            orderId: o['id'] as String,
+                            openingLease: lease,
+                          ),
+                        ),
+                      ),
+                    );
+                    if (context.mounted) await refresh();
+                  },
           ),
       ],
     ),
@@ -482,3 +556,175 @@ class BillingHistoryScreen extends StatelessWidget {
 }
 
 String _count(dynamic value) => creditCount(value);
+
+/// A read-only history extension; payment is never inferred from a return URL.
+class BillingOrderScreen extends StatefulWidget {
+  const BillingOrderScreen({
+    super.key,
+    required this.orderId,
+    required this.openingLease,
+  });
+  final String orderId;
+  final ApprovalSessionLease openingLease;
+  @override
+  State<BillingOrderScreen> createState() => _BillingOrderScreenState();
+}
+
+class _BillingOrderScreenState extends State<BillingOrderScreen> {
+  bool busy = false;
+  String? notice;
+  Map<String, dynamic> checked(Map<String, dynamic> order) {
+    if (order['id'] != widget.orderId) {
+      throw const FormatException(
+        'This purchase could not be verified. Return to billing history.',
+      );
+    }
+    return order;
+  }
+
+  @override
+  Widget build(BuildContext context) => ProfilePage(
+    title: 'Billing purchase',
+    load: (r) async {
+      if (!widget.openingLease.active) {
+        throw const FormatException(
+          'Your session changed. Reopen billing history.',
+        );
+      }
+      return checked(await r.get('/billing/orders/${widget.orderId}'));
+    },
+    builder: (context, order, r, refresh) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ProfileGroup(
+          children: [
+            ProfileTile(
+              order['kind'] == 'PREMIUM' ? 'Bonde Premium' : 'AI credits',
+              subtitle: 'Purchase status',
+              value: '${order['status']}',
+            ),
+            ProfileTile('Amount', value: billingMoney(order['amount'])),
+            ProfileTile('Date', value: billingDate(order['createdAt'])),
+            ProfileTile(
+              'Payment method',
+              value: switch (order['paymentMethod']) {
+                'WALLET' => 'Bonde wallet',
+                'BANK_TRANSFER' => 'Bank transfer',
+                'CARD' => 'Bonde card',
+                _ => 'Unavailable',
+              },
+            ),
+          ],
+        ),
+        if (notice != null) BillingFeedback(notice!),
+        const ProfileCopy(
+          'A pending purchase is not a confirmed payment. Check its current status before starting another checkout.',
+        ),
+        ProfileButton.primary(
+          label: 'Check current status',
+          borderRadius: 28,
+          onPressed: busy
+              ? null
+              : () async {
+                  setState(() => busy = true);
+                  try {
+                    // Read only: provider reconciliation belongs to the purchase flow.
+                    final current = checked(
+                      await r.get('/billing/orders/${widget.orderId}'),
+                    );
+                    if (mounted) {
+                      setState(
+                        () => notice =
+                            'Latest recorded status: ${current['status']}.',
+                      );
+                    }
+                    await refresh();
+                  } catch (_) {
+                    if (mounted) {
+                      setState(
+                        () => notice =
+                            'Status could not be confirmed. Your purchase has been retained. Check again before paying.',
+                      );
+                    }
+                  } finally {
+                    if (mounted) setState(() => busy = false);
+                  }
+                },
+        ),
+        if (order['transactionId'] is String)
+          ProfileButton.text(
+            label: 'View receipt',
+            onPressed: () => billingOpen(
+              context,
+              AppRoutes.transactionDetail.withArg(
+                order['transactionId'] as String,
+              ),
+              refresh,
+            ),
+          ),
+        if (order['status'] == 'PENDING')
+          ProfileButton.text(
+            label: 'Cancel pending purchase',
+            onPressed: busy
+                ? null
+                : () async {
+                    final confirmed = await profileSheet<bool>(
+                      context,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const ProfileCopy(
+                            'Cancel pending purchase?',
+                            heading: true,
+                          ),
+                          const ProfileCopy(
+                            'We will check the current status first. A completed payment cannot be cancelled here.',
+                          ),
+                          ProfileButton.primary(
+                            label: 'Cancel purchase',
+                            borderRadius: 28,
+                            onPressed: () => Navigator.pop(context, true),
+                          ),
+                          ProfileButton.text(
+                            label: 'Keep purchase',
+                            onPressed: () => Navigator.pop(context, false),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (confirmed != true || !mounted) return;
+                    setState(() => busy = true);
+                    try {
+                      var current = checked(
+                        await r.get('/billing/orders/${widget.orderId}'),
+                      );
+                      if (current['status'] == 'PENDING') {
+                        current = checked(
+                          await r.post(
+                            '/billing/orders/${widget.orderId}/cancel',
+                          ),
+                        );
+                      }
+                      if (mounted) {
+                        setState(
+                          () => notice =
+                              'Latest recorded status: ${current['status']}.',
+                        );
+                      }
+                      await refresh();
+                    } catch (_) {
+                      if (mounted) {
+                        setState(
+                          () => notice =
+                              'Cancellation could not be confirmed. Check the current status before retrying.',
+                        );
+                      }
+                    } finally {
+                      if (mounted) setState(() => busy = false);
+                    }
+                  },
+          ),
+      ],
+    ),
+  );
+}

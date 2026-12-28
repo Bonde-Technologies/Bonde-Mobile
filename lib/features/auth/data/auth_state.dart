@@ -48,6 +48,12 @@ final class AuthNeedsPhoneVerification extends AuthState {
   final String phone;
 }
 
+/// A replacement SMS code was accepted for delivery.
+final class AuthPhoneCodeSent extends AuthState {
+  const AuthPhoneCodeSent({required this.phone});
+  final String phone;
+}
+
 final class AuthFailure extends AuthState {
   const AuthFailure(this.message);
   final String message;

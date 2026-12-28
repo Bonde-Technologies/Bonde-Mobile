@@ -1,6 +1,7 @@
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
@@ -10,11 +11,13 @@ import 'package:bonde/features/profile/data/nigeria_geo.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 
 class _Chats extends Mock implements ChatsRepository {}
 
@@ -37,6 +40,13 @@ const address = {
 };
 
 void main() {
+  late EntrySession aiSession;
+  setUp(() {
+    aiSession = EntrySession(unlocked: true);
+  });
+  tearDown(() async {
+    await aiSession.close();
+  });
   late _Chats chats;
   late _Cards cards;
   late _Api api;
@@ -105,7 +115,15 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(
+      MaterialApp.router(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: aiSession.cubit,
+          child: child!,
+        ),
+        routerConfig: router,
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -131,7 +149,12 @@ void main() {
     payment['recipient'] = {'name': 'Amina', 'phone': null};
     await pump(tester);
     expect(find.text('Add delivery address'), findsOneWidget);
-    expect(find.text('Update recipient details'), findsOneWidget);
+    expect(
+      find.text(
+        'The recipient name, phone number and complete address are required.',
+      ),
+      findsOneWidget,
+    );
     expect(
       tester
           .widget<FilledButton>(
@@ -291,4 +314,76 @@ void main() {
       ),
     );
   });
+  testWidgets(
+    'saved checkout snapshot retries without another address creation or changing the default',
+    (tester) async {
+      payment['deliveryAddress'] = {...address}..remove('id');
+      when(
+        () => api.post<dynamic>(
+          '/profile/addresses',
+          data: any(named: 'data'),
+          showProcessing: false,
+        ),
+      ).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(),
+          data: {...address, 'id': 'saved-new'},
+        ),
+      );
+      when(
+        () => api.patch<dynamic>(
+          '/profile/addresses/saved-new',
+          data: any(named: 'data'),
+          showProcessing: false,
+        ),
+      ).thenAnswer(
+        (inv) async => Response<dynamic>(
+          requestOptions: RequestOptions(),
+          data: {...inv.namedArguments[#data] as Map, 'id': 'saved-new'},
+        ),
+      );
+      var attempts = 0;
+      when(() => api.put<dynamic>(any(), data: any(named: 'data'))).thenAnswer((
+        _,
+      ) async {
+        if (++attempts == 1) throw StateError('controlled attachment failure');
+        return Response<dynamic>(requestOptions: RequestOptions());
+      });
+      await pump(tester);
+      await tap(tester, 'Edit delivery address');
+      await tap(tester, 'Save Address');
+      expect(attempts, 1);
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const ValueKey('street')),
+          matching: find.byType(TextField),
+        ),
+        '20 Updated Road',
+      );
+      await tap(tester, 'Save Address');
+      expect(attempts, 2);
+      verify(
+        () => api.post<dynamic>(
+          '/profile/addresses',
+          data: any(named: 'data'),
+          showProcessing: false,
+        ),
+      ).called(1);
+      verify(
+        () => api.patch<dynamic>(
+          '/profile/addresses/saved-new',
+          data: any(named: 'data'),
+          showProcessing: false,
+        ),
+      ).called(1);
+      final sent = verify(
+        () => api.put<dynamic>(
+          any(that: contains('delivery-address')),
+          data: captureAny(named: 'data'),
+        ),
+      ).captured;
+      expect((sent.last as Map)['street'], '20 Updated Road');
+      verifyNever(() => api.post<dynamic>(any(that: contains('/default'))));
+    },
+  );
 }

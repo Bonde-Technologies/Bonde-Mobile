@@ -1,0 +1,198 @@
+{
+  "title": "Home: consolidated complete-screen implementation review",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "fb26ff4",
+  "status": "implemented_pending_visual_native_live_review_with_data_exceptions",
+  "visual_approval": "pending",
+  "master_findings": 438,
+  "prior_436_finding_objects_preserved": true,
+  "home_findings": 32,
+  "finding_ids": [
+    "HOM-001",
+    "HOM-002",
+    "HOM-003",
+    "HOM-004",
+    "HOM-005",
+    "HOM-006",
+    "HOM-007",
+    "HOM-008",
+    "HOM-009",
+    "HOM-010",
+    "HOM-011",
+    "HOM-012",
+    "HOM-013",
+    "HOM-014",
+    "HOM-015",
+    "HOM-016",
+    "HOM-017",
+    "HOM-018",
+    "HOM-019",
+    "HOM-020",
+    "HOM-021",
+    "HOM-022",
+    "HOM-023",
+    "HOM-024",
+    "HOM-025",
+    "HOM-026",
+    "HOM-027",
+    "HOM-028",
+    "HOM-029",
+    "HOM-030",
+    "HOM-031",
+    "HOM-032"
+  ],
+  "new_findings": [
+    "HOM-031",
+    "HOM-032"
+  ],
+  "upstream_exceptions": [
+    "HOM-007:authoritative daily delta unavailable;sample omitted",
+    "HOM-021:promotion eligibility/deadline unavailable;compact reminder retained"
+  ],
+  "changes": {
+    "HOM-001": "Home avatar now uses a40px rounded square,14px radius and #232225 border with a44px profile target. Uploaded/fallback initials preserve the same container. Names and fixture photos are not design defects.",
+    "HOM-002": "Greeting now reads Hi, firstName in Geist16/600 with Welcome back12/400. Long names wrap to two lines instead of shrinking;full text remains available to semantics.",
+    "HOM-003": "Full populated Figma ScrollContainer259-5517 confirms16px horizontal insets,12px top/20px bottom and18px section gaps. Home retains the600px maximum width and now applies those fixed section gaps. Accessible controls and dynamic content grow naturally.",
+    "HOM-004": "Home has a dedicated balance presentation so Wallet styling remains untouched. Reference populated card is358×144,radius20,padding16h/24v. Empty/unavailable states omit the footer and compact naturally;large text/amounts grow rather than scale down.",
+    "HOM-005": "Balance amount uses Geist34/900,zero letter spacing and explicit bundled Inter fallback for currency glyphs such as Naira,which the bundled Geist font lacks. Label14 and natural text growth replace the shrinking fitted amount.",
+    "HOM-006": "Home uses the measured #FF5500→#C53B00 horizontal gradient,clipped20px corners and deterministic fine grain. Native Figma monotone noise is approximated with the existing procedural painter;exact noise texture remains visual/native review.",
+    "HOM-007": "Existing wallet response has no authoritative daily-change field. Home omits the sample delta. No invented financial statistic;API/product contract remains an explicit upstream exception.",
+    "HOM-008": "The existing GET /wallet isActive flag is now read and cached as optional metadata. ACTIVE appears only when the response confirms true and the balance is nonzero. Missing/false/zero/unavailable data does not inherit a default badge. The badge follows the amount at the left;no fabricated daily change leaves a spacer.",
+    "HOM-009": "The Home toggle uses the reference slashed-eye icon in both states with truthful Show/Hide tooltips and a44px target. Hidden state replaces the real amount with an opaque mask in text and semantics;this deliberately avoids retaining financial text under cosmetic blur.",
+    "HOM-010": "Home keeps the actual wallet currency and fixed-decimal string formatting. Figma USD sample values are not copied. Explicit Inter glyph fallback supports the actual NGN symbol without changing the remaining Geist typography.",
+    "HOM-011": "Quick-action tiles now use the measured 48×48 geometry, 12px corners, #1B1B1D fill, 1px white10% border and 32px existing artwork. Labels use white Geist12/400 with 16px layout height and 8px gap; the reference row is 72px high at390px. Actual scaled-label measurement selects four, two or one column rather than shrinking icons or ellipsizing labels. The entire icon/label is one focusable control.",
+    "HOM-012": "Existing GET /wallet/budget already supplies spent,monthlyBudget,periodStart and resetAt for the same UTC wallet-spending cohort. Optional model fields now carry that metadata without another request. Home computes an exact-decimal percentage and UTC days remaining only for a valid positive budget in the current period;over-budget values remain truthful. Expired periods request refresh. Missing/invalid budget data retains separate card purchase totals and active card budgets;these mismatched card cohorts are never divided. Source contract: Bonde-Backend/src/modules/funding/wallet-insights.service.ts. No backend change or sample statistics.",
+    "HOM-013": "Home-specific Insight/Talk uses natural document flow instead of60px reserved space and a negative54px translation. Insight uses15px/800 orange heading,12px body,16px padding and a0.5px open-bottom dashed outline with9/9 dashes over #1E120D. Reference combined size357.6×256 is a normal-copy target,not a fixed height that clips large text.",
+    "HOM-014": "Home Talk uses #1B1B1D,1px white8.24% outline,16px top/24px bottom corners,16h/20v total inset,18px heading,14px body and16px composer gap. Shadow is black25.1%,offset0/8,blur16. Shared AI Talk widgets retain their existing styling.",
+    "HOM-015": "Home composer uses #232225,24px corners,white8.24% outline,Inter14 hint #C8C8C9 and54px normal minimum height.44px interaction targets surround34px visible action discs;this slightly adapts raw10px Figma padding to accessible hit areas. Narrow/enlarged-text layouts move the field above its actions;multiline drafts grow. It does not shrink text.",
+    "HOM-016": "Home composer is active. Talk opens Chat with an unsent TextEditingValue including selection. Add/mic forward the existing ChatEntryAction plus draft;Send alone forwards the trimmed initial query once and transfers retry/error ownership to Chat. Open/media cancellation preserves the Home draft;explicit send clears the transferred Home message. Existing credit,permission and payment gates remain;recording requires an explicit Start recording tap. Tests cover duplicate intents,blank sends,Back and abandonment.",
+    "HOM-017": "No translated layout gap remains. Measured18px outer section rhythm plus the44px View all target replace the phantom~80px gap. Recent heading and rows flow immediately below the compact Talk block. Dynamic content/enlarged text may require scrolling;the actual full-shell capture includes navigation rather than treating its omission as a defect. Home vertical content insets now scroll with the content instead of reserving a fixed20px strip outside its viewport. A duplicate system-inset hypothesis was disproved and the proposed change removed.",
+    "HOM-018": "Home-specific recent preview matches #1B1B1D,16px corners,1px white8.24% outline,14px inset,12px leading gap,36×40 icon container,#232225 and14/12px title/time hierarchy. Amount14/600 uses an explicit Inter glyph fallback. Settled previews omit a redundant success chip like reference Status Nil;Pending/Failed/Declined remain explicit. Long descriptions and amounts wrap or stack without discarded digits. Shared Wallet/list cards are unchanged.",
+    "HOM-019": "Direction is derived from isIncoming/type,not a Netflix fixture or merchant description. Incoming uses+,outgoing uses−;green is reserved for settled incoming credits. Transfer arrows follow direction;payment uses a generic purchase icon because the feed exposes no merchant logo/category contract. Failed/pending amounts do not imply successful credit.",
+    "HOM-020": "Compact dark verification reminder uses measured #1A1A1E surface,16px corners,subtle border,14h/12v padding,32px icon and14/12px type. Complete your verification is retained;Verify your banking details replaces the broad Unlock all features promise because bank verification does not alone finish card setup. Actions retain at least44px targets,so the normal reminder is taller than the62px reference. Narrow/large-text layouts move the action below and grow naturally.",
+    "HOM-021": "Peach promotion eligibility and a real deadline are unavailable. Keep the approved compact banking reminder and existing phone-first priority. No stale2023 deadline or unsupported all-features promise.",
+    "HOM-022": "Existing phone-first priority is preserved. One reminder renders at natural height. Multiple reminders remain swipeable and add labelled Previous/Next controls instead of a fixed-height PageView. Phone completion is refreshed on return;identity opens the existing single BVN/NIN entry route. Email fallback stays distinct and uses verification-code wording. No invented deadline or new verification gate policy.",
+    "HOM-023": "Shared shell bar now uses measured #1A1A1A,1px top outline,64px normal row,16px horizontal inset,24px icons and12px labels. Center action is52px with28px existing mark and filled selected Home treatment. Fixed targets and labels retain platform text scaling;when enlarged labels cannot fit, the bar scrolls horizontally with explicit focus order rather than splitting words or scaling text down. Bottom system inset is consumed once;bar hides while the keyboard is open. All tabs remain tested.",
+    "HOM-024": "Live Figma interaction399-16182/I399-16182;502-7856 explicitly navigates to AI. Center action now opens existing AppRoutes.chat,with Chat history still available inside Chat. Opening it makes no chat-create or financial mutation. Shell callbacks enforce current route,foreground,session revision/account and existing passcode/email gates;duplicate openings and duplicate tab-frame intents are fenced.",
+    "HOM-025": "Consolidated captures include loading,empty,unavailable-wallet,stale and full-failure states alongside populated and hidden balance. Existing refresh/cache isolation is retained. Unavailable spending no longer claims that a card must be added;expired budget periods request refresh. Tests retain account/session/disposal ownership.",
+    "HOM-026": "Whole Home now distinguishes known zero,unavailable data,empty transactions and loading/failure. Real route captures include actual app-shell navigation,safe-area and keyboard adaptations. A populated wallet does not fabricate a merchant transaction,percentage or daily balance delta.",
+    "HOM-027": "Home ownership now includes all enclosing Navigator routes and their transitions, plus the actual active Home router location. Root overlays and inactive shell branches can no longer be treated as visible just because the nearest Home page remains current. The existing account/session revision, foreground, cancellation and owned-return checks remain; real-router destination/return and shell-boundary tests pass.",
+    "HOM-028": "HomeScreen detaches the matching shared-cubit owner on disposal/session-gate loss. This increments the request epoch,clears visible data and blocks detached refresh. A previous screen cannot detach a newly attached different account. SessionHomeScreen keys account plus revision;same-account replacement waits for unlock and drops the previous response.",
+    "HOM-029": "Activity now uses the owned tab handoff, retaining Transactions-tab replacement semantics. The common opener checks mounted before reading context; all shortcuts reject covered/background/disposed/session-replaced callbacks. Ownership watches root and branch routes and the active Home location. Duplicate activation is fenced through navigation, and tab intent survives through the frame applying the switch. Actual destination tests verify reads only, normal Back/return refresh and existing restored-session passcode gates.",
+    "HOM-030": "Each shortcut now exposes one named enabled button with a single icon/label activation surface and explicit reading/focus order. Keyboard Tab with Enter/Space and public platform semantics tap dispatch each activate once. Disabled callbacks expose no tap action. Focus has visible feedback. This is accessibility behavior beyond the static Figma frame, not a new business availability rule.",
+    "HOM-031": "Recent View all and detail callbacks now use the same owned _openTab/_openPage handoffs as shortcuts. Correct transaction IDs are preserved,duplicate activation is rejected,and cover/background/disposal/account/same-account-login tests cannot navigate from stale callbacks.",
+    "HOM-032": "Deferred media launch captures chat route,router location,session revision/account,verification/passcode gates and foreground lifecycle. Cover/return,background/return,disposal or session replacement permanently cancels the queued entry. Credit completion and the scheduled post-frame callback both check ownership. Existing picker/voice UI remains;this does not claim the later AI media-upload/execution flows are fully audited."
+  },
+  "figma": {
+    "method": "Read-only live layer/property/prototype inspection of empty and populated Home;no Figma edits.",
+    "populated_frame": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=259-5511",
+    "empty_frame": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=399-16022",
+    "measurements": {
+      "scroll": "259-5517:16h/12top/20bottom inset;18px section gap",
+      "composition": "259-5533 and399-16042:357.6×256,Hug height",
+      "insight": "I399-16042;232-5662:#1E120D,top corners20,padding16,0.5px top/sides dashed9/9,#FF4B00;title15/800",
+      "talk": "I399-16042;232-5669:357.6×168,Hug,16top/24bottom corners,1px white8.24% border,20v/16h inset,gap16,#1B1B1D,black25.1% shadow0/8/16",
+      "composer": "325×54,radius24,#232225,border1 white8.24%,padding10,Inter14 hint#C8C8C9",
+      "transaction": "623-50584:358×68,Hug,radius16,border1 white8.24%,padding14,gap12,#1B1B1D,Status Nil/Credit sample;leading36×40,radius12,#232225;title/amountGeist14/600,credit#46B037",
+      "navigation": "tab-bar64px,#1A1A1A,topborder1,insets16;center reference routes to AI via399-16182/I399-16182;502-7856"
+    }
+  },
+  "data_contract": {
+    "source": "../Bonde-Backend/src/modules/funding/wallet-insights.service.ts",
+    "sha256": "ffc7dd56960a8ff59f378051492c9e54a8acecdf0ea7c5bf586130e9a38a6d4a",
+    "behavior": "Existing GET /wallet/budget returns wallet spent,monthlyBudget,periodStart,resetAt for the same UTC wallet-spend cohort. Optional metadata is read through the existing single request. Exact decimal percentage,real over-budget values and current-period days;unsupported budget falls back to separate card totals. Backend source was read only. No new endpoint or backend mutation."
+  },
+  "policy": {
+    "screen_scope": "One consolidated Home segment with previous header/quick-action evidence retained. Home-specific Talk/transaction styling avoids silently redesigning shared AI/Wallet widgets.",
+    "chat": "Open transfers an unsent draft including selection. Media transfers intention plus draft into existing gated Chat. Explicit send transfers one trimmed message and clears Home copy;Chat owns send retry/error UI. Open/media cancellation preserves the original Home draft. No financial operation occurs merely by opening Chat.",
+    "ownership": "Recent activity,composer and shell actions reject stale intent. Deferred media entry checks route/location,account/session revision,gates and foreground before scheduling/launching. This does not certify ongoing AI upload/payment/merchant flows.",
+    "adaptations": "44px Home composer/View all targets;normal native text metrics may make composition a few pixels taller than the256px sample.18px section gaps and natural flow replace raw translation. Long text/amounts grow or stack;no digits are discarded. At large text the nav scrolls horizontally rather than splitting words or reducing font size. Keyboard hides the shell bar;OS keyboard itself is not painted by widget tests. Selected Home uses the built-in filled house treatment with existing brand artwork elsewhere.",
+    "safe_area": "Both archived and updated shell already remove the Home bottom system padding. A duplicate-inset diagnosis was disproved and its proposed code change removed. Home vertical12/20 padding now belongs inside the scroll content,so it does not reserve a blank strip outside the viewport."
+  },
+  "verification": {
+    "regression": {
+      "passed": 1400,
+      "skipped": 2,
+      "log": "regression.log",
+      "scope": "Biometrics,passcode,session,core services/storage/router,profile,all chat/wallet/cards/finance/Home tests and all shared-widget tests. Two existing QA-only skips;no app-lock override enabled."
+    },
+    "focused": {
+      "passed": 270,
+      "log": "focused.log",
+      "note": "Home,actual router,navigation/compact widgets,chat draft/media and Wallet contract plus baseline harness. Overlaps broad regression;do not sum. Broad run covers final scroll-padding source."
+    },
+    "baseline": {
+      "passed": 4,
+      "log": "baseline-repro.log",
+      "scope": "Three archived reproductions:View all replaces cover,detail pushes over cover,deferred attachment picker opens behind cover. Fourth check disproves duplicate system-inset diagnosis;it is not a fourth defect."
+    },
+    "responsive": {
+      "configurations": 11,
+      "cases_per_phase": 54,
+      "matrix": "Four datasets×11 sizes=44;five state cases×two sizes=10.146 full-screen PNGs per phase:three scroll positions per dataset,size plusfour keyboard-composer views and10 state views.",
+      "datasets": [
+        "filled",
+        "budgeted",
+        "empty",
+        "long-copy"
+      ],
+      "states": [
+        "loading",
+        "stale",
+        "failure",
+        "partial wallet unavailable",
+        "hidden balance"
+      ],
+      "checks": "320–600px,foldable,notched landscape,150%/200% text,system insets and300px simulated keyboard. Actual production router and StatefulShellRoute with actual Home/nav in both phases. All nav labels reachable at large text;no render exceptions;keyboard composer above inset. Long-copy fixtures stress layout,not new product copy.",
+      "png_per_phase": 146,
+      "original_png_total": 292,
+      "contact_sheets": 5
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "mode": "debug",
+      "flavor": "dev",
+      "log": "app-build.log"
+    },
+    "codegen": "codegen.log",
+    "existing_test_maintenance": "Expanded shared-widget coverage found two obsolete compact-layout tests still looking for a PageView and old KYC copy from the earlier header batch. They now exercise the existing labelled Next reminder control and current banking subtitle. No reminder implementation changed in this batch."
+  },
+  "source_files": {
+    "lib/core/router/app_router.dart": "52b0c04ecdd2c3953e09226a3e4043499e9b46a3d2f4695b686a247cc7f22599",
+    "lib/core/widgets/bonde_bottom_nav_bar.dart": "d87c08a882f2ce3af7d4d5ea039c440199424dceff84bc369e370d74e8ddd533",
+    "lib/features/chats/presentation/chat_screen.dart": "f83dfcec51d2c8a0b388b91498f994a8972192aa072ee4536f85d884ec210dd4",
+    "lib/features/home/data/home_models.dart": "24d7be4b201613e65f97ac729287e9de58b9706d3b286ac74347880502b296c5",
+    "lib/features/home/data/home_models.freezed.dart": "b4e663a91f7fe142e2b0e08c21e3d923f8dd67a83216878d19dd601e61a37e12",
+    "lib/features/home/data/home_models.g.dart": "b39ca1325abc589fadaf141f4c448ee87198aa35b0ec9a13ce3dd775fbaf9f7e",
+    "lib/features/home/presentation/home_screen.dart": "aed2cff46c4b789ee5c9c98856d1fbe7f1dfdd109897e02aa5aaf91dc8587cf9",
+    "lib/features/home/presentation/widgets/home_insight_copy.dart": "6b3384fcc05fdc042de67895f2e7a658281bfa48925aaa29e34950e930e83ca1",
+    "lib/features/home/presentation/widgets/home_insight_talk.dart": "fd9f1bcaa4eef1fb6282a3299fbe631c7f0214525f64ac9eef78b834c848b08f",
+    "lib/features/home/presentation/widgets/home_section_header.dart": "b5c4fdd31d3c6442abdec40a7778b8de9a0b4aafc54ab3b0b9351054d47649c0",
+    "lib/features/home/presentation/widgets/home_transaction_card.dart": "947cbe154da1928d0623bbbf6aeefa81ef06d2a784a7a60e16f11f66f50b8259",
+    "lib/features/wallet/data/wallet_repository.dart": "bc71ce413e1230d0d1d5ffa735864500b0c2f0618dc4db88e711a752df08178c",
+    "test/core/router/app_router_test.dart": "6b89f7fa9c9025c2ca4259718e9bda54faea9dbf0ecca7433c9679782c1b6ccb",
+    "test/core/widgets/bonde_bottom_nav_bar_test.dart": "06a6209526ca6cbd2274e75caac294fb36cd372f59a4bb1cfc34f86c7da0a236",
+    "test/core/widgets/compact_layout_test.dart": "f1b02e09b303805a28bd00bc6b7b6d1fbb84fd09259c7afcfccdf0932d4c9db2",
+    "test/features/chats/home_chat_entry_test.dart": "015aec885e75906b01bf8860fee265e5b2a84ad786005621a8bb37afc350557e",
+    "test/features/home/home_complete_flow_test.dart": "0e83d00527271c08d684d5e795d34f26b76def283ff11dc289927a08eecc4905",
+    "test/features/home/home_insight_copy_test.dart": "4a882502c785622a4d61344147012487cb26ade271ffce9dbf8493d642176d6e",
+    "test/features/home/home_screen_test.dart": "09e2137e7ea34df30e0230da38841ae07a58af8fb589590c0b8e7c0e38eaf14b",
+    "test/features/wallet/wallet_repository_test.dart": "2e573696581b6f59f81322a3850f397db35520a3cd5081d0cccf09918532c69d"
+  },
+  "limitations": [
+    "All accounts,transactions,amounts,credits,API responses,permissions and picker/recorder outcomes are controlled fixtures. No live account/provider/financial or recording operation occurred.",
+    "Full-screen images use actual production router,Home and shell widgets with existing bundled fonts/assets. OS status bars and the actual native keyboard are not rendered;keyboard tests simulate viewInsets. The archived disabled composer cannot accept user input;the after keyboard view includes an entered draft.",
+    "Dynamic copy,44px targets and enlarged text can require vertical scrolling. The gallery includes top,recent-section and activity views so below-fold content is reviewable. Large-text navigation can require horizontal scrolling.",
+    "Daily-change data and peach-promotion conditions remain explicit upstream exceptions. No sample percentage,deadline,merchant logo or unsupported financial state is fabricated.",
+    "Physical Android/iOS rendering,screen-reader/native keyboard,picker/recorder/provider behavior,live data and user visual approval remain pending. AI checkout/media/payment flows are the next segment,not signed off here."
+  ],
+  "next_segment": {
+    "title": "AI: complete screen and related flows",
+    "scope": "docs/ui-audit/mobile/next-segment-ai.md",
+    "canonical_findings": 35,
+    "status": "proposed_only_not_started"
+  }
+}

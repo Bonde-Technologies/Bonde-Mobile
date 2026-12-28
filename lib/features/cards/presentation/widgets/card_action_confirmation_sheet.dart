@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive.dart';
 import '../card_assets.dart';
+import 'cards_design.dart';
 import 'create_card_controls.dart';
 
 enum CardConfirmationAction { pause, destroy }
@@ -17,7 +18,8 @@ Future<bool?> showCardActionConfirmation(
   shape: RoundedRectangleBorder(
     borderRadius: BorderRadius.vertical(top: Radius.circular(context.dsR(28))),
   ),
-  builder: (_) => CardActionConfirmationSheet(action: action),
+  builder: (_) =>
+      CardsDesign(child: CardActionConfirmationSheet(action: action)),
 );
 
 class CardActionConfirmationSheet extends StatelessWidget {
@@ -36,7 +38,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
     return SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(context.dsW(24)),
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -50,16 +52,16 @@ class CardActionConfirmationSheet extends StatelessWidget {
                 CardConfirmationAction.pause => CardAssets.pauseCard,
                 CardConfirmationAction.destroy => CardAssets.destroyCard,
               },
-              width: BondeMetrics.sheetIconSize(context),
-              height: BondeMetrics.sheetIconSize(context),
+              width: 72.0,
+              height: 72.0,
               fit: BoxFit.contain,
             ),
-            SizedBox(height: context.dsH(20)),
+            const SizedBox(height: 16.0),
             Text(
               '$label card?',
-              style: TextStyle(
+              style: const TextStyle(
                 color: Brand.onSurface,
-                fontSize: context.dsSp(20),
+                fontSize: 24.0,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -78,7 +80,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
                 height: 1.4,
               ),
             ),
-            SizedBox(height: context.dsH(24)),
+            const SizedBox(height: 20.0),
             Row(
               children: [
                 Expanded(
@@ -94,7 +96,7 @@ class CardActionConfirmationSheet extends StatelessWidget {
                   child: _button(
                     context,
                     label,
-                    destructive ? const Color(0xFFB71C1C) : color,
+                    destructive ? const Color(0xFF421C1F) : color,
                     true,
                   ),
                 ),
@@ -117,8 +119,13 @@ class CardActionConfirmationSheet extends StatelessWidget {
     style: FilledButton.styleFrom(
       backgroundColor: color,
       foregroundColor: Brand.onSurface,
-      minimumSize: Size(0, context.dsH(50)),
-      shape: const StadiumBorder(),
+      minimumSize: const Size(0, 44.0),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      textStyle: const TextStyle(
+        fontFamily: 'Geist',
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
     ),
     child: Text(
       label,

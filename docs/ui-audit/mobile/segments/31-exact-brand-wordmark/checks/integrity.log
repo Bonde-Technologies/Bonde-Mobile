@@ -1,0 +1,4 @@
+PASS471 exact canonical objects;two existing finding updates;all other progress preserved;remaining gaps grouped
+PASStwo exact baseline bodies;two unmodified original SVGs/compiled hashes;only two new renderer dependencies
+PASS178 regressions;88 full-screen captures;11 configurations;compiler reproduction;analysis;dev APK
+PASSsame branch;both main refs unchanged;website clean;native/signing/deployment untouched;review links

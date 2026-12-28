@@ -1,0 +1,22 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/06-biometrics-scans/harness/captures_test.dart
+00:00 +0: before face 390x844
+00:02 +1: before fingerprint 390x844
+00:03 +2: before face 320x568
+00:03 +3: before fingerprint 320x568
+00:04 +4: before face 360x640-text150
+00:05 +5: before fingerprint 360x640-text150
+00:06 +6: before face 414x896
+00:06 +7: before fingerprint 414x896
+00:07 +8: before face 430x932-text200
+00:08 +9: before fingerprint 430x932-text200
+00:09 +10: before face 568x320-landscape
+00:09 +11: before fingerprint 568x320-landscape
+00:10 +12: before face 600x960-foldable
+00:11 +13: before fingerprint 600x960-foldable
+00:12 +14: before face 320x568-text200
+00:13 +15: before fingerprint 320x568-text200
+00:13 +16: before face 844x390-notched
+00:14 +17: before fingerprint 844x390-notched
+00:15 +18: before face 844x390-notched-text200
+00:16 +19: before fingerprint 844x390-notched-text200
+00:16 +20: All tests passed!

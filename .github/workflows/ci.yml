@@ -59,7 +59,7 @@ jobs:
           flutter test test/features/auth/session_cubit_test.dart
           test/features/passcode/enter_passcode_screen_test.dart
           --dart-define=BONDE_TEST_DISABLE_APP_LOCK=true
-          --name 'QA override|a completed passcode calls the validate endpoint'
+          --name 'QA override|one verified PIN is delivered once'
 
       # Optional downloads must not turn passing tests into a failed quality gate.
       - name: Upload coverage

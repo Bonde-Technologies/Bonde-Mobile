@@ -1,0 +1,537 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 purchase history
+00:05 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 selected order link
+00:07 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 service receipt PENDING
+00:08 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 service receipt SUCCEEDED
+00:10 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 service receipt FAILED
+00:11 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 bill approval review
+00:11 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 subscription assistance NEW
+00:12 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 subscription assistance RENEW
+00:13 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 scheduled reminders
+00:13 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 orders loading
+00:14 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 reminders loading
+00:14 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 orders error
+00:14 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 reminders error
+00:15 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 orders empty
+00:15 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 reminders empty
+00:16 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 purchase history
+00:17 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 selected order link
+00:19 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 service receipt PENDING
+00:19 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 service receipt SUCCEEDED
+00:20 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 service receipt FAILED
+00:21 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 bill approval review
+00:22 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 subscription assistance NEW
+00:23 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 subscription assistance RENEW
+00:23 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320 scheduled reminders
+00:24 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 360150 purchase history
+00:25 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:26 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:27 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:28 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:29 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:30 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:30 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:31 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:32 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:32 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:33 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 414 selected order link
+00:33 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320 payment reminder dialogs
+00:34 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320 payment reminder dialogs
+00:35 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320 payment reminder dialogs
+00:36 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 414 service receipt FAILED
+00:36 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 360150 payment reminder dialogs
+00:37 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 360150 payment reminder dialogs
+00:37 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 360150 payment reminder dialogs
+00:38 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 360150 payment reminder dialogs
+00:39 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 414 scheduled reminders
+00:39 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 414 payment reminder dialogs
+00:40 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 414 payment reminder dialogs
+00:41 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 414 payment reminder dialogs
+00:42 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 414 payment reminder dialogs
+00:43 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 414 payment reminder dialogs
+00:43 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 430200 service receipt FAILED
+00:45 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 430200 payment reminder dialogs
+00:46 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 430200 payment reminder dialogs
+00:47 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 430200 payment reminder dialogs
+00:47 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 430200 subscription assistance RENEW
+00:47 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: landscape payment reminder dialogs
+00:48 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: landscape payment reminder dialogs
+00:49 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: landscape payment reminder dialogs
+00:50 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: landscape payment reminder dialogs
+00:51 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: landscape service receipt PENDING
+00:51 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: foldable payment reminder dialogs
+00:52 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: foldable payment reminder dialogs
+00:53 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: foldable payment reminder dialogs
+00:54 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: foldable payment reminder dialogs
+00:54 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: landscape subscription assistance NEW
+00:54 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+00:55 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+00:56 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+00:57 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+00:57 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: foldable selected order link
+00:58 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched payment reminder dialogs
+00:59 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched payment reminder dialogs
+01:00 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched payment reminder dialogs
+01:01 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: foldable service receipt FAILED
+01:02 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched200 payment reminder dialogs
+01:03 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched200 payment reminder dialogs
+01:03 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched200 payment reminder dialogs
+01:04 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: notched200 payment reminder dialogs
+01:04 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: foldable scheduled reminders
+01:05 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: keyboard payment reminder dialogs
+01:06 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: keyboard payment reminder dialogs
+01:07 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 selected order link
+01:07 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 service receipt PENDING
+01:08 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 service receipt SUCCEEDED
+01:09 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 service receipt FAILED
+01:10 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 bill approval review
+01:11 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 subscription assistance NEW
+01:12 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 subscription assistance RENEW
+01:13 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 scheduled reminders
+01:14 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:15 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:15 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:16 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:16 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:16 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:17 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:18 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:19 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:21 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:22 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:23 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket OPEN
+01:23 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: notched bill approval review
+01:24 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket PENDING
+01:25 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket PENDING
+01:25 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: notched subscription assistance RENEW
+01:26 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket RESOLVED
+01:27 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket RESOLVED
+01:27 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: notched200 purchase history
+01:28 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 empty conversation
+01:29 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: notched200 selected order link
+01:29 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 Help and requests
+01:30 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 Help and requests
+01:31 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: notched200 service receipt SUCCEEDED
+01:31 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 contact form
+01:32 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 contact form
+01:33 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 contact form
+01:34 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: notched200 subscription assistance NEW
+01:34 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 reply-error
+01:35 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 reply-error
+01:35 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 reply-error
+01:36 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: keyboard purchase history
+01:36 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 refresh-error
+01:37 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 refresh-error
+01:38 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: keyboard service receipt PENDING
+01:38 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 created request handoff
+01:39 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 created request handoff
+01:40 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 created request handoff
+01:41 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 created request handoff
+01:42 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 created request handoff
+01:42 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: keyboard subscription assistance RENEW
+01:42 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: keyboard subscription assistance RENEW
+01:43 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 ticket error
+01:43 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: keyboard scheduled reminders
+01:44 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: keyboard scheduled reminders
+01:44 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 390 history unavailable
+01:45 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320 ticket OPEN
+01:46 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320 ticket PENDING
+01:48 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320 ticket RESOLVED
+01:49 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320 empty conversation
+01:50 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 start
+01:51 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 start
+01:52 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 start
+01:53 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 start
+01:54 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 start
+01:56 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320 created request handoff
+01:56 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 validation
+01:57 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 validation
+01:58 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 ticket PENDING
+01:58 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 waiting
+01:59 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 ticket RESOLVED
+01:59 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 review
+02:00 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 review
+02:01 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 review
+02:02 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 contact form
+02:03 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 expired
+02:03 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 reply-error
+02:04 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 confirmed
+02:04 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 refresh-error
+02:05 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 refresh-error
+02:05 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 blocked
+02:06 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 360150 created request handoff
+02:07 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 390 unknown
+02:07 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 ticket OPEN
+02:07 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 ticket OPEN
+02:08 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 start
+02:09 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 ticket PENDING
+02:09 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 validation
+02:10 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 ticket RESOLVED
+02:10 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 waiting
+02:11 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 empty conversation
+02:11 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 review
+02:12 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 review
+02:12 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 contact form
+02:13 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 contact form
+02:13 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 confirmed
+02:14 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 reply-error
+02:14 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 error
+02:14 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 refresh-error
+02:15 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 refresh-error
+02:15 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320 unknown
+02:15 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 created request handoff
+02:16 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 414 created request handoff
+02:17 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 start
+02:17 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 ticket OPEN
+02:18 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 validation
+02:18 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 ticket PENDING
+02:19 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 waiting
+02:19 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 ticket RESOLVED
+02:19 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 review
+02:20 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 empty conversation
+02:20 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 expired
+02:20 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 Help and requests
+02:21 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 confirmed
+02:21 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 contact form
+02:22 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 error
+02:22 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 reply-error
+02:23 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 reply-error
+02:23 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 360150 unknown
+02:23 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 refresh-error
+02:24 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 refresh-error
+02:24 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 start
+02:25 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 created request handoff
+02:26 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 430200 created request handoff
+02:26 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 waiting
+02:27 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 waiting
+02:27 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape ticket PENDING
+02:28 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 review
+02:29 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 review
+02:29 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape empty conversation
+02:29 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 expired
+02:30 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape Help and requests
+02:30 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 confirmed
+02:30 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape contact form
+02:31 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 error
+02:31 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape reply-error
+02:32 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape reply-error
+02:33 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape reply-error
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Finder specifies a widget that would not receive pointer events.
+A call to tap() with finder "Found 1 widget with widget matching predicate: [
+  ProfileButton(dependencies: [_ScrollableScope]),
+]" derived an Offset (Offset(284.0, 287.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot
+receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#513be relayoutBoundary=up16(creator: Semantics ← FilledButton ← BondeProcessingScope ← BondeButton ← ProfileButton ← Column ← _SupportReply-[<'reply:11111111-1111-4111-8111-111111111111'>] ← Column ← Column ← ConstrainedBox ← _SingleChildViewport ← IgnorePointer-[GlobalKey#04d1e] ← ⋯, parentData: offset=Offset(0.0, 177.1); flex=null; fit=null (can use size), constraints: BoxConstraints(w=536.0, 0.0<=h<=Infinity), semantics node: SemanticsNode#26, semantic boundary, size: Size(536.0, 56.0))
+The hit test result at that offset is: HitTestResult(_RenderColoredBox#8acb7@Offset(284.0, 211.0),
+RenderStack#d0099@Offset(284.0, 211.0), RenderCustomMultiChildLayoutBox#ed3a1@Offset(284.0, 287.0),
+_RenderInkFeatures#df09f@Offset(284.0, 287.0), RenderPhysicalModel#4526f@Offset(284.0, 287.0),
+RenderPointerListener#812e8@Offset(284.0, 287.0), RenderSemanticsGestureHandler#a832e@Offset(284.0,
+287.0), RenderSemanticsAnnotations#90987@Offset(284.0, 287.0),
+RenderRepaintBoundary#ed86f@Offset(284.0, 287.0), RenderIgnorePointer#4fdf5@Offset(284.0, 287.0),
+RenderAnimatedOpacity#79ea9@Offset(284.0, 287.0), RenderAnimatedOpacity#95224@Offset(284.0, 287.0),
+_RenderColoredBox#4666d@Offset(284.0, 287.0), RenderAnimatedOpacity#45b6c@Offset(284.0, 287.0),
+RenderIgnorePointer#39061@Offset(284.0, 287.0), RenderAnimatedOpacity#49316@Offset(284.0, 287.0),
+RenderRepaintBoundary#e7418@Offset(284.0, 287.0), RenderSemanticsAnnotations#775ed@Offset(284.0,
+287.0), RenderOffstage#c8b68@Offset(284.0, 287.0), RenderSemanticsAnnotations#fc439@Offset(284.0,
+287.0), _RenderTheater#856de@Offset(284.0, 287.0), RenderAbsorbPointer#55247@Offset(284.0, 287.0),
+RenderPointerListener#9d9b7@Offset(284.0, 287.0), RenderSemanticsAnnotations#5d1c1@Offset(284.0,
+287.0), RenderSemanticsAnnotations#f4341@Offset(284.0, 287.0),
+RenderSemanticsAnnotations#85ff7@Offset(284.0, 287.0),
+RenderSemanticsAnnotations#3af0a@Offset(284.0, 287.0), RenderTapRegionSurface#406fd@Offset(284.0,
+287.0), RenderSemanticsAnnotations#ab007@Offset(284.0, 287.0),
+RenderSemanticsAnnotations#f85c5@Offset(284.0, 287.0), RenderRepaintBoundary#79f9e@Offset(284.0,
+287.0), HitTestEntry<HitTestTarget>#5bf3f(_ReusableRenderView#5a36f),
+HitTestEntry<HitTestTarget>#e79e9(<AutomatedTestWidgetsFlutterBinding>))
+If you expected this target not to be able to receive pointer events, pass "warnIfMissed: false" to
+"tap()".
+To make this error into a non-fatal warning, set WidgetController.hitTestWarningShouldBeFatal to
+false.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2133:11)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart:246:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  reply-error
+════════════════════════════════════════════════════════════════════════════════════════════════════
+02:33 +216 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 414 loading
+02:33 +216 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape reply-error [E]
+  Test failed. See exception logs above.
+  The test description was: reply-error
+  
+02:33 +217 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape refresh-error
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Finder specifies a widget that would not receive pointer events.
+A call to tap() with finder "Found 1 widget with widget matching predicate: [
+  ProfileButton(dependencies: [_ScrollableScope]),
+]" derived an Offset (Offset(284.0, 287.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot
+receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#ec03d relayoutBoundary=up16(creator: Semantics ← FilledButton ← BondeProcessingScope ← BondeButton ← ProfileButton ← Column ← _SupportReply-[<'reply:11111111-1111-4111-8111-111111111111'>] ← Column ← Column ← ConstrainedBox ← _SingleChildViewport ← IgnorePointer-[GlobalKey#eec57] ← ⋯, parentData: offset=Offset(0.0, 177.1); flex=null; fit=null (can use size), constraints: BoxConstraints(w=536.0, 0.0<=h<=Infinity), semantics node: SemanticsNode#26, semantic boundary, size: Size(536.0, 56.0))
+The hit test result at that offset is: HitTestResult(_RenderColoredBox#f90e8@Offset(284.0, 211.0),
+RenderStack#f5862@Offset(284.0, 211.0), RenderCustomMultiChildLayoutBox#7f939@Offset(284.0, 287.0),
+_RenderInkFeatures#6c522@Offset(284.0, 287.0), RenderPhysicalModel#43cd5@Offset(284.0, 287.0),
+RenderPointerListener#a6fa2@Offset(284.0, 287.0), RenderSemanticsGestureHandler#5464f@Offset(284.0,
+287.0), RenderSemanticsAnnotations#e445b@Offset(284.0, 287.0),
+RenderRepaintBoundary#04833@Offset(284.0, 287.0), RenderIgnorePointer#c8cb5@Offset(284.0, 287.0),
+RenderAnimatedOpacity#3e755@Offset(284.0, 287.0), RenderAnimatedOpacity#d957d@Offset(284.0, 287.0),
+_RenderColoredBox#ef20e@Offset(284.0, 287.0), RenderAnimatedOpacity#609c4@Offset(284.0, 287.0),
+RenderIgnorePointer#03dcc@Offset(284.0, 287.0), RenderAnimatedOpacity#2998a@Offset(284.0, 287.0),
+RenderRepaintBoundary#88171@Offset(284.0, 287.0), RenderSemanticsAnnotations#904cd@Offset(284.0,
+287.0), RenderOffstage#0b6de@Offset(284.0, 287.0), RenderSemanticsAnnotations#8bb08@Offset(284.0,
+287.0), _RenderTheater#f51ea@Offset(284.0, 287.0), RenderAbsorbPointer#3251b@Offset(284.0, 287.0),
+RenderPointerListener#c9fa1@Offset(284.0, 287.0), RenderSemanticsAnnotations#dadad@Offset(284.0,
+287.0), RenderSemanticsAnnotations#2e60e@Offset(284.0, 287.0),
+RenderSemanticsAnnotations#6de28@Offset(284.0, 287.0),
+RenderSemanticsAnnotations#694d1@Offset(284.0, 287.0), RenderTapRegionSurface#22dda@Offset(284.0,
+287.0), RenderSemanticsAnnotations#22818@Offset(284.0, 287.0),
+RenderSemanticsAnnotations#d7f26@Offset(284.0, 287.0), RenderRepaintBoundary#aaf3c@Offset(284.0,
+287.0), HitTestEntry<HitTestTarget>#a526b(_ReusableRenderView#5a36f),
+HitTestEntry<HitTestTarget>#6cc3f(<AutomatedTestWidgetsFlutterBinding>))
+If you expected this target not to be able to receive pointer events, pass "warnIfMissed: false" to
+"tap()".
+To make this error into a non-fatal warning, set WidgetController.hitTestWarningShouldBeFatal to
+false.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2133:11)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart:246:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  refresh-error
+════════════════════════════════════════════════════════════════════════════════════════════════════
+02:34 +217 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 start
+02:34 +217 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape refresh-error [E]
+  Test failed. See exception logs above.
+  The test description was: refresh-error
+  
+02:34 +218 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape created request handoff
+02:35 +219 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape created request handoff
+02:35 +220 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 waiting
+02:36 +221 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable ticket OPEN
+02:36 +222 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 review
+02:37 +223 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 review
+02:37 +224 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable ticket RESOLVED
+02:38 +225 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 expired
+02:38 +226 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable empty conversation
+02:39 +227 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 confirmed
+02:39 +228 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable Help and requests
+02:40 +229 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 error
+02:40 +230 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable contact form
+02:41 +231 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable contact form
+02:41 +232 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 430200 unknown
+02:41 +233 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable reply-error
+02:42 +234 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable reply-error
+02:42 +235 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape start
+02:42 +236 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable refresh-error
+02:43 +237 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable refresh-error
+02:43 +238 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape waiting
+02:44 +239 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: foldable created request handoff
+02:44 +240 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape review
+02:45 +241 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 ticket OPEN
+02:45 +242 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape expired
+02:45 +243 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 ticket PENDING
+02:46 +244 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape confirmed
+02:46 +245 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 ticket RESOLVED
+02:46 +246 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape error
+02:47 +247 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 empty conversation
+02:47 +248 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape blocked
+02:47 +249 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 Help and requests
+02:48 +250 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: landscape unknown
+02:48 +251 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 contact form
+02:48 +252 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 contact form
+02:49 +253 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable start
+02:49 +254 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 reply-error
+02:50 +255 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable validation
+02:50 +256 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 refresh-error
+02:51 +257 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 refresh-error
+02:51 +258 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable review
+02:52 +259 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 created request handoff
+02:53 +260 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable expired
+02:53 +261 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable expired
+02:53 +262 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable expired
+02:53 +263 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 ticket missing
+02:53 +264 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable confirmed
+02:54 +265 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: 320200 history unavailable
+02:54 +266 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable error
+02:55 +267 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched ticket OPEN
+02:55 +268 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable blocked
+02:56 +269 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched ticket PENDING
+02:56 +270 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable unknown
+02:57 +271 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched ticket RESOLVED
+02:58 +272 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: foldable loading
+02:58 +273 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched empty conversation
+02:59 +274 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 start
+02:59 +275 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched Help and requests
+02:59 +276 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 validation
+03:00 +277 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched contact form
+03:01 +278 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 waiting
+03:01 +279 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched reply-error
+03:02 +280 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 review
+03:02 +281 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched refresh-error
+03:03 +282 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched refresh-error
+03:03 +283 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 confirmed
+03:04 +284 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched created request handoff
+03:05 +285 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 error
+03:05 +286 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 ticket OPEN
+03:06 +287 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 ticket OPEN
+03:06 +288 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: 320200 unknown
+03:07 +289 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 ticket PENDING
+03:07 +290 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 ticket PENDING
+03:07 +291 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched start
+03:08 +292 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 ticket RESOLVED
+03:08 +293 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched validation
+03:09 +294 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched validation
+03:09 +295 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 Help and requests
+03:10 +296 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 Help and requests
+03:10 +297 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched review
+03:12 +298 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 contact form
+03:12 +299 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched expired
+03:12 +299 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 reply-error
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Finder specifies a widget that would not receive pointer events.
+A call to tap() with finder "Found 1 widget with widget matching predicate: [
+  ProfileButton(dependencies: [_ScrollableScope]),
+]" derived an Offset (Offset(422.0, 395.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot
+receive pointer events.
+Indeed, Offset(422.0, 395.0) is outside the bounds of the root of the render tree, Size(844.0,
+390.0).
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#36440 relayoutBoundary=up18(creator: Semantics ← FilledButton ← BondeProcessingScope ← BondeButton ← ProfileButton ← Column ← _SupportReply-[<'reply:11111111-1111-4111-8111-111111111111'>] ← Column ← Column ← ConstrainedBox ← _SingleChildViewport ← IgnorePointer-[GlobalKey#058a0] ← ⋯, parentData: offset=Offset(0.0, 297.1); flex=null; fit=null (can use size), constraints: BoxConstraints(w=568.0, 0.0<=h<=Infinity), semantics node: SemanticsNode#26, semantic boundary, size: Size(568.0, 72.0))
+The hit test result at that offset is:
+HitTestResult(HitTestEntry<HitTestTarget>#31540(_ReusableRenderView#5a36f),
+HitTestEntry<HitTestTarget>#76ed9(<AutomatedTestWidgetsFlutterBinding>))
+If you expected this target not to be able to receive pointer events, pass "warnIfMissed: false" to
+"tap()".
+To make this error into a non-fatal warning, set WidgetController.hitTestWarningShouldBeFatal to
+false.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2133:11)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart:246:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  reply-error
+════════════════════════════════════════════════════════════════════════════════════════════════════
+03:12 +299 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched expired
+03:12 +299 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 reply-error [E]
+  Test failed. See exception logs above.
+  The test description was: reply-error
+  
+03:12 +300 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 refresh-error
+03:13 +301 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 refresh-error
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Finder specifies a widget that would not receive pointer events.
+A call to tap() with finder "Found 1 widget with widget matching predicate: [
+  ProfileButton(dependencies: [_ScrollableScope]),
+]" derived an Offset (Offset(422.0, 395.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot
+receive pointer events.
+Indeed, Offset(422.0, 395.0) is outside the bounds of the root of the render tree, Size(844.0,
+390.0).
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#89aad relayoutBoundary=up18(creator: Semantics ← FilledButton ← BondeProcessingScope ← BondeButton ← ProfileButton ← Column ← _SupportReply-[<'reply:11111111-1111-4111-8111-111111111111'>] ← Column ← Column ← ConstrainedBox ← _SingleChildViewport ← IgnorePointer-[GlobalKey#9a2ae] ← ⋯, parentData: offset=Offset(0.0, 297.1); flex=null; fit=null (can use size), constraints: BoxConstraints(w=568.0, 0.0<=h<=Infinity), semantics node: SemanticsNode#26, semantic boundary, size: Size(568.0, 72.0))
+The hit test result at that offset is:
+HitTestResult(HitTestEntry<HitTestTarget>#e9a79(_ReusableRenderView#5a36f),
+HitTestEntry<HitTestTarget>#ec478(<AutomatedTestWidgetsFlutterBinding>))
+If you expected this target not to be able to receive pointer events, pass "warnIfMissed: false" to
+"tap()".
+To make this error into a non-fatal warning, set WidgetController.hitTestWarningShouldBeFatal to
+false.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2133:11)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart:246:19)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  refresh-error
+════════════════════════════════════════════════════════════════════════════════════════════════════
+03:14 +301 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched error
+03:14 +301 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 refresh-error [E]
+  Test failed. See exception logs above.
+  The test description was: refresh-error
+  
+03:14 +302 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 created request handoff
+03:15 +303 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 created request handoff
+03:15 +304 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched unknown
+03:15 +305 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard ticket OPEN
+03:16 +306 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard ticket OPEN
+03:17 +307 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 start
+03:17 +308 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard ticket PENDING
+03:18 +309 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard ticket PENDING
+03:18 +310 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 waiting
+03:18 +311 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard ticket RESOLVED
+03:19 +312 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 review
+03:19 +313 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 review
+03:20 +314 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard Help and requests
+03:21 +315 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 expired
+03:21 +316 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard contact form
+03:22 +317 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard contact form
+03:22 +318 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 error
+03:22 +319 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard reply-error
+03:23 +320 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 blocked
+03:23 +321 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard refresh-error
+03:24 +322 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard refresh-error
+03:24 +323 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: notched200 loading
+03:25 +324 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: keyboard created request handoff
+03:26 +325 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard start
+03:26 +326 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: (tearDownAll)
+03:26 +326 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard validation
+03:27 +327 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard waiting
+03:28 +328 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard review
+03:29 +329 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard expired
+03:30 +330 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard confirmed
+03:31 +331 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard error
+03:32 +332 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard blocked
+03:32 +333 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard unknown
+03:33 +334 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: keyboard loading
+03:33 +335 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/35-merchant-setup-confirmation-capture_current_test_test.dart: (tearDownAll)
+03:34 +335 -4: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape refresh-error
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: landscape reply-error
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 refresh-error
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/sweep/34-support-ticket-contact-handoffs-capture_current_test_test.dart: notched200 reply-error

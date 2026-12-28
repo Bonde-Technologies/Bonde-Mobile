@@ -1,0 +1,22 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/merchant_setup_screen_test.dart
+00:00 +0: confirmation needs explicit evidence review
+00:01 +1: refresh failure removes stale evidence and blocks setup
+00:01 +2: initial read failure offers retry before setup
+00:01 +3: same-account revision removes evidence and cannot adopt new session
+00:01 +4: late read cannot repopulate a retired page
+00:01 +5: queued destination rejects a replaced opening lease
+00:02 +6: window expiry disables evidence without manual refresh
+00:02 +7: rules-version mismatch cannot be confirmed
+00:02 +8: passcode cancellation sends no merchant command
+00:03 +9: binding sends only reviewed provider identity after passcode
+00:03 +10: command failure requires read recovery instead of blind replay
+00:04 +11: new setup trims name and sends current rules after passcode
+00:04 +12: unknown setup status exposes no actions
+00:04 +13: blocked card exposes no merchant actions
+00:04 +14: expiry during passcode prevents a binding command
+00:07 +15: session replacement during passcode cannot bind evidence
+00:07 +16: two observed identities retain independent review controls
+00:07 +17: Back retires pending reads even while the opening page stays mounted
+00:07 +18: backgrounded in-flight command requires read recovery on return
+00:08 +19: empty merchant is validated inline before passcode
+00:08 +20: All tests passed!

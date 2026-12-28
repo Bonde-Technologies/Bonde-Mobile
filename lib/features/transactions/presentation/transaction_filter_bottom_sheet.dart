@@ -5,7 +5,9 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/bonde_button.dart';
 import '../../../core/widgets/bonde_calendar_picker_dialog.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import '../data/transaction_filter.dart';
+import 'transaction_ownership.dart';
 
 Future<TransactionFilter?> showTransactionFilterSheet(
   BuildContext context,
@@ -16,7 +18,7 @@ Future<TransactionFilter?> showTransactionFilterSheet(
   useRootNavigator: true,
   useSafeArea: true,
   constraints: BoxConstraints(
-    maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+    maxHeight: MediaQuery.sizeOf(context).height * 0.92,
     maxWidth: BondeMetrics.maxContentWidth,
   ),
   backgroundColor: Colors.transparent,
@@ -33,7 +35,19 @@ class TransactionFilterBottomSheet extends StatefulWidget {
 }
 
 class _TransactionFilterBottomSheetState
-    extends State<TransactionFilterBottomSheet> {
+    extends State<TransactionFilterBottomSheet>
+    with TransactionOwnedState<TransactionFilterBottomSheet> {
+  bool _closed = false;
+  void _close([TransactionFilter? result]) {
+    if (_closed ||
+        !transactionOwned ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    _closed = true;
+    Navigator.pop(context, result);
+  }
+
   late DateTime? _start = widget.initial.startDate;
   late DateTime? _end = widget.initial.endDate;
   late TransactionDirection? _direction = widget.initial.direction;
@@ -48,21 +62,29 @@ class _TransactionFilterBottomSheetState
       ).isAfter(TransactionFilter.calendarDay(_end!));
 
   Future<void> _pickDate({required bool start}) async {
-    final date = await showDialog<DateTime>(
-      context: context,
-      builder: (_) => BondeCalendarPickerDialog(
-        initialDate:
-            (start ? _start : _end) ?? _start ?? _end ?? DateTime.now(),
-      ),
-    );
-    if (date != null && mounted) {
-      setState(() {
-        if (start) {
-          _start = date;
-        } else {
-          _end = date;
-        }
-      });
+    final owner = ApprovalActionOwner(context);
+    try {
+      if (!owner.active) return;
+      final date = await owner.navigate(
+        () => showDialog<DateTime>(
+          context: context,
+          builder: (_) => BondeCalendarPickerDialog(
+            initialDate:
+                (start ? _start : _end) ?? _start ?? _end ?? DateTime.now(),
+          ),
+        ),
+      );
+      if (date != null && mounted && owner.active) {
+        setState(() {
+          if (start) {
+            _start = date;
+          } else {
+            _end = date;
+          }
+        });
+      }
+    } finally {
+      owner.dispose();
     }
   }
 
@@ -76,8 +98,8 @@ class _TransactionFilterBottomSheetState
 
   @override
   Widget build(BuildContext context) => Material(
-    color: const Color(0xFF161618),
-    borderRadius: BorderRadius.vertical(top: Radius.circular(context.dsR(28))),
+    color: const Color(0xFF1B1B1D),
+    borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
     clipBehavior: Clip.antiAlias,
     child: SafeArea(
       top: false,
@@ -87,10 +109,7 @@ class _TransactionFilterBottomSheetState
         children: [
           Flexible(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: context.dsW(20),
-                vertical: context.dsH(16),
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,60 +117,70 @@ class _TransactionFilterBottomSheetState
                   Align(
                     alignment: Alignment.centerLeft,
                     child: SizedBox.square(
-                      dimension: context.dsW(36),
+                      dimension: 44,
                       child: IconButton(
                         tooltip: 'Close filter',
                         padding: EdgeInsets.zero,
                         style: IconButton.styleFrom(
                           backgroundColor: Brand.surfaceContainer,
                           foregroundColor: Colors.white,
-                          shape: const CircleBorder(),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
-                        onPressed: () => Navigator.pop(context),
-                        icon: Icon(Icons.close, size: context.dsW(18)),
+                        onPressed: _close,
+                        icon: const Icon(Icons.close, size: 18),
                       ),
                     ),
                   ),
-                  SizedBox(height: context.dsH(16)),
-                  Text(
+                  const SizedBox(height: 16),
+                  const Text(
                     'Filter',
-                    style: TextStyle(
-                      fontSize: context.dsSp(20),
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: context.dsH(18)),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: _DateField(
-                          label: 'Start date',
-                          date: _start,
-                          onTap: () => _pickDate(start: true),
-                        ),
-                      ),
-                      SizedBox(width: context.dsW(14)),
-                      Expanded(
-                        child: _DateField(
-                          label: 'End date',
-                          date: _end,
-                          onTap: () => _pickDate(start: false),
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: 12),
+                  LayoutBuilder(
+                    builder: (context, bounds) {
+                      final wideText =
+                          MediaQuery.textScalerOf(context).scale(1) > 1.3;
+                      final width = wideText
+                          ? bounds.maxWidth
+                          : (bounds.maxWidth - 14) / 2;
+                      return Wrap(
+                        spacing: 14,
+                        runSpacing: 14,
+                        children: [
+                          SizedBox(
+                            width: width,
+                            child: _DateField(
+                              label: 'Start date',
+                              date: _start,
+                              onTap: () => _pickDate(start: true),
+                            ),
+                          ),
+                          SizedBox(
+                            width: width,
+                            child: _DateField(
+                              label: 'End date',
+                              date: _end,
+                              onTap: () => _pickDate(start: false),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   if (_invalidRange)
-                    Padding(
-                      padding: EdgeInsets.only(top: context.dsH(8)),
-                      child: const Text(
+                    const Padding(
+                      padding: EdgeInsets.only(top: 8),
+                      child: Text(
                         'End date must be on or after start date.',
                         style: TextStyle(color: Brand.error),
                       ),
                     ),
-                  SizedBox(height: context.dsH(22)),
+                  const SizedBox(height: 12),
                   const _SectionLabel('Transaction Type'),
-                  SizedBox(height: context.dsH(12)),
+                  const SizedBox(height: 12),
                   _OptionGrid(
                     children: [
                       for (final direction in TransactionDirection.values)
@@ -160,13 +189,17 @@ class _TransactionFilterBottomSheetState
                               ? 'Inflow'
                               : 'Outflow',
                           selected: _direction == direction,
-                          onTap: () => setState(() => _direction = direction),
+                          onTap: () => setState(
+                            () => _direction = _direction == direction
+                                ? null
+                                : direction,
+                          ),
                         ),
                     ],
                   ),
-                  SizedBox(height: context.dsH(22)),
+                  const SizedBox(height: 12),
                   const _SectionLabel('Transaction Status'),
-                  SizedBox(height: context.dsH(12)),
+                  const SizedBox(height: 12),
                   _OptionGrid(
                     children: [
                       for (final status in TransactionFilterStatus.values)
@@ -177,9 +210,9 @@ class _TransactionFilterBottomSheetState
                         ),
                     ],
                   ),
-                  SizedBox(height: context.dsH(22)),
+                  const SizedBox(height: 12),
                   const _SectionLabel('Select categories'),
-                  SizedBox(height: context.dsH(12)),
+                  const SizedBox(height: 12),
                   _OptionGrid(
                     children: [
                       for (final category in TransactionCategory.values)
@@ -195,22 +228,17 @@ class _TransactionFilterBottomSheetState
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(
-              context.dsW(20),
-              context.dsH(12),
-              context.dsW(20),
-              context.dsH(16),
-            ),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 BondeButton.primary(
                   label: 'Apply Filter',
+                  borderRadius: 28,
                   onPressed: _invalidRange
                       ? null
-                      : () => Navigator.pop(
-                          context,
+                      : () => _close(
                           TransactionFilter(
                             startDate: _start,
                             endDate: _end,
@@ -220,15 +248,15 @@ class _TransactionFilterBottomSheetState
                           ),
                         ),
                 ),
-                SizedBox(height: context.dsH(12)),
+                const SizedBox(height: 12),
                 Center(
                   child: TextButton(
                     onPressed: _reset,
                     style: TextButton.styleFrom(foregroundColor: Colors.white),
-                    child: Text(
+                    child: const Text(
                       'Reset',
                       style: TextStyle(
-                        fontSize: context.dsSp(15),
+                        fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -259,39 +287,33 @@ class _DateField extends StatelessWidget {
     children: [
       Text(
         label,
-        style: TextStyle(
-          color: Brand.onSurfaceVariant,
-          fontSize: context.dsSp(12),
-        ),
+        style: const TextStyle(color: Brand.onSurfaceVariant, fontSize: 12),
       ),
-      SizedBox(height: context.dsH(8)),
+      const SizedBox(height: 8),
       Semantics(
         button: true,
         label: label,
         child: InkWell(
           key: ValueKey(label),
           onTap: onTap,
-          borderRadius: BorderRadius.circular(context.dsR(14)),
+          borderRadius: BorderRadius.circular(14),
           child: Ink(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.dsW(12),
-              vertical: context.dsH(14),
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             decoration: BoxDecoration(
               color: Brand.surfaceContainer,
-              borderRadius: BorderRadius.circular(context.dsR(14)),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: Brand.outline),
             ),
             child: Row(
               children: [
-                Icon(Icons.calendar_today_outlined, size: context.dsW(16)),
-                SizedBox(width: context.dsW(8)),
+                const Icon(Icons.calendar_today_outlined, size: 16),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     date == null
                         ? 'DD/MM/YY'
                         : DateFormat('dd/MM/yy').format(date!),
-                    style: TextStyle(fontSize: context.dsSp(14)),
+                    style: const TextStyle(fontSize: 14),
                   ),
                 ),
               ],
@@ -309,9 +331,9 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     label,
-    style: TextStyle(
+    style: const TextStyle(
       color: Brand.onSurfaceVariant,
-      fontSize: context.dsSp(13),
+      fontSize: 13,
       fontWeight: FontWeight.w500,
     ),
   );
@@ -323,13 +345,18 @@ class _OptionGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final gap = context.dsW(12);
+      const gap = 12.0;
       return Wrap(
         spacing: gap,
-        runSpacing: context.dsH(8),
+        runSpacing: 0,
         children: [
           for (final child in children)
-            SizedBox(width: (constraints.maxWidth - gap) / 2, child: child),
+            SizedBox(
+              width: MediaQuery.textScalerOf(context).scale(1) > 1.3
+                  ? constraints.maxWidth
+                  : (constraints.maxWidth - gap) / 2,
+              child: child,
+            ),
         ],
       );
     },
@@ -351,16 +378,16 @@ class _RadioOption extends StatelessWidget {
     inMutuallyExclusiveGroup: true,
     child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(context.dsR(8)),
+      borderRadius: BorderRadius.circular(8),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: context.dsH(44)),
+        constraints: const BoxConstraints(minHeight: 44),
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: context.dsH(6)),
+          padding: const EdgeInsets.symmetric(vertical: 6),
           child: Row(
             children: [
               Container(
-                width: context.dsW(20),
-                height: context.dsW(20),
+                width: 20,
+                height: 20,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
@@ -371,8 +398,8 @@ class _RadioOption extends StatelessWidget {
                 child: selected
                     ? Center(
                         child: Container(
-                          width: context.dsW(10),
-                          height: context.dsW(10),
+                          width: 10,
+                          height: 10,
                           decoration: const BoxDecoration(
                             color: Brand.primary,
                             shape: BoxShape.circle,
@@ -381,12 +408,9 @@ class _RadioOption extends StatelessWidget {
                       )
                     : null,
               ),
-              SizedBox(width: context.dsW(10)),
+              const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(fontSize: context.dsSp(14)),
-                ),
+                child: Text(label, style: const TextStyle(fontSize: 14)),
               ),
             ],
           ),

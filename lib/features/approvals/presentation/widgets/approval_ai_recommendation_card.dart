@@ -1,58 +1,47 @@
 import 'package:flutter/material.dart';
-
 import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
+import 'approval_design.dart';
 
-/// Orange-toned card showing the AI-generated summary of an approval. The
-/// backend has no AI endpoint for approvals, so the copy is built from the
-/// transaction's real fields (see `ApprovalItem.aiRecommendation`).
+/// The API does not supply AI advice. This panel explicitly labels real context.
 class ApprovalAiRecommendationCard extends StatelessWidget {
   const ApprovalAiRecommendationCard({super.key, required this.recommendation});
-
   final String recommendation;
-
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: EdgeInsets.all(context.dsW(16)),
+    padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: Brand.bannerOrangeFill,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-      border: Border.all(color: Brand.bannerOrangeBorder),
+      color: const Color(0xFF26180E),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: const Color(0xFF472913)),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
+      children: [
         Row(
-          children: <Widget>[
-            Icon(
-              Icons.auto_awesome_rounded,
-              size: context.dsW(18),
-              color: Brand.secondary,
+          children: [
+            const Icon(
+              Icons.auto_awesome_outlined,
+              size: 18,
+              color: Brand.primary,
             ),
-            SizedBox(width: context.dsW(8)),
-            Flexible(
+            const SizedBox(width: 8),
+            Expanded(
               child: Text(
-                'AI Context & Recommendation',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(15),
-                  fontWeight: FontWeight.w700,
+                'Request context',
+                style: approvalType(
+                  14,
+                  color: Brand.primary,
+                  weight: FontWeight.w700,
                 ),
               ),
             ),
           ],
         ),
-        SizedBox(height: context.dsH(10)),
+        const SizedBox(height: 10),
         Text(
           recommendation,
-          style: TextStyle(
-            color: Brand.onSurfaceVariant,
-            fontSize: context.dsSp(14),
-            height: 1.5,
-          ),
+          style: approvalType(13, color: Brand.onSurfaceVariant),
         ),
       ],
     ),

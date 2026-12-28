@@ -1,0 +1,46 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 390 AI multi-result review sheet capture
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 390x844
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 390x844
+00:03 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 390 Discovery list and selected details capture
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 320x568
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 320x568
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 320 AI item preview SUBSCRIPTION capture
+00:04 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 360x640-text150
+00:04 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 320 Discovery list and selected details capture
+00:04 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 414x896
+00:05 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 414x896
+00:05 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 360150 AI item preview SUBSCRIPTION capture
+00:05 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 430x932-text200
+00:06 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 430x932-text200
+00:06 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 414 AI multi-result review sheet capture
+00:06 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 568x320-landscape
+00:06 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 414 AI item preview SUBSCRIPTION capture
+00:07 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 600x960-foldable
+00:07 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 600x960-foldable
+00:07 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 430200 AI multi-result review sheet capture
+00:07 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 320x568-text200
+00:08 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 430200 AI item preview SUBSCRIPTION capture
+00:08 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 844x390-notched
+00:09 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 844x390-notched
+00:09 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: landscape AI multi-result review sheet capture
+00:09 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 844x390-notched-text200
+00:09 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 844x390-notched-text200
+00:09 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: landscape Discovery list and selected details capture
+00:10 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 390x844-keyboard
+00:10 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/home_captures_test.dart: after full shell budgeted 390x844-keyboard
+00:10 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: foldable AI item preview SUBSCRIPTION capture
+00:11 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: foldable Discovery list and selected details capture
+00:11 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 320200 AI multi-result review sheet capture
+00:12 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 320200 AI item preview SUBSCRIPTION capture
+00:12 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: 320200 Discovery list and selected details capture
+00:13 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: notched AI multi-result review sheet capture
+00:13 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: notched AI item preview SUBSCRIPTION capture
+00:14 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: notched Discovery list and selected details capture
+00:14 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: notched200 AI multi-result review sheet capture
+00:14 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: notched200 AI item preview SUBSCRIPTION capture
+00:15 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: notched200 Discovery list and selected details capture
+00:15 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: keyboard AI multi-result review sheet capture
+00:16 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: keyboard AI item preview SUBSCRIPTION capture
+00:16 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart: keyboard Discovery list and selected details capture
+00:17 +44: All tests passed!

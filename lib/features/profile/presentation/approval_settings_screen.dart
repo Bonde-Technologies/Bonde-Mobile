@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../finance/finance_confirmation.dart';
@@ -28,11 +27,23 @@ class _ApprovalSettingsScreenState extends State<ApprovalSettingsScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final passcode = await confirmFinance(
+      final passcode = await profileNavigate(
         context,
-        reason: 'Enter your passcode to change purchase approval rules',
+        () => confirmFinance(
+          context,
+          reason: 'Enter your passcode to change purchase approval rules',
+        ),
       );
       if (passcode == null || !mounted) return;
+      final owner = profileAction;
+      if (owner == null || !owner.active) return;
+      _finance.bindHandoff(
+        FinanceRequestScope(
+          cancel: owner.cancel,
+          isActive: () => owner.active,
+          owner: owner.account!,
+        ),
+      );
       final result = await _finance.execute({
         'kind': 'THRESHOLDS',
         'currency': 'NGN',
@@ -140,10 +151,13 @@ class _ApprovalSettingsScreenState extends State<ApprovalSettingsScreen> {
     Map<String, dynamic> current,
     Future<void> Function() refresh,
   ) async {
-    final value = await showDialog<String>(
-      context: context,
-      builder: (_) => _ApprovalAmountDialog(
-        initial: '${current['thresholdValue'] ?? '5000.00'}',
+    final value = await profileNavigate(
+      context,
+      () => showDialog<String>(
+        context: context,
+        builder: (_) => _ApprovalAmountDialog(
+          initial: '${current['thresholdValue'] ?? '5000.00'}',
+        ),
       ),
     );
     if (value != null && mounted) {

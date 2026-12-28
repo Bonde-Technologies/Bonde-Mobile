@@ -1,0 +1,162 @@
+{
+  "title": "Home part1—header,balance and verification reminder",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "408de06",
+  "status": "implemented_pending_visual_native_live_review",
+  "visual_approval": "pending",
+  "master_findings": 434,
+  "prior_432_finding_objects_preserved": true,
+  "new_findings": [
+    "HOM-027",
+    "HOM-028"
+  ],
+  "finding_ids": [
+    "HOM-001",
+    "HOM-002",
+    "HOM-003",
+    "HOM-004",
+    "HOM-005",
+    "HOM-006",
+    "HOM-007",
+    "HOM-008",
+    "HOM-009",
+    "HOM-010",
+    "HOM-020",
+    "HOM-021",
+    "HOM-022",
+    "HOM-025",
+    "HOM-026",
+    "HOM-027",
+    "HOM-028"
+  ],
+  "changes": {
+    "HOM-001": "Home avatar now uses a40px rounded square,14px radius and #232225 border with a44px profile target. Uploaded/fallback initials preserve the same container. Names and fixture photos are not design defects.",
+    "HOM-002": "Greeting now reads Hi, firstName in Geist16/600 with Welcome back12/400. Long names wrap to two lines instead of shrinking;full text remains available to semantics.",
+    "HOM-003": "Home composition uses fixed16px horizontal insets and a600px maximum readable width. Reference390px viewport produces358px-wide cards. Safe areas remain outside the content.",
+    "HOM-004": "Home has a dedicated balance presentation so Wallet styling remains untouched. Reference populated card is358×144,radius20,padding16h/24v. Empty/unavailable states omit the footer and compact naturally;large text/amounts grow rather than scale down.",
+    "HOM-005": "Balance amount uses Geist34/900,zero letter spacing and explicit bundled Inter fallback for currency glyphs such as Naira,which the bundled Geist font lacks. Label14 and natural text growth replace the shrinking fitted amount.",
+    "HOM-006": "Home uses the measured #FF5500→#C53B00 horizontal gradient,clipped20px corners and deterministic fine grain. Native Figma monotone noise is approximated with the existing procedural painter;exact noise texture remains visual/native review.",
+    "HOM-007": "GET /wallet has balance,currency and activity metadata but no daily-change field. No percentage/day amount is invented. Add only with an authoritative contract.",
+    "HOM-008": "The existing GET /wallet isActive flag is now read and cached as optional metadata. ACTIVE appears only when the response confirms true and the balance is nonzero. Missing/false/zero/unavailable data does not inherit a default badge. The badge follows the amount at the left;no fabricated daily change leaves a spacer.",
+    "HOM-009": "The Home toggle uses the reference slashed-eye icon in both states with truthful Show/Hide tooltips and a44px target. Hidden state replaces the real amount with an opaque mask in text and semantics;this deliberately avoids retaining financial text under cosmetic blur.",
+    "HOM-010": "Home keeps the actual wallet currency and fixed-decimal string formatting. Figma USD sample values are not copied. Explicit Inter glyph fallback supports the actual NGN symbol without changing the remaining Geist typography.",
+    "HOM-020": "Compact dark verification reminder uses measured #1A1A1E surface,16px corners,subtle border,14h/12v padding,32px icon and14/12px type. Complete your verification is retained;Verify your banking details replaces the broad Unlock all features promise because bank verification does not alone finish card setup. Actions retain at least44px targets,so the normal reminder is taller than the62px reference. Narrow/large-text layouts move the action below and grow naturally.",
+    "HOM-021": "Peach promotion eligibility and a real deadline remain unspecified. The stale July2023 sample is not used;compact banking reminder remains the implemented variant.",
+    "HOM-022": "Existing phone-first priority is preserved. One reminder renders at natural height. Multiple reminders remain swipeable and add labelled Previous/Next controls instead of a fixed-height PageView. Phone completion is refreshed on return;identity opens the existing single BVN/NIN entry route. Email fallback stays distinct and uses verification-code wording. No invented deadline or new verification gate policy.",
+    "HOM-025": "Loading/full failure/partial stale-data behavior is retained and rendered in integrated captures. Home now retires outstanding reads on disposal/session loss and keys new authenticated feed owners by account plus session revision. Known navigation waits for reverse removal before refresh;abandoned permission/email/return replies cannot navigate or publish stale UI.",
+    "HOM-026": "Header/card checks distinguish known zero,unknown status and unavailable wallet values. No daily-change or spending samples are fabricated. Insight/recent-activity empty semantics remain a later Home part;this is not a whole-Home acceptance.",
+    "HOM-027": "Each header/reminder action captures route,foreground,account and session revision. Unknown cover/background/disposal/session replacement retires it irreversibly;missing session fails closed. Owned navigation waits for reverse completion. Duplicate bell/email actions are guarded;email transport is cancelable and feedback is owned.",
+    "HOM-028": "HomeScreen detaches the matching shared-cubit owner on disposal/session-gate loss. This increments the request epoch,clears visible data and blocks detached refresh. A previous screen cannot detach a newly attached different account. SessionHomeScreen keys account plus revision;same-account replacement waits for unlock and drops the previous response."
+  },
+  "figma": {
+    "method": "Read-only live browser inspection of populated and empty Home;no Figma edits.",
+    "frames": [
+      "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=259-5511",
+      "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=399-16005"
+    ],
+    "measured": {
+      "balance_node": "259-5527",
+      "balance": "358×144;radius20;padding24v/16h;gap16;gradient #FF5500→#C53B00;monotone noise size0.5/density100%/black25%.",
+      "reminder_node": "399-16022",
+      "reminder": "358×62;radius16;border1 white8.24%;padding12v/14h;gap12;#1A1A1E.",
+      "reminder_title_node": "399-16033",
+      "reminder_title": "Geist14/600;Complete your verification."
+    }
+  },
+  "policy": {
+    "activity": "Optional isActive comes from the existing authenticated wallet/account flag. Show ACTIVE only for confirmed true and a nonzero balance,matching the populated/empty reference distinction;missing/false/zero/unavailable omit it. No inference from KYC or a fabricated daily delta.",
+    "currency": "Keep actual API currency and fixed-decimal strings. Bundled Geist lacks the Naira glyph;explicit Inter fallback makes the new Home amount portable. Archived widget captures show a missing glyph because this test renderer lacks the OS fallback;that alone does not prove a native app defect.",
+    "privacy": "Reference slashed-eye icon is retained for both states with Show/Hide tooltips. Actual financial text is removed in hidden state and replaced by an opaque mask,including semantics. This is an intentional privacy adaptation from cosmetic blur.",
+    "reminders": "Keep existing phone-first priority. A single reminder has natural height;multiple reminders remain swipeable with labelled previous/next controls. Existing email/session/passcode gates and single BVN entry remain. No peach deadline promotion without eligibility/deadline data.",
+    "ownership": "Per-action current-route,foreground,account and session-revision owner;missing session fails closed. Known child navigation waits for reverse completion;unexpected cover/background/disposal/session change retires the intent. Shared feed requests detach on owner loss;old account cannot detach new account.",
+    "scope": "Wallet balance-card code is unchanged. Home quick-action tiles,Insight/Talk/composer,recent transactions and shell navigation are later parts."
+  },
+  "verification": {
+    "regression": {
+      "passed": 871,
+      "skipped": 2,
+      "log": "regression.log",
+      "scope": "Auth,biometrics,passcode,router,profile,chat,wallet,cards,finance,Home and the legacy shared balance card.2 existing QA-only app-lock override skips;no override enabled."
+    },
+    "focused": {
+      "passed": 62,
+      "log": "focused.log",
+      "note": "Overlaps regression;final Home checks include11 new permission ownership,feed disposal/session replacement,actual activity,hidden semantics and KYC navigation cases."
+    },
+    "baseline_reproduction": {
+      "passed": 2,
+      "log": "baseline-repro.log",
+      "scope": "Archived delayed permission pushes Notifications over a cover;archived disposed Home still publishes HomeLoaded."
+    },
+    "responsive": {
+      "configurations": 11,
+      "before_cases": 93,
+      "after_cases": 93,
+      "module_cases_per_phase": 88,
+      "integrated_cases_per_phase": 5,
+      "module_states": [
+        "filled",
+        "hidden",
+        "empty-kyc",
+        "phone",
+        "both-reminders",
+        "unknown-status",
+        "long-name-amount",
+        "unavailable"
+      ],
+      "integrated_states": [
+        "filled",
+        "empty-kyc",
+        "loading",
+        "stale",
+        "failure"
+      ],
+      "shots": "Each module state has top and action views;integrated states have one full HomeScreen view.",
+      "png_per_phase": 181,
+      "png_total": 362,
+      "checks": "320–600px,foldable,notched landscape,150%/200% text,long name/amount and300px keyboard insets. No render exceptions/missed current-part actions. Reference populated Home card358×144. Actions above safe/keyboard inset;unknown/zero/unavailable omit ACTIVE;hidden amount text absent. Local callback counters only;no external actions."
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "log": "app-build.log"
+    },
+    "generation": "Home model adds optional existing isActive metadata. Build filter side effects on unrelated generated outputs were restored exactly;only Home model outputs remain changed."
+  },
+  "source_files": {
+    "lib/features/home/data/home_models.dart": "b76190ec40250a36ba268f397b018eb2be54f92bfe8c4d4581844f0240f6841a",
+    "lib/features/home/data/home_models.freezed.dart": "e23c94051615a029da2dfe8d4a97d480af09d2cef4bde3127b8502c6f6819b56",
+    "lib/features/home/data/home_models.g.dart": "de8fcdd65e4ccd0bfa6d99cb194cbac0c6d81d0bc2c82642dc835f5a3736a78b",
+    "lib/features/home/presentation/home_action_owner.dart": "25ff303888723ddb95d284a35c19159e4abab35ee1c34ee89b5ac846c553538a",
+    "lib/features/home/presentation/home_cubit.dart": "6daa1124d5a98b4b4c653fa8d5b06e74eb433cbcb3d087b0f82ec12103c3a37d",
+    "lib/features/home/presentation/home_screen.dart": "bab68e8ddddf56f4f64f70583a1793e8f080e1429fb2cdbe5b69a32dbce0f5ed",
+    "lib/features/home/presentation/widgets/home_balance_card.dart": "a7ba1c8754c21080e5e701226061546a80e89c745101c47cbf19044d0a65783b",
+    "lib/features/home/presentation/widgets/home_top_bar.dart": "20894989e7fae106d5a34a749b7c871e49597ac9906595f6aca13acfe9a0ac0a",
+    "lib/features/home/presentation/widgets/home_verification_reminder.dart": "84453e6020dd771fd2a3df74716774a5f2751c59259ed78d49e77ad0b811fb27",
+    "lib/features/home/presentation/widgets/home_verify_banner.dart": "786dbafb20b87da16245d3cc96c3ae35e7cadb591845542ede41b1e815902de5",
+    "lib/features/home/presentation/widgets/kyc_banner.dart": "002c7343d005c2ef621a596bdeb0444871f5a1eeb1c8e6f194ded92475e89ac0",
+    "lib/features/home/presentation/widgets/phone_verification_banner.dart": "12da17cab3a7514dc0ef2df9bc039f02a7d40e980ced6eeb112097a002c97995",
+    "lib/features/home/presentation/widgets/verification_banner_carousel.dart": "dcb10834ed763ee59c4fddc4f59c858ad8c3b5711631975b66c6bb689521d728",
+    "test/features/home/home_header_flow_test.dart": "f9abc1fac90c19da4ba6dadd6472d59f2550d42b852a175bdedc4fcc97aa1348",
+    "test/features/home/home_screen_test.dart": "42597c1120b80b8a18ee6e648723022e4a0b247c8eb87c34b5d268e210ac08fb",
+    "test/helpers/home_header_fakes.dart": "acaa528ff19f47ee5f2065ba958bdbd584eb41af21ae74d3a31118dde2c1f8de"
+  },
+  "unchanged_wallet_balance_card_sha256": "ce6c3384e5ad58444af9ff95f32c3a29043167fda0851dab277606d17e144045",
+  "limitations": [
+    "All accounts,amounts,HTTP,permission,session and callback outcomes are synthetic/controlled. No actual OTP,bank/card or financial operation occurred.",
+    "Responsive module captures use the actual production header/card/reminder widgets in the Home inset/safe-area composition. Five integrated captures use actual HomeScreen;the app-shell bottom navigation and system bars are omitted by the harness,not removed from the app.",
+    "Large amounts retain enlarged text and may wrap over several lines;the action capture may be scrolled. No digits or precision are discarded.",
+    "Reminder hit targets remain at least44px,so the default card is taller than the62px Figma sample. Subtitle narrows the promise to banking. Grain approximates native Figma noise;exact texture and physical Android/iOS fidelity remain pending.",
+    "Daily-change API data,alternate peach-promotion eligibility and a real deadline remain unspecified. Phone-first priority is preserved rather than a new product policy.",
+    "Physical-device accessibility,native notification permission behavior,live data/cache timing and user visual approval remain pending. Whole-Home and later-segment sign-off is not claimed."
+  ],
+  "next_fix": {
+    "title": "Home quick-action tiles and destination handoffs",
+    "scope": "docs/ui-audit/mobile/next-fix-home-quick-actions.md",
+    "status": "proposed_only_not_started"
+  }
+}

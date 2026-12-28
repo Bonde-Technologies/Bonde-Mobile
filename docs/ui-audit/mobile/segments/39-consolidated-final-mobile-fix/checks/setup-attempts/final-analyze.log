@@ -1,0 +1,6 @@
+Analyzing 2 items...
+
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/features/profile/presentation/billing_screens.dart:51:27 • curly_braces_in_flow_control_structures
+   info • Sort directive sections alphabetically. Try sorting the directives • test/helpers/avatar_fixture.dart:6:1 • directives_ordering
+
+2 issues found. (ran in 56.6s)
