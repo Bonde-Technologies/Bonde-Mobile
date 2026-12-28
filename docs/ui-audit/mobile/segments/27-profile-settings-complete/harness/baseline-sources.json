@@ -1,0 +1,89 @@
+{
+  "baseline": "26c19ad",
+  "sources": {
+    "lib/features/profile/data/nigeria_geo.dart": {
+      "sha256": "d204b3c33dae9132e28f926d71d9ae9c0689ece0fccdd4f07f4ae97838831d65",
+      "archive_sha256": "d204b3c33dae9132e28f926d71d9ae9c0689ece0fccdd4f07f4ae97838831d65"
+    },
+    "lib/features/profile/data/delivery_address.dart": {
+      "sha256": "280958a79964fa9fe35d0a8607e79ef8fbb3712ccb46c1dbc86332c309d0ffdf",
+      "archive_sha256": "280958a79964fa9fe35d0a8607e79ef8fbb3712ccb46c1dbc86332c309d0ffdf"
+    },
+    "lib/features/profile/data/profile_repository.dart": {
+      "sha256": "c79a03457d0fbd0ce84ad00e00f8d43a3e26ab437d47c05a9450fe7930b17471",
+      "archive_sha256": "f73390be6e595af49381fb61ee05bbcf7ed69dafa0b9e0260115f8554512eea8"
+    },
+    "lib/features/profile/presentation/profile_screen.dart": {
+      "sha256": "d9dc8ea0be025e03dd0f92933d0685b961e7c0426f351a59de0fdc7bcc6c9ec1",
+      "archive_sha256": "f64a2757dae8baf0dd300ed3ce557a500e4457441d65bc699d7d43a950675ab5"
+    },
+    "lib/features/profile/presentation/profile_preferences.dart": {
+      "sha256": "ddb138df0d2fab3df8ee2b0eccfb9f8d4f0c0f947025bfc50cf46a76d990664a",
+      "archive_sha256": "53c162d4985562ebe864a822f59dd3d364b07ffb56f481f27eb919563ad91c0e"
+    },
+    "lib/features/profile/presentation/support_screens.dart": {
+      "sha256": "e458e66d81128b26794e0c0aa44fc91c2bb06283623964372c7f7591e11b1325",
+      "archive_sha256": "672b3ead20e32abd76bf784ecea8ade51a59dd060aacab4f3ae944b9254eba16"
+    },
+    "lib/features/profile/presentation/address_form_sheet.dart": {
+      "sha256": "0ae5349f515bc8934c3d36af84448a5166f2ac4eea50f99c39fb8f4463cb7456",
+      "archive_sha256": "29a7ecd22e7c0d9aa6f6a896e4c9f3d586264d4273e32f1c8fe7e2d9b5d947a5"
+    },
+    "lib/features/profile/presentation/profile_session_preferences.dart": {
+      "sha256": "3629315360e7910c48df315014bee230944ec94da15171aa61f6599bea090a2f",
+      "archive_sha256": "60a46504e12a317bfa2c1aef8270cadd2531395ca4b9a162fbe5d41e8ebf2cdd"
+    },
+    "lib/features/profile/presentation/billing_common.dart": {
+      "sha256": "1bee114108b0329b216d1b6979155072b7d8bf7945e5f21f2690a7f6a85ad240",
+      "archive_sha256": "3e80c7a0c3d8a54aafd02c4661a49300a923569c881715c50da36d4951da9fa7"
+    },
+    "lib/features/profile/presentation/settings_screens.dart": {
+      "sha256": "200fa885b7d1497f3d0ddf2fd5aac0b78c84b6c841e9b3e14c87c8617821c51f",
+      "archive_sha256": "3f62337687d748646079f31a5f321a7e9d635228e25b4a1f896eee81fad57844"
+    },
+    "lib/features/profile/presentation/card_funding_limit_screen.dart": {
+      "sha256": "f2caa8d7d1fd639e7781c50cfda5c5757c40ff3d7a7c2d51dd0c42a0cc0ed741",
+      "archive_sha256": "1c1318a1d00e268b7c1d552ae48183343f12f1dd86767b9ff6ebe2ca0d82d970"
+    },
+    "lib/features/profile/presentation/approval_settings_screen.dart": {
+      "sha256": "72ea243674a273cdff88f60af6b52e25562ef0e24ee2afd8f2d96374abe5b5f1",
+      "archive_sha256": "1f4326457647016aec89bca35227c269da9977b317de0fe59d050a12fb3ea00f"
+    },
+    "lib/features/profile/presentation/payment_method_screens.dart": {
+      "sha256": "f9f207688027af49cdbaade72e2924910dc5f4f7dc00e5edab239b307e312a02",
+      "archive_sha256": "a94c007975565f793842895ca7de8655015033a6c9cdb293ee3e92b74548df94"
+    },
+    "lib/features/profile/presentation/purchase_screen.dart": {
+      "sha256": "43bcd30a6696ba5940335508bae26fbd755c4da59b4ab7b6cf8d32b7f997f982",
+      "archive_sha256": "49be6e27768049df855722e6133bcd5e5fa3d6a818ed73a27e7c917b83f91802"
+    },
+    "lib/features/profile/presentation/profile_widgets.dart": {
+      "sha256": "856c06dabcc0ab001fe7584680ca9d41f4202345f9d01c9c7a9e77310c26c0de",
+      "archive_sha256": "5b45f17cdad1b77d1051e7c2748b6d41110b3f63564784fd2b429d60ccc5cbdf"
+    },
+    "lib/features/profile/presentation/email_screen.dart": {
+      "sha256": "13636f1079f3d0b232aa6d662abf5637d03435933f1855811c3413d94ee88400",
+      "archive_sha256": "2659b37889bc63a6a4a25ac3be833d7523214a810c43423bb0903c037dad0d4d"
+    },
+    "lib/features/profile/presentation/security_screens.dart": {
+      "sha256": "7acc8da79a3794442cf1df69ef3ff4c4f0a31229476ae39cb1598cce87f5e849",
+      "archive_sha256": "b5482a94004e54109e1629d08c42ad06311fead9cc72b8d1db05eef3c88ae597"
+    },
+    "lib/features/profile/presentation/hosted_checkout_screen.dart": {
+      "sha256": "14946e46532a595404e559ed9ee639f0c190b6be503a627cc3e927e7770b25ba",
+      "archive_sha256": "14946e46532a595404e559ed9ee639f0c190b6be503a627cc3e927e7770b25ba"
+    },
+    "lib/features/profile/presentation/plan_screens.dart": {
+      "sha256": "9427ed9e6755f24f42cc00f6aeff2445b71db95f3940c303eeeafac377bc3a67",
+      "archive_sha256": "f9419fe4bf2f2ba3fbc98c27f6d197155fc4f591cc08c0c3e487754d80c6df2c"
+    },
+    "lib/features/profile/presentation/saved_addresses_screen.dart": {
+      "sha256": "02e66a60f02d40fbddee8921963c4c3b1b373cbce20a4edc468646ef0ed00c75",
+      "archive_sha256": "11dc603dc4ff2c0df0ac9d9215fbd40b003118345da924664bbdb6d5ac4f0b2c"
+    },
+    "lib/features/profile/presentation/billing_screens.dart": {
+      "sha256": "07e2a64a7f3a30deb4ca8f9954449851504a74ccf2789c3b5b6dd8593aee32cf",
+      "archive_sha256": "7514652a8c00d3371b631dc69ce981702aed16253f46e1c0bb16d241f284d5d0"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/12-passcode-entry/harness/baseline_repro_test.dart
+00:00 +0: baseline native scan ignores disabled preference and sends an empty PIN callback
+00:01 +1: baseline validation accepts an explicitly false200 response
+00:01 +2: baseline success timer after background still calls its owner
+00:01 +3: All tests passed!

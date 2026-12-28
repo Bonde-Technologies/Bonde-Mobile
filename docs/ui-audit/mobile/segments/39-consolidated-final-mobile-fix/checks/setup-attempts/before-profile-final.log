@@ -1,0 +1,106 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/27-profile-baseline_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 screen email
+00:01 +1: 390 screen payment-methods
+00:01 +2: 390 screen billing-history
+00:01 +3: 390 screen support-ticket
+00:01 +4: 390 screen purchase-rules
+00:02 +5: 390 screen funding-limit
+00:02 +6: 390 screen profile
+00:02 +7: 390 screen personal
+00:03 +8: 390 screen settings
+00:03 +9: 390 screen security
+00:03 +10: 390 screen password
+00:03 +11: 390 screen passcode-old
+00:04 +12: 390 screen sessions
+00:04 +13: 390 screen notifications
+00:04 +14: 390 screen appearance
+00:04 +15: 390 screen language
+00:05 +16: 390 screen addresses
+00:05 +17: 390 screen plan
+00:05 +18: 390 screen upgrade
+00:06 +19: 390 screen billing
+00:06 +20: 390 screen credits
+00:07 +21: 390 screen packs
+00:07 +22: 390 screen purchase-credits
+00:07 +23: 390 screen purchase-premium
+00:08 +24: 390 screen help
+00:08 +25: 390 screen about
+00:08 +26: 390 operational empty-addresses
+00:09 +27: 390 operational error
+00:09 +28: 390 operational loading
+00:09 +29: 390 operational light
+00:09 +30: 390 auto-lock picker
+00:10 +31: 390 address menu and edit
+00:10 +32: 390 new and confirm passcode
+00:11 +33: 390 picker Region
+00:11 +34: 390 picker Date format
+00:12 +35: 390 picker Time zone
+00:12 +36: 390 address removal confirmation
+00:12 +37: 390 purchase billing-disabled
+00:13 +38: 390 purchase pending-transfer
+00:13 +39: 390 purchase invalid-order
+00:13 +40: 390 edit name
+00:14 +41: 390 edit phone
+00:14 +42: 390 add address
+00:14 +43: 390 support form
+00:15 +44: 390 annual plan
+00:15 +45: 390 confirm Sign out
+00:16 +46: 390 confirm Delete account
+00:16 +47: 390 result pack-50 SUCCESS
+00:17 +48: 390 result pack-50 FAIL
+00:17 +49: 390 result premium-monthly SUCCESS
+00:17 +50: 390 result premium-monthly FAIL
+00:18 +51: 320200 screen email
+00:18 +52: 320200 screen payment-methods
+00:19 +53: 320200 screen billing-history
+00:19 +54: 320200 screen support-ticket
+00:19 +55: 320200 screen purchase-rules
+00:19 +56: 320200 screen funding-limit
+00:20 +57: 320200 screen profile
+00:20 +58: 320200 screen personal
+00:20 +59: 320200 screen settings
+00:21 +60: 320200 screen security
+00:21 +61: 320200 screen password
+00:21 +62: 320200 screen passcode-old
+00:22 +63: 320200 screen sessions
+00:22 +64: 320200 screen notifications
+00:22 +65: 320200 screen appearance
+00:22 +66: 320200 screen language
+00:23 +67: 320200 screen addresses
+00:23 +68: 320200 screen plan
+00:23 +69: 320200 screen upgrade
+00:24 +70: 320200 screen billing
+00:24 +71: 320200 screen credits
+00:24 +72: 320200 screen packs
+00:24 +73: 320200 screen purchase-credits
+00:25 +74: 320200 screen purchase-premium
+00:25 +75: 320200 screen help
+00:25 +76: 320200 screen about
+00:25 +77: 320200 operational empty-addresses
+00:25 +78: 320200 operational error
+00:26 +79: 320200 operational loading
+00:26 +80: 320200 operational light
+00:26 +81: 320200 auto-lock picker
+00:26 +82: 320200 address menu and edit
+00:27 +83: 320200 new and confirm passcode
+00:27 +84: 320200 picker Region
+00:27 +85: 320200 picker Date format
+00:28 +86: 320200 picker Time zone
+00:28 +87: 320200 address removal confirmation
+00:28 +88: 320200 purchase billing-disabled
+00:28 +89: 320200 purchase pending-transfer
+00:29 +90: 320200 purchase invalid-order
+00:29 +91: 320200 edit name
+00:29 +92: 320200 edit phone
+00:30 +93: 320200 add address
+00:30 +94: 320200 support form
+00:30 +95: 320200 annual plan
+00:31 +96: 320200 confirm Sign out
+00:31 +97: 320200 confirm Delete account
+00:31 +98: 320200 result pack-50 SUCCESS
+00:31 +99: 320200 result pack-50 FAIL
+00:32 +100: 320200 result premium-monthly SUCCESS
+00:32 +101: 320200 result premium-monthly FAIL
+00:32 +102: (tearDownAll)
+00:32 +102: All tests passed!

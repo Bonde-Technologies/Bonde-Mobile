@@ -126,6 +126,38 @@ class CardsListCubit extends Cubit<CardsListState> {
   final CardsRepository _repository;
   final LoggingService _log;
 
+  Object? _owner;
+  String? _sessionKey;
+  bool _wasBound = false;
+  bool Function()? _ownerActive;
+  bool get _readable =>
+      !isClosed &&
+      (!_wasBound || (_owner != null && (_ownerActive?.call() ?? false)));
+  void attachOwner(
+    Object owner,
+    String account,
+    int revision,
+    bool Function() active,
+  ) {
+    final key = '$account:$revision';
+    if (_sessionKey != key) {
+      reset();
+    } else {
+      _request++;
+    }
+    _wasBound = true;
+    _owner = owner;
+    _sessionKey = key;
+    _ownerActive = active;
+  }
+
+  void detachOwner(Object owner) {
+    if (!identical(_owner, owner)) return;
+    _owner = null;
+    _ownerActive = null;
+    reset();
+  }
+
   static const int _pageSize = 20;
 
   String _query = '';
@@ -164,6 +196,7 @@ class CardsListCubit extends Cubit<CardsListState> {
   /// Replaces the sticky filters and refetches the first page. Keeps the
   /// currently rendered feed visible while the new page loads.
   Future<void> load({CardsFilter? filter}) async {
+    if (!_readable) return;
     if (filter != null) {
       _status = filter.status;
       _variantType = filter.variantType;
@@ -176,6 +209,7 @@ class CardsListCubit extends Cubit<CardsListState> {
 
   /// Debounced by the screen; refetches the first page with the new [query].
   Future<void> search(String query) async {
+    if (!_readable) return;
     _query = query.trim();
     _page = 1;
     _hasMore = true;
@@ -185,6 +219,7 @@ class CardsListCubit extends Cubit<CardsListState> {
 
   /// Pull-to-refresh. Keeps the current data on screen while it runs.
   Future<void> refresh() async {
+    if (!_readable) return;
     final current = _current;
     if (current == null) return load();
     emit(current.copyWith(isRefreshing: true, clearError: true));
@@ -192,6 +227,7 @@ class CardsListCubit extends Cubit<CardsListState> {
   }
 
   Future<void> loadMore() async {
+    if (!_readable) return;
     final current = _current;
     if (current == null || !current.hasMore || _loadingMore) return;
 
@@ -205,8 +241,9 @@ class CardsListCubit extends Cubit<CardsListState> {
         q: _query,
         filter: _status.backendFilter,
       );
+      if (!_readable || request != _request) return;
       final variants = await _loadVariants(next.items);
-      if (isClosed || request != _request) return;
+      if (!_readable || request != _request) return;
       final latest = _current;
       if (latest == null) return;
       _page = nextPage;
@@ -220,7 +257,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] loadMore failed', failure, stackTrace);
-      if (isClosed || request != _request) return;
+      if (!_readable || request != _request) return;
       final latest = _current;
       if (latest != null) emit(latest.copyWith(error: failure.message));
     } finally {
@@ -229,6 +266,7 @@ class CardsListCubit extends Cubit<CardsListState> {
   }
 
   Future<void> _fetch() async {
+    if (!_readable) return;
     final request = ++_request;
     _loadingMore = false;
     try {
@@ -238,8 +276,9 @@ class CardsListCubit extends Cubit<CardsListState> {
         q: _query,
         filter: _status.backendFilter,
       );
+      if (!_readable || request != _request) return;
       final variants = await _loadVariants(page.items);
-      if (isClosed || request != _request) return;
+      if (!_readable || request != _request) return;
       _page = 1;
       _hasMore = page.hasNextPage;
       emit(
@@ -252,7 +291,7 @@ class CardsListCubit extends Cubit<CardsListState> {
       );
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] load failed', failure, stackTrace);
-      if (isClosed || request != _request) return;
+      if (!_readable || request != _request) return;
       if (_current == null) {
         emit(CardsListFailure(failure));
       } else {

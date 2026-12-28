@@ -70,7 +70,12 @@ class CardsRepository {
     return CardDto.fromJson(response.data!);
   }
 
-  FinanceRepository get finance => FinanceRepository(_api);
+  FinanceRepository get finance {
+    final repo = FinanceRepository(_api);
+    final scope = activeFinanceHandoff;
+    if (scope != null) repo.bindHandoff(scope);
+    return repo;
+  }
 
   Future<Map<String, dynamic>> command(
     String kind,
@@ -219,6 +224,7 @@ class CardsRepository {
       brand: request.brand,
       rules: await _rules(request.toJson()),
     );
+    activeFinanceHandoff?.check();
     if (result['status'] != 'SUCCEEDED') {
       throw const ApiFailure(
         kind: FailureKind.business,

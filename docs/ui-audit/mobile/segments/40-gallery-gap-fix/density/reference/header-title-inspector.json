@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-27",
+  "method": "Live Figma Properties inspector via the open browser",
+  "selection": "header-title text under Top Section; content Approval Center",
+  "observed_twice": true,
+  "figma": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-46634&sublayer-id=I1757-46634%3B1757-42176",
+  "related_frame": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=334-13420",
+  "style": "Body/medium/: Medium",
+  "font": "Geist",
+  "weight": 500,
+  "size_px": 16,
+  "line_height": "100%",
+  "letter_spacing": "0%",
+  "color": "#FFFFFF",
+  "width_px": 122,
+  "height_px": 21,
+  "finding": "Theme titleLarge was 19.8px under compaction and would become 22px after removing it. Map standard page headers explicitly to Figma 16px/500 instead."
+}

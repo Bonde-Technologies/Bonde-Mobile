@@ -1,0 +1,27 @@
+ERROR: null root node returned by UiTestAutomationBridge.
+ERROR: null root node returned by UiTestAutomationBridge.
+{"scenario": "before", "request_delay_ms": 3244, "systemui_window_event_delay_ms": 3794, "clock_offset_epoch_ms": 1798301768166, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'before native timing and OS Back cancellation run1', 'result': 'passed', 'request_delay_ms': 3244, 'systemui_window_event_delay_ms': 3794, 'no_enrollment_effects': True}
+{"scenario": "after", "request_delay_ms": 94, "systemui_window_event_delay_ms": 436, "clock_offset_epoch_ms": 1798301768160, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'after native timing and OS Back cancellation run1', 'result': 'passed', 'request_delay_ms': 94, 'systemui_window_event_delay_ms': 436, 'no_enrollment_effects': True}
+{"scenario": "before", "request_delay_ms": 2992, "systemui_window_event_delay_ms": 3247, "clock_offset_epoch_ms": 1798301768127, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'before native timing and OS Back cancellation run2', 'result': 'passed', 'request_delay_ms': 2992, 'systemui_window_event_delay_ms': 3247, 'no_enrollment_effects': True}
+{"scenario": "after", "request_delay_ms": 107, "systemui_window_event_delay_ms": 418, "clock_offset_epoch_ms": 1798301768165, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'after native timing and OS Back cancellation run2', 'result': 'passed', 'request_delay_ms': 107, 'systemui_window_event_delay_ms': 418, 'no_enrollment_effects': True}
+{"scenario": "before", "request_delay_ms": 2979, "systemui_window_event_delay_ms": 3315, "clock_offset_epoch_ms": 1798301768158, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'before native timing and OS Back cancellation run3', 'result': 'passed', 'request_delay_ms': 2979, 'systemui_window_event_delay_ms': 3315, 'no_enrollment_effects': True}
+{"scenario": "after", "request_delay_ms": 61, "systemui_window_event_delay_ms": 484, "clock_offset_epoch_ms": 1798301768146, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'after native timing and OS Back cancellation run3', 'result': 'passed', 'request_delay_ms': 61, 'systemui_window_event_delay_ms': 484, 'no_enrollment_effects': True}
+{"scenario": "after", "request_delay_ms": 70, "systemui_window_event_delay_ms": 545, "clock_offset_epoch_ms": 1798301768161, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'native Cancel button and explicit retry open exactly one new prompt', 'result': 'passed'}
+{"scenario": "after", "request_delay_ms": 167, "systemui_window_event_delay_ms": 483, "clock_offset_epoch_ms": 1798301768156, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'native background cancellation, no auto-resume prompt, explicit retry works', 'result': 'passed'}
+{"scenario": "after-exit", "request_delay_ms": 84, "systemui_window_event_delay_ms": 342, "clock_offset_epoch_ms": 1798301768106, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'after-exit cancels the owned native prompt once and never enrolls', 'result': 'passed'}
+{"scenario": "after-cover", "request_delay_ms": 112, "systemui_window_event_delay_ms": 418, "clock_offset_epoch_ms": 1798301768152, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'after-cover cancels the owned native prompt once and never enrolls', 'result': 'passed'}
+{"scenario": "after", "request_delay_ms": 81, "systemui_window_event_delay_ms": 451, "clock_offset_epoch_ms": 1798301768132, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'unmatched virtual fingerprint does not grant app success or enrollment', 'result': 'passed'}
+{"scenario": "after", "request_delay_ms": 55, "systemui_window_event_delay_ms": 502, "clock_offset_epoch_ms": 1798301768167, "clock_resolution_ms": 10, "secure_capture": true}
+{'check': 'matched virtual fingerprint reaches one mocked report/preference only after genuine OS success', 'result': 'passed'}
+ALL APPROVED NATIVE OS CHECKS PASSED

@@ -1,0 +1,14 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart
+docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart:51:23: Error: Method not found: 'BothModalities'.
+      final service = BothModalities(); final api = RecoveryApi(); final enrollment = testEnrollment(service, api);
+                      ^^^^^^^^^^^^^^
+00:00 +0 -1: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart [E]
+  Failed to load "/home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart":
+  Compilation failed for testPath=/home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart:51:23: Error: Method not found: 'BothModalities'.
+        final service = BothModalities(); final api = RecoveryApi(); final enrollment = testEnrollment(service, api);
+                        ^^^^^^^^^^^^^^
+  .
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart

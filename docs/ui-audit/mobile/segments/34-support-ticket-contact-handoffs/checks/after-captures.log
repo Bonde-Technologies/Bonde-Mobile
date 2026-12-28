@@ -1,0 +1,109 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/capture_current_test.dart
+00:00 +0: 390 ticket OPEN
+00:01 +1: 390 ticket PENDING
+00:02 +2: 390 ticket RESOLVED
+00:02 +3: 390 empty conversation
+00:03 +4: 390 Help and requests
+00:03 +5: 390 contact form
+00:04 +6: 390 reply-error
+00:04 +7: 390 refresh-error
+00:05 +8: 390 created request handoff
+00:06 +9: 390 ticket loading
+00:06 +10: 390 ticket error
+00:06 +11: 390 ticket missing
+00:06 +12: 390 history unavailable
+00:07 +13: 320 ticket OPEN
+00:07 +14: 320 ticket PENDING
+00:08 +15: 320 ticket RESOLVED
+00:08 +16: 320 empty conversation
+00:08 +17: 320 Help and requests
+00:09 +18: 320 contact form
+00:09 +19: 320 reply-error
+00:10 +20: 320 refresh-error
+00:11 +21: 320 created request handoff
+00:11 +22: 360150 ticket OPEN
+00:12 +23: 360150 ticket PENDING
+00:12 +24: 360150 ticket RESOLVED
+00:12 +25: 360150 empty conversation
+00:13 +26: 360150 Help and requests
+00:13 +27: 360150 contact form
+00:14 +28: 360150 reply-error
+00:15 +29: 360150 refresh-error
+00:16 +30: 360150 created request handoff
+00:16 +31: 414 ticket OPEN
+00:17 +32: 414 ticket PENDING
+00:17 +33: 414 ticket RESOLVED
+00:18 +34: 414 empty conversation
+00:18 +35: 414 Help and requests
+00:19 +36: 414 contact form
+00:19 +37: 414 reply-error
+00:19 +38: 414 refresh-error
+00:20 +39: 414 created request handoff
+00:21 +40: 430200 ticket OPEN
+00:21 +41: 430200 ticket PENDING
+00:24 +42: 430200 ticket RESOLVED
+00:25 +43: 430200 empty conversation
+00:25 +44: 430200 Help and requests
+00:26 +45: 430200 contact form
+00:26 +46: 430200 reply-error
+00:26 +47: 430200 refresh-error
+00:27 +48: 430200 created request handoff
+00:27 +49: landscape ticket OPEN
+00:27 +50: landscape ticket PENDING
+00:28 +51: landscape ticket RESOLVED
+00:28 +52: landscape empty conversation
+00:28 +53: landscape Help and requests
+00:29 +54: landscape contact form
+00:29 +55: landscape reply-error
+00:29 +56: landscape refresh-error
+00:30 +57: landscape created request handoff
+00:30 +58: foldable ticket OPEN
+00:31 +59: foldable ticket PENDING
+00:31 +60: foldable ticket RESOLVED
+00:31 +61: foldable empty conversation
+00:32 +62: foldable Help and requests
+00:32 +63: foldable contact form
+00:32 +64: foldable reply-error
+00:33 +65: foldable refresh-error
+00:33 +66: foldable created request handoff
+00:34 +67: 320200 ticket OPEN
+00:34 +68: 320200 ticket PENDING
+00:34 +69: 320200 ticket RESOLVED
+00:35 +70: 320200 empty conversation
+00:35 +71: 320200 Help and requests
+00:35 +72: 320200 contact form
+00:36 +73: 320200 reply-error
+00:36 +74: 320200 refresh-error
+00:36 +75: 320200 created request handoff
+00:37 +76: 320200 ticket loading
+00:37 +77: 320200 ticket error
+00:37 +78: 320200 ticket missing
+00:37 +79: 320200 history unavailable
+00:38 +80: notched ticket OPEN
+00:38 +81: notched ticket PENDING
+00:38 +82: notched ticket RESOLVED
+00:38 +83: notched empty conversation
+00:39 +84: notched Help and requests
+00:39 +85: notched contact form
+00:40 +86: notched reply-error
+00:40 +87: notched refresh-error
+00:40 +88: notched created request handoff
+00:41 +89: notched200 ticket OPEN
+00:41 +90: notched200 ticket PENDING
+00:41 +91: notched200 ticket RESOLVED
+00:42 +92: notched200 empty conversation
+00:42 +93: notched200 Help and requests
+00:42 +94: notched200 contact form
+00:43 +95: notched200 reply-error
+00:43 +96: notched200 refresh-error
+00:44 +97: notched200 created request handoff
+00:44 +98: keyboard ticket OPEN
+00:45 +99: keyboard ticket PENDING
+00:45 +100: keyboard ticket RESOLVED
+00:45 +101: keyboard empty conversation
+00:46 +102: keyboard Help and requests
+00:46 +103: keyboard contact form
+00:46 +104: keyboard reply-error
+00:47 +105: keyboard refresh-error
+00:47 +106: keyboard created request handoff
+00:48 +107: All tests passed!

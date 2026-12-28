@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_palette.dart';
 import '../utils/responsive.dart';
@@ -20,6 +21,7 @@ class BondeChatInputBox extends StatefulWidget {
     this.onMicPressed,
     this.enabled = true,
     this.hasAttachments = false,
+    this.aiStyle = false,
   });
 
   final String hintText;
@@ -30,6 +32,7 @@ class BondeChatInputBox extends StatefulWidget {
   final VoidCallback? onMicPressed;
   final bool enabled;
   final bool hasAttachments;
+  final bool aiStyle;
 
   @override
   State<BondeChatInputBox> createState() => _BondeChatInputBoxState();
@@ -63,6 +66,7 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
         widget.onSendPressed == null) {
       return;
     }
+    if (widget.aiStyle && text.length > 4000) return;
     widget.onSendPressed?.call(text);
     _controller.clear();
   }
@@ -71,6 +75,12 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
   Widget build(BuildContext context) {
     final canSend = _controller.text.trim().isNotEmpty || widget.hasAttachments;
 
+    if (widget.aiStyle) {
+      return _aiComposer(
+        context,
+        canSend && _controller.text.trim().length <= 4000,
+      );
+    }
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.dsW(6),
@@ -187,4 +197,119 @@ class _BondeChatInputBoxState extends State<BondeChatInputBox> {
       ),
     );
   }
+
+  Widget _aiComposer(BuildContext context, bool canSend) => LayoutBuilder(
+    builder: (context, constraints) {
+      final stacked =
+          constraints.maxWidth < 330 ||
+          MediaQuery.textScalerOf(context).scale(14) > 20;
+      Widget action(
+        String label,
+        IconData icon,
+        VoidCallback? callback, {
+        bool send = false,
+      }) => Semantics(
+        label: label,
+        button: true,
+        enabled: callback != null,
+        child: IconButton(
+          tooltip: label,
+          onPressed: callback,
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          padding: const EdgeInsets.all(5),
+          icon: Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: send
+                  ? (callback == null ? const Color(0xFF51413B) : Brand.primary)
+                  : const Color(0xFF303033),
+            ),
+            child: Icon(
+              icon,
+              size: 18,
+              color: callback == null ? Brand.onSurfaceVariant : Colors.white,
+            ),
+          ),
+        ),
+      );
+      final add = action(
+        'Add content',
+        Icons.add,
+        widget.enabled ? widget.onAddPressed : null,
+      );
+      final mic = action(
+        'Voice input',
+        Icons.mic_none,
+        widget.enabled ? widget.onMicPressed : null,
+      );
+      final send = action(
+        'Send message',
+        Icons.arrow_upward,
+        widget.enabled && canSend && widget.onSendPressed != null
+            ? _handleSend
+            : null,
+        send: true,
+      );
+      final field = TextField(
+        controller: _controller,
+        focusNode: widget.focusNode,
+        enabled: widget.enabled,
+        minLines: 1,
+        maxLines: 4,
+        textInputAction: TextInputAction.send,
+        inputFormatters: [LengthLimitingTextInputFormatter(4000)],
+        style: const TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 14,
+          color: Colors.white,
+        ),
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          filled: false,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 8,
+            vertical: 10,
+          ),
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          hintStyle: const TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 14,
+            color: Brand.chatHint,
+          ),
+        ),
+        onSubmitted: (_) => _handleSend(),
+      );
+      return Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: const Color(0xFF232225),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: const Color(0x15FFFFFF)),
+        ),
+        child: stacked
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  field,
+                  Row(children: [add, const Spacer(), mic, send]),
+                ],
+              )
+            : Row(
+                children: [
+                  add,
+                  Expanded(child: field),
+                  mic,
+                  send,
+                ],
+              ),
+      );
+    },
+  );
 }

@@ -1,0 +1,52 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:bonde/core/utils/responsive.dart';
+import 'package:bonde/core/widgets/bonde_button.dart';
+import 'package:bonde/features/auth/presentation/widgets/auth_entry_widgets.dart';
+import 'package:bonde/features/home/presentation/widgets/home_balance_card.dart';
+import 'package:bonde/features/profile/presentation/billing_screens.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../../../../../test/helpers/billing_fixtures.dart';
+
+void main() {
+  testWidgets('record actual default and large-text component geometry', (t) async {
+    await (FontLoader('Geist')..addFont(rootBundle.load('assets/fonts/Geist-Variable.ttf'))).load();
+    await (FontLoader('Inter')..addFont(rootBundle.load('assets/fonts/Inter-Variable.ttf'))).load();
+    final f=BillingFixture();await f.setup();addTearDown(f.dispose);
+    final records=<String,dynamic>{};
+    await f.mount(t,AuthEntryPage(title:'Sign Up',subtitle:'Let’s Create your account',children:[AuthEntryButton(label:'Auth action',onPressed:(){})]));
+    records['auth_390_1x']={
+      'headingFont':t.widget<Text>(find.text('Sign Up')).style!.fontSize,
+      'subtitleFont':t.widget<Text>(find.text('Let’s Create your account')).style!.fontSize,
+      'headingLineHeightMultiplier':t.widget<Text>(find.text('Sign Up')).style!.height,
+      'subtitleLineHeightMultiplier':t.widget<Text>(find.text('Let’s Create your account')).style!.height,
+      'actionHeight':t.getSize(find.byType(FilledButton)).height,
+    };
+    await f.mount(t,const Scaffold(body:Align(alignment:Alignment.topCenter,child:HomeBalanceCard(balance:'₦100.00',active:true))));
+    records['home_390_1x']={
+      'balanceFont':t.widget<Text>(find.byKey(const ValueKey('home-balance-amount'))).style!.fontSize,
+      'cardHeight':t.getSize(find.byKey(const ValueKey('home-balance-surface'))).height,
+    };
+    for(final cfg in [(const Size(390,844),1.0),(const Size(320,568),2.0)]){
+      t.platformDispatcher.textScaleFactorTestValue=cfg.$2;addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await f.mount(t,const CreditPacksScreen(),size:cfg.$1);
+      final button=find.ancestor(of:find.text('Continue'),matching:find.byType(FilledButton));
+      final heading=t.widget<Text>(find.text('10 credits'));
+      final card=t.widget<Container>(find.ancestor(of:find.text('10 credits'),matching:find.byType(Container)).first);
+      final decoration=card.decoration! as BoxDecoration;
+      final context=t.element(find.byType(CreditPacksScreen));
+      records['packs_${cfg.$1.width.toInt()}_${cfg.$2}x']={
+        'headingFontBeforeOSTextScaling':heading.style!.fontSize,
+        'renderedContinueHeight':t.getSize(button).height,
+        'continueFontBeforeOSTextScaling':t.widget<Text>(find.text('Continue')).style!.fontSize,
+        'cardRadius':(decoration.borderRadius! as BorderRadius).topLeft.x,
+        'cardPadding':(card.padding! as EdgeInsets).left,
+        'dsW16':context.dsW(16),'dsSp24':context.dsSp(24),
+      };
+    }
+    expect(t.takeException(),isNull);
+    File('docs/ui-audit/mobile/final-gallery-review/component-measurements.json').writeAsStringSync(const JsonEncoder.withIndent('  ').convert(records)+'\n');
+  });
+}

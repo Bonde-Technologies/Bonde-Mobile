@@ -1,0 +1,37 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/19-home-quick-actions/harness/captures_test.dart
+00:00 +0: before default 390x844
+00:00 +1: before keyboard-focus 390x844
+00:01 +2: before long-labels 390x844
+00:01 +3: before default 320x568
+00:01 +4: before keyboard-focus 320x568
+00:01 +5: before long-labels 320x568
+00:01 +6: before default 360x640-text150
+00:02 +7: before keyboard-focus 360x640-text150
+00:02 +8: before long-labels 360x640-text150
+00:02 +9: before default 414x896
+00:02 +10: before keyboard-focus 414x896
+00:03 +11: before long-labels 414x896
+00:03 +12: before default 430x932-text200
+00:03 +13: before keyboard-focus 430x932-text200
+00:03 +14: before long-labels 430x932-text200
+00:04 +15: before default 568x320-landscape
+00:04 +16: before keyboard-focus 568x320-landscape
+00:04 +17: before long-labels 568x320-landscape
+00:04 +18: before default 600x960-foldable
+00:05 +19: before keyboard-focus 600x960-foldable
+00:05 +20: before long-labels 600x960-foldable
+00:05 +21: before default 320x568-text200
+00:05 +22: before keyboard-focus 320x568-text200
+00:06 +23: before long-labels 320x568-text200
+00:06 +24: before default 844x390-notched
+00:06 +25: before keyboard-focus 844x390-notched
+00:06 +26: before long-labels 844x390-notched
+00:07 +27: before default 844x390-notched-text200
+00:07 +28: before keyboard-focus 844x390-notched-text200
+00:07 +29: before long-labels 844x390-notched-text200
+00:07 +30: before default 390x844-keyboard
+00:07 +31: before keyboard-focus 390x844-keyboard
+00:08 +32: before long-labels 390x844-keyboard
+00:08 +33: before integrated Home filled
+00:09 +34: before integrated Home empty-kyc
+00:09 +35: All tests passed!

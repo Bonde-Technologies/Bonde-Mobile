@@ -1,0 +1,15 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/capture_reminder_current_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 payment reminder dialogs
+00:02 +1: 320 payment reminder dialogs
+00:03 +2: 360150 payment reminder dialogs
+00:04 +3: 414 payment reminder dialogs
+00:04 +4: 430200 payment reminder dialogs
+00:05 +5: landscape payment reminder dialogs
+00:06 +6: foldable payment reminder dialogs
+00:07 +7: 320200 payment reminder dialogs
+00:08 +8: notched payment reminder dialogs
+00:09 +9: notched200 payment reminder dialogs
+00:09 +10: keyboard payment reminder dialogs
+00:10 +11: (tearDownAll)
+00:10 +11: All tests passed!

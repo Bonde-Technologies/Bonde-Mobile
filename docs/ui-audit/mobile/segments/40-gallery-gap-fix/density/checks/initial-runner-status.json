@@ -1,0 +1,13 @@
+{
+  "exit_code": 143,
+  "completed_batches": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "batch_6": "Interrupted at 747 successful cases; no completed-pass claim. Final batch 6 is rerun after header calibration.",
+  "batches_7_8": "Run separately on final source.",
+  "handling": "Retain initial logs; use explicit completed final batch results."
+}

@@ -1,0 +1,22 @@
+{
+  "commit": "db0d279",
+  "source_sha256": {
+    "lib/features/chats/presentation/chat_screen.dart": {
+      "original_sha256": "7455d16dde9f166350127215a324b5583bd81b1311cdf963a21e7552bb987997",
+      "archive_sha256": "c0609deb009ebf61a96686649419d16f8a582ee43eaa078cfc225d0eceffc63f"
+    },
+    "lib/features/chats/presentation/widgets/chat_product_card.dart": {
+      "original_sha256": "5b52ac84f67d34fc9d340976394a8619bce1094dc9e384caeb5a5e55cad7174b",
+      "archive_sha256": "2a41a081df70953d2861be06f993d51d605c98e694b046bb01abbd5f0ccbb563"
+    },
+    "lib/features/chats/presentation/widgets/payment_preview_details.dart": {
+      "original_sha256": "6971b552b13ad2d9768959647ac7760aa6345aa1e99860b116c8c70b45dfe5b5",
+      "archive_sha256": "5281925870077b5db016089a58ddbae1d619785d527fcb70bb68b0cf2be5d7d4"
+    },
+    "lib/features/chats/presentation/widgets/chat_discovery_card.dart": {
+      "original_sha256": "2f4bb20017ba5c19b5edd964ef29a2816d89e1f6277a073610fffe4815c6d943",
+      "archive_sha256": "042c288fe5294432bacb42495b7e66ecf5977943f9dbb96db11d30fc134816b1"
+    }
+  },
+  "archive_note": "Only relative imports of non-archived dependencies rewritten to package imports."
+}

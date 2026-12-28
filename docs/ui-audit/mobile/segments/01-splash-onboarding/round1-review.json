@@ -1,0 +1,215 @@
+{
+  "title": "Splash and Onboarding — implementation review",
+  "status": "awaiting_user_visual_review",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "user_selected_splash": "orange",
+  "scope": [
+    "Splash",
+    "Onboarding01",
+    "Onboarding02",
+    "Onboarding03"
+  ],
+  "finding_ids": [
+    "SPL-001",
+    "SPL-002",
+    "SPL-003",
+    "SPL-004",
+    "SPL-005",
+    "SPL-006",
+    "ONB-001",
+    "ONB-002",
+    "ONB-003",
+    "ONB-004",
+    "ONB-005",
+    "ONB-006",
+    "SPL-007",
+    "ONB-007",
+    "ONB-008",
+    "ONB-009",
+    "ONB-010",
+    "ONB-011"
+  ],
+  "finding_progress": {
+    "SPL-001": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "SPL-002": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "SPL-003": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "SPL-004": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "SPL-005": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-001": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-002": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-003": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-004": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-005": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-006": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-007": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-009": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-010": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "ONB-011": {
+      "status": "implemented_pending_visual_review",
+      "review_batch": "01-splash-onboarding"
+    },
+    "SPL-006": {
+      "status": "pending_design_timing",
+      "note": "2.5-second entrance preserved. Static reference does not establish timing."
+    },
+    "SPL-007": {
+      "status": "implemented_pending_native_verification",
+      "note": "Removed the drawn home indicator. Actual OS indicator/insets and cold-start handoff need device confirmation."
+    },
+    "ONB-008": {
+      "status": "pending_artwork_decision",
+      "note": "Figma phone artwork says Funding History over an approval screen; local illustration accurately says Approval Center. Asset unchanged pending review."
+    }
+  },
+  "additional_review_items": [
+    {
+      "id": "ENTRY-R01",
+      "kind": "design_question",
+      "area": "Orange Splash caption contrast",
+      "detail": "The Figma gray#8E8E93 caption has approximately1.02:1 contrast against the bright#FF5500 gradient endpoint and1.61:1 against#C53B00. It is preserved for comparison; review a higher-contrast caption before sign-off.",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "ENTRY-R02",
+      "kind": "native_verification",
+      "area": "Native launch versus Flutter Splash",
+      "detail": "Android/iOS launch surfaces now use solid#FF5500; Flutter renders the full horizontal gradient/logo/tagline. Actual launch timing, system bars and transition need real-device verification.",
+      "status": "pending_device_check"
+    }
+  ],
+  "figma_references": {
+    "splash_orange": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=100-3655",
+    "splash_dark": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=162-4904",
+    "onboarding_01": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=297-4854",
+    "onboarding_02": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150",
+    "onboarding_03": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16505"
+  },
+  "viewport_matrix": [
+    {
+      "key": "320x568",
+      "width": 320,
+      "height": 568,
+      "text_scale": 1,
+      "safe_top": 20,
+      "safe_bottom": 0
+    },
+    {
+      "key": "360x640-text150",
+      "width": 360,
+      "height": 640,
+      "text_scale": 1.5,
+      "safe_top": 24,
+      "safe_bottom": 24
+    },
+    {
+      "key": "390x844",
+      "width": 390,
+      "height": 844,
+      "text_scale": 1,
+      "safe_top": 47,
+      "safe_bottom": 34
+    },
+    {
+      "key": "414x896",
+      "width": 414,
+      "height": 896,
+      "text_scale": 1,
+      "safe_top": 44,
+      "safe_bottom": 34
+    },
+    {
+      "key": "430x932-text200",
+      "width": 430,
+      "height": 932,
+      "text_scale": 2,
+      "safe_top": 59,
+      "safe_bottom": 34
+    },
+    {
+      "key": "568x320-landscape",
+      "width": 568,
+      "height": 320,
+      "text_scale": 1,
+      "safe_top": 0,
+      "safe_bottom": 24
+    },
+    {
+      "key": "600x960-foldable",
+      "width": 600,
+      "height": 960,
+      "text_scale": 1.5,
+      "safe_top": 24,
+      "safe_bottom": 24
+    }
+  ],
+  "changes": [
+    "Orange#FF5500→#C53B00 Splash with100px white logo,14px caption and1.5px tracking",
+    "No synthetic app-drawn home indicator; native launch surfaces regenerated orange",
+    "28px Onboarding headings,16px description copy,358px reference-width/56px pill actions",
+    "Reference surface#141313, revised text/pagination/action spacing and brighter artwork fade",
+    "Skip on first two slides only; final Sign UP and Login destinations retained",
+    "Decorative art shrinks based on measured text; full-size enlarged text and short landscapes can scroll",
+    "No app-wide compact scaling or unrelated feature screens changed"
+  ],
+  "verification": {
+    "baseline_cases_passed": 6,
+    "earlier_entry_router_matrix_run_passed": 123,
+    "final_capture_and_entry_run_passed": 46,
+    "latest_responsive_assertions_passed": 14,
+    "static_analysis": "No issues found",
+    "native_generation": "Completed using existing flutter_native_splash package",
+    "limitations": [
+      "Widget captures with real Geist/assets, not physical-device screenshots",
+      "Seven representative configurations are not every possible model/OS/text setting",
+      "No app-only/provider or later-segment implementation in this batch",
+      "Repeated test counts overlap; do not sum them as distinct cases",
+      "Before snapshots are baseline source with import relocation only; compare matching viewport/text/safe-area settings"
+    ]
+  },
+  "review_page": "review.html",
+  "next_segment": "Login & Signup, after Splash/Onboarding visual review",
+  "approval": "not_yet_received"
+}

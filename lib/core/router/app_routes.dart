@@ -3,6 +3,7 @@ abstract final class AppRoutes {
   static const bankingActivity = '/banking-activity';
   // Auth / entry
   static const splash = '/';
+  static const unavailableLink = '/link-unavailable';
   static const login = '/login';
   static const register = '/register';
   static const verifyEmail = '/verify-email';
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
   // Session-required onboarding (biometrics enrollment)
   static const biometrics = '/biometrics';
   static const faceRecognition = '/face-recognition';
+  static const deviceBiometrics = '/device-biometrics';
   static const fingerprintScan = '/fingerprint-scan';
 
   // Session-required onboarding (passcode)
@@ -90,6 +92,7 @@ abstract final class AppRoutes {
     splash,
     onboarding,
     loading,
+    unavailableLink,
     ...authRoutes,
   ];
 

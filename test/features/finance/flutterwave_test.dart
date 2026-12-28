@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../helpers/finance_owner_fixture.dart';
+import 'kyc_entry_screen_test.dart' show enterKycBvn;
+
 class MockApi extends Mock implements ApiClient {}
 
 class BankRepository extends FinanceRepository {
@@ -46,7 +49,11 @@ class BankRepository extends FinanceRepository {
   @override
   Future<Map<String, dynamic>?> pending() async => null;
   @override
-  Future<Map<String, dynamic>> profile() async => {'phone': '+2348000000001'};
+  Future<Map<String, dynamic>> profile() async => {
+    'id': 'test',
+    'emailVerified': true,
+    'phone': '+2348000000001',
+  };
   @override
   Future<Map<String, dynamic>> post(
     String resource,
@@ -72,7 +79,7 @@ class BankRepository extends FinanceRepository {
 }
 
 Future<void> selectIdentityDob(WidgetTester tester) async {
-  final field = find.byKey(const ValueKey('identity-dob'));
+  final field = find.byKey(const ValueKey('kyc-dob'));
   await tester.ensureVisible(field);
   await tester.tap(field);
   await tester.pumpAndSettle();
@@ -95,16 +102,16 @@ Future<void> selectIdentityDob(WidgetTester tester) async {
 Future<void> submitIdentity(WidgetTester tester) async {
   await tester.tap(find.text('Complete banking verification'));
   await tester.pumpAndSettle();
+  await enterKycBvn(tester, '22222223883');
   for (final entry in {
     'firstName': 'Nibby',
     'lastName': 'Certifier',
-    'identityNumber': '22222223883',
     'line1': 'Fixture Street',
     'city': 'Lagos',
     'state': 'Lagos',
     'postalCode': '100001',
   }.entries) {
-    final field = find.byKey(ValueKey('identity-${entry.key}'));
+    final field = find.byKey(ValueKey('kyc-${entry.key}'));
     await tester.ensureVisible(field);
     await tester.enterText(field, entry.value);
   }
@@ -115,10 +122,17 @@ Future<void> submitIdentity(WidgetTester tester) async {
   await tester.ensureVisible(consent);
   await tester.tap(consent);
   await tester.pumpAndSettle();
-  await tester.ensureVisible(find.text('Continue verification'));
+  await tester.ensureVisible(find.byKey(const ValueKey('kyc-continue')));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Continue verification'));
+  await tester.tap(find.byKey(const ValueKey('kyc-continue')));
   await tester.pumpAndSettle();
+  final receiptReturn = find.byKey(const ValueKey('kyc-receipt-home'));
+  if (receiptReturn.evaluate().isNotEmpty) {
+    await tester.ensureVisible(receiptReturn);
+    await tester.pumpAndSettle();
+    await tester.tap(receiptReturn);
+    await tester.pumpAndSettle();
+  }
 }
 
 void main() {
@@ -143,20 +157,26 @@ void main() {
       final repo = BankRepository(MockApi());
       final opened = <Uri>[];
       await tester.pumpWidget(
-        MaterialApp(
-          home: FinanceSetupScreen(
-            repository: repo,
-            openConsent: (uri) async {
-              opened.add(uri);
-              return true;
-            },
+        ownedFinance(
+          MaterialApp(
+            home: FinanceSetupScreen(
+              repository: repo,
+              openConsent: (uri) async {
+                opened.add(uri);
+                return true;
+              },
+            ),
           ),
+          id: 'test',
         ),
       );
       await tester.pumpAndSettle();
       await submitIdentity(tester);
       expect(repo.submitted?['consent'], true);
       expect(repo.submitted?['dob'], matches(r'^1990-\d{2}-01$'));
+      expect(opened, isEmpty);
+      await tester.tap(find.text('Continue Flutterwave consent'));
+      await tester.pumpAndSettle();
       expect(opened.single.toString(), BankRepository.consentUrl);
       expect(find.text('Verification processing'), findsOneWidget);
       expect(find.text('Continue Flutterwave consent'), findsOneWidget);
@@ -164,7 +184,12 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
-      expect(find.text('Bank account verified'), findsOneWidget);
+      expect(
+        find.text('Bank account verified'),
+        findsOneWidget,
+        reason:
+            'reconciles=${repo.reconciles} status=${repo.status} visible=${tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).toList()}',
+      );
       expect(find.text('Continue Flutterwave consent'), findsNothing);
       expect(repo.starts, 1);
       expect(repo.reconciles, 1);
@@ -175,66 +200,61 @@ void main() {
     (tester) async {
       final repo = BankRepository(MockApi());
       await tester.pumpWidget(
-        MaterialApp(
-          home: FinanceSetupScreen(
-            repository: repo,
-            openConsent: (_) async {
-              repo.completeOnRefresh = true;
-              tester.binding.handleAppLifecycleStateChanged(
-                AppLifecycleState.inactive,
-              );
-              tester.binding.handleAppLifecycleStateChanged(
-                AppLifecycleState.resumed,
-              );
-              return true;
-            },
+        ownedFinance(
+          MaterialApp(
+            home: FinanceSetupScreen(
+              repository: repo,
+              openConsent: (_) async {
+                repo.completeOnRefresh = true;
+                tester.binding.handleAppLifecycleStateChanged(
+                  AppLifecycleState.inactive,
+                );
+                tester.binding.handleAppLifecycleStateChanged(
+                  AppLifecycleState.resumed,
+                );
+                return true;
+              },
+            ),
           ),
+          id: 'test',
         ),
       );
       await tester.pumpAndSettle();
       await submitIdentity(tester);
+      await tester.tap(find.text('Continue Flutterwave consent'));
+      await tester.pumpAndSettle();
       expect(find.text('Bank account verified'), findsOneWidget);
       expect(repo.starts, 1);
       expect(repo.reconciles, 1);
     },
   );
   testWidgets(
-    'provider rejection stays visible after the form closes and permits retry',
+    'uncertain submission stays on the shared journey and preserves reviewed details',
     (tester) async {
       final repo = BankRepository(MockApi())..reject = true;
       await tester.pumpWidget(
-        MaterialApp(home: FinanceSetupScreen(repository: repo)),
+        ownedFinance(MaterialApp(home: FinanceSetupScreen(repository: repo))),
       );
       await tester.pumpAndSettle();
       await submitIdentity(tester);
       expect(
-        find.text('Flutterwave could not accept BVN verification.'),
+        find.text(
+          'We could not confirm submission. Check status before trying again.',
+        ),
         findsOneWidget,
       );
-      expect(find.text('Verification required'), findsOneWidget);
-      expect(repo.status, 'PENDING');
-      await tester.ensureVisible(find.text('Complete banking verification'));
-      await tester.tap(find.text('Complete banking verification'));
+      expect(repo.starts, 1);
+      await tester.ensureVisible(find.text('Refresh status'));
+      await tester.tap(find.text('Refresh status'));
       await tester.pumpAndSettle();
-      expect(find.text('Identity & bank setup'), findsOneWidget);
       expect(
         tester
-            .widget<TextFormField>(
-              find.byKey(const ValueKey('identity-firstName')),
-            )
+            .widget<TextFormField>(find.byKey(const ValueKey('kyc-firstName')))
             .controller!
             .text,
         'Nibby',
       );
-      expect(
-        tester
-            .widget<TextFormField>(
-              find.byKey(const ValueKey('identity-identityNumber')),
-            )
-            .controller!
-            .text,
-        '22222223883',
-      );
+      expect(repo.starts, 1);
     },
   );
   testWidgets(
@@ -243,14 +263,17 @@ void main() {
       final repo = BankRepository(MockApi())..status = 'PROCESSING';
       var opened = 0;
       await tester.pumpWidget(
-        MaterialApp(
-          home: FinanceSetupScreen(
-            repository: repo,
-            openConsent: (_) async {
-              opened++;
-              return true;
-            },
+        ownedFinance(
+          MaterialApp(
+            home: FinanceSetupScreen(
+              repository: repo,
+              openConsent: (_) async {
+                opened++;
+                return true;
+              },
+            ),
           ),
+          id: 'test',
         ),
       );
       await tester.pumpAndSettle();
@@ -258,7 +281,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(opened, 1);
       expect(repo.starts, 0);
-      expect(repo.reconciles, 1);
+      expect(repo.reconciles, 0);
     },
   );
   testWidgets('uncertain setup offers refresh and cannot be resubmitted', (
@@ -266,7 +289,10 @@ void main() {
   ) async {
     final repo = BankRepository(MockApi())..status = 'REVIEW';
     await tester.pumpWidget(
-      MaterialApp(home: FinanceSetupScreen(repository: repo)),
+      ownedFinance(
+        MaterialApp(home: FinanceSetupScreen(repository: repo)),
+        id: 'test',
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(
@@ -282,27 +308,28 @@ void main() {
     (tester) async {
       final repo = BankRepository(MockApi());
       await tester.pumpWidget(
-        MaterialApp(home: FinanceSetupScreen(repository: repo)),
+        ownedFinance(
+          MaterialApp(home: FinanceSetupScreen(repository: repo)),
+          id: 'test',
+        ),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Complete banking verification'));
       await tester.pumpAndSettle();
+      await enterKycBvn(tester, '12345678');
+      expect(
+        find.text('Your BVN must contain exactly 11 digits. You entered 8.'),
+        findsOneWidget,
+      );
+      await enterKycBvn(tester, '22222223883');
       final dob = tester.widget<TextField>(
         find.descendant(
-          of: find.byKey(const ValueKey('identity-dob')),
+          of: find.byKey(const ValueKey('kyc-dob')),
           matching: find.byType(TextField),
         ),
       );
       expect(dob.readOnly, isTrue);
       await selectIdentityDob(tester);
-      final bvn = find.byKey(const ValueKey('identity-identityNumber'));
-      await tester.ensureVisible(bvn);
-      await tester.enterText(bvn, '12345678');
-      await tester.pumpAndSettle();
-      expect(
-        find.text('Your BVN must contain exactly 11 digits. You entered 8.'),
-        findsOneWidget,
-      );
       expect(repo.starts, 0);
     },
   );
@@ -375,13 +402,17 @@ void main() {
   testWidgets('Flutterwave setup explains hosted BVN consent', (tester) async {
     final repo = BankRepository(MockApi());
     await tester.pumpWidget(
-      MaterialApp(home: FinanceSetupScreen(repository: repo)),
+      ownedFinance(
+        MaterialApp(home: FinanceSetupScreen(repository: repo)),
+        id: 'test',
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Complete banking verification'));
     await tester.pumpAndSettle();
     expect(find.text('Your existing bank'), findsNothing);
-    expect(find.text('NIN'), findsNothing);
+    expect(find.text('NIN'), findsOneWidget);
+    await enterKycBvn(tester);
     expect(find.textContaining('verification code'), findsNothing);
     expect(find.textContaining('I consent to Flutterwave'), findsOneWidget);
     expect(repo.submitted, isNull);

@@ -1,0 +1,31 @@
+{
+  "auth_390_1x": {
+    "headingFont": 30.0,
+    "subtitleFont": 14.0,
+    "headingLineHeightMultiplier": 1.2,
+    "subtitleLineHeightMultiplier": 1.5,
+    "actionHeight": 56.0
+  },
+  "home_390_1x": {
+    "balanceFont": 34.0,
+    "cardHeight": 144.0
+  },
+  "packs_390_1.0x": {
+    "headingFontBeforeOSTextScaling": 21.6,
+    "renderedContinueHeight": 48.0,
+    "continueFontBeforeOSTextScaling": 14.4,
+    "cardRadius": 14.4,
+    "cardPadding": 18.0,
+    "dsW16": 14.4,
+    "dsSp24": 21.6
+  },
+  "packs_320_2.0x": {
+    "headingFontBeforeOSTextScaling": 17.723076923076924,
+    "renderedContinueHeight": 48.0,
+    "continueFontBeforeOSTextScaling": 12.0,
+    "cardRadius": 9.690995260663506,
+    "cardPadding": 14.76923076923077,
+    "dsW16": 11.815384615384616,
+    "dsSp24": 17.723076923076924
+  }
+}

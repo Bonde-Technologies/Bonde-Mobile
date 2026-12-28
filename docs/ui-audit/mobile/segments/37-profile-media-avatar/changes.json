@@ -1,0 +1,23 @@
+{
+  "baseline": "077dfa5",
+  "findings": [
+    {
+      "id": "PRF-047",
+      "area": "Photo selection skips review and loses native picker ownership",
+      "change": "Introduce an explicit source and square-crop review screen. Permit only the outstanding gallery handoff to pause/resume; retain opening account/revision, verification/unlock, route and lifecycle fences. Cancellation never uploads; replaced or locked sessions discard local media."
+    },
+    {
+      "id": "PRF-048",
+      "area": "Partial avatar upload/link and refreshed return lack explicit recovery",
+      "change": "Retain acknowledged uploads for explicit link retry. Check the authoritative profile after an uncertain PATCH before permitting another mutation. Separate confirmed Save from read-refresh errors; refresh only the matching Home account and originating Profile. Cancel remains actionable; no automatic replay."
+    },
+    {
+      "id": "PRF-049",
+      "area": "Avatar edit target, image fallback and media state hierarchy are incomplete",
+      "change": "Keep the Figma rounded avatar/orange badge; make the full image a minimum48px semantic button with one label. Add robust initials fallback and scrollable themed media states. Check eleven configurations including compact/landscape/notches/keyboard and100–200% text."
+    }
+  ],
+  "preserved_original_findings": 484,
+  "total_findings": 487,
+  "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started."
+}

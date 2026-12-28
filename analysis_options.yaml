@@ -11,6 +11,8 @@ analyzer:
     invalid_assignment: error
     missing_return: error
   exclude:
+    # Historical snapshots and one-off visual capture harnesses, not app code.
+    - "docs/ui-audit/**"
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - "**/*.di.config.dart"

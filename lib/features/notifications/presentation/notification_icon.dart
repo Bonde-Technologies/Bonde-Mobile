@@ -9,12 +9,21 @@ import '../data/notification_item.dart';
 /// generic title just because a word appears inside another.
 String notificationIconAsset(NotificationItem item) {
   final title = item.title.toLowerCase();
-
   if (title.contains('fail') ||
       title.contains('declin') ||
       title.contains('reject')) {
     return 'assets/icons/notification/failure.png';
   }
+  if (RegExp(r'\b(price|cost)\b').hasMatch(title)) {
+    return 'assets/icons/notification/chart.png';
+  }
+  if (RegExp(r'\bsecurity\b').hasMatch(title)) {
+    return 'assets/icons/notification/security.png';
+  }
+  if (RegExp(r'\b(completed|complete)\b').hasMatch(title)) {
+    return 'assets/icons/notification/check.png';
+  }
+
   if (title.contains('renew')) {
     return 'assets/icons/notification/renewal.png';
   }

@@ -1,0 +1,93 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 390x844
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 390x844
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Reminder scheduled": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart:67:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart line 67
+The test description was:
+  390 payment reminder dialogs
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +6 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+00:03 +6 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs [E]
+  Test failed. See exception logs above.
+  The test description was: 390 payment reminder dialogs
+
+00:03 +7 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+00:03 +8 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched
+00:03 +9 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+00:03 +10 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+00:04 +11 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Reminder scheduled": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart:67:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart line 67
+The test description was:
+  320200 payment reminder dialogs
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +11 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+00:04 +11 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs [E]
+  Test failed. See exception logs above.
+  The test description was: 320200 payment reminder dialogs
+
+00:04 +11 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+00:04 +12 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+00:04 +13 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+00:04 +14 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/05-biometrics-setup_test.dart: after setup 844x390-notched-text200
+00:04 +15 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 orders error
+00:04 +16 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 reminders error
+00:05 +17 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 orders empty
+00:05 +18 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 390 reminders empty
+00:05 +19 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 purchase history
+00:05 +20 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 selected order link
+00:05 +21 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 service receipt PENDING
+00:06 +22 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 service receipt SUCCEEDED
+00:06 +23 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 service receipt FAILED
+00:06 +24 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 bill approval review
+00:06 +25 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 subscription assistance NEW
+00:07 +26 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 subscription assistance RENEW
+00:07 +27 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 scheduled reminders
+00:07 +28 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 orders loading
+00:07 +29 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 reminders loading
+00:07 +30 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 orders error
+00:07 +31 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 reminders error
+00:07 +32 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 orders empty
+00:08 +33 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_current_test_test.dart: 320200 reminders empty
+00:08 +34 -2: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 320200 payment reminder dialogs
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/sweep/33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart: 390 payment reminder dialogs

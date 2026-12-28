@@ -1,0 +1,45 @@
+{
+  "baseline": "f7b3fc1",
+  "sources": {
+    "lib/features/transactions/data/transaction_record.dart": {
+      "sha256": "a992e2beca69ff660eceef9942ffcc9030b5e6660bddee0bc5820cb3950bfa72",
+      "archive_sha256": "773dde893b728d6c5a4b4343d3e90b0ba06329be7e0ba9cd4afb22154cf1c83f"
+    },
+    "lib/features/transactions/data/transactions_repository.dart": {
+      "sha256": "b0e8433557033b54cb0b2a7361e522c7cc396d929b6e095d718b9e1647f7deae",
+      "archive_sha256": "e629dffb78d54b04dc201d7b2b92a21f85e044061b439f371f73ce1df67379f9"
+    },
+    "lib/features/transactions/data/transaction_filter.dart": {
+      "sha256": "f6eaec2c540a4919cd1e1135ad81632ee25d9d49ccfb948ba959c43582893e08",
+      "archive_sha256": "f6eaec2c540a4919cd1e1135ad81632ee25d9d49ccfb948ba959c43582893e08"
+    },
+    "lib/features/transactions/presentation/transactions_screen.dart": {
+      "sha256": "d5910db7cea6cad22bce66d13c2026ade1f0a42b961c01b093826ef6717cfe55",
+      "archive_sha256": "edec0a17f5d33de9d763fb4e5f673565a5bf0e867d2b09397431b102b2578e8c"
+    },
+    "lib/features/transactions/presentation/transaction_detail_screen.dart": {
+      "sha256": "23d7cfffa69a39cb6fc68f909be59d827582f3d1fd2ecbd4995352fac1b773c1",
+      "archive_sha256": "4e202cd6d298f08dcf9b9cc3828431eeb9979a5ffc9b87ca19ecc9109cf50406"
+    },
+    "lib/features/transactions/presentation/transaction_skeletons.dart": {
+      "sha256": "d33c0f73ab31df43784ce0c53c381ef1db0a24e5351a22a0c66ed737f7ed22f2",
+      "archive_sha256": "ae372881989cfdd577a79650dc2819532bb2c7e3f69a2522318e14c278d25fe4"
+    },
+    "lib/features/transactions/presentation/transaction_receipt_screen.dart": {
+      "sha256": "34a4b650934f2997486ea3bd32ee37f55d0604e964ba0ac128a2256a9d923099",
+      "archive_sha256": "0cbe03d6577c4d6311bc63a3be4bf68865504c49920416bb95f1c72038a7b844"
+    },
+    "lib/features/transactions/presentation/transaction_filter_bottom_sheet.dart": {
+      "sha256": "0e83e31b9ddce5683b3ea42f43a6d016c7117c8c83f7983d38ac955db0ff7fc8",
+      "archive_sha256": "d0d988f222af79d12a194671fcfd49853f1beae54f4a04e53bf4be294d82b904"
+    },
+    "lib/features/transactions/presentation/receipt_exporter.dart": {
+      "sha256": "0b01a20b819093584ae90910706189fe03288aa82cca35b7deb8c51726b1f4bf",
+      "archive_sha256": "0b01a20b819093584ae90910706189fe03288aa82cca35b7deb8c51726b1f4bf"
+    },
+    "lib/features/transactions/presentation/transaction_style.dart": {
+      "sha256": "4c24d7c8703294a0a39f83a9d92cd8e82162af7ca6c326d7c8d3cafad42f225e",
+      "archive_sha256": "f6f4cd4c35e2341ca11120dcf63069bed6b50f16762b8de1022ed286d0b24c44"
+    }
+  }
+}

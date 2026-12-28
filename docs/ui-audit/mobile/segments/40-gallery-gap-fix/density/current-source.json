@@ -1,0 +1,9 @@
+{
+  "lib/core/theme/app_theme.dart": "548a4841cca94dcc4d7bcb5652f439044d55055ffb74c69d7a99440a4261a44d",
+  "lib/core/utils/responsive.dart": "322ac927a5df39c454dd1a9599dd8d75b1ab33699bb1c022f11f5175c6572a5b",
+  "test/core/widgets/bonde_balance_card_test.dart": "e56d5ea1abc7d3c38e99b2812a8e09bee763a076979640f3332f8d7b28cde1ab",
+  "test/core/widgets/bonde_calendar_picker_dialog_test.dart": "d60a5f26f99e63625993407de2909d99d803eaac8ff0a7d157a38d1ca2c7a30d",
+  "test/core/widgets/bonde_insight_header_test.dart": "5eafade89bd9c840af19049d5db1d607d62f193dd513cea5757ac0e60d5f1390",
+  "test/core/widgets/bonde_talk_card_test.dart": "1c420638cb0c2adde6afaeee48d27370e142993ce1ad1aa52465fb84d08b9b7b",
+  "test/core/widgets/compact_layout_test.dart": "0804b9e4c3a8e6b89ccfa6e08f83961d3b8528999771bbbd680fd451804bd655"
+}

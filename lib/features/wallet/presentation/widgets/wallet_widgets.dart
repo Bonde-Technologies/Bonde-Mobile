@@ -1,37 +1,115 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../../core/di/di.dart';
+import '../../../../core/services/ui_feedback_service.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/bonde_button.dart';
-import '../../../../core/widgets/bonde_detail_row.dart';
+import '../../../../core/widgets/bonde_snackbar.dart';
+import '../../../approvals/presentation/approval_action_owner.dart';
+import '../wallet_ownership.dart';
 
 class WalletPanel extends StatelessWidget {
-  const WalletPanel({super.key, required this.child, this.color, this.border});
+  const WalletPanel({
+    super.key,
+    required this.child,
+    this.color,
+    this.border,
+    this.padding = const EdgeInsets.all(16),
+  });
+  final EdgeInsetsGeometry padding;
   final Widget child;
   final Color? color;
   final BorderSide? border;
   @override
   Widget build(BuildContext context) => Material(
-    color: color ?? Brand.surfaceContainer,
+    color: color ?? const Color(0xFF1B1B1D),
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-      side: border ?? BorderSide.none,
+      borderRadius: BorderRadius.circular(16),
+      side: border ?? const BorderSide(color: Color(0xFF232225)),
     ),
     child: SizedBox(
       width: double.infinity,
-      child: Padding(padding: EdgeInsets.all(context.dsW(20)), child: child),
+      child: Padding(padding: padding, child: child),
     ),
   );
 }
 
 class WalletDetailRow extends StatelessWidget {
   const WalletDetailRow(this.label, this.value, {super.key, this.copy = false});
-  final String label;
-  final String value;
+  final String label, value;
   final bool copy;
+  Future<void> _copy(BuildContext context) async {
+    final owner = ApprovalActionOwner(context);
+    try {
+      if (!owner.active) return;
+      await Clipboard.setData(ClipboardData(text: value));
+      if (owner.active) {
+        getIt<UiFeedbackService>().showSnackBar(
+          '$label copied',
+          type: FeedbackType.success,
+        );
+      }
+    } finally {
+      owner.dispose();
+    }
+  }
+
   @override
-  Widget build(BuildContext context) =>
-      BondeDetailRow(label: label, value: value, copy: copy);
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    child: LayoutBuilder(
+      builder: (context, bounds) {
+        final labelText = Text(
+          label,
+          style: const TextStyle(fontSize: 12, color: Brand.onSurfaceVariant),
+        );
+        final valueText = Text(
+          value,
+          textAlign: MediaQuery.textScalerOf(context).scale(1) > 1.3
+              ? TextAlign.start
+              : TextAlign.end,
+          style: const TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+          ),
+        );
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: MediaQuery.textScalerOf(context).scale(1) > 1.3
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        labelText,
+                        const SizedBox(height: 6),
+                        valueText,
+                      ],
+                    )
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 3, child: labelText),
+                        const SizedBox(width: 12),
+                        Flexible(flex: 4, child: valueText),
+                      ],
+                    ),
+            ),
+            if (copy)
+              IconButton(
+                tooltip: 'Copy $label',
+                onPressed: () => _copy(context),
+                icon: const Icon(Icons.copy_outlined, size: 18),
+              ),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Money entry shared by funding and withdrawals; the stored value is an
@@ -102,10 +180,6 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
             children: [
               Column(
                 children: [
-                  if (widget.header != null) ...[
-                    widget.header!,
-                    const SizedBox(height: 20),
-                  ],
                   WalletPanel(
                     child: Column(
                       children: [
@@ -114,16 +188,18 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                           style: const TextStyle(color: Brand.onSurfaceVariant),
                         ),
                         const SizedBox(height: 8),
-                        FittedBox(
-                          child: Text(
-                            MoneyFormatter.format(
-                              _amount,
-                              prefix: MoneyFormatter.prefixFor(widget.currency),
-                            ),
-                            style: const TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        Text(
+                          MoneyFormatter.format(
+                            _amount,
+                            prefix: widget.currency == 'USD'
+                                ? r'$'
+                                : MoneyFormatter.prefixFor(widget.currency),
+                          ),
+                          style: const TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 20,
+                            height: 1.3,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
@@ -138,14 +214,26 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                         children: [50, 100, 500, 1000, 5000, 10000]
                             .map(
                               (value) => SizedBox(
-                                width: (size.maxWidth - 20) / 3,
+                                width:
+                                    MediaQuery.textScalerOf(context).scale(1) >
+                                        1.3
+                                    ? (size.maxWidth - 10) / 2
+                                    : (size.maxWidth - 20) / 3,
                                 child: OutlinedButton(
                                   style: OutlinedButton.styleFrom(
-                                    backgroundColor: Brand.surfaceContainer,
-                                    disabledBackgroundColor:
-                                        Brand.surfaceContainer,
-                                    foregroundColor: Brand.onSurface,
-                                    disabledForegroundColor: Brand.onSurface,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 10,
+                                    ),
+                                    minimumSize: const Size(44, 44),
+                                    backgroundColor: const Color(0xFF1B1B1D),
+                                    disabledBackgroundColor: const Color(
+                                      0xFF1B1B1D,
+                                    ),
+                                    foregroundColor: const Color(0xFFFFFFFF),
+                                    disabledForegroundColor: const Color(
+                                      0xFF515153,
+                                    ),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
@@ -159,14 +247,19 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                                   onPressed: widget.busy
                                       ? null
                                       : () => setState(() => _value = '$value'),
-                                  child: FittedBox(
-                                    child: Text(
-                                      MoneyFormatter.format(
-                                        '$value',
-                                        prefix: MoneyFormatter.prefixFor(
-                                          widget.currency,
-                                        ),
-                                      ),
+                                  child: Text(
+                                    MoneyFormatter.format(
+                                      '$value',
+                                      prefix: widget.currency == 'USD'
+                                          ? r'$'
+                                          : MoneyFormatter.prefixFor(
+                                              widget.currency,
+                                            ),
+                                    ),
+                                    style: const TextStyle(
+                                      fontFamily: 'Inter',
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                   ),
                                 ),
@@ -175,14 +268,18 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                             .toList(),
                       ),
                     ),
+                  if (widget.header != null) ...[
+                    const SizedBox(height: 16),
+                    widget.header!,
+                  ],
                 ],
               ),
               Column(
                 children: [
                   const SizedBox(height: 24),
                   BondeButton.primary(
-                    label: 'Continue',
-                    isLoading: widget.busy,
+                    label: widget.busy ? 'Please wait…' : 'Continue',
+                    borderRadius: 28,
                     onPressed:
                         widget.busy || !RegExp(r'[1-9]').hasMatch(_amount)
                         ? null
@@ -207,15 +304,32 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                                 ),
                                 child: FilledButton(
                                   style: FilledButton.styleFrom(
-                                    backgroundColor: Brand.surfaceContainer,
-                                    disabledBackgroundColor:
-                                        Brand.surfaceContainer,
-                                    foregroundColor: Brand.onSurface,
-                                    disabledForegroundColor: Brand.onSurface,
+                                    backgroundColor: const Color(0xFF737373),
+                                    disabledBackgroundColor: const Color(
+                                      0xFFB5B5B5,
+                                    ),
+                                    foregroundColor: const Color(0xFFFFFFFF),
+                                    disabledForegroundColor: const Color(
+                                      0xFF515153,
+                                    ),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8),
                                     ),
-                                    minimumSize: const Size(0, 52),
+                                    minimumSize: Size(
+                                      44,
+                                      (MediaQuery.textScalerOf(
+                                                context,
+                                              ).scale(34.8) +
+                                              16)
+                                          .clamp(52.0, double.infinity),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                      vertical: 8,
+                                    ),
+                                    textStyle: const TextStyle(
+                                      fontFamily: 'Geist',
+                                    ),
                                   ),
                                   onPressed: widget.busy
                                       ? null
@@ -239,7 +353,7 @@ class _WalletAmountEntryState extends State<WalletAmountEntry> {
                                               Text(
                                                 _letters[key]!,
                                                 style: const TextStyle(
-                                                  color: Brand.onSurfaceVariant,
+                                                  color: Color(0xFFFFFFFF),
                                                   fontSize: 9,
                                                   letterSpacing: 1.5,
                                                 ),
@@ -305,3 +419,68 @@ Future<T?> showWalletSheet<T>(
     ),
   ),
 );
+
+/// One sheet result, shared by the close affordance and every content action.
+/// The caller's action owner waits for the reverse transition before continuing.
+Future<T?> showWalletActionSheet<T>(
+  BuildContext context,
+  Widget Function(ValueChanged<T?> close) content,
+) {
+  var closed = false;
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    builder: (sheetContext) {
+      void close(T? result) {
+        if (closed ||
+            !sheetContext.mounted ||
+            ModalRoute.of(sheetContext)?.isCurrent != true) {
+          return;
+        }
+        closed = true;
+        Navigator.of(sheetContext).pop(result);
+      }
+
+      return WalletSessionGuard(
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Color(0xFF1B1B1D),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            16,
+            24,
+            24 + MediaQuery.viewInsetsOf(sheetContext).bottom,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    tooltip: 'Close',
+                    onPressed: () => close(null),
+                    style: IconButton.styleFrom(
+                      backgroundColor: const Color(0xFF29292B),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    icon: const Icon(Icons.close, size: 18),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                content(close),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

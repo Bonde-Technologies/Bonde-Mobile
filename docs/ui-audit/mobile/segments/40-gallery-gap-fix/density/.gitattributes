@@ -1,0 +1,3 @@
+# Preserve raw tool output and original baseline sources verbatim.
+checks/*.log -whitespace
+before-source/*.txt -whitespace

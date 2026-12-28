@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Home(Filled open)",
+    "layer": {
+      "ids": [
+        "tree-grid-row-container",
+        "layers-panel-expand-caret",
+        "tree-grid-row-content",
+        "2095:29196-layers-panel-row"
+      ],
+      "level": "0"
+    }
+  },
+  {
+    "name": "Streaming purchase",
+    "layer": {
+      "ids": [
+        "tree-grid-row-container",
+        "layers-panel-expand-caret",
+        "tree-grid-row-content",
+        "2095:29045-layers-panel-row"
+      ],
+      "level": "0"
+    }
+  },
+  {
+    "name": "AI multi option scenerio",
+    "layer": {
+      "ids": [
+        "tree-grid-row-container",
+        "layers-panel-expand-caret",
+        "tree-grid-row-content",
+        "2158:18994-layers-panel-row"
+      ],
+      "level": "0"
+    }
+  },
+  {
+    "name": "AI multi option scenerio(details)",
+    "layer": {
+      "ids": [
+        "tree-grid-row-container",
+        "layers-panel-expand-caret",
+        "tree-grid-row-content",
+        "2158:19151-layers-panel-row"
+      ],
+      "level": "0"
+    }
+  }
+]

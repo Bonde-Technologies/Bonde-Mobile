@@ -1,0 +1,19 @@
+{
+  "source": "Explicit user reply in this chat,2026-12-27",
+  "canonical_host": "www.usebonde.com",
+  "scheme": "https",
+  "host_scope": "www_only_no_apex_no_staging",
+  "path_scope": "read_only",
+  "fallback": "website",
+  "implementation_status": "not_started_pre_release_preparation_ready",
+  "notes": [
+    "User supplied an http hyperlink; verification/association is recorded as HTTPS as required by both platforms.",
+    "No debug certificate is authorized for the production association.",
+    "Exact URL allowlist and fallback page implementation will be documented with the implementation; no wildcard claim or auth/payment callback has been approved.",
+    "Existing same-session restoration and fresh-login destination discard remain unchanged.",
+    "User clarified no Apple/Google deployment yet. Store-console sign-in,account enrollment and publication are not prerequisites for local URL/fallback preparation; actual signed-build association verification remains deferred."
+  ],
+  "release_stage": "pre_release_no_Apple_or_Google_store_deployment",
+  "identity_validation": "deferred_until_signed_build_validation",
+  "console_sign_in_required_now": false
+}

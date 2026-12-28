@@ -56,6 +56,7 @@ dependencies:
   logger: ^2.8.0
   path_provider: ^2.1.6
   intl: ^0.20.2
+  timezone: ^0.11.1
   web_socket_channel: ^3.0.3
   hive: ^2.2.3
   hive_flutter: ^1.1.0
@@ -71,6 +72,7 @@ dependencies:
   webview_flutter: ^4.14.1
   record: ^7.2.0
   file_picker: ^13.4.1
+  vector_graphics: ^1.1.20
 
 dev_dependencies:
   flutter_test:
@@ -127,6 +129,9 @@ flutter:
     - assets/logo/
 
   fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
     - family: Geist
       fonts:
         - asset: assets/fonts/Geist-Variable.ttf
@@ -168,14 +173,14 @@ flutter_launcher_icons:
   adaptive_icon_foreground_inset: 8
   background_color_ios: "#FFF8DC"
 
-# Native launch surface stays plain; Flutter owns the branded splash animation.
-# Regenerate with `dart run flutter_native_splash:create`.
+# Native launch shares the orange gradient; Flutter owns the branded entrance.
+# Regenerate with `bash tool/regenerate_entry_splash.sh`.
 flutter_native_splash:
-  color: "#23030A"
+  background_image: assets/images/background/splash-gradient.png
   android: true
   ios: true
   web: false
   image_ios: assets/logo/launch-transparent.png
   android_12:
     image: assets/logo/launch-transparent.png
-    color: "#23030A"
+    color: "#FF5500"

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-28",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "application_baseline": "573d9a63",
+  "authorization": "Let’s merge the mobile branch into staging and then main too. Use local checks since GitHub Actions is suspended, update the audit, and keep signing and deployment deferred.",
+  "github_actions": "suspended_user_authorized_local_checks",
+  "local_checks": {
+    "flutter_version": "3.44.1",
+    "dart_version": "3.12.1",
+    "offline_dependencies": "passed",
+    "code_generation": "passed; tracked outputs identical",
+    "analysis": "No issues found; exit0",
+    "full_suite_passed": 2153,
+    "full_suite_conditional_skips": 2,
+    "full_suite_exit": 0,
+    "session_override_tests_passed": 3,
+    "session_override_exit": 0,
+    "environment_and_build_dry_run_tests": 26,
+    "unsigned_flutter_bundle": "passed; exit0",
+    "framework_and_cli_completion": "Both explicitly recorded; no prior unknown CLI exit reused"
+  },
+  "product_changes": "None. Existing test-helper import ordering corrected and the stale CI passcode-test name selector aligned with the current test title. No app/UI/native configuration, triggers or signing/deployment changes.",
+  "isolation": "Tracked source plus imported audit Dart fixtures in a disposable copy; placeholder .env with unused localhost API. All original environment and signing files untouched.",
+  "coverage": "Complete existing Flutter suite with coverage; no new screen capture or native/provider run.",
+  "historical_audit": {
+    "findings_preserved": 499,
+    "density_and_gallery_hashes_checked": 13232,
+    "prior_current_pngs": 6564,
+    "frozen_verifier_limit": "The density verifier pins the historical website HEAD/checklist; verification here checks preserved immutable hashes and recorded baseline checklist without rewriting that historical manifest."
+  },
+  "deferred": [
+    "Six native/provider validation groups",
+    "Three release gates including signing, associations and deployment",
+    "All real-provider/device/store acceptance not exercised by local tests"
+  ],
+  "signing": "deferred",
+  "deployment": "deferred",
+  "native_packages_created": false,
+  "app_installed_or_uploaded": false,
+  "merge_sequence": [
+    "Feature branch to staging via pull request",
+    "Staging to main via pull request using the same verified source tree"
+  ],
+  "merge_execution": "GitHub pull-request merge events are the authoritative execution record; links recorded before integration where available.",
+  "staging_pull_request": "https://github.com/pappycoder/Bonde-Mobile/pull/20"
+}

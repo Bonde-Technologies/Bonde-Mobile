@@ -1,0 +1,4 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/17-unified-banking-details/harness/baseline_repro_test.dart
+00:00 +0: archived BVN details ignore the profile name while only prefilling phone
+00:06 +1: archived Banking opens its own all-in-one bank form
+00:08 +2: All tests passed!

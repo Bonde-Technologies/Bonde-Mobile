@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -66,7 +67,11 @@ class ChatsRepository {
     final summary = (await api.get<Map<String, dynamic>>(
       '/billing/summary',
     )).data!;
-    return Map<String, dynamic>.from(summary['credits'] as Map);
+    return {
+      ...Map<String, dynamic>.from(summary['credits'] as Map),
+      'accountPlan': summary['plan'],
+      'welcomeAllowance': summary['welcomeAllowance'],
+    };
   }
 
   Future<List<ChatSummary>> history({String? query}) async {
@@ -91,6 +96,10 @@ class ChatsRepository {
     }
     return items;
   }
+
+  Future<String?> title(String chatId) async =>
+      (await api.get<Map<String, dynamic>>('/chats/$chatId')).data?['title']
+          as String?;
 
   Future<String> create(String query) async =>
       (await api.post<Map<String, dynamic>>(
@@ -172,8 +181,17 @@ class ChatsRepository {
     String chatId,
     String name,
     String type,
-    Uint8List bytes,
-  ) async {
+    Uint8List bytes, {
+    bool Function()? mayContinue,
+    CancelToken? cancelToken,
+  }) async {
+    void guard() {
+      if (!(mayContinue?.call() ?? true)) {
+        throw StateError('Attachment action cancelled');
+      }
+    }
+
+    guard();
     final limit = type == 'audio/mp4' ? 1024 * 1024 : 5 * 1024 * 1024;
     if (bytes.isEmpty || bytes.length > limit) {
       throw const FormatException(
@@ -182,28 +200,35 @@ class ChatsRepository {
     }
     final signed = (await api.post<Map<String, dynamic>>(
       '/chats/$chatId/files/upload-url',
+      cancelToken: cancelToken,
       data: {'name': name, 'contentType': type, 'size': bytes.length},
       showProcessing: false,
     )).data!;
     try {
+      guard();
       // Signed object uploads never receive the Bonde bearer token.
       await _uploadClient.put<dynamic>(
         signed['uploadUrl'] as String,
         data: Stream.value(bytes),
+        cancelToken: cancelToken,
         options: Options(
           headers: {'Content-Type': type, 'Content-Length': bytes.length},
           sendTimeout: const Duration(seconds: 45),
           receiveTimeout: const Duration(seconds: 45),
         ),
       );
+      guard();
       final file = (await api.post<Map<String, dynamic>>(
         '/chats/$chatId/files/${signed['id']}/complete',
+        cancelToken: cancelToken,
         showProcessing: false,
       )).data!;
       return ChatFile.fromJson(file);
     } catch (_) {
       try {
-        await removeFile(chatId, signed['id'] as String);
+        if (mayContinue?.call() ?? true) {
+          await removeFile(chatId, signed['id'] as String);
+        }
       } catch (_) {}
       rethrow;
     }
@@ -224,6 +249,9 @@ class ChatsRepository {
             '/chats/$chatId/files/$fileId/download-url',
           )).data!['signedUrl']
           as String;
+
+  bool hasPendingTurn(String messageId) =>
+      _turns.containsKey(messageId) && !_failed.contains(messageId);
 
   Future<ChatMessage> respond(String chatId, String messageId) async {
     final pending = _turns[messageId];

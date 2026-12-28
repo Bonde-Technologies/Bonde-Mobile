@@ -143,7 +143,7 @@ void main() {
   });
 
   test(
-    'a load failure with data preserves the list and surfaces the error',
+    'a failed tab load preserves only records that match the selected status',
     () async {
       when(() => repo.list(page: 1, pageSize: 20, filter: null)).thenAnswer(
         (_) async => _page(<ApprovalItem>[sampleApproval(id: 'a1')]),
@@ -159,7 +159,7 @@ void main() {
 
       final state = cubit.state as ApprovalCenterLoaded;
       expect(state.error, 'Offline');
-      expect(state.items, hasLength(1));
+      expect(state.items, isEmpty);
     },
   );
 }

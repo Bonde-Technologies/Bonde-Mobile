@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-
 import '../constants/endpoints.dart';
 import '../storage/token_storage.dart';
+import 'request_session.dart';
 
 /// Single-flight access-token refresh.
 ///
@@ -16,6 +16,7 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
     required this._tokenStorage,
     this.onSessionExpired,
     this.onTokensRefreshed,
+    this.sessionEpoch,
   });
 
   final Dio _refreshDio;
@@ -28,7 +29,8 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
   /// kept in step with storage.
   final Future<void> Function()? onTokensRefreshed;
 
-  Future<void>? _refreshing;
+  final Object? Function()? sessionEpoch;
+  final Map<Object?, Future<void>> _refreshing = {};
 
   @override
   Future<void> onError(
@@ -40,38 +42,66 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
         _isPasscodeRejection(err)) {
       return handler.next(err);
     }
-    final failedAuthorization = err.requestOptions.headers['Authorization'];
+    final request = err.requestOptions;
+    final failedAuthorization = request.headers['Authorization'];
     try {
+      checkRequestSession(request, sessionEpoch);
       final currentToken = await _tokenStorage.readAccessToken();
+      checkRequestSession(request, sessionEpoch);
       // Queued 401s can arrive after a previous request already rotated tokens.
       if (failedAuthorization == null ||
           currentToken == null ||
           failedAuthorization == 'Bearer $currentToken') {
-        await (_refreshing ??= _refreshTokens().whenComplete(
-          () => _refreshing = null,
-        ));
+        final epoch = request.extra[requestSessionEpoch];
+        await (_refreshing[epoch] ??= _refreshTokens(request).whenComplete(() {
+          _refreshing.remove(epoch);
+        }));
+        checkRequestSession(request, sessionEpoch);
       }
     } on DioException catch (failure) {
+      try {
+        checkRequestSession(request, sessionEpoch);
+      } on DioException catch (retired) {
+        return handler.next(retired);
+      }
+      if (failure.type == DioExceptionType.cancel) return handler.next(failure);
       // A network/server outage is retryable and must not sign the user out.
       if (failure.response?.statusCode == 400 ||
           failure.response?.statusCode == 401 ||
           failure.response?.statusCode == 403 ||
           failure.error is FormatException) {
-        await _tokenStorage.clearAll();
-        await onSessionExpired?.call();
+        final retired = await _expire(request);
+        if (retired != null) return handler.next(retired);
       }
       return handler.next(err);
     }
     try {
       return handler.resolve(await _retry(err.requestOptions));
     } on DioException catch (failure) {
+      try {
+        checkRequestSession(request, sessionEpoch);
+      } on DioException catch (retired) {
+        return handler.next(retired);
+      }
       // Retried requests may fail independently of a successful token refresh.
       if (failure.response?.statusCode == 401 &&
           !_isPasscodeRejection(failure)) {
-        await _tokenStorage.clearAll();
-        await onSessionExpired?.call();
+        final retired = await _expire(request);
+        if (retired != null) return handler.next(retired);
       }
       return handler.next(failure);
+    }
+  }
+
+  Future<DioException?> _expire(RequestOptions owner) async {
+    try {
+      checkRequestSession(owner, sessionEpoch);
+      await _tokenStorage.clearAll();
+      checkRequestSession(owner, sessionEpoch);
+      await onSessionExpired?.call();
+      return null;
+    } on DioException catch (retired) {
+      return retired;
     }
   }
 
@@ -99,8 +129,10 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
             ).hasMatch(message));
   }
 
-  Future<void> _refreshTokens() async {
+  Future<void> _refreshTokens(RequestOptions owner) async {
+    checkRequestSession(owner, sessionEpoch);
     final refreshToken = await _tokenStorage.readRefreshToken();
+    checkRequestSession(owner, sessionEpoch);
     if (refreshToken == null || refreshToken.isEmpty) {
       throw DioException(
         requestOptions: RequestOptions(path: ''),
@@ -114,6 +146,7 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
       data: <String, dynamic>{'refreshToken': refreshToken},
     );
 
+    checkRequestSession(owner, sessionEpoch);
     final data = response.data ?? const <String, dynamic>{};
     final rawAccess =
         data['accessToken'] ?? data['access_token'] ?? data['token'];
@@ -141,6 +174,7 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
         error: 'Session changed during refresh',
       );
     }
+    checkRequestSession(owner, sessionEpoch);
     await _tokenStorage.saveTokens(
       accessToken: access,
       refreshToken: refresh ?? refreshToken,
@@ -149,11 +183,14 @@ class TokenRefreshInterceptor extends QueuedInterceptor {
     // Storage is the source of truth; without this the cubit keeps serving
     // the pre-refresh AuthSessionData, so `expiry` goes permanently stale
     // and `isExpired` latches true.
+    checkRequestSession(owner, sessionEpoch);
     await onTokensRefreshed?.call();
   }
 
   Future<Response<dynamic>> _retry(RequestOptions options) async {
+    checkRequestSession(options, sessionEpoch);
     final token = await _tokenStorage.readAccessToken();
+    checkRequestSession(options, sessionEpoch);
     final retryOptions = options.copyWith(
       headers: <String, dynamic>{
         ...options.headers,

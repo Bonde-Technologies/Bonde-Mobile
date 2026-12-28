@@ -1,0 +1,16 @@
+{
+  "outer_exec_exit": 143,
+  "flutter_subprocess_results": [
+    {
+      "batch": 7,
+      "exit_code": 0,
+      "passed_cases": 316
+    },
+    {
+      "batch": 8,
+      "exit_code": 0,
+      "passed_cases": 253
+    }
+  ],
+  "evidence": "tail-results.json and both complete All tests passed footers were written before the outer session closed. Preserve outer and child statuses separately."
+}

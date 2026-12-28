@@ -1,0 +1,134 @@
+{
+  "segment": "Service-order details and subscription assistance",
+  "local_date": "2026-12-27",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline_commit": "ef1a64f",
+  "status": "implemented_pending_visual_native_provider_review_with_reference_exceptions",
+  "review": "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+  "canonical_findings": 475,
+  "all_472_prior_objects_exact": true,
+  "finding_ids": [
+    "AI-041",
+    "AI-042",
+    "AI-043",
+    "AI-035",
+    "AI-036"
+  ],
+  "reference_scope": "related_patterns_only_dedicated_service_and_reminder_frames_not_identified",
+  "references": [
+    {
+      "node": "1371:24989",
+      "name": "Reopened chat · Purchase in progress",
+      "scope": "Related status/date/panel hierarchy only;not a bill order detail frame.",
+      "evidence": "reference/purchase-progress-figma.png",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1371-24989"
+    },
+    {
+      "node": "2095:29045",
+      "name": "Streaming purchase",
+      "scope": "Related streaming review hierarchy only;assisted offers have no verified price or activation.",
+      "evidence": "reference/streaming-2095-29045.png",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2095-29045"
+    }
+  ],
+  "contracts": [
+    "Bonde-Backend/src/modules/finance/service-purchases.service.ts orderView supplies quote,providerTransactionId,rechargeToken,createdAt,confirmedAt.",
+    "Backend FAILED settlement releases the reserved total transactionally;existing failure wording is retained. No live settlement was invoked.",
+    "Subscription catalog supplies exact official destinations;price and activation remain unverified. No official page,OAuth or real checkout was opened."
+  ],
+  "limitations": [
+    "Related Figma patterns only;no dedicated service-order/reminder frame identified in the inspected AI layer inventory.",
+    "Synthetic repositories and real widget/font renders;not physical Android/iOS,OS keyboard or native WebView evidence.",
+    "Payment/passcode/idempotency rules remain;no server,provider,account or real reminder was mutated.",
+    "C02 is only scoped partial;C03/C04/C05 and INT-009 retain native/provider/design/signing/deployment gates.",
+    "No release signing verification,store setup,association publication,push or deployment."
+  ],
+  "checks": {
+    "baseline-regressions": {
+      "log": "checks/baseline-regressions.log",
+      "last_line": "  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/baseline_regressions_test.dart: receipt refresh uses the returned quote for the same order",
+      "expected": "Four assertion failures reproduce baseline gaps;no compile/load failure. Current equivalents pass in the affected suite."
+    },
+    "new-regressions": {
+      "log": "checks/new-regressions.log",
+      "last_line": "00:04 +21: All tests passed!"
+    },
+    "focused-tests": {
+      "log": "checks/focused-tests.log",
+      "last_line": "00:06 +74: All tests passed!"
+    },
+    "handoff-final-tests": {
+      "log": "checks/handoff-final-tests.log",
+      "last_line": "00:04 +82: All tests passed!"
+    },
+    "before-captures": {
+      "log": "checks/before-captures.log",
+      "last_line": "00:31 +111: All tests passed!"
+    },
+    "after-captures": {
+      "log": "checks/after-captures.log",
+      "last_line": "00:35 +111: All tests passed!"
+    },
+    "reminder-before-captures": {
+      "log": "checks/reminder-before-captures.log",
+      "last_line": "00:06 +11: All tests passed!"
+    },
+    "reminder-after-captures": {
+      "log": "checks/reminder-after-captures.log",
+      "last_line": "00:10 +11: All tests passed!"
+    },
+    "affected-tests": {
+      "log": "checks/affected-tests.log",
+      "last_line": "00:51 +416: All tests passed!",
+      "includes": "All24 new service-management regressions plus AI,routing and notification tests. Suites overlap;do not sum counts."
+    },
+    "analysis": {
+      "log": "checks/analysis.log",
+      "last_line": "No issues found! (ran in 3.3s)"
+    },
+    "android-build": {
+      "log": "checks/android-build.log",
+      "last_line": "✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk"
+    }
+  },
+  "captures": {
+    "before": 232,
+    "after": 254,
+    "configurations": 11,
+    "manifest": "capture-manifest.json",
+    "gallery": "review.html",
+    "includes": "History,order links,receipt/review/assisted offers/reminder lists and read states;date/time/final confirmation/cancellation. Current bottom controls must be hit-testable."
+  },
+  "source_sha256": {
+    "lib/features/chats/presentation/ai_account_scope.dart": "0fe3f838c6c411da1b9c7028c09030e44ca701ad71b63ebd33e6435fb87b37ba",
+    "lib/features/chats/presentation/service_orders_screen.dart": "6292ef5f17bb5a8ef3b18dc1a9ebfb544a4fc35c22d083e2f044f275060e2852",
+    "lib/features/chats/presentation/service_purchase_screen.dart": "c6e961df59d92dfe3ddac4def5d1199bccfd076c789d2f2c43fff6b6ad27f389",
+    "lib/features/chats/presentation/subscription_reminders_screen.dart": "9fa25d12b6a51a773ebeb556178b6cd40f2e11db374aff13d5eea0f147a51604",
+    "lib/features/chats/presentation/widgets/chat_subscription_card.dart": "297631f376609cc86e33bbb478c169379b3bf53f24a757f53de95969137ed5b8",
+    "lib/features/chats/presentation/widgets/service_order_widgets.dart": "bc07d6332dea1ca987da54ff47af83c79238388f6e4279d79a8408de18019802",
+    "test/features/chats/service_management_test.dart": "484bc55c79a056c17f1e8fe908906eedb56e76eb05d57e27523b26e3518ea452",
+    "test/features/chats/service_purchase_test.dart": "89903a53df9d7ef954173ce6b2eb2b4b1add97039153fba635e0c862f0edd799",
+    "test/features/chats/subscription_assistance_test.dart": "e408cce7557a585582e8084e7ffa2864a81ec11bd624ff987528d8c545564d66"
+  },
+  "reference_sha256": {
+    "ai-layer-inventory.json": "559cd99aeff1c4ff7e44af80e9042fe7906e74f7e695ec12434a10de4b2f7ae5",
+    "purchase-progress-figma.png": "175b53ccd21055959ec5a6a70648dd558073be348a640cd79a3315e3f1fdd60a",
+    "purchase-progress-inspector.txt": "7c684dec1151bba2545f1063e48bdd046b5cdaab8216082dba14806c97f8f091",
+    "streaming-2095-29045.png": "fdff227fabdead3b690364d917a2ebad35f30ec7cbbc1198fdaf883671611988",
+    "streaming-inspector.txt": "836e58460cb8182f477e0b228639e32d761b75127e0ad6b88e29dfe8823c2b53"
+  },
+  "reproduction_commands": {
+    "baseline": "flutter test docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/baseline_regressions_test.dart --name \"order link opens its exact receipt|history discards a late response after account change|receipt refresh uses the returned quote|payment reminder can be cancelled before saving\" --reporter expanded",
+    "before": "flutter test docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/capture_before_test.dart docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/capture_reminder_before_test.dart",
+    "after": "flutter test docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/capture_current_test.dart docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/capture_reminder_current_test.dart --dart-define=PHASE=after --dart-define=AFTER=true",
+    "tests": "flutter test test/features/chats test/core/router test/features/notifications",
+    "analysis": "flutter analyze lib test/features/chats",
+    "development_build": "flutter build apk --debug --flavor dev"
+  },
+  "development_apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "2490e7761469d3578d910e1738ea77d548c9b860d5a2648cebf189ac2d6288d4",
+    "bytes": 253037278
+  }
+}

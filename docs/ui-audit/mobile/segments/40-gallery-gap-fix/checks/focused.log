@@ -1,0 +1,81 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: renders all four tab labels
+00:03 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at the default scale
+00:03 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: tints active tab with brand color and inactive with white
+00:03 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: tints active tab with brand color and inactive with white
+00:03 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at largest text scale
+00:03 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: notifies parent when a tab is tapped
+00:03 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: notifies parent when a tab is tapped
+00:03 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: notifies parent when a tab is tapped
+00:03 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: notifies parent when a tab is tapped
+00:03 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: notifies parent when a tab is tapped
+00:03 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font a taller font makes the button taller
+00:03 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font a taller font makes the button taller
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than <56.0>
+  Actual: <56.0>
+   Which: is not a value greater than <56.0>
+a fixed pixel height would clip the larger label
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart:154:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart line 154
+The test description was:
+  a taller font makes the button taller
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +19 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_bottom_nav_bar_test.dart: fires onActionTap when the center action is tapped
+00:04 +19 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font a taller font makes the button taller [E]
+  Test failed. See exception logs above.
+  The test description was: a taller font makes the button taller
+  
+00:04 +20 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:04 +21 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:04 +22 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:04 +23 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:04 +24 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:04 +25 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:05 +26 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:05 +27 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:06 +28 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:07 +29 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:07 +30 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: shows a skeleton while the list loads
+00:07 +31 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: shows a skeleton while the list loads
+00:07 +32 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: background conceals provider and cannot revive checkout
+00:07 +33 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: shows the empty state for an empty feed
+00:07 +34 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: captured opening lease rejects account revision before mount
+00:07 +35 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: a failed load shows the error view and retries
+00:07 +36 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: a failed load shows the error view and retries
+00:07 +37 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: covering and uncovering checkout does not revive the provider
+00:08 +38 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: typing in search re-queries after the debounce
+00:08 +39 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: typing in search re-queries after the debounce
+00:08 +40 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: failed navigation presents persistent recovery
+00:08 +41 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: an unmatched server search shows no matches, then clears
+00:08 +42 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: the filter sheet applies a status filter server-side
+00:09 +43 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: the rules filter hides non-matching cards client-side
+00:10 +44 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: Expired selects cards whose expiry date has passed
+00:10 +45 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: Reset clears the staged type and status filters
+00:11 +46 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: tapping a card opens the card detail route
+00:11 +47 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: returning from the create wizard refreshes the list
+00:11 +48 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: successful card creation returns to the refreshed list
+00:12 +49 -1: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font a taller font makes the button taller

@@ -1,0 +1,56 @@
+{
+  "baseline_commit": "db0d279",
+  "previous_progress": {
+    "AI-014": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Compact48px product thumbnails,denser separators and explicit review entry replace oversized inline product cards. Images are only sourced server URLs with generic fallback icons. The conversation owns vertical scrolling;removing nested constrained scrolling keeps every review target reachable on short and large-text screens."
+    },
+    "AI-015": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Centered scrollable purchase dialog uses20px corners,12px padding,dark nested specifications,pill primary action and red-tinted Cancel."
+    },
+    "AI-017": {
+      "status": "implemented_with_documented_integration_exception",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Existing retail/flight/subscription/software fields remain structured and sourced. Fare-change/refund policies absent from the payload are not invented. Flight booking/provider fare integration remains unavailable."
+    },
+    "AI-040": null,
+    "AI-039": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "AI quote,product review,bill total and purchase-history monetary text explicitly uses bundled Inter as a fallback for the Naira glyph while preserving actual financial values. Final image inspection also corrected direct FilledButton font inheritance with a scoped Geist14/pill/min48px AI style;labels remain readable and naturally grow with text scale."
+    }
+  },
+  "current_notes": {
+    "AI-014": "Standalone2158:18994 inspected as a distinct frame. Extend the existing conversation-owned scrolling decision to live discoveries:retain separate rows/dividers,remove the nested half-screen list so large-text and short-screen results remain reachable. Existing compact proposal rows retain48px thumbnails.",
+    "AI-015": "Standalone2158:19151 and2095:29045 confirm82px review-only thumbnails and semibold16px title/price. Apply only to in-sheet headers;compact list48px and payment headers64px are preserved. Review headers stack their thumbnail above text below280px available width or above130% text scale,to preserve readable product names and prices.",
+    "AI-017": "Standalone Streaming2095:29045 confirms separate16px semibold subscription attribute values and12px muted labels. Use two equal columns at standard width and stack at narrow widths/large text. Keep sourced totals/currency/terms/renewal consent;missing integrations/fare rules remain explicit.",
+    "AI-040": "Discovery row/surface and View details now open the selected Item details route first. Back restores results;merchant navigation remains explicit,validated HTTPS,and route-current guarded. Duplicate/covered route callbacks cannot push a second destination. No approval or live checkout is fabricated.",
+    "AI-039": "Extend existing Inter fallback to discovery price labels;original baseline screenshot confirms a missing Naira glyph in the live-discovery renderer."
+  },
+  "new_finding": {
+    "id": "AI-040",
+    "segment": "AI",
+    "area": "Discovery selection bypasses sourced item details",
+    "figma": "Standalone multi-option frame2158:18994 leads to a selected-item detail/review surface2158:19151 before a consequential merchant action.",
+    "mobile": "At db0d279 compact ChatDiscoveryCard taps directly push /merchant/item;single-result View details already has a sourced item-details route. Multi-result selection skips that route.",
+    "classification": "implementation_flow_gap",
+    "resolution": "open",
+    "evidence": [
+      "lib/features/chats/presentation/widgets/chat_discovery_card.dart",
+      "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/review.json",
+      "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-18994",
+      "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=2158-19151"
+    ],
+    "note": "Discovery has no approvalId or verified checkout total. Its truthful Item details route must precede the explicit merchant action;do not fabricate approval or automatic purchase."
+  },
+  "canonical_471_sha256": "48e1c4c0d1bd2e7194244928bbcb33f4925d3b967615cc572c9eb96d3e5ee40f",
+  "canonical_472_sha256": "259c5b99c5c874af9040372744276dba880361116b2575390b6a5c4f2cb8de7d",
+  "action_typography_note": "Discovery merchant actions use the app label font and a48px minimum padded target;large labels wrap rather than clipping."
+}

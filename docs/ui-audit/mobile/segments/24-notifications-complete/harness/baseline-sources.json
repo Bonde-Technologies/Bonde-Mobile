@@ -1,0 +1,61 @@
+{
+  "baseline": "292e9e4",
+  "sources": {
+    "lib/features/notifications/notification_cubit.dart": {
+      "sha256": "d52259bb2854a35a6f579a962fda19b90759ba66deeab1944e57cf8b906dffe6",
+      "archive_sha256": "d52259bb2854a35a6f579a962fda19b90759ba66deeab1944e57cf8b906dffe6"
+    },
+    "lib/features/notifications/data/notification_item.dart": {
+      "sha256": "a371d5312eb64ed4e31a3e76e4937888233f21c2c2f5d98b89ccaae9c086ff75",
+      "archive_sha256": "a371d5312eb64ed4e31a3e76e4937888233f21c2c2f5d98b89ccaae9c086ff75"
+    },
+    "lib/features/notifications/data/notification_item.g.dart": {
+      "sha256": "2acc714638963c30d483e6478580e26397ce61252ae068a33a62197509858dc8",
+      "archive_sha256": "2acc714638963c30d483e6478580e26397ce61252ae068a33a62197509858dc8"
+    },
+    "lib/features/notifications/data/notification_item.freezed.dart": {
+      "sha256": "6fe4ac8deea2a32ed6ba42c982aef8c11213c2f35a4fd50bf957b7f7bba49662",
+      "archive_sha256": "6fe4ac8deea2a32ed6ba42c982aef8c11213c2f35a4fd50bf957b7f7bba49662"
+    },
+    "lib/features/notifications/data/notifications_repository.dart": {
+      "sha256": "722a38cb585f360d02556720f35708235c1b0f2bf09c9a0e63a026fb442d6b5e",
+      "archive_sha256": "9a91a19f091310d474eb04d2af7d8ee9661c27a7af629f79098a71cd635c6bd9"
+    },
+    "lib/features/notifications/presentation/notification_card.dart": {
+      "sha256": "699c5d66c6aa9637162ce2966110704a3f544f1ed6c2f9f853dcc5a2bc4db830",
+      "archive_sha256": "699c5d66c6aa9637162ce2966110704a3f544f1ed6c2f9f853dcc5a2bc4db830"
+    },
+    "lib/features/notifications/presentation/notification_icon.dart": {
+      "sha256": "e9d2866cd956dc8a582a0d5ede64706563fba9a847b4181f3cab5e33dc9c3772",
+      "archive_sha256": "e9d2866cd956dc8a582a0d5ede64706563fba9a847b4181f3cab5e33dc9c3772"
+    },
+    "lib/features/notifications/presentation/notifications_screen.dart": {
+      "sha256": "b5b2d845d682e8c62c321ce2f133d55bcdf33657fd8d03c01b6c5c88ee0ced46",
+      "archive_sha256": "9fd1a943d50b46614483c77948ed2f1d1fd22effcf0bf79637b3d5199d16fa45"
+    },
+    "lib/features/notifications/presentation/notification_permission_screen.dart": {
+      "sha256": "786653a06cbac5e2f27444b94729fa491fcd42f6801e9448a1a7f62801b5def4",
+      "archive_sha256": "6764f8be3e40fc8babc236d6b66c8a361e39a27adbd78c28d153ec2108d44b36"
+    },
+    "lib/core/notifications/notification_models.dart": {
+      "sha256": "f2ec5b9b0344d3067b32484082d465aed3fe6d9b9b956edc89726364c0f97b29",
+      "archive_sha256": "631543469dd2b7e9fe791f2c30f3cb145412d10a42fef32d7300a711c0913452"
+    },
+    "lib/core/notifications/push_message_listener.dart": {
+      "sha256": "187661e830adc5f5dce693280c3a0ac7f5a658d2b71c1f849c70ecaf5f76c669",
+      "archive_sha256": "5364d825860d3c83b1e23f1dbb2cf632043654a6a1bf8d2ca02f8c922420d52e"
+    },
+    "lib/core/notifications/push_session_sync.dart": {
+      "sha256": "e61a604f56e55ae18e19752264fbe8b9e4ff9d107063baee2daee5e87b3a0634",
+      "archive_sha256": "9664ad703d22f02042ec7e407080681dc06b1ebeadfcae8f7767021b49dc7c44"
+    },
+    "lib/core/notifications/push_service.dart": {
+      "sha256": "1eed36c9983a1c15a2ec5990f1705eda2f5d87e022f9972876515c29a4422b3d",
+      "archive_sha256": "0b842b45e0abaf15b92afff5c5ffe5e397fecf16e7ce9ab1828322fc90210979"
+    },
+    "lib/core/router/app_router.dart": {
+      "sha256": "b86186c5bd4c72b45aad52f7c5234d44e76f742bb451941223abcef74f361531",
+      "archive_sha256": "668b7cd1e4296559a4303428bd20206920f30cb25d58d84954a07b4f489a5553"
+    }
+  }
+}

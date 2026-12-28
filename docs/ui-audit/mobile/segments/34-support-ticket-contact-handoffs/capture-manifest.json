@@ -1,0 +1,3751 @@
+{
+  "baseline_commit": "93ee141",
+  "configuration_count": 11,
+  "pixel_ratio": 1,
+  "records": [
+    {
+      "phase": "before",
+      "path": "before/320-contact-form-lower.png",
+      "sha256": "1eb067a7d1ad8fccd378e32ac6c23d40ddd4f8de34615cfa7ae9310380ed51a3",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-contact-form-top.png",
+      "sha256": "1eb067a7d1ad8fccd378e32ac6c23d40ddd4f8de34615cfa7ae9310380ed51a3",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-contact-sent-lower.png",
+      "sha256": "349845a505d9b32467872cf54633e3d1a0c85bc86ccc7d3a529711ae021cabca",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-contact-sent-top.png",
+      "sha256": "349845a505d9b32467872cf54633e3d1a0c85bc86ccc7d3a529711ae021cabca",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-help-lower.png",
+      "sha256": "442d4cfa25b2182b0453d8dfe59eb82c0e14ef4b2c7c17e0e63db9d84eff562d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-help-top.png",
+      "sha256": "a17a7fcb9a50d0a4fcb30a0466095a7dbd6614eaed17bbae577f7966c3c2815d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-refresh-error-lower.png",
+      "sha256": "402d1835751a2d8e6cd55ef6a978854410c9f469bb66c356d1b11ed5b64c867b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-refresh-error-top.png",
+      "sha256": "496d8b112df818e7e893251ddceec8da50b7219439bc3b30ae89165dfd47eb40",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-reply-error-lower.png",
+      "sha256": "ab2e40dbe3f467b9b2aec45e0a045d39c1484c2dbf6870b070d549b1da2dec64",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-reply-error-top.png",
+      "sha256": "66f2dcdb7779cf2af5da40de88809cfdf22d1d064bfe6fbd5c0f1b0fdebe91ae",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-empty-lower.png",
+      "sha256": "d7171c42c94ba7c6104f43e5e260281d7606a3e33475282d5250b752dd1b6d3a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-empty-top.png",
+      "sha256": "d7171c42c94ba7c6104f43e5e260281d7606a3e33475282d5250b752dd1b6d3a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-open-lower.png",
+      "sha256": "ecdc88d13b2117428d2bf47e9e9e0e8f2c4920646144c7e18b1f35ea5260ef06",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-open-top.png",
+      "sha256": "ecdc88d13b2117428d2bf47e9e9e0e8f2c4920646144c7e18b1f35ea5260ef06",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-pending-lower.png",
+      "sha256": "38cb78b44679234c8ea0f2a177cfa3b58c0600f5c9a3508ed99c7684c8158a9c",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-pending-top.png",
+      "sha256": "38cb78b44679234c8ea0f2a177cfa3b58c0600f5c9a3508ed99c7684c8158a9c",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-resolved-lower.png",
+      "sha256": "e2e8fe638a32d5614e30f8069e4b6dd4d75d63d76fc284b7587da450f93faa4a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320-ticket-resolved-top.png",
+      "sha256": "e2e8fe638a32d5614e30f8069e4b6dd4d75d63d76fc284b7587da450f93faa4a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-contact-form-lower.png",
+      "sha256": "3e8491b6005f706af653f4e9459896fadf782ff2196ef5262f25796cabd8f7b5",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-contact-form-top.png",
+      "sha256": "dc18d9a794650e8b12973fbd7385ca9239911cf6aa16739413224b7927cabbf1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-contact-sent-lower.png",
+      "sha256": "3e4a8ef2495a3f1f2b4087e17e24d2a9639028ed5a02fc1bb655533011697d22",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-contact-sent-top.png",
+      "sha256": "3e4a8ef2495a3f1f2b4087e17e24d2a9639028ed5a02fc1bb655533011697d22",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-help-lower.png",
+      "sha256": "08e4dee20b77b948cfbf1b445a831f1255f4e8dd7236e27a1888fd5c4b3baf2f",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-help-top.png",
+      "sha256": "8ae02aff16331ae3717d58ddd2f15a24065ea4c6b58e826074613a8951666eea",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-history-error-lower.png",
+      "sha256": "ff8fa6b0e59e9a65f51f9c76c90785a95604e8c6f958138595cbb5c58b9d7dad",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-history-error-top.png",
+      "sha256": "ff8fa6b0e59e9a65f51f9c76c90785a95604e8c6f958138595cbb5c58b9d7dad",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-refresh-error-lower.png",
+      "sha256": "691a575b89793a9f0551e9300cd71921bc37cdda03c5fd315a42e4d753c7c149",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-refresh-error-top.png",
+      "sha256": "8eb417cc06aa0947fe17b8f8c46109c6cc49486e8e1fd9174027ab9e6cbe53a3",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reply-error-lower.png",
+      "sha256": "c44929bcf3aad594e6d8b9769d0baf7794f6750d03262b8caefa528036763cf3",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-reply-error-top.png",
+      "sha256": "3e8574390620182058884679c3d70f78926666a6b957e5230736d0d0fe79391e",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-empty-lower.png",
+      "sha256": "f99cc121b7a42081662ecf0b4e47fe81b155a526c051f165e3096fb4e8ba2beb",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-empty-top.png",
+      "sha256": "f99cc121b7a42081662ecf0b4e47fe81b155a526c051f165e3096fb4e8ba2beb",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-error.png",
+      "sha256": "f03da87a14f4b57bc847eb7b6097aab669ffe2f562c57c44829951fa9e176d2a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-loading.png",
+      "sha256": "01e9b422f67444706d238d5739ba6664cb9947c8ed3854684f7ed98091c4f33a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-missing.png",
+      "sha256": "71d2bdc887e3fc1509819e681bb2c6ce5fb5a5f0395bbd807f8235bc851e9361",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-open-lower.png",
+      "sha256": "43922cdda3188d416d38bd4e531918bc4c8c012c9ec9f9f17991f0cef82a8b03",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-open-top.png",
+      "sha256": "ae2140c673918ae80b2e1d5861b3042ee7f772722688be0c2ffafeaa3808f491",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-pending-lower.png",
+      "sha256": "43922cdda3188d416d38bd4e531918bc4c8c012c9ec9f9f17991f0cef82a8b03",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-pending-top.png",
+      "sha256": "81c629f0e07b161923629e059b5bd086369f4b4487f585bc989480d8f2fd7bf7",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-resolved-lower.png",
+      "sha256": "1d65328324497945c22764b05d68a59746e032dbe1a49bff73dd8c9d9c1b0a18",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-ticket-resolved-top.png",
+      "sha256": "3f8181a6658ac69ba9cd466dd6c73b608a66c93ebd8b702a341840e7fe4f3c41",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-contact-form-lower.png",
+      "sha256": "e8347334c166899c0fd650f40e6986e9b20a04e8879283c389b335204edf036f",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-contact-form-top.png",
+      "sha256": "e8347334c166899c0fd650f40e6986e9b20a04e8879283c389b335204edf036f",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-contact-sent-lower.png",
+      "sha256": "2168253862d78a7215c53f1b38c2b92bb8a8c4068ce0c7faa8f1300e1251bf01",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-contact-sent-top.png",
+      "sha256": "2168253862d78a7215c53f1b38c2b92bb8a8c4068ce0c7faa8f1300e1251bf01",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-help-lower.png",
+      "sha256": "2df67826db8fb9f265f691ee010042d888a3f8e4ed9ac2ac374a8de4f8c962b9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-help-top.png",
+      "sha256": "9da240ff426043a39749c32d00b7771a6c82cc2a6e00145694c0da7157e5e6bc",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-refresh-error-lower.png",
+      "sha256": "2f33fc81cc0d8241866dbb80536afccc63f3c0ee457f270260f99553f7ccabd1",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-refresh-error-top.png",
+      "sha256": "04d6e7fa7304c5eac34317364a0acf28ff68defdd03ad961bcfb046c4cbee348",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-reply-error-lower.png",
+      "sha256": "6d5cbfab6f634fa3d4cc53b35745b2044c6120e9ade9ecb254301375ae13c0e3",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-reply-error-top.png",
+      "sha256": "a415ef205423c236899e8300fe04840653624e68e03fde895e802b692b7047e2",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-empty-lower.png",
+      "sha256": "798c40e68327ac970d1c8ac9098d50ab9d1da05527297ffd51c99e05a43cd619",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-empty-top.png",
+      "sha256": "798c40e68327ac970d1c8ac9098d50ab9d1da05527297ffd51c99e05a43cd619",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-open-lower.png",
+      "sha256": "872fc13988e4297bb1221918a69f1a17ec3eeab0363e4e7b724a0dd2bdb3abb6",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-open-top.png",
+      "sha256": "a92529f53cd6ced4eb81a4b26bf54730ff908aa39fb2a52e88f8c46ad00daec5",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-pending-lower.png",
+      "sha256": "872fc13988e4297bb1221918a69f1a17ec3eeab0363e4e7b724a0dd2bdb3abb6",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-pending-top.png",
+      "sha256": "599494f02ac7d4e141120f8ae56bd024655f58d3e7a196a50d3597938f98f9a2",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-resolved-lower.png",
+      "sha256": "3a1977a711aabfdbb7f1a1f7bbdd1abae343ffdec8686bc523efe990b14b1340",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-ticket-resolved-top.png",
+      "sha256": "174b6aca0abca75233d1480c37f8130e9c3911f3884d9327b2cc9102d4234799",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-contact-form-lower.png",
+      "sha256": "54fe6b2f26534a791fb03e444fdffa95440bf0ebcac9b7316e007e43b96fbc1d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-contact-form-top.png",
+      "sha256": "54fe6b2f26534a791fb03e444fdffa95440bf0ebcac9b7316e007e43b96fbc1d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-contact-sent-lower.png",
+      "sha256": "2fd7537e4974b835f8f6ebb13f6f89c286bebdc6f8989910d965b638e77a0ba2",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-contact-sent-top.png",
+      "sha256": "2fd7537e4974b835f8f6ebb13f6f89c286bebdc6f8989910d965b638e77a0ba2",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-help-lower.png",
+      "sha256": "8a920e1c15ae40e75c378ac6040b7b2cdac6d99bbaf515e2e728d718cc2bffd9",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-help-top.png",
+      "sha256": "069627d635be93810c1b55561f4468506101de97a432dde8b19c59464ce623b3",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-history-error-lower.png",
+      "sha256": "a96ee3515afe5aa890c8dab74b250c8cd44e4e3ec11e2ebf3d6a08bcfcb228eb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-history-error-top.png",
+      "sha256": "a96ee3515afe5aa890c8dab74b250c8cd44e4e3ec11e2ebf3d6a08bcfcb228eb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-refresh-error-lower.png",
+      "sha256": "647c114db197309255dbc0caa51a9fe8e1fe7415f5e51355d181e38bde46567c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-refresh-error-top.png",
+      "sha256": "647c114db197309255dbc0caa51a9fe8e1fe7415f5e51355d181e38bde46567c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reply-error-lower.png",
+      "sha256": "d9fce1c7eb3a63a684bac37c50bfd072d2ad793e59d05e715263b21336d308b4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-reply-error-top.png",
+      "sha256": "00c5bdebb401ee295979cef3fb423076de2609596f38ca8117c2b94e9f0ab87f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-empty-lower.png",
+      "sha256": "0d5f58f6c4c6518696584f4564cd71acf71f0e430ec5b20dfe78eb2b09122fad",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-empty-top.png",
+      "sha256": "0d5f58f6c4c6518696584f4564cd71acf71f0e430ec5b20dfe78eb2b09122fad",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-error.png",
+      "sha256": "801d7768ede0a75d34921bfb5e0b2bff00e3e52657e3a5861c04fe677060bd99",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-loading.png",
+      "sha256": "47e1de22ba09c03cde1946bcef6a58587c3716adfc2538881e8397fe24d27863",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-missing.png",
+      "sha256": "22203efccfe8590db2df077b209333e0fe85c2622e7fe986e609f4d401bd178d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-open-lower.png",
+      "sha256": "e20725b28d38b9f845741cfbe95bcb54f7118b47fe461cd5dd2d2575b8c32b59",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-open-top.png",
+      "sha256": "e20725b28d38b9f845741cfbe95bcb54f7118b47fe461cd5dd2d2575b8c32b59",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-pending-lower.png",
+      "sha256": "5460c1a4c01931284b62e71e478d24ec61d57388448c077fabf8ed4f2c9e1a45",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-pending-top.png",
+      "sha256": "5460c1a4c01931284b62e71e478d24ec61d57388448c077fabf8ed4f2c9e1a45",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-resolved-lower.png",
+      "sha256": "a22cfb0d39c833cd8ecca36628afaa0f8f36b946cf8bc63a86ba5e5d9aaabafb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-ticket-resolved-top.png",
+      "sha256": "a22cfb0d39c833cd8ecca36628afaa0f8f36b946cf8bc63a86ba5e5d9aaabafb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-contact-form-lower.png",
+      "sha256": "ae8d02bed007b5339020ee7538e9b14ab2660e896f8fab32c9dc8b58e6216aa2",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-contact-form-top.png",
+      "sha256": "ae8d02bed007b5339020ee7538e9b14ab2660e896f8fab32c9dc8b58e6216aa2",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-contact-sent-lower.png",
+      "sha256": "5421b60e566dfc34de8d324e9ef6971acbf6179725b14611e3ebf47b1c8eb718",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-contact-sent-top.png",
+      "sha256": "5421b60e566dfc34de8d324e9ef6971acbf6179725b14611e3ebf47b1c8eb718",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-help-lower.png",
+      "sha256": "b989171b6c98379db0f735c7f40065cb8ed14df1b3c528ace36607f725b28583",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-help-top.png",
+      "sha256": "f68359c2a1dad695eea915af9e7e0f90362cf25b9f8c6fc86cda9a0c44d2de2c",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-refresh-error-lower.png",
+      "sha256": "bba8750f188884ebe07c49872da05f547dc965762a702e49265f723d098ce68e",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-refresh-error-top.png",
+      "sha256": "bba8750f188884ebe07c49872da05f547dc965762a702e49265f723d098ce68e",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-reply-error-lower.png",
+      "sha256": "b2d5bd7ab9fd2cf4f1a48c4e1371efb2b1da5992ba50691fb9e4cfee6323127f",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-reply-error-top.png",
+      "sha256": "e801b0d4acc746c9fffce1cbbacc2798c2c33c1bdae6b696bc5dbd51939e61c7",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-empty-lower.png",
+      "sha256": "299a0a2d679bf4560308e1a86a0e0a854a5715a2aadff644091b6c7a28b2f406",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-empty-top.png",
+      "sha256": "299a0a2d679bf4560308e1a86a0e0a854a5715a2aadff644091b6c7a28b2f406",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-open-lower.png",
+      "sha256": "c7d2f5eb2f07f6961caaeb2e9b553b478bf72e574073a72d1a4bae4839f3462c",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-open-top.png",
+      "sha256": "c7d2f5eb2f07f6961caaeb2e9b553b478bf72e574073a72d1a4bae4839f3462c",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-pending-lower.png",
+      "sha256": "c48b85102462b84a34a70da33b2f6926b02a186738ae15e831ed823d849ccc16",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-pending-top.png",
+      "sha256": "c48b85102462b84a34a70da33b2f6926b02a186738ae15e831ed823d849ccc16",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-resolved-lower.png",
+      "sha256": "8f8b7a038ebfb489e28f00f0ac87833208fc88a99a4e6ef8995e5d327046a076",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-ticket-resolved-top.png",
+      "sha256": "8f8b7a038ebfb489e28f00f0ac87833208fc88a99a4e6ef8995e5d327046a076",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-contact-form-lower.png",
+      "sha256": "0c769f27a845d0bfa78593aceeced95f70e2b3137f296de19ba934fcaa8fd337",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-contact-form-top.png",
+      "sha256": "0c769f27a845d0bfa78593aceeced95f70e2b3137f296de19ba934fcaa8fd337",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-contact-sent-lower.png",
+      "sha256": "f8c8ecc6184f25c37198888ade02cc7220dd32f92f0a7668a6251f5aba77eb95",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-contact-sent-top.png",
+      "sha256": "f8c8ecc6184f25c37198888ade02cc7220dd32f92f0a7668a6251f5aba77eb95",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-help-lower.png",
+      "sha256": "4fc74f7d25a297fdffd4c872a0d8c987a20423444ad8d80b98a0762d266409b4",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-help-top.png",
+      "sha256": "9d32023d2b35d5d260bece76e7ab1cb2053570b67955bd71cfdac05adf1163c3",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-refresh-error-lower.png",
+      "sha256": "1e876f3ea53333f1817ad77f703e1970fb57666628bbdcf6188b3372357a8f28",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-refresh-error-top.png",
+      "sha256": "a06b4815f4a116bac430387bb76080a86b671559cb90cca5c4c0729a0fd5f5ba",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-reply-error-lower.png",
+      "sha256": "0194fc919e5c7f660fb1c4a8294a822ad6520e3cb22c5778adde195aa8c6b3b6",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-reply-error-top.png",
+      "sha256": "c7a571a724e189435c2c50ea868806c7f7119eac6f0e45106028fc3e1388f50f",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-empty-lower.png",
+      "sha256": "f90528813bcfdc246883220a4313f1695762a1025fea7663d7a5abf836c02a95",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-empty-top.png",
+      "sha256": "f90528813bcfdc246883220a4313f1695762a1025fea7663d7a5abf836c02a95",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-open-lower.png",
+      "sha256": "c6a8d0817a2d00e12f22041aa0e6e1e8d923e35f5fce181a7f04215f5f6d3a1d",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-open-top.png",
+      "sha256": "a058f77d65ff3a925413d58f917a4645addfd9dfebbd88523b9c36559557d3e9",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-pending-lower.png",
+      "sha256": "c6a8d0817a2d00e12f22041aa0e6e1e8d923e35f5fce181a7f04215f5f6d3a1d",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-pending-top.png",
+      "sha256": "60759e2f3b68efa5e6153a9266e9ff13452c97783f7f940bf328a00bce84e47c",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-resolved-lower.png",
+      "sha256": "3ae788f60f011af982138b7783d441a7bc52cbeccdb1cae1c2a2b4bdf597e665",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-ticket-resolved-top.png",
+      "sha256": "3ae788f60f011af982138b7783d441a7bc52cbeccdb1cae1c2a2b4bdf597e665",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-contact-form-lower.png",
+      "sha256": "b96606fa0893d735766d9b7269b6870a104eaf53a0c653c0169d476ca1a51538",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-contact-form-top.png",
+      "sha256": "b96606fa0893d735766d9b7269b6870a104eaf53a0c653c0169d476ca1a51538",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-contact-sent-lower.png",
+      "sha256": "001bbc9160275d0e087752f71c31c5968528311fa79f7a3f4e973c29628b8597",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-contact-sent-top.png",
+      "sha256": "001bbc9160275d0e087752f71c31c5968528311fa79f7a3f4e973c29628b8597",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-help-lower.png",
+      "sha256": "24e44201c210f215a836bd6bc1276556239dae733c67803cd0e6952d713a4093",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-help-top.png",
+      "sha256": "ead904966257a5d024edc56eb5ce60a5958bed5fd9b1638abd7f8ac4552b8a7c",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-refresh-error-lower.png",
+      "sha256": "88c5581671d46e52a9e96bcd2681128573087ef65d2285542c5785aa7d2d9e35",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-refresh-error-top.png",
+      "sha256": "88c5581671d46e52a9e96bcd2681128573087ef65d2285542c5785aa7d2d9e35",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-reply-error-lower.png",
+      "sha256": "8c8b2ccb430d567a722a47e868750f78a2632924f25347cc3a8e93658022c246",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-reply-error-top.png",
+      "sha256": "7600ae460cb1987b251d4b0a2f0370dda0da02dc730de0f673ea792fa33a1cb6",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-empty-lower.png",
+      "sha256": "8f392681fec0dfaf12d1bbf4b906889012754f7c37e31fcfb65e396ce33e2ebe",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-empty-top.png",
+      "sha256": "8f392681fec0dfaf12d1bbf4b906889012754f7c37e31fcfb65e396ce33e2ebe",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-open-lower.png",
+      "sha256": "97b66af3f3bb2dbdaf5c74b9c8fdac7eb1ea17b25a464a194df495c9d096b7ed",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-open-top.png",
+      "sha256": "97b66af3f3bb2dbdaf5c74b9c8fdac7eb1ea17b25a464a194df495c9d096b7ed",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-pending-lower.png",
+      "sha256": "fbebe0cea67c7ebe469555ab28dd72df1f0f789862daf01943b822db327ca01f",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-pending-top.png",
+      "sha256": "fbebe0cea67c7ebe469555ab28dd72df1f0f789862daf01943b822db327ca01f",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-resolved-lower.png",
+      "sha256": "af70ca57d5026a147065d107c194524064502410d00991b745b54c4ad59935c2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-ticket-resolved-top.png",
+      "sha256": "af70ca57d5026a147065d107c194524064502410d00991b745b54c4ad59935c2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-contact-form-lower.png",
+      "sha256": "dc01025519c1d76a9f6990911c2d8ec26ba3f0808c94ba97abae1e5496e977b4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-contact-form-top.png",
+      "sha256": "dc01025519c1d76a9f6990911c2d8ec26ba3f0808c94ba97abae1e5496e977b4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-contact-sent-lower.png",
+      "sha256": "501f8b46c8934c6a147c6bffdb1b1fb6a949f278101c9bb230f385c54b090230",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-contact-sent-top.png",
+      "sha256": "501f8b46c8934c6a147c6bffdb1b1fb6a949f278101c9bb230f385c54b090230",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-help-lower.png",
+      "sha256": "6ac40988bf25956ea6c9ce1bab8813058831e8dbefff3a5a6d94140cf99085ac",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-help-top.png",
+      "sha256": "613cfa93119d3f1b616b8b12b7ab10bd9217878b06d2733fcf70ca82c90fceba",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-refresh-error-lower.png",
+      "sha256": "e68a69c108b56bcc54891138daf8746b9f12f762e395aedc7f1a48cf6074a240",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-refresh-error-top.png",
+      "sha256": "54b3c9fdf56edede404cce777be2753bc03f0317fee6313c037e54e488bbdb5d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-reply-error-lower.png",
+      "sha256": "1b158d7fa949a994923f91922b6e185fc01a52000cc57481dd805216defb858f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-reply-error-top.png",
+      "sha256": "14fb7c9f9c8bfe958f90c1f938ce945552c809dc4a48399bdb7a94d0bc9a8086",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-empty-lower.png",
+      "sha256": "0d5f58f6c4c6518696584f4564cd71acf71f0e430ec5b20dfe78eb2b09122fad",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-empty-top.png",
+      "sha256": "0d5f58f6c4c6518696584f4564cd71acf71f0e430ec5b20dfe78eb2b09122fad",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-open-lower.png",
+      "sha256": "e981645f94ef0d565830a6647ce53d0732f3abf3ddb94f34121c3c7473dfabf3",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-open-top.png",
+      "sha256": "5f39a7dad7893dfdf2ca9ca14e47e5d87f87c2a1bb601fad237e182051491c91",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-pending-lower.png",
+      "sha256": "e981645f94ef0d565830a6647ce53d0732f3abf3ddb94f34121c3c7473dfabf3",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-pending-top.png",
+      "sha256": "4e9076d92896b8b2b97b7aca60dbcd723d01d34aa021b9924aa7bc4e1e3c63f2",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-resolved-lower.png",
+      "sha256": "2ce87024bc1768ef092007bcec6d4ae2a9eb407dc0488bb83171923bf20ff64a",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-ticket-resolved-top.png",
+      "sha256": "a22cfb0d39c833cd8ecca36628afaa0f8f36b946cf8bc63a86ba5e5d9aaabafb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-contact-form-lower.png",
+      "sha256": "0feaa561f844fa85ab029dfff37ab9981dfc8c161a6f7ecf2c271a95c8108d68",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-contact-form-top.png",
+      "sha256": "070854aeda2bf960e4c701d973655c6e9dad457c44595a6101a76395c5ed5a41",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-contact-sent-lower.png",
+      "sha256": "0653c72f2fb5a9f56469a8a5db1c8517b7dae5a45b8b60aa59555c03f9fc9310",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-contact-sent-top.png",
+      "sha256": "0653c72f2fb5a9f56469a8a5db1c8517b7dae5a45b8b60aa59555c03f9fc9310",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-help-lower.png",
+      "sha256": "516d517b040a37eb9bb49e8c1e054bb21a37468bd9b81516ca3db325db23f8fb",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-help-top.png",
+      "sha256": "d16427ea1d63211f059f44cfdd79d9628af357ad61cf0179998c831cf5b47184",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-refresh-error-lower.png",
+      "sha256": "a463ac3e04087fb1919e0d770ff6b545aa4c7b7f875e61322a5e28286205b4f1",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-refresh-error-top.png",
+      "sha256": "a8bad6621f785a163e3fcf0d1a9541e8dfff8b2fc074581ce5452d0542a07fa9",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-reply-error-lower.png",
+      "sha256": "4f03e784282587a93b7ee393cfe15216f676f18182bb98bde62533224c1544fc",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-reply-error-top.png",
+      "sha256": "9ef400a2447e59fc38885965bff048c05d2942cf5720c631112dd21b8f2ec438",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-empty-lower.png",
+      "sha256": "5d1506eaccf7ef88368d0544659f04b3bbafef71d16360b8b295b788da7fd301",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-empty-top.png",
+      "sha256": "7dee2fb4f7f1075e12a4046530adf9df0de1148b22e922bd990e45a933d094ea",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-open-lower.png",
+      "sha256": "128ac937238e484a8f808f66668b3acb5dbe30eb1b2778bdac24e0c03492def9",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-open-top.png",
+      "sha256": "5ab34881691d36d4dea40c2c99d0a8692090e25716dc1d2835105f040a81a77d",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-pending-lower.png",
+      "sha256": "128ac937238e484a8f808f66668b3acb5dbe30eb1b2778bdac24e0c03492def9",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-pending-top.png",
+      "sha256": "a2400a61b89f4570f49f50b181fc854ebe3576952735b8f8fbaa358567be7281",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-resolved-lower.png",
+      "sha256": "a45c201d5d613712fb6bb447c57fa648af36040cf8dd6766d1c9ca021f0609d8",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-ticket-resolved-top.png",
+      "sha256": "d34ddc5ac738fc09d6dc72982f637a823a533b2444a0937e767af2dbd3b5d78d",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-contact-form-lower.png",
+      "sha256": "b48b17e152b2e3f6a9fb8f2ed500343b6513f25d83b9d2a1d77b42f92864e051",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-contact-form-top.png",
+      "sha256": "60e556324637650e81bc029e91aad57326d0c30decd9e9909e40589dfc7bd33d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-contact-sent-lower.png",
+      "sha256": "20f69483ce2fe901e9f7842dfa7abee20bdf2eb41c91f6c0826cc251505810e7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-contact-sent-top.png",
+      "sha256": "20f69483ce2fe901e9f7842dfa7abee20bdf2eb41c91f6c0826cc251505810e7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-help-lower.png",
+      "sha256": "04ab5fe3579797d5e3c9919cfd92ff131e5d0fe200318023058d38e804c8fa94",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-help-top.png",
+      "sha256": "fa14f1a697a64fff6c2d6930f7cde1e0d1c10eccda9eadf4eedbc04dcc3ccca0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-refresh-error-lower.png",
+      "sha256": "a4ad81a2284407221d719ac7659650def27520b661d5333904cc04986cca2ec6",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-refresh-error-top.png",
+      "sha256": "bc6cb6abc7ea2cefb795a8fb861572d2496f631754093f9c1dc725ac265a1d4b",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-reply-error-lower.png",
+      "sha256": "4580dae7d64ef024b1356f8f072a56454115920d43f5b3d07daee72a09e8a8de",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-reply-error-top.png",
+      "sha256": "555725763d7eacd9a361281d1e698dbe1e08d3d581c97423af351012c8cc1b10",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-empty-lower.png",
+      "sha256": "4cd2a20df670f7b75e4c16e1be7b6eb1fda04ea981aa78265cdd02d215d655d5",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-empty-top.png",
+      "sha256": "4cd2a20df670f7b75e4c16e1be7b6eb1fda04ea981aa78265cdd02d215d655d5",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-open-lower.png",
+      "sha256": "73cea5dae96290f75f33ccc00b7e54e3474c6ef624c28bf28409bef626bf1b36",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-open-top.png",
+      "sha256": "d1c9a2e6c27de10dbdae85cc881d19ed85d7f9eb8c23e4bef6ddefe52183efe5",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-pending-lower.png",
+      "sha256": "73cea5dae96290f75f33ccc00b7e54e3474c6ef624c28bf28409bef626bf1b36",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-pending-top.png",
+      "sha256": "bba5f9a559b9729dbbfeb3db23038012f76922f7270c66e1f1047b2654d8ed57",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-resolved-lower.png",
+      "sha256": "703849e6f703ed3026ab87a7187c69cb8aa980f3cd65b9b8455ec9fb5a6f4d40",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-ticket-resolved-top.png",
+      "sha256": "703849e6f703ed3026ab87a7187c69cb8aa980f3cd65b9b8455ec9fb5a6f4d40",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-contact-form-lower.png",
+      "sha256": "d5b6c0e69a8d4c6e6612fb382752e1842f1c65799770d57cd5985a96a38bc73d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-contact-form-top.png",
+      "sha256": "d5b936a516bc5b35966277b36934ec8a11bf214f5e170f49488911e5fcfdd8d1",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-contact-sent-lower.png",
+      "sha256": "c73f65ee1531155c6fb17d55c8d5d0fcb4197538ca41bc980bb948851a9c5922",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-contact-sent-top.png",
+      "sha256": "4b941152b029bef0c2b6c5955f1176fd451fc1589bc801e66902a877b2aeaf84",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-help-lower.png",
+      "sha256": "70ddb05cceb409402e42513083bddc4a424db410a91471e20579b030e187bf4f",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-help-top.png",
+      "sha256": "dd02532fe72221b44b4b1914acabb24fcaf6919efabb9f479b73f752a209d042",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-refresh-error-lower.png",
+      "sha256": "7f7a4def7c1ba755630174b95e7b5a4106b8e8865a3a2fabe6074c84af603946",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-refresh-error-top.png",
+      "sha256": "70c6bb6e32cc9886268f2ddc262a5f818849638c614261435986ba904aff3ea2",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-reply-error-lower.png",
+      "sha256": "877873e218e5f92d9fe3db1c4720e7f2e6fbf563a0f52d15a63926d71897430d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-reply-error-top.png",
+      "sha256": "6be3ddc38960341e3550d067bbd033771a87a7da594236a1979925203a7ccd34",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-empty-lower.png",
+      "sha256": "899c46d749464dfc5f26bd2be2c52ff40f31d657491362e39f54f6562b3e8d66",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-empty-top.png",
+      "sha256": "2f5ecb68731cdf7b9fb30a6957ea718e00ee59aa504e6af088d1f32089eeb6ab",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-open-lower.png",
+      "sha256": "899c46d749464dfc5f26bd2be2c52ff40f31d657491362e39f54f6562b3e8d66",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-open-top.png",
+      "sha256": "9327eb37411fa81c4b07d40d54b6a46729c0e77ec94183ca790d314de4d05bf8",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-pending-lower.png",
+      "sha256": "899c46d749464dfc5f26bd2be2c52ff40f31d657491362e39f54f6562b3e8d66",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-pending-top.png",
+      "sha256": "96396c34b1dfd924d853fee20fe396a78257fe2634787f0d3d15b227127c0c0f",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-resolved-lower.png",
+      "sha256": "028cadd048b543c0142169cb9c99a0eb90bb438d2d00eb3e3b47358134aef1c8",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-ticket-resolved-top.png",
+      "sha256": "6342be5d1390a0d8903a0da0250bb18245ecc0654b82d619d4257c10255998fa",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-contact-form-lower.png",
+      "sha256": "43243b296ba6f29f4a80d0924a5792079020ef92c5ef3b10e83537246462e757",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-contact-form-top.png",
+      "sha256": "43243b296ba6f29f4a80d0924a5792079020ef92c5ef3b10e83537246462e757",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-contact-sent-lower.png",
+      "sha256": "88c7e300315792b9410741797fd200cf0945d11f2ac665f3e6b1cbb0ab58b7c6",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-contact-sent-top.png",
+      "sha256": "9f2fc662c98e09988b909c3af342a21263f810b70967acee1197b7dc8d2ad8b6",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-help-lower.png",
+      "sha256": "fbafcff2d2efcd9ecdf0e063e87811f54248b75241879180ee6b438a156ba1c8",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-help-top.png",
+      "sha256": "a17a7fcb9a50d0a4fcb30a0466095a7dbd6614eaed17bbae577f7966c3c2815d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-refresh-error-lower.png",
+      "sha256": "af7e8b3450cbb7a02695d23ffd2a102f077586ebbf64379ca3dcebc2dc122f16",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-refresh-error-top.png",
+      "sha256": "b64aa7a6f1f98471dd6f7a93dc355019607a2a39d60e260084cd39d96e5fa4d2",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-reply-error-lower.png",
+      "sha256": "741f6ff1d1d9131d270eb29afe9293d8184aa69aab0c3974173c99cf722893cb",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-reply-error-top.png",
+      "sha256": "bdba2141eaade677286d4c0539598f595149736cfe473206dfa706a35e39d4aa",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-empty-lower.png",
+      "sha256": "e76f9c9f5d830c7468c072e9630d1340228ea28191b067d49d90b491e812beec",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-empty-top.png",
+      "sha256": "33d6569a23401425a2844619d86c3907c44e853fd5745005e177e4a653d10644",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-open-lower.png",
+      "sha256": "6ca2eda2795bb152b8f310fb7fe8f46d1ae5f94f1a61d4ffab862e984aa08950",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-open-top.png",
+      "sha256": "2747a9f28be6d774b5654467024ead760b7d1d0dcbe711f9f6eef452c507a5c0",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-pending-lower.png",
+      "sha256": "6ca2eda2795bb152b8f310fb7fe8f46d1ae5f94f1a61d4ffab862e984aa08950",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-pending-top.png",
+      "sha256": "2c7b91e327eede7f8dbb9d408f3d06b8c7b2812a5d703ba71148bce1bacca0bc",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-resolved-lower.png",
+      "sha256": "9ce63dcc438c26fd1be3d61e071d321efdf65ea0ef2e3fd79ec1c42c8a1ca17d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-ticket-resolved-top.png",
+      "sha256": "71d2753f848c22d49dfb661ee91663fced34aaee9d1db616dc5e79c33c30f740",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-contact-form-lower.png",
+      "sha256": "4d58da9cee61f59dfb72a468994f9646bfc29d3c233c6d024f893267fc61a04e",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-contact-form-top.png",
+      "sha256": "cff26b9ed77b89d80d813d24caf3a6f1d6d9f6f76025d757612415d2d8447afe",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-contact-sent-lower.png",
+      "sha256": "cd9446da91622178cb8745290bf05b1a9478402d6e3bedc474c1a9fa08bea5b6",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-contact-sent-top.png",
+      "sha256": "67029859e9726631d89af0c8b0b71e038ef6578be62a9f31f82ab7cf8a18d475",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-help-lower.png",
+      "sha256": "c4eb5c932ea0d6ac7bf51eafe8fdf521845ae4c5ca7661f87890755547453010",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-help-top.png",
+      "sha256": "8ae02aff16331ae3717d58ddd2f15a24065ea4c6b58e826074613a8951666eea",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-history-error-lower.png",
+      "sha256": "7563d229ace33f026ed39916e7c2950b8271776ddeb3f8ec9cf40da110029537",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-history-error-top.png",
+      "sha256": "8ae02aff16331ae3717d58ddd2f15a24065ea4c6b58e826074613a8951666eea",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-refresh-error-lower.png",
+      "sha256": "ab5f6aa24feb9bd2e87a88b0dfaef206b9a89e89f28ca22dddb24a6d41355a5f",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-refresh-error-top.png",
+      "sha256": "0e24da8531ea2f8e6ea4efcbd76279a172550923a5544f208ce978ad94bf8828",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reply-error-lower.png",
+      "sha256": "ffb8d41ef3f5d41ccc4e66edadf10443bb015a03ac75e0fe963774db9b5e2369",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-reply-error-top.png",
+      "sha256": "f63bec74e64a9b5c9cf78b30b9129d1df520c660e0d252b2d96513191aab7c78",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-empty-lower.png",
+      "sha256": "87697ad2e6349d118ca9f3194d1bba76758c1c8238d5f08c93d265b8a15fb0ef",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-empty-top.png",
+      "sha256": "ab6866994c2d69a897324feb638b3a746aab234cf885b4011f3f8b53e7237096",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-error.png",
+      "sha256": "f03da87a14f4b57bc847eb7b6097aab669ffe2f562c57c44829951fa9e176d2a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-loading.png",
+      "sha256": "01e9b422f67444706d238d5739ba6664cb9947c8ed3854684f7ed98091c4f33a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-missing.png",
+      "sha256": "71d2bdc887e3fc1509819e681bb2c6ce5fb5a5f0395bbd807f8235bc851e9361",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-open-lower.png",
+      "sha256": "75ae64b92df0aa644a9dcc1890e63f4aa3d94c3c382a54e2cc6ab86b7ead89c1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-open-top.png",
+      "sha256": "ab6866994c2d69a897324feb638b3a746aab234cf885b4011f3f8b53e7237096",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-pending-lower.png",
+      "sha256": "75ae64b92df0aa644a9dcc1890e63f4aa3d94c3c382a54e2cc6ab86b7ead89c1",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-pending-top.png",
+      "sha256": "676b8753b9a32b6027b423c6f9e1e28385a0eb390c9ba716c0ab107a2334318c",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-resolved-lower.png",
+      "sha256": "7fd74ae86c14a4bcf038b671f17bc1015a7426749b96c4562bda7e3c0bb13412",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-ticket-resolved-top.png",
+      "sha256": "a8745d8bd08a8416fa637b6c3465ab320f66fed6ef183a59a45735a92d9cdcb0",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-contact-form-lower.png",
+      "sha256": "af5ee5b525a30b824f8851a728195f51a9f466820552cabe5b5a6d4a641b5cc9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-contact-form-top.png",
+      "sha256": "af5ee5b525a30b824f8851a728195f51a9f466820552cabe5b5a6d4a641b5cc9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-contact-sent-lower.png",
+      "sha256": "010a111a78f334bd8a98af5d02091ab088eb99a3452172e131f4e0faf7933a9e",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-contact-sent-top.png",
+      "sha256": "a0785dd0f3cb8e637743d3ca8fdb12a415ccac4c052a484a2376a717c442f409",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-help-lower.png",
+      "sha256": "0e29ea8828399fd5a342d5a9f65b852107f623da07817c1a24c5ef7502072126",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-help-top.png",
+      "sha256": "9da240ff426043a39749c32d00b7771a6c82cc2a6e00145694c0da7157e5e6bc",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-refresh-error-lower.png",
+      "sha256": "c58a79b3c2b5347ce7423bb2e01525f8c7e37be0a56dd19e613a4444e68ee5d0",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-refresh-error-top.png",
+      "sha256": "0b03f98acac4025f9e1cdb4dde55db2cabc13776c3f0ff57a548ecd24aec6814",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-reply-error-lower.png",
+      "sha256": "42d5be15f84e0f3ba0003ee5e0a6ad562b24db94081f6b20db6b508d85a6d943",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-reply-error-top.png",
+      "sha256": "13df034a5150edb1574d0ae68b2e9cbd211fbd23fb295b76b38743fbbbd2012e",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-empty-lower.png",
+      "sha256": "a6d6291ae19674da2601e834bf9dc10c0c813d27907f577ae3ada91d7c93dcae",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-empty-top.png",
+      "sha256": "658868f36202783a3a7be78333b5aa3a91afc589af688543a33aa103e7e6e284",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-open-lower.png",
+      "sha256": "21d81b4fdd879d8e24a43909858b9eadc5a611a7b607b859ae9c49910d9c0954",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-open-top.png",
+      "sha256": "743ecb8bf50e0af015aaab76f3ad4ec8100907a506dc079d5681f12d0eeacd94",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-pending-lower.png",
+      "sha256": "21d81b4fdd879d8e24a43909858b9eadc5a611a7b607b859ae9c49910d9c0954",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-pending-top.png",
+      "sha256": "7125a9aeb37cd9d5e9f8bb361f5d954edb8b3be09cd255dbee30e453535ecedf",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-resolved-lower.png",
+      "sha256": "e8c3bafac3b216e9067fba44f367964e329097135ef8e9aecdbb9591c092b7a9",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-ticket-resolved-top.png",
+      "sha256": "197eb8f6d93d73428a610e908d2372b59399d31a6c1e5afe85240282b51551be",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-contact-form-lower.png",
+      "sha256": "f9cf8c962966008354ec8be74b3bc19c25d44bf50654827d27ba4e0c3fec0abd",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-contact-form-top.png",
+      "sha256": "f9cf8c962966008354ec8be74b3bc19c25d44bf50654827d27ba4e0c3fec0abd",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-contact-sent-lower.png",
+      "sha256": "9c5d4c825b975cb62038a6cf8f420ae46f087576440f5358d1e316cff08b0685",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-contact-sent-top.png",
+      "sha256": "55d8e57b67263f2f2e9c1aae11a54e74d599fca7b11f8032c05347d46fd07ef2",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-help-lower.png",
+      "sha256": "72705f17b203606acf2ba477ff39936e230eb953b801d2e4286cb5fc25081032",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-help-top.png",
+      "sha256": "069627d635be93810c1b55561f4468506101de97a432dde8b19c59464ce623b3",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-history-error-lower.png",
+      "sha256": "5e257f133e8aaed9d18d0f2c7f013274da3452aa4beb5e995d76965d11328e05",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-history-error-top.png",
+      "sha256": "069627d635be93810c1b55561f4468506101de97a432dde8b19c59464ce623b3",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-refresh-error-lower.png",
+      "sha256": "1e2ae1a219b5b87f8f19ad26b4746942e119dd86142a1c7fd38310c3cf107c5a",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-refresh-error-top.png",
+      "sha256": "1626bcfd53b133320c3849e0b2dc4b2953e69011f3191b4412e800e43201ad41",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reply-error-lower.png",
+      "sha256": "74d6abc819d7682202500b3daa9f25d336f13ff640a279d761d3355d230da54b",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-reply-error-top.png",
+      "sha256": "e6e5e09745fa733d5ca92b829c3aa3c14b20115560b39a78d897986ecd5834e3",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-empty-lower.png",
+      "sha256": "d991c9d9f441383bb218b026509c1c6388aa597e7fd93b85292c4e78bb177acd",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-empty-top.png",
+      "sha256": "dc1ead5459200f60dcc4aefe2435a1ae77bea6caf33a508bc8a12e4a96b27e8f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-error.png",
+      "sha256": "801d7768ede0a75d34921bfb5e0b2bff00e3e52657e3a5861c04fe677060bd99",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-loading.png",
+      "sha256": "47e1de22ba09c03cde1946bcef6a58587c3716adfc2538881e8397fe24d27863",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-missing.png",
+      "sha256": "22203efccfe8590db2df077b209333e0fe85c2622e7fe986e609f4d401bd178d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-open-lower.png",
+      "sha256": "5ad8e954a6337baa99afe6f70ac0e274a7df7ca94e11baadb618d0ecccef6f67",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-open-top.png",
+      "sha256": "7108bda3f2a98d1120db962e73922cf9c0ea198d618d928675c30d26202e4ff9",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-pending-lower.png",
+      "sha256": "5ad8e954a6337baa99afe6f70ac0e274a7df7ca94e11baadb618d0ecccef6f67",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-pending-top.png",
+      "sha256": "b848cd56cb580f28efb10fbebfb24ad8caf572020b9028036e139fed75b0256c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-resolved-lower.png",
+      "sha256": "bc96392dc642102215cedd7d83f4fbe1f61a55d8c70c41025733879877b221c2",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-ticket-resolved-top.png",
+      "sha256": "4a03448a59e03331cd128a5c88566515d8c73340c3efa220896d3084595c7351",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-contact-form-lower.png",
+      "sha256": "06e158b5fb8e095a9925eae48873e661ed15dc3daec04d570d6bfb027aaf18bb",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-contact-form-top.png",
+      "sha256": "06e158b5fb8e095a9925eae48873e661ed15dc3daec04d570d6bfb027aaf18bb",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-contact-sent-lower.png",
+      "sha256": "f02a1af741ee340ec55403ac217b1b6acec954f7be67b1473be9a9a7b0d3710f",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-contact-sent-top.png",
+      "sha256": "f02a1af741ee340ec55403ac217b1b6acec954f7be67b1473be9a9a7b0d3710f",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-help-lower.png",
+      "sha256": "3ab8928b61c024fa324a8a5a1ac09b683505ea1c2919b67f1d21f626e29e3c70",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-help-top.png",
+      "sha256": "f68359c2a1dad695eea915af9e7e0f90362cf25b9f8c6fc86cda9a0c44d2de2c",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-refresh-error-lower.png",
+      "sha256": "01d303176c46ac665b24a9c49efffb2cb188b4ec22de27ae0e0d0e7c7a206b44",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-refresh-error-top.png",
+      "sha256": "f4bd227e8b2234fd810a27e83526f889c07443e3df495cbc74277047e124088d",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-reply-error-lower.png",
+      "sha256": "b544c33bd9a8a9cdacbf419f8a2f794b4b87be52bb46fd8425c4e83346bc1eaa",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-reply-error-top.png",
+      "sha256": "4e59eecadce91eae2b56f417adecf7d6c5853ac03142e1a5e6f935bae5831644",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-empty-lower.png",
+      "sha256": "86ef50702db555eab4e5814fa923b8000db2bdef738a172adba64ed82274d9ab",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-empty-top.png",
+      "sha256": "86ef50702db555eab4e5814fa923b8000db2bdef738a172adba64ed82274d9ab",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-open-lower.png",
+      "sha256": "ff737c9de16c8243c2d90da1baef1bcc740c30b7243641a670605ec1cf043c71",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-open-top.png",
+      "sha256": "18aac7140ec0ba4efacdcafe9ee50f172e5764d4c250852c7fa21c68f2522d00",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-pending-lower.png",
+      "sha256": "ff737c9de16c8243c2d90da1baef1bcc740c30b7243641a670605ec1cf043c71",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-pending-top.png",
+      "sha256": "10b2c6cfc9c306ecc84429daca8a3d5a9f4830590d487121b8ccd3bca267355b",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-resolved-lower.png",
+      "sha256": "f8b9a7061281ffe6a8c519c425f183dd0b3be1aab8382160b18bcff355de500c",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-ticket-resolved-top.png",
+      "sha256": "1c6f2cc8f07031a26f50e925521fc82e69989d6f3ede038ce0d40cb219a6c4b6",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-contact-form-lower.png",
+      "sha256": "a2e7754f9888fced288280fabdaa14e1521de0d5cc6487f26b08d4e02f93488e",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-contact-form-top.png",
+      "sha256": "a2e7754f9888fced288280fabdaa14e1521de0d5cc6487f26b08d4e02f93488e",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-contact-sent-lower.png",
+      "sha256": "e26af6c03b34224096fba31e9637874d09f5902e058c615ff9e835ce0c8050c7",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-contact-sent-top.png",
+      "sha256": "e9f49331b86cb06d9ddcce8cee496ec254200a2cfa38c8561c858dea0dc3bfdd",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-help-lower.png",
+      "sha256": "a6b9990cb82f2f993bf36173566a19286b7877f495775637880f9590b64a4320",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-help-top.png",
+      "sha256": "9d32023d2b35d5d260bece76e7ab1cb2053570b67955bd71cfdac05adf1163c3",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-refresh-error-lower.png",
+      "sha256": "9db8865ce3f93889c073a9a927428ca4ebe07ccaa144cfd0c261f35ac5d4acb1",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-refresh-error-top.png",
+      "sha256": "b32ddc5b6834d80f90948c718674c7d8afae9b2332e2852748a69247816006aa",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-reply-error-lower.png",
+      "sha256": "d3375a817043ec1281de661b1e34151122e571c0534f817f9eaf98ea3d733ce2",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-reply-error-top.png",
+      "sha256": "6c310fe5d8dedb73a1a4960b712f94f8a6903c3096655d1d965c0899f6052455",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-empty-lower.png",
+      "sha256": "b5d5e7cf497b64bda0fe4f4f3d306adff7671cc2761c1860843a20f98fc17026",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-empty-top.png",
+      "sha256": "18056bd4107011655497d00e42ba27adb34672956dd92a9306645bfc48543a70",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-open-lower.png",
+      "sha256": "851db258edcc9284c031b62929e2e7234128054347f551c81dfb4606bdef3eab",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-open-top.png",
+      "sha256": "fda0cf587ae1ba51b7dfb9f371d80b334728dbcd0576caa89a00e33a604b043e",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-pending-lower.png",
+      "sha256": "851db258edcc9284c031b62929e2e7234128054347f551c81dfb4606bdef3eab",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-pending-top.png",
+      "sha256": "3facb8f0e1bcf914e70e0fdc555804c79fa4c1c7a3fbb12feb9c2e5b257e0edb",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-resolved-lower.png",
+      "sha256": "b12752f3bed5c1aba4c06e8bae8d6364d6eb763985f5551bf235969b9f6a9928",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-ticket-resolved-top.png",
+      "sha256": "6ecefdba5b5429d3a909435f2c98dc55003da2c8ea3bdefa2320e214d980d616",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-contact-form-lower.png",
+      "sha256": "6a3c69a9b38f8c86c036f4356b8556ca7c197e9c3496d8e32a74554ed35ebfda",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-contact-form-top.png",
+      "sha256": "6a3c69a9b38f8c86c036f4356b8556ca7c197e9c3496d8e32a74554ed35ebfda",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-contact-sent-lower.png",
+      "sha256": "bb92f79a76f155707e133dcdda699ded5b8f15b8d874d660a44674150b024d06",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-contact-sent-top.png",
+      "sha256": "e9aac7249818079fe42087e6502e8e4a45e968c93f6a54ec011cea097a36e91a",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-help-lower.png",
+      "sha256": "1ca55f1d8de9303a296f3c7df7ef0ee79547a8bb70b6c22175587b047da567c0",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-help-top.png",
+      "sha256": "ead904966257a5d024edc56eb5ce60a5958bed5fd9b1638abd7f8ac4552b8a7c",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-refresh-error-lower.png",
+      "sha256": "c2260758a6a664ef7532c722ab4ddb44f859c8940ad0b6b0f63a1d93ad1bffe2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-refresh-error-top.png",
+      "sha256": "bd726768840b30ae7bdf8be2fb346b2250e873a1dbb06ddd63ec8e5d7a5198d8",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-reply-error-lower.png",
+      "sha256": "c34c2d6596a3e4c8d68975f861eeb9a119cb560f84fcfe00eea764c167363a38",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-reply-error-top.png",
+      "sha256": "542a99275c32e2bfc67f9e0bf34ff83eaaf34ccda124bc7c37c9b8ab1d8845a5",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-empty-lower.png",
+      "sha256": "aa230a0e6de535b976dc6b23097c3388d12e4cfbee816c77e36e6a0e1d92da65",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-empty-top.png",
+      "sha256": "aa230a0e6de535b976dc6b23097c3388d12e4cfbee816c77e36e6a0e1d92da65",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-open-lower.png",
+      "sha256": "bed0deed3fa2d6ed2acbb5b8949fae856593eab87f992f8ceb8bce3aec9ee3a2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-open-top.png",
+      "sha256": "edc54252979826b1bb5f4abcd93e1cb4099e242b7f5af5458ecafdd94ef2bd8f",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-pending-lower.png",
+      "sha256": "bed0deed3fa2d6ed2acbb5b8949fae856593eab87f992f8ceb8bce3aec9ee3a2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-pending-top.png",
+      "sha256": "f4c563ce03271e1c1e64d643995747abd5644275368a5eb719b3691812ddf7fa",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-resolved-lower.png",
+      "sha256": "1669f8bcbed83613caf44ac6b0ccaf8c99ec4d815b94dbe7912f9826e35ec4e2",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-ticket-resolved-top.png",
+      "sha256": "968a3ed2f768dba763dc3dd017db8189495868c93c94e503d10b201f635ecca9",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-contact-form-lower.png",
+      "sha256": "966786562382c1f6a6c1b86355f9a0f793c1ef05f7125ef4bfaa87e504e19764",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-contact-form-top.png",
+      "sha256": "3d6224e003e3971c6dfb531899875b75d3c1a8bc32f4b587d9406a5f1b8e8c5f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-contact-sent-lower.png",
+      "sha256": "5b87c2a59080707ffa82bf354fc3123532aa71685baccf98cb84a79dc7dbc16b",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-contact-sent-top.png",
+      "sha256": "e64686e2c333926f2eb94989f73f17ac1164e2f40f28c330f15ac8e21c8c180c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-help-lower.png",
+      "sha256": "a0de1e41d1a41aa0e6eb38f6a1ee7f90e21718e09aea7642ebd70a1a59f41ceb",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-help-top.png",
+      "sha256": "613cfa93119d3f1b616b8b12b7ab10bd9217878b06d2733fcf70ca82c90fceba",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-refresh-error-lower.png",
+      "sha256": "2e5ada40f845baf1edb14b189b0aadd57e4ba30a735983ad5b5b7fe1948ac9ee",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-refresh-error-top.png",
+      "sha256": "94608af0cfdfca37c4a254bb37273a107ca44f44ee651c7178d35e5501e8836e",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-reply-error-lower.png",
+      "sha256": "3735de011894d317daffdce0a2dc9284dec928ff2b101cb432f341a07a0ed843",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-reply-error-top.png",
+      "sha256": "17045ad9255f8618666318c003df0a756f3252d0f8b05fdad73a50a1d23faece",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-empty-lower.png",
+      "sha256": "76a898f14c559954a1f21ce74f15d2e7a429ed20f47cc4a016ef68fce6831fc4",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-empty-top.png",
+      "sha256": "59ae1e02604c4de552b4377471bb6ebd7f184b4945c3216dfa22d2d36c1ebf30",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-open-lower.png",
+      "sha256": "081af4f435f8fa8d3401300cdb72c80a87f9350950715c8c2af6024df40dfc67",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-open-top.png",
+      "sha256": "efa2ca873f60ac7d57991e14227de2521a2da1a5e527a3a1363ca49e0a2d8f0c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-pending-lower.png",
+      "sha256": "081af4f435f8fa8d3401300cdb72c80a87f9350950715c8c2af6024df40dfc67",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-pending-top.png",
+      "sha256": "d17963422bde0db0fcd3eae133809f3333ce5a724c7372853a4cb906d47e05fe",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-resolved-lower.png",
+      "sha256": "7099eaceee6fd919e9bda28893bb86ce1169afa3f81ba8e4e42ef857c5195439",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-ticket-resolved-top.png",
+      "sha256": "8fc369137b923d067a36901fd9e5e77f15e55f8a5ba268c242043482c2437463",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-contact-form-lower.png",
+      "sha256": "26113851e2666c0e467b6c04cc8b1a56d9469fdfa3899b65cbb52e496d49a750",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-contact-form-top.png",
+      "sha256": "070854aeda2bf960e4c701d973655c6e9dad457c44595a6101a76395c5ed5a41",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-contact-sent-lower.png",
+      "sha256": "e0f5e7d7c229b1043d542c42388bae01d730bc015efe5b3270d4c36d74255252",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-contact-sent-top.png",
+      "sha256": "cb89188317ddd53372c654759e3843e6fb8de59b2afaed6579e7fdeebdef1719",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-help-lower.png",
+      "sha256": "8f6930df48f97d10c7e8eca9af50f6f80f639f04c50d83fce388e08122889e52",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-help-top.png",
+      "sha256": "d16427ea1d63211f059f44cfdd79d9628af357ad61cf0179998c831cf5b47184",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-refresh-error-lower.png",
+      "sha256": "200176054d013e14835c2ee380d6c152630e0982c98da2a99c145c6917ddc508",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-refresh-error-top.png",
+      "sha256": "b5fae1a87f0dd3b92b949d77dca6408037e8c2a3fd9fc36c2dd0b2e5df91b708",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-reply-error-lower.png",
+      "sha256": "681cca0fa0cd3960b3e824dcda872d4f78090773819b7b7e627571868563ea63",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-reply-error-top.png",
+      "sha256": "6610d022f17952c85714a7fa4a721ca25ca65af16bd5745f01a4afd0ef9a3df7",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-empty-lower.png",
+      "sha256": "9cd2935b34dedd77a5f9c01d40afec273982aebb1736397055a5b11940f8d7bb",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-empty-top.png",
+      "sha256": "78b604ab90340edaeec0186ab1a0a5ec157fc150343778ce754cd04a2221aa3d",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-open-lower.png",
+      "sha256": "9cd2935b34dedd77a5f9c01d40afec273982aebb1736397055a5b11940f8d7bb",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-open-top.png",
+      "sha256": "78b604ab90340edaeec0186ab1a0a5ec157fc150343778ce754cd04a2221aa3d",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-pending-lower.png",
+      "sha256": "9cd2935b34dedd77a5f9c01d40afec273982aebb1736397055a5b11940f8d7bb",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-pending-top.png",
+      "sha256": "4baea4611c057953699b0183dce4fa77cbe73d90b3abeca298f599fe7f31a170",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-resolved-lower.png",
+      "sha256": "4f97fe0ed3ed14497c0e34647e22cb02388e2cf47cc31de1693fe85050a25b78",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-ticket-resolved-top.png",
+      "sha256": "3beff36198d5dbc8ec66e657929c7c427d6f67bc0e05bd206b81a44368ec9cab",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-contact-form-lower.png",
+      "sha256": "ee1b7523830d03d306e917adaadaa8c6a1c306d39ae7b8a80c5048334007e13d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-contact-form-top.png",
+      "sha256": "60e556324637650e81bc029e91aad57326d0c30decd9e9909e40589dfc7bd33d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-contact-sent-lower.png",
+      "sha256": "519a54f2d30f0d78c065b88498f103630bb55c3d3c9ef1d923a00d3ba8048c27",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-contact-sent-top.png",
+      "sha256": "bf19ff08b63e3d322fc3092941a12360f4627773da2e8ce58164eb96a2c52f4e",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-help-lower.png",
+      "sha256": "a76a7706bc94fa9b67cd45fb60fea0c29ad03b0dabf31ad1fb8321f576f3dfe3",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-help-top.png",
+      "sha256": "fa14f1a697a64fff6c2d6930f7cde1e0d1c10eccda9eadf4eedbc04dcc3ccca0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-refresh-error-lower.png",
+      "sha256": "b3b5c72ac3966b95b41c90336fc43383eddd6bb0ba9627df9c6efa0896ed4dfd",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-refresh-error-top.png",
+      "sha256": "bf1e65bbb85bd7e0d6ac9059731e9c38ff8f049b33d076986c782d1691832ed6",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-reply-error-lower.png",
+      "sha256": "8b5db9f69fd52c93945e793eac2b18b4136e163a35e37b4984c90429952c3e8f",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-reply-error-top.png",
+      "sha256": "d1ccf8bf03796bb18ddad5ca6220e58bdbfdbc7446b287e600fb86ba85de2a01",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-empty-lower.png",
+      "sha256": "5d6a901730d474e816bb1121c64396cfd98e31f258e52fd52665b9eebc3862a0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-empty-top.png",
+      "sha256": "964d962bc5358a1b3132962f1cd4b867b725f00f213765b3c3a1ea58caaff727",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-open-lower.png",
+      "sha256": "5d6a901730d474e816bb1121c64396cfd98e31f258e52fd52665b9eebc3862a0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-open-top.png",
+      "sha256": "964d962bc5358a1b3132962f1cd4b867b725f00f213765b3c3a1ea58caaff727",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-pending-lower.png",
+      "sha256": "5d6a901730d474e816bb1121c64396cfd98e31f258e52fd52665b9eebc3862a0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-pending-top.png",
+      "sha256": "63edc2fb978ba69ff62f0d3d70b5de9f126b258da79fda7def317331e2dacedb",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-resolved-lower.png",
+      "sha256": "a10802eedf8e733569adbdf953bf60a8ff5872aa988eb4abea7a0b2313a3b953",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-ticket-resolved-top.png",
+      "sha256": "8136726e4edcc36c50db0b93e1f450886a985469247089b3e7c77d1a65c2cc06",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-contact-form-lower.png",
+      "sha256": "f244ed202cbc737767ad6b51a4ff5319f9257eeb34f6b8f309d88eaa5af31614",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-contact-form-top.png",
+      "sha256": "d5b936a516bc5b35966277b36934ec8a11bf214f5e170f49488911e5fcfdd8d1",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-contact-sent-lower.png",
+      "sha256": "b4b3be37cdc259fa03aded5b3d7923bff11863ab15aba33f28568ab1e656948e",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-contact-sent-top.png",
+      "sha256": "8c43be47b22b96e83200f0b5c43c7baff9ae3b3f145487cf3ffaf3f8901b9897",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-help-lower.png",
+      "sha256": "9b20f35154f026525f1e20aa5aa3b5b27be43656c1e54308574d26554c2dfab9",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-help-top.png",
+      "sha256": "dd02532fe72221b44b4b1914acabb24fcaf6919efabb9f479b73f752a209d042",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-refresh-error-lower.png",
+      "sha256": "ce8f1c47a5bab9baf38f859af960f79779d120b4e48a0d2e3977a77e0344b444",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-refresh-error-top.png",
+      "sha256": "586934a88e54b7c389e574235d45a393c382de449a3670d1551db05683dfd2c5",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-reply-error-lower.png",
+      "sha256": "29e52f559b2e708030a60a8eb7385f611d32eb4a11425db71d6017fe7e0ce7a8",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-reply-error-top.png",
+      "sha256": "e3b9d598496db3aefa19e5bfef17da3c27784f326bb1ebf3c6a853371d65c5a5",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-empty-lower.png",
+      "sha256": "ed816286ce65218113207474ede07140d714359025be88e4c1c46a4b05792f16",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-empty-top.png",
+      "sha256": "d853578f20e020976ab14c7592e29562f04fa63fe82b656f2a161ed1cb6f824a",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-open-lower.png",
+      "sha256": "ed816286ce65218113207474ede07140d714359025be88e4c1c46a4b05792f16",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-open-top.png",
+      "sha256": "d853578f20e020976ab14c7592e29562f04fa63fe82b656f2a161ed1cb6f824a",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-pending-lower.png",
+      "sha256": "ed816286ce65218113207474ede07140d714359025be88e4c1c46a4b05792f16",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-pending-top.png",
+      "sha256": "e6adc625a11aa2bdf2d36c7a166cec8ca0940dc2a68b1c618f27e261dfba4a2a",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-resolved-lower.png",
+      "sha256": "97d076becb846cb7661f208d2b5bd10202f53bb89b1e5313c656dfdaa94c0915",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-ticket-resolved-top.png",
+      "sha256": "d188ca12d4e660d8834725564da176d035810286859a716c5988326e73e10f0c",
+      "dimensions": [
+        844,
+        390
+      ]
+    }
+  ]
+}

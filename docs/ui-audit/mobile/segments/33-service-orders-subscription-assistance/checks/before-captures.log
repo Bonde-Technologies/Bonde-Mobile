@@ -1,0 +1,113 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/harness/capture_before_test.dart
+00:00 +0: 390 purchase history
+00:01 +1: 390 selected order link
+00:01 +2: 390 service receipt PENDING
+00:02 +3: 390 service receipt SUCCEEDED
+00:02 +4: 390 service receipt FAILED
+00:02 +5: 390 bill approval review
+00:03 +6: 390 subscription assistance NEW
+00:03 +7: 390 subscription assistance RENEW
+00:03 +8: 390 scheduled reminders
+00:04 +9: 390 orders loading
+00:04 +10: 390 reminders loading
+00:04 +11: 390 orders error
+00:04 +12: 390 reminders error
+00:04 +13: 390 orders empty
+00:04 +14: 390 reminders empty
+00:04 +15: 320 purchase history
+00:05 +16: 320 selected order link
+00:05 +17: 320 service receipt PENDING
+00:06 +18: 320 service receipt SUCCEEDED
+00:06 +19: 320 service receipt FAILED
+00:06 +20: 320 bill approval review
+00:07 +21: 320 subscription assistance NEW
+00:07 +22: 320 subscription assistance RENEW
+00:07 +23: 320 scheduled reminders
+00:07 +24: 360150 purchase history
+00:08 +25: 360150 selected order link
+00:08 +26: 360150 service receipt PENDING
+00:08 +27: 360150 service receipt SUCCEEDED
+00:09 +28: 360150 service receipt FAILED
+00:09 +29: 360150 bill approval review
+00:09 +30: 360150 subscription assistance NEW
+00:09 +31: 360150 subscription assistance RENEW
+00:10 +32: 360150 scheduled reminders
+00:10 +33: 414 purchase history
+00:10 +34: 414 selected order link
+00:11 +35: 414 service receipt PENDING
+00:11 +36: 414 service receipt SUCCEEDED
+00:11 +37: 414 service receipt FAILED
+00:12 +38: 414 bill approval review
+00:12 +39: 414 subscription assistance NEW
+00:12 +40: 414 subscription assistance RENEW
+00:12 +41: 414 scheduled reminders
+00:13 +42: 430200 purchase history
+00:13 +43: 430200 selected order link
+00:13 +44: 430200 service receipt PENDING
+00:13 +45: 430200 service receipt SUCCEEDED
+00:14 +46: 430200 service receipt FAILED
+00:14 +47: 430200 bill approval review
+00:14 +48: 430200 subscription assistance NEW
+00:15 +49: 430200 subscription assistance RENEW
+00:15 +50: 430200 scheduled reminders
+00:15 +51: landscape purchase history
+00:15 +52: landscape selected order link
+00:16 +53: landscape service receipt PENDING
+00:16 +54: landscape service receipt SUCCEEDED
+00:16 +55: landscape service receipt FAILED
+00:17 +56: landscape bill approval review
+00:17 +57: landscape subscription assistance NEW
+00:17 +58: landscape subscription assistance RENEW
+00:18 +59: landscape scheduled reminders
+00:18 +60: foldable purchase history
+00:18 +61: foldable selected order link
+00:19 +62: foldable service receipt PENDING
+00:19 +63: foldable service receipt SUCCEEDED
+00:19 +64: foldable service receipt FAILED
+00:19 +65: foldable bill approval review
+00:20 +66: foldable subscription assistance NEW
+00:20 +67: foldable subscription assistance RENEW
+00:20 +68: foldable scheduled reminders
+00:21 +69: 320200 purchase history
+00:21 +70: 320200 selected order link
+00:21 +71: 320200 service receipt PENDING
+00:22 +72: 320200 service receipt SUCCEEDED
+00:22 +73: 320200 service receipt FAILED
+00:22 +74: 320200 bill approval review
+00:22 +75: 320200 subscription assistance NEW
+00:23 +76: 320200 subscription assistance RENEW
+00:23 +77: 320200 scheduled reminders
+00:23 +78: 320200 orders loading
+00:23 +79: 320200 reminders loading
+00:24 +80: 320200 orders error
+00:24 +81: 320200 reminders error
+00:24 +82: 320200 orders empty
+00:24 +83: 320200 reminders empty
+00:24 +84: notched purchase history
+00:24 +85: notched selected order link
+00:24 +86: notched service receipt PENDING
+00:25 +87: notched service receipt SUCCEEDED
+00:25 +88: notched service receipt FAILED
+00:25 +89: notched bill approval review
+00:25 +90: notched subscription assistance NEW
+00:26 +91: notched subscription assistance RENEW
+00:26 +92: notched scheduled reminders
+00:26 +93: notched200 purchase history
+00:26 +94: notched200 selected order link
+00:27 +95: notched200 service receipt PENDING
+00:27 +96: notched200 service receipt SUCCEEDED
+00:27 +97: notched200 service receipt FAILED
+00:27 +98: notched200 bill approval review
+00:28 +99: notched200 subscription assistance NEW
+00:28 +100: notched200 subscription assistance RENEW
+00:28 +101: notched200 scheduled reminders
+00:28 +102: keyboard purchase history
+00:29 +103: keyboard selected order link
+00:29 +104: keyboard service receipt PENDING
+00:29 +105: keyboard service receipt SUCCEEDED
+00:29 +106: keyboard service receipt FAILED
+00:30 +107: keyboard bill approval review
+00:30 +108: keyboard subscription assistance NEW
+00:30 +109: keyboard subscription assistance RENEW
+00:30 +110: keyboard scheduled reminders
+00:31 +111: All tests passed!

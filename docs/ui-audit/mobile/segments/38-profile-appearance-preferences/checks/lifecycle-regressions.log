@@ -1,0 +1,37 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:01 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: appearance save applies acknowledged settings and reports confirmation
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: missing session records still explain the current device
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: uncertain save checks read-only and failed checks never resend
+00:03 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: unavailable biometrics explain device enrollment without changing preferences
+00:03 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: unavailable biometrics explain device enrollment without changing preferences
+00:03 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: route cover retires a pending preference action even after return
+00:03 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: route cover retires a pending preference action even after return
+00:03 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: native confirmation shows overlay and updates access only after success
+00:04 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: language save is disabled until changed and only patches changed fields
+00:04 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: failed auto-lock save keeps the picker open for retry
+00:04 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: language choices explain fixed currency and English fallback
+00:04 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:05 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:05 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: password recovery explains sign-out and can be cancelled
+00:05 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: push denial never saves enabled or requests permission implicitly
+00:05 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: biometric approvals require an enrolled device before authentication
+00:05 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/security_flow_test.dart: biometric approvals require an enrolled device before authentication
+00:05 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: Settings refreshes the regional summary on owned return
+00:06 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: Settings refreshes the regional summary on owned return
+00:06 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: slow session bootstrap cannot replace a newer saved preference
+00:06 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: same-account revision retires an earlier bootstrap read
+00:06 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: theme radio exposes checked state and a minimum48px target
+00:07 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: auto-lock 0 does not lock on an immediate resume
+00:07 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: auto-lock 30 does not lock on an immediate resume
+00:07 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: saved Europe/London honors summer and winter offsets
+00:07 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: saved America/New_York honors summer and winter offsets
+00:07 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/appearance_preferences_test.dart: saved Africa/Lagos honors summer and winter offsets
+00:07 +35: All tests passed!

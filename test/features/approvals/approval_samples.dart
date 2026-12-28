@@ -12,6 +12,8 @@ ApprovalItem sampleApproval({
   DateTime? renewalDate,
   bool thresholdWarning = false,
   String? notes,
+  String? cardId = 'card_1',
+  DateTime? approvalExpiresAt,
 }) => ApprovalItem(
   id: id,
   transactionId: 'txn_1',
@@ -30,6 +32,8 @@ ApprovalItem sampleApproval({
   cardType: 'virtual',
   cardCreatedAt: DateTime.utc(2026, 6, 1),
   cardTotalSpent: '120.00',
+  cardId: cardId,
+  approvalExpiresAt: approvalExpiresAt,
 );
 
 /// A nested transaction/card JSON body as `/api/approvals/:id` returns it.

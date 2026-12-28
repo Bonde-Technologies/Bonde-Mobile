@@ -1,3 +1,4 @@
+import '../../../core/utils/date_helpers.dart';
 import 'transaction_record.dart';
 
 enum TransactionDirection { inflow, outflow }
@@ -32,7 +33,7 @@ enum TransactionCategory {
 }
 
 /// Filters owned history using the same effective status and direction as rows.
-/// Date boundaries are inclusive calendar days in the device's timezone.
+/// Date boundaries are inclusive calendar days in the profile display timezone.
 class TransactionFilter {
   const TransactionFilter({
     this.startDate,
@@ -58,7 +59,7 @@ class TransactionFilter {
       DateTime(date.year, date.month, date.day);
 
   bool matches(TransactionRecord item) {
-    final day = calendarDay(item.createdAt.toLocal());
+    final day = calendarDay(DateHelpers.display(item.createdAt));
     if (startDate != null && day.isBefore(calendarDay(startDate!))) {
       return false;
     }
@@ -71,7 +72,8 @@ class TransactionFilter {
       TransactionFilterStatus.all => true,
       TransactionFilterStatus.completed => item.statusLabel == 'Successful',
       TransactionFilterStatus.pending => item.statusLabel == 'Pending',
-      TransactionFilterStatus.failed => item.statusLabel == 'Failed',
+      TransactionFilterStatus.failed =>
+        item.statusLabel == 'Failed' || item.statusLabel == 'Declined',
     }) {
       return false;
     }

@@ -1,0 +1,297 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: bill review shows recipient and fees without paying on open
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: PENDING
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: PENDING
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: PENDING
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: PENDING
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: billing failures are unavailable rather than confirmed exhaustion
+00:00 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: SUCCEEDED
+00:00 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: SUCCEEDED
+00:00 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: SUCCEEDED
+00:00 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: retail setup never proceeds to another account after a read
+00:01 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after cover
+00:02 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:02 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:02 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: physical purchases require confirmation before card handoff
+00:02 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: physical purchases require confirmation before card handoff
+00:03 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: physical purchases require confirmation before card handoff
+00:03 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: physical purchases require confirmation before card handoff
+00:03 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_payment_screen_test.dart: approved chat proposals hand off to funded cards without fabricating a purchase
+00:03 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:03 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:03 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:03 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:03 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: editing an address opens the pre-filled form sheet
+00:04 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro card shows official checkout and user-controlled reminder actions
+00:04 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro card shows official checkout and user-controlled reminder actions
+00:05 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: digital purchases do not need address confirmation
+00:05 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:05 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:05 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:06 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:06 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:06 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:06 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:06 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:06 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/payment_preview_test.dart: streaming attributes preserve readable hierarchy at text scale 1.0
+00:07 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: youtube-premium card shows official checkout and user-controlled reminder actions
+00:07 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: youtube-premium card shows official checkout and user-controlled reminder actions
+00:07 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:07 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:07 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:08 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:08 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/purchase_delivery_test.dart: saved checkout snapshot retries without another address creation or changing the default
+00:08 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:08 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:09 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled canva-pro reminders can be managed without AI credits
+00:09 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: unsupported checkout configuration never initializes a webview
+00:09 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled adobe-creative-cloud reminders can be managed without AI credits
+00:09 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled netflix reminders can be managed without AI credits
+00:09 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled spotify reminders can be managed without AI credits
+00:10 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:10 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:10 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:10 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:10 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chats_repository_test.dart: a lost submission reuses its request key while a new message gets a new key
+00:10 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled apple-music reminders can be managed without AI credits
+00:10 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled apple-music reminders can be managed without AI credits
+00:10 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled apple-music reminders can be managed without AI credits
+00:10 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled prime-video reminders can be managed without AI credits
+00:10 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled google-one reminders can be managed without AI credits
+00:10 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: (tearDownAll)
+00:11 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:12 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:13 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft open stays unsent through media cancellation
+00:14 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: Home voice action waits for available chat credits
+00:14 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_discovery_card_test.dart: formats 25000.5 NGN without changing its value
+00:14 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft attachment stays unsent through media cancellation
+00:14 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft attachment stays unsent through media cancellation
+00:15 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft attachment stays unsent through media cancellation
+00:15 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft attachment stays unsent through media cancellation
+00:15 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft attachment stays unsent through media cancellation
+00:15 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: new chat keeps its skeleton until initialization completes
+00:15 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: new chat keeps its skeleton until initialization completes
+00:15 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft voice stays unsent through media cancellation
+00:15 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft voice stays unsent through media cancellation
+00:15 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft voice stays unsent through media cancellation
+00:15 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft voice stays unsent through media cancellation
+00:16 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft voice stays unsent through media cancellation
+00:16 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/home_chat_entry_test.dart: Home draft voice stays unsent through media cancellation
+00:16 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_discovery_card_test.dart: displays sourced product images and the full detail sections
+00:16 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:16 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:17 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:17 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:17 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:17 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: sending in a long chat immediately reveals the new message
+00:17 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:17 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:17 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:18 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:18 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:18 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:18 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:18 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:18 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:19 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:19 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:19 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:19 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:20 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home open transfers one intended draft and preserves cancellation
+00:20 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_screen_test.dart: a flight selected from mixed results opens the flight review
+00:20 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home send transfers one intended draft and preserves cancellation
+00:21 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: Home send transfers one intended draft and preserves cancellation
+00:21 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:21 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:22 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:22 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:23 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home waits with skeletons, then starts fetching when session checks finish
+00:23 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:23 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:24 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:24 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:24 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:24 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:24 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet opens one destination after repeated label and icon activations
+00:25 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home composer accepts a draft and sends only on explicit submission
+00:25 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home composer accepts a draft and sends only on explicit submission
+00:26 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home composer accepts a draft and sends only on explicit submission
+00:26 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: Home composer accepts a draft and sends only on explicit submission
+00:26 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet stale callback cannot navigate after background
+00:26 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet stale callback cannot navigate after background
+00:26 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet stale callback cannot navigate after background
+00:26 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: send cannot navigate after account
+00:26 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders every quick action
+00:26 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet stale callback cannot navigate after dispose
+00:26 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: send cannot navigate after same-account-login
+00:27 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: the label sits outside the icon tile
+00:27 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet stale callback cannot navigate after account
+00:27 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: add cannot navigate after cover
+00:27 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: add cannot navigate after cover
+00:27 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Fund Wallet stale callback cannot navigate after same-account-login
+00:27 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: a quick action navigates to its placeholder route
+00:27 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:27 +215: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +216: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +217: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +218: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +219: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +220: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +221: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +222: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:28 +223: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +224: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +225: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +226: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +227: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +228: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +229: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +230: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:29 +231: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +232: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +233: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +234: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +235: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +236: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +237: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after cover-return
+00:30 +238: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:30 +239: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +240: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +241: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +242: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +243: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +244: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +245: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +246: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals opens one destination after repeated label and icon activations
+00:31 +247: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner Verify opens the phone verification flow
+00:31 +248: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: view-all cannot navigate after cover
+00:31 +249: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after dispose
+00:32 +250: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals stale callback cannot navigate after cover
+00:32 +251: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner comes back after the user skips verification
+00:32 +252: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner comes back after the user skips verification
+00:32 +253: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after account
+00:32 +254: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after account
+00:32 +255: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after account
+00:32 +256: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: phone verification banner is not shown alongside the email banner twice over
+00:32 +257: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals stale callback cannot navigate after dispose
+00:32 +258: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: view-all cannot navigate after account
+00:32 +259: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: view-all cannot navigate after account
+00:32 +260: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: notification permission cannot navigate after same-account-login
+00:33 +261: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Approvals stale callback cannot navigate after account
+00:33 +262: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: identity verification banner shows when the identity is unverified
+00:33 +263: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: view-all cannot navigate after same-account-login
+00:33 +264: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: duplicate bell taps produce one owned navigation
+00:33 +265: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: duplicate bell taps produce one owned navigation
+00:33 +266: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: duplicate bell taps produce one owned navigation
+00:33 +267: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: empty submit remains Home and recent handoffs open one correct destination
+00:33 +268: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: empty submit remains Home and recent handoffs open one correct destination
+00:33 +269: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: empty submit remains Home and recent handoffs open one correct destination
+00:33 +270: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: empty submit remains Home and recent handoffs open one correct destination
+00:33 +271: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: empty submit remains Home and recent handoffs open one correct destination
+00:33 +272: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_complete_flow_test.dart: empty submit remains Home and recent handoffs open one correct destination
+00:34 +273: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Activity stale callback cannot navigate after cover
+00:34 +274: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: transaction badges reflect status and approval
+00:34 +275: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: missing activity and zero balances never inherit the default ACTIVE badge
+00:34 +276: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Activity stale callback cannot navigate after background
+00:34 +277: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Activity stale callback cannot navigate after background
+00:34 +278: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: Activity stale callback cannot navigate after background
+00:34 +279: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: hidden Home balance removes the real amount from text and semantics
+00:34 +280: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: hidden Home balance removes the real amount from text and semantics
+00:34 +281: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: hidden Home balance removes the real amount from text and semantics
+00:34 +282: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: tapping a transaction opens its detail route
+00:34 +283: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: tapping a transaction opens its detail route
+00:35 +284: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: both reminders retain phone-first priority and KYC opens the BVN route
+00:35 +285: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_header_flow_test.dart: both reminders retain phone-first priority and KYC opens the BVN route
+00:35 +286: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: pull to refresh reloads the feed
+00:35 +287: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: known return retires after session replacement rather than refreshing a new owner
+00:35 +288: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: known return retires after session replacement rather than refreshing a new owner
+00:35 +289: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a small phone
+00:35 +290: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a small phone
+00:35 +291: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_quick_actions_test.dart: keyboard traversal follows shortcut order and Enter or Space activates once
+00:35 +292: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a tablet
+00:35 +293: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/home/home_screen_test.dart: renders without overflow on a tablet
+00:35 +294: All tests passed!

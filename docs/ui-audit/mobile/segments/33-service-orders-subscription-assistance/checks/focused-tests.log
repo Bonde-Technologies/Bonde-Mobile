@@ -1,0 +1,77 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: bill review shows recipient and fees without paying on open
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_purchase_test.dart: prepaid token is visible only after success: PENDING
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: purchase history refresh completes without a state error
+00:01 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after cover
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:02 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after account
+00:02 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after account
+00:02 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after account
+00:02 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after account
+00:02 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: historical canva-pro RENEW messages preserve assistance without product prices
+00:02 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after same-account
+00:02 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 card shows official checkout and user-controlled reminder actions
+00:03 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 card shows official checkout and user-controlled reminder actions
+00:03 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after background
+00:03 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service proof cannot continue after background
+00:03 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro RENEW opens its own official page inside Bonde
+00:03 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/ai_segment_test.dart: service recovery stays single flight before authentication
+00:03 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro card shows official checkout and user-controlled reminder actions
+00:03 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud NEW opens its own official page inside Bonde
+00:03 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud RENEW opens its own official page inside Bonde
+00:03 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud card shows official checkout and user-controlled reminder actions
+00:03 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix NEW opens its own official page inside Bonde
+00:03 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix RENEW opens its own official page inside Bonde
+00:04 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix card shows official checkout and user-controlled reminder actions
+00:04 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: spotify NEW opens its own official page inside Bonde
+00:04 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: spotify RENEW opens its own official page inside Bonde
+00:04 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: spotify card shows official checkout and user-controlled reminder actions
+00:04 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: youtube-premium NEW opens its own official page inside Bonde
+00:04 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: youtube-premium RENEW opens its own official page inside Bonde
+00:04 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: youtube-premium card shows official checkout and user-controlled reminder actions
+00:04 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: apple-music NEW opens its own official page inside Bonde
+00:04 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: apple-music RENEW opens its own official page inside Bonde
+00:04 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: apple-music card shows official checkout and user-controlled reminder actions
+00:05 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: prime-video NEW opens its own official page inside Bonde
+00:05 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: prime-video RENEW opens its own official page inside Bonde
+00:05 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: prime-video card shows official checkout and user-controlled reminder actions
+00:05 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one NEW opens its own official page inside Bonde
+00:05 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one RENEW opens its own official page inside Bonde
+00:05 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one card shows official checkout and user-controlled reminder actions
+00:05 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled microsoft-365 reminders can be managed without AI credits
+00:05 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled canva-pro reminders can be managed without AI credits
+00:05 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled adobe-creative-cloud reminders can be managed without AI credits
+00:05 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled netflix reminders can be managed without AI credits
+00:05 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled spotify reminders can be managed without AI credits
+00:05 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:05 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled apple-music reminders can be managed without AI credits
+00:05 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled prime-video reminders can be managed without AI credits
+00:05 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled google-one reminders can be managed without AI credits
+00:06 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: (tearDownAll)
+00:06 +74: All tests passed!

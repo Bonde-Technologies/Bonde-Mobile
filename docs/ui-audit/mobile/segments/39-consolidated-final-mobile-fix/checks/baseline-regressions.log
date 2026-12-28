@@ -1,0 +1,8 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/harness/baseline_regressions_test.dart
+00:00 +0: baseline manual-renewal label opens cancellation confirmation
+00:03 +1: baseline cancellation discards raced success
+00:04 +2: baseline selected pack has no checked semantics
+00:05 +3: baseline empty catalogue has no dedicated guidance
+00:05 +4: baseline child return leaves billing summary stale
+00:05 +5: baseline invalid checkout has no explicit recovery action
+00:05 +6: All tests passed!

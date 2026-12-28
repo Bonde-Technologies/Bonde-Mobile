@@ -1,0 +1,6 @@
+Analyzing Bonde-Mobile...                                       
+
+   info • Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation • lib/core/theme/app_theme.dart:168:20 • prefer_const_constructors
+   info • Sort directive sections alphabetically. Try sorting the directives • test/helpers/avatar_fixture.dart:6:1 • directives_ordering
+
+2 issues found. (ran in 13.3s)

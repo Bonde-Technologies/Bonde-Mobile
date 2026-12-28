@@ -1,0 +1,166 @@
+{
+  "title": "Profile appearance and preferences",
+  "local_date": "2026-12-27",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline": "c6ce70d",
+  "status": "implemented_pending_visual_native_preferences_review_with_contract_exceptions",
+  "canonical_findings": 492,
+  "prior_objects_preserved": 487,
+  "new_findings": [
+    "PRF-050",
+    "PRF-051",
+    "PRF-052",
+    "PRF-053",
+    "PRF-054"
+  ],
+  "followups": [
+    "PRF-007",
+    "PRF-016",
+    "PRF-040",
+    "PRF-041"
+  ],
+  "references": [
+    {
+      "name": "Appearance & display",
+      "node": "1757:41415",
+      "size": [
+        390,
+        847
+      ],
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-41415",
+      "scope": "Exact owning frame. Radius16,#141313,minimum847px. Dedicated light/saved/error/native states remain related-pattern extensions pending acceptance."
+    },
+    {
+      "name": "Language & region",
+      "node": "1757:41645",
+      "size": [
+        390,
+        847
+      ],
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-41645",
+      "scope": "Exact owning frame. Radius16,#141313,minimum847px. Dedicated light/saved/error/native states remain related-pattern extensions pending acceptance."
+    },
+    {
+      "name": "Notifications",
+      "node": "1757:41165",
+      "size": [
+        390,
+        999
+      ],
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1757-41165",
+      "scope": "Exact owning frame. Radius16,#141313,minimum847px. Dedicated light/saved/error/native states remain related-pattern extensions pending acceptance."
+    }
+  ],
+  "captures": {
+    "before": 143,
+    "after": 143,
+    "configurations": 11,
+    "scenes": 13,
+    "manifest": "capture-manifest.json",
+    "gallery": "review.html",
+    "includes": "Appearance,live Light selection,uncertain save,notifications,push denial,regional unchanged/edited/saved,time-zone choices,Settings return and stored-light Settings/language/notifications. Real Flutter widgets with synthetic account data and fake APIs;no real permissions or push/account changes."
+  },
+  "checks": {
+    "baseline-regressions": {
+      "log": "checks/baseline-regressions.log",
+      "last_line": "00:02 +4: All tests passed!",
+      "expected": "Four passing assertions reproduce transient-only save failure,full regional draft submission,false push enable and stale Settings return. No compile/load failure."
+    },
+    "affected-tests": {
+      "log": "checks/affected-tests.log",
+      "last_line": "01:31 +536: All tests passed!",
+      "scope": "Full Profile,Home,Notifications,router,push and core-utils suites. The full suite includes final contrast/semantics and initial device-status changes;focused lifecycle regressions additionally cover the final Never/positive-duration resume correction. Suite counts overlap;do not sum."
+    },
+    "lifecycle-regressions": {
+      "log": "checks/lifecycle-regressions.log",
+      "last_line": "00:07 +35: All tests passed!"
+    },
+    "analysis": {
+      "log": "checks/analysis.log",
+      "last_line": "No issues found! (ran in 10.7s)"
+    },
+    "android-build": {
+      "log": "checks/android-build.log",
+      "last_line": "✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk"
+    },
+    "captures-before": {
+      "log": "checks/captures-before.log",
+      "last_line": "00:43 +143: All tests passed!"
+    },
+    "captures-after": {
+      "log": "checks/captures-after.log",
+      "last_line": "All three viewport batches passed:52+52+39=143 screenshots across11 configurations.",
+      "viewport_batches": [
+        "checks/captures-after-1.log",
+        "checks/captures-after-2.log",
+        "checks/captures-after-3.log"
+      ]
+    }
+  },
+  "source_sha256": {
+    "lib/features/profile/presentation/settings_screens.dart": "0cdc3530bb3695223c178346dcc8c37f2b46cb3078d45937e2d5ee9323f2f61b",
+    "lib/features/profile/presentation/preference_editor_state.dart": "570042ecb640f17047ad6d3a1fcc753b9b0e16417e1de41f91827a3541c7dc2b",
+    "lib/features/profile/presentation/profile_widgets.dart": "505bf307bcac0e0458eb7dde4c4bf07647099778ca933e9b3cdf4f485b13ccda",
+    "lib/features/profile/presentation/profile_session_preferences.dart": "83c4c192756fe87024f02778ea76b84ccdba197d9b1f1e7c9c41a3fe00437598",
+    "lib/features/profile/data/profile_repository.dart": "75e16f96906182b64e374eec1a7d154fc62a4aa722d43a3a6136d5fa8a6bf5f9",
+    "lib/core/services/profile_preferences.dart": "a8827624f90f9ed827f7d6e66582ba37d3e3874ddcb7b555c28fdbfb16e471c1",
+    "lib/core/notifications/push_session_sync.dart": "bca2616de110681f464b9e53fcae5902e5600624a83f791000988f1849583278",
+    "lib/core/notifications/push_service.dart": "d6b52f69fa2e77ff6245b87eda8c88387bad7e08d09c0563554cb7ab132d76d8",
+    "lib/core/utils/date_helpers.dart": "e3061ed49e666b64d94cf98d6b23c3afd8104e336b9f76fa8ecad38a7aba4fdc",
+    "pubspec.yaml": "9dda59296c4c49c868f6aa1cea8a1db1c5929729300b7a4805c4ec08e139f786",
+    "pubspec.lock": "00265952bd6f69c7e898b5dd8c12ea9846e5b71d091435e4954b692d2995a5d6",
+    "test/features/profile/appearance_preferences_test.dart": "1c71b435c9c687973a93fa017f77d2609518b7c9101535d4d8e51ee724f535c4",
+    "test/core/notifications/push_session_sync_test.dart": "c762d1f504a22a0aff5bb72492c1d4c0dd24c368f23641b0b3fa9db7d1a12ce5",
+    "test/helpers/preference_fixture.dart": "7a5c2174f5671363133fcb5eac238911a2155d3febe87e083027b069c7fb5795",
+    "test/helpers/passcode_entry_fakes.dart": "c57a50c6dd187a55656716a942607ca3d4a70ef34a56670d445e07deb3eac48a",
+    "docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart": "70772bd19873479f180f1d918d47108c49832eac93dafdba99ac389b24c6bf6d"
+  },
+  "harness_sha256": {
+    "harness/baseline_regressions_test.dart": "4dff9c867500616f35504375c3f7713c9bbf85df55423e4c9c2acc9b82a3c476",
+    "harness/before-profile_widgets.dart": "e02456f7472263bd119b02c72dc6db1b8ed4b81aee7e607a54f8ff4eb1828bad",
+    "harness/before-settings.dart": "88f2baaa8f4631c6fb368bd448720f4bf0144ea417ce7f324c239b1e893d6f9a",
+    "harness/capture_before_test.dart": "265cd09c99ba07af288a2200fca6a459797ca078b43c417d5d2b71bfcb96eae2",
+    "harness/capture_current_test.dart": "acec97f31d0d1df10fd9a13bb80482f62df3a71721ed1cc8f5aeee98edfc7360"
+  },
+  "reference_sha256": {
+    "reference/.gitattributes": "bd974c056f808572f0839fd5bcd875892bae741daa0e0e64db21f0e183f15cee",
+    "reference/appearance-figma.jpg": "091d7b09a43db4eb7d91bef5eec2efe11cedc3f8135969517ab252fe8a386e68",
+    "reference/appearance-inspector.txt": "9f0cb2d9e56193910b7a7f5f6092b9bc0332d90321b723925f6ed468bdca5205",
+    "reference/language-figma.jpg": "911f4a9e9a2da9b5689722cf946b36bb2245bdca0c610247fc80989f1aa70584",
+    "reference/language-inspector.txt": "40bdd776ea2b71e7b57b161e91f292eedbdca29f90851147c47436c3ba5cc586",
+    "reference/notifications-figma.jpg": "443859a05cb489a3793c68f9efd670ce0cb1032c9a683d6c444b9f736c5a92ac",
+    "reference/notifications-inspector.txt": "94adf0a174ec81da21e51ca4db2a7045f43e55a00f083cc0a8114b72137b8c4d"
+  },
+  "dependency_change": "timezone0.11.1 is promoted from transitive to direct main with the same locked version/hash. No native platform configuration change.",
+  "contract_limits": [
+    "English UI with device-language fallback;no additional translation integration",
+    "Fixed NGN wallet amounts;region does not convert balances or change legal country",
+    "OS permission is checked without an implicit native prompt;device settings guidance on denial",
+    "Device local-off is distinguished from unconfirmed server unregister;actual OS/background delivery needs acceptance"
+  ],
+  "acceptance_open": [
+    "User visual approval and dedicated light/saved/error/native variants",
+    "Physical Android/iOS appearance,accessibility,settings/permission transitions and persistence",
+    "Real token registration/removal/reassignment,background push and backend preference persistence",
+    "Disk failure and real network timing;already-sent updates may commit after interruption",
+    "Remaining billing C02 scope,C03/C04/C05 and deferred INT-009 signing/deployment/OS links"
+  ],
+  "reproduction_commands": {
+    "before": "flutter test docs/ui-audit/mobile/segments/38-profile-appearance-preferences/harness/capture_before_test.dart --no-pub --dart-define=PHASE=before",
+    "after": "flutter test docs/ui-audit/mobile/segments/38-profile-appearance-preferences/harness/capture_current_test.dart --no-pub",
+    "baseline": "flutter test docs/ui-audit/mobile/segments/38-profile-appearance-preferences/harness/baseline_regressions_test.dart --no-pub",
+    "affected": "flutter test test/features/profile test/features/home test/features/notifications test/core/router test/core/notifications test/core/utils --no-pub",
+    "lifecycle_regressions": "flutter test test/features/profile/appearance_preferences_test.dart test/features/profile/security_flow_test.dart test/core/notifications/push_session_sync_test.dart --no-pub",
+    "analysis": "flutter analyze --no-pub lib test/features/profile test/features/home test/features/notifications test/core/notifications test/core/utils",
+    "debug_build": "flutter build apk --debug --flavor dev --no-pub"
+  },
+  "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started.",
+  "signing_verification": "deferred",
+  "deployment": "deferred",
+  "real_preference_or_push_mutations": false,
+  "development_apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "b2f9d353cd3ab288bb09ec4dc7c5054e6a3bda73eca18c49d68d28df13eecaf1",
+    "bytes": 253433838
+  }
+}

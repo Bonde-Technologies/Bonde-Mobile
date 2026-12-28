@@ -33,6 +33,35 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  for (final scale in [1.0, 2.0]) {
+    testWidgets(
+      'streaming attributes preserve readable hierarchy at text scale $scale',
+      (tester) async {
+        setDesignViewport(tester);
+        tester.view.physicalSize = const Size(390, 844);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pump(tester, previewProduct('SUBSCRIPTION'));
+        final value = find.text('4K + HDR');
+        final second = find.text('4 screens');
+        expect(tester.widget<Text>(value).style?.fontWeight, FontWeight.w600);
+        expect(find.text('Streaming resolution'), findsOneWidget);
+        expect(find.text(r'$22.00 / month'), findsNWidgets(2));
+        if (scale == 1) {
+          expect(tester.getTopLeft(value).dy, tester.getTopLeft(second).dy);
+        } else {
+          expect(
+            tester.getTopLeft(second).dy,
+            greaterThan(
+              tester.getBottomLeft(find.text('Streaming resolution')).dy,
+            ),
+          );
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'retail separates selection, specifications, delivery and payable total',
     (tester) async {

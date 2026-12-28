@@ -1,0 +1,13 @@
+Verified2026-12-27, Africa/Lagos. Controlled fixtures only.
+
+Baseline capture harness:132 passed,plus11 added actual-authorization cases.242 images.
+Final current tests: flutter test --no-pub test/features/approvals docs/ui-audit/mobile/segments/23-approval-center-complete/harness/capture_after_test.dart docs/ui-audit/mobile/segments/23-approval-center-complete/harness/baseline_regressions_test.dart --reporter expanded —288 passed.319 after images.
+Affected regressions: flutter test --no-pub test/features/approvals test/features/cards test/features/finance test/features/chats test/features/home test/features/profile test/features/wallet test/core --reporter expanded —1308 passed. This run preceded the last Approval-only filter/error/preflight refinements,which the final segment rerun verifies.
+Flutter analyze --no-pub —No issues found after the final braces-only correction.
+Flutter build apk --debug --flavor dev --no-pub —passed. Existing Firebase KGP migration warning retained in the build log. No dependency upgrades performed.
+Git diff --check —passed.
+Integrity verifier —448 findings;445 previous objects exact;14 archived baseline sources;561 screenshot dimensions/hashes;current application source hashes;same feature branch and unchanged main.
+
+Counts describe individual runs,some overlapping. They must not be summed as unique coverage.
+
+Native device/full-shell push/deep-link/provider validation and user visual approval remain pending. No live approval,payment,card-rule mutation or biometric financial proof was performed.

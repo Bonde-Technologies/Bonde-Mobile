@@ -1,0 +1,151 @@
+{
+  "title": "Native Biometrics prompt timing and cancellation",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "android_native_verified_pending_visual_review_ios_physical_pending",
+  "approval": "pending",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "5f17341",
+  "master_findings": 420,
+  "prior_418_records_preserved": true,
+  "new_findings": [
+    "BIO-038",
+    "BIO-039"
+  ],
+  "changes": {
+    "BIO-020": "Genuine Android native SDK requests and SystemUI BiometricPrompt window events verified over three baseline and three fixed trials. No2800ms preparation gate remains. Timing is emulator-specific and the OS window event is an approximate visibility signal, not a physical display benchmark.",
+    "BIO-021": "Canonical plain setup remains; genuine Android SystemUI-owned authentication verified. Secure native dialog capture is blacked out by Android and was not bypassed/reconstructed. iOS Face ID permission placement/native wording and physical hardware remain pending BIO-025.",
+    "BIO-030": "Genuine native route replacement/cover cancels the owned prompt, ignores replies and produces no mocked enrollment effects. A following native prompt works after confirmed stop. Already-started report/local commits retain current policy; BIO-034 reconciliation remains pending.",
+    "BIO-031": "Genuine native UI makes the app inactive without prematurely canceling it. Home/background dismisses the native window, and resume does not reopen it; explicit Try Again starts one genuine new prompt. No enrollment effects from canceled attempts.",
+    "BIO-032": "Native Cancel/Back and explicit retry verified; one new real OS prompt per intent. Prior widget checks retain stale retry-intent protection across dismissal/background/cover.",
+    "BIO-033": "A static partial arc and actual checking/prompt/saving/result text replace decorative preparation progress. Existing portrait remains labelled Illustration; no app camera or fabricated system UI.",
+    "BIO-038": "Native Android lifecycle/ownership verified. Owned cancellation requests stop once. Release on normal terminal result or positive stop acknowledgement; negative/failed stop retains ownership until actual completion. Cleanup does not retain loading UI/app-lock exemption. Cancel/Back, background/resume and cover/exit verified without enrollment effects; virtual match alone reached mocked commit calls.",
+    "BIO-039": "Fix the reproduced stuck-busy native stop case by treating a positive stop acknowledgement as terminal and releasing owner once. No timeout-based/negative-ack forced release. A late old success/completion cannot alter a newer owner or authorize enrollment. Added positive-ack-with-no-original-reply and negative-ack regression cases, then repeated genuine native checks."
+  },
+  "figma": {
+    "plain_setup": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=408-18872",
+    "permission_variant": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=356-10011",
+    "observed": "Both390\u00d7847.36. Plain has shield and Not Right Now. Alternate has Skip, different footer and an illustrative Face ID Allow/Don\u2019t Allow overlay over dimmed setup. Keep canonical plain; real permission is OS-owned. No timing connection was established from these static frame properties."
+  },
+  "next_fix": "docs/ui-audit/mobile/next-fix-biometrics-enrollment.md",
+  "verification": {
+    "regression": {
+      "passed": 274,
+      "log": "native-os/regression.log",
+      "scope": "Full biometrics, passcode, router and security regression suite including confirmed-stop/no-auth-reply and failed-stop/late-result cases."
+    },
+    "responsive": {
+      "cases_per_phase": 90,
+      "configurations": 10,
+      "methods": [
+        "face",
+        "fingerprint",
+        "device"
+      ],
+      "scenes": [
+        "launch at300ms",
+        "system-canceled result",
+        "late successful reply after background"
+      ],
+      "png_per_phase": 180,
+      "fonts": [
+        "Geist",
+        "Inter",
+        "MaterialIcons"
+      ],
+      "checks": "No layout exceptions; instruction and retry/action scrolling; controlled timing and no canceled/late enrollment"
+    },
+    "analysis": "No issues found",
+    "Android_preview": {
+      "passed": 7,
+      "log": "native-checks.log",
+      "record": "native/checks.json",
+      "scope": "Actual Android Flutter rendering with synthetic prompt callbacks and a read-only actual native capability gate. No native OS authentication window was exercised.",
+      "synthetic_delay_ms": {
+        "before": 3713,
+        "after": 971
+      },
+      "timing_note": "One emulator run; includes route/rendering and controlled service callback time, not OS-window appearance or a hardware performance claim."
+    },
+    "native_OS_prompt": "Approved genuine Android SystemUI prompt timing/cancellation and virtual-fingerprint success verified; physical Android and iOS pending.",
+    "normal_app_build": {
+      "status": "passed",
+      "entry_point": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "native-os/app-build.log"
+    },
+    "pre_native_regression": {
+      "passed": 272,
+      "log": "regression.log",
+      "scope": "Biometrics, passcode setup, routers, legacy/typed native service facade, owned cancellation and profile security"
+    },
+    "Android_native": {
+      "passed": 12,
+      "record": "native-os/checks.json",
+      "scope": "Genuine SystemUI prompts, approved virtual fingerprint and dummy PIN; effects mocked; secure capture respected."
+    },
+    "pre_native_focused_checks": {
+      "passed": 49,
+      "log": "focused.log",
+      "overlap": "Overlaps full272-check suite; verifies final cleanup/app-lock separation and busy guidance.",
+      "scope_note": "Historical4404554 source; cleanup fix is covered by current274 suite."
+    }
+  },
+  "limitations": [
+    "Physical Android and iOS runtime/Face ID permission placement remain unverified.",
+    "Android native BiometricPrompt uses SECURE capture. Protected dialog screenshots are black; no capture bypass or fabricated dialog was used. Post-cancel/success app screenshots, SystemUI window events/metadata and traces provide evidence.",
+    "App API/preference effects are mocked. BIO-034 server/local persistence recovery remains separate."
+  ],
+  "source_files": {
+    "lib/core/services/biometric_service.dart": "9573f60bdfc04c3dbb0ad507ed385d53b0415f1c70798422fa6425107effbb45",
+    "lib/core/services/biometric_prompt.dart": "6579a11876bda740637b82c73448c1b0890b1d1465c27318cca728f631f67057",
+    "lib/core/services/biometric_outcome.dart": "2d68664c7b1b168a512b588a76dcafc609837221f1b2d35368e08fc7e4eb8c8e",
+    "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart": "863f157fe8a0826db439ecb2a561e0a0e5e47dde41cb2194c70a89189469fd31",
+    "lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart": "79ac56076d3973401724c20d35aa2b671c685e8bb2cbe5c69772718a920ff1fb"
+  },
+  "approved_native_followup": {
+    "user_approval": "Explicit dummy PIN and virtual fingerprint only in disposable read-only emulator",
+    "record": "native-os/checks.json",
+    "gallery": "native-os/review.html",
+    "new_finding": "BIO-039",
+    "native_cases": 12,
+    "timing_summary": {
+      "before": {
+        "request_delay_ms": [
+          3244,
+          2992,
+          2979
+        ],
+        "systemui_window_event_delay_ms": [
+          3794,
+          3247,
+          3315
+        ],
+        "median_request_delay_ms": 2992,
+        "median_systemui_window_event_delay_ms": 3315
+      },
+      "after": {
+        "request_delay_ms": [
+          94,
+          107,
+          61
+        ],
+        "systemui_window_event_delay_ms": [
+          436,
+          418,
+          484
+        ],
+        "median_request_delay_ms": 94,
+        "median_systemui_window_event_delay_ms": 436
+      }
+    },
+    "source_note": "Verified with confirmed-stop ownership correction; production source hashes updated after final checks."
+  },
+  "prior_419_records_preserved": true
+}

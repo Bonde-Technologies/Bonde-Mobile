@@ -71,6 +71,8 @@ sealed class ApprovalItem with _$ApprovalItem {
     String? cardType,
     DateTime? cardCreatedAt,
     String? cardTotalSpent,
+    String? cardId,
+    DateTime? approvalExpiresAt,
   }) = _ApprovalItem;
 
   factory ApprovalItem.fromJson(Map<String, dynamic> json) {
@@ -79,6 +81,16 @@ sealed class ApprovalItem with _$ApprovalItem {
         const <String, dynamic>{};
     final card =
         (json['card'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
+    final amount = tx['amount'];
+    final currency = tx['currency'];
+    if (amount is! String ||
+        !RegExp(r'^\d+(?:\.\d{1,2})?$').hasMatch(amount) ||
+        currency is! String ||
+        !RegExp(r'^[A-Z]{3}$').hasMatch(currency) ||
+        !['PENDING', 'APPROVED', 'DECLINED'].contains(json['status']) ||
+        !['ONE_TIME', 'MONTHLY', 'YEARLY'].contains(tx['frequency'])) {
+      throw const FormatException('Incomplete or unsupported approval data.');
+    }
     return ApprovalItem(
       id: json['id'] as String,
       transactionId: json['transactionId'] as String,
@@ -87,8 +99,8 @@ sealed class ApprovalItem with _$ApprovalItem {
       createdAt: _dateFromWire(json['createdAt']),
       transactionDescription: tx['description'] as String?,
       transactionType: _typeFromWire(tx['type'] as String?),
-      amount: (tx['amount'] as String?) ?? '0.00',
-      currency: (tx['currency'] as String?) ?? 'NGN',
+      amount: amount,
+      currency: currency,
       frequency: _frequencyFromWire(tx['frequency'] as String?),
       isRecurring: (tx['isRecurring'] as bool?) ?? false,
       nextOccurrenceDate: _optDateFromWire(tx['nextOccurrenceDate']),
@@ -97,6 +109,8 @@ sealed class ApprovalItem with _$ApprovalItem {
       cardType: card['cardType'] as String?,
       cardCreatedAt: _optDateFromWire(card['createdAt']),
       cardTotalSpent: card['totalSpent'] as String?,
+      cardId: card['id'] as String?,
+      approvalExpiresAt: _optDateFromWire(json['approvalExpiresAt']),
     );
   }
 
@@ -141,8 +155,7 @@ sealed class ApprovalItem with _$ApprovalItem {
   };
 
   /// Formatted amount with the currency symbol.
-  String get amountDisplay =>
-      MoneyFormatter.format(amount, prefix: MoneyFormatter.prefixFor(currency));
+  String get amountDisplay => _approvalMoney(amount, currency);
 
   /// Header subtitle per flow.
   String get subtitleText => switch (kind) {
@@ -163,13 +176,17 @@ sealed class ApprovalItem with _$ApprovalItem {
   /// `Estimated annual cost: ₦7,200.00/yr` for recurring approvals.
   String? get recurringEstimate {
     if (frequency == ApprovalFrequency.oneTime) return null;
-    final double? value = double.tryParse(amount);
-    if (value == null) return null;
-    final double annual = frequency == ApprovalFrequency.monthly
-        ? value * 12
-        : value;
+    final match = RegExp(r'^(\d+)(?:\.(\d{1,2}))?$').firstMatch(amount);
+    if (match == null) return null;
+    final minor =
+        BigInt.parse(match[1]!) * BigInt.from(100) +
+        BigInt.parse((match[2] ?? '').padRight(2, '0'));
+    final annual =
+        minor * BigInt.from(frequency == ApprovalFrequency.monthly ? 12 : 1);
+    final annualText =
+        '${annual ~/ BigInt.from(100)}.${(annual % BigInt.from(100)).toString().padLeft(2, '0')}';
     return 'Estimated annual cost: '
-        '${MoneyFormatter.format(annual.toStringAsFixed(2), prefix: MoneyFormatter.prefixFor(currency))}/yr';
+        '${_approvalMoney(annualText, currency)}/yr';
   }
 
   /// `Renews on 01 Oct 2026` from `nextOccurrenceDate`.
@@ -201,45 +218,45 @@ sealed class ApprovalItem with _$ApprovalItem {
   }
 
   /// Cumulative spend via the card.
-  String? get totalSpentText => cardTotalSpent == null
-      ? null
-      : MoneyFormatter.format(
-          cardTotalSpent!,
-          prefix: MoneyFormatter.prefixFor(currency),
-        );
+  String? get totalSpentText =>
+      cardTotalSpent == null ? null : _approvalMoney(cardTotalSpent!, currency);
 
   /// Risk factors surfaced by the security-review flow. Derived from
   /// `thresholdWarning` — the backend has no dedicated factor list.
   List<String> get riskFactors => thresholdWarning
       ? <String>[
-          'This purchase matches your configured approval rules. '
-              'Review the merchant and amount before approving a retry.',
+          'Your card controls require approval. Check the merchant and amount. '
+              'Specific risk factors are unavailable.',
         ]
       : const <String>[];
 
   /// Client-side summary shown in the AI recommendation card. There is no
   /// approvals-AI endpoint, so the copy is a static, data-driven sentence.
-  String get aiRecommendation {
-    final String display = amountDisplay;
-    return switch (kind) {
-      ApprovalKind.purchase =>
-        '$title is a one-time $display purchase. Approve if you recognise '
-            'the merchant and the amount is expected.',
-      ApprovalKind.subscription =>
-        '$title will bill $display$billingPeriod on a recurring basis. '
-            'Review the subscription once before approving.',
-      ApprovalKind.renewal =>
-        '$title renews at $display$billingPeriod. Approve if you still use '
-            'the service, otherwise decline to stop the next charge.',
-      ApprovalKind.securityReview =>
-        '$display was flagged for unusual activity. Verifying your identity '
-            'before approving protects your account.',
-    };
-  }
+  String get aiRecommendation =>
+      '$title requested $amountDisplay$billingPeriod.';
+
+  String get decisionSummary => switch (status) {
+    ApprovalStatus.pending =>
+      'Approve only if you recognise this request. Approval allows one matching merchant retry within five minutes; it does not complete payment.',
+    ApprovalStatus.approved =>
+      'Approval recorded. Payment is not confirmed. Refresh to check retry status.',
+    ApprovalStatus.declined =>
+      'Request declined or retry window expired. No further decision is available.',
+  };
 }
 
 String _capitalize(String value) =>
     value.isEmpty ? value : '${value[0].toUpperCase()}${value.substring(1)}';
+
+String _approvalMoney(String raw, String currency) {
+  final match = RegExp(r'^(-?)(\d+)(?:\.(\d{1,2}))?$').firstMatch(raw);
+  if (match == null) return 'Amount unavailable';
+  final whole = match[2]!.replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => ',',
+  );
+  return '${MoneyFormatter.prefixFor(currency)}${match[1]}$whole.${(match[3] ?? '').padRight(2, '0')}';
+}
 
 DateTime _dateFromWire(Object? raw) => DateTime.parse(raw as String);
 

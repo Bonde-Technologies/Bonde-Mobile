@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/services/biometric_approval.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/widgets/bonde_detail_row.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import '../../wallet/data/wallet_repository.dart';
 import 'billing_common.dart';
 import 'hosted_checkout_screen.dart';
@@ -25,7 +27,7 @@ String newPurchaseKey() {
   return '${s.substring(0, 8)}-${s.substring(8, 12)}-${s.substring(12, 16)}-${s.substring(16, 20)}-${s.substring(20)}';
 }
 
-class PurchaseScreen extends StatefulWidget {
+class PurchaseScreen extends StatelessWidget {
   const PurchaseScreen({
     super.key,
     required this.productId,
@@ -34,40 +36,82 @@ class PurchaseScreen extends StatefulWidget {
   final String productId;
   final bool consent;
   @override
-  State<PurchaseScreen> createState() => _PurchaseScreenState();
+  Widget build(BuildContext context) => _PurchaseContent(
+    key: ValueKey((productId, consent)),
+    productId: productId,
+    consent: consent,
+  );
 }
 
-class _PurchaseScreenState extends State<PurchaseScreen> {
-  late final String keyId;
+class _PurchaseContent extends StatefulWidget {
+  const _PurchaseContent({
+    super.key,
+    required this.productId,
+    required this.consent,
+  });
+  final String productId;
+  final bool consent;
+  @override
+  State<_PurchaseContent> createState() => _PurchaseScreenState();
+}
+
+class _PurchaseScreenState extends State<_PurchaseContent> {
+  late String keyId;
   @override
   void initState() {
     super.initState();
     final saved =
         ProfilePreferences.instance.value['purchase.${widget.productId}'];
-    keyId = saved is Map<String, dynamic>
+    keyId =
+        saved is Map &&
+            saved['key'] is String &&
+            (saved['key'] as String).isNotEmpty
         ? saved['key'] as String
         : newPurchaseKey();
     if (saved is Map<String, dynamic>) {
-      orderId = saved['id'] as String?;
-      method = saved['method'] as String?;
+      orderId = saved['id'] is String ? saved['id'] as String : null;
+      method = ['WALLET', 'BANK_TRANSFER', 'CARD'].contains(saved['method'])
+          ? saved['method'] as String
+          : null;
     }
   }
 
-  Future<void> remember() => ProfilePreferences.instance.local(
-    'purchase.${widget.productId}',
-    {'key': keyId, 'id': orderId, 'method': method},
-  );
+  Future<void> remember() => profileLocal('purchase.${widget.productId}', {
+    'key': keyId,
+    'id': orderId,
+    'method': method,
+  });
+
+  Map<String, dynamic> checkedOrder(Map<String, dynamic> record) {
+    if (record['productId'] != widget.productId ||
+        record['id'] is! String ||
+        (record['id'] as String).trim().isEmpty ||
+        (orderId != null && record['id'] != orderId)) {
+      throw const FormatException(
+        'This purchase could not be verified. Reopen billing to check its status.',
+      );
+    }
+    return record;
+  }
 
   String? method, cardId, orderId;
   Map<String, dynamic>? order;
-  bool busy = false;
-  bool presentingResult = false;
+  bool busy = false, payIntent = false;
+  String? recovery;
+
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Review Purchase',
+    titleBuilder: (_) => order?['status'] == 'SUCCESS'
+        ? 'Purchase successful'
+        : order?['status'] == 'FAIL'
+        ? 'Purchase failed'
+        : 'Review Purchase',
     load: (r) async {
       final data = await loadBilling(r);
-      if (orderId != null) order = await r.get('/billing/orders/$orderId');
+      if (orderId != null) {
+        order = checkedOrder(await r.get('/billing/orders/$orderId'));
+      }
       return data;
     },
     builder: (context, p, r, refresh) {
@@ -99,20 +143,21 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
       final c = p['credits'] as Map<String, dynamic>;
       final methods = catalog['methods'] as Map<String, dynamic>;
       Future<void> changeMethod() async {
-        if (busy) return;
+        if (busy || payIntent) return;
         setState(() => busy = true);
         try {
           if (orderId != null) {
-            final current = await r.get('/billing/orders/$orderId');
+            final current = checkedOrder(
+              await r.get('/billing/orders/$orderId'),
+            );
             if (current['status'] == 'SUCCESS') {
               if (mounted) setState(() => order = current);
               await refresh();
               return;
             }
             if (current['status'] == 'PENDING') {
-              final cancelled = await r.post(
-                '/billing/orders/$orderId/cancel',
-                {},
+              final cancelled = checkedOrder(
+                await r.post('/billing/orders/$orderId/cancel', {}),
               );
               if (cancelled['status'] != 'CANCELLED') {
                 if (mounted) setState(() => order = cancelled);
@@ -124,23 +169,58 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
           if (!mounted) return;
           setState(() {
             order = null;
+            orderId = null;
+            keyId = newPurchaseKey();
+            recovery = null;
             method = null;
             cardId = null;
           });
           await remember();
         } catch (error) {
-          if (context.mounted) profileMessage(context, profileError(error));
+          if (mounted) {
+            setState(
+              () => recovery =
+                  'The purchase could not be confirmed. Check its status before changing payment methods.',
+            );
+          }
         } finally {
           if (mounted) setState(() => busy = false);
         }
       }
 
       Future<void> pay() async {
-        setState(() => busy = true);
+        if (busy ||
+            payIntent ||
+            (recovery != null && orderId != null) ||
+            catalog['billingEnabled'] != true ||
+            !((method == 'WALLET' && methods['wallet'] == true) ||
+                (method == 'BANK_TRANSFER' &&
+                    methods['bankTransfer'] == true))) {
+          return;
+        }
+        setState(() {
+          busy = true;
+          payIntent = true;
+        });
         try {
+          final currentCatalog = await r.get('/billing/catalog');
+          final currentMethods = currentCatalog['methods'] as Map? ?? {};
+          if (currentCatalog['billingEnabled'] != true ||
+              (method == 'WALLET' && currentMethods['wallet'] != true) ||
+              (method == 'BANK_TRANSFER' &&
+                  currentMethods['bankTransfer'] != true)) {
+            await refresh();
+            if (context.mounted) {
+              profileMessage(
+                context,
+                'This payment method is currently unavailable.',
+              );
+            }
+            return;
+          }
           // Reconcile the same order after an interrupted response before offering retry.
           if (orderId != null) {
-            order = await r.get('/billing/orders/$orderId');
+            order = checkedOrder(await r.get('/billing/orders/$orderId'));
             if (order!['status'] == 'SUCCESS') {
               await refresh();
               return;
@@ -156,13 +236,14 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               if (cardId != null) 'cardId': cardId,
             });
           }
+          order = checkedOrder(order!);
           orderId = order!['id'] as String;
           await remember();
           if (!await confirmBiometricApproval(
             () => getIt<BiometricService>(),
           )) {
             throw const FormatException(
-              'Biometric confirmation was not completed. No charge was made.',
+              'Biometric confirmation was not completed. Check any pending purchase before retrying.',
             );
           }
           if (!context.mounted) return;
@@ -174,11 +255,13 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                   ? 'Pay ${billingMoney(order!['amount'])} by secure bank transfer${order!['checkoutPricing'] != null ? ' (includes processing fees and VAT)' : ''}'
                   : 'Enter your passcode to confirm this purchase',
               onSubmit: (pin) async {
-                final paid = await r.post('/billing/orders/$orderId/confirm', {
-                  'passcode': pin,
-                  if (order!['checkoutPricing'] != null)
-                    'acceptedPaymentAmount': order!['amount'],
-                });
+                final paid = checkedOrder(
+                  await r.post('/billing/orders/$orderId/confirm', {
+                    'passcode': pin,
+                    if (order!['checkoutPricing'] != null)
+                      'acceptedPaymentAmount': order!['amount'],
+                  }),
+                );
                 if (context.mounted) Navigator.pop(context, paid);
               },
             ),
@@ -187,30 +270,37 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               result['checkout'] is Map &&
               result['status'] == 'PENDING') {
             if (!context.mounted) return;
-            await Navigator.of(context).push<void>(
-              MaterialPageRoute(
-                builder: (_) => HostedCheckoutScreen(
-                  checkout: Map<String, dynamic>.from(
-                    result!['checkout'] as Map,
+            final openingLease = ApprovalSessionLease(context);
+            await profileNavigate<void>(
+              context,
+              () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => HostedCheckoutScreen(
+                    openingLease: openingLease,
+                    checkout: Map<String, dynamic>.from(
+                      result!['checkout'] as Map,
+                    ),
+                    returnHost: Uri.parse(getIt<AppConfig>().apiBaseUrl).host,
                   ),
-                  returnHost: Uri.parse(getIt<AppConfig>().apiBaseUrl).host,
                 ),
               ),
             );
             try {
-              result = await r.post('/billing/orders/$orderId/reconcile', {});
+              result = checkedOrder(
+                await r.post('/billing/orders/$orderId/reconcile', {}),
+              );
             } catch (_) {
-              if (context.mounted) {
-                profileMessage(
-                  context,
-                  'Payment is not confirmed yet. Check its status before making another purchase.',
+              if (mounted) {
+                setState(
+                  () => recovery =
+                      'Payment is not confirmed yet. Check its status before making another purchase.',
                 );
               }
             }
           }
           if (result != null &&
               !['SUCCESS', 'FAIL'].contains(result['status'])) {
-            setState(() => order = result);
+            setState(() => order = checkedOrder(result!));
             await refresh();
             if (context.mounted) {
               profileMessage(
@@ -221,69 +311,55 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             return;
           }
           if (result != null) {
-            setState(() {
-              order = result;
-              presentingResult = true;
-            });
-            if (result['status'] == 'SUCCESS') {
-              walletRevision.value++;
-              try {
-                result['nextBillingDate'] = (await r.get(
-                  '/billing/summary',
-                ))['periodEnd'];
-              } catch (_) {
-                /* A confirmed purchase remains successful if renewal details are unavailable. */
-              }
-              await refresh();
-            }
-            if (!context.mounted) return;
-            final next = await profileSheet<String>(
-              context,
-              _PurchaseResult(
-                order: result,
-                premium: premium,
-                currentPlan: p['plan'] as String? ?? 'FREE',
-                currentBalance: creditCount(c['total']),
-                nextBillingDate: result['nextBillingDate'] as String?,
-                onRetry: () => Navigator.pop(context, 'retry'),
-                onChange: () => Navigator.pop(context, 'change'),
-              ),
-            );
-            if (!mounted) return;
-            setState(() => presentingResult = false);
-            if (next == 'retry') {
-              setState(() => order = null);
-              await pay();
-            }
-            if (next == 'change') {
-              await changeMethod();
-            }
+            final confirmed = checkedOrder(result);
+            setState(() => order = confirmed);
+            if (confirmed['status'] == 'SUCCESS') walletRevision.value++;
+            await refresh();
           }
         } catch (e) {
-          if (context.mounted) profileMessage(context, profileError(e));
+          if (mounted) {
+            setState(
+              () => recovery = orderId == null
+                  ? 'The purchase request could not be confirmed. Retrying will check the same purchase identity.'
+                  : 'The purchase result could not be confirmed. Check its status before paying again.',
+            );
+          }
         } finally {
-          if (mounted) setState(() => busy = false);
+          if (mounted) {
+            setState(() {
+              busy = false;
+              payIntent = false;
+            });
+          }
         }
       }
 
-      if (!presentingResult &&
-          (order?['status'] == 'SUCCESS' || order?['status'] == 'FAIL')) {
+      if (order?['status'] == 'SUCCESS' || order?['status'] == 'FAIL') {
         return _PurchaseResult(
           order: order!,
           premium: premium,
           currentPlan: p['plan'] as String? ?? 'FREE',
           currentBalance: creditCount(c['total']),
           nextBillingDate: p['periodEnd'] as String?,
-          onRetry: () {
-            setState(() => order = null);
-            pay();
-          },
+          manualRenewal: p['renewalMethod'] == 'EXTERNAL_MANUAL',
+          onRetry:
+              catalog['billingEnabled'] == true &&
+                  !busy &&
+                  ((method == 'WALLET' && methods['wallet'] == true) ||
+                      (method == 'BANK_TRANSFER' &&
+                          methods['bankTransfer'] == true))
+              ? () async {
+                  setState(() => order = null);
+                  await pay();
+                }
+              : null,
           onChange: changeMethod,
         );
       }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (recovery != null) BillingFeedback(recovery!),
           SizedBox(height: context.dsH(24)),
           Center(
             child: Image.asset(
@@ -341,7 +417,9 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                     ? 'Choose payment method'
                     : method == 'WALLET'
                     ? 'Bonde wallet'
-                    : 'Bank transfer',
+                    : method == 'BANK_TRANSFER'
+                    ? 'Bank transfer'
+                    : 'Bonde card',
               ),
               if (!premium)
                 _PurchaseDetail(
@@ -356,7 +434,11 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
             children: [
               if (method != null) ...[
                 ProfileTile(
-                  method == 'WALLET' ? 'Bonde wallet' : 'Bank transfer',
+                  method == 'WALLET'
+                      ? 'Bonde wallet'
+                      : method == 'BANK_TRANSFER'
+                      ? 'Bank transfer'
+                      : 'Bonde card',
                   subtitle: method == 'WALLET'
                       ? 'Pay from your wallet balance'
                       : method == 'BANK_TRANSFER'
@@ -366,7 +448,9 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
-                    onPressed: busy ? null : changeMethod,
+                    onPressed: busy || payIntent || recovery != null
+                        ? null
+                        : changeMethod,
                     child: const Text('Change'),
                   ),
                 ),
@@ -376,7 +460,9 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                   subtitle: methods['bankTransfer'] == true
                       ? 'Transfer from your bank using the displayed account details.'
                       : 'secure bank-transfer checkout is not configured',
-                  onTap: methods['bankTransfer'] == true
+                  onTap:
+                      catalog['billingEnabled'] == true &&
+                          methods['bankTransfer'] == true
                       ? () => setState(() {
                           method = 'BANK_TRANSFER';
                           cardId = null;
@@ -389,10 +475,14 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                   trailing: method == 'WALLET'
                       ? const Icon(Icons.check, color: Colors.deepOrange)
                       : null,
-                  onTap: () => setState(() {
-                    method = 'WALLET';
-                    cardId = null;
-                  }),
+                  onTap:
+                      methods['wallet'] == true &&
+                          catalog['billingEnabled'] == true
+                      ? () => setState(() {
+                          method = 'WALLET';
+                          cardId = null;
+                        })
+                      : null,
                 ),
               ],
             ],
@@ -406,75 +496,105 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               'Bonde card payment processing is not configured. You can pay with your wallet.',
             ),
           SizedBox(height: context.dsH(32)),
-          BondeButton.primary(
+          ProfileButton.primary(
             borderRadius: 28,
             isLoading: busy,
+            showProcessing: false,
             onPressed:
-                (method == 'WALLET' && methods['wallet'] == true) ||
-                    (method == 'BANK_TRANSFER' &&
-                        methods['bankTransfer'] == true)
+                !busy &&
+                    !payIntent &&
+                    (recovery == null || orderId == null) &&
+                    catalog['billingEnabled'] == true &&
+                    ((method == 'WALLET' && methods['wallet'] == true) ||
+                        (method == 'BANK_TRANSFER' &&
+                            methods['bankTransfer'] == true))
                 ? pay
                 : null,
             label: method == 'BANK_TRANSFER' && order?['status'] == 'PENDING'
                 ? 'Resume checkout'
                 : 'Pay $amount',
           ),
-          if (orderId != null && method == 'BANK_TRANSFER')
-            BondeButton.text(
+          if (orderId != null)
+            ProfileButton.text(
               label: 'Check payment status',
-              onPressed: busy
+              onPressed: busy || payIntent
                   ? null
                   : () async {
+                      setState(() => busy = true);
                       try {
-                        final checked = await r.post(
-                          '/billing/orders/$orderId/reconcile',
-                          {},
+                        final checked = checkedOrder(
+                          method == 'BANK_TRANSFER'
+                              ? await r.post(
+                                  '/billing/orders/$orderId/reconcile',
+                                  {},
+                                )
+                              : await r.get('/billing/orders/$orderId'),
                         );
-                        if (mounted) setState(() => order = checked);
+                        if (mounted) {
+                          setState(() {
+                            order = checked;
+                            recovery = null;
+                          });
+                        }
                         if (checked['status'] == 'SUCCESS') {
                           walletRevision.value++;
-                          await refresh();
-                          if (context.mounted) {
-                            profileMessage(
-                              context,
-                              'Payment confirmed. Your purchase is active.',
-                            );
-                          }
-                        } else if (context.mounted) {
-                          profileMessage(context, 'Payment is still pending.');
                         }
-                      } catch (e) {
-                        if (context.mounted) {
-                          profileMessage(context, profileError(e));
+                        await refresh();
+                      } catch (_) {
+                        if (mounted) {
+                          setState(
+                            () => recovery =
+                                'Status could not be confirmed. Your purchase is retained. Check again before paying.',
+                          );
                         }
+                      } finally {
+                        if (mounted) setState(() => busy = false);
                       }
                     },
             ),
           if (orderId != null)
-            BondeButton.text(
-              onPressed: () async {
-                try {
-                  final latest = await r.get('/billing/orders/$orderId');
-                  if (latest['status'] == 'SUCCESS') {
-                    if (mounted) setState(() => order = latest);
-                    walletRevision.value++;
-                    await refresh();
-                    return;
-                  }
-                  if (latest['status'] == 'PENDING') {
-                    await r.post('/billing/orders/$orderId/cancel');
-                  }
-                  if (mounted) {
-                    setState(() {
-                      orderId = null;
-                      order = null;
-                    });
-                  }
-                  await remember();
-                } catch (e) {
-                  if (context.mounted) profileMessage(context, profileError(e));
-                }
-              },
+            ProfileButton.text(
+              onPressed: busy || payIntent || recovery != null
+                  ? null
+                  : () async {
+                      setState(() => busy = true);
+                      try {
+                        var latest = checkedOrder(
+                          await r.get('/billing/orders/$orderId'),
+                        );
+                        if (latest['status'] == 'PENDING') {
+                          latest = checkedOrder(
+                            await r.post('/billing/orders/$orderId/cancel'),
+                          );
+                        }
+                        if (!mounted) return;
+                        // The server may report SUCCESS after cancellation races payment.
+                        // Never discard that outcome or clear an unknown purchase.
+                        setState(() => order = latest);
+                        if (latest['status'] == 'CANCELLED') {
+                          setState(() {
+                            orderId = null;
+                            order = null;
+                            keyId = newPurchaseKey();
+                          });
+                          await remember();
+                        } else {
+                          if (latest['status'] == 'SUCCESS') {
+                            walletRevision.value++;
+                          }
+                          await refresh();
+                        }
+                      } catch (_) {
+                        if (mounted) {
+                          setState(
+                            () => recovery =
+                                'Cancellation could not be confirmed. Check the current status before trying again.',
+                          );
+                        }
+                      } finally {
+                        if (mounted) setState(() => busy = false);
+                      }
+                    },
               label: 'Cancel pending purchase',
             ),
         ],
@@ -492,12 +612,15 @@ class _PurchaseResult extends StatelessWidget {
     required this.onRetry,
     required this.onChange,
     this.nextBillingDate,
+    this.manualRenewal = false,
   });
   final Map<String, dynamic> order;
   final bool premium;
   final String currentPlan, currentBalance;
   final String? nextBillingDate;
-  final VoidCallback onRetry, onChange;
+  final bool manualRenewal;
+  final FutureOr<void> Function()? onRetry;
+  final FutureOr<void> Function() onChange;
   @override
   Widget build(BuildContext context) {
     if (order['status'] != 'SUCCESS') {
@@ -510,13 +633,13 @@ class _PurchaseResult extends StatelessWidget {
         onChange: onChange,
       );
     }
-    void navigate(String path, {bool replace = false}) {
+    Future<void> navigate(String path, {bool replace = false}) async {
       final router = GoRouter.of(context);
       if (ModalRoute.of(context) is PopupRoute) Navigator.pop(context);
       if (replace) {
         router.go(path);
       } else {
-        router.push(path);
+        await profilePush<void>(context, path);
       }
     }
 
@@ -581,11 +704,13 @@ class _PurchaseResult extends StatelessWidget {
             ),
             if (premium && nextBillingDate != null)
               _PurchaseDetail(
-                'Next billing date',
+                manualRenewal ? 'Paid through' : 'Next billing date',
                 value: billingDate(nextBillingDate),
               ),
             BondeDetailRow(
-              label: 'Transaction ID',
+              label: order['transactionId'] is String
+                  ? 'Transaction ID'
+                  : 'Purchase ID',
               value: '${order['transactionId'] ?? order['id']}',
               copy: true,
               fontSize: 12,
@@ -599,23 +724,20 @@ class _PurchaseResult extends StatelessWidget {
             ),
           ],
         ),
-        BondeButton.primary(
+        ProfileButton.primary(
           borderRadius: 28,
           label: 'Done',
           onPressed: () async {
-            await ProfilePreferences.instance.local(
-              'purchase.${order['productId']}',
-              null,
-            );
+            await profileLocal('purchase.${order['productId']}', null);
             if (context.mounted) {
-              navigate(
+              await navigate(
                 '/app/profile/${premium ? 'billing' : 'credits'}',
                 replace: true,
               );
             }
           },
         ),
-        BondeButton.text(
+        ProfileButton.text(
           label: 'View Receipt',
           foregroundColor: Theme.of(context).colorScheme.onSurface,
           onPressed: order['transactionId'] is String
@@ -643,7 +765,8 @@ class _PurchaseFailure extends StatelessWidget {
   final Map<String, dynamic> order;
   final bool premium;
   final String currentPlan, currentBalance;
-  final VoidCallback onRetry, onChange;
+  final FutureOr<void> Function()? onRetry;
+  final FutureOr<void> Function() onChange;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -713,12 +836,16 @@ class _PurchaseFailure extends StatelessWidget {
             ? 'Wallet funding, existing cards and history stay available on Free.'
             : 'Your wallet, cards and subscription have not changed. You can safely return without retrying.',
       ),
-      BondeButton.primary(
+      if (onRetry == null)
+        const ProfileNotice(
+          'Retry is unavailable for this payment method. Check billing availability or choose another method.',
+        ),
+      ProfileButton.primary(
         borderRadius: 28,
         onPressed: onRetry,
         label: premium ? 'Retry upgrade' : 'Retry payment',
       ),
-      BondeButton.text(
+      ProfileButton.text(
         onPressed: onChange,
         label: 'Change payment method',
         foregroundColor: Theme.of(context).colorScheme.onSurface,

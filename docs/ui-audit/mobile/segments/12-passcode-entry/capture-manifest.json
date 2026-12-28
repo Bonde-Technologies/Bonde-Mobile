@@ -1,0 +1,1451 @@
+{
+  "cases_per_phase": 90,
+  "png_per_phase": 180,
+  "fonts": [
+    "Geist",
+    "Inter",
+    "MaterialIcons"
+  ],
+  "captures": [
+    {
+      "path": "before/checking-action-320x568-text200.png",
+      "sha256": "f7f862448b1d8755ecfd2a0a2db404302da7172ddda28c2aca78423fb9ee7b9a"
+    },
+    {
+      "path": "before/checking-action-320x568.png",
+      "sha256": "c150cdd68dae3df442d3a3b88db3cf4f4a00322d95562b4135ddb84ac91602b2"
+    },
+    {
+      "path": "before/checking-action-360x640-text150.png",
+      "sha256": "5d69e2c3f724acb5f5e4db17d8ea74fc9c0580a25a99bac109574211be19717b"
+    },
+    {
+      "path": "before/checking-action-390x844.png",
+      "sha256": "fb6adfd639b8621585d0d5a661863159388a286f35469cfe884b9d94e99b3686"
+    },
+    {
+      "path": "before/checking-action-414x896.png",
+      "sha256": "4525b163479b62a6ca6be3bcba8ab07f9f1c19105ffe9cc5f2d9d5c401bc96f4"
+    },
+    {
+      "path": "before/checking-action-430x932-text200.png",
+      "sha256": "85b896f110e28695081f69b0adef15bca5b2f21b8a97d364e5712c4f47a413c2"
+    },
+    {
+      "path": "before/checking-action-568x320-landscape.png",
+      "sha256": "7d13503ed85dc0a4f6fac58960c128998f8a3ab7a9c7b3f301a3924aa3eebcfc"
+    },
+    {
+      "path": "before/checking-action-600x960-foldable.png",
+      "sha256": "fff66c22773335a86118925f881eeff5fb0eae0528f45b88d23f4b7fb897327b"
+    },
+    {
+      "path": "before/checking-action-844x390-notched-text200.png",
+      "sha256": "44b420449cecf0d3220adc9ab5e77f78e6e94f3fa8bbc7568a8c78563e71f13a"
+    },
+    {
+      "path": "before/checking-action-844x390-notched.png",
+      "sha256": "90517f4cc92805e91f1a8045a8c177c255f9409dd66405910450db81e80a5f1f"
+    },
+    {
+      "path": "before/checking-top-320x568-text200.png",
+      "sha256": "905cf309ff2f8c5e14f2143ddebf313181f624dd3b4a5857903230d3b0a1b3de"
+    },
+    {
+      "path": "before/checking-top-320x568.png",
+      "sha256": "c150cdd68dae3df442d3a3b88db3cf4f4a00322d95562b4135ddb84ac91602b2"
+    },
+    {
+      "path": "before/checking-top-360x640-text150.png",
+      "sha256": "5d69e2c3f724acb5f5e4db17d8ea74fc9c0580a25a99bac109574211be19717b"
+    },
+    {
+      "path": "before/checking-top-390x844.png",
+      "sha256": "fb6adfd639b8621585d0d5a661863159388a286f35469cfe884b9d94e99b3686"
+    },
+    {
+      "path": "before/checking-top-414x896.png",
+      "sha256": "4525b163479b62a6ca6be3bcba8ab07f9f1c19105ffe9cc5f2d9d5c401bc96f4"
+    },
+    {
+      "path": "before/checking-top-430x932-text200.png",
+      "sha256": "85b896f110e28695081f69b0adef15bca5b2f21b8a97d364e5712c4f47a413c2"
+    },
+    {
+      "path": "before/checking-top-568x320-landscape.png",
+      "sha256": "59fe8dc60698d17578d3e67103a786dcb6c743b85ffdd4d9784397872047da79"
+    },
+    {
+      "path": "before/checking-top-600x960-foldable.png",
+      "sha256": "fff66c22773335a86118925f881eeff5fb0eae0528f45b88d23f4b7fb897327b"
+    },
+    {
+      "path": "before/checking-top-844x390-notched-text200.png",
+      "sha256": "2328f680eea057e0d4d3b1d39734f0851e8beb74bc689e340a2f0ea54baa3615"
+    },
+    {
+      "path": "before/checking-top-844x390-notched.png",
+      "sha256": "48a302425dffc5cc56287a5cf5eece15698e0a520a2637b33a5d2bc051414b37"
+    },
+    {
+      "path": "before/incorrect-action-320x568-text200.png",
+      "sha256": "13387468d7767789c6e30a9d8d5a530ef152b0d1ff57447a3a13b24f7fa8367a"
+    },
+    {
+      "path": "before/incorrect-action-320x568.png",
+      "sha256": "f3b8075d9b6a418405ba065d0b6b19dd9a8a9acf45327c6ffad345ec31a1b918"
+    },
+    {
+      "path": "before/incorrect-action-360x640-text150.png",
+      "sha256": "740925ed3c44b82f767a1f89abc1caf398557acf3fcfe3fb640845a788d3be5e"
+    },
+    {
+      "path": "before/incorrect-action-390x844.png",
+      "sha256": "f83cd133c8f47eb68b3ad701ac3d5975bf73cf862c7477585951825f2e3c43d2"
+    },
+    {
+      "path": "before/incorrect-action-414x896.png",
+      "sha256": "7f11cfbc0220d9e689a7c6c920d0fef5db02ab22ffbe2aa014794e4935b8d587"
+    },
+    {
+      "path": "before/incorrect-action-430x932-text200.png",
+      "sha256": "fc6e32ea112b50d51689c92408032d18c47727c3a6944e466d15a260aa7f4e7f"
+    },
+    {
+      "path": "before/incorrect-action-568x320-landscape.png",
+      "sha256": "4437b2044582e2ac509ef8a15b45947a536130f3c6712589320f8eea958945b0"
+    },
+    {
+      "path": "before/incorrect-action-600x960-foldable.png",
+      "sha256": "d4db17cf96c339e1ca05c4dd96bc655421a15b798f92bd44370733ba057dcb28"
+    },
+    {
+      "path": "before/incorrect-action-844x390-notched-text200.png",
+      "sha256": "cf6b401a815bdc10bfbb632a189ca193e72b356fdb0e9d44a7fa56770796d7d2"
+    },
+    {
+      "path": "before/incorrect-action-844x390-notched.png",
+      "sha256": "bfb3a9fc46ece7d44a3cac7bbf54331ea42c655a97624af5008c13f304ab5e38"
+    },
+    {
+      "path": "before/incorrect-top-320x568-text200.png",
+      "sha256": "6ec68fdf5828708e6b91ff580360b1bb6892b9c3c33819f7adaf0e32c481fbee"
+    },
+    {
+      "path": "before/incorrect-top-320x568.png",
+      "sha256": "f3b8075d9b6a418405ba065d0b6b19dd9a8a9acf45327c6ffad345ec31a1b918"
+    },
+    {
+      "path": "before/incorrect-top-360x640-text150.png",
+      "sha256": "740925ed3c44b82f767a1f89abc1caf398557acf3fcfe3fb640845a788d3be5e"
+    },
+    {
+      "path": "before/incorrect-top-390x844.png",
+      "sha256": "f83cd133c8f47eb68b3ad701ac3d5975bf73cf862c7477585951825f2e3c43d2"
+    },
+    {
+      "path": "before/incorrect-top-414x896.png",
+      "sha256": "7f11cfbc0220d9e689a7c6c920d0fef5db02ab22ffbe2aa014794e4935b8d587"
+    },
+    {
+      "path": "before/incorrect-top-430x932-text200.png",
+      "sha256": "fc6e32ea112b50d51689c92408032d18c47727c3a6944e466d15a260aa7f4e7f"
+    },
+    {
+      "path": "before/incorrect-top-568x320-landscape.png",
+      "sha256": "223c7c3f986d2003f908ebfc5b1d35d7d10de662f0f8ffbe096f6d9725c798e1"
+    },
+    {
+      "path": "before/incorrect-top-600x960-foldable.png",
+      "sha256": "d4db17cf96c339e1ca05c4dd96bc655421a15b798f92bd44370733ba057dcb28"
+    },
+    {
+      "path": "before/incorrect-top-844x390-notched-text200.png",
+      "sha256": "19cc6587917494c4003e6a23d5b96d38770e06b882821cba3ded98d7ca17bea6"
+    },
+    {
+      "path": "before/incorrect-top-844x390-notched.png",
+      "sha256": "c747ec3b3e8e5b1f68ecf4be89793fc40033cab92b6f785e4310855bb5f45429"
+    },
+    {
+      "path": "before/locked-action-320x568-text200.png",
+      "sha256": "af0f127e34c28bb147112b09d58677a0521c8dae9dd71c01a6ea2860b3cf598a"
+    },
+    {
+      "path": "before/locked-action-320x568.png",
+      "sha256": "9902a474a813874877fb1047c9087ea1666751b3633645e18feb7e63356f097d"
+    },
+    {
+      "path": "before/locked-action-360x640-text150.png",
+      "sha256": "ce84d2423d1e62a4a21abe160aec54c0ef2d57a2233f323993cca31ec35f7a2a"
+    },
+    {
+      "path": "before/locked-action-390x844.png",
+      "sha256": "a584570696e89410ddb200b21c5134c3442533bf32095ff7417a01e9dc8752cd"
+    },
+    {
+      "path": "before/locked-action-414x896.png",
+      "sha256": "8046f875149034ab57c343b0db54feeca42c9017f0da617fbeb3b8ba2d9b297b"
+    },
+    {
+      "path": "before/locked-action-430x932-text200.png",
+      "sha256": "f57fe377d971eaed72ad166edfd85bc32f31ad0235981ab965ff2b034d1d2df7"
+    },
+    {
+      "path": "before/locked-action-568x320-landscape.png",
+      "sha256": "65f36ea6454eb08db2916f90c037e65a83f6e9add5cfc1c3079d42e978501d1e"
+    },
+    {
+      "path": "before/locked-action-600x960-foldable.png",
+      "sha256": "ba579527a70c51732324b6d2843fb5baf2b4c7202f246f2cea7586cd971ab0e8"
+    },
+    {
+      "path": "before/locked-action-844x390-notched-text200.png",
+      "sha256": "63255275aae96d5f306303479fef42259abfc2a9926d05d6d65bf37825da7d0e"
+    },
+    {
+      "path": "before/locked-action-844x390-notched.png",
+      "sha256": "e062fc1804b85531dbee4a5c9fc1a23d9446c58a369aad908d66018c4441914e"
+    },
+    {
+      "path": "before/locked-top-320x568-text200.png",
+      "sha256": "2ec766f83da9df761e6fcdf8b6ec07ab921c2d6f59bd9362047afb50ef762585"
+    },
+    {
+      "path": "before/locked-top-320x568.png",
+      "sha256": "9902a474a813874877fb1047c9087ea1666751b3633645e18feb7e63356f097d"
+    },
+    {
+      "path": "before/locked-top-360x640-text150.png",
+      "sha256": "ce84d2423d1e62a4a21abe160aec54c0ef2d57a2233f323993cca31ec35f7a2a"
+    },
+    {
+      "path": "before/locked-top-390x844.png",
+      "sha256": "a584570696e89410ddb200b21c5134c3442533bf32095ff7417a01e9dc8752cd"
+    },
+    {
+      "path": "before/locked-top-414x896.png",
+      "sha256": "8046f875149034ab57c343b0db54feeca42c9017f0da617fbeb3b8ba2d9b297b"
+    },
+    {
+      "path": "before/locked-top-430x932-text200.png",
+      "sha256": "f57fe377d971eaed72ad166edfd85bc32f31ad0235981ab965ff2b034d1d2df7"
+    },
+    {
+      "path": "before/locked-top-568x320-landscape.png",
+      "sha256": "3874864464207dc01a17c1e1836a36df4edd4024a720391491ea27f5c3da8f92"
+    },
+    {
+      "path": "before/locked-top-600x960-foldable.png",
+      "sha256": "ba579527a70c51732324b6d2843fb5baf2b4c7202f246f2cea7586cd971ab0e8"
+    },
+    {
+      "path": "before/locked-top-844x390-notched-text200.png",
+      "sha256": "86348db5667de014efdfb8be87c6177bb2d5863e830e935315fb9084f966d8f6"
+    },
+    {
+      "path": "before/locked-top-844x390-notched.png",
+      "sha256": "f962901dec093d842c0fde1bcd317e3161f5c9b658f5bd6c011680f08dc80d9f"
+    },
+    {
+      "path": "before/native-canceled-action-320x568-text200.png",
+      "sha256": "7450b940487d6675bbc3abf2f3a7550939dcfe7dfa0a61cc68fee46868bd7164"
+    },
+    {
+      "path": "before/native-canceled-action-320x568.png",
+      "sha256": "db501b9d848b375bf20f9d4eb039168a65360ad85dfae01420dff96b6c2a461f"
+    },
+    {
+      "path": "before/native-canceled-action-360x640-text150.png",
+      "sha256": "a88fb401c1ee4b330dfffde4e81af8cfe1a0f3a7d29ae68458712a62d1f1cf57"
+    },
+    {
+      "path": "before/native-canceled-action-390x844.png",
+      "sha256": "abc3578ae8cae80e4c9d48c00a882578d43e403c7da95053cff36de26ab2525b"
+    },
+    {
+      "path": "before/native-canceled-action-414x896.png",
+      "sha256": "9363bce021280c627f4f96ce0b6a5d3b523473d397e7612e79207b12e2c58652"
+    },
+    {
+      "path": "before/native-canceled-action-430x932-text200.png",
+      "sha256": "b8b20f40052e8d068a8642b04fe600311544ea7566c41485d6c0e65a00b47b0f"
+    },
+    {
+      "path": "before/native-canceled-action-568x320-landscape.png",
+      "sha256": "c4fbddb3da0d3ea58ac1d00ed25d34a97561bf6bc77451e92aa7cd878ebc3c82"
+    },
+    {
+      "path": "before/native-canceled-action-600x960-foldable.png",
+      "sha256": "0b95d13bd7324b4ab6ba22b9a85c070047696bdcf536bc7499d852d3e0b682cb"
+    },
+    {
+      "path": "before/native-canceled-action-844x390-notched-text200.png",
+      "sha256": "baf021c3a6db16c67b5e7b8234d81b8f672901344ac96a9c592c5dea77d6f74e"
+    },
+    {
+      "path": "before/native-canceled-action-844x390-notched.png",
+      "sha256": "d4cde7f14ca3fafc2f83acc9b13c91526ce92809bedd1cc665dc662e81fc4dca"
+    },
+    {
+      "path": "before/native-canceled-top-320x568-text200.png",
+      "sha256": "1e75011522d576c62bab5b73d1a7fee875c48a2d94c0df18a2658a43447bffc0"
+    },
+    {
+      "path": "before/native-canceled-top-320x568.png",
+      "sha256": "db501b9d848b375bf20f9d4eb039168a65360ad85dfae01420dff96b6c2a461f"
+    },
+    {
+      "path": "before/native-canceled-top-360x640-text150.png",
+      "sha256": "a88fb401c1ee4b330dfffde4e81af8cfe1a0f3a7d29ae68458712a62d1f1cf57"
+    },
+    {
+      "path": "before/native-canceled-top-390x844.png",
+      "sha256": "abc3578ae8cae80e4c9d48c00a882578d43e403c7da95053cff36de26ab2525b"
+    },
+    {
+      "path": "before/native-canceled-top-414x896.png",
+      "sha256": "9363bce021280c627f4f96ce0b6a5d3b523473d397e7612e79207b12e2c58652"
+    },
+    {
+      "path": "before/native-canceled-top-430x932-text200.png",
+      "sha256": "b8b20f40052e8d068a8642b04fe600311544ea7566c41485d6c0e65a00b47b0f"
+    },
+    {
+      "path": "before/native-canceled-top-568x320-landscape.png",
+      "sha256": "9d6981f3e4094dc72a578f45cbf67359bda84ad35d3d02b02a3a1f94557755d8"
+    },
+    {
+      "path": "before/native-canceled-top-600x960-foldable.png",
+      "sha256": "0b95d13bd7324b4ab6ba22b9a85c070047696bdcf536bc7499d852d3e0b682cb"
+    },
+    {
+      "path": "before/native-canceled-top-844x390-notched-text200.png",
+      "sha256": "08468a289d6ea3288fd85be6d16f978060b570cee6b1fcece82dd3ee3361783f"
+    },
+    {
+      "path": "before/native-canceled-top-844x390-notched.png",
+      "sha256": "af5af0fd82c9d9b65fb847305fd8fa3a3d50e268754e4d7a5f2945e5277c0f58"
+    },
+    {
+      "path": "before/native-unavailable-action-320x568-text200.png",
+      "sha256": "b453af5d3b2c47646a8c348d2bd9a8f77f945bcb666bcd4072fa74b37def390d"
+    },
+    {
+      "path": "before/native-unavailable-action-320x568.png",
+      "sha256": "b6b6179af876510c343c9d3ac4c0d5c605b51fb29728b6ed800e72139d277b51"
+    },
+    {
+      "path": "before/native-unavailable-action-360x640-text150.png",
+      "sha256": "3207395a04e997c9a275a241d0715518d01831b30fbf8408d68b2e79a5e317f3"
+    },
+    {
+      "path": "before/native-unavailable-action-390x844.png",
+      "sha256": "897e8bf94ddbae43717c80f660a49db21f5fbccb416577147b9c1b9e8d3642e3"
+    },
+    {
+      "path": "before/native-unavailable-action-414x896.png",
+      "sha256": "789b5bd86975adcb020a60dd097df568ede9cc56bf10997930cd8e7a2cf6d48f"
+    },
+    {
+      "path": "before/native-unavailable-action-430x932-text200.png",
+      "sha256": "cb3187386a93f961a550a0bd40c5b25039ae2078f159736157eca213a7097f70"
+    },
+    {
+      "path": "before/native-unavailable-action-568x320-landscape.png",
+      "sha256": "7d13503ed85dc0a4f6fac58960c128998f8a3ab7a9c7b3f301a3924aa3eebcfc"
+    },
+    {
+      "path": "before/native-unavailable-action-600x960-foldable.png",
+      "sha256": "6efd4f015925ca1c8c8358a6470fab54a08ee7fab7df273f9d20d7e7f85c9136"
+    },
+    {
+      "path": "before/native-unavailable-action-844x390-notched-text200.png",
+      "sha256": "c0b2a27ac300eb2b29564bfb6d793cd948965f2cce0e8c8772b53af2688946fd"
+    },
+    {
+      "path": "before/native-unavailable-action-844x390-notched.png",
+      "sha256": "e69b2a182e25a478ce4941a755224f6261ad88a1b92d2611184e22c320cefb96"
+    },
+    {
+      "path": "before/native-unavailable-top-320x568-text200.png",
+      "sha256": "6633d20f06864a6bf33ec8c6a93d9317b4b77934be21f33c25305bd29e14111b"
+    },
+    {
+      "path": "before/native-unavailable-top-320x568.png",
+      "sha256": "b6b6179af876510c343c9d3ac4c0d5c605b51fb29728b6ed800e72139d277b51"
+    },
+    {
+      "path": "before/native-unavailable-top-360x640-text150.png",
+      "sha256": "3207395a04e997c9a275a241d0715518d01831b30fbf8408d68b2e79a5e317f3"
+    },
+    {
+      "path": "before/native-unavailable-top-390x844.png",
+      "sha256": "897e8bf94ddbae43717c80f660a49db21f5fbccb416577147b9c1b9e8d3642e3"
+    },
+    {
+      "path": "before/native-unavailable-top-414x896.png",
+      "sha256": "789b5bd86975adcb020a60dd097df568ede9cc56bf10997930cd8e7a2cf6d48f"
+    },
+    {
+      "path": "before/native-unavailable-top-430x932-text200.png",
+      "sha256": "cb3187386a93f961a550a0bd40c5b25039ae2078f159736157eca213a7097f70"
+    },
+    {
+      "path": "before/native-unavailable-top-568x320-landscape.png",
+      "sha256": "422df875833419cd72d35875f8efb0a494c6ae84a716d17c3b82b961780476f6"
+    },
+    {
+      "path": "before/native-unavailable-top-600x960-foldable.png",
+      "sha256": "6efd4f015925ca1c8c8358a6470fab54a08ee7fab7df273f9d20d7e7f85c9136"
+    },
+    {
+      "path": "before/native-unavailable-top-844x390-notched-text200.png",
+      "sha256": "bc9bb8ab165c281211af469f7bd479f8e24405af9c88834642b71f5fbbbcb4c3"
+    },
+    {
+      "path": "before/native-unavailable-top-844x390-notched.png",
+      "sha256": "55db17464edd50db02dd9f509d10d370bcd4e7e32709e0370be3ac73d2317538"
+    },
+    {
+      "path": "before/pin-only-action-320x568-text200.png",
+      "sha256": "021a012e59acbe9a4cad9c61076c261cf4cb1d0e1735493628b2b5b0d97d87c2"
+    },
+    {
+      "path": "before/pin-only-action-320x568.png",
+      "sha256": "5ceada744b95d25316f80d1fbe3ad7e33279e7af4f39e9bae5c3e8277c424492"
+    },
+    {
+      "path": "before/pin-only-action-360x640-text150.png",
+      "sha256": "70ff396df5a45fada17b41f70a07d895ddd66ff6a6f61236a47a95ba87b59e03"
+    },
+    {
+      "path": "before/pin-only-action-390x844.png",
+      "sha256": "7abef020e16bfdd1fa8ecdc556394114db2bc33ca070168b9b624faf9683dba2"
+    },
+    {
+      "path": "before/pin-only-action-414x896.png",
+      "sha256": "86612aa799805520891060dbfaf0540a46e326cd048d6533e2407200593b0889"
+    },
+    {
+      "path": "before/pin-only-action-430x932-text200.png",
+      "sha256": "24c73904fc51c4453172a7827fe7aee49cd687b6c7629ce34df082583f28b3ff"
+    },
+    {
+      "path": "before/pin-only-action-568x320-landscape.png",
+      "sha256": "d4ab0457ff81cb17d27fbbf2b91093205398c7b9c257c23646af4e888df24332"
+    },
+    {
+      "path": "before/pin-only-action-600x960-foldable.png",
+      "sha256": "febc11a347d6f8dc5b24b9aa100f6899391b71a69fc718abcdad6c174f85b94f"
+    },
+    {
+      "path": "before/pin-only-action-844x390-notched-text200.png",
+      "sha256": "2c2aac05f9cff19e80688fba9651c8ee03e3957d6da78492d9b8fe1c0a106bae"
+    },
+    {
+      "path": "before/pin-only-action-844x390-notched.png",
+      "sha256": "2801edf72e0a68419e7d7c2f4821024e74013654814d0c27a37079ec32dc9f24"
+    },
+    {
+      "path": "before/pin-only-top-320x568-text200.png",
+      "sha256": "de4089a5fe1b45a95ba34f153c8b41cd506c8205f1f42e39c92487d9b6ba7d3d"
+    },
+    {
+      "path": "before/pin-only-top-320x568.png",
+      "sha256": "5ceada744b95d25316f80d1fbe3ad7e33279e7af4f39e9bae5c3e8277c424492"
+    },
+    {
+      "path": "before/pin-only-top-360x640-text150.png",
+      "sha256": "70ff396df5a45fada17b41f70a07d895ddd66ff6a6f61236a47a95ba87b59e03"
+    },
+    {
+      "path": "before/pin-only-top-390x844.png",
+      "sha256": "7abef020e16bfdd1fa8ecdc556394114db2bc33ca070168b9b624faf9683dba2"
+    },
+    {
+      "path": "before/pin-only-top-414x896.png",
+      "sha256": "86612aa799805520891060dbfaf0540a46e326cd048d6533e2407200593b0889"
+    },
+    {
+      "path": "before/pin-only-top-430x932-text200.png",
+      "sha256": "24c73904fc51c4453172a7827fe7aee49cd687b6c7629ce34df082583f28b3ff"
+    },
+    {
+      "path": "before/pin-only-top-568x320-landscape.png",
+      "sha256": "f356d452143bab64e0d651091fdb01d708e49c0c623b6653ef2df20d41436095"
+    },
+    {
+      "path": "before/pin-only-top-600x960-foldable.png",
+      "sha256": "febc11a347d6f8dc5b24b9aa100f6899391b71a69fc718abcdad6c174f85b94f"
+    },
+    {
+      "path": "before/pin-only-top-844x390-notched-text200.png",
+      "sha256": "97b696a539bed957ccb46c0fe4f695ecac987de3fc3e2197d12197e89d390d02"
+    },
+    {
+      "path": "before/pin-only-top-844x390-notched.png",
+      "sha256": "4cbbb44aafb2491152af48b7dee8f82b38c7fdd402ea940878e0fc333393b321"
+    },
+    {
+      "path": "before/session-empty-action-320x568-text200.png",
+      "sha256": "b453af5d3b2c47646a8c348d2bd9a8f77f945bcb666bcd4072fa74b37def390d"
+    },
+    {
+      "path": "before/session-empty-action-320x568.png",
+      "sha256": "b6b6179af876510c343c9d3ac4c0d5c605b51fb29728b6ed800e72139d277b51"
+    },
+    {
+      "path": "before/session-empty-action-360x640-text150.png",
+      "sha256": "3207395a04e997c9a275a241d0715518d01831b30fbf8408d68b2e79a5e317f3"
+    },
+    {
+      "path": "before/session-empty-action-390x844.png",
+      "sha256": "897e8bf94ddbae43717c80f660a49db21f5fbccb416577147b9c1b9e8d3642e3"
+    },
+    {
+      "path": "before/session-empty-action-414x896.png",
+      "sha256": "789b5bd86975adcb020a60dd097df568ede9cc56bf10997930cd8e7a2cf6d48f"
+    },
+    {
+      "path": "before/session-empty-action-430x932-text200.png",
+      "sha256": "cb3187386a93f961a550a0bd40c5b25039ae2078f159736157eca213a7097f70"
+    },
+    {
+      "path": "before/session-empty-action-568x320-landscape.png",
+      "sha256": "7d13503ed85dc0a4f6fac58960c128998f8a3ab7a9c7b3f301a3924aa3eebcfc"
+    },
+    {
+      "path": "before/session-empty-action-600x960-foldable.png",
+      "sha256": "6efd4f015925ca1c8c8358a6470fab54a08ee7fab7df273f9d20d7e7f85c9136"
+    },
+    {
+      "path": "before/session-empty-action-844x390-notched-text200.png",
+      "sha256": "c0b2a27ac300eb2b29564bfb6d793cd948965f2cce0e8c8772b53af2688946fd"
+    },
+    {
+      "path": "before/session-empty-action-844x390-notched.png",
+      "sha256": "e69b2a182e25a478ce4941a755224f6261ad88a1b92d2611184e22c320cefb96"
+    },
+    {
+      "path": "before/session-empty-top-320x568-text200.png",
+      "sha256": "6633d20f06864a6bf33ec8c6a93d9317b4b77934be21f33c25305bd29e14111b"
+    },
+    {
+      "path": "before/session-empty-top-320x568.png",
+      "sha256": "b6b6179af876510c343c9d3ac4c0d5c605b51fb29728b6ed800e72139d277b51"
+    },
+    {
+      "path": "before/session-empty-top-360x640-text150.png",
+      "sha256": "3207395a04e997c9a275a241d0715518d01831b30fbf8408d68b2e79a5e317f3"
+    },
+    {
+      "path": "before/session-empty-top-390x844.png",
+      "sha256": "897e8bf94ddbae43717c80f660a49db21f5fbccb416577147b9c1b9e8d3642e3"
+    },
+    {
+      "path": "before/session-empty-top-414x896.png",
+      "sha256": "789b5bd86975adcb020a60dd097df568ede9cc56bf10997930cd8e7a2cf6d48f"
+    },
+    {
+      "path": "before/session-empty-top-430x932-text200.png",
+      "sha256": "cb3187386a93f961a550a0bd40c5b25039ae2078f159736157eca213a7097f70"
+    },
+    {
+      "path": "before/session-empty-top-568x320-landscape.png",
+      "sha256": "422df875833419cd72d35875f8efb0a494c6ae84a716d17c3b82b961780476f6"
+    },
+    {
+      "path": "before/session-empty-top-600x960-foldable.png",
+      "sha256": "6efd4f015925ca1c8c8358a6470fab54a08ee7fab7df273f9d20d7e7f85c9136"
+    },
+    {
+      "path": "before/session-empty-top-844x390-notched-text200.png",
+      "sha256": "bc9bb8ab165c281211af469f7bd479f8e24405af9c88834642b71f5fbbbcb4c3"
+    },
+    {
+      "path": "before/session-empty-top-844x390-notched.png",
+      "sha256": "55db17464edd50db02dd9f509d10d370bcd4e7e32709e0370be3ac73d2317538"
+    },
+    {
+      "path": "before/session-partial-action-320x568-text200.png",
+      "sha256": "7b17643b1fb7eef0c73cfe873e2b85d045cb4a30c672ed7527e39dd27d2ef1ad"
+    },
+    {
+      "path": "before/session-partial-action-320x568.png",
+      "sha256": "ffe0354543c3954e3ac799b3760faaa011b3971fa040b2a23771c324f37cb9c9"
+    },
+    {
+      "path": "before/session-partial-action-360x640-text150.png",
+      "sha256": "b9e0663e6dc3dd05c9c3c70a620746e9ae1a75fde295f18173f42286896c5ecd"
+    },
+    {
+      "path": "before/session-partial-action-390x844.png",
+      "sha256": "827a476acecda2276969924821a797a3046db4aedf566c4d6dd3c0d7e662ddcd"
+    },
+    {
+      "path": "before/session-partial-action-414x896.png",
+      "sha256": "07498e074f6b1e27751b4eb87702d7378fbb70852b0139253dde5133907d5a84"
+    },
+    {
+      "path": "before/session-partial-action-430x932-text200.png",
+      "sha256": "bfdc3bf418a33fb8d91dda6c8f1a7bbeb093824942e5da79bf3c45d6ca5e722c"
+    },
+    {
+      "path": "before/session-partial-action-568x320-landscape.png",
+      "sha256": "7d13503ed85dc0a4f6fac58960c128998f8a3ab7a9c7b3f301a3924aa3eebcfc"
+    },
+    {
+      "path": "before/session-partial-action-600x960-foldable.png",
+      "sha256": "3db431b610a63c692dc1d58ce77bef4f79cdb089516b58b9c6115d7a5e2c1ed4"
+    },
+    {
+      "path": "before/session-partial-action-844x390-notched-text200.png",
+      "sha256": "59373af0f660288e4ad592cec52e7c3a426a219056fbe8dc5c42299664b3f8cc"
+    },
+    {
+      "path": "before/session-partial-action-844x390-notched.png",
+      "sha256": "c72f35d363530c3a41fe838f86e34df6508c912a3f9683d84681ca8f2d9d1475"
+    },
+    {
+      "path": "before/session-partial-top-320x568-text200.png",
+      "sha256": "b51ef62689e25bcbef7e77f831fbaa1b0c43e5b0e5dd351a480211167fc46da1"
+    },
+    {
+      "path": "before/session-partial-top-320x568.png",
+      "sha256": "ffe0354543c3954e3ac799b3760faaa011b3971fa040b2a23771c324f37cb9c9"
+    },
+    {
+      "path": "before/session-partial-top-360x640-text150.png",
+      "sha256": "b9e0663e6dc3dd05c9c3c70a620746e9ae1a75fde295f18173f42286896c5ecd"
+    },
+    {
+      "path": "before/session-partial-top-390x844.png",
+      "sha256": "827a476acecda2276969924821a797a3046db4aedf566c4d6dd3c0d7e662ddcd"
+    },
+    {
+      "path": "before/session-partial-top-414x896.png",
+      "sha256": "07498e074f6b1e27751b4eb87702d7378fbb70852b0139253dde5133907d5a84"
+    },
+    {
+      "path": "before/session-partial-top-430x932-text200.png",
+      "sha256": "bfdc3bf418a33fb8d91dda6c8f1a7bbeb093824942e5da79bf3c45d6ca5e722c"
+    },
+    {
+      "path": "before/session-partial-top-568x320-landscape.png",
+      "sha256": "f322190711e06836437e85fee84d7bc22d2a106cb61869797b32d4529dd8d24d"
+    },
+    {
+      "path": "before/session-partial-top-600x960-foldable.png",
+      "sha256": "3db431b610a63c692dc1d58ce77bef4f79cdb089516b58b9c6115d7a5e2c1ed4"
+    },
+    {
+      "path": "before/session-partial-top-844x390-notched-text200.png",
+      "sha256": "32681520844b8686650bfb06b7a8ee4261901d90c0ab529c969769635309f718"
+    },
+    {
+      "path": "before/session-partial-top-844x390-notched.png",
+      "sha256": "ee9843cff4409b9b131fcf18bc9437d758825c62f5626bb39ea272408c9f06ad"
+    },
+    {
+      "path": "before/success-action-320x568-text200.png",
+      "sha256": "8170d569c83829f17b7bc780f428f2e1584f667d08541ca07e3f040459828651"
+    },
+    {
+      "path": "before/success-action-320x568.png",
+      "sha256": "61c3b4d90589b85fde66fd199f0078b39eff5cdbbcd8be18e131827b2a053cfe"
+    },
+    {
+      "path": "before/success-action-360x640-text150.png",
+      "sha256": "47904816d52253c8da3f59bb86276c180bd1af68d267c6f21969863702e74dff"
+    },
+    {
+      "path": "before/success-action-390x844.png",
+      "sha256": "477a319bfd8c41ab3975d22bd2570258817c649b1861a642876a72f78d8ed12c"
+    },
+    {
+      "path": "before/success-action-414x896.png",
+      "sha256": "9626bafa89b88e8e5f260672cd94822a535a069e59bc7ce3ae4f2462bcdf72cd"
+    },
+    {
+      "path": "before/success-action-430x932-text200.png",
+      "sha256": "755c5b3cfbcc645ab2b29d04e83adc965f7b57b53a6c286cd7f30f222451aba7"
+    },
+    {
+      "path": "before/success-action-568x320-landscape.png",
+      "sha256": "7d13503ed85dc0a4f6fac58960c128998f8a3ab7a9c7b3f301a3924aa3eebcfc"
+    },
+    {
+      "path": "before/success-action-600x960-foldable.png",
+      "sha256": "c063ac3f05e64c0a50d6b7db81d8d93e7eabe58cc0c06dc71bb832dfbd1e4348"
+    },
+    {
+      "path": "before/success-action-844x390-notched-text200.png",
+      "sha256": "f8fdcbb229a64cdff403678a9aa9a6ed34b246add2c5956dd8e0729234c62ae6"
+    },
+    {
+      "path": "before/success-action-844x390-notched.png",
+      "sha256": "c327ce4045752cfc343ca95bdabb7dd1f19f0d0102633ab7b1d89d3458b0cc52"
+    },
+    {
+      "path": "before/success-top-320x568-text200.png",
+      "sha256": "17e1e358e0118afa60fe446a9366ac9b894be3d395c40564e9a9458a0904824a"
+    },
+    {
+      "path": "before/success-top-320x568.png",
+      "sha256": "61c3b4d90589b85fde66fd199f0078b39eff5cdbbcd8be18e131827b2a053cfe"
+    },
+    {
+      "path": "before/success-top-360x640-text150.png",
+      "sha256": "47904816d52253c8da3f59bb86276c180bd1af68d267c6f21969863702e74dff"
+    },
+    {
+      "path": "before/success-top-390x844.png",
+      "sha256": "477a319bfd8c41ab3975d22bd2570258817c649b1861a642876a72f78d8ed12c"
+    },
+    {
+      "path": "before/success-top-414x896.png",
+      "sha256": "9626bafa89b88e8e5f260672cd94822a535a069e59bc7ce3ae4f2462bcdf72cd"
+    },
+    {
+      "path": "before/success-top-430x932-text200.png",
+      "sha256": "755c5b3cfbcc645ab2b29d04e83adc965f7b57b53a6c286cd7f30f222451aba7"
+    },
+    {
+      "path": "before/success-top-568x320-landscape.png",
+      "sha256": "891a0074f3cc51b3e066db8e33b701f87fe2bb8cf560f5f73890ad61dbcd1a6a"
+    },
+    {
+      "path": "before/success-top-600x960-foldable.png",
+      "sha256": "c063ac3f05e64c0a50d6b7db81d8d93e7eabe58cc0c06dc71bb832dfbd1e4348"
+    },
+    {
+      "path": "before/success-top-844x390-notched-text200.png",
+      "sha256": "b6fd31b84b8054686f9498e8c45cff32389430f0c6bdccd0bcdacc15a517fe24"
+    },
+    {
+      "path": "before/success-top-844x390-notched.png",
+      "sha256": "619b3c258390c85bf0d3670720be188b8e76ad54f8ed3f835c9f0754ed3ae7cc"
+    },
+    {
+      "path": "after/checking-action-320x568-text200.png",
+      "sha256": "3aee076efe63e5dc87f114d6e76a13ba00eb5508aa62519eda444e7377fb317b"
+    },
+    {
+      "path": "after/checking-action-320x568.png",
+      "sha256": "1c7f60e8c41749182b856b06422c11ef1c5fedac4da5ecc05ea368fac6f8db5b"
+    },
+    {
+      "path": "after/checking-action-360x640-text150.png",
+      "sha256": "a9a9cc3b3c3e4d424f643ed0600416a9293ec68ef3911767660937fee3eca7ee"
+    },
+    {
+      "path": "after/checking-action-390x844.png",
+      "sha256": "3db8c0f71c752926c7a2e72f7057e7279292dd8dbd614c3a3966bfd2c897fce5"
+    },
+    {
+      "path": "after/checking-action-414x896.png",
+      "sha256": "a52a68a24c82ec0b817e2e12be62ecec0ae0842e4465babf04b26e6829f6bd47"
+    },
+    {
+      "path": "after/checking-action-430x932-text200.png",
+      "sha256": "4c7290648c89e9f0839b81eae3a1744dc0136c89c6073f96952e1d034df06954"
+    },
+    {
+      "path": "after/checking-action-568x320-landscape.png",
+      "sha256": "485dd83993e41e52277ad69838ad3115b2ee0718e5c2e0a72776054d237b72d1"
+    },
+    {
+      "path": "after/checking-action-600x960-foldable.png",
+      "sha256": "80b0dbbb40867487dfe06d88ab9037c0fbdd2762c84ab0ac040375e7067fd675"
+    },
+    {
+      "path": "after/checking-action-844x390-notched-text200.png",
+      "sha256": "230c8959419ee081ea7434e987443dfa8b53b534bae0ea3ac5d429180564a88d"
+    },
+    {
+      "path": "after/checking-action-844x390-notched.png",
+      "sha256": "9d97bcafa5bdc9ef33078216580045fb1961e3efa5500ecc8447beee6c881a30"
+    },
+    {
+      "path": "after/checking-top-320x568-text200.png",
+      "sha256": "e6b298230e4b262491abfa1a2cf453a9780d1ea9ec00944907b3cbacbee4b0b2"
+    },
+    {
+      "path": "after/checking-top-320x568.png",
+      "sha256": "1b5d0c1a73e6d55b20ca93cf2691f328f174d1814d969beeb649d99f637a43e0"
+    },
+    {
+      "path": "after/checking-top-360x640-text150.png",
+      "sha256": "16fad10ab88a1a1e236674ecab987b31c8146d3c53bfdfcf2c1c739454ea0345"
+    },
+    {
+      "path": "after/checking-top-390x844.png",
+      "sha256": "3db8c0f71c752926c7a2e72f7057e7279292dd8dbd614c3a3966bfd2c897fce5"
+    },
+    {
+      "path": "after/checking-top-414x896.png",
+      "sha256": "a52a68a24c82ec0b817e2e12be62ecec0ae0842e4465babf04b26e6829f6bd47"
+    },
+    {
+      "path": "after/checking-top-430x932-text200.png",
+      "sha256": "9ce76d960ee57be43e3eba628569c2c091fe3db87eb09327aa1def61579611c6"
+    },
+    {
+      "path": "after/checking-top-568x320-landscape.png",
+      "sha256": "cf4d364120d13355dfd846163190371871486b398084ccdc3658009eacd1d4c3"
+    },
+    {
+      "path": "after/checking-top-600x960-foldable.png",
+      "sha256": "80b0dbbb40867487dfe06d88ab9037c0fbdd2762c84ab0ac040375e7067fd675"
+    },
+    {
+      "path": "after/checking-top-844x390-notched-text200.png",
+      "sha256": "899405f828827fde33209acc90bea13919190a769413da103cd21cc83f3dec14"
+    },
+    {
+      "path": "after/checking-top-844x390-notched.png",
+      "sha256": "8ae4ebe3045445be7afa33f702852076e9d376847941ba90b5d1804e3ca43ed4"
+    },
+    {
+      "path": "after/incorrect-action-320x568-text200.png",
+      "sha256": "c324d5dde389fee67200393b7c51c28b7be2e44a37fbab60b736febdd2b2523c"
+    },
+    {
+      "path": "after/incorrect-action-320x568.png",
+      "sha256": "df61b1fb091c3e4e49b8fb2b5a19e25d112ed981bc0e66456e7ce26192117b84"
+    },
+    {
+      "path": "after/incorrect-action-360x640-text150.png",
+      "sha256": "3c4c829ce046083ba511d62f7852b0f3fed556bb883d3c33548ec96c87b0f1b6"
+    },
+    {
+      "path": "after/incorrect-action-390x844.png",
+      "sha256": "3627002f73acd114f03d4e61c622a0dae3c47f1620cfb855f050750412f100a5"
+    },
+    {
+      "path": "after/incorrect-action-414x896.png",
+      "sha256": "8908f749f94f1c9a96b7641d19ef61a860c450520072cd3adedb60312bf365d3"
+    },
+    {
+      "path": "after/incorrect-action-430x932-text200.png",
+      "sha256": "032812e37f5332b3f725f6bf93fa37d653c12b3c242d612e04982c3dd8506f15"
+    },
+    {
+      "path": "after/incorrect-action-568x320-landscape.png",
+      "sha256": "485dd83993e41e52277ad69838ad3115b2ee0718e5c2e0a72776054d237b72d1"
+    },
+    {
+      "path": "after/incorrect-action-600x960-foldable.png",
+      "sha256": "00f5c82c74d0cf6973a32806089064cf35e348871b652b45671e11591332839e"
+    },
+    {
+      "path": "after/incorrect-action-844x390-notched-text200.png",
+      "sha256": "230c8959419ee081ea7434e987443dfa8b53b534bae0ea3ac5d429180564a88d"
+    },
+    {
+      "path": "after/incorrect-action-844x390-notched.png",
+      "sha256": "9d97bcafa5bdc9ef33078216580045fb1961e3efa5500ecc8447beee6c881a30"
+    },
+    {
+      "path": "after/incorrect-top-320x568-text200.png",
+      "sha256": "920760afa3bf04008895afef136baf7af07e4e4c238e73e57a2c439583599b33"
+    },
+    {
+      "path": "after/incorrect-top-320x568.png",
+      "sha256": "ab20406620dbe19e2f1d28c469d12675ee9ec6d648e9bb477fb64771ce19fc82"
+    },
+    {
+      "path": "after/incorrect-top-360x640-text150.png",
+      "sha256": "79d41c3462825ff2065a1c8a16b5ffa8bab9890380eb84e2d8a6826cb65c4607"
+    },
+    {
+      "path": "after/incorrect-top-390x844.png",
+      "sha256": "3627002f73acd114f03d4e61c622a0dae3c47f1620cfb855f050750412f100a5"
+    },
+    {
+      "path": "after/incorrect-top-414x896.png",
+      "sha256": "8908f749f94f1c9a96b7641d19ef61a860c450520072cd3adedb60312bf365d3"
+    },
+    {
+      "path": "after/incorrect-top-430x932-text200.png",
+      "sha256": "f32e5c6ce3eb764cf8e86aae8ad664b0dbf897f2f88f6bf67b27eae19b562faa"
+    },
+    {
+      "path": "after/incorrect-top-568x320-landscape.png",
+      "sha256": "fe84ae7b18de9713cf752f879f05baaa0923e12afedee83066e77dac5dace228"
+    },
+    {
+      "path": "after/incorrect-top-600x960-foldable.png",
+      "sha256": "00f5c82c74d0cf6973a32806089064cf35e348871b652b45671e11591332839e"
+    },
+    {
+      "path": "after/incorrect-top-844x390-notched-text200.png",
+      "sha256": "684dfd38e356124d3d0ffd8eb708afd62860140d9cfce22e546919bf93386108"
+    },
+    {
+      "path": "after/incorrect-top-844x390-notched.png",
+      "sha256": "a521eb3b22f4c136049b3fca802868db73810726fcb8fe0264cdb715d62dd1ce"
+    },
+    {
+      "path": "after/locked-action-320x568-text200.png",
+      "sha256": "1b158d02cbeb7f9ac60ba3ef1d52d6c3bdafaf77f63b72ce81e8df7193e302eb"
+    },
+    {
+      "path": "after/locked-action-320x568.png",
+      "sha256": "611325c070ba7df3c9908677d59ffb66004605f430509d6450e8f19f389a40fa"
+    },
+    {
+      "path": "after/locked-action-360x640-text150.png",
+      "sha256": "8f0a948a366a79a6e2984a9d273b84d9e0047a9475783e1037b2c2d711138dcf"
+    },
+    {
+      "path": "after/locked-action-390x844.png",
+      "sha256": "3b48155e7cee552f9337d315217ef136e275108c2d7ee3786c29e3a2e48181e0"
+    },
+    {
+      "path": "after/locked-action-414x896.png",
+      "sha256": "0b6ff82212db357d3ace4ee616d227fc289dd78540637081e942344bc3ba0b83"
+    },
+    {
+      "path": "after/locked-action-430x932-text200.png",
+      "sha256": "2eccef62668bcb7b606d3a50ecec5763639b0d0f2959be859af9181e0c33f9ac"
+    },
+    {
+      "path": "after/locked-action-568x320-landscape.png",
+      "sha256": "bb948e1ce375f4d736949b32b47af7264fe2e28af0b1a4d39cde4d0b2823c07b"
+    },
+    {
+      "path": "after/locked-action-600x960-foldable.png",
+      "sha256": "35e45230ba474ba4eba501333b250107fa8dc6f9193cfa1881bb22160c7f4923"
+    },
+    {
+      "path": "after/locked-action-844x390-notched-text200.png",
+      "sha256": "291b9c107113f23ad139533bfd932c249cbe90c390dec87454ca93b72fc7c3ff"
+    },
+    {
+      "path": "after/locked-action-844x390-notched.png",
+      "sha256": "3b6568772ae35025b356bd4e4c111d58d8eabce2f7d70a9a9a0fbae8c8b7ec88"
+    },
+    {
+      "path": "after/locked-top-320x568-text200.png",
+      "sha256": "24874cdaf93ea629fc79d74ae5cb7941246e161b36bb110b2c2cbfa15ecc3bdb"
+    },
+    {
+      "path": "after/locked-top-320x568.png",
+      "sha256": "facc6f634c0939252710b3a6922f421de48eab9d83a1050dc2f90a226ff08da2"
+    },
+    {
+      "path": "after/locked-top-360x640-text150.png",
+      "sha256": "3655183cfa4d91abb1c9778ad66e10abb28414c84f0552ce7625b824ce2da26a"
+    },
+    {
+      "path": "after/locked-top-390x844.png",
+      "sha256": "e80296894d4598de93ea5020853e8a8cdda20912ce4c03a8385afdb6f35f7cc2"
+    },
+    {
+      "path": "after/locked-top-414x896.png",
+      "sha256": "b37fcc9e178b368bb8f8f16db8ad42372414893535600e46e82abb9c44a19188"
+    },
+    {
+      "path": "after/locked-top-430x932-text200.png",
+      "sha256": "76973d5a2b3918f859667e57f3f564fd046112f3890287af80327343f885d8c0"
+    },
+    {
+      "path": "after/locked-top-568x320-landscape.png",
+      "sha256": "0ed04a6f5692eca0787342bf09a30f014a35a11ea0a14e4d98ada37947c74069"
+    },
+    {
+      "path": "after/locked-top-600x960-foldable.png",
+      "sha256": "35e45230ba474ba4eba501333b250107fa8dc6f9193cfa1881bb22160c7f4923"
+    },
+    {
+      "path": "after/locked-top-844x390-notched-text200.png",
+      "sha256": "c00c760bd73ff29d79a71d4b92012aa3a6e80e25ebd7307e8cd3be0204efdadf"
+    },
+    {
+      "path": "after/locked-top-844x390-notched.png",
+      "sha256": "30a9db519f13be556d8c58a3fbc48232060cafdb161b64375fcfed1c13d55965"
+    },
+    {
+      "path": "after/native-canceled-action-320x568-text200.png",
+      "sha256": "d8d2887584cea497862b2eaa38d04199749302a99820679dffdf25e12ffac70b"
+    },
+    {
+      "path": "after/native-canceled-action-320x568.png",
+      "sha256": "22abd697ee5c5c244bfd091f51ee0066e12e2c91740c4ff047643e9801384972"
+    },
+    {
+      "path": "after/native-canceled-action-360x640-text150.png",
+      "sha256": "f31d796765fff32d2f2d5af1d5ce8205a52e25b23cdd62bf0b5678f43b65462b"
+    },
+    {
+      "path": "after/native-canceled-action-390x844.png",
+      "sha256": "7b17937657af8ebe48f3bc36560a2a903a07de9178ef181bda7ccbc70379549f"
+    },
+    {
+      "path": "after/native-canceled-action-414x896.png",
+      "sha256": "5947aa8291ae6dcd98c634766e13904205a8742dcea8547e8422551769152059"
+    },
+    {
+      "path": "after/native-canceled-action-430x932-text200.png",
+      "sha256": "e6048f2be80f3db82d94c31e9f0b8f55250a0370b902a7add26511992c9c610f"
+    },
+    {
+      "path": "after/native-canceled-action-568x320-landscape.png",
+      "sha256": "b50855c67e2dc6cb9de20a861e4c92cc069d0abf193dfa30f9ee5017c910d488"
+    },
+    {
+      "path": "after/native-canceled-action-600x960-foldable.png",
+      "sha256": "c5ebfa2b72e8c62a41200a480712a1e21b04409cfe703d7f26992510c4bb4570"
+    },
+    {
+      "path": "after/native-canceled-action-844x390-notched-text200.png",
+      "sha256": "4119693985339fbc15ed645b5f83fd7117c111b791352e51de4ad9b5c09038d5"
+    },
+    {
+      "path": "after/native-canceled-action-844x390-notched.png",
+      "sha256": "9473f47d3ee77bf4dcf31a859d40185919038af49d41e6aaf7bb32a714952a0c"
+    },
+    {
+      "path": "after/native-canceled-top-320x568-text200.png",
+      "sha256": "7c39e5aad40aa57e42da6e5a0151c8dc1d34ca3444a739e28e40515aa588aeb1"
+    },
+    {
+      "path": "after/native-canceled-top-320x568.png",
+      "sha256": "9a16c81d5c1d272a2bd976d589d1dcddbfc58e44f9d62ae8333745a667670661"
+    },
+    {
+      "path": "after/native-canceled-top-360x640-text150.png",
+      "sha256": "29541a7d0f9334614aa91f413eb9dd1c0ac9be70ad45a5dce9d28db2cfcce93c"
+    },
+    {
+      "path": "after/native-canceled-top-390x844.png",
+      "sha256": "fd2baab47fc9be906b602b7a8f01b50d9c49391d6004210df6a6fb861b2678d7"
+    },
+    {
+      "path": "after/native-canceled-top-414x896.png",
+      "sha256": "5947aa8291ae6dcd98c634766e13904205a8742dcea8547e8422551769152059"
+    },
+    {
+      "path": "after/native-canceled-top-430x932-text200.png",
+      "sha256": "7201c80045af1f9c6a40e98c925601e102e5588d63083fecd5453357cf56ba17"
+    },
+    {
+      "path": "after/native-canceled-top-568x320-landscape.png",
+      "sha256": "0b66721bc48dd20786c368b0e52dd3956157f038377285b19657659752a7478c"
+    },
+    {
+      "path": "after/native-canceled-top-600x960-foldable.png",
+      "sha256": "c5ebfa2b72e8c62a41200a480712a1e21b04409cfe703d7f26992510c4bb4570"
+    },
+    {
+      "path": "after/native-canceled-top-844x390-notched-text200.png",
+      "sha256": "3d17e6147ddac02861b7222cf853ab90909f04afe641bbeb976f9445a76edaf1"
+    },
+    {
+      "path": "after/native-canceled-top-844x390-notched.png",
+      "sha256": "cc3a3552f20c67879cdfdd8606e846dbcb0473875bf611d37215994680943200"
+    },
+    {
+      "path": "after/native-unavailable-action-320x568-text200.png",
+      "sha256": "4783ca82688457736ee000a90688da6f00ea203da99fdf746dbb78d0f580d48d"
+    },
+    {
+      "path": "after/native-unavailable-action-320x568.png",
+      "sha256": "d2d27f1b9687bf53af2c77b9075de824345f4b591b5a6b90b1968b778999242f"
+    },
+    {
+      "path": "after/native-unavailable-action-360x640-text150.png",
+      "sha256": "2b784a0a7ef4e2e0b7fe265e21a08874647a796afd07d00c5185e11d9459421d"
+    },
+    {
+      "path": "after/native-unavailable-action-390x844.png",
+      "sha256": "61f8027699c32f372cd36a404ee322c67056aa4947d39d8f4b89ee01288bcee1"
+    },
+    {
+      "path": "after/native-unavailable-action-414x896.png",
+      "sha256": "a73864867ec910aac551b61913c7a04e2ce3e16c7b44768267a39a04a460cdfa"
+    },
+    {
+      "path": "after/native-unavailable-action-430x932-text200.png",
+      "sha256": "dc32c1c6edc4e785f85cd90a0ee3b871fa96e6219b4dedbf3af2c5fbcc5b0d21"
+    },
+    {
+      "path": "after/native-unavailable-action-568x320-landscape.png",
+      "sha256": "26e8a014861b82785ff5657099829d4b3239825f4d8199259886911639964249"
+    },
+    {
+      "path": "after/native-unavailable-action-600x960-foldable.png",
+      "sha256": "6f3dd1be5cdd87841c756d737c2809fee4e4c5f77e90284471ef4de7dfbd8308"
+    },
+    {
+      "path": "after/native-unavailable-action-844x390-notched-text200.png",
+      "sha256": "906d66a277aa1e70d040ff637aea82d759a783c3aef1827e382b7c322e8f0d1c"
+    },
+    {
+      "path": "after/native-unavailable-action-844x390-notched.png",
+      "sha256": "6e6eba4410b9e45289737d3f9bcb09b5eb00832e68908f477877f77e7a8b93e6"
+    },
+    {
+      "path": "after/native-unavailable-top-320x568-text200.png",
+      "sha256": "23474a94538b317d9016c7ae4ffbb7313676024845946f1bf2c44a169fce052b"
+    },
+    {
+      "path": "after/native-unavailable-top-320x568.png",
+      "sha256": "df6a551441f26bd25db79a6ae5d4eeedb259c2f7bfcea4530c7ddf3522df4e1d"
+    },
+    {
+      "path": "after/native-unavailable-top-360x640-text150.png",
+      "sha256": "fbc23ac1d39bcba8f38b2b8f6884090dea172e7b3da76bbd9fa02d604e0d9885"
+    },
+    {
+      "path": "after/native-unavailable-top-390x844.png",
+      "sha256": "e241af79f80e90d4248c14d1fd63a1df9170c8b21ee1173acc8692d9a4eeb372"
+    },
+    {
+      "path": "after/native-unavailable-top-414x896.png",
+      "sha256": "a73864867ec910aac551b61913c7a04e2ce3e16c7b44768267a39a04a460cdfa"
+    },
+    {
+      "path": "after/native-unavailable-top-430x932-text200.png",
+      "sha256": "1c88bca6946c89503a724b18e48e5de261e4e7744b62e194f672556304e38749"
+    },
+    {
+      "path": "after/native-unavailable-top-568x320-landscape.png",
+      "sha256": "89a3d99dc83ebe0108d093535caaa333fbf36df37bc3b7160e3659569036a876"
+    },
+    {
+      "path": "after/native-unavailable-top-600x960-foldable.png",
+      "sha256": "6f3dd1be5cdd87841c756d737c2809fee4e4c5f77e90284471ef4de7dfbd8308"
+    },
+    {
+      "path": "after/native-unavailable-top-844x390-notched-text200.png",
+      "sha256": "15dfb3a88a1644624a1e1e5ab2f42d46dfe33bd8a8cd59c046d82c68746dd737"
+    },
+    {
+      "path": "after/native-unavailable-top-844x390-notched.png",
+      "sha256": "ce14aed6ce49214b97200ff883c557f38ff496b7236532bdc7eef64abfdf5d69"
+    },
+    {
+      "path": "after/pin-only-action-320x568-text200.png",
+      "sha256": "0150477d80424b915a07e293598097cba7dcee6aae523f8442d468787568740d"
+    },
+    {
+      "path": "after/pin-only-action-320x568.png",
+      "sha256": "6ca2339965f04a54904db3b4852968760c57c132b880be155fdcdcc7e6a03135"
+    },
+    {
+      "path": "after/pin-only-action-360x640-text150.png",
+      "sha256": "821cbbc4ff43f2f8df4188f4c1436dcb02e3951d3baa4ee1deaa162311a5be5f"
+    },
+    {
+      "path": "after/pin-only-action-390x844.png",
+      "sha256": "ed51b1fe90f6cabac895d4b274cefa75763d818763e9ca656f877da7d1ab869e"
+    },
+    {
+      "path": "after/pin-only-action-414x896.png",
+      "sha256": "84c85dd015199e14bf203acac4630a0ad0339a44972a219b4bc0f04906e43e35"
+    },
+    {
+      "path": "after/pin-only-action-430x932-text200.png",
+      "sha256": "1ab557e4c54c4b9fedf51332c9d4bd5285543762d473c656b7057338c0439f6f"
+    },
+    {
+      "path": "after/pin-only-action-568x320-landscape.png",
+      "sha256": "c696071f3b97b6e8622cf6dc18b05619db7ed5e681f18a7a75870f3f5eb0e4ef"
+    },
+    {
+      "path": "after/pin-only-action-600x960-foldable.png",
+      "sha256": "275ee54cf503ddcbf92c4f13fb806c4061e0e2d0d83d7f0cc40c349daa183596"
+    },
+    {
+      "path": "after/pin-only-action-844x390-notched-text200.png",
+      "sha256": "6ff71439f932d9bda8414256d03c94ad0d3ba8c326928e150efccabf9f15f55e"
+    },
+    {
+      "path": "after/pin-only-action-844x390-notched.png",
+      "sha256": "5bb5b3556b6d6df2ad7c40e18f97a8b89d777dc831fa75cb360b444af8d3ec99"
+    },
+    {
+      "path": "after/pin-only-top-320x568-text200.png",
+      "sha256": "e51b245a1b67db17e1b6c75251b1cae41a34e5dfed49cfcf1951e8cad429b7a3"
+    },
+    {
+      "path": "after/pin-only-top-320x568.png",
+      "sha256": "ddb2a34d828b6814d6e2893707618ea8bfed99875baec9fa5cc92fa36c422400"
+    },
+    {
+      "path": "after/pin-only-top-360x640-text150.png",
+      "sha256": "9ab229ca989c25592a39385e13aca91c2179249e5a2552d4f91e96a90f22adc7"
+    },
+    {
+      "path": "after/pin-only-top-390x844.png",
+      "sha256": "ed51b1fe90f6cabac895d4b274cefa75763d818763e9ca656f877da7d1ab869e"
+    },
+    {
+      "path": "after/pin-only-top-414x896.png",
+      "sha256": "84c85dd015199e14bf203acac4630a0ad0339a44972a219b4bc0f04906e43e35"
+    },
+    {
+      "path": "after/pin-only-top-430x932-text200.png",
+      "sha256": "01e35a3789f7e664f2e723c3de4ce81e7b0220ed43b91f2a3cf92ab7d94a9301"
+    },
+    {
+      "path": "after/pin-only-top-568x320-landscape.png",
+      "sha256": "70c0f5c494103b0657cd5a872bb708b5cfa9d6545f25de3bf042392d17198b61"
+    },
+    {
+      "path": "after/pin-only-top-600x960-foldable.png",
+      "sha256": "275ee54cf503ddcbf92c4f13fb806c4061e0e2d0d83d7f0cc40c349daa183596"
+    },
+    {
+      "path": "after/pin-only-top-844x390-notched-text200.png",
+      "sha256": "91316156b1ad151fc57bf47b0f8e2119e2d83b010fabe47e38607f39cca4b852"
+    },
+    {
+      "path": "after/pin-only-top-844x390-notched.png",
+      "sha256": "c299e550389e973de8dec62b15ff3af8c28cee1e4d660ab2d383b145b5e678e9"
+    },
+    {
+      "path": "after/session-empty-action-320x568-text200.png",
+      "sha256": "ad02787fa776c417b476fcccaf0ba7449b566888d718f33504cdcea9353c8b38"
+    },
+    {
+      "path": "after/session-empty-action-320x568.png",
+      "sha256": "b1cc705e8d77aad3b8c0f19d194cf63c43224555d311e6a39e9a13d51f6b8c3c"
+    },
+    {
+      "path": "after/session-empty-action-360x640-text150.png",
+      "sha256": "c5ea3b2ab4c2048f9744169ffb14bf1b6d127e03377a7ed24d38c9e9664b4d7f"
+    },
+    {
+      "path": "after/session-empty-action-390x844.png",
+      "sha256": "5edff89806f4f79da47d9e0089ae32255deb16b15ee4ec195cb25d25327fa4a9"
+    },
+    {
+      "path": "after/session-empty-action-414x896.png",
+      "sha256": "039696cc48d59b5e4d765b41a0f44625151e929fca68a883102c0f6cfb705c35"
+    },
+    {
+      "path": "after/session-empty-action-430x932-text200.png",
+      "sha256": "1290a9ad82c4e5a7dd9a7a5f7966a54a197bd08229bf5a19a3b4a49414a659c5"
+    },
+    {
+      "path": "after/session-empty-action-568x320-landscape.png",
+      "sha256": "1e7f0e962f0338529b23e0cfed8b01406267e67c91a2caad88ebdae1fe34cf72"
+    },
+    {
+      "path": "after/session-empty-action-600x960-foldable.png",
+      "sha256": "2c0830ff503c8e603d5efba4781caff70cf2f3a16982456b01a4aebdf577a866"
+    },
+    {
+      "path": "after/session-empty-action-844x390-notched-text200.png",
+      "sha256": "fb499809123ec88f8006e204530c0c74c87618618fbee55f807b627160e36b1d"
+    },
+    {
+      "path": "after/session-empty-action-844x390-notched.png",
+      "sha256": "ea8dacf044927b4d0605168bdc14420591e0dd0dd8edfb36a8c303cfb84d0dfb"
+    },
+    {
+      "path": "after/session-empty-top-320x568-text200.png",
+      "sha256": "e43915e743f4ae40c0287537491f0459d0609538fed70b75029462b72d9650db"
+    },
+    {
+      "path": "after/session-empty-top-320x568.png",
+      "sha256": "4df369c294e6796a6666fa6027f55cb1164777a1cde714fa7e965f23f6327578"
+    },
+    {
+      "path": "after/session-empty-top-360x640-text150.png",
+      "sha256": "3625dc5177e22cd955be795c932b53dcc6f2ccc329e5c9bd753ca6ce81b75463"
+    },
+    {
+      "path": "after/session-empty-top-390x844.png",
+      "sha256": "5edff89806f4f79da47d9e0089ae32255deb16b15ee4ec195cb25d25327fa4a9"
+    },
+    {
+      "path": "after/session-empty-top-414x896.png",
+      "sha256": "039696cc48d59b5e4d765b41a0f44625151e929fca68a883102c0f6cfb705c35"
+    },
+    {
+      "path": "after/session-empty-top-430x932-text200.png",
+      "sha256": "0843333574d51ebd9cbc3e213790acd19a03b9fb7cff80c2acb87bb22c18f4dd"
+    },
+    {
+      "path": "after/session-empty-top-568x320-landscape.png",
+      "sha256": "06da2284ebfef3e0814977f544065e8e71f2b496738b9918e5df014bf17663b8"
+    },
+    {
+      "path": "after/session-empty-top-600x960-foldable.png",
+      "sha256": "2c0830ff503c8e603d5efba4781caff70cf2f3a16982456b01a4aebdf577a866"
+    },
+    {
+      "path": "after/session-empty-top-844x390-notched-text200.png",
+      "sha256": "572bdee52eee170e9eb343aee904e826f56a88cdbee22a1c084bea993c0a7e8f"
+    },
+    {
+      "path": "after/session-empty-top-844x390-notched.png",
+      "sha256": "c8e1999810c5a7336e1b8ac30131381c52382d4457384d89adb42f65c588e83f"
+    },
+    {
+      "path": "after/session-partial-action-320x568-text200.png",
+      "sha256": "1a8a1f2ef356c5ad636891959ff643427d30c07620e5768a14f82ca9cacdd402"
+    },
+    {
+      "path": "after/session-partial-action-320x568.png",
+      "sha256": "afca6dc421bf7700c378616a4182ead5c3d865b7758e6f9a1588375676e93230"
+    },
+    {
+      "path": "after/session-partial-action-360x640-text150.png",
+      "sha256": "57047398edf9bc8398c02d192503ac527cf3066d52b18a4c15d7c38745d0f2ec"
+    },
+    {
+      "path": "after/session-partial-action-390x844.png",
+      "sha256": "89932c5141ffb2ec399a11958e58c1dccc3cda1ad9fbcfea72cbcaf22d0f863d"
+    },
+    {
+      "path": "after/session-partial-action-414x896.png",
+      "sha256": "a87efc3ecb9a50e93a1a989e9011d6a8d9d26e9dd7445c260c53d53c2f80a540"
+    },
+    {
+      "path": "after/session-partial-action-430x932-text200.png",
+      "sha256": "70b7bfa1d8abea03c8a77785cae95e6e04e61b852c3ce20165899121b960c92b"
+    },
+    {
+      "path": "after/session-partial-action-568x320-landscape.png",
+      "sha256": "247a4203c2efd04a657905976c67a5068bf440bea3808668c23f746f609ff412"
+    },
+    {
+      "path": "after/session-partial-action-600x960-foldable.png",
+      "sha256": "61874cc61f65db97617372d643107236061e28a6333235cd552b85578700cf8e"
+    },
+    {
+      "path": "after/session-partial-action-844x390-notched-text200.png",
+      "sha256": "cf8f04e2f3cfc959c7d05a764650f4514d7815baffbc053f5a32e8bd2405d587"
+    },
+    {
+      "path": "after/session-partial-action-844x390-notched.png",
+      "sha256": "c903153804a24bf1cc8ef215fccb36de93ef01e0fcee3591fb9e1775851c17df"
+    },
+    {
+      "path": "after/session-partial-top-320x568-text200.png",
+      "sha256": "498a12a2adb2c9020c2fd4cacfac29b8eb9c75220fbdf31cc41030f285fe880d"
+    },
+    {
+      "path": "after/session-partial-top-320x568.png",
+      "sha256": "726035af9c741a681312403583208ed1691c2a51739aa797017c0de0856329ea"
+    },
+    {
+      "path": "after/session-partial-top-360x640-text150.png",
+      "sha256": "dabb9de620c8ccaf1311d2db2b02131637df01349e8c5da4db30e9f081ce6ed4"
+    },
+    {
+      "path": "after/session-partial-top-390x844.png",
+      "sha256": "89932c5141ffb2ec399a11958e58c1dccc3cda1ad9fbcfea72cbcaf22d0f863d"
+    },
+    {
+      "path": "after/session-partial-top-414x896.png",
+      "sha256": "a87efc3ecb9a50e93a1a989e9011d6a8d9d26e9dd7445c260c53d53c2f80a540"
+    },
+    {
+      "path": "after/session-partial-top-430x932-text200.png",
+      "sha256": "8077db3c028697c734a6dab5121ef3506b91f0fa031f6fa530c5e04a371e5e87"
+    },
+    {
+      "path": "after/session-partial-top-568x320-landscape.png",
+      "sha256": "1d9c98b36e42e37efef3b86b6f57b919209b24b0074a1c5863b61c646ee3a52e"
+    },
+    {
+      "path": "after/session-partial-top-600x960-foldable.png",
+      "sha256": "61874cc61f65db97617372d643107236061e28a6333235cd552b85578700cf8e"
+    },
+    {
+      "path": "after/session-partial-top-844x390-notched-text200.png",
+      "sha256": "65bdf8eff7c400eaaab71e51827dac5684fcc7e8ca1bb7872c7771e3f9ccebf6"
+    },
+    {
+      "path": "after/session-partial-top-844x390-notched.png",
+      "sha256": "b12152ebc25319b554959fd0d78f61b54492e71ab9b30fc0d195993ea67a185a"
+    },
+    {
+      "path": "after/success-action-320x568-text200.png",
+      "sha256": "1d7063a5212fd44298fd026b24d1b8b4308b3314908a8a824a74f9989ca87d11"
+    },
+    {
+      "path": "after/success-action-320x568.png",
+      "sha256": "6cd477f07d9a2ac3334ac32a5d7174f4777d2b2f0eb6142136770129c5a46650"
+    },
+    {
+      "path": "after/success-action-360x640-text150.png",
+      "sha256": "938470d185b3c5c6ec002a575e0552a3e2fff0ea93ff7fea629787743ce0f615"
+    },
+    {
+      "path": "after/success-action-390x844.png",
+      "sha256": "39be7b91b7107e7424364005d257433bad720b52ba1a89b019d806cff6064fa1"
+    },
+    {
+      "path": "after/success-action-414x896.png",
+      "sha256": "f1d53973f95d833746b43250c1fdb8238118a46dc177f62b50d5ade56a0d9c91"
+    },
+    {
+      "path": "after/success-action-430x932-text200.png",
+      "sha256": "e7cb12b6015e29f421fc256998cf1de2cad4df64ee2455fc43f8b5423853c113"
+    },
+    {
+      "path": "after/success-action-568x320-landscape.png",
+      "sha256": "485dd83993e41e52277ad69838ad3115b2ee0718e5c2e0a72776054d237b72d1"
+    },
+    {
+      "path": "after/success-action-600x960-foldable.png",
+      "sha256": "1deed220dabf36745f7b716ba0870abf88af2021cddb79ed9b2178dd1a439667"
+    },
+    {
+      "path": "after/success-action-844x390-notched-text200.png",
+      "sha256": "230c8959419ee081ea7434e987443dfa8b53b534bae0ea3ac5d429180564a88d"
+    },
+    {
+      "path": "after/success-action-844x390-notched.png",
+      "sha256": "9d97bcafa5bdc9ef33078216580045fb1961e3efa5500ecc8447beee6c881a30"
+    },
+    {
+      "path": "after/success-top-320x568-text200.png",
+      "sha256": "046ca81957bc2085027385e2bbe62bcd850958c0b6c474d11d5cd0224158225a"
+    },
+    {
+      "path": "after/success-top-320x568.png",
+      "sha256": "48b79ef7a6964f168afbefcdafa212740bad7975998b5aa172c2090455814163"
+    },
+    {
+      "path": "after/success-top-360x640-text150.png",
+      "sha256": "17ef6c84e418d8f8022782c9cece9664a857328c5016b125b1bec6b7edd323e7"
+    },
+    {
+      "path": "after/success-top-390x844.png",
+      "sha256": "39be7b91b7107e7424364005d257433bad720b52ba1a89b019d806cff6064fa1"
+    },
+    {
+      "path": "after/success-top-414x896.png",
+      "sha256": "f1d53973f95d833746b43250c1fdb8238118a46dc177f62b50d5ade56a0d9c91"
+    },
+    {
+      "path": "after/success-top-430x932-text200.png",
+      "sha256": "bde7eadce3dd82be1814f983def685366b15f59003f03b30c465238579363fe7"
+    },
+    {
+      "path": "after/success-top-568x320-landscape.png",
+      "sha256": "cdaeef33b21b3e9c7b01f2c0cbc2554e0da7b018b5f7420031c9b111a163ea28"
+    },
+    {
+      "path": "after/success-top-600x960-foldable.png",
+      "sha256": "1deed220dabf36745f7b716ba0870abf88af2021cddb79ed9b2178dd1a439667"
+    },
+    {
+      "path": "after/success-top-844x390-notched-text200.png",
+      "sha256": "d7e74d00a45da0e44dfc94076f7a9f0ef105a84f695735d31671e93632eb943d"
+    },
+    {
+      "path": "after/success-top-844x390-notched.png",
+      "sha256": "fee1fc193185cc0ddb98e8ed6be3159413ff9d907a0f28808b7c469149a0c283"
+    }
+  ]
+}

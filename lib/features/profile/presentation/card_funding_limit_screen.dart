@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../finance/finance_confirmation.dart';
@@ -22,16 +21,31 @@ class _CardFundingLimitScreenState extends State<CardFundingLimitScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final value = await showDialog<String>(
-        context: context,
-        builder: (_) => _LimitDialog(initial: current ?? ''),
+      final value = await profileNavigate(
+        context,
+        () => showDialog<String>(
+          context: context,
+          builder: (_) => _LimitDialog(initial: current ?? ''),
+        ),
       );
       if (value == null || !mounted) return;
-      final passcode = await confirmFinance(
+      final passcode = await profileNavigate(
         context,
-        reason: 'Enter your passcode to change your card balance limit',
+        () => confirmFinance(
+          context,
+          reason: 'Enter your passcode to change your card balance limit',
+        ),
       );
       if (passcode == null || !mounted) return;
+      final owner = profileAction;
+      if (owner == null || !owner.active) return;
+      _finance.bindHandoff(
+        FinanceRequestScope(
+          cancel: owner.cancel,
+          isActive: () => owner.active,
+          owner: owner.account!,
+        ),
+      );
       final result = await _finance.execute({
         'kind': 'FUNDING_LIMIT',
         'currency': 'NGN',

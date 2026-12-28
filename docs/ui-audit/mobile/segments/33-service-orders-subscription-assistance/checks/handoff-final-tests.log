@@ -1,0 +1,86 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: cold order link has an owned route back to Home
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: cold order link has an owned route back to Home
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:01 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: reminder requires explicit confirmation and saves the chosen time
+00:01 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: failed history refresh completes and explicit retry recovers
+00:01 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 RENEW opens its own official page inside Bonde
+00:01 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: history discards a late response after account change
+00:01 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 card shows official checkout and user-controlled reminder actions
+00:01 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 card shows official checkout and user-controlled reminder actions
+00:01 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 card shows official checkout and user-controlled reminder actions
+00:01 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: microsoft-365 card shows official checkout and user-controlled reminder actions
+00:01 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: reminders discards a late response after same-account replacement
+00:01 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro NEW opens its own official page inside Bonde
+00:01 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: order-link discards a late response after same-account replacement
+00:01 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro RENEW opens its own official page inside Bonde
+00:01 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: account replacement removes loaded receipt and stops polling
+00:02 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro card shows official checkout and user-controlled reminder actions
+00:02 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: canva-pro card shows official checkout and user-controlled reminder actions
+00:02 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: receipt refresh uses the returned quote for the same order
+00:02 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud NEW opens its own official page inside Bonde
+00:02 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: status refresh stays single flight under repeated activation
+00:02 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: status refresh stays single flight under repeated activation
+00:02 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud card shows official checkout and user-controlled reminder actions
+00:02 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud card shows official checkout and user-controlled reminder actions
+00:02 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: adobe-creative-cloud card shows official checkout and user-controlled reminder actions
+00:02 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: queued subscription merchant route cannot mount after account replacement
+00:02 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: queued subscription merchant route cannot mount after account replacement
+00:02 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix RENEW opens its own official page inside Bonde
+00:02 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: queued subscription reminder route cannot mount after account replacement
+00:02 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix card shows official checkout and user-controlled reminder actions
+00:02 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix card shows official checkout and user-controlled reminder actions
+00:02 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: netflix card shows official checkout and user-controlled reminder actions
+00:02 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: reminder cancellation has one selected action and preserves rows on failure
+00:02 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: reminder cancellation has one selected action and preserves rows on failure
+00:02 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: reminder cancellation has one selected action and preserves rows on failure
+00:02 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: spotify card shows official checkout and user-controlled reminder actions
+00:02 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder can be cancelled before saving
+00:02 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder can be cancelled before saving
+00:02 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder can be cancelled before saving
+00:03 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder can be cancelled before saving
+00:03 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder can be cancelled before saving
+00:03 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder can be cancelled before saving
+00:03 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: apple-music card shows official checkout and user-controlled reminder actions
+00:03 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder saves chosen time after confirmation
+00:03 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder saves chosen time after confirmation
+00:03 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder saves chosen time after confirmation
+00:03 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder saves chosen time after confirmation
+00:03 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder saves chosen time after confirmation
+00:03 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/service_management_test.dart: payment reminder saves chosen time after confirmation
+00:03 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: google-one card shows official checkout and user-controlled reminder actions
+00:03 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled microsoft-365 reminders can be managed without AI credits
+00:03 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled canva-pro reminders can be managed without AI credits
+00:03 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled adobe-creative-cloud reminders can be managed without AI credits
+00:03 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled netflix reminders can be managed without AI credits
+00:03 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled spotify reminders can be managed without AI credits
+00:03 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled youtube-premium reminders can be managed without AI credits
+00:03 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled apple-music reminders can be managed without AI credits
+00:04 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled prime-video reminders can be managed without AI credits
+00:04 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: scheduled google-one reminders can be managed without AI credits
+00:04 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/subscription_assistance_test.dart: (tearDownAll)
+00:04 +82: All tests passed!

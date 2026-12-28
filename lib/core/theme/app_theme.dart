@@ -1,21 +1,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../utils/responsive.dart';
 import 'app_palette.dart';
 
 /// Central ThemeData factory for the account’s selected appearance.
 abstract final class BondeTheme {
-  static TextTheme _compactTextTheme(ThemeData base) {
+  // Figma Top Section / header-title: Body/medium/: Medium.
+  static const TextStyle _pageTitle = TextStyle(
+    fontFamily: 'Geist',
+    fontFamilyFallback: ['Inter'],
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    height: 1,
+  );
+
+  static TextTheme _referenceTextTheme(ThemeData base) {
     // ThemeData carries colors separately from the locale's font geometry.
     final theme = base.typography.englishLike.merge(base.textTheme);
-    return theme
-        .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
-        .copyWith(
-          bodySmall: theme.bodySmall?.copyWith(fontFamily: 'Geist'),
-          labelMedium: theme.labelMedium?.copyWith(fontFamily: 'Geist'),
-          labelSmall: theme.labelSmall?.copyWith(fontFamily: 'Geist'),
-        );
+    return theme.apply(
+      fontFamily: 'Geist',
+      fontFamilyFallback: const ['Inter'],
+    );
   }
 
   static const ColorScheme _darkScheme = ColorScheme.dark(
@@ -54,9 +59,10 @@ abstract final class BondeTheme {
         brightness: Brightness.light,
       ),
       fontFamily: 'Geist',
+      fontFamilyFallback: const ['Inter'],
     );
     return base.copyWith(
-      textTheme: _compactTextTheme(base),
+      textTheme: _referenceTextTheme(base),
       scaffoldBackgroundColor: const Color(0xFFF8F8FA),
       extensions: [
         dark().extension<AppColors>()!.copyWith(
@@ -67,7 +73,7 @@ abstract final class BondeTheme {
       ],
       filledButtonTheme: dark().filledButtonTheme,
       appBarTheme: AppBarTheme(
-        titleTextStyle: _compactTextTheme(base).titleLarge,
+        titleTextStyle: _pageTitle.copyWith(color: base.colorScheme.onSurface),
         backgroundColor: const Color(0xFFF8F8FA),
         foregroundColor: base.colorScheme.onSurface,
         elevation: 0,
@@ -114,11 +120,11 @@ abstract final class BondeTheme {
 
     return base.copyWith(
       extensions: <ThemeExtension<dynamic>>[colors],
-      textTheme: _compactTextTheme(
+      textTheme: _referenceTextTheme(
         base,
       ).apply(bodyColor: Brand.onSurface, displayColor: Brand.onSurface),
       appBarTheme: AppBarTheme(
-        titleTextStyle: _compactTextTheme(base).titleLarge,
+        titleTextStyle: _pageTitle.copyWith(color: base.colorScheme.onSurface),
         backgroundColor: Brand.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -146,7 +152,12 @@ abstract final class BondeTheme {
           ),
           // Size is set per-instance by `BondeButton`, which scales it with the
           // platform font; only the weight belongs here.
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: 'Geist',
+            fontFamilyFallback: ['Inter'],
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -163,10 +174,7 @@ abstract final class BondeTheme {
         filled: true,
         fillColor: Brand.fieldFill,
         isDense: true,
-        hintStyle: TextStyle(
-          color: Brand.fieldHint,
-          fontSize: BondeMetrics.compactFontSize(16),
-        ),
+        hintStyle: const TextStyle(color: Brand.fieldHint, fontSize: 16),
         prefixIconColor: Brand.fieldIcon,
         suffixIconColor: Brand.fieldIcon,
         prefixIconConstraints: const BoxConstraints(

@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
+import 'approval_design.dart';
 
-import '../../../../core/theme/app_palette.dart';
-import '../../../../core/utils/responsive.dart';
-
-/// Colored square avatar for an approval, derived from the transaction title.
-/// Mirrors the notification tiles: letter on a card fill with an accent ring.
 class ApprovalAvatar extends StatelessWidget {
   const ApprovalAvatar({
     super.key,
@@ -12,34 +8,31 @@ class ApprovalAvatar extends StatelessWidget {
     required this.seed,
     this.size,
   });
-
   final String letter;
   final int seed;
   final double? size;
-
   @override
   Widget build(BuildContext context) {
-    final accent =
-        Brand.virtualCardColors[seed % Brand.virtualCardColors.length];
-    final resolvedSize = size ?? context.dsR(44);
-
+    const accents = [
+      Color(0xFFA843F1),
+      Color(0xFFDAA628),
+      Color(0xFF54A8BD),
+      Color(0xFFD34949),
+    ];
+    final accent = accents[seed % accents.length];
     return Container(
-      width: resolvedSize,
-      height: resolvedSize,
-      decoration: BoxDecoration(
-        color: Brand.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(context.dsR(14)),
-        border: Border.all(color: accent.withValues(alpha: 0.45)),
-      ),
+      width: size ?? 40,
+      height: size ?? 40,
       alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: .06),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accent.withValues(alpha: .65)),
+      ),
       child: Text(
         letter,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          color: accent,
-          fontSize: context.dsSp(18),
-          fontWeight: FontWeight.w800,
-        ),
+        style: approvalType(14, weight: FontWeight.w600),
       ),
     );
   }

@@ -1,0 +1,2781 @@
+{
+  "baseline": "7e3a5c2",
+  "renderer": "Actual Flutter route widgets, retained indexed shell, bundled fonts and identical synthetic fixtures. Before uses archived router bodies and the exact old root text cap; after uses production router and root scale widget.",
+  "limits": "These are widget-renderer full viewports, not OS screenshots. Safe-area/keyboard insets and text scales are simulated; OS bars, software keyboard and dialogs are omitted. Native preview launch was not verified and is separate evidence.",
+  "unchanged_keyboard_check": "390x844-1.0-k300-search-keyboard.png is byte-identical before/after; original IME layout retained.",
+  "archive_policy": "Archived source bodies preserve baseline logic; relative imports relocate to production package dependencies to share types and unchanged feature widgets. This is not a complete historical binary.",
+  "records": [
+    {
+      "path": "before/320x568-1.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "1fe92dc1c07703d8ccfe3bea2ebfb10c6b411f9f3ec87e11716af1b9b447c359"
+    },
+    {
+      "path": "before/320x568-1.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "before/320x568-1.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4e08e04a6122466d8c307a01613a4486fda1bc404888b53595b79d97b8ad38af"
+    },
+    {
+      "path": "before/320x568-1.0-k0-cards.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4e08e04a6122466d8c307a01613a4486fda1bc404888b53595b79d97b8ad38af"
+    },
+    {
+      "path": "before/320x568-1.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5fb7777f478a4375cd5a8eca9fc2c2724c63fdc1f4485653d518d6d603684be"
+    },
+    {
+      "path": "before/320x568-1.0-k0-home.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5fb7777f478a4375cd5a8eca9fc2c2724c63fdc1f4485653d518d6d603684be"
+    },
+    {
+      "path": "before/320x568-1.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4df369c294e6796a6666fa6027f55cb1164777a1cde714fa7e965f23f6327578"
+    },
+    {
+      "path": "before/320x568-1.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a9d45eb66d6d38707a1f9a1d00932f36ff9316412322ec20122eae00ad9a57ae"
+    },
+    {
+      "path": "before/320x568-1.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5fb7777f478a4375cd5a8eca9fc2c2724c63fdc1f4485653d518d6d603684be"
+    },
+    {
+      "path": "before/320x568-1.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "8abf4cecfece141ad7493965c9c766f6582c5a699738c4c783b368fc9cf7cd91"
+    },
+    {
+      "path": "before/320x568-1.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "before/320x568-1.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "2bb406e43d37c64639074c361f80b177fe1fdb99958adc7c82e709a37aed895d"
+    },
+    {
+      "path": "before/320x568-1.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a30c6d4c5e9a3f9df72b725cbe229247353449b6a92f693d282f8a201213f16a"
+    },
+    {
+      "path": "before/320x568-1.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "before/320x568-1.0-k0-transactions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "before/320x568-1.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ca1ff314f978d982a7cf9514afc7886f87ad257c258704066581433d262208a5"
+    },
+    {
+      "path": "before/320x568-1.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "e142afa7df764fad662feaf628ab3815263fea5303c77bfb7c247cc1eaa372e8"
+    },
+    {
+      "path": "before/320x568-1.0-k0-wallet.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "e142afa7df764fad662feaf628ab3815263fea5303c77bfb7c247cc1eaa372e8"
+    },
+    {
+      "path": "before/320x568-2.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "17d660fb5602438919a39d9fc231e193425a66eb47f1ba2d4469233923c34132"
+    },
+    {
+      "path": "before/320x568-2.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "27ae02e5f09dae319028441877b907442a2ff06f34125fa709d71ef902fd3f31"
+    },
+    {
+      "path": "before/320x568-2.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "22aa1dae947c06c5b1eaeed687406a505ff8719bde21a69150e8bb2b7cdd2770"
+    },
+    {
+      "path": "before/320x568-2.0-k0-cards.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "22aa1dae947c06c5b1eaeed687406a505ff8719bde21a69150e8bb2b7cdd2770"
+    },
+    {
+      "path": "before/320x568-2.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ee7205e60d4a28ac09a658ee1220e4c374f27ca7755ad564248070c7da31df4d"
+    },
+    {
+      "path": "before/320x568-2.0-k0-home.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ee7205e60d4a28ac09a658ee1220e4c374f27ca7755ad564248070c7da31df4d"
+    },
+    {
+      "path": "before/320x568-2.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "227ab500ed866f79ed6a788df234f9ad7c84fcfff09c2d2819b74be4f634a534"
+    },
+    {
+      "path": "before/320x568-2.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "b447d19ecda5251756bb6d3cff064b0196c43fec7be1de6f75ab8238fc3bf71c"
+    },
+    {
+      "path": "before/320x568-2.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ee7205e60d4a28ac09a658ee1220e4c374f27ca7755ad564248070c7da31df4d"
+    },
+    {
+      "path": "before/320x568-2.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "97b2d9d8e52cdd3358f3619bb5be24989e893a795c26e999d73a10cb8469df78"
+    },
+    {
+      "path": "before/320x568-2.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "906a04cebf9e9c98d4ef4e59059ba3c3bb748ac596c353343bd16538fa4c4e30"
+    },
+    {
+      "path": "before/320x568-2.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "187de82b16871c024575af65ec0cc65c55550a279289700b25bd54f369b4c1ce"
+    },
+    {
+      "path": "before/320x568-2.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "cd40ce7db1ea5a3b89e9915d263b7cf3ca7373fe1c27cecfdb5baeb21d730801"
+    },
+    {
+      "path": "before/320x568-2.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "27ae02e5f09dae319028441877b907442a2ff06f34125fa709d71ef902fd3f31"
+    },
+    {
+      "path": "before/320x568-2.0-k0-transactions.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "27ae02e5f09dae319028441877b907442a2ff06f34125fa709d71ef902fd3f31"
+    },
+    {
+      "path": "before/320x568-2.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "ea6d92b2e7b4a09477c1afb011293c7ba63ec4c72c545c4922aef9ec0fa15620"
+    },
+    {
+      "path": "before/320x568-2.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4c6753b5ec5e1fdafb9820bdaefedba9ee9beabd9ba52bfd55d24462984ed94a"
+    },
+    {
+      "path": "before/320x568-2.0-k0-wallet.png",
+      "phase": "before",
+      "width": 320,
+      "height": 568,
+      "sha256": "4c6753b5ec5e1fdafb9820bdaefedba9ee9beabd9ba52bfd55d24462984ed94a"
+    },
+    {
+      "path": "before/360x640-1.5-k0-account-replacement.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7fc73ec874a62a814b148b4e64b091f40c9f9ab72818ce7ba55aeaf68b3c38bc"
+    },
+    {
+      "path": "before/360x640-1.5-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "e0c71586ca05c92cf0813ef475e63ae46cb9f352586ef4b7dbcce73e719dd233"
+    },
+    {
+      "path": "before/360x640-1.5-k0-cards-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "b9e704cea24a5eab804e46edb910929a455f78c89cf07588069769c3e405f8e4"
+    },
+    {
+      "path": "before/360x640-1.5-k0-cards.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "b9e704cea24a5eab804e46edb910929a455f78c89cf07588069769c3e405f8e4"
+    },
+    {
+      "path": "before/360x640-1.5-k0-home-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7e7a4d3a9911726ba7d578dcd5e2ce5d235e5683fb2d7bc9a8a78176fbbd9eff"
+    },
+    {
+      "path": "before/360x640-1.5-k0-home.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7e7a4d3a9911726ba7d578dcd5e2ce5d235e5683fb2d7bc9a8a78176fbbd9eff"
+    },
+    {
+      "path": "before/360x640-1.5-k0-locked-destination.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "c7a90d6e37e799c8fc544ecaa0a611ff7e0f342b03890b0acd257607762f73d4"
+    },
+    {
+      "path": "before/360x640-1.5-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "c9a18969635a47212b58c7c3621a22437316215502dacbbff04b423607cc87ab"
+    },
+    {
+      "path": "before/360x640-1.5-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7e7a4d3a9911726ba7d578dcd5e2ce5d235e5683fb2d7bc9a8a78176fbbd9eff"
+    },
+    {
+      "path": "before/360x640-1.5-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "20dae0fd3954a002881ca0fc3c7364d819163f51d16925a04c206ec6d3e4a255"
+    },
+    {
+      "path": "before/360x640-1.5-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "e0c71586ca05c92cf0813ef475e63ae46cb9f352586ef4b7dbcce73e719dd233"
+    },
+    {
+      "path": "before/360x640-1.5-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "32ec2f500cf480d9a28d21d6d78f76eb4f114aa7268a58ebc2c6da56f153354d"
+    },
+    {
+      "path": "before/360x640-1.5-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "032edf8662a3fdca71d7c85a55ec0497d44fe52ef3fefe118312a5c9b9a164e5"
+    },
+    {
+      "path": "before/360x640-1.5-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "e0c71586ca05c92cf0813ef475e63ae46cb9f352586ef4b7dbcce73e719dd233"
+    },
+    {
+      "path": "before/360x640-1.5-k0-transactions.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "e0c71586ca05c92cf0813ef475e63ae46cb9f352586ef4b7dbcce73e719dd233"
+    },
+    {
+      "path": "before/360x640-1.5-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "4136644610862b6f57b5c25d1e3aed5221f11c6d73de0083154b302c60a620bd"
+    },
+    {
+      "path": "before/360x640-1.5-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7d8c95641d14a53897580d210aa406c77e9c9d1f3023694707fa38286822b33f"
+    },
+    {
+      "path": "before/360x640-1.5-k0-wallet.png",
+      "phase": "before",
+      "width": 360,
+      "height": 640,
+      "sha256": "7d8c95641d14a53897580d210aa406c77e9c9d1f3023694707fa38286822b33f"
+    },
+    {
+      "path": "before/390x844-1.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "a26944ed292e271d1eac5aea0ff25d9e7ef8031189b58115a1ab58c768ada414"
+    },
+    {
+      "path": "before/390x844-1.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "before/390x844-1.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "92d336c4cfaa0fa34d7c5b31d69b0e14bd5ee04b297d2a40872f5e725247b0e6"
+    },
+    {
+      "path": "before/390x844-1.0-k0-cards.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "92d336c4cfaa0fa34d7c5b31d69b0e14bd5ee04b297d2a40872f5e725247b0e6"
+    },
+    {
+      "path": "before/390x844-1.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b8569894cc5f84ab74167bdfa9c405a34e7ac876ae6d92c49440a1ef583f252d"
+    },
+    {
+      "path": "before/390x844-1.0-k0-home.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b8569894cc5f84ab74167bdfa9c405a34e7ac876ae6d92c49440a1ef583f252d"
+    },
+    {
+      "path": "before/390x844-1.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "c1d2bce10e7e5a153e6bf002ceb3291bc0937c33969650173d56a9f697514859"
+    },
+    {
+      "path": "before/390x844-1.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4193fb04810552d58e18c0d2aeb2295d88536ff52e09dfa1c0821a4f3e36cae3"
+    },
+    {
+      "path": "before/390x844-1.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b8569894cc5f84ab74167bdfa9c405a34e7ac876ae6d92c49440a1ef583f252d"
+    },
+    {
+      "path": "before/390x844-1.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7fab82fd0b9cd8bc07bbcf3a79f2309cae41cb6513380f3d61580a3d3f75b11f"
+    },
+    {
+      "path": "before/390x844-1.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "before/390x844-1.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "fbda3b0dd8fa9fb3196a609f89137b1c8ca079074067a17d639833af52a9d8cd"
+    },
+    {
+      "path": "before/390x844-1.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "fbda3b0dd8fa9fb3196a609f89137b1c8ca079074067a17d639833af52a9d8cd"
+    },
+    {
+      "path": "before/390x844-1.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "before/390x844-1.0-k0-transactions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "before/390x844-1.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "799925bc6e7804781a658775bbbf8259927a5f8d1b950bae78e73c8746f3b6c8"
+    },
+    {
+      "path": "before/390x844-1.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "8c93565ebb4cf3e1ee078a3e9668cd77915ed22be4e5b9a3020241807dd5279d"
+    },
+    {
+      "path": "before/390x844-1.0-k0-wallet.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "8c93565ebb4cf3e1ee078a3e9668cd77915ed22be4e5b9a3020241807dd5279d"
+    },
+    {
+      "path": "before/390x844-1.0-k300-account-replacement.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "eeb99df5f1f5ad1687d9a1de1639dab6fcd6152e959a9e37b30ff8f0742b3238"
+    },
+    {
+      "path": "before/390x844-1.0-k300-back-to-transactions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b0b4a814ad9f1e31c45a9b99edd7f129e71389878f6a4a9a74f189f935372e2"
+    },
+    {
+      "path": "before/390x844-1.0-k300-cards-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7d98ffd98d53e020c0a8b7666be510984505f0d6fb8e166d68a11591ce006c24"
+    },
+    {
+      "path": "before/390x844-1.0-k300-cards.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7080161f59cec040336e933d6c4b524087a6548f5b595c77ade7839fbbf33ba7"
+    },
+    {
+      "path": "before/390x844-1.0-k300-home-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "d089e48e9a2e3f30fd7aff125c2af6049e9812e9522eb26815260fa0efd43dbc"
+    },
+    {
+      "path": "before/390x844-1.0-k300-home.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "055f2508dbc9ea5968ac306d7d3b175e2b7d0cb01cf3c45c4c22a6288222967e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-locked-destination.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "7f4eabe2d08962fd85fd7b0e836978ac9c6676476d0fd13a18e0caa01051d222"
+    },
+    {
+      "path": "before/390x844-1.0-k300-pushed-detail.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "653f6b62cf4406bf17f04ba72357908e18e4a0a8133433e10cc2ebcf41071667"
+    },
+    {
+      "path": "before/390x844-1.0-k300-recovered-destination.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "055f2508dbc9ea5968ac306d7d3b175e2b7d0cb01cf3c45c4c22a6288222967e"
+    },
+    {
+      "path": "before/390x844-1.0-k300-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "53b81f96036c22dd61c2ea2fc8b06ef4e2b9f227cf0c5602b34b2486a53aae0c"
+    },
+    {
+      "path": "before/390x844-1.0-k300-search-keyboard.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "165ac47a6fda71e6291c86378a0437d1589a4e1da91011e9d45a8b08e8c7e925"
+    },
+    {
+      "path": "before/390x844-1.0-k300-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "6d04b9b3d840720c52d037bc5d2ebf531a617e0512b12e5654c42dab95816e76"
+    },
+    {
+      "path": "before/390x844-1.0-k300-settings-root-scale.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "02a2b9121c4d3d7516c024f4fd95f809d21e89bd6ecea114b2a97b20848a9dfc"
+    },
+    {
+      "path": "before/390x844-1.0-k300-transactions-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b0b4a814ad9f1e31c45a9b99edd7f129e71389878f6a4a9a74f189f935372e2"
+    },
+    {
+      "path": "before/390x844-1.0-k300-transactions.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "165ac47a6fda71e6291c86378a0437d1589a4e1da91011e9d45a8b08e8c7e925"
+    },
+    {
+      "path": "before/390x844-1.0-k300-unavailable-route.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "43f249abaded6d15979314048734dc66e797df64bf9d267a5d260289f32e95cd"
+    },
+    {
+      "path": "before/390x844-1.0-k300-wallet-lower.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "5f2f1a06c10681b268dc0adb7fc1cf12d938b5ae15ca12fcfb38b82db5b85704"
+    },
+    {
+      "path": "before/390x844-1.0-k300-wallet.png",
+      "phase": "before",
+      "width": 390,
+      "height": 844,
+      "sha256": "5f2f1a06c10681b268dc0adb7fc1cf12d938b5ae15ca12fcfb38b82db5b85704"
+    },
+    {
+      "path": "before/414x896-1.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "c5f3013e35eed8d6ce3508d2dd0b199884aab351faf580188cc5b550ee983117"
+    },
+    {
+      "path": "before/414x896-1.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "before/414x896-1.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "182ba73644c4ec4ea97484d436549b81c379ae2e18c3bd8781a17632126d21cd"
+    },
+    {
+      "path": "before/414x896-1.0-k0-cards.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "182ba73644c4ec4ea97484d436549b81c379ae2e18c3bd8781a17632126d21cd"
+    },
+    {
+      "path": "before/414x896-1.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "948c4fbd73c59cdbb637d6d6abcf29425bb4d346be66492e2e34aa2458981f06"
+    },
+    {
+      "path": "before/414x896-1.0-k0-home.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "948c4fbd73c59cdbb637d6d6abcf29425bb4d346be66492e2e34aa2458981f06"
+    },
+    {
+      "path": "before/414x896-1.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1973f0151a62c641d602a8d9679a4347ecbd349a4e4824ef37d8c83b4d8d9ec3"
+    },
+    {
+      "path": "before/414x896-1.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1295f674310eb3b29e084b0e6161382e72b230d531033f74c0ca993b9bad6a3f"
+    },
+    {
+      "path": "before/414x896-1.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "948c4fbd73c59cdbb637d6d6abcf29425bb4d346be66492e2e34aa2458981f06"
+    },
+    {
+      "path": "before/414x896-1.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "1e7b4c93db9002a9f4f05b2502c0173df02d04ff7a16498050516a516899ce17"
+    },
+    {
+      "path": "before/414x896-1.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "before/414x896-1.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "9b17a475d58878ed5febd70231d58ddec02d842c3cf176fd90a8885558a3b05c"
+    },
+    {
+      "path": "before/414x896-1.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "9b17a475d58878ed5febd70231d58ddec02d842c3cf176fd90a8885558a3b05c"
+    },
+    {
+      "path": "before/414x896-1.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "before/414x896-1.0-k0-transactions.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "before/414x896-1.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "f0484aeecb548ebe5cc3744b063727a242c6adff71cc4a16f15ac365481cba94"
+    },
+    {
+      "path": "before/414x896-1.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2a24a819a97ec037cb66f82a6ae5623067aa316243ff37cb84a3b39f28d11131"
+    },
+    {
+      "path": "before/414x896-1.0-k0-wallet.png",
+      "phase": "before",
+      "width": 414,
+      "height": 896,
+      "sha256": "2a24a819a97ec037cb66f82a6ae5623067aa316243ff37cb84a3b39f28d11131"
+    },
+    {
+      "path": "before/430x932-2.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "dc139bc581b54921bbe2960b215d0a09f07e6345b07d2f99e1604d684cef3a66"
+    },
+    {
+      "path": "before/430x932-2.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a7e9bf4bd2913bb0adb9a6881293e1ceb3d993ef1c0267e459ab891a49ed8a08"
+    },
+    {
+      "path": "before/430x932-2.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "2e0c9c73393a8c9dcf69c42a25252ee28d7d476c0ff919ac3c8537ecaa45357f"
+    },
+    {
+      "path": "before/430x932-2.0-k0-cards.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "2e0c9c73393a8c9dcf69c42a25252ee28d7d476c0ff919ac3c8537ecaa45357f"
+    },
+    {
+      "path": "before/430x932-2.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6058c5607878b3e6e1f7302907d997c9dfa30eee810da5d2b8ffe96b15e2bec1"
+    },
+    {
+      "path": "before/430x932-2.0-k0-home.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6058c5607878b3e6e1f7302907d997c9dfa30eee810da5d2b8ffe96b15e2bec1"
+    },
+    {
+      "path": "before/430x932-2.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "92b2dfc2dde2d50501ba2b3cafea414e523ba3213255135ec0fa5c9d1349f0b8"
+    },
+    {
+      "path": "before/430x932-2.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "9cc385c30de1862b5c1c51ea52ccd597da13b746c7afc8d4d2934d3596496d99"
+    },
+    {
+      "path": "before/430x932-2.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6058c5607878b3e6e1f7302907d997c9dfa30eee810da5d2b8ffe96b15e2bec1"
+    },
+    {
+      "path": "before/430x932-2.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6152067a6226c3a372d9b7e9598c7d3e273e10a56530917ed334fa860d598b7f"
+    },
+    {
+      "path": "before/430x932-2.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a7e9bf4bd2913bb0adb9a6881293e1ceb3d993ef1c0267e459ab891a49ed8a08"
+    },
+    {
+      "path": "before/430x932-2.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "7fb4685056c29dfdbd89e33176f79448dc88f9710b28f52cde30d5e469caada7"
+    },
+    {
+      "path": "before/430x932-2.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "cdcdf2ad5a2b86f1e83186b22603172137a6debd1f5d59478ba460b2046901ed"
+    },
+    {
+      "path": "before/430x932-2.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a7e9bf4bd2913bb0adb9a6881293e1ceb3d993ef1c0267e459ab891a49ed8a08"
+    },
+    {
+      "path": "before/430x932-2.0-k0-transactions.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "a7e9bf4bd2913bb0adb9a6881293e1ceb3d993ef1c0267e459ab891a49ed8a08"
+    },
+    {
+      "path": "before/430x932-2.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "49a8fbb687348cb22eaaf595dfc94e1021f489eecc62c033f8eb2128ef68059f"
+    },
+    {
+      "path": "before/430x932-2.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6b16a573fd2321f8a74118fd2f3920da9f5d78c9bb86e99ec9e994cffe87ebc8"
+    },
+    {
+      "path": "before/430x932-2.0-k0-wallet.png",
+      "phase": "before",
+      "width": 430,
+      "height": 932,
+      "sha256": "6b16a573fd2321f8a74118fd2f3920da9f5d78c9bb86e99ec9e994cffe87ebc8"
+    },
+    {
+      "path": "before/568x320-1.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "05852c482a01a464bbec3ba83f3766e854aebe10ea21ec73c588b43f91cdc97c"
+    },
+    {
+      "path": "before/568x320-1.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "before/568x320-1.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "b01b58594d0b7ed6475f40eb805d26654d985ff0f1398eef200fe59311e9ccbc"
+    },
+    {
+      "path": "before/568x320-1.0-k0-cards.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "b01b58594d0b7ed6475f40eb805d26654d985ff0f1398eef200fe59311e9ccbc"
+    },
+    {
+      "path": "before/568x320-1.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e85e5be77ba9730130c3e9dc0f417bf9f1c44a48d415935b75d6be380c7cd3a5"
+    },
+    {
+      "path": "before/568x320-1.0-k0-home.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e85e5be77ba9730130c3e9dc0f417bf9f1c44a48d415935b75d6be380c7cd3a5"
+    },
+    {
+      "path": "before/568x320-1.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "06da2284ebfef3e0814977f544065e8e71f2b496738b9918e5df014bf17663b8"
+    },
+    {
+      "path": "before/568x320-1.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "a74fe80546373ad81fb95b61ac17a06b0f740670ce8a4fea05d18e4f041f5d48"
+    },
+    {
+      "path": "before/568x320-1.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "e85e5be77ba9730130c3e9dc0f417bf9f1c44a48d415935b75d6be380c7cd3a5"
+    },
+    {
+      "path": "before/568x320-1.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "7db5d71e389a7973d17a5011744a8d4cfc1855625cce14520b9e385bb6a9a728"
+    },
+    {
+      "path": "before/568x320-1.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "before/568x320-1.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "6eee34515a42347542cb9895316c52365b48df50debd0f368778ff4845521be0"
+    },
+    {
+      "path": "before/568x320-1.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "288e9a4f254a6c786404e1792a0909d546dcf8612bf8a67af4fee27bed401ce1"
+    },
+    {
+      "path": "before/568x320-1.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "before/568x320-1.0-k0-transactions.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "before/568x320-1.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "4a0c608fcb5967edcdd77ca31e8e8382f1fd365314714dee1fd837b668789601"
+    },
+    {
+      "path": "before/568x320-1.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "67337e4a270193b5b2f5fa3973f18a1014c41af9af8c27818d874fb3866a9413"
+    },
+    {
+      "path": "before/568x320-1.0-k0-wallet.png",
+      "phase": "before",
+      "width": 568,
+      "height": 320,
+      "sha256": "67337e4a270193b5b2f5fa3973f18a1014c41af9af8c27818d874fb3866a9413"
+    },
+    {
+      "path": "before/600x960-1.5-k0-account-replacement.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "9a84f945e3bc267adf9da88395d6068e8dfb7896764e0aa4dd604e8964276629"
+    },
+    {
+      "path": "before/600x960-1.5-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "073cf3267efd66f986eefdc0ee8d92413a132f9019ec0b0bca846ba5edc64375"
+    },
+    {
+      "path": "before/600x960-1.5-k0-cards-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "74d16f79afea7cd1d933d72b8b94247eaf979ffd186d1573524e0f98dde8051a"
+    },
+    {
+      "path": "before/600x960-1.5-k0-cards.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "74d16f79afea7cd1d933d72b8b94247eaf979ffd186d1573524e0f98dde8051a"
+    },
+    {
+      "path": "before/600x960-1.5-k0-home-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "4afc50b33676823154e1b7176131f80f756fe54d837dc78f896703d24abc9ade"
+    },
+    {
+      "path": "before/600x960-1.5-k0-home.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "4afc50b33676823154e1b7176131f80f756fe54d837dc78f896703d24abc9ade"
+    },
+    {
+      "path": "before/600x960-1.5-k0-locked-destination.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "6ec9e79edd59aa4fdd238fd343d25df708dbd3102f4a43ff3ce2bea4bc15cbb7"
+    },
+    {
+      "path": "before/600x960-1.5-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "9861af80dad8742aca45761a4a5399543ae9088c3e39293a623478d6ee74ccc9"
+    },
+    {
+      "path": "before/600x960-1.5-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "4afc50b33676823154e1b7176131f80f756fe54d837dc78f896703d24abc9ade"
+    },
+    {
+      "path": "before/600x960-1.5-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "59ae2194f1ce8718e277a6855ae12a15455ae650779733f08d5884b267b78a81"
+    },
+    {
+      "path": "before/600x960-1.5-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "073cf3267efd66f986eefdc0ee8d92413a132f9019ec0b0bca846ba5edc64375"
+    },
+    {
+      "path": "before/600x960-1.5-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "d7db2334339503c6e288f70cac2a8e2efebc956adb15f6016e104e8627b249ca"
+    },
+    {
+      "path": "before/600x960-1.5-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "d7db2334339503c6e288f70cac2a8e2efebc956adb15f6016e104e8627b249ca"
+    },
+    {
+      "path": "before/600x960-1.5-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "073cf3267efd66f986eefdc0ee8d92413a132f9019ec0b0bca846ba5edc64375"
+    },
+    {
+      "path": "before/600x960-1.5-k0-transactions.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "073cf3267efd66f986eefdc0ee8d92413a132f9019ec0b0bca846ba5edc64375"
+    },
+    {
+      "path": "before/600x960-1.5-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "324f0526017e66627876753082d88ee705eb233436ab5c028da3a584a0a71ab2"
+    },
+    {
+      "path": "before/600x960-1.5-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "2f2aa6b4190e81f72ab363476e1494062347a7545478106e6d8d15272672baca"
+    },
+    {
+      "path": "before/600x960-1.5-k0-wallet.png",
+      "phase": "before",
+      "width": 600,
+      "height": 960,
+      "sha256": "2f2aa6b4190e81f72ab363476e1494062347a7545478106e6d8d15272672baca"
+    },
+    {
+      "path": "before/844x390-1.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "c8971a043df7ec5a7112eae7f1fc6444cbb5b1205a893280257f18dfbf270907"
+    },
+    {
+      "path": "before/844x390-1.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "before/844x390-1.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "342de4fe22eb0094b86733521d9154be42f0c7657b4486041c1149cc4fc369e8"
+    },
+    {
+      "path": "before/844x390-1.0-k0-cards.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "342de4fe22eb0094b86733521d9154be42f0c7657b4486041c1149cc4fc369e8"
+    },
+    {
+      "path": "before/844x390-1.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d69789218fcea3c2487334b5d72e0555bb95de1720545add8b6f2eae6aa4d418"
+    },
+    {
+      "path": "before/844x390-1.0-k0-home.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d69789218fcea3c2487334b5d72e0555bb95de1720545add8b6f2eae6aa4d418"
+    },
+    {
+      "path": "before/844x390-1.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "c8e1999810c5a7336e1b8ac30131381c52382d4457384d89adb42f65c588e83f"
+    },
+    {
+      "path": "before/844x390-1.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "0b8c0537bbab9958f321c1aba0926840b6084c8940804d5344b15f42f7dcbcb5"
+    },
+    {
+      "path": "before/844x390-1.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d69789218fcea3c2487334b5d72e0555bb95de1720545add8b6f2eae6aa4d418"
+    },
+    {
+      "path": "before/844x390-1.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "107751687829d1ee006a68df04639c3a974df7e8b86490e3b0f49effcbfe15e2"
+    },
+    {
+      "path": "before/844x390-1.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "before/844x390-1.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "490c1bc7e82f1e77e8a4721457f38f4dc3f3d1b80a52e832c18aab7c9b97b936"
+    },
+    {
+      "path": "before/844x390-1.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "ee2b1a0a1dd73200e8cf280dc011212d092e6b517a03fe573b09978f77c883b0"
+    },
+    {
+      "path": "before/844x390-1.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "before/844x390-1.0-k0-transactions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "before/844x390-1.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "d4e1884776652c5aa1b0715e596c989989602cb5a14b0c9590299896f532ada2"
+    },
+    {
+      "path": "before/844x390-1.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b55e78e2e50efd1520daa4dffb2fa33df5159bee43d1052944ede49d25c3294e"
+    },
+    {
+      "path": "before/844x390-1.0-k0-wallet.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "b55e78e2e50efd1520daa4dffb2fa33df5159bee43d1052944ede49d25c3294e"
+    },
+    {
+      "path": "before/844x390-2.0-k0-account-replacement.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "9b829a1f312b7a4e0b8546b10620362911e5b8ee387ca7e735a90297c7a48e5d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-back-to-transactions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "954182ccc1fccc1528f93b0e5647bc4eb5e6bf6e3207785e4b77a65500ca8202"
+    },
+    {
+      "path": "before/844x390-2.0-k0-cards-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "70d5634bd20fc711f25189a0f2635278a3bce7575dde5e07e2e34d8d01296560"
+    },
+    {
+      "path": "before/844x390-2.0-k0-cards.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "70d5634bd20fc711f25189a0f2635278a3bce7575dde5e07e2e34d8d01296560"
+    },
+    {
+      "path": "before/844x390-2.0-k0-home-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a28ec76fd5b05a4e58c7e3bbfc0b18b645b0b915a464afc2778246cd6c1db99d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-home.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a28ec76fd5b05a4e58c7e3bbfc0b18b645b0b915a464afc2778246cd6c1db99d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-locked-destination.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "46cd6044009caed594e99c832f16475d8d2616ba97aa93f44f5f614eb79309da"
+    },
+    {
+      "path": "before/844x390-2.0-k0-pushed-detail.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "64590906e5255fd5fc39f5c92d6171c9901193786d18d978b0f95a7893ac7a25"
+    },
+    {
+      "path": "before/844x390-2.0-k0-recovered-destination.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "a28ec76fd5b05a4e58c7e3bbfc0b18b645b0b915a464afc2778246cd6c1db99d"
+    },
+    {
+      "path": "before/844x390-2.0-k0-search-keyboard-typed.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "376a3b3096129b170f82a3dd1afff95c1616f680cdd0add42692f69bba3343b3"
+    },
+    {
+      "path": "before/844x390-2.0-k0-search-keyboard.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "954182ccc1fccc1528f93b0e5647bc4eb5e6bf6e3207785e4b77a65500ca8202"
+    },
+    {
+      "path": "before/844x390-2.0-k0-settings-root-scale-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "1de81d32dfdefa3019e90470b67e472eb8a535de583907eb21427fb09c22334c"
+    },
+    {
+      "path": "before/844x390-2.0-k0-settings-root-scale.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "1957fe3fe97c2b8714f4753bf217b9de2383332ca641e6ff115c247a1909be38"
+    },
+    {
+      "path": "before/844x390-2.0-k0-transactions-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "954182ccc1fccc1528f93b0e5647bc4eb5e6bf6e3207785e4b77a65500ca8202"
+    },
+    {
+      "path": "before/844x390-2.0-k0-transactions.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "954182ccc1fccc1528f93b0e5647bc4eb5e6bf6e3207785e4b77a65500ca8202"
+    },
+    {
+      "path": "before/844x390-2.0-k0-unavailable-route.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "c40d3e78d14a0d0deffe81669ac6c25d4b767c2d9e2958d6580c2dbe793c4b7a"
+    },
+    {
+      "path": "before/844x390-2.0-k0-wallet-lower.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6b931003c353085435e74d1eec5cb235912165c38b1c4658376b2dcdb22be761"
+    },
+    {
+      "path": "before/844x390-2.0-k0-wallet.png",
+      "phase": "before",
+      "width": 844,
+      "height": 390,
+      "sha256": "6b931003c353085435e74d1eec5cb235912165c38b1c4658376b2dcdb22be761"
+    },
+    {
+      "path": "after/320x568-1.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "872b1564e17ab740dba746636994522c79698a0c039ea659d976b18f9eb5c7ec"
+    },
+    {
+      "path": "after/320x568-1.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "after/320x568-1.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "4e08e04a6122466d8c307a01613a4486fda1bc404888b53595b79d97b8ad38af"
+    },
+    {
+      "path": "after/320x568-1.0-k0-cards.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "4e08e04a6122466d8c307a01613a4486fda1bc404888b53595b79d97b8ad38af"
+    },
+    {
+      "path": "after/320x568-1.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5fb7777f478a4375cd5a8eca9fc2c2724c63fdc1f4485653d518d6d603684be"
+    },
+    {
+      "path": "after/320x568-1.0-k0-home.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d5fb7777f478a4375cd5a8eca9fc2c2724c63fdc1f4485653d518d6d603684be"
+    },
+    {
+      "path": "after/320x568-1.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "4df369c294e6796a6666fa6027f55cb1164777a1cde714fa7e965f23f6327578"
+    },
+    {
+      "path": "after/320x568-1.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a9d45eb66d6d38707a1f9a1d00932f36ff9316412322ec20122eae00ad9a57ae"
+    },
+    {
+      "path": "after/320x568-1.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "813aff1971def3e66a40ceb3e473739138852bd23ced04d13d2c69dd6d0d2bc1"
+    },
+    {
+      "path": "after/320x568-1.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "8abf4cecfece141ad7493965c9c766f6582c5a699738c4c783b368fc9cf7cd91"
+    },
+    {
+      "path": "after/320x568-1.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "after/320x568-1.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "2bb406e43d37c64639074c361f80b177fe1fdb99958adc7c82e709a37aed895d"
+    },
+    {
+      "path": "after/320x568-1.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a30c6d4c5e9a3f9df72b725cbe229247353449b6a92f693d282f8a201213f16a"
+    },
+    {
+      "path": "after/320x568-1.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "after/320x568-1.0-k0-transactions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "a810a6cf4a5add4748f56b3564c335eef5ddf704a9e41e16b93e44a735d2df26"
+    },
+    {
+      "path": "after/320x568-1.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "285f2dbeffecb0a0d361ed731d6224c393796240ba325dc13e2860fcffd266a0"
+    },
+    {
+      "path": "after/320x568-1.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e142afa7df764fad662feaf628ab3815263fea5303c77bfb7c247cc1eaa372e8"
+    },
+    {
+      "path": "after/320x568-1.0-k0-wallet.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e142afa7df764fad662feaf628ab3815263fea5303c77bfb7c247cc1eaa372e8"
+    },
+    {
+      "path": "after/320x568-2.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "99c9cc239e302bd087fc5f29985bc9c23391fd71bc315f3e6763e2ca06d5039e"
+    },
+    {
+      "path": "after/320x568-2.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "677823f805a62d4c8f1980ec2b8c49dd6e54934e6e32b18ece72ee5a493cf0af"
+    },
+    {
+      "path": "after/320x568-2.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9584ff1907c9f4fab52a8fddefa533cd735f34bc37e5a32aa6a0c7ae66d25d3c"
+    },
+    {
+      "path": "after/320x568-2.0-k0-cards.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "9584ff1907c9f4fab52a8fddefa533cd735f34bc37e5a32aa6a0c7ae66d25d3c"
+    },
+    {
+      "path": "after/320x568-2.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "38e8db04e8daf2bca085f926a491196625d8a54cba5f005a967376f2a6d2e5cb"
+    },
+    {
+      "path": "after/320x568-2.0-k0-home.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "38e8db04e8daf2bca085f926a491196625d8a54cba5f005a967376f2a6d2e5cb"
+    },
+    {
+      "path": "after/320x568-2.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e43915e743f4ae40c0287537491f0459d0609538fed70b75029462b72d9650db"
+    },
+    {
+      "path": "after/320x568-2.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "55677437cd593d23e5f0a83511236df6f6d4bfac1d4a5622f578b7b059f0a786"
+    },
+    {
+      "path": "after/320x568-2.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "97190b86f8ae039ee9d87806fc257a4cfac6d8533b7477bdf8121448ea5c0824"
+    },
+    {
+      "path": "after/320x568-2.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e44818365c96ea58909fcbfe37844049909e9e72eaa4f9bfdd34d6cd4175a1a5"
+    },
+    {
+      "path": "after/320x568-2.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "b6f44c98cc05a1c91c0368f026a004d1d569f70b63223ed40979745db7555814"
+    },
+    {
+      "path": "after/320x568-2.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "7c0c2fddc68cb23d2f09975146657fb8b7b636c273ff4c1ddc1a4a63df88d506"
+    },
+    {
+      "path": "after/320x568-2.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "93fb48678c44c6192600605b1df75183e2252d4e9a853675bc58173ca49d446c"
+    },
+    {
+      "path": "after/320x568-2.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "677823f805a62d4c8f1980ec2b8c49dd6e54934e6e32b18ece72ee5a493cf0af"
+    },
+    {
+      "path": "after/320x568-2.0-k0-transactions.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "677823f805a62d4c8f1980ec2b8c49dd6e54934e6e32b18ece72ee5a493cf0af"
+    },
+    {
+      "path": "after/320x568-2.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "d462f590dc84a6ce4cacc4e5eddc6b4ff780cd0c96ab999eabbca6e00cfaa09c"
+    },
+    {
+      "path": "after/320x568-2.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e55034bff5f5b8130d6e65c1da3cbd56eb914cb648938c36dbf6f3450043e297"
+    },
+    {
+      "path": "after/320x568-2.0-k0-wallet.png",
+      "phase": "after",
+      "width": 320,
+      "height": 568,
+      "sha256": "e55034bff5f5b8130d6e65c1da3cbd56eb914cb648938c36dbf6f3450043e297"
+    },
+    {
+      "path": "after/360x640-1.5-k0-account-replacement.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a4dff9885b35fd51fa9643137cf3ac72cb6435e443bf7a0b56bf7c614baf9655"
+    },
+    {
+      "path": "after/360x640-1.5-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a5889915a62ee4584a24c2de393c3eac46e5d24bab25dae44363f81d8d036fde"
+    },
+    {
+      "path": "after/360x640-1.5-k0-cards-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "08c7b73be373978c5e57e4f02042ca6c2ab414cd3f74a093e1c0a41f17c67133"
+    },
+    {
+      "path": "after/360x640-1.5-k0-cards.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "08c7b73be373978c5e57e4f02042ca6c2ab414cd3f74a093e1c0a41f17c67133"
+    },
+    {
+      "path": "after/360x640-1.5-k0-home-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "e4643836946323e6e0f2d16cbdce58de5917c9060920050465c270ea3a4e6335"
+    },
+    {
+      "path": "after/360x640-1.5-k0-home.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "e4643836946323e6e0f2d16cbdce58de5917c9060920050465c270ea3a4e6335"
+    },
+    {
+      "path": "after/360x640-1.5-k0-locked-destination.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "3625dc5177e22cd955be795c932b53dcc6f2ccc329e5c9bd753ca6ce81b75463"
+    },
+    {
+      "path": "after/360x640-1.5-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a4084968ffe66df8e0d36fbea07c8fd0b4f0d8d14472766993319271d08ca4ea"
+    },
+    {
+      "path": "after/360x640-1.5-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "bb864187cb35ba037c0f53a4e89e447f3746159fa04da510bc48070078ff414f"
+    },
+    {
+      "path": "after/360x640-1.5-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "d3eec705cdf841ac0ea6c95d40bbd3227d391532ea956e3468da168856fa4ca4"
+    },
+    {
+      "path": "after/360x640-1.5-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "d6c9267d5513046eb78a16a4519ed62180600d2fed1f7c7f47d96bb198fcaa36"
+    },
+    {
+      "path": "after/360x640-1.5-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "189ccf8ecf29c6e93e93f5c495a3d486fb8de24c91bbe4b0f9bbee62592bb1a0"
+    },
+    {
+      "path": "after/360x640-1.5-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "4f451992f3dba341075694401a0b2ca6ccf77a162a598d3ce0d6446bcf9f599e"
+    },
+    {
+      "path": "after/360x640-1.5-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a5889915a62ee4584a24c2de393c3eac46e5d24bab25dae44363f81d8d036fde"
+    },
+    {
+      "path": "after/360x640-1.5-k0-transactions.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "a5889915a62ee4584a24c2de393c3eac46e5d24bab25dae44363f81d8d036fde"
+    },
+    {
+      "path": "after/360x640-1.5-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "803160525a9b688626e9dcd2c9fdd82890a47ccfd6a692677cbe60ac1c6254ff"
+    },
+    {
+      "path": "after/360x640-1.5-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "c231cb21f89b0814e70538765e83c93672196a46fb55ff9f3373bae62b3aba78"
+    },
+    {
+      "path": "after/360x640-1.5-k0-wallet.png",
+      "phase": "after",
+      "width": 360,
+      "height": 640,
+      "sha256": "c231cb21f89b0814e70538765e83c93672196a46fb55ff9f3373bae62b3aba78"
+    },
+    {
+      "path": "after/390x844-1.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "e763dc4816d10a21d98d765498dbd20e5a1a89d1fd8f9d86ef3506dbaa16a190"
+    },
+    {
+      "path": "after/390x844-1.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "after/390x844-1.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "92d336c4cfaa0fa34d7c5b31d69b0e14bd5ee04b297d2a40872f5e725247b0e6"
+    },
+    {
+      "path": "after/390x844-1.0-k0-cards.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "92d336c4cfaa0fa34d7c5b31d69b0e14bd5ee04b297d2a40872f5e725247b0e6"
+    },
+    {
+      "path": "after/390x844-1.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b8569894cc5f84ab74167bdfa9c405a34e7ac876ae6d92c49440a1ef583f252d"
+    },
+    {
+      "path": "after/390x844-1.0-k0-home.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "258a9783f18730ecb13b3949d5b147300598cccef60490b7fd4a869fa2860205"
+    },
+    {
+      "path": "after/390x844-1.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "c1d2bce10e7e5a153e6bf002ceb3291bc0937c33969650173d56a9f697514859"
+    },
+    {
+      "path": "after/390x844-1.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4193fb04810552d58e18c0d2aeb2295d88536ff52e09dfa1c0821a4f3e36cae3"
+    },
+    {
+      "path": "after/390x844-1.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "1c0d05d4d92161560ad4d4c9dcf5f31a474d767d367f3706844dd9fa640e86d0"
+    },
+    {
+      "path": "after/390x844-1.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7fab82fd0b9cd8bc07bbcf3a79f2309cae41cb6513380f3d61580a3d3f75b11f"
+    },
+    {
+      "path": "after/390x844-1.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "after/390x844-1.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fbda3b0dd8fa9fb3196a609f89137b1c8ca079074067a17d639833af52a9d8cd"
+    },
+    {
+      "path": "after/390x844-1.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "fbda3b0dd8fa9fb3196a609f89137b1c8ca079074067a17d639833af52a9d8cd"
+    },
+    {
+      "path": "after/390x844-1.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "after/390x844-1.0-k0-transactions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "b68f1e8be43f761f77d16e5db323d3f64c4f065a9778350441d317fac6998715"
+    },
+    {
+      "path": "after/390x844-1.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2ea846f3c91f4e9669b827a0092cf05877065f125eded05e797beb14d12a7b19"
+    },
+    {
+      "path": "after/390x844-1.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "8c93565ebb4cf3e1ee078a3e9668cd77915ed22be4e5b9a3020241807dd5279d"
+    },
+    {
+      "path": "after/390x844-1.0-k0-wallet.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "8c93565ebb4cf3e1ee078a3e9668cd77915ed22be4e5b9a3020241807dd5279d"
+    },
+    {
+      "path": "after/390x844-1.0-k300-account-replacement.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "aeaaf532aaba6f6649351172ecaad6410bf3063d2c3d727b1e78f16566275a2b"
+    },
+    {
+      "path": "after/390x844-1.0-k300-back-to-transactions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b0b4a814ad9f1e31c45a9b99edd7f129e71389878f6a4a9a74f189f935372e2"
+    },
+    {
+      "path": "after/390x844-1.0-k300-cards-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7d98ffd98d53e020c0a8b7666be510984505f0d6fb8e166d68a11591ce006c24"
+    },
+    {
+      "path": "after/390x844-1.0-k300-cards.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7080161f59cec040336e933d6c4b524087a6548f5b595c77ade7839fbbf33ba7"
+    },
+    {
+      "path": "after/390x844-1.0-k300-home-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "d089e48e9a2e3f30fd7aff125c2af6049e9812e9522eb26815260fa0efd43dbc"
+    },
+    {
+      "path": "after/390x844-1.0-k300-home.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "055f2508dbc9ea5968ac306d7d3b175e2b7d0cb01cf3c45c4c22a6288222967e"
+    },
+    {
+      "path": "after/390x844-1.0-k300-locked-destination.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "7f4eabe2d08962fd85fd7b0e836978ac9c6676476d0fd13a18e0caa01051d222"
+    },
+    {
+      "path": "after/390x844-1.0-k300-pushed-detail.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "653f6b62cf4406bf17f04ba72357908e18e4a0a8133433e10cc2ebcf41071667"
+    },
+    {
+      "path": "after/390x844-1.0-k300-recovered-destination.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "cf0a82960ea2556d421f221417f9860a5743128d89ccd2711be332a4e44323fd"
+    },
+    {
+      "path": "after/390x844-1.0-k300-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "53b81f96036c22dd61c2ea2fc8b06ef4e2b9f227cf0c5602b34b2486a53aae0c"
+    },
+    {
+      "path": "after/390x844-1.0-k300-search-keyboard.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "165ac47a6fda71e6291c86378a0437d1589a4e1da91011e9d45a8b08e8c7e925"
+    },
+    {
+      "path": "after/390x844-1.0-k300-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "6d04b9b3d840720c52d037bc5d2ebf531a617e0512b12e5654c42dab95816e76"
+    },
+    {
+      "path": "after/390x844-1.0-k300-settings-root-scale.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "02a2b9121c4d3d7516c024f4fd95f809d21e89bd6ecea114b2a97b20848a9dfc"
+    },
+    {
+      "path": "after/390x844-1.0-k300-transactions-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "4b0b4a814ad9f1e31c45a9b99edd7f129e71389878f6a4a9a74f189f935372e2"
+    },
+    {
+      "path": "after/390x844-1.0-k300-transactions.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "165ac47a6fda71e6291c86378a0437d1589a4e1da91011e9d45a8b08e8c7e925"
+    },
+    {
+      "path": "after/390x844-1.0-k300-unavailable-route.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "2ea846f3c91f4e9669b827a0092cf05877065f125eded05e797beb14d12a7b19"
+    },
+    {
+      "path": "after/390x844-1.0-k300-wallet-lower.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "5f2f1a06c10681b268dc0adb7fc1cf12d938b5ae15ca12fcfb38b82db5b85704"
+    },
+    {
+      "path": "after/390x844-1.0-k300-wallet.png",
+      "phase": "after",
+      "width": 390,
+      "height": 844,
+      "sha256": "5f2f1a06c10681b268dc0adb7fc1cf12d938b5ae15ca12fcfb38b82db5b85704"
+    },
+    {
+      "path": "after/414x896-1.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "62fb21a3e637b222303896a9744e73556c8ede25d9be44d9ecc700efd1ef6709"
+    },
+    {
+      "path": "after/414x896-1.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "182ba73644c4ec4ea97484d436549b81c379ae2e18c3bd8781a17632126d21cd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-cards.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "182ba73644c4ec4ea97484d436549b81c379ae2e18c3bd8781a17632126d21cd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "948c4fbd73c59cdbb637d6d6abcf29425bb4d346be66492e2e34aa2458981f06"
+    },
+    {
+      "path": "after/414x896-1.0-k0-home.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "948c4fbd73c59cdbb637d6d6abcf29425bb4d346be66492e2e34aa2458981f06"
+    },
+    {
+      "path": "after/414x896-1.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "1973f0151a62c641d602a8d9679a4347ecbd349a4e4824ef37d8c83b4d8d9ec3"
+    },
+    {
+      "path": "after/414x896-1.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "1295f674310eb3b29e084b0e6161382e72b230d531033f74c0ca993b9bad6a3f"
+    },
+    {
+      "path": "after/414x896-1.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "63a95548da5d9cdcd5293ec9e3fb73d89285d66493b1016b7b30cc7b37284e76"
+    },
+    {
+      "path": "after/414x896-1.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "1e7b4c93db9002a9f4f05b2502c0173df02d04ff7a16498050516a516899ce17"
+    },
+    {
+      "path": "after/414x896-1.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "9b17a475d58878ed5febd70231d58ddec02d842c3cf176fd90a8885558a3b05c"
+    },
+    {
+      "path": "after/414x896-1.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "9b17a475d58878ed5febd70231d58ddec02d842c3cf176fd90a8885558a3b05c"
+    },
+    {
+      "path": "after/414x896-1.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-transactions.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2595ca757794c50555a47a4c83029295f3c4bc1d5eb10c5c709f04ddfbc35cdd"
+    },
+    {
+      "path": "after/414x896-1.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "f48fe5dd07e6255b17e49a20f2586e659ba26aab402823a84f381ee24e2c3050"
+    },
+    {
+      "path": "after/414x896-1.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2a24a819a97ec037cb66f82a6ae5623067aa316243ff37cb84a3b39f28d11131"
+    },
+    {
+      "path": "after/414x896-1.0-k0-wallet.png",
+      "phase": "after",
+      "width": 414,
+      "height": 896,
+      "sha256": "2a24a819a97ec037cb66f82a6ae5623067aa316243ff37cb84a3b39f28d11131"
+    },
+    {
+      "path": "after/430x932-2.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "9e83bf054e5abe6d8a209383d0c09d579196f5ecd48299558a93bb80f95153c3"
+    },
+    {
+      "path": "after/430x932-2.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "81d75b9c7da76c89642c1e8515f1818fb25b887f5f90afcc3fb9f742640286ca"
+    },
+    {
+      "path": "after/430x932-2.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "ef38f3535a2d3451480741a8da01d678acf3d29d4bf7252ea825a37d4454e539"
+    },
+    {
+      "path": "after/430x932-2.0-k0-cards.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "ef38f3535a2d3451480741a8da01d678acf3d29d4bf7252ea825a37d4454e539"
+    },
+    {
+      "path": "after/430x932-2.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "f857aca5687558bd3ef57b857d51159cc1260984df6c5fbc5ef879315caad1f4"
+    },
+    {
+      "path": "after/430x932-2.0-k0-home.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "f857aca5687558bd3ef57b857d51159cc1260984df6c5fbc5ef879315caad1f4"
+    },
+    {
+      "path": "after/430x932-2.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "220a0955b5418f608f14fcaee7849a45f559e26b52cd6cd71eeabb55819623a3"
+    },
+    {
+      "path": "after/430x932-2.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "11a5649f27523d6db8626ed2c8eadd05f24089a4bccf62cdb8053fb53505cde8"
+    },
+    {
+      "path": "after/430x932-2.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "87a6b0d0b743d2ffb25a2125f10473e9da314f50b8df3c80908a7dc9873c337b"
+    },
+    {
+      "path": "after/430x932-2.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "122b805774b74e62ac16474b024b94fdffb9791e3789fe9039863f5165a7d87d"
+    },
+    {
+      "path": "after/430x932-2.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "94d482ba91a231bc0d5f3efb2f2f063d0a94efba9008690d8921e065fa9df0ba"
+    },
+    {
+      "path": "after/430x932-2.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "2c053694b65256338c9f8795272f921d181cfb5be800950a6640ff0e174cf60b"
+    },
+    {
+      "path": "after/430x932-2.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "4e5bcd007583613153e4d476b19b16527450a288df35271c920c652df879e5f2"
+    },
+    {
+      "path": "after/430x932-2.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "81d75b9c7da76c89642c1e8515f1818fb25b887f5f90afcc3fb9f742640286ca"
+    },
+    {
+      "path": "after/430x932-2.0-k0-transactions.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "81d75b9c7da76c89642c1e8515f1818fb25b887f5f90afcc3fb9f742640286ca"
+    },
+    {
+      "path": "after/430x932-2.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "51b3d51cfb3552b68d79b7f8e6bc9959ee49826ee6778a1a2c045f865c412ea7"
+    },
+    {
+      "path": "after/430x932-2.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "5e734c4974c7f00d97c2ef78553fa80a38d6b1aff961afbf2c24c4324e0a43f7"
+    },
+    {
+      "path": "after/430x932-2.0-k0-wallet.png",
+      "phase": "after",
+      "width": 430,
+      "height": 932,
+      "sha256": "5e734c4974c7f00d97c2ef78553fa80a38d6b1aff961afbf2c24c4324e0a43f7"
+    },
+    {
+      "path": "after/568x320-1.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "0a90d6ba08b37562c72cfd6e453fe97d7cae749de8a87dfbefec3af701d3b2dc"
+    },
+    {
+      "path": "after/568x320-1.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "after/568x320-1.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "b01b58594d0b7ed6475f40eb805d26654d985ff0f1398eef200fe59311e9ccbc"
+    },
+    {
+      "path": "after/568x320-1.0-k0-cards.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "b01b58594d0b7ed6475f40eb805d26654d985ff0f1398eef200fe59311e9ccbc"
+    },
+    {
+      "path": "after/568x320-1.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "e85e5be77ba9730130c3e9dc0f417bf9f1c44a48d415935b75d6be380c7cd3a5"
+    },
+    {
+      "path": "after/568x320-1.0-k0-home.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "e85e5be77ba9730130c3e9dc0f417bf9f1c44a48d415935b75d6be380c7cd3a5"
+    },
+    {
+      "path": "after/568x320-1.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "06da2284ebfef3e0814977f544065e8e71f2b496738b9918e5df014bf17663b8"
+    },
+    {
+      "path": "after/568x320-1.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "a74fe80546373ad81fb95b61ac17a06b0f740670ce8a4fea05d18e4f041f5d48"
+    },
+    {
+      "path": "after/568x320-1.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "8aa6082acff5878f0a1ac3ba921f43bb81d724325b7388e7d8c2bac08b98b37a"
+    },
+    {
+      "path": "after/568x320-1.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "7db5d71e389a7973d17a5011744a8d4cfc1855625cce14520b9e385bb6a9a728"
+    },
+    {
+      "path": "after/568x320-1.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "after/568x320-1.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "6eee34515a42347542cb9895316c52365b48df50debd0f368778ff4845521be0"
+    },
+    {
+      "path": "after/568x320-1.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "288e9a4f254a6c786404e1792a0909d546dcf8612bf8a67af4fee27bed401ce1"
+    },
+    {
+      "path": "after/568x320-1.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "after/568x320-1.0-k0-transactions.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "0ebc37dd7bcf671caeee2c3b6a684c0b2edbebed064cb0d1361483c552735310"
+    },
+    {
+      "path": "after/568x320-1.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "eab39436c09af0199eb6a94e587707fc8ff4a0f5a506a1ac01152d8535cc33f4"
+    },
+    {
+      "path": "after/568x320-1.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "67337e4a270193b5b2f5fa3973f18a1014c41af9af8c27818d874fb3866a9413"
+    },
+    {
+      "path": "after/568x320-1.0-k0-wallet.png",
+      "phase": "after",
+      "width": 568,
+      "height": 320,
+      "sha256": "67337e4a270193b5b2f5fa3973f18a1014c41af9af8c27818d874fb3866a9413"
+    },
+    {
+      "path": "after/600x960-1.5-k0-account-replacement.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "fd06c2d4e9446d7b4df9535378dd813579cd79996a1f5b6d176618255ff0732a"
+    },
+    {
+      "path": "after/600x960-1.5-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b5c9c5f1a7d26b2a6c6b8e9975c3a9b7a69158952abb10c37a5ec3730b926059"
+    },
+    {
+      "path": "after/600x960-1.5-k0-cards-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "704cc2deabbfd925e243a71e214cee6da026fbb918fb46a983063008bea8761a"
+    },
+    {
+      "path": "after/600x960-1.5-k0-cards.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "704cc2deabbfd925e243a71e214cee6da026fbb918fb46a983063008bea8761a"
+    },
+    {
+      "path": "after/600x960-1.5-k0-home-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "45c60c41e9d99910e37a5b89dbf7a59d753bb5088e9dc5b9b463a213d831452b"
+    },
+    {
+      "path": "after/600x960-1.5-k0-home.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "45c60c41e9d99910e37a5b89dbf7a59d753bb5088e9dc5b9b463a213d831452b"
+    },
+    {
+      "path": "after/600x960-1.5-k0-locked-destination.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "33da82717e1b05ff3d09e8950fbbbcf540a14bc3a6463a7e858d8cffcc6a6185"
+    },
+    {
+      "path": "after/600x960-1.5-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "a5c4ef1a987d982e2dfa849fafd93089b60b7ebc39271ff886bee95f767adbff"
+    },
+    {
+      "path": "after/600x960-1.5-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "547fb1c784bbfd222cd564f4397f2b892dfd67321d45923ba5eabb710ac906fd"
+    },
+    {
+      "path": "after/600x960-1.5-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "50c080514de3d7e07a9990ed40555fb0b4f6054c3ef194bbfc9eb0750b3cd367"
+    },
+    {
+      "path": "after/600x960-1.5-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b5c9c5f1a7d26b2a6c6b8e9975c3a9b7a69158952abb10c37a5ec3730b926059"
+    },
+    {
+      "path": "after/600x960-1.5-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "c80d2eda5d4cabc297fae2d06ef05eaff12754c3819e74a99c9a0f38c5196349"
+    },
+    {
+      "path": "after/600x960-1.5-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "c80d2eda5d4cabc297fae2d06ef05eaff12754c3819e74a99c9a0f38c5196349"
+    },
+    {
+      "path": "after/600x960-1.5-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b5c9c5f1a7d26b2a6c6b8e9975c3a9b7a69158952abb10c37a5ec3730b926059"
+    },
+    {
+      "path": "after/600x960-1.5-k0-transactions.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b5c9c5f1a7d26b2a6c6b8e9975c3a9b7a69158952abb10c37a5ec3730b926059"
+    },
+    {
+      "path": "after/600x960-1.5-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "1a709fa2240e29d0f797e4e387d98980805bfbcd55697ce2a562367b16d75c9f"
+    },
+    {
+      "path": "after/600x960-1.5-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b4d8e38fc00a2fbb49f48cb24c4204432469e8acad54ed00381be4502af0a6aa"
+    },
+    {
+      "path": "after/600x960-1.5-k0-wallet.png",
+      "phase": "after",
+      "width": 600,
+      "height": 960,
+      "sha256": "b4d8e38fc00a2fbb49f48cb24c4204432469e8acad54ed00381be4502af0a6aa"
+    },
+    {
+      "path": "after/844x390-1.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "43fffaa3e58e43258fb40cbd674b7dc0d2dea0bde3ab2c380131220d10d40642"
+    },
+    {
+      "path": "after/844x390-1.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "after/844x390-1.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "342de4fe22eb0094b86733521d9154be42f0c7657b4486041c1149cc4fc369e8"
+    },
+    {
+      "path": "after/844x390-1.0-k0-cards.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "342de4fe22eb0094b86733521d9154be42f0c7657b4486041c1149cc4fc369e8"
+    },
+    {
+      "path": "after/844x390-1.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d69789218fcea3c2487334b5d72e0555bb95de1720545add8b6f2eae6aa4d418"
+    },
+    {
+      "path": "after/844x390-1.0-k0-home.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d69789218fcea3c2487334b5d72e0555bb95de1720545add8b6f2eae6aa4d418"
+    },
+    {
+      "path": "after/844x390-1.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "c8e1999810c5a7336e1b8ac30131381c52382d4457384d89adb42f65c588e83f"
+    },
+    {
+      "path": "after/844x390-1.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "0b8c0537bbab9958f321c1aba0926840b6084c8940804d5344b15f42f7dcbcb5"
+    },
+    {
+      "path": "after/844x390-1.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "8d18f84d4e0ebc12024ddb59839255df4d47a33d18667b037f498b11b21ed3b9"
+    },
+    {
+      "path": "after/844x390-1.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "107751687829d1ee006a68df04639c3a974df7e8b86490e3b0f49effcbfe15e2"
+    },
+    {
+      "path": "after/844x390-1.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "after/844x390-1.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "490c1bc7e82f1e77e8a4721457f38f4dc3f3d1b80a52e832c18aab7c9b97b936"
+    },
+    {
+      "path": "after/844x390-1.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ee2b1a0a1dd73200e8cf280dc011212d092e6b517a03fe573b09978f77c883b0"
+    },
+    {
+      "path": "after/844x390-1.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "after/844x390-1.0-k0-transactions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "7abe79e2e2829aab0ad5286106de933bd0e9aabc341e1aedf3aa81119edd6fc6"
+    },
+    {
+      "path": "after/844x390-1.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "d0b7a39ad663e8cab99afe5842c8cee41b681dd1656629fcf98c2fe119d89348"
+    },
+    {
+      "path": "after/844x390-1.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b55e78e2e50efd1520daa4dffb2fa33df5159bee43d1052944ede49d25c3294e"
+    },
+    {
+      "path": "after/844x390-1.0-k0-wallet.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b55e78e2e50efd1520daa4dffb2fa33df5159bee43d1052944ede49d25c3294e"
+    },
+    {
+      "path": "after/844x390-2.0-k0-account-replacement.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ee86f2815abfc72940b12b93da345631633d709a741b8396980d8ddcce50a85b"
+    },
+    {
+      "path": "after/844x390-2.0-k0-back-to-transactions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ca4f30eea120f900593b745e5ccc77d99a1d77a68e5f9de5b54b9fea29e83284"
+    },
+    {
+      "path": "after/844x390-2.0-k0-cards-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b80b44c8aafa85489048fb3a80b4d9dd2f3d6559b9382dfbd07df9891a28c4be"
+    },
+    {
+      "path": "after/844x390-2.0-k0-cards.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b80b44c8aafa85489048fb3a80b4d9dd2f3d6559b9382dfbd07df9891a28c4be"
+    },
+    {
+      "path": "after/844x390-2.0-k0-home-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "2dd0b865f4e2ecbb25219be19c397b99f5cbf3a97e4634199ffb4e65a96a8306"
+    },
+    {
+      "path": "after/844x390-2.0-k0-home.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "2dd0b865f4e2ecbb25219be19c397b99f5cbf3a97e4634199ffb4e65a96a8306"
+    },
+    {
+      "path": "after/844x390-2.0-k0-locked-destination.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "572bdee52eee170e9eb343aee904e826f56a88cdbee22a1c084bea993c0a7e8f"
+    },
+    {
+      "path": "after/844x390-2.0-k0-pushed-detail.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "c7d85e43d0df83614a45a6aec1dc4b937ab92f7e25666550aad833e2d143d212"
+    },
+    {
+      "path": "after/844x390-2.0-k0-recovered-destination.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "faa1929123a9623b88dc5e8b562a5f7db6654891b0bbf6358c0304e3cda73615"
+    },
+    {
+      "path": "after/844x390-2.0-k0-search-keyboard-typed.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "b59e30c66f00aa81917b84a79564436e67828b83f89c952a6b891fb669abb39f"
+    },
+    {
+      "path": "after/844x390-2.0-k0-search-keyboard.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ca4f30eea120f900593b745e5ccc77d99a1d77a68e5f9de5b54b9fea29e83284"
+    },
+    {
+      "path": "after/844x390-2.0-k0-settings-root-scale-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "da43657d1d1c629f0ac060db15a392ea04e7def6fcc5cffa763d25760691f9db"
+    },
+    {
+      "path": "after/844x390-2.0-k0-settings-root-scale.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "abc6017907e85bf59a4579836a47102eea768ec9161f4002476fe8a354881ce5"
+    },
+    {
+      "path": "after/844x390-2.0-k0-transactions-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ca4f30eea120f900593b745e5ccc77d99a1d77a68e5f9de5b54b9fea29e83284"
+    },
+    {
+      "path": "after/844x390-2.0-k0-transactions.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "ca4f30eea120f900593b745e5ccc77d99a1d77a68e5f9de5b54b9fea29e83284"
+    },
+    {
+      "path": "after/844x390-2.0-k0-unavailable-route.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "4fddeaf936c6917d035cdb0d1035991f25dcd6dea58e552d187bbc8af13af5a0"
+    },
+    {
+      "path": "after/844x390-2.0-k0-wallet-lower.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "28f6604d0d85c20f609ba806d5753960bd6f71749c3b5fc858cda2feadec65a4"
+    },
+    {
+      "path": "after/844x390-2.0-k0-wallet.png",
+      "phase": "after",
+      "width": 844,
+      "height": 390,
+      "sha256": "28f6604d0d85c20f609ba806d5753960bd6f71749c3b5fc858cda2feadec65a4"
+    }
+  ]
+}

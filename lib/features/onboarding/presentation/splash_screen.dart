@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_palette.dart';
-import '../../../core/utils/responsive.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_screen_background.dart';
+import 'package:flutter/services.dart';
 
 /// Branded splash screen shown while the app boots.
 ///
-/// Plays a staggered fade + scale entrance (logo, subtitle, bottom handle)
+/// Plays a staggered fade + scale entrance (logo and subtitle)
 /// and fires [onFinished] when the sequence completes so the router can
 /// advance to the next destination.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.onFinished});
 
   final VoidCallback? onFinished;
+
+  /// Also rendered into the native launch background by the entry asset tool.
+  static const backgroundGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [Color(0xFFFF5500), Color(0xFFC53B00)],
+  );
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -26,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _logoScale;
   late final Animation<double> _subtitleFade;
   late final Animation<Offset> _subtitleSlide;
-  late final Animation<double> _handleFade;
+  bool _finished = false;
 
   @override
   void initState() {
@@ -34,10 +37,10 @@ class _SplashScreenState extends State<SplashScreen>
     _controller =
         AnimationController(
           vsync: this,
-          duration: const Duration(milliseconds: 2500),
+          duration: const Duration(milliseconds: 1200),
         )..addStatusListener((status) {
           if (status == AnimationStatus.completed) {
-            widget.onFinished?.call();
+            _finishOnce();
           }
         });
 
@@ -62,12 +65,24 @@ class _SplashScreenState extends State<SplashScreen>
             curve: const Interval(0.35, 0.75, curve: Curves.easeOutCubic),
           ),
         );
-    _handleFade = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.6, 1.0, curve: Curves.easeOut),
-    );
 
     _controller.forward();
+  }
+
+  void _finishOnce() {
+    if (_finished) return;
+    _finished = true;
+    // Reduced-motion completion can happen while dependencies are updating.
+    // Navigate after the frame, and never after this screen was disposed.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onFinished?.call();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) _controller.value = 1;
   }
 
   @override
@@ -77,59 +92,74 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
-  Widget build(BuildContext context) => BondeScaffold(
-    showBack: false,
-    background: const BondeSolidBackground(color: Brand.splashBackground),
-    body: Column(
-      children: [
-        const Spacer(),
-        Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              FadeTransition(
-                opacity: _logoFade,
-                child: ScaleTransition(
-                  scale: _logoScale,
-                  child: Image.asset(
-                    'assets/logo/logo.png',
-                    width: context.dsW(200),
-                  ),
-                ),
-              ),
-              SizedBox(height: context.dsH(20)),
-              FadeTransition(
-                opacity: _subtitleFade,
-                child: SlideTransition(
-                  position: _subtitleSlide,
-                  child: Text(
-                    'AI-POWERED WALLET',
-                    style: TextStyle(
-                      color: Brand.splashMuted,
-                      fontSize: context.dsSp(14),
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: context.dsSp(3),
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: SystemUiOverlayStyle.light.copyWith(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
+    ),
+    child: Scaffold(
+      backgroundColor: const Color(0xFFFF5500),
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: SplashScreen.backgroundGradient,
+        ),
+        child: SizedBox.expand(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FadeTransition(
+                  opacity: _logoFade,
+                  child: ScaleTransition(
+                    scale: _logoScale,
+                    child: Image.asset(
+                      'assets/logo/logo.png',
+                      width: 100,
+                      color: Colors.white,
+                      colorBlendMode: BlendMode.srcIn,
+                      semanticLabel: 'Bonde',
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        const Spacer(),
-        FadeTransition(
-          opacity: _handleFade,
-          child: Container(
-            width: context.dsW(140),
-            height: context.dsH(5),
-            margin: EdgeInsets.only(bottom: context.dsH(8)),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.8),
-              borderRadius: BorderRadius.circular(context.dsR(10)),
+                const SizedBox(height: 26),
+                FadeTransition(
+                  opacity: _subtitleFade,
+                  child: SlideTransition(
+                    position: _subtitleSlide,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        // A restrained orange-brown backing keeps the small
+                        // white caption readable across both gradient stops.
+                        color: const Color(0x4D23030A),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        child: Text(
+                          'AI-POWERED WALLET',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Geist',
+                            color: Colors.white,
+                            fontSize: 14,
+                            height: 17 / 14,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-      ],
+      ),
     ),
   );
 }

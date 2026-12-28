@@ -1,0 +1,51 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_prompt_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_prompt_test.dart: owned cancellation settles once and retains native ownership until auth and stop settle
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_prompt_test.dart: failed native stop cannot grant a late successful reply or release ownership early
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_prompt_test.dart: settled or busy handle never stops a later native prompt
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_prompt_test.dart: cancel before an operation exception stays canceled and releases processing
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_service_test.dart: availability updates after enrolling or removing device biometrics
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_service_test.dart: native prompt errors release processing and allow a retry
+00:00 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_service_test.dart: an unsupported platform returns unavailable instead of throwing
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: ambiguous probes avoid claiming absent hardware or enrollment
+00:02 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: definite capability errors retain hardware and enrollment diagnoses
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: BiometricType.strong never implies face or fingerprint
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: BiometricType.weak never implies face or fingerprint
+00:02 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: BiometricType.iris never implies face or fingerprint
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.noBiometricHardware preserves its outcome and releases global prompt state
+00:02 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.noBiometricsEnrolled preserves its outcome and releases global prompt state
+00:02 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.noCredentialsSet preserves its outcome and releases global prompt state
+00:02 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.userCanceled preserves its outcome and releases global prompt state
+00:02 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.systemCanceled preserves its outcome and releases global prompt state
+00:02 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.userRequestedFallback preserves its outcome and releases global prompt state
+00:02 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.temporaryLockout preserves its outcome and releases global prompt state
+00:02 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.biometricLockout preserves its outcome and releases global prompt state
+00:02 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.authInProgress preserves its outcome and releases global prompt state
+00:02 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.biometricHardwareTemporarilyUnavailable preserves its outcome and releases global prompt state
+00:02 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.deviceError preserves its outcome and releases global prompt state
+00:02 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.uiUnavailable preserves its outcome and releases global prompt state
+00:02 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.timeout preserves its outcome and releases global prompt state
+00:02 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: LocalAuthExceptionCode.unknownError preserves its outcome and releases global prompt state
+00:02 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/services/biometric_capability_test.dart: unconfirmed response is not success
+00:04 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: face offers only evidenced methods without authentication or persistence
+00:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: fingerprint offers only evidenced methods without authentication or persistence
+00:08 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: generic offers only evidenced methods without authentication or persistence
+00:08 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: both offers only evidenced methods without authentication or persistence
+00:09 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: no-hardware offers only evidenced methods without authentication or persistence
+00:09 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-enrolled offers only evidenced methods without authentication or persistence
+00:09 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-ready offers only evidenced methods without authentication or persistence
+00:09 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: unavailable offers only evidenced methods without authentication or persistence
+00:09 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: a stale capability probe cannot overwrite the settings-return refresh
+00:10 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: settings return refreshes enrollment and Continue rechecks before routing
+00:10 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: generic Continue opens device presentation; decline writes nothing
+00:10 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: no-hardware is accurate, never enables and follows the appropriate action
+00:11 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-enrolled is accurate, never enables and follows the appropriate action
+00:12 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-ready is accurate, never enables and follows the appropriate action
+00:12 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: unavailable is accurate, never enables and follows the appropriate action
+00:13 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: canceled is accurate, never enables and follows the appropriate action
+00:13 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: temporary-lockout is accurate, never enables and follows the appropriate action
+00:13 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: locked-out is accurate, never enables and follows the appropriate action
+00:14 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: busy is accurate, never enables and follows the appropriate action
+00:14 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: not-recognized is accurate, never enables and follows the appropriate action
+00:15 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: a removed requested modality returns to setup without an OS prompt
+00:15 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/biometrics/biometric_capability_flow_test.dart: confirmed generic verification records DEVICE and enables only after server report
+00:16 +49: All tests passed!

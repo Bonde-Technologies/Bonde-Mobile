@@ -1,0 +1,35 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/32-standalone-frame-reconciliation/harness/captures_test.dart
+00:00 +0: 390 AI multi-result review sheet capture
+00:02 +1: 390 AI item preview SUBSCRIPTION capture
+00:02 +2: 390 Discovery list and selected details capture
+00:03 +3: 320 AI multi-result review sheet capture
+00:04 +4: 320 AI item preview SUBSCRIPTION capture
+00:04 +5: 320 Discovery list and selected details capture
+00:05 +6: 360150 AI multi-result review sheet capture
+00:05 +7: 360150 AI item preview SUBSCRIPTION capture
+00:06 +8: 360150 Discovery list and selected details capture
+00:06 +9: 414 AI multi-result review sheet capture
+00:07 +10: 414 AI item preview SUBSCRIPTION capture
+00:07 +11: 414 Discovery list and selected details capture
+00:08 +12: 430200 AI multi-result review sheet capture
+00:08 +13: 430200 AI item preview SUBSCRIPTION capture
+00:09 +14: 430200 Discovery list and selected details capture
+00:09 +15: landscape AI multi-result review sheet capture
+00:09 +16: landscape AI item preview SUBSCRIPTION capture
+00:10 +17: landscape Discovery list and selected details capture
+00:10 +18: foldable AI multi-result review sheet capture
+00:11 +19: foldable AI item preview SUBSCRIPTION capture
+00:11 +20: foldable Discovery list and selected details capture
+00:12 +21: 320200 AI multi-result review sheet capture
+00:12 +22: 320200 AI item preview SUBSCRIPTION capture
+00:13 +23: 320200 Discovery list and selected details capture
+00:13 +24: notched AI multi-result review sheet capture
+00:13 +25: notched AI item preview SUBSCRIPTION capture
+00:14 +26: notched Discovery list and selected details capture
+00:14 +27: notched200 AI multi-result review sheet capture
+00:15 +28: notched200 AI item preview SUBSCRIPTION capture
+00:15 +29: notched200 Discovery list and selected details capture
+00:16 +30: keyboard AI multi-result review sheet capture
+00:16 +31: keyboard AI item preview SUBSCRIPTION capture
+00:17 +32: keyboard Discovery list and selected details capture
+00:17 +33: All tests passed!

@@ -1,0 +1,36 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: explicit valid banking submission is single-shot and never auto-launches consent
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: explicit valid banking submission is single-shot and never auto-launches consent
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:02 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:02 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:02 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:03 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: filled form launches consent and resume reconciles the existing request
+00:04 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: phone reply loses authority after account
+00:04 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: returning while the consent launcher is finishing still refreshes
+00:05 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: returning while the consent launcher is finishing still refreshes
+00:05 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: returning while the consent launcher is finishing still refreshes
+00:05 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: initiation reply loses authority after cover
+00:06 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: provider rejection stays visible after the form closes and permits retry
+00:06 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: provider rejection stays visible after the form closes and permits retry
+00:06 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: provider rejection stays visible after the form closes and permits retry
+00:07 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: provider rejection stays visible after the form closes and permits retry
+00:07 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: covered form retires instead of popping the covering route or mutating
+00:07 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: covered form retires instead of popping the covering route or mutating
+00:07 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: covered form retires instead of popping the covering route or mutating
+00:07 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: DOB uses a calendar and incomplete BVN explains the digit count
+00:08 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: DOB uses a calendar and incomplete BVN explains the digit count
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: DOB uses a calendar and incomplete BVN explains the digit count
+00:08 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: DOB uses a calendar and incomplete BVN explains the digit count
+00:08 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: DOB uses a calendar and incomplete BVN explains the digit count
+00:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: uncertain submission requires refresh and recovers an existing request without replay
+00:08 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: uncertain submission requires refresh and recovers an existing request without replay
+00:08 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: uncertain submission requires refresh and recovers an existing request without replay
+00:08 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: uncertain submission requires refresh and recovers an existing request without replay
+00:08 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/flutterwave_test.dart: Flutterwave setup explains hosted BVN consent
+00:08 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/legacy_banking_handoff_test.dart: cardholder completion stays separate and does not initiate banking again
+00:09 +34: All tests passed!

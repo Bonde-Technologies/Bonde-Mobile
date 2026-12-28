@@ -1,0 +1,67 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small iPhone: every page stays readable and signup reachable
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small iPhone: every page stays readable and signup reachable
+00:02 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small iPhone: every page stays readable and signup reachable
+00:06 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small iPhone: every page stays readable and signup reachable
+00:06 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small iPhone: every page stays readable and signup reachable
+00:07 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small iPhone: every page stays readable and signup reachable
+00:07 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_screen_test.dart: Next advances through pages and the button becomes Sign UP
+00:07 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_screen_test.dart: Next advances through pages and the button becomes Sign UP
+00:08 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small Android, larger text: every page stays readable and signup reachable
+00:08 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_screen_test.dart: Skip jumps straight to the login route
+00:08 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small Android, larger text: splash completion fires once without overflow
+00:08 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_screen_test.dart: system back steps through the carousel before allowing route exit
+00:08 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_screen_test.dart: system back steps through the carousel before allowing route exit
+00:08 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_screen_test.dart: system back steps through the carousel before allowing route exit
+00:08 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: large iPhone: every page stays readable and signup reachable
+00:09 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: large iPhone: every page stays readable and signup reachable
+00:09 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: large iPhone: splash completion fires once without overflow
+00:09 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: large notched phone, double text: every page stays readable and signup reachable
+00:09 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: large notched phone, double text: splash completion fires once without overflow
+00:09 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: landscape: every page stays readable and signup reachable
+00:09 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: landscape: splash completion fires once without overflow
+00:09 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: wide foldable: every page stays readable and signup reachable
+00:10 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: wide foldable: splash completion fires once without overflow
+00:10 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small phone, double text: every page stays readable and signup reachable
+00:10 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: small phone, double text: splash completion fires once without overflow
+00:10 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: notched landscape: every page stays readable and signup reachable
+00:10 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: notched landscape: splash completion fires once without overflow
+00:10 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/onboarding/onboarding_responsive_test.dart: (tearDownAll)
+00:16 +27: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 320x568
+00:22 +28: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 320x568
+00:22 +29: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 320x568
+00:24 +30: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 320x568
+00:24 +31: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 360x640-text150
+00:26 +32: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 360x640-text150
+00:26 +33: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 360x640-text150
+00:28 +34: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 360x640-text150
+00:29 +35: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 390x844
+00:29 +36: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 390x844
+00:30 +37: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 390x844
+00:32 +38: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 390x844
+00:32 +39: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 414x896
+00:33 +40: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 414x896
+00:33 +41: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 414x896
+00:34 +42: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 414x896
+00:34 +43: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 430x932-text200
+00:34 +44: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 430x932-text200
+00:35 +45: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 430x932-text200
+00:36 +46: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 430x932-text200
+00:36 +47: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 568x320-landscape
+00:37 +48: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 568x320-landscape
+00:37 +49: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 568x320-landscape
+00:37 +50: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 568x320-landscape
+00:38 +51: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 600x960-foldable
+00:38 +52: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 600x960-foldable
+00:38 +53: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 600x960-foldable
+00:39 +54: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 600x960-foldable
+00:40 +55: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 320x568-text200
+00:40 +56: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 320x568-text200
+00:40 +57: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 320x568-text200
+00:41 +58: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 320x568-text200
+00:41 +59: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before onboarding 844x390-notched
+00:41 +60: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: before splash 844x390-notched
+00:41 +61: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after onboarding 844x390-notched
+00:42 +62: /home/pappy-coder/Projects/bonde/outputs/ui-audit/mobile/segments/01-splash-onboarding/harness/responsive_capture_test.dart: after splash 844x390-notched
+00:42 +63: All tests passed!

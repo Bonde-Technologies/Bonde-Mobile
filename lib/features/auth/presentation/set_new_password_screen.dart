@@ -2,20 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_globals.dart';
 import '../../../core/di/di.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/ui_feedback_service.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/utils/validators.dart';
-import '../../../core/widgets/bonde_button.dart';
-import '../../../core/widgets/bonde_scaffold.dart';
-import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_snackbar.dart';
-import '../../../core/widgets/bonde_text_field.dart';
 import '../data/auth_bloc.dart';
 import 'session_cubit.dart';
-import 'widgets/auth_page_header.dart';
+import 'widgets/auth_entry_widgets.dart';
+import 'widgets/recovery_widgets.dart';
 
 /// Set-new-password screen (final step of the reset flow): collects a new
 /// password plus a confirmation and submits an [AuthResetPasswordRequested]
@@ -52,13 +49,22 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
   bool _confirmTouched = false;
 
   bool get _passwordValid =>
-      Validators.password(_passwordController.text) == null;
+      _validatePassword(_passwordController.text) == null;
   bool get _passwordsMatch =>
       _confirmController.text == _passwordController.text;
-  bool get _canSubmit => _passwordValid && _passwordsMatch;
+  bool get _canSubmit =>
+      _passwordValid && _passwordsMatch && widget.resetToken.trim().isNotEmpty;
+
+  String? _validatePassword(String value) {
+    final length = value.runes.length;
+    if (length > 128) return 'Password must be at most 128 characters';
+    if (value.isEmpty) return 'Password is required';
+    if (length < 8) return 'Password must be at least 8 characters';
+    return null;
+  }
 
   String? get _passwordError =>
-      _passwordTouched ? Validators.password(_passwordController.text) : null;
+      _passwordTouched ? _validatePassword(_passwordController.text) : null;
   String? get _confirmError => _confirmTouched
       ? Validators.confirmPassword(
           _confirmController.text,
@@ -88,11 +94,19 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
   }
 
   void _submit() {
-    if (!_canSubmit || _submitting) return;
+    if (_submitting) return;
+    if (!_canSubmit) {
+      setState(() {
+        _passwordTouched = true;
+        _confirmTouched = true;
+      });
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _submitting = true);
     _bloc.add(
       AuthResetPasswordRequested(
-        token: widget.resetToken,
+        token: widget.resetToken.trim(),
         newPassword: _passwordController.text,
       ),
     );
@@ -115,63 +129,71 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
         case AuthSuccess():
           if (!mounted) return;
           setState(() => _submitting = false);
+          AppGlobals.pendingAutoLogin = null;
           context.go(AppRoutes.login);
         default:
           break;
       }
     },
-    child: BondeScaffold(
-      showBack: false,
-      background: const BondeBlurBackground(),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(24),
-          vertical: context.dsH(36),
+    child: RecoveryBackScope(
+      onBack: () => context.go(AppRoutes.login),
+      child: AuthEntryPage(
+        title: 'Set New Password',
+        subtitle: '',
+        subtitleWidget: const RecoverySubtitle(
+          'Choose a new password with\nat least 8 characters.',
+          color: Color(0xFF8E8E93),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AuthPageHeader(
-              title: 'Set New Password',
-              subtitleWidget: Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.dsW(16)),
-                child: Text(
-                  'Choose a password with at least 8 characters.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white60,
-                    fontSize: context.dsSp(14),
-                    height: 1.4,
-                  ),
+        children: [
+          if (widget.resetToken.trim().isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 16),
+              child: Text(
+                'Your reset link is unavailable. Request a new code to continue.',
+                style: TextStyle(
+                  fontFamily: 'Geist',
+                  fontSize: 14,
+                  color: Color(0xFFE53935),
                 ),
               ),
             ),
-            BondeTextField.password(
-              controller: _passwordController,
-              hint: 'New Password',
-              errorText: _passwordError,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.newPassword],
-              onChanged: (_) => setState(() => _passwordTouched = true),
-            ),
-            SizedBox(height: context.dsH(16)),
-            BondeTextField.password(
-              controller: _confirmController,
-              hint: 'Confirm Password',
-              errorText: _confirmError,
-              onSubmitted: (_) => _submit(),
-              autofillHints: const [AutofillHints.newPassword],
-              onChanged: (_) => setState(() => _confirmTouched = true),
-            ),
-            SizedBox(height: context.dsH(36)),
-            BondeButton.primary(
-              onPressed: (_submitting || !_canSubmit) ? null : _submit,
-              label: 'Change Password',
-              isLoading: _submitting,
-            ),
-            SizedBox(height: context.dsH(24)),
-          ],
-        ),
+          AuthEntryField(
+            controller: _passwordController,
+            hint: 'New Password',
+            iconAsset: 'assets/icons/input/padlock.png',
+            isPassword: true,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.newPassword],
+            enabled: !_submitting && widget.resetToken.trim().isNotEmpty,
+            errorText: _passwordError,
+            onChanged: (_) => setState(() => _passwordTouched = true),
+          ),
+          const SizedBox(height: 32),
+          AuthEntryField(
+            controller: _confirmController,
+            hint: 'Confirm Password',
+            iconAsset: 'assets/icons/input/padlock.png',
+            isPassword: true,
+            textInputAction: TextInputAction.done,
+            autofillHints: const [AutofillHints.newPassword],
+            enabled: !_submitting && widget.resetToken.trim().isNotEmpty,
+            errorText: _confirmError,
+            onSubmitted: (_) => _submit(),
+            onChanged: (_) => setState(() => _confirmTouched = true),
+          ),
+          const SizedBox(height: 32),
+          AuthEntryButton(
+            label: 'Change Password',
+            onPressed: _canSubmit ? _submit : null,
+            isLoading: _submitting,
+          ),
+          const SizedBox(height: 20),
+          AuthEntryFooter(
+            prompt: 'Need another code? ',
+            action: 'Request a new code',
+            onTap: () => context.go(AppRoutes.forgotPassword),
+          ),
+        ],
       ),
     ),
   );

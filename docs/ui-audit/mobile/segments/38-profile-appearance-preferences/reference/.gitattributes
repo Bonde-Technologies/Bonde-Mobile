@@ -1,0 +1,2 @@
+# Preserve verbatim Figma inspector output, including spaces within split text.
+*-inspector.txt -whitespace

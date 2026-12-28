@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import '../../../core/utils/money_formatter.dart';
 
 /// Owned transaction response. Money remains a decimal string throughout.
@@ -39,6 +40,7 @@ class TransactionRecord {
     final value = field('transactionType');
     return const {
           'CARD_CREATION',
+          'NEW_SUBSCRIPTION',
           'PAYMENT_REVERSAL',
           'PREMIUM_SUBSCRIPTION',
           'AI_CREDIT_PURCHASE',
@@ -76,6 +78,7 @@ class TransactionRecord {
     'AI_CREDIT_PURCHASE' => 'AI credit purchase',
     'AI_CREDIT_REFUND' => 'AI credit refund',
     'ONE_TIME_PURCHASE' => 'One-time purchase',
+    'NEW_SUBSCRIPTION' => 'New subscription',
     'SUBSCRIPTION_RENEWAL' => 'Subscription renewal',
     'ONLINE_SERVICE_PAYMENT' => 'Online service payment',
     'PURCHASE_REFUND' => 'Purchase refund',
@@ -95,7 +98,7 @@ class TransactionRecord {
     'WALLET_FUNDING' => 'Wallet funding',
     'PURCHASE_REFUND' => 'Refund received',
     'ONE_TIME_PURCHASE' => field('item') ?? description ?? typeLabel,
-    'SUBSCRIPTION_RENEWAL' =>
+    'NEW_SUBSCRIPTION' || 'SUBSCRIPTION_RENEWAL' =>
       field('displayTitle') ?? field('service') ?? description ?? typeLabel,
     'ONLINE_SERVICE_PAYMENT' => field('service') ?? description ?? typeLabel,
     _ => description?.trim().isNotEmpty == true ? description! : typeLabel,
@@ -120,7 +123,7 @@ class TransactionRecord {
   String get subtitle {
     final parts = switch (kind) {
       'ONE_TIME_PURCHASE' => [field('merchant'), typeLabel],
-      'SUBSCRIPTION_RENEWAL' => [typeLabel],
+      'NEW_SUBSCRIPTION' || 'SUBSCRIPTION_RENEWAL' => [typeLabel],
       'ONLINE_SERVICE_PAYMENT' => [field('merchant')],
       'WALLET_FUNDING' => [field('fundingMethod') ?? field('paymentMethod')],
       'PURCHASE_REFUND' => [
@@ -157,7 +160,7 @@ class TransactionRecord {
         rows.add(
           TransactionDetail(
             label,
-            monetary ? money(value) : value,
+            monetary ? money(value) : _factDate(key, value),
             copy: key == 'originalTransactionId',
             emphasized: highlight,
             highlight: highlight && statusLabel == 'Successful',
@@ -181,6 +184,14 @@ class TransactionRecord {
         add('Item price', 'itemPrice', monetary: true);
         add('Shipping', 'shipping', monetary: true);
         total('Total paid');
+      case 'NEW_SUBSCRIPTION':
+        add('Service', 'service');
+        add('Plan', 'plan');
+        add('Billing frequency', 'billingFrequency');
+        add('Subscription price', 'subscriptionPrice', monetary: true);
+        total('Total paid');
+        add('Subscription start date', 'subscriptionStartDate');
+        add('Next billing date', 'nextBillingDate');
       case 'SUBSCRIPTION_RENEWAL':
         add('Service', 'service');
         add('Plan', 'plan');
@@ -320,6 +331,19 @@ class TransactionRecord {
     }
     return rows;
   }
+}
+
+String _factDate(String key, String value) {
+  if (!{
+    'nextRenewalDate',
+    'nextBillingDate',
+    'subscriptionStartDate',
+  }.contains(key)) {
+    return value;
+  }
+  // Calendar-only metadata stays a calendar date;do not timezone-shift it.
+  final date = DateTime.tryParse(value);
+  return date == null ? value : DateFormat('MMM d, yyyy').format(date);
 }
 
 class TransactionDetail {

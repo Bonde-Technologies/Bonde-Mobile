@@ -1,0 +1,19 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual renewal opens guidance without cancellation command
+00:03 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:03 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: cancel race retains authoritative success and purchase identity
+00:03 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: cancel race retains authoritative success and purchase identity
+00:03 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: background conceals provider and cannot revive checkout
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: unknown cancellation retains order until explicit status read
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: unknown cancellation retains order until explicit status read
+00:03 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: unknown cancellation retains order until explicit status read
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: covering and uncovering checkout does not revive the provider
+00:04 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: covering and uncovering checkout does not revive the provider
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: pending cancellation disables duplicate controls
+00:04 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: selected packs expose checked semantics and empty catalogue guidance
+00:04 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: changed payment method clears verified cancelled order
+00:04 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:05 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: removed pack selection cannot continue after refreshed return
+00:05 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing history retains a completed cancellation race
+00:06 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: uncertain subscription cancellation requires a status read
+00:06 +17: All tests passed!

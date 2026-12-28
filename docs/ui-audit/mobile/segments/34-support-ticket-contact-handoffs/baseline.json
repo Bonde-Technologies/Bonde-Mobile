@@ -1,0 +1,13 @@
+{
+  "commit": "93ee141",
+  "sources": {
+    "lib/features/profile/presentation/support_screens.dart": {
+      "original_sha256": "93735338a8be01a93fdd5137e2acaebb4f54d431c737962ca01582657a7eca46",
+      "archive_sha256": "e57a72c840ee4e753a57c38fe33eea17d31cb74dd86b5944ff828e0f0811418d"
+    },
+    "lib/features/profile/presentation/profile_widgets.dart": {
+      "original_sha256": "e857b4a2d087cadb7f73a27489a87f8c834b6d764e360a2ae8a635def40bf2df",
+      "archive_sha256": "fd6ae375e888bf37b16fe8d3c03a044d957c2b0234391e95dd40028bbf42db06"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "onboarding",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150"
+  },
+  {
+    "name": "login-signup",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=65-2090"
+  },
+  {
+    "name": "forgot-password",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=165-16576"
+  },
+  {
+    "name": "verification",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=185-17664"
+  },
+  {
+    "name": "biometrics",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=356-10113"
+  },
+  {
+    "name": "passcode-component",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=523-16037"
+  },
+  {
+    "name": "kyc",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=787-8664"
+  },
+  {
+    "name": "home",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=259-5511"
+  },
+  {
+    "name": "ai",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1223-16500"
+  },
+  {
+    "name": "agent-cards",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=607-43817"
+  },
+  {
+    "name": "approvals",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=334-13420"
+  },
+  {
+    "name": "notifications",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=405-17483"
+  },
+  {
+    "name": "transactions",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=873-26999"
+  },
+  {
+    "name": "wallet",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=334-13949"
+  },
+  {
+    "name": "profile",
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1754-27760"
+  }
+]

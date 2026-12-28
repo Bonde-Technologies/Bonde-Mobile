@@ -1,0 +1,23 @@
+{
+  "platform": "Android emulator, Pixel_7 / API36",
+  "scope": "Isolated native preview compiled with current entry screens and actual Android launch resources; no auth/backend/account actions",
+  "passed": 7,
+  "checks": [
+    "Next advances through all three pages; final slide has Sign UP and Login",
+    "Android system Back returns3\u21922\u21921 without exiting",
+    "Skip reaches isolated Login destination",
+    "Cold-start native launch\u2192Flutter Splash\u2192Onboarding succeeds",
+    "One Splash completion callback in the cold-start process",
+    "Final Sign UP reaches isolated REGISTER DESTINATION",
+    "Final Login reaches isolated LOGIN DESTINATION"
+  ],
+  "physical_device": false,
+  "ios_runtime": "not_available_on_Linux",
+  "screenshots": [
+    "onboarding-01-android.png",
+    "onboarding-02-after-system-back.png",
+    "onboarding-02-android.png",
+    "onboarding-03-android.png",
+    "splash-android.png"
+  ]
+}

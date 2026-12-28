@@ -75,7 +75,7 @@ class CardDetailFailure extends CardDetailState {
   final ApiFailure failure;
 }
 
-/// Single-record driver: fan out the card + its sub-resources, then optimistic
+/// Single-record driver: fan out the card + its sub-resources, then provider-confirmed
 /// pause/resume and the one-way destroy action.
 ///
 /// Created per screen (not DI-injected) because the id is screen-bound; tests
@@ -86,6 +86,10 @@ class CardDetailCubit extends Cubit<CardDetailState> {
 
   final CardsRepository _repository;
   final LoggingService _log;
+  bool Function()? isSessionActive;
+  bool get _alive => !isClosed && (isSessionActive?.call() ?? true);
+  int _request = 0;
+  bool _acting = false;
 
   CardDetailLoaded? get _current {
     final state = this.state;
@@ -93,12 +97,14 @@ class CardDetailCubit extends Cubit<CardDetailState> {
   }
 
   Future<void> load(String id) async {
+    if (!_alive) return;
+    final request = ++_request;
     if (state is! CardDetailLoaded) emit(const CardDetailLoading());
 
     // The card itself is the fatal dependency — fetch it alone so a real
     // failure message is surfaced instead of a generic one.
     final (card, cardFailure) = await _loadCard(id);
-    if (isClosed) return;
+    if (!_alive || request != _request) return;
     if (card == null) {
       emit(
         CardDetailFailure(
@@ -123,7 +129,7 @@ class CardDetailCubit extends Cubit<CardDetailState> {
       _guard('availability', () => _repository.availability(id)),
     ]);
 
-    if (isClosed) return;
+    if (!_alive || request != _request) return;
 
     // Order must match the Future.wait above: locks, merchants, categories,
     // history, transactions.
@@ -164,36 +170,29 @@ class CardDetailCubit extends Cubit<CardDetailState> {
 
   /// Pull-to-refresh: keeps current data, ignores any stale error.
   Future<void> refresh(String id) async {
+    if (!_alive) return;
     final current = _current;
     if (current == null) return load(id);
     emit(current.copyWith(clearError: true));
     await load(id);
   }
 
-  /// Pauses or resumes the card, optimistically flipping the status and
-  /// reverting if the server rejects it. Returns whether the change stuck.
+  /// Publishes only the provider-returned pause/resume state.
   Future<bool> setPaused({
     required bool paused,
     required String passcode,
   }) async {
     final current = _current;
-    if (current == null) return false;
-
-    emit(
-      current.copyWith(
-        card: current.card.copyWith(
-          status: paused ? CardStatus.paused : CardStatus.active,
-        ),
-      ),
-    );
+    if (!_alive || current == null || _acting) return false;
+    _acting = true;
 
     try {
       final updated = paused
           ? await _repository.pause(current.card.id, passcode: passcode)
           : await _repository.resume(current.card.id, passcode: passcode);
       final latest = _current;
-      if (latest != null) emit(latest.copyWith(card: updated));
-      return true;
+      if (_alive && latest != null) emit(latest.copyWith(card: updated));
+      return _alive;
     } on ApiFailure catch (failure, stackTrace) {
       _log.error(
         '[cards] ${paused ? 'pause' : 'resume'} failed',
@@ -201,10 +200,24 @@ class CardDetailCubit extends Cubit<CardDetailState> {
         stackTrace,
       );
       final latest = _current;
-      if (latest != null) {
+      if (_alive && latest != null) {
         emit(latest.copyWith(card: current.card, error: failure.message));
       }
       return false;
+    } catch (error, stack) {
+      _log.error('[cards] action failed unexpectedly', error, stack);
+      final latest = _current;
+      if (_alive && latest != null) {
+        emit(
+          latest.copyWith(
+            error:
+                'Could not confirm the card action. Refresh its status before retrying.',
+          ),
+        );
+      }
+      return false;
+    } finally {
+      _acting = false;
     }
   }
 
@@ -216,7 +229,8 @@ class CardDetailCubit extends Cubit<CardDetailState> {
     String? cancellationReason,
   }) async {
     final current = _current;
-    if (current == null) return false;
+    if (!_alive || current == null || _acting) return false;
+    _acting = true;
 
     try {
       final updated = await _repository.retire(
@@ -224,13 +238,29 @@ class CardDetailCubit extends Cubit<CardDetailState> {
         passcode: passcode,
       );
       final latest = _current;
-      if (latest != null) emit(latest.copyWith(card: updated));
-      return true;
+      if (_alive && latest != null) emit(latest.copyWith(card: updated));
+      return _alive;
     } on ApiFailure catch (failure, stackTrace) {
       _log.error('[cards] destroy failed', failure, stackTrace);
       final latest = _current;
-      if (latest != null) emit(latest.copyWith(error: failure.message));
+      if (_alive && latest != null) {
+        emit(latest.copyWith(error: failure.message));
+      }
       return false;
+    } catch (error, stack) {
+      _log.error('[cards] action failed unexpectedly', error, stack);
+      final latest = _current;
+      if (_alive && latest != null) {
+        emit(
+          latest.copyWith(
+            error:
+                'Could not confirm the card action. Refresh its status before retrying.',
+          ),
+        );
+      }
+      return false;
+    } finally {
+      _acting = false;
     }
   }
 

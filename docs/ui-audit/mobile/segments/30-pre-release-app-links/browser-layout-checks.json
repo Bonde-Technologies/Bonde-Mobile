@@ -1,0 +1,86 @@
+[
+  {
+    "actions": [
+      {
+        "height": 44,
+        "href": "/",
+        "text": "Visit website"
+      },
+      {
+        "height": 44,
+        "href": "/contact",
+        "text": "Get help"
+      }
+    ],
+    "clientWidth": 305,
+    "forms": 0,
+    "heading": "Continue with Bonde",
+    "height": 568,
+    "scrollWidth": 305,
+    "url": "http://127.0.0.1:4311/app/home",
+    "width": 320
+  },
+  {
+    "actions": [
+      {
+        "height": 44,
+        "href": "/",
+        "text": "Visit website"
+      },
+      {
+        "height": 44,
+        "href": "/contact",
+        "text": "Get help"
+      }
+    ],
+    "clientWidth": 375,
+    "forms": 0,
+    "heading": "Continue with Bonde",
+    "height": 844,
+    "scrollWidth": 375,
+    "url": "http://127.0.0.1:4311/app/home",
+    "width": 390
+  },
+  {
+    "actions": [
+      {
+        "height": 44,
+        "href": "/",
+        "text": "Visit website"
+      },
+      {
+        "height": 44,
+        "href": "/contact",
+        "text": "Get help"
+      }
+    ],
+    "clientWidth": 829,
+    "forms": 0,
+    "heading": "Continue with Bonde",
+    "height": 390,
+    "scrollWidth": 829,
+    "url": "http://127.0.0.1:4311/app/home",
+    "width": 844
+  },
+  {
+    "actions": [
+      {
+        "height": 44,
+        "href": "/",
+        "text": "Visit website"
+      },
+      {
+        "height": 44,
+        "href": "/contact",
+        "text": "Get help"
+      }
+    ],
+    "clientWidth": 1265,
+    "forms": 0,
+    "heading": "Continue with Bonde",
+    "height": 800,
+    "scrollWidth": 1265,
+    "url": "http://127.0.0.1:4311/app/home",
+    "width": 1280
+  }
+]

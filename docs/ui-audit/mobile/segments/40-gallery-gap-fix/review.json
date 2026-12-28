@@ -1,0 +1,262 @@
+{
+  "title": "Consolidated mobile gallery UI fix",
+  "date": "2026-12-27",
+  "baseline": "65df6903",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "status": "implemented_pending_user_visual_confirmation",
+  "scope": "Eight confirmed fixes plus fourteen adapted-state UI groups; one segment. Native/provider acceptance deferred by user; signing and deployment deferred.",
+  "items": [
+    {
+      "id": "FGR-001",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Removed the portrait Stack. Every Agent Card is fully visible with a 12px gap; each keeps its own navigation and masked details.",
+      "evidence": "comparisons/cards-separated.png"
+    },
+    {
+      "id": "FGR-002",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Restored pack headings to 28px/700 with a 1.0 line-height. Profile headers/rows now use their authored type without the extra compact factor. Auth 30/14px and Home 34px remain intact.",
+      "evidence": "comparisons/credit-packs.png"
+    },
+    {
+      "id": "FGR-003",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Primary/outlined actions use a 56px baseline, 16px/600 Geist labels and 28px default corners. OS text scaling grows the controls; long labels wrap instead of shrinking. Text-only actions retain a 48px minimum tap target.",
+      "evidence": "comparisons/credit-packs.png"
+    },
+    {
+      "id": "FGR-004",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Pack padding/radius are 20px/16px at every phone height. Selected and unselected packs follow the measured 127px/147px minima and 6px/16px gaps; content can grow at large text. Profile groups, rows, headers, icons and spacing use their authored reference units. Page edges are 16px.",
+      "evidence": "comparisons/credit-packs.png"
+    },
+    {
+      "id": "FGR-005",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Selected pack borders and pack labels use Brand.primary (#FF4B00). The approved splash gradient remains intact.",
+      "evidence": "comparisons/credit-packs.png"
+    },
+    {
+      "id": "FGR-006",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "The FilledButton theme now declares Geist/Inter and 16px/600 text, and checkout recovery uses BondeButton. New captures open the real PurchaseScreen, submit a synthetic passcode/confirmation, push checkout, then return and reconcile the same order without reporting success.",
+      "evidence": "comparisons/checkout-return.png"
+    },
+    {
+      "id": "FGR-007",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Phone heading base sizes adapt at narrow widths while keeping the OS TextScaler. Biometric words stay whole at 320px/200%; transaction empty states get more content width, notification tabs stack, Wallet actions reflow by available word width, and Profile toggle rows move controls below labels at large text.",
+      "evidence": "comparisons/biometrics-compact.png"
+    },
+    {
+      "id": "FGR-008",
+      "status": "implemented_pending_user_visual_confirmation",
+      "change": "Home, Wallet, transaction details and receipt amounts stay on one line with unchanged precision and OS font scaling. Oversized values have a visible horizontal scrollbar and the entire amount in semantics. Receipt exports render the complete amount independently of UI scroll position.",
+      "evidence": "comparisons/home-amount.png"
+    },
+    {
+      "id": "APP-001",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Kept the established setup/result surface and native-authoritative copy; corrected compact headings and inherited action typography.",
+      "evidence": "sweep/after/07-biometrics-results/after/face-failure-top-320x568-text200.png"
+    },
+    {
+      "id": "APP-002",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Retained matching Auth geometry, email-only login, supported OTP contracts and passcode/security copy. Shared recovery actions now wrap at full OS scale.",
+      "evidence": "sweep/after/13-passcode-success/after/handoff-retry-top-390x844.png"
+    },
+    {
+      "id": "APP-003",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Retained the approved active-BVN/explanatory-NIN banking journey, required prefilled legal fields and consent. Used the common reference-sized actions and panel treatment across receipt/timeline/recovery states.",
+      "evidence": "sweep/after/15-kyc-submission/after/accepted-top-390x844.png"
+    },
+    {
+      "id": "APP-004",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Kept accurate unavailable/stale/operational states; corrected balance display and large-text quick-action wrapping, and replaced the operation receipt’s white card/typed logo with dark receipt paper and the exported Bonde wordmark. It remains an operation record, not invented settlement proof.",
+      "evidence": "sweep/after/25-wallet-complete/after/390x844-1.0-k0-operation-receipt.png"
+    },
+    {
+      "id": "APP-005",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Kept the approved assisted AI journey and Inter heading substitute; applied shared action geometry and readable labels to service/subscription/reminder recovery. No unsupported integration is represented as available.",
+      "evidence": "sweep/after/33-service-orders-subscription-assistance/after/390-assistance-new-top.png"
+    },
+    {
+      "id": "APP-006",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Separated Agent Cards consistently. Retained capacity, merchant confirmation and secure display concealment/ownership states; shared recovery actions use the same readable button contract.",
+      "evidence": "sweep/after/22-agent-cards-complete/after/390x844-1.0-k0-cards-list-filled.png"
+    },
+    {
+      "id": "APP-007",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Retained current-review, context/rule disclosure and passcode retry semantics. Pending/approved/declined/error action layouts inherit the consistent action sizing and font fallback.",
+      "evidence": "sweep/after/23-approval-center-complete/after/390x844-1.0-k0-approval-actual-authorization-detail.png"
+    },
+    {
+      "id": "APP-008",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Reflowed large-text tabs into full-width choices; retained honest unavailable counts, read failures and permission status. Shared filled actions now have bundled fonts.",
+      "evidence": "sweep/after/24-notifications-complete/after/320x568-2.0-k0-count-unavailable.png"
+    },
+    {
+      "id": "APP-009",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Kept the dark transaction receipt and exact wordmark. Made detail/receipt amounts unbroken on screen and complete in exports; retained source status, fees, IDs and help/share ownership.",
+      "evidence": "sweep/after/26-transactions-receipts-complete/after/390x844-1.0-k0-receipt-ai_credit_purchase.png"
+    },
+    {
+      "id": "APP-010",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Restored Profile/Support group, row, icon, title and spacing tokens. Long actions wrap and large-text trailing controls move below labels; ticket states retain their real status and reply/contact behavior.",
+      "evidence": "sweep/after/34-support-ticket-contact-handoffs/after/390-ticket-open-top.png"
+    },
+    {
+      "id": "APP-011",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Kept the existing preview/crop/Save/Cancel and uncertain-upload hierarchy. Applied shared action sizing and Profile geometry without adding a new picker design or auto-saving media.",
+      "evidence": "sweep/after/37-profile-media-avatar/after/390-preview.png"
+    },
+    {
+      "id": "APP-012",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Used the same component geometry for dark/light/System settings and regional/preference feedback; reflowed large-text toggle rows. Kept denied/unregistered push and uncertain-save explanations truthful.",
+      "evidence": "sweep/after/38-profile-appearance-preferences/after/390-settings-light.png"
+    },
+    {
+      "id": "APP-013",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Matched measured pack tokens, selected/unselected minima and spacing; preserved actual entitlement/fee data and per-credit arithmetic. Pending/history/manual-renewal/unsupported-card states retain the established billing feedback pattern.",
+      "evidence": "billing/after/390-packs.png"
+    },
+    {
+      "id": "APP-014",
+      "status": "ready_for_user_visual_confirmation",
+      "change": "Added visible navigation scrollbars at large text and automatically reveals the selected destination on open/change. Kept complete labels, actual OS scaling and normal Figma navigation at standard text; rechecked short, notched, keyboard and wide layouts.",
+      "evidence": "sweep/after/28-mobile-integration-signoff/after/320x568-2.0-k0-home.png"
+    },
+    {
+      "id": "VAL-001",
+      "status": "deferred_by_user_ui_only",
+      "scope": "Physical Android and iOS: actual safe areas, keyboards, font/glyph fallback, text scaling, TalkBack/VoiceOver order and labels, contrast/focus/tap targets, photo/microphone/notification/biometric prompts and share destinations. Widget fixtures cannot close this gate."
+    },
+    {
+      "id": "VAL-002",
+      "status": "deferred_by_user_ui_only",
+      "scope": "Verify forward/back/cancel, tab restoration, lock/unlock, background/cover/return, app kill/relaunch, account replacement and read-only destination recovery with actual device persistence. Keep mutation replay blocked. Signed public OS-link delivery remains deferred under DEF-003."
+    },
+    {
+      "id": "VAL-003",
+      "status": "deferred_by_user_ui_only",
+      "scope": "Using authorized test accounts, confirm real OTP delivery/expiry/resend, phone/email change handling, native enrollment consistency and server persistence. Do not grant permissions, enroll a physical biometric or mutate a real account as part of this review."
+    },
+    {
+      "id": "VAL-004",
+      "status": "deferred_by_user_ui_only",
+      "scope": "Verify the approved consent/banking/card setup, observed merchant identity and binding evidence, provider display readiness/concealment/timeout and correct return with authorized sandbox fixtures/accounts. Current screenshots do not establish real provider success or chosen-candidate identity metadata."
+    },
+    {
+      "id": "VAL-005",
+      "status": "deferred_by_user_ui_only",
+      "scope": "With explicit authorization and suitable sandbox accounts, validate catalogue entitlements, disabled methods, fees/accepted amount, idempotent retry, pending/unknown/status/cancel races, paid-through/cancelled renewal, refund/reversal and exact receipt ownership. No real or consequential financial transaction is authorized by this checklist."
+    },
+    {
+      "id": "VAL-006",
+      "status": "deferred_by_user_ui_only",
+      "scope": "Verify saved preferences and disk/network failures across account changes, actual push registration/removal/delivery, avatar upload/link/cache recovery, service/reminder scheduling and Support create/reply/status persistence. Simulated acknowledgments and local toggle values are not delivery/persistence proof."
+    },
+    {
+      "id": "DEF-001",
+      "status": "deferred",
+      "scope": "Android release signing fingerprint and Apple team/app prefix/provisioning identity remain deferred. Do not create, inspect or publish release identities in this review."
+    },
+    {
+      "id": "DEF-002",
+      "status": "deferred",
+      "scope": "Publication of assetlinks/AASA and website/app changes or deployment remain deferred. Retain the prepared www.usebonde.com read-only routes and website fallback."
+    },
+    {
+      "id": "DEF-003",
+      "status": "deferred",
+      "scope": "Signed-device app-link acceptance, store setup/publication and production rollout remain deferred, dependent on DEF-001/002 and explicit future instruction. A dev/debug build is not release sign-off."
+    }
+  ],
+  "measurements": {
+    "auth_390_1x": {
+      "headingFont": 30.0,
+      "subtitleFont": 14.0,
+      "headingLineHeightMultiplier": 1.2,
+      "subtitleLineHeightMultiplier": 1.5,
+      "actionHeight": 56.0
+    },
+    "home_390_1x": {
+      "balanceFont": 34.0,
+      "cardHeight": 144.0
+    },
+    "packs_390_1.0x": {
+      "headingFontBeforeOSTextScaling": 28.0,
+      "renderedContinueHeight": 56.0,
+      "continueFontBeforeOSTextScaling": 16.0,
+      "cardRadius": 16.0,
+      "unselectedCardHeight": 147.0,
+      "cardWidth": 358.0,
+      "cardPadding": 20.0,
+      "dsW16": 14.4,
+      "dsSp24": 21.6,
+      "selectedBorderArgb": "ffff4b00",
+      "selectedCardHeight": 127.0
+    },
+    "packs_320_2.0x": {
+      "headingFontBeforeOSTextScaling": 28.0,
+      "renderedContinueHeight": 72.0,
+      "continueFontBeforeOSTextScaling": 16.0,
+      "cardRadius": 16.0,
+      "unselectedCardHeight": 309.0,
+      "cardWidth": 288.0,
+      "cardPadding": 20.0,
+      "dsW16": 11.815384615384616,
+      "dsSp24": 17.723076923076924,
+      "selectedBorderArgb": "ffff4b00",
+      "selectedCardHeight": 289.0
+    }
+  },
+  "counts": {
+    "fixes_implemented": 8,
+    "visual_confirmation_groups": 14,
+    "native_provider_groups_deferred_by_user": 6,
+    "release_groups_deferred": 3,
+    "gallery_images": 6564,
+    "gallery_paired_images": 6552
+  },
+  "historical_findings_preserved": 499,
+  "signing": "deferred",
+  "deployment": "deferred",
+  "checks": {
+    "full_regression": "passed",
+    "full_regression_report": "checks/full-final-tests.log",
+    "full_regression_passed": 2147,
+    "conditional_skips": 2,
+    "final_amount_home_ui": "101 passed",
+    "final_wallet_reflow": "60 passed",
+    "receipt_export_layout": "4 passed",
+    "protected_checkout_return": "11 configurations passed in 101 successful billing/capture cases",
+    "billing_diagnostic": "The initial collection had 101 successful flow/capture cases and one measurement-recorder map-type failure. The corrected recorder and exact surface assertions pass in checks/final-measurements.log.",
+    "figma_measurements": "1 passed; includes 28/16/56px type/action,20/16px padding/radius,358px width,127/147px surfaces and #FF4B00 outline",
+    "analyzer": "one existing info at test/helpers/avatar_fixture.dart:6; no new diagnostics",
+    "debug_build": "passed",
+    "debug_build_report": "checks/debug-build-wallet-final.log",
+    "gallery_script_syntax": "node --check passed",
+    "historical_findings": "499 objects identical to 65df6903",
+    "capture_corrections": "Legacy Profile fixture archived/current replay verified in all 11 configurations; reminder helper output corrected and 44 historical PNGs restored; four Support focus-timing captures pass targeted reruns."
+  },
+  "visual_review": {
+    "standard_entries": 617,
+    "standard_contact_sheets": 21,
+    "compact_samples": 76,
+    "compact_contact_sheets": 3,
+    "scope": "All contact sheets inspected and selected concerns checked at full resolution. The entire 6564-image index is not a claim of individual pixel certification against exact Figma frames. Final Wallet images and its 60-case target verification include the later word-aware action reflow."
+  }
+}

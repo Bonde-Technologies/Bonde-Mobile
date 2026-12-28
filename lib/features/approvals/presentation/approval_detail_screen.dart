@@ -1,83 +1,198 @@
-import 'package:bonde/core/di/di.dart';
-import 'package:bonde/core/services/logging_service.dart';
-import 'package:bonde/core/services/ui_feedback_service.dart';
-import 'package:bonde/core/theme/app_palette.dart';
-import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_refreshable.dart';
-import 'package:bonde/core/widgets/bonde_scaffold.dart';
-import 'package:bonde/core/widgets/bonde_screen_background.dart';
-import 'package:bonde/core/widgets/bonde_snackbar.dart';
-import 'package:bonde/core/widgets/bonde_status_chip.dart';
-import 'package:bonde/core/widgets/error_view.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../finance/finance_confirmation.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/di/di.dart';
+import '../../../core/router/app_routes.dart';
+import '../../../core/services/logging_service.dart';
+import '../../../core/services/ui_feedback_service.dart';
+import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/date_helpers.dart';
+import '../../../core/widgets/bonde_refreshable.dart';
+import '../../../core/widgets/bonde_snackbar.dart';
 import '../approval_detail_cubit.dart';
 import '../data/approval_item.dart';
 import '../data/approvals_repository.dart';
+import 'approval_action_owner.dart';
 import 'widgets/approval_action_buttons.dart';
+import 'widgets/approval_ai_recommendation_card.dart';
 import 'widgets/approval_avatar.dart';
+import 'widgets/approval_design.dart';
 import 'widgets/approval_payment_details_card.dart';
 import 'widgets/approval_skeletons.dart';
 import 'widgets/approval_status_banner.dart';
 
-/// Approval Detail: the four flows (purchase / subscription / renewal /
-/// security review) rendered from the transaction's real fields, with a
-/// reusable banner, AI recommendation, payment details and the decision
-/// controls. Decisions are optimistic; a failed `PATCH` reverts to the
-/// pre-decision record and surfaces the error via snackbar.
 class ApprovalDetailScreen extends StatefulWidget {
   const ApprovalDetailScreen({super.key, required this.approvalId, this.cubit});
-
   final String approvalId;
   final ApprovalDetailCubit? cubit;
-
   @override
   State<ApprovalDetailScreen> createState() => _ApprovalDetailScreenState();
 }
 
-class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
-  late final ApprovalDetailCubit _cubit;
-  bool _isApproving = false;
-  bool _isDeclining = false;
-
+class _ApprovalDetailScreenState extends State<ApprovalDetailScreen>
+    with WidgetsBindingObserver {
+  late ApprovalDetailCubit _cubit;
+  late ApprovalSessionLease _lease;
+  StreamSubscription<dynamic>? _sessionChanges;
+  Timer? _expiry;
+  bool _busy = false, _approve = false, _retired = false;
   @override
   void initState() {
     super.initState();
+    _lease = ApprovalSessionLease(context);
     _cubit =
         widget.cubit ??
         ApprovalDetailCubit(
           getIt<ApprovalsRepository>(),
           getIt<LoggingService>(),
         );
-    _cubit.load(widget.approvalId);
+    _cubit.isSessionActive = () => _lease.active;
+    _sessionChanges = _lease.changes?.listen((_) {
+      if (!_lease.active && mounted) setState(() => _retired = true);
+    });
+    unawaited(_cubit.load(widget.approvalId));
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _expiry?.cancel();
+    _sessionChanges?.cancel();
+    if (widget.cubit == null) unawaited(_cubit.close());
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        mounted &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      unawaited(_cubit.load(widget.approvalId));
+    }
   }
 
   Future<void> _handleDecision({required bool approve}) async {
-    final passcode = await confirmFinance(context);
-    if (!mounted || passcode == null) return;
+    if (_busy || !_lease.active) return;
+    final state = _cubit.state;
+    if (state is! ApprovalDetailLoaded ||
+        state.item.status != ApprovalStatus.pending) {
+      return;
+    }
+    final owner = ApprovalActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
     setState(() {
-      if (approve) {
-        _isApproving = true;
-      } else {
-        _isDeclining = true;
+      _busy = true;
+      _approve = approve;
+    });
+    try {
+      final item = state.item;
+      final code = await confirmOwnedApprovalAction(
+        context,
+        owner,
+        reason:
+            '${approve ? 'Allow one matching merchant retry for' : 'Decline'} ${item.title}, ${item.amountDisplay}. Approval does not complete payment.',
+      );
+      if (!mounted || !owner.active || code == null) return;
+      final ok = await withApprovalAction(
+        owner,
+        () => _cubit.decide(approve: approve, passcode: code),
+      );
+      if (!owner.active) return;
+      if (ok) {
+        getIt<UiFeedbackService>().showSnackBar(
+          approve
+              ? 'Approval recorded. Payment is not completed here. Check the merchant outcome and recorded retry window.'
+              : 'Approval declined.',
+          type: FeedbackType.success,
+        );
       }
-    });
-    final ok = await _cubit.decide(approve: approve, passcode: passcode);
-    if (!mounted) return;
-    getIt<UiFeedbackService>().showSnackBar(
-      ok
-          ? (approve
-                ? 'Retry this purchase at the merchant within five minutes.'
-                : 'Approval declined.')
-          : 'Could not record the decision.',
-      type: ok ? FeedbackType.success : FeedbackType.error,
-    );
-    setState(() {
-      _isApproving = false;
-      _isDeclining = false;
-    });
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _reviewRules(ApprovalItem item) async {
+    if (_busy || !_lease.active || item.cardId == null) return;
+    final owner = ApprovalActionOwner(context);
+    if (!owner.active) {
+      owner.dispose();
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final proceed = await owner.navigate<bool>(
+        () => showModalBottomSheet<bool>(
+          context: context,
+          isScrollControlled: true,
+          builder: (sheet) => Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(sheet).bottom,
+            ),
+            child: SafeArea(
+              top: false,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Review card rules',
+                      style: approvalType(20, weight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Changes apply to the card rules. This request’s merchant and amount stay unchanged. Return here and refresh before deciding.',
+                      style: approvalType(14, color: Brand.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 20),
+                    ApprovalButton(
+                      label: 'Continue to card rules',
+                      primary: true,
+                      pill: true,
+                      onPressed: () => Navigator.pop(sheet, true),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => Navigator.pop(sheet, false),
+                      child: const Text('Cancel'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      if (!mounted || !owner.active || proceed != true) return;
+      await owner.navigate<Object?>(
+        () => context.push(AppRoutes.editCardRules.withArg(item.cardId!)),
+      );
+      if (owner.active) await _cubit.load(widget.approvalId);
+    } finally {
+      owner.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _schedule(ApprovalItem item) {
+    _expiry?.cancel();
+    final end = item.approvalExpiresAt;
+    if (item.status == ApprovalStatus.approved &&
+        end != null &&
+        end.isAfter(DateTime.now())) {
+      _expiry = Timer(end.difference(DateTime.now()), () {
+        if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+          unawaited(_cubit.load(widget.approvalId));
+        }
+      });
+    }
   }
 
   @override
@@ -85,340 +200,225 @@ class _ApprovalDetailScreenState extends State<ApprovalDetailScreen> {
     value: _cubit,
     child: BlocConsumer<ApprovalDetailCubit, ApprovalDetailState>(
       listener: (context, state) {
-        if (state is ApprovalDetailLoaded && state.error != null) {
-          getIt<UiFeedbackService>().showSnackBar(
-            state.error!,
-            type: FeedbackType.error,
-          );
+        if (state is ApprovalDetailLoaded) {
+          _schedule(state.item);
+          if (state.error != null &&
+              ModalRoute.of(context)?.isCurrent == true) {
+            getIt<UiFeedbackService>().showSnackBar(
+              state.error!,
+              type: FeedbackType.error,
+            );
+          }
         }
       },
-      builder: (context, state) {
-        final item = switch (state) {
-          ApprovalDetailLoaded(:final item) => item,
-          _ => null,
-        };
-
-        return BondeScaffold(
-          title: item?.screenTitle ?? 'Approval',
-          centerTitle: true,
-          background: const BondeBlurBackground(),
-          body: switch (state) {
-            ApprovalDetailInitial() ||
-            ApprovalDetailLoading() => const ApprovalDetailSkeleton(),
-            ApprovalDetailFailure(:final failure) => ErrorView(
-              message: failure.message,
-              onRetry: () => _cubit.load(widget.approvalId),
-            ),
-            ApprovalDetailLoaded(:final item) => _buildContent(item),
-          },
-        );
-      },
+      builder: (context, state) => ApprovalScaffold(
+        title: state is ApprovalDetailLoaded
+            ? state.item.screenTitle
+            : 'Approval',
+        body: _retired
+            ? const SingleChildScrollView(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'Your session changed. Reopen this approval from Approval Center.',
+                ),
+              )
+            : switch (state) {
+                ApprovalDetailInitial() ||
+                ApprovalDetailLoading() => const ApprovalDetailSkeleton(),
+                ApprovalDetailFailure(:final failure) => ApprovalFailureView(
+                  message: failure.message,
+                  onRetry: () => _cubit.load(widget.approvalId),
+                ),
+                ApprovalDetailLoaded(:final item) => _content(item),
+              },
+      ),
     ),
   );
-
-  Widget _buildContent(ApprovalItem item) => BondeRefreshable(
+  Widget _content(ApprovalItem item) => BondeRefreshable(
     onRefresh: () => _cubit.load(widget.approvalId),
-    padding: EdgeInsets.fromLTRB(
-      context.dsW(20),
-      context.dsH(12),
-      context.dsW(20),
-      context.dsH(24),
-    ),
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        if (item.kind == ApprovalKind.renewal)
+      children: [
+        if (item.status == ApprovalStatus.pending &&
+            (item.kind == ApprovalKind.renewal || item.thresholdWarning)) ...[
+          ApprovalStatusBanner(
+            variant: item.thresholdWarning
+                ? ApprovalBannerVariant.security
+                : ApprovalBannerVariant.renewal,
+            title: item.thresholdWarning
+                ? 'Purchase approval required'
+                : 'Upcoming Renewal',
+            subtitle: item.thresholdWarning
+                ? 'Review this request and verify with your transaction passcode.'
+                : item.renewalText ?? 'Next billing date was not supplied.',
+          ),
+          const SizedBox(height: 12),
+        ],
+        _hero(item),
+        const SizedBox(height: 12),
+        if (item.kind == ApprovalKind.subscription &&
+            item.recurringEstimate != null) ...[
           ApprovalStatusBanner(
             variant: ApprovalBannerVariant.renewal,
-            title: 'Upcoming Renewal',
+            title: 'Recurring cost estimate',
             subtitle:
-                item.renewalText ?? 'Your subscription renews automatically.',
+                '${item.recurringEstimate!}. This estimate does not confirm a scheduled charge.',
           ),
-        if (item.kind == ApprovalKind.securityReview)
-          const ApprovalStatusBanner(
-            variant: ApprovalBannerVariant.security,
-            title: 'Purchase approval required',
-            subtitle: 'Verification required for approval.',
-          ),
-        if (item.kind == ApprovalKind.renewal ||
-            item.kind == ApprovalKind.securityReview)
-          SizedBox(height: context.dsH(12)),
-        _ApprovalDetailHeader(item),
-        SizedBox(height: context.dsH(20)),
-        if (item.recurringEstimate case final estimate?) ...<Widget>[
-          _RecurringEstimateCard(estimate),
-          SizedBox(height: context.dsH(12)),
+          const SizedBox(height: 12),
         ],
-        if (item.riskFactors.isNotEmpty) ...<Widget>[
-          _RiskFactorsCard(item.riskFactors),
-          SizedBox(height: context.dsH(12)),
-        ],
-        Text(
-          item.notes ??
-              'Approve to allow one matching merchant retry within five minutes.',
-        ),
-        SizedBox(height: context.dsH(12)),
-        ApprovalPaymentDetailsCard(rows: _paymentRows(item)),
-        SizedBox(height: context.dsH(20)),
-        if (item.status == ApprovalStatus.pending)
-          ApprovalActionButtons(
-            item: item,
-            isApproving: _isApproving,
-            isDeclining: _isDeclining,
-            onApprove: () => _handleDecision(approve: true),
-            onDecline: () => _handleDecision(approve: false),
-          )
-        else
-          _DecisionChip(item.status),
-      ],
-    ),
-  );
-
-  List<ApprovalDetailRow> _paymentRows(ApprovalItem item) {
-    final rows = <ApprovalDetailRow>[
-      (label: 'Card to charge', value: item.cardLabel ?? '—'),
-      (label: 'Category', value: item.categoryLabel),
-    ];
-    if (item.kind != ApprovalKind.purchase) {
-      rows.add((label: 'Billing cycle', value: item.billingTag));
-    }
-    if (item.kind == ApprovalKind.renewal) {
-      rows.add((label: 'Active since', value: item.activeSinceText ?? '—'));
-      rows.add((label: 'Total spent', value: item.totalSpentText ?? '—'));
-    }
-    rows.add((label: 'Amount due', value: item.amountDisplay));
-    return rows;
-  }
-}
-
-class _RecurringEstimateCard extends StatelessWidget {
-  const _RecurringEstimateCard(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(14)),
-    decoration: BoxDecoration(
-      color: Brand.bannerOrangeFill,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-      border: Border.all(color: Brand.bannerOrangeBorder),
-    ),
-    child: Row(
-      children: <Widget>[
-        Container(
-          width: context.dsR(40),
-          height: context.dsR(40),
-          decoration: BoxDecoration(
-            color: Brand.primary.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(context.dsR(12)),
-          ),
-          child: Icon(
-            Icons.repeat_rounded,
-            color: Brand.primary,
-            size: context.dsW(20),
-          ),
-        ),
-        SizedBox(width: context.dsW(12)),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                'Recurring Charge Scheduled',
-                style: TextStyle(
-                  color: Brand.onSurface,
-                  fontSize: context.dsSp(13),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              SizedBox(height: context.dsH(3)),
-              Text(
-                text,
-                style: TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(12),
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// Yellow-toned callout listing what looks unusual about a flagged
-/// security-review transaction.
-class _RiskFactorsCard extends StatelessWidget {
-  const _RiskFactorsCard(this.factors);
-
-  final List<String> factors;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(context.dsW(14)),
-    decoration: BoxDecoration(
-      color: Brand.bannerYellowFill,
-      borderRadius: BorderRadius.circular(context.dsR(16)),
-      border: Border.all(color: Brand.bannerYellowBorder),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Icon(
-              Icons.shield_outlined,
-              size: context.dsW(18),
-              color: Brand.bannerYellowIcon,
+        if (item.thresholdWarning) ...[
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1B1B1D),
+              borderRadius: BorderRadius.circular(16),
             ),
-            SizedBox(width: context.dsW(8)),
-            Flexible(
-              child: Text(
-                'Why does this purchase need approval?',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Brand.bannerYellowIcon,
-                  fontSize: context.dsSp(13),
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: context.dsH(10)),
-        for (final factor in factors)
-          Padding(
-            padding: EdgeInsets.only(top: context.dsH(6)),
-            child: Row(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.only(top: context.dsR(5)),
-                  child: Icon(
-                    Icons.circle,
-                    size: context.dsR(5),
-                    color: Brand.onSurfaceVariant,
+              children: [
+                Text(
+                  'Why does this purchase need approval?',
+                  style: approvalType(
+                    13,
+                    color: Brand.bannerYellowIcon,
+                    weight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(width: context.dsW(8)),
-                Expanded(
-                  child: Text(
+                const SizedBox(height: 8),
+                for (final factor in item.riskFactors)
+                  Text(
                     factor,
-                    style: TextStyle(
-                      color: Brand.onSurfaceVariant,
-                      fontSize: context.dsSp(13),
-                      height: 1.45,
-                    ),
+                    style: approvalType(13, color: Brand.onSurfaceVariant),
                   ),
-                ),
               ],
             ),
           ),
+          const SizedBox(height: 12),
+        ],
+        ApprovalAiRecommendationCard(
+          recommendation: item.status == ApprovalStatus.pending
+              ? '${item.aiRecommendation}\n\n${item.notes?.trim().isNotEmpty == true ? item.notes! : item.decisionSummary}'
+              : item.decisionSummary,
+        ),
+        const SizedBox(height: 12),
+        ApprovalPaymentDetailsCard(rows: _rows(item)),
+        const SizedBox(height: 12),
+        if (item.status == ApprovalStatus.pending) ...[
+          Text(
+            'Both decisions require your transaction passcode. Approval permits one matching merchant retry within five minutes and does not complete payment.',
+            style: approvalType(12, color: Brand.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          ApprovalActionButtons(
+            item: item,
+            isApproving: _busy && _approve,
+            isDeclining: _busy && !_approve,
+            onApprove: () => _handleDecision(approve: true),
+            onDecline: () => _handleDecision(approve: false),
+            onModify: item.cardId == null ? null : () => _reviewRules(item),
+          ),
+          if (item.cardId == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                'Card rules are unavailable because this request does not include a card reference.',
+                style: approvalType(12, color: Brand.onSurfaceVariant),
+              ),
+            ),
+        ] else ...[
+          Text(
+            item.status.name.toUpperCase(),
+            textAlign: TextAlign.center,
+            style: approvalType(
+              14,
+              color: item.status == ApprovalStatus.approved
+                  ? Brand.success
+                  : Brand.error,
+              weight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.decisionSummary,
+            style: approvalType(13, color: Brand.onSurfaceVariant),
+          ),
+          const SizedBox(height: 8),
+          ApprovalButton(
+            label: 'Refresh status',
+            onPressed: () => _cubit.load(widget.approvalId),
+          ),
+        ],
       ],
     ),
   );
-}
-
-/// Header of the approval detail screen: avatar, title, subtitle, amount and
-/// billing tag.
-class _ApprovalDetailHeader extends StatelessWidget {
-  const _ApprovalDetailHeader(this.item);
-
-  final ApprovalItem item;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    children: <Widget>[
-      ApprovalAvatar(
-        letter: item.avatarLetter,
-        seed: item.avatarSeed,
-        size: context.dsR(56),
-      ),
-      SizedBox(height: context.dsH(14)),
-      Text(
-        item.title,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Brand.onSurface,
-          fontSize: context.dsSp(20),
-          fontWeight: FontWeight.w700,
+  Widget _hero(ApprovalItem item) => Container(
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      color: const Color(0xFF1B1B1D),
+      borderRadius: BorderRadius.circular(24),
+      border: Border.all(color: Colors.white.withValues(alpha: .08)),
+    ),
+    child: Column(
+      children: [
+        ApprovalAvatar(
+          letter: item.avatarLetter,
+          seed: item.avatarSeed,
+          size: 40,
         ),
-      ),
-      SizedBox(height: context.dsH(4)),
-      Text(
-        item.subtitleText,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Brand.onSurfaceVariant,
-          fontSize: context.dsSp(14),
+        const SizedBox(height: 12),
+        Text(
+          item.title,
+          textAlign: TextAlign.center,
+          style: approvalType(16, weight: FontWeight.w600),
         ),
-      ),
-      SizedBox(height: context.dsH(10)),
-      Text.rich(
-        TextSpan(
-          text: item.amountDisplay,
-          style: TextStyle(
-            color: Brand.onSurface,
-            fontSize: context.dsSp(30),
-            fontWeight: FontWeight.w800,
+        const SizedBox(height: 6),
+        Text(
+          item.subtitleText,
+          textAlign: TextAlign.center,
+          style: approvalType(12, color: Brand.onSurfaceVariant),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          '${item.amountDisplay}${item.billingPeriod}',
+          textAlign: TextAlign.center,
+          style: approvalType(30, weight: FontWeight.w900),
+        ),
+        if (item.frequency == ApprovalFrequency.oneTime) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF29292B),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              'ONE-TIME PURCHASE',
+              style: approvalType(10, color: Brand.onSurfaceVariant),
+            ),
           ),
-          children: <InlineSpan>[
-            if (item.billingPeriod.isNotEmpty)
-              TextSpan(
-                text: item.billingPeriod,
-                style: TextStyle(
-                  color: Brand.onSurfaceVariant,
-                  fontSize: context.dsSp(16),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-          ],
-        ),
-      ),
-      SizedBox(height: context.dsH(10)),
-      Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.dsW(10),
-          vertical: context.dsH(3),
-        ),
-        decoration: BoxDecoration(
-          color: Brand.secondary.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(context.dsR(6)),
-          border: Border.all(color: Brand.secondary.withValues(alpha: 0.4)),
-        ),
-        child: Text(
-          item.billingTag,
-          style: TextStyle(
-            color: Brand.secondary,
-            fontSize: context.dsSp(11),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    ],
+        ],
+      ],
+    ),
   );
-}
-
-/// Read-only status chip shown once a decision has been recorded.
-class _DecisionChip extends StatelessWidget {
-  const _DecisionChip(this.status);
-
-  final ApprovalStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final (String label, Color color) = switch (status) {
-      ApprovalStatus.pending => ('PENDING', Brand.secondary),
-      ApprovalStatus.approved => ('APPROVED', Brand.success),
-      ApprovalStatus.declined => ('DECLINED', Brand.error),
-    };
-
-    return Center(
-      child: BondeStatusChip(label: label, color: color),
-    );
-  }
+  List<ApprovalDetailRow> _rows(ApprovalItem item) => [
+    (label: 'Card to charge', value: item.cardLabel ?? 'Not supplied'),
+    (label: 'Transaction type', value: item.categoryLabel),
+    if (item.kind == ApprovalKind.subscription &&
+        item.nextOccurrenceDate != null)
+      (
+        label: 'Next billing date',
+        value: DateHelpers.short(item.nextOccurrenceDate!),
+      ),
+    if (item.kind == ApprovalKind.renewal) ...[
+      (label: 'Card created', value: item.activeSinceText ?? 'Not supplied'),
+      (label: 'Total card spend', value: item.totalSpentText ?? 'Not supplied'),
+    ],
+    (label: 'Request amount', value: item.amountDisplay),
+    if (item.approvalExpiresAt != null)
+      (
+        label: 'Recorded retry-window end',
+        value: DateHelpers.full(item.approvalExpiresAt!),
+      ),
+  ];
 }

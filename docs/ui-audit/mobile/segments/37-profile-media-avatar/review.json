@@ -1,0 +1,125 @@
+{
+  "title": "Profile media and avatar handoffs",
+  "local_date": "2026-12-27",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "baseline": "077dfa5",
+  "status": "implemented_pending_visual_native_storage_review_with_reference_exceptions",
+  "canonical_findings": 487,
+  "prior_objects_preserved": 484,
+  "new_findings": [
+    "PRF-047",
+    "PRF-048",
+    "PRF-049"
+  ],
+  "followups": [
+    "PRF-040",
+    "PRF-041"
+  ],
+  "references": [
+    {
+      "name": "Edit profile",
+      "node": "1761:21684",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1761-21684",
+      "size": [
+        390,
+        847
+      ],
+      "scope": "Exact owning avatar-entry reference;390px fixed width,847px minimum height,radius16,#141313."
+    },
+    {
+      "name": "Edit Profile -2",
+      "node": "1761:22725",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1761-22725",
+      "size": [
+        390,
+        847.36
+      ],
+      "scope": "Related name-edit sheet,not a photo-editor design."
+    }
+  ],
+  "captures": {
+    "before": 11,
+    "after": 110,
+    "configurations": 11,
+    "manifest": "capture-manifest.json",
+    "gallery": "review.html",
+    "scope": "Actual archived/current Flutter widgets;generated geometric photo;fake API/storage. Complete viewport files,not mockup images. Before has no legacy editor. Insets simulated;no native keyboard/status bars."
+  },
+  "checks": {
+    "baseline-regressions": {
+      "log": "checks/baseline-regressions.log",
+      "last_line": "00:02 +3: All tests passed!",
+      "expected": "Three passing assertions reproduce original gaps: small target,immediate signing without Save,and native-pause retirement. No compile/load failure."
+    },
+    "affected-tests": {
+      "log": "checks/affected-tests.log",
+      "last_line": "00:56 +418: All tests passed!",
+      "scope": "All Profile,Home and core/router tests;includes new media/repository and Home account-refresh regressions. Suite counts overlap captures;do not sum."
+    },
+    "analysis": {
+      "log": "checks/analysis.log",
+      "last_line": "No issues found! (ran in 3.5s)"
+    },
+    "android-build": {
+      "log": "checks/android-build.log",
+      "last_line": "✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk"
+    },
+    "captures-before": {
+      "log": "checks/captures-before.log",
+      "last_line": "00:03 +11: All tests passed!"
+    },
+    "captures-after": {
+      "log": "checks/captures-after.log",
+      "last_line": "01:23 +110: All tests passed!"
+    }
+  },
+  "source_sha256": {
+    "lib/features/profile/data/avatar_image.dart": "067c8cd1e5905a2a83b0ac865a71c730d690e4e2be445dfbc125c1cc2ed55db1",
+    "lib/features/profile/data/profile_repository.dart": "457d7413fe1ee1ff42700ad28dc0ce909c604d35098295a50aa18871c584e5fb",
+    "lib/features/profile/presentation/avatar_editor.dart": "80df64a2d52fb02d83569d60e0fa4f803d6167080fb8625262bd9c87f589d2eb",
+    "lib/features/profile/presentation/profile_avatar.dart": "3bef90ab1c3b1ad0b58e69e8e240ebdb079dd1502eba755109c951f768438b0a",
+    "lib/features/profile/presentation/profile_media_lease.dart": "fb8416d4310b6231e6cf176f3837612a42b82283a06b0c000478e5789e889e68",
+    "lib/features/profile/presentation/profile_screen.dart": "d64573aae95cbf84496999cf9a0f08e67c7ace073dfc50f670af81aa856cd17e",
+    "lib/features/home/presentation/home_cubit.dart": "7198829efa43ac810e6fab0c94133fdf5c9f93f9d016238bbdcf35fdca18b67d",
+    "test/features/profile/avatar_handoff_test.dart": "53ccf3b9913fd933a831fa027592696252570a288a478ea28f4d747a2755216d",
+    "test/features/profile/avatar_upload_test.dart": "addd9169ddf44bbb2002646e7a95ed73e5a85673c115687135cc6abf884e5b54",
+    "test/features/home/home_cubit_test.dart": "80c9ab251dbcbed7dbf6d0b87162acfd4df83c2da8810f882b650c6818c50217",
+    "test/helpers/avatar_fixture.dart": "d926b09dec98e21259005e6a64471a579694f8962b3d64f75578c4beaefc7321"
+  },
+  "harness_sha256": {
+    "harness/baseline_regressions_test.dart": "3e2ba0e324cf508b0ab1a46d3af2acdef4905de74d4135f837b9a0424d48b0eb",
+    "harness/capture_before_test.dart": "e67072b3599cbac7a155a1b2247046dafe497595a19f89484589cc2a97bf2805",
+    "harness/capture_current_test.dart": "afd324c5440201d09e9561fcefc4ba39213a65e2182ad1f83ea08d526f96f95f"
+  },
+  "reference_sha256": {
+    "reference/edit-profile-figma.jpg": "8652862b54f74c9cea3aa2ddc1df61a2bbc9c479b15d84a35cff5c081c234fdd",
+    "reference/edit-profile-inspector.txt": "7701ea18f8f7371b131ba9748b985485c9c9a51c2bb12025dc401732ff03224f",
+    "reference/profile-entry-figma.jpg": "eddda9a982dd9bf08e1133fbf7deec73c2b8cae13584aa262b651ab15d35c537",
+    "reference/profile-entry-inspector.txt": "59a758df46afc8c16fa8d93cc0467037c7d56de075208d2b65b31eea930dfd3b"
+  },
+  "acceptance_open": [
+    "User visual review and dedicated media-editor designs",
+    "Physical Android/iOS native gallery,permissions,format/orientation/crop quality and device lock policies",
+    "Process-restart/lost-picker handling:reopen and reselect;no automatic adoption",
+    "Public avatar storage,auth metadata synchronization,real upload failures and orphan cleanup",
+    "Remaining Settings/billing C02 scope and C03/C04/C05 gates",
+    "INT-009 signing,association hosting/deployment and native OS delivery remain deferred"
+  ],
+  "reproduction_commands": {
+    "before": "flutter test docs/ui-audit/mobile/segments/37-profile-media-avatar/harness/capture_before_test.dart --dart-define=PHASE=before",
+    "after": "flutter test docs/ui-audit/mobile/segments/37-profile-media-avatar/harness/capture_current_test.dart",
+    "baseline": "flutter test docs/ui-audit/mobile/segments/37-profile-media-avatar/harness/baseline_regressions_test.dart",
+    "affected": "flutter test test/features/profile test/features/home test/core/router",
+    "analysis": "flutter analyze lib test/features/profile test/features/home",
+    "debug_build": "flutter build apk --debug --flavor dev"
+  },
+  "next": "Profile appearance and preference handoffs: inspect Theme, language, currency and notification/security preference ownership, persistence, errors and return against the available Figma Settings patterns. Identify confirmed gaps and native/product exceptions before implementing. This proposed next segment has not been started.",
+  "signing_verification": "deferred",
+  "deployment": "deferred",
+  "real_uploads": false,
+  "development_apk": {
+    "path": "/home/pappy-coder/Projects/bonde/Bonde-Mobile/build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "56df5bd5ae0d9588b4e34b73488e3f8fa0e86f123b32540aaf606e171a90b1c8",
+    "bytes": 253097821
+  }
+}

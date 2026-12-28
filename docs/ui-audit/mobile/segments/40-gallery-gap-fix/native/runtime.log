@@ -1,0 +1,6 @@
+--------- beginning of main
+12-27 21:21:34.292 10689 10916 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-27 21:21:35.397 10689 10924 I flutter : The Dart VM service is listening on http://127.0.0.1:34439/aec0y7QRJmI=/
+12-27 21:21:49.781 10689 10689 I flutter : GAP40_NATIVE secure_storage_round_trip=true
+12-27 21:21:50.023 10689 10689 I flutter : GAP40_NATIVE preferences_round_trip=true
+12-27 21:21:50.172 10689 10689 I flutter : GAP40_NATIVE capability_ready=false issue=notReady

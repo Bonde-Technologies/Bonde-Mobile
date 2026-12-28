@@ -1,0 +1,33 @@
+{
+  "baseline": "c6ce70d",
+  "findings": [
+    {
+      "id": "PRF-050",
+      "area": "Preference writes lack persistent confirmation and read-only recovery",
+      "change": "Serialize writes and disable other choices while pending. Apply the acknowledged API result;show persistent saved/interrupted/uncertain states and read-only Check current settings before another mutation. Never replay a retired action into a replacement session."
+    },
+    {
+      "id": "PRF-051",
+      "area": "Regional drafts overwrite unchanged fields and Settings return stays stale",
+      "change": "Only save changed fields;disable unchanged/pending controls. Explain English fallback and fixed NGN balances. Offer all supported time zones and use existing timezone0.11.1 data for DST-correct display. Refresh the Settings summary on owned return;retire open choice lists on session replacement."
+    },
+    {
+      "id": "PRF-052",
+      "area": "Device push enable can falsely succeed after permission or registration failure",
+      "change": "Check existing OS permission without automatically prompting. Confirm registration before saving enabled;leave failed/missing-token registration retryable. Distinguish local-off from unconfirmed server removal. Suppress local banners when opted out while retaining foreground feed events. Native/background/token reassignment acceptance stays open. Initial load also distinguishes the install preference from blocked/unknown OS permission and unconfirmed token registration,without implicitly registering or requesting permission."
+    },
+    {
+      "id": "PRF-053",
+      "area": "Preference bootstrap and cache continuations can replace newer saved settings",
+      "change": "Fence bootstrap by opening account/session generation and cache revision. Clear/bind account cache before waiting for push cleanup;stop old registration on session changes. A stale disk bind or write cannot replace a newer cache revision. Preserve existing auto-lock policy and security values. Honor the existing Never auto-lock choice on resume,with focused zero/positive-duration regression coverage;default durations and transaction-passcode gates are unchanged."
+    },
+    {
+      "id": "PRF-054",
+      "area": "Preference selection states and feedback lack accessible targets and persistent hierarchy",
+      "change": "Retain exact Figma groups while making radio rows minimum48px with checked/mutually-exclusive semantics and merging toggle labels. Add themed live-region status/recovery feedback and bring it into view. Check eleven configurations including light mode,compact/landscape/notches/keyboard and100–200% text. Light-theme bundled Profile row icons use the foreground token for readable contrast while retaining their original dark appearance."
+    }
+  ],
+  "preserved_original_findings": 487,
+  "total_findings": 492,
+  "next": "Profile billing and plan/credit handoffs: reconcile the plan,credit balance,billing breakdown,purchase review/history and return flows against Figma. Check source entitlements,available payment methods,duplicate/uncertain purchase recovery and responsive states. Use synthetic APIs;real purchases and provider mutations require separate acceptance. This proposed next segment has not been started."
+}

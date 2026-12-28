@@ -1,0 +1,163 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: Enable Biometrics keeps words whole at 320px/200%
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: No transactions yet keeps words whole at 320px/200%
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: Set:[3.2800025939941406, 69.27999877929688]
+   Which: has length of <2>
+transactions
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart:32:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart line 32
+The test description was:
+  No transactions yet keeps words whole at 320px/200%
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +2 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:00 +2 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: No transactions yet keeps words whole at 320px/200% [E]
+  Test failed. See exception logs above.
+  The test description was: No transactions yet keeps words whole at 320px/200%
+  
+00:01 +2 -1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦125,000.50 retains precision, text scale and readable horizontal access
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+A SemanticsHandle was active at the end of the test.
+All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+
+When the exception was thrown, this was the stack:
+#0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1074:7)
+#1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1063:5)
+#2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:22)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  ₦125,000.50 retains precision, text scale and readable horizontal access
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +2 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:01 +2 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦125,000.50 retains precision, text scale and readable horizontal access [E]
+  Test failed. See exception logs above.
+  The test description was: ₦125,000.50 retains precision, text scale and readable horizontal access
+  
+00:01 +2 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: -₦9,999,999,999.99 retains precision, text scale and readable horizontal access
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+A SemanticsHandle was active at the end of the test.
+All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+
+When the exception was thrown, this was the stack:
+#0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1074:7)
+#1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1063:5)
+#2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:22)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  -₦9,999,999,999.99 retains precision, text scale and readable horizontal access
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +2 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:01 +2 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: -₦9,999,999,999.99 retains precision, text scale and readable horizontal access [E]
+  Test failed. See exception logs above.
+  The test description was: -₦9,999,999,999.99 retains precision, text scale and readable horizontal access
+  
+00:01 +2 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦0.00 retains precision, text scale and readable horizontal access
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+A SemanticsHandle was active at the end of the test.
+All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+
+When the exception was thrown, this was the stack:
+#0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1074:7)
+#1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1063:5)
+#2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:22)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  ₦0.00 retains precision, text scale and readable horizontal access
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +2 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:01 +2 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦0.00 retains precision, text scale and readable horizontal access [E]
+  Test failed. See exception logs above.
+  The test description was: ₦0.00 retains precision, text scale and readable horizontal access
+  
+00:01 +2 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at the default scale
+00:01 +3 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at large text scale
+00:01 +4 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at largest text scale
+00:01 +5 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment primary contains its label at accessibility text scale
+00:01 +6 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at the default scale
+00:01 +7 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at large text scale
+00:01 +8 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at largest text scale
+00:01 +9 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment outlined contains its label at accessibility text scale
+00:01 +10 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at the default scale
+00:01 +11 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at large text scale
+00:01 +12 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at largest text scale
+00:01 +13 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: label containment text contains its label at accessibility text scale
+00:01 +14 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: long labels a primary button scales the label down instead of truncating
+00:01 +15 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: long labels a long label stays contained at the smallest viewport
+00:01 +16 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: long labels a long label stays contained at accessibility text scale
+00:01 +17 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font a taller font makes the button taller
+00:01 +18 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font an icon does not push the label out of the button
+00:01 +19 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: height responds to the font a long label with an icon stays contained
+00:01 +20 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: behaviour is unchanged an enabled button fires its callback
+00:02 +21 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: behaviour is unchanged a null callback is disabled
+00:02 +22 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/bonde_button_test.dart: behaviour is unchanged the loading state shows a spinner, keeps the label, blocks taps
+00:06 +23 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:09 +23 -4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'BondeAmount' is not a subtype of type 'Text' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart:29:23)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  record actual default and large-text component geometry
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +23 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:09 +23 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry [E]
+  Test failed. See exception logs above.
+  The test description was: record actual default and large-text component geometry
+  
+00:09 +24 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 320: actual purchase -> checkout error -> same pending order
+00:11 +25 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 360150: actual purchase -> checkout error -> same pending order
+00:12 +26 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 414: actual purchase -> checkout error -> same pending order
+00:14 +27 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 430200: actual purchase -> checkout error -> same pending order
+00:15 +28 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: landscape: actual purchase -> checkout error -> same pending order
+00:15 +29 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: foldable: actual purchase -> checkout error -> same pending order
+00:16 +30 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: 320200: actual purchase -> checkout error -> same pending order
+00:17 +31 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: notched: actual purchase -> checkout error -> same pending order
+00:18 +32 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: notched200: actual purchase -> checkout error -> same pending order
+00:18 +33 -5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/checkout_return_test.dart: keyboard: actual purchase -> checkout error -> same pending order
+00:19 +34 -5: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/harness/measure_density_test.dart: record actual default and large-text component geometry
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: -₦9,999,999,999.99 retains precision, text scale and readable horizontal access
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: No transactions yet keeps words whole at 320px/200%
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦0.00 retains precision, text scale and readable horizontal access
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/gallery_readability_test.dart: ₦125,000.50 retains precision, text scale and readable horizontal access

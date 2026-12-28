@@ -1,18 +1,25 @@
 import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/cards/data/card_models.dart';
 import 'package:bonde/features/cards/data/cards_repository.dart';
 import 'package:bonde/features/chats/data/chat_models.dart';
 import 'package:bonde/features/chats/data/chats_repository.dart';
 import 'package:bonde/features/chats/presentation/chat_payment_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../helpers/passcode_entry_fakes.dart';
 
 class Repo extends Mock implements ChatsRepository {}
 
 class Cards extends Mock implements CardsRepository {}
 
 void main() {
+  late EntrySession session;
+  setUp(() => session = EntrySession(unlocked: true));
+  tearDown(() async => session.close());
   testWidgets(
     'approved chat proposals hand off to funded cards without fabricating a purchase',
     (tester) async {
@@ -42,6 +49,10 @@ void main() {
       );
       await tester.pumpWidget(
         MaterialApp(
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: session.cubit,
+            child: child!,
+          ),
           home: ChatPaymentScreen(
             chatId: 'chat',
             messageId: 'message',

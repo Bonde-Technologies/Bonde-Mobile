@@ -1,0 +1,310 @@
+Browser tab: 1, Title: "BONDE – Figma", URL: "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150&t=mZV704TUsiwCbdmo-0".
+1 AXWebArea BONDE – Figma, URL: figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=528-16150&t=mZV704TUsiwCbdmo-0
+	2 container react-page
+		8 container
+			9 container fullscreen-root
+				10 container (opacity: 0) Figma Design, 1 item selected
+			11 text Screenreader support for the board is currently disabled. To enable it via Accessibility settings, press Ctrl+K, type Accessibility Settings, and press Enter. To see available keyboard shortcuts, enter Ctrl+Shift+Question mark .
+			14 container Comments on canvas
+				15 button Create new comment
+			12 container Left sidebar
+				13 toolbar Navigation Bar
+					16 container
+						17 pop up button (collapsed) Description: Main menu, ID: :r9:-trigger, Secondary Actions: Expand
+							18 image
+					19 button (expanded) Description: File, Secondary Actions: Collapse
+						20 image
+						21 text File
+					22 pop up button (collapsed) Description: Agents, Secondary Actions: Expand
+						23 text Agents
+					24 pop up button (collapsed) Description: Review library updates, Secondary Actions: Expand
+				25 container left-panel-container
+					26 container
+						27 button BONDE, file name
+						28 text File name
+						29 pop up button (collapsed) Description: Edit file menu, ID: :re:, Secondary Actions: Expand
+						30 button Minimize UI
+						31 heading Pages Find, Value: 2
+							32 button (expanded) Pages, Secondary Actions: Collapse
+							33 button Description: Find, ID: canvas-search-icon-button
+						34 container
+							35 table
+								36 row (selectable) The UI Ready for dev
+									37 cell
+										38 button The UI Ready for dev
+											39 text The UI
+											40 image Ready for dev
+								41 row (selectable) Design System
+									42 cell
+										43 button Design System
+								44 row (selectable) Sandbox
+									45 cell
+										46 button Sandbox
+							47 slider Description: Resize handle, Value: 100
+						48 heading Layers, Value: 2
+							49 button (expanded) Layers, Secondary Actions: Collapse
+						50 table
+							51 container
+								52 row (selectable, collapsed) email logo, Secondary Actions: Expand
+									53 container
+										54 cell
+											55 text email logo
+								56 row (selectable, collapsed) Unsual activity Approval(Face ID), Secondary Actions: Expand
+									57 container
+										58 cell
+											59 text Unsual activity Approval(Face ID)
+								60 row (selectable, collapsed) Edit Rules, Secondary Actions: Expand
+									61 container
+										62 cell
+											63 text Edit Rules
+								64 row (selectable, collapsed) Card Details(Self-destruct), Secondary Actions: Expand
+									65 container
+										66 cell
+											67 text Card Details(Self-destruct)
+								68 row (selectable, collapsed) purchase-Update for existing card(successful), Secondary Actions: Expand
+									69 container
+										70 cell
+											71 text purchase-Update for existing card(successful)
+								72 row (selectable, collapsed) AI Executing purchase, Secondary Actions: Expand
+									73 container
+										74 cell
+											75 text AI Executing purchase
+								76 row (selectable, collapsed) AI multi option scenerio(details), Secondary Actions: Expand
+									77 container
+										78 cell
+											79 text AI multi option scenerio(details)
+								80 row (selectable, collapsed) AI multi option scenerio, Secondary Actions: Expand
+									81 container
+										82 cell
+											83 text AI multi option scenerio
+								84 row (selectable, collapsed) Home(Filled open), Secondary Actions: Expand
+									85 container
+										86 cell
+											87 text Home(Filled open)
+								88 row (selectable, collapsed) Streaming purchase, Secondary Actions: Expand
+									89 container
+										90 cell
+											91 text Streaming purchase
+								92 row (selectable, collapsed) Minimal - 3, Secondary Actions: Expand
+									93 container
+										94 cell
+											95 text Minimal - 3
+								96 row (selectable, collapsed) Frame 1618872776, Secondary Actions: Expand
+									97 container
+										98 cell
+											99 text Frame 1618872776
+								100 row (selectable, collapsed) Frame 1618872778, Secondary Actions: Expand
+									101 container
+										102 cell
+											103 text Frame 1618872778
+								104 row (selectable, collapsed) Frame 1618872779, Secondary Actions: Expand
+									105 container
+										106 cell
+											107 text Frame 1618872779
+								108 row (selectable, collapsed) shot 2, Secondary Actions: Expand
+									109 container
+										110 cell
+											111 text shot 2
+								112 row (selectable, collapsed) Shot 1, Secondary Actions: Expand
+									113 container
+										114 cell
+											115 text Shot 1
+								116 row (selectable, collapsed) Card 1, Secondary Actions: Expand
+									117 container
+										118 cell
+											119 text Card 1
+								120 row (selectable, collapsed) Favvvvvvv, Secondary Actions: Expand
+									121 container
+										122 cell
+											123 text Favvvvvvv
+								124 row (selectable, collapsed) Frame 1618871351, Secondary Actions: Expand
+									125 container
+										126 cell
+											127 text Frame 1618871351
+								128 row (selectable, collapsed) Frame 1618871350, Secondary Actions: Expand
+									129 container
+										130 cell
+											131 text Frame 1618871350
+								132 row (selectable, collapsed) Frame 1618871305, Secondary Actions: Expand
+									133 container
+										134 cell
+											135 text Frame 1618871305
+								136 row (selectable, collapsed) Background blur, Secondary Actions: Expand
+									137 container
+										138 cell
+											139 text Background blur
+								140 row (selectable, collapsed) Hero section, Secondary Actions: Expand
+									141 container
+										142 cell
+											143 text Hero section
+								144 row (selectable, collapsed) Hero section, Secondary Actions: Expand
+									145 container
+										146 cell
+											147 text Hero section
+								148 row (selectable, collapsed) Profilr/Setting, Secondary Actions: Expand
+									149 container
+										150 cell
+											151 text Profilr/Setting
+								152 row (selectable, collapsed) Agent card, Secondary Actions: Expand
+									153 container
+										154 cell
+											155 text Agent card
+								156 row (selectable, collapsed) Email Template, Secondary Actions: Expand
+									157 container
+										158 cell
+											159 text Email Template
+								160 row (selectable, collapsed) Component, Secondary Actions: Expand
+									161 container
+										162 cell
+											163 text Component
+								164 row (selectable, collapsed) Notification, Secondary Actions: Expand
+									165 container
+										166 cell
+											167 text Notification
+								168 row (selectable, collapsed) Wallet, Secondary Actions: Expand
+									169 container
+										170 cell
+											171 text Wallet
+								172 row (selectable, collapsed) Transaction Deails/ Receipt, Secondary Actions: Expand
+									173 container
+										174 cell
+											175 text Transaction Deails/ Receipt
+								176 row (selectable, collapsed) Transaction, Secondary Actions: Expand
+									177 container
+										178 cell
+											179 text Transaction
+								180 row (selectable, collapsed) Approval Center(Biometric Verification), Secondary Actions: Expand
+									181 container
+										182 cell
+											183 text Approval Center(Biometric Verification)
+								184 row (selectable, collapsed) Approval Center, Secondary Actions: Expand
+									185 container
+										186 cell
+											187 text Approval Center
+								188 row (selectable, collapsed) Note, Secondary Actions: Expand
+									189 container
+										190 cell
+											191 text Note
+								192 row (selectable, collapsed) AI, Secondary Actions: Expand
+									193 container
+										194 cell
+											195 text AI
+								196 row (selectable, collapsed) Home(Empty), Secondary Actions: Expand
+									197 container
+										198 cell
+											199 text Home(Empty)
+								200 row (selectable, collapsed) Home, Secondary Actions: Expand
+									201 container
+										202 cell
+											203 text Home
+								204 row (selectable, collapsed) verification, Secondary Actions: Expand
+									205 container
+										206 cell
+											207 text verification
+								208 row (selectable, collapsed) Forgot Password, Secondary Actions: Expand
+									209 container
+										210 cell
+											211 text Forgot Password
+								212 row (selectable, collapsed) Login&Signup, Secondary Actions: Expand
+									213 container
+										214 cell
+											215 text Login&Signup
+					216 slider Description: Resize handle, Value: 240
+			217 container Right sidebar
+				218 container
+					219 container
+						220 pop up button (collapsed) Description: Multiplayer tools, ID: self-avatar-with-tools-container, Secondary Actions: Expand
+							221 image
+						222 container Prototype view
+							223 button Description: Present, ID: :r10:
+							224 pop up button (collapsed) Description: Prototype view, ID: :rv:, Secondary Actions: Expand
+						225 button Share
+						226 tab group
+							227 tab (selectable, settable, boolean) Comments, Value: 0, ID: tab:r13:-3-trigger
+							228 tab (selected, settable, boolean) Properties, Value: 1, ID: tab:r13:-2-trigger
+						229 pop up button (collapsed) Description: 91%, zoom and view options, ID: :r16:, Secondary Actions: Expand
+							230 text 91%
+							231 image
+						232 container
+							233 text Get coding, faster
+							234 button Close
+							235 image Mock box model and css code snippet
+							236 text Dev Mode simplifies handoff, speeds up inspection, and integrates with tools like VS Code and Storybook.
+							237 button Request access
+							238 container Frame
+							239 button Onboarding 02
+							240 container properties-inspection-panel
+								241 heading Layout, Value: 3
+									242 text Layout
+								243 button Copy
+								244 button Copy Width: 390px
+									245 container Width
+										246 text Width
+									247 container 390px
+										248 text 390px
+								249 button Copy Height: 847.36px
+									250 container Height
+										251 text Height
+									252 container 847.36px
+										253 text 847.36px
+								254 button Copy Radius: 16px
+									255 container Radius
+										256 text Radius
+									257 container 16px
+										258 text 16px
+							259 container colors-inspection-panel
+								260 heading Colors, Value: 3
+									261 text Colors
+								262 text Color format
+								263 combo box (collapsed) Color format, Value: Hex, ID: :r1b:, Secondary Actions: Expand
+									264 text Hex
+									265 image
+								266 button Copy
+								267 button #141313
+									268 text #141313
+							269 container export-inspection-panel
+								270 container
+									271 heading Export, Value: 2
+										272 text Export
+									273 button Add export settings
+								274 container
+									275 table
+										276 row (selectable) Export constraints for content scale or width/height dimensions Export file type JPEG Advanced export settings Remove
+											277 cell
+												278 container Export constraints for content scale or width/height dimensions
+													279 stepper (settable, integer) Description: Export constraints for content scale or width/height dimensions, Value: 0, Details: 4x
+													280 pop up button (collapsed) Description: Select an option, ID: :r1i:, Secondary Actions: Expand
+														281 image
+											282 cell
+												283 text Export file type
+												284 combo box (collapsed) Export file type, Value: JPEG, ID: :r1n:, Secondary Actions: Expand
+													285 text JPEG
+													286 image
+											287 cell
+												288 pop up button (collapsed) Description: Advanced export settings, Secondary Actions: Expand
+											289 cell
+												290 button Remove
+								291 button Export Onboarding 02
+								292 button (collapsed) Preview, Secondary Actions: Expand
+					293 slider Description: Resize handle, Value: 241
+		294 container Application toolbar
+			295 toolbar Editor
+				296 checkbox Description: Move, Value: 1
+					297 image
+				298 checkbox Description: Hand tool, Value: 0
+					299 image
+				300 checkbox Description: Comment (6 unread), Value: 0
+					301 image
+				302 button Ask to edit
+				303 Toolbelt Mode
+					304 text Toolbelt Mode
+					305 radio button (settable, integer, opacity: 0) Description: Draw, Value: 0, ID: :r1p:-illustration
+					306 radio button (settable, integer, opacity: 0) Description: Design, Value: 1, ID: :r1p:-design
+					307 radio button (settable, integer, opacity: 0) Description: Motion, Value: 0, ID: :r1p:-metronome
+					308 radio button (settable, integer, opacity: 0) Description: Dev Mode, Value: 0, ID: :r1p:-handoff
+		4 container Help/zoom toolbar
+			5 toolbar Help/zoom toolbar
+				6 pop up button (collapsed) Description: Help, ID: :r2:, Secondary Actions: Expand
+					7 image
+
+The focused UI element is 10 container (opacity: 0) Figma Design, 1 item selected

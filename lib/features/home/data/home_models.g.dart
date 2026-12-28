@@ -58,12 +58,14 @@ _WalletBalance _$WalletBalanceFromJson(Map<String, dynamic> json) =>
     _WalletBalance(
       balance: json['balance'] as String,
       currency: json['currency'] as String,
+      isActive: json['isActive'] as bool?,
     );
 
 Map<String, dynamic> _$WalletBalanceToJson(_WalletBalance instance) =>
     <String, dynamic>{
       'balance': instance.balance,
       'currency': instance.currency,
+      'isActive': instance.isActive,
     };
 
 _UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => _UserProfile(
@@ -96,8 +98,25 @@ Map<String, dynamic> _$UserProfileToJson(
   'onboardingCompletedAt': instance.onboardingCompletedAt?.toIso8601String(),
 };
 
-_CardSpend _$CardSpendFromJson(Map<String, dynamic> json) =>
-    _CardSpend(spent: json['spent'] as String, limit: json['limit'] as String);
+_CardSpend _$CardSpendFromJson(Map<String, dynamic> json) => _CardSpend(
+  spent: json['spent'] as String,
+  limit: json['limit'] as String,
+  monthlyBudget: json['monthlyBudget'] as String?,
+  monthlySpent: json['monthlySpent'] as String?,
+  periodStart: json['periodStart'] == null
+      ? null
+      : DateTime.parse(json['periodStart'] as String),
+  resetAt: json['resetAt'] == null
+      ? null
+      : DateTime.parse(json['resetAt'] as String),
+);
 
 Map<String, dynamic> _$CardSpendToJson(_CardSpend instance) =>
-    <String, dynamic>{'spent': instance.spent, 'limit': instance.limit};
+    <String, dynamic>{
+      'spent': instance.spent,
+      'limit': instance.limit,
+      'monthlyBudget': instance.monthlyBudget,
+      'monthlySpent': instance.monthlySpent,
+      'periodStart': instance.periodStart?.toIso8601String(),
+      'resetAt': instance.resetAt?.toIso8601String(),
+    };

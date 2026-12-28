@@ -1,6 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
-
 import '../constants/storage_keys.dart';
 
 const _secureOptions = AndroidOptions();
@@ -28,13 +27,25 @@ class SecureTokenStorage implements TokenStorage {
   SecureTokenStorage(this._storage);
 
   final FlutterSecureStorage _storage;
+  Future<void> _writes = Future<void>.value();
+  Future<void> _mutate(Future<void> Function() operation) {
+    final next = _writes.then((_) => operation());
+    // A failed mutation must report its error without blocking later cleanup.
+    _writes = next.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {},
+    );
+    return next;
+  }
 
   Future<void> _write(String key, String value) async {
     await _storage.write(key: key, value: value, aOptions: _secureOptions);
   }
 
-  Future<String?> _read(String key) =>
-      _storage.read(key: key, aOptions: _secureOptions);
+  Future<String?> _read(String key) async {
+    await _writes;
+    return _storage.read(key: key, aOptions: _secureOptions);
+  }
 
   Future<void> _delete(String key) async {
     await _storage.delete(key: key, aOptions: _secureOptions);
@@ -45,7 +56,7 @@ class SecureTokenStorage implements TokenStorage {
     required String accessToken,
     required String refreshToken,
     required DateTime expiry,
-  }) async {
+  }) => _mutate(() async {
     await Future.wait(<Future<void>>[
       _write(StorageKeys.accessToken, accessToken),
       _write(StorageKeys.refreshToken, refreshToken),
@@ -54,7 +65,7 @@ class SecureTokenStorage implements TokenStorage {
         expiry.millisecondsSinceEpoch.toString(),
       ),
     ]);
-  }
+  });
 
   @override
   Future<String?> readAccessToken() => _read(StorageKeys.accessToken);
@@ -71,12 +82,13 @@ class SecureTokenStorage implements TokenStorage {
   }
 
   @override
-  Future<void> clearAll() async {
+  Future<void> clearAll() => _mutate(() async {
     await Future.wait(<Future<void>>[
       _delete(StorageKeys.accessToken),
       _delete(StorageKeys.refreshToken),
       _delete(StorageKeys.sessionExpiry),
       _delete(StorageKeys.biometricEnabled),
+      _delete(StorageKeys.biometricEnrollmentPending),
     ]);
-  }
+  });
 }

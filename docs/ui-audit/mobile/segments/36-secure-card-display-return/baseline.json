@@ -1,0 +1,13 @@
+{
+  "commit": "a5b59e2",
+  "original_sha256": {
+    "lib/features/finance/secure_card_screen.dart": "d2312c534562316ddd667f572a21d06c185a01b0faa0e467b1c67076f29f6d2d",
+    "lib/features/cards/presentation/card_details_screen.dart": "46cfcf8ee6505fbb4f43a3df262e7ba1de2439a637049219e52757742b55bfb4"
+  },
+  "archive_sha256": {
+    "harness/before/lib/features/finance/secure_card_screen.dart": "09e42378c2b00115f2df197dd2bf661e8193d2a769c83485a93c39c4cd0a4456",
+    "harness/before-card-details.dart.txt": "46cfcf8ee6505fbb4f43a3df262e7ba1de2439a637049219e52757742b55bfb4",
+    "harness/before/lib/features/cards/presentation/card_details_screen.dart": "df7ab45700f218653dded3c7f6b7040d2f8267a229f956020d7d5a236888d6a3"
+  },
+  "note": "Runnable archives preserve both source bodies with import relocation only;the exact original Card Details text is also retained."
+}

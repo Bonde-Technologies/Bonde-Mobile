@@ -1,0 +1,7 @@
+{
+  "suite_report": "All tests passed",
+  "passed": 2147,
+  "conditional_skips": 2,
+  "outer_orchestration_exit_code": 143,
+  "note": "The complete Flutter test report is preserved. The outer orchestration received SIGTERM after the report and before writing its next-stage record. Remaining checks run separately."
+}

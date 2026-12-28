@@ -1,0 +1,116 @@
+{
+  "baseline_commit": "ef1a64f",
+  "prior_472_findings_sha256": "259c5b99c5c874af9040372744276dba880361116b2575390b6a5c4f2cb8de7d",
+  "current_475_findings_sha256": "270cb180b3185a2a20b10bcf034df1911f5bd94cfbd5024e17066706e8569e81",
+  "previous_progress": {
+    "AI-041": null,
+    "AI-042": null,
+    "AI-043": null,
+    "AI-035": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Supported media,permission denial,retry,skeleton,error,service and reminder states remain. Ongoing actions own their route/session/foreground lifetime and keep single-flight locks through date/auth/proof/navigation steps. Native/live validation remains pending. AI failure views scroll above short landscape viewports/keyboard insets. Strict hit-test failures are enabled in after-capture review actions."
+    },
+    "AI-036": {
+      "status": "implemented_pending_visual_native_live_review",
+      "review_batch": "21-ai-complete",
+      "review": "docs/ui-audit/mobile/segments/21-ai-complete/review.json",
+      "note": "Shared AI action owner fences route,account,enrollment revision,verified/passcode gates and foreground. Known modal/navigation returns settle before continuation. Five service-proof interruption tests prevent a later purchase;authenticated read leases prevent cross-account payment/card data publication. Upload stages accept cancellation/ownership checks and tokenless signed storage requests."
+    }
+  },
+  "current_notes": {
+    "AI-041": "Selected order links render their exact receipt directly with identity validation. History/reminder reads have explicit loading,empty,error/retry states;failed refresh completes without an unhandled future. Normal Back returns to history;root/internal order routes have an owned Home fallback. No quote,proof or purchase is created on open.",
+    "AI-042": "Grouped panels,readable status badges,source amounts/fees/total,selectable order/receipt/token and localized dates including year replace flat receipt content. Refreshed same-order quote data is authoritative;another order/quote cannot replace the shown receipt. Narrow/large-text metadata stacks naturally. Token appears only after SUCCEEDED. Dedicated bill-receipt pixel parity remains unestablished.",
+    "AI-043": "Bill reminders now choose a date and time,confirm the full schedule/year and no-payment intent,and save only after Schedule. Cancellation saves nothing;successful feedback shows the chosen schedule. Reminders never authorize a payment. Short/keyboard-reduced views use compact time inputs to keep confirmation controls reachable;normal-height views retain the clock picker.",
+    "AI-035": "Service-order history/details and subscription assistance/reminder states are reconciled as extensions of existing AI/receipt patterns. Consistent outlined panels,wrapped labels,pill actions and explicit retry are implemented. Subscription cards now link directly to Manage reminders;all catalog-specific official handoffs and unverified activation/checkout price caveats remain. No dedicated service/reminder Figma frame was identified in the inspected AI inventory;literal parity and user design acceptance remain open. Other media/billing/unspecified states remain outside this scoped follow-up.",
+    "AI-036": "Read-only service/reminder pages and subscription child cards now retain their opening account/revision boundary;account changes remove their state,data and polling timers. Late reads and stale callbacks cannot populate another account. Direct merchant/reminder/history navigation is owned and single-flight. Existing proof/passcode,reminder and purchase-intent fences are retained;no authorization gate is relaxed. Handoffs carry an opening lease before the destination first builds,so a queued receipt/merchant/reminder route cannot initialize under a replacement account."
+  },
+  "new_findings": [
+    {
+      "id": "AI-041",
+      "segment": "AI",
+      "area": "Service-order destinations and read recovery",
+      "figma": "An owned order link should open the matching read-only receipt,offer retry and retain a usable Back/Home path. This is an app-only extension of the inspected purchase-status pattern,not a dedicated Figma frame.",
+      "mobile": "At ef1a64f, /app/services/:orderId wraps the selected response in a one-row history requiring another receipt tap;response identity is not checked. History refresh awaits a rejected read without handling it,and history/reminder read errors rely on pull-to-retry.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "test/features/chats/service_management_test.dart",
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/checks/baseline-regressions.log",
+        "lib/features/chats/presentation/service_orders_screen.dart",
+        "lib/features/chats/presentation/service_purchase_screen.dart"
+      ],
+      "note": "Historical baseline finding;current implementation and remaining visual/native/provider/reference acceptance are recorded separately in finding_progress."
+    },
+    {
+      "id": "AI-042",
+      "segment": "AI",
+      "area": "Service-order receipt presentation and source metadata",
+      "figma": "Related purchase-status1371:24989 and Streaming2095:29045 use grouped details,status hierarchy and dated payment context. Dedicated bill-receipt designs are not identified;source facts must remain authoritative.",
+      "mobile": "At ef1a64f the receipt omits createdAt/confirmedAt supplied by orderView,keeps rendering widget.quote after a refreshed order supplies its quote,and uses flat detail text/raw history status. The refreshed order identity is not checked before display.",
+      "classification": "confirmed_difference",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "test/features/chats/service_management_test.dart",
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/checks/baseline-regressions.log",
+        "lib/features/chats/presentation/service_orders_screen.dart",
+        "lib/features/chats/presentation/service_purchase_screen.dart"
+      ],
+      "note": "Historical baseline finding;current implementation and remaining visual/native/provider/reference acceptance are recorded separately in finding_progress."
+    },
+    {
+      "id": "AI-043",
+      "segment": "AI",
+      "area": "Bill reminders save at an undisclosed fixed time",
+      "figma": "Reminder assistance must expose the chosen date/time and require explicit scheduling intent without authorizing another payment. Reminder UI is an app-only extension;the reviewed Figma purchase frames do not specify it.",
+      "mobile": "At ef1a64f Set payment reminder asks for a date then immediately posts date+9hours. There is no time choice or final schedule confirmation;the selected schedule is not shown after saving.",
+      "classification": "implementation_flow_gap",
+      "resolution": "open",
+      "evidence": [
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/review.json",
+        "test/features/chats/service_management_test.dart",
+        "docs/ui-audit/mobile/segments/33-service-orders-subscription-assistance/checks/baseline-regressions.log",
+        "lib/features/chats/presentation/service_orders_screen.dart",
+        "lib/features/chats/presentation/service_purchase_screen.dart"
+      ],
+      "note": "Historical baseline finding;current implementation and remaining visual/native/provider/reference acceptance are recorded separately in finding_progress."
+    }
+  ],
+  "previous_C02": {
+    "groups": {
+      "id": "C02",
+      "title": "App-only and provider surfaces",
+      "status": "partial_source_review",
+      "detail": "Dedicated service-order route /app/services/:orderId, subscription-assistance/media states, merchant setup, secure card display, support ticket details and added settings do not all have dedicated Figma comparisons. Several are already logged as extra/unspecified states. Decide whether to design and audit each as a separate extension.",
+      "evidence": [
+        "Bonde-Mobile/lib/core/router/app_router.dart",
+        "AI-035",
+        "CARD-022",
+        "CARD-035",
+        "PRF-007",
+        "PRF-009",
+        "PRF-034",
+        "PRF-039"
+      ]
+    },
+    "audit": {
+      "id": "C02",
+      "title": "App-only and provider surfaces",
+      "status": "partial_source_review",
+      "detail": "Dedicated service-order route /app/services/:orderId, subscription-assistance/media states, merchant setup, secure card display, support ticket details and added settings do not all have dedicated Figma comparisons. Several are already logged as extra/unspecified states. Decide whether to design and audit each as a separate extension.",
+      "evidence": [
+        "Bonde-Mobile/lib/core/router/app_router.dart",
+        "AI-035",
+        "CARD-022",
+        "CARD-035",
+        "PRF-007",
+        "PRF-009",
+        "PRF-034",
+        "PRF-039"
+      ]
+    }
+  }
+}

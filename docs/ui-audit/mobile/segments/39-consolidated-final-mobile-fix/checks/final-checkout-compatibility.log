@@ -1,0 +1,29 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: (setUpAll)
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: attachments are uploaded separately and bound using server-issued IDs
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: retired upload cannot start storage or finalize with another account
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: oversized uploads fail before any API or storage call
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: cloud file streams are bounded without requiring a local path
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/chats/chat_media_test.dart: voice recording waits for an explicit tap and explains denied permission
+00:06 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual renewal opens guidance without cancellation command
+00:06 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual renewal opens guidance without cancellation command
+00:12 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: cancel race retains authoritative success and purchase identity
+00:17 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:19 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:20 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: platform setup failure offers return to purchase
+00:20 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: pending cancellation disables duplicate controls
+00:22 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: pending cancellation disables duplicate controls
+00:23 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: pending cancellation disables duplicate controls
+00:23 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: captured opening lease rejects account revision before mount
+00:24 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: selected packs expose checked semantics and empty catalogue guidance
+00:24 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: explicit port return and unrelated destinations are blocked
+00:25 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: changed payment method clears verified cancelled order
+00:26 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/hosted_checkout_recovery_test.dart: covering and uncovering checkout does not revive the provider
+00:27 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:27 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:28 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing summary refreshes after an owned child return
+00:28 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: removed pack selection cannot continue after refreshed return
+00:29 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: billing history retains a completed cancellation race
+00:31 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: uncertain subscription cancellation requires a status read
+00:32 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/profile/final_billing_test.dart: manual guidance remains available after a legacy cancellation flag
+00:33 +26: All tests passed!

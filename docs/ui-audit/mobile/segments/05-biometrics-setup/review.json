@@ -1,0 +1,119 @@
+{
+  "title": "Biometrics setup and modality cards",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "branch": {
+    "name": "feat/mobile-figma-ui-remediation",
+    "base_ref": "main",
+    "base_commit": "3c33f75735a644d705025d977ffd6fc90c59d38a",
+    "existing_work_checkpoint": "27bcb20",
+    "future_work": "Continue all mobile Figma remediation on this branch. Do not merge or switch to main without a separate request.",
+    "audit_canonical_path": "docs/ui-audit/mobile",
+    "workspace_compatibility_alias": "../outputs/ui-audit/mobile → Bonde-Mobile/docs/ui-audit/mobile"
+  },
+  "source_before_commit": "9bd738c",
+  "scope": "Setup and modality cards only",
+  "status": "implementation_complete_visual_review_available",
+  "approval": "pending",
+  "master_findings": 410,
+  "prior_407_records_preserved": true,
+  "new_findings": [
+    "BIO-027",
+    "BIO-028",
+    "BIO-029"
+  ],
+  "changes": {
+    "BIO-001": "28px Geist700 heading, 36px line box, with normal system text scaling; no compact global scale.",
+    "BIO-002": "Setup supporting copy is Geist14,18px line box,#C8C8C9. Reinspection corrected the card font assumption: Figma explicitly uses Inter18/700 titles,14/400 descriptions and11/600 badge. Licensed Inter variable font is bundled and scoped to these cards.",
+    "BIO-003": "357.6px card width at reference390px;48px icon area;20px vertical/16px horizontal padding and approximately170px reference height. Cards grow with wrapped text; column caps at389.6px including32px padding.",
+    "BIO-004": "16px top/24px bottom corners,2px selected#FF4B00 border,1px unselected white8.24% border; shadow offset0/8,blur16,black25.1%.",
+    "BIO-005": "Selected#232225 and unselected#1B1B1D reference surfaces.",
+    "BIO-006": "Use the existing matching outlined face asset without the filled tile; fingerprint retains its48px rounded tile and24px asset. Shield is56px with28px asset.",
+    "BIO-007": "56px minimum primary pill,16px explicit Geist600 label,#FF4B00; button grows for system text. Secondary action has at least44px touch height. Global CTAs unchanged.",
+    "BIO-008": "12px header gaps,18px heading-to-card/card-to-card gaps,46px cards-to-actions gap and10px action gap. Remove Spacer/IntrinsicHeight; scroll content within safe areas.",
+    "BIO-021": "Plain Biometric Setup408-18872 is canonical for this part: shield and Not Right Now retained. Alternate356-10011 has different header/copy and a system prompt; its OS interaction remains in the later native-flow review.",
+    "BIO-025": "Setup primary/secondary CTA fonts are explicit Geist. Scan/result CTA typography and iOS native usage prompt remain for later parts.",
+    "BIO-026": "Setup now uses the supplied original-alpha two-bloom artwork on#141313, behind a transparent Scaffold. Scan/result backgrounds remain pending.",
+    "BIO-027": "Continue holds one navigation operation until the selected scan returns; cards/actions are disabled during handoff, then re-enabled with the selected method retained.",
+    "BIO-028": "Wrap title/badge naturally; keep text sizes and grow cards. Material/InkWell cards support keyboard activation and expose checked, mutually exclusive labels with full descriptions.",
+    "BIO-029": "System Back follows Not Right Now to Home. Neither path authenticates, enables enrollment, reports metadata or writes preferences; the caller still owns the once-per-device offered flag."
+  },
+  "figma": {
+    "file": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE",
+    "canonical_setup": "408-18872",
+    "alternate_system_dialogue": "356-10011",
+    "scroll_container": "408-18878",
+    "cards_actions_group": "408-18885",
+    "cards_group": "408-18886",
+    "selected_card": "408-18888",
+    "card_title": "408-18894",
+    "description": "408-18897",
+    "unselected_card": "408-18899",
+    "heading": "408-18883",
+    "badge": "408-18896",
+    "shield_container": "408-18880"
+  },
+  "verification": {
+    "regression_passed": 122,
+    "before_capture_cases": 10,
+    "after_capture_cases": 10,
+    "before_images": 40,
+    "after_images": 40,
+    "responsive_configurations": [
+      "390x844 text100 safe47/34",
+      "320x568 text100 safe20/0",
+      "360x640 text150 safe24/24",
+      "414x896 text100 safe44/34",
+      "430x932 text200 safe59/34",
+      "568x320 landscape text100 safe0/24",
+      "600x960 foldable text150 safe24/24",
+      "320x568 text200 safe20/0",
+      "844x390 landscape text100 safe0/21 sides44",
+      "844x390 landscape text200 safe0/21 sides44"
+    ],
+    "functional_checks": [
+      "Both choices, default face, correct Continue destination",
+      "Repeated callback does not push multiple scans",
+      "Return preserves choice and re-enables Continue",
+      "Checked/mutually exclusive semantics and Tab/Space selection",
+      "Skip and system Back do not authenticate/enroll/report/write preferences",
+      "Reference geometry and reachable controls with full-size text at small/notched/landscape/foldable views"
+    ],
+    "static_analysis": "No issues found",
+    "native_preview_build": true,
+    "normal_android_debug_build": true,
+    "native": {
+      "platform": "Pixel_7 read-only emulator Android17/API37",
+      "passed": 6,
+      "checks": [
+        "Before face/fingerprint selections captured with actual Android fonts and safe areas",
+        "After face/fingerprint selections captured with actual Android fonts and safe areas",
+        "Fingerprint Continue opens its inert destination; Android Back preserves selection and re-enables Continue",
+        "Changing to Face opens the corresponding inert destination",
+        "Not Right Now reaches Home without authenticating or enrolling",
+        "Android system Back from setup declines the optional offer and reaches Home"
+      ],
+      "scope": "Isolated setup preview; scan destinations are inert labels. No biometric service, OS prompt, API client, account, real authentication or enrollment is created.",
+      "ios_runtime": "unavailable_on_Linux",
+      "physical_device": false,
+      "emulator_cleanup": "Stopped owned read-only emulator after checks"
+    }
+  },
+  "font_source": {
+    "font": "Inter variable, Google Fonts upstream",
+    "asset": "assets/fonts/Inter-Variable.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf",
+    "license": "assets/fonts/Inter-OFL.txt",
+    "scope": "Only setup modality titles/descriptions/badge; global Geist theme retained"
+  },
+  "limitations": [
+    "Only setup/card code changed; scan UI, result sheets and native permission/availability/enrollment work remain pending",
+    "Plain setup chosen deliberately; alternate system-dialog layout remains a later flow decision",
+    "Chosen method is a preference; actual supported modality/accurate native metadata remains BIO-024 for native-flow work",
+    "Isolated preview stubs do not exercise OS authentication or enrollment; real biometric/physical-device and iOS checks remain pending",
+    "Ten representative configurations do not certify every device",
+    "Historical widget before captures may have renderer font fallback; Android pairs show actual typography"
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-biometrics-scan.md",
+  "review_page": "review.html"
+}

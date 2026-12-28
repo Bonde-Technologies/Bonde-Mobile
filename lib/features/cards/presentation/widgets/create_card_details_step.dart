@@ -22,15 +22,24 @@ class CreateCardDetailsStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BondeScrollableBody(
-    padding: EdgeInsets.fromLTRB(
-      context.dsW(20),
-      context.dsH(8),
-      context.dsW(20),
-      context.dsH(24),
-    ),
+    padding: EdgeInsets.fromLTRB(16.0, context.dsH(8), 16.0, 18.0),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        if (state.access?.configured == false)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 16),
+            child: Text(
+              'Card issuance is currently unavailable. You can review the rules; no card or fee will be submitted.',
+            ),
+          ),
+        if (state.access?.customerReady == false)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 16),
+            child: Text(
+              'Identity verification is required before issuance. You can review the rules first.',
+            ),
+          ),
         if (state.access?.programmes.isNotEmpty == true) ...[
           Text('Card network', style: Theme.of(context).textTheme.titleMedium),
           SizedBox(height: context.dsH(8)),
@@ -90,19 +99,19 @@ class _VariantTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(context.dsR(16)),
       child: Container(
-        padding: EdgeInsets.all(context.dsW(16)),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.dsR(16)),
           border: Border.all(
-            color: selected ? Brand.primary : Brand.outline,
-            width: selected ? 1.5 : 1,
+            color: selected ? Brand.primary : const Color(0xFF242426),
+            width: 1,
           ),
         ),
         child: Row(
           children: <Widget>[
             Container(
-              width: context.dsW(40),
-              height: context.dsW(40),
+              width: 32.0,
+              height: 32.0,
               decoration: BoxDecoration(
                 color: selected ? Brand.primary : Brand.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(context.dsR(12)),
@@ -111,7 +120,7 @@ class _VariantTile extends StatelessWidget {
                 child: CardPngIcon(
                   CardAssets.variantIcon(variant),
                   color: selected ? Brand.onPrimary : Brand.onSurface,
-                  size: context.dsW(20),
+                  size: 16.0,
                 ),
               ),
             ),
@@ -122,18 +131,20 @@ class _VariantTile extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     variant.label,
-                    style: TextStyle(
+                    style: const TextStyle(
+                      fontFamilyFallback: ['Inter'],
                       color: Brand.onSurface,
-                      fontSize: context.dsSp(16),
-                      fontWeight: FontWeight.w700,
+                      fontSize: 14.0,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   SizedBox(height: context.dsH(4)),
                   Text(
                     description,
-                    style: TextStyle(
+                    style: const TextStyle(
+                      fontFamilyFallback: ['Inter'],
                       color: Brand.onSurfaceVariant,
-                      fontSize: context.dsSp(13),
+                      fontSize: 12.0,
                       height: 1.3,
                     ),
                   ),

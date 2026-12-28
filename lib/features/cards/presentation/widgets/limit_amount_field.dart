@@ -106,13 +106,13 @@ class LimitAmountField extends StatelessWidget {
           style: TextStyle(
             color: Brand.onSurface,
             fontSize: context.dsSp(16),
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
             hintText: hint,
             errorText: errorText,
             filled: true,
-            fillColor: Brand.surfaceContainerHigh,
+            fillColor: const Color(0xFF171719),
             contentPadding: EdgeInsets.symmetric(
               horizontal: context.dsW(16),
               vertical: context.dsH(14),

@@ -1,0 +1,24 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/13-passcode-success/harness/captures_test.dart
+00:00 +0: before success 390x844
+00:01 +1: before handoff-retry 390x844
+00:02 +2: before success 320x568
+00:03 +3: before handoff-retry 320x568
+00:03 +4: before success 360x640-text150
+00:04 +5: before handoff-retry 360x640-text150
+00:05 +6: before success 414x896
+00:05 +7: before handoff-retry 414x896
+00:06 +8: before success 430x932-text200
+00:07 +9: before handoff-retry 430x932-text200
+00:07 +10: before success 568x320-landscape
+00:08 +11: before handoff-retry 568x320-landscape
+00:08 +12: before success 600x960-foldable
+00:09 +13: before handoff-retry 600x960-foldable
+00:09 +14: before success 320x568-text200
+00:10 +15: before handoff-retry 320x568-text200
+00:10 +16: before success 844x390-notched
+00:11 +17: before handoff-retry 844x390-notched
+00:11 +18: before success 844x390-notched-text200
+00:12 +19: before handoff-retry 844x390-notched-text200
+00:12 +20: before success 390x844-keyboard
+00:13 +21: before handoff-retry 390x844-keyboard
+00:13 +22: All tests passed!

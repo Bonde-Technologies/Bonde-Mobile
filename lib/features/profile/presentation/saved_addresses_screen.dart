@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
-
 import '../../../core/theme/app_palette.dart';
 import '../data/delivery_address.dart';
 import '../data/profile_repository.dart';
@@ -44,7 +44,7 @@ class SavedAddressesScreen extends StatelessWidget {
             'This address will no longer be offered for deliveries.',
           ),
           SizedBox(height: context.dsH(16)),
-          BondeButton.primary(
+          ProfileButton.primary(
             label: 'Delete address',
             backgroundColor: Theme.of(context).colorScheme.error,
             borderRadius: 24,
@@ -160,7 +160,7 @@ class _AddressCard extends StatelessWidget {
     required this.onDelete,
   });
   final DeliveryAddress address;
-  final VoidCallback onEdit, onDelete;
+  final FutureOr<void> Function() onEdit, onDelete;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -194,8 +194,6 @@ class _AddressCard extends StatelessWidget {
             children: [
               Text(
                 address.preview,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: context.dsSp(14),
                   fontWeight: FontWeight.w600,
@@ -238,7 +236,8 @@ class _AddressCard extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.dsR(12)),
           ),
-          onSelected: (value) => value == 'edit' ? onEdit() : onDelete(),
+          onSelected: (value) =>
+              runProfileAction(context, value == 'edit' ? onEdit : onDelete),
           itemBuilder: (context) => const [
             PopupMenuItem(
               value: 'edit',
@@ -269,13 +268,13 @@ class _AddressCard extends StatelessWidget {
 
 class _AddCard extends StatelessWidget {
   const _AddCard({required this.onTap});
-  final VoidCallback onTap;
+  final FutureOr<void> Function() onTap;
 
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
     child: InkWell(
-      onTap: onTap,
+      onTap: () => runProfileAction(context, onTap),
       borderRadius: BorderRadius.circular(context.dsR(16)),
       child: Container(
         padding: EdgeInsets.all(context.dsW(14)),

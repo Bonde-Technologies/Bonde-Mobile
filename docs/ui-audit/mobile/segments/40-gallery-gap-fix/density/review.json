@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-27",
+  "baseline": "9426d4f2",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "status": "implemented_verified_images_supplied",
+  "approval": "Prior eight fixes and fourteen adapted UI groups approved by user; do not claim prior approval was a review of these newly supplied density images.",
+  "counts": {
+    "current_renders": 6564,
+    "paired_renders": 6564,
+    "screen_families": 29,
+    "configuration_patterns": 11,
+    "full_suite_passed": 2153,
+    "full_suite_skipped": 2,
+    "responsive_capture_cases": 3507,
+    "billing_geometry_return_and_typography_cases": 108,
+    "approved_prior_fixes": 8,
+    "approved_adapted_groups": 14,
+    "deferred_native_provider_groups": 6,
+    "deferred_release_groups": 3
+  },
+  "change": "Remove global 0.9 geometry/type and theme font reduction; explicitly map standard page headers to live Figma 16px/500.",
+  "preserved": "Narrow-screen scaling, full OS TextScaler, large-text navigation/amount scrolling, selected-tab reveal, action/tab/toggle reflow, accessible tap targets and 600px content cap. Existing Auth/Home/pack reference calibration remains.",
+  "native_provider_acceptance": "deferred_by_user_ui_only",
+  "signing": "deferred",
+  "deployment": "deferred",
+  "scope_limit": "Removes the remaining global density exception. Related app-only states were approved; these fixtures do not certify every pixel or native/provider outcome.",
+  "verification_notes": [
+    "Initial shared-widget run had three expectations for obsolete compact fonts/dots; updated to authored reference values. Complete final suite passes.",
+    "Initial optional billing harness imported an unused archived theme that depended on the removed API. New current-only harnesses remove that obsolete dependency; original baseline screenshots remain unchanged.",
+    "Initial long capture orchestration exited 143 during batch 6 without a completed-pass footer; preserve its partial log. Final completed batch 6 is supplied by the header refresh.",
+    "Live Figma became available and confirmed standard header-title as Geist 16px/500/100%. Refreshed affected batches 4\u20136 plus billing/checkout. Batches 7\u20138 ran on final source. Batches 1\u20133 use authored Auth/Biometrics/Profile headers rather than inherited Material app bars.",
+    "The original segment-40 proof describes its earlier source commit. This density follow-up supplies the current source hashes and checklist; old manifests were not rewritten to claim they tested this change."
+  ]
+}

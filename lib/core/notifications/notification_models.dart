@@ -35,7 +35,10 @@ class NotificationDeepLink {
 
   /// Resolves to a routable location or falls back to the feed.
   String resolveRoute() {
-    if (entityId.trim().isEmpty ||
+    if (entityType == 'profile') return AppRoutes.profile;
+    if (entityType == 'finance_operation') return AppRoutes.bankingActivity;
+    if (!RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(entityId) ||
+        entityId.trim().isEmpty ||
         entityId.contains('/') ||
         entityId.contains('?') ||
         entityId.contains('#')) {

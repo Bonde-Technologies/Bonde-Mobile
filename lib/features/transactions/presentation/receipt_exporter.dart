@@ -1,8 +1,15 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
+
+final _receiptOwnerKey = Object();
+Future<T> withReceiptExportOwner<T>(
+  bool Function() active,
+  Future<T> Function() action,
+) => runZoned(action, zoneValues: {_receiptOwnerKey: active});
 
 /// Uses a raster of the receipt so all currencies and app fonts survive export.
 class ReceiptExporter {
@@ -12,7 +19,10 @@ class ReceiptExporter {
     required bool pdf,
     required Rect origin,
   }) async {
+    final active = Zone.current[_receiptOwnerKey] as bool Function()?;
+    if (active?.call() == false) return;
     final bytes = pdf ? await createPdf(png) : png;
+    if (active?.call() == false) return;
     final extension = pdf ? 'pdf' : 'png';
     final name =
         'bonde-receipt-${id.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_')}.$extension';

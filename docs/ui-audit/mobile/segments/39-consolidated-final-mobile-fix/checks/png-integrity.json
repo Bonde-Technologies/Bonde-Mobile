@@ -1,0 +1,14 @@
+{
+  "scope": "All current whole-app after PNGs,opened and PNG CRC verified with Pillow",
+  "count": 6361,
+  "dimensions": {
+    "320x568": 1193,
+    "414x896": 579,
+    "390x844": 1086,
+    "600x960": 590,
+    "568x320": 587,
+    "430x932": 590,
+    "360x640": 590,
+    "844x390": 1146
+  }
+}

@@ -1,10 +1,17 @@
 import 'package:injectable/injectable.dart';
 
 import '../../../core/constants/endpoints.dart';
+import '../../../core/errors/api_failure.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paginated_response.dart';
 import '../../finance/finance_repository.dart';
 import 'approval_item.dart';
+
+/// A preflight read found a decision already recorded by another intent.
+class ApprovalAlreadyDecided implements Exception {
+  const ApprovalAlreadyDecided(this.item);
+  final ApprovalItem item;
+}
 
 /// Approval feed + single-record access.
 ///
@@ -49,8 +56,21 @@ class ApprovalsRepository {
     required bool approve,
     required String passcode,
   }) async {
+    final scope = activeFinanceHandoff;
+    scope?.check();
     final current = await get(id);
+    scope?.check();
+    if (current.id != id) {
+      throw const ApiFailure(
+        kind: FailureKind.server,
+        message: 'The approval reference changed. Reopen the request.',
+      );
+    }
+    if (current.status != ApprovalStatus.pending) {
+      throw ApprovalAlreadyDecided(current);
+    }
     final finance = FinanceRepository(_api);
+    if (scope != null) finance.bindHandoff(scope);
     final command = <String, dynamic>{
       'kind': approve ? 'APPROVE' : 'DECLINE',
       'currency': current.currency,
@@ -58,7 +78,17 @@ class ApprovalsRepository {
       'fee': '0.00',
       'authorizationId': id,
     };
-    await finance.execute(command, passcode);
-    return get(id);
+    final result = await finance.execute(command, passcode);
+    scope?.check();
+    if (result['status'] != 'SUCCEEDED') {
+      throw const ApiFailure(
+        kind: FailureKind.business,
+        message:
+            'The decision is not confirmed. Refresh the request before retrying.',
+      );
+    }
+    final updated = await get(id);
+    scope?.check();
+    return updated;
   }
 }

@@ -3,24 +3,27 @@ import 'dart:async';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/paginated_response.dart';
+import 'package:bonde/core/notifications/push_session_sync.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/logging_service.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/theme/app_theme.dart';
 import 'package:bonde/core/widgets/skeleton.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/notifications/data/notification_item.dart';
 import 'package:bonde/features/notifications/data/notifications_repository.dart';
 import 'package:bonde/features/notifications/notification_cubit.dart';
 import 'package:bonde/features/notifications/presentation/notification_card.dart';
 import 'package:bonde/features/notifications/presentation/notifications_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
-import '../../helpers/finance_confirmation.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 import '../../helpers/set_design_size.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -39,6 +42,8 @@ const List<String> _iconAssets = <String>[
 class _MockRepo extends Mock implements NotificationsRepository {}
 
 class _MockLog extends Mock implements LoggingService {}
+
+class _Sync extends Mock implements PushSessionSync {}
 
 NotificationItem _item({
   required String id,
@@ -89,7 +94,9 @@ void main() {
   late NotificationCubit cubit;
 
   setUp(() {
-    registerFinanceConfirmation();
+    final session = EntrySession(unlocked: true);
+    getIt.registerSingleton<SessionCubit>(session.cubit);
+    addTearDown(session.close);
     repo = _MockRepo();
     log = _MockLog();
     when(() => log.error(any(), any(), any())).thenReturn(null);
@@ -131,6 +138,10 @@ void main() {
     mockImageAssets(tester, assets: _iconAssets);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: getIt<SessionCubit>(),
+          child: child!,
+        ),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: NotificationsScreen(cubit: cubit),
@@ -198,7 +209,7 @@ void main() {
     expect(find.text('Unread'), findsOneWidget);
     expect(find.text('Deposit received'), findsOneWidget);
     expect(find.text('Card funded'), findsOneWidget);
-    expect(find.text('Today'), findsNWidgets(2));
+    expect(find.text('Just now'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 
@@ -226,7 +237,6 @@ void main() {
 
       await tester.tap(find.text('Unread'));
       await tester.pumpAndSettle();
-      await completeFinanceConfirmation(tester);
 
       verify(
         () =>
@@ -248,7 +258,6 @@ void main() {
     await pumpScreen(tester);
     await tester.tap(find.text('Unread note'));
     await tester.pumpAndSettle();
-    await completeFinanceConfirmation(tester);
 
     verify(() => repo.markRead('n1')).called(1);
   });
@@ -266,49 +275,30 @@ void main() {
 
     await pumpScreen(tester);
 
-    expect(find.text('2'), findsOneWidget);
+    expect(find.text('2'), findsNothing);
+    expect(cubit.unreadCount.value, 0);
   });
 
-  testWidgets('approving an approval decision calls the approvals API', (
+  testWidgets('read approval alerts retain review and never decide inline', (
     tester,
   ) async {
     when(
       () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
-    ).thenAnswer((_) async => _pageOf(<NotificationItem>[_pendingApproval]));
-
+    ).thenAnswer(
+      (_) async =>
+          _pageOf([_pendingApproval.copyWith(status: NotificationStatus.read)]),
+    );
     await pumpScreen(tester);
-    await tester.tap(find.text('Approve'));
-    await tester.pumpAndSettle();
-    await completeFinanceConfirmation(tester);
-
-    verify(
+    expect(find.text('Review request'), findsOneWidget);
+    expect(find.text('Approve'), findsNothing);
+    expect(find.text('Decline'), findsNothing);
+    verifyNever(
       () => repo.decideApproval(
-        approvalId: 'approval_1',
-        approve: true,
-        passcode: '1234',
+        approvalId: any(named: 'approvalId'),
+        approve: any(named: 'approve'),
+        passcode: any(named: 'passcode'),
       ),
-    ).called(1);
-  });
-
-  testWidgets('declining an approval decision calls the approvals API', (
-    tester,
-  ) async {
-    when(
-      () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
-    ).thenAnswer((_) async => _pageOf(<NotificationItem>[_pendingApproval]));
-
-    await pumpScreen(tester);
-    await tester.tap(find.text('Decline'));
-    await tester.pumpAndSettle();
-    await completeFinanceConfirmation(tester);
-
-    verify(
-      () => repo.decideApproval(
-        approvalId: 'approval_1',
-        approve: false,
-        passcode: '1234',
-      ),
-    ).called(1);
+    );
   });
 
   testWidgets('informational notifications render no action buttons', (
@@ -372,6 +362,10 @@ void main() {
     mockImageAssets(tester, assets: _iconAssets);
     await tester.pumpWidget(
       MaterialApp(
+        builder: (_, child) => BlocProvider<SessionCubit>.value(
+          value: getIt<SessionCubit>(),
+          child: child!,
+        ),
         theme: BondeTheme.dark(),
         scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
         home: NotificationsScreen(cubit: cubit),
@@ -384,7 +378,6 @@ void main() {
 
     completer.complete(_pageOf(<NotificationItem>[]));
     await tester.pumpAndSettle();
-    await completeFinanceConfirmation(tester);
 
     expect(find.text("You're all caught up"), findsOneWidget);
   });
@@ -403,4 +396,82 @@ void main() {
 
     expect(find.text('Try again'), findsOneWidget);
   });
+  testWidgets(
+    'Review request opens the matching approval and refreshes on return',
+    (tester) async {
+      when(
+        () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+      ).thenAnswer((_) async => _pageOf([_pendingApproval]));
+      final router = GoRouter(
+        initialLocation: AppRoutes.notifications,
+        routes: [
+          GoRoute(
+            path: AppRoutes.notifications,
+            builder: (_, _) => NotificationsScreen(cubit: cubit),
+          ),
+          GoRoute(
+            path: AppRoutes.approvalDetail,
+            builder: (context, state) => Scaffold(
+              body: Column(
+                children: [
+                  Text('Approval ${state.pathParameters['id']}'),
+                  TextButton(
+                    onPressed: () => context.pop(),
+                    child: const Text('Return'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      setDesignSize(tester);
+      mockImageAssets(tester, assets: _iconAssets);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          theme: BondeTheme.dark(),
+          builder: (_, child) => BlocProvider<SessionCubit>.value(
+            value: getIt<SessionCubit>(),
+            child: child!,
+          ),
+          routerConfig: router,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Review request'));
+      await tester.pumpAndSettle();
+      expect(
+        router.state.uri.path,
+        AppRoutes.approvalDetail.withArg('approval_1'),
+      );
+      await tester.tap(find.text('Return'));
+      await tester.pumpAndSettle();
+      expect(find.text('Review request'), findsOneWidget);
+      verify(
+        () => repo.list(page: 1, pageSize: 20, filter: null, q: null),
+      ).called(2);
+      verifyNever(
+        () => repo.decideApproval(
+          approvalId: any(named: 'approvalId'),
+          approve: any(named: 'approve'),
+          passcode: any(named: 'passcode'),
+        ),
+      );
+    },
+  );
+  testWidgets(
+    'feed resume rechecks existing push consent after device settings',
+    (tester) async {
+      final sync = _Sync();
+      when(sync.start).thenAnswer((_) async {});
+      getIt.registerSingleton<PushSessionSync>(sync);
+      await pumpScreen(tester);
+      verify(sync.start).called(1);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      verify(sync.start).called(1);
+    },
+  );
 }

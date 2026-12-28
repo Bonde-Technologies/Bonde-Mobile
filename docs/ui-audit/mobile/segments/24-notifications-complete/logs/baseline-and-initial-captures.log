@@ -1,0 +1,90 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 390 permission introduction
+00:01 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:01 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 390 feed all unread
+00:02 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 feed all unread
+00:02 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 feed all unread
+00:03 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 390 feed failure
+00:03 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 feed empty
+00:03 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320 permission introduction
+00:03 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 feed failure
+00:03 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320 feed all unread
+00:04 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320 feed all unread
+00:04 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 feed all unread
+00:04 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 feed all unread
+00:04 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320 feed failure
+00:05 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320 feed failure
+00:05 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 feed failure
+00:05 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 360150 permission introduction
+00:05 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 permission introduction
+00:05 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 360150 feed all unread
+00:06 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 feed all unread
+00:06 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 360150 feed empty
+00:06 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 360150 feed empty
+00:06 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 feed failure
+00:06 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 360150 feed failure
+00:07 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 permission introduction
+00:07 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 414 permission introduction
+00:07 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 feed all unread
+00:08 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 414 feed all unread
+00:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 feed empty
+00:08 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 414 feed empty
+00:08 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 414 feed empty
+00:08 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 permission introduction
+00:08 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 414 feed failure
+00:08 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 feed all unread
+00:09 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 feed all unread
+00:09 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 430200 feed all unread
+00:09 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 430200 feed all unread
+00:09 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 430200 feed all unread
+00:09 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape permission introduction
+00:10 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 430200 feed empty
+00:10 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape feed all unread
+00:10 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape feed all unread
+00:10 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: landscape permission introduction
+00:10 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: landscape permission introduction
+00:11 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape feed failure
+00:11 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: landscape feed all unread
+00:11 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: landscape feed all unread
+00:11 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable feed all unread
+00:11 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable feed all unread
+00:12 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable feed all unread
+00:12 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable permission introduction
+00:12 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable permission introduction
+00:12 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable permission introduction
+00:12 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 permission introduction
+00:12 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable feed all unread
+00:13 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable feed all unread
+00:13 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 feed empty
+00:13 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable feed empty
+00:13 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable feed empty
+00:13 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched permission introduction
+00:14 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: foldable feed failure
+00:14 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched feed all unread
+00:14 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320200 permission introduction
+00:14 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched feed empty
+00:14 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320200 feed all unread
+00:15 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320200 feed all unread
+00:15 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 permission introduction
+00:15 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: 320200 feed empty
+00:15 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 feed all unread
+00:15 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 feed all unread
+00:15 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched permission introduction
+00:16 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched permission introduction
+00:16 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 feed failure
+00:16 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched feed all unread
+00:16 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched feed all unread
+00:16 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard feed all unread
+00:17 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard feed all unread
+00:17 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched feed failure
+00:17 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched feed failure
+00:17 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard feed failure
+00:17 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched200 permission introduction
+00:17 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched200 feed all unread
+00:18 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched200 feed empty
+00:18 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: notched200 feed failure
+00:18 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: keyboard permission introduction
+00:19 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: keyboard feed all unread
+00:19 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: keyboard feed empty
+00:19 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_before_test.dart: keyboard feed failure
+00:20 +88: All tests passed!

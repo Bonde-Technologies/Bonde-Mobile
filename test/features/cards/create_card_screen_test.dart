@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/services/logging_service.dart';
@@ -19,6 +21,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
 import '../../helpers/finance_confirmation.dart';
+import '../../helpers/finance_owner_fixture.dart';
 import '../../helpers/set_design_size.dart';
 import 'cards_samples.dart';
 
@@ -82,10 +85,13 @@ void main() {
     setDesignSize(tester);
     mockImageAssets(tester);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: BondeTheme.dark(),
-        scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
-        home: CreateCardScreen(cubit: cubit),
+      ownedFinance(
+        MaterialApp(
+          theme: BondeTheme.dark(),
+          scaffoldMessengerKey: AppGlobals.scaffoldMessengerKey,
+          home: CreateCardScreen(cubit: cubit),
+        ),
+        id: 'owner',
       ),
     );
     await tester.pump();
@@ -133,6 +139,61 @@ void main() {
       tap(tester, find.text('Continue'));
 
   Finder cta() => find.widgetWithText(BondeButton, 'Create Card');
+
+  for (final interruption in ['background', 'cover', 'dispose']) {
+    testWidgets(
+      'card setup handoff cannot request PIN or create after $interruption',
+      (tester) async {
+        cubit.selectVariant(CardVariant.standard);
+        cubit.setNickname('Fixture');
+        cubit.goTo(CreateCardStep.review);
+        await pumpScreen(tester);
+        final gate = Completer<CardCreationAccess>();
+        when(repo.creationAccess).thenAnswer((_) => gate.future);
+        await tester.tap(cta());
+        await tester.pump();
+        if (interruption == 'background') {
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.paused,
+          );
+          await tester.pump();
+        }
+        if (interruption == 'cover') {
+          unawaited(
+            Navigator.of(
+              tester.element(find.byType(CreateCardScreen)),
+            ).push<void>(
+              MaterialPageRoute(
+                builder: (_) => const Scaffold(body: Text('COVER')),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+        if (interruption == 'dispose') {
+          await tester.pumpWidget(const SizedBox());
+        }
+        gate.complete(sampleCreationAccess);
+        await tester.pumpAndSettle();
+        verifyNever(
+          () => repo.createCard(
+            any(),
+            passcode: any(named: 'passcode'),
+            quotedFee: any(named: 'quotedFee'),
+          ),
+        );
+        expect(find.textContaining('Create an NGN'), findsNothing);
+        if (interruption == 'background') {
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.resumed,
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Back to cards'), findsOneWidget);
+        }
+        if (interruption == 'cover') expect(find.text('COVER'), findsOneWidget);
+      },
+    );
+  }
 
   testWidgets('opening Create Card at capacity presents the new limit flow', (
     tester,

@@ -8,7 +8,7 @@ import 'push_service.dart';
 
 /// Binds the session lifecycle to push token registration.
 ///
-/// On start (session authenticated): initialize messaging, request
+/// On start (session authenticated): initialize messaging, check existing
 /// permission, upload the current FCM token and keep it fresh on refresh.
 /// On stop (logout/expiry): cancel the refresh listener and best-effort
 /// unregister the token so the server stops pushing to this install.
@@ -24,6 +24,8 @@ class PushSessionSync {
   bool _started = false;
   int _generation = 0;
   String? _registeredToken;
+  bool get registered => _started && _registeredToken != null;
+  bool removalUnconfirmed = false;
   Future<void>? _registration, _stopping;
 
   Future<void> start() async {
@@ -34,7 +36,7 @@ class PushSessionSync {
     try {
       await _push.initialize();
       if (generation != _generation) return;
-      final allowed = await _push.requestPermission();
+      final allowed = await _push.checkPermission();
       if (generation != _generation) return;
       if (!allowed) {
         _started = false;
@@ -44,6 +46,10 @@ class PushSessionSync {
       if (generation != _generation) return;
       if (token != null) await _queueRegistration(token, generation);
       if (generation != _generation) return;
+      if (_registeredToken == null) {
+        _started = false;
+        return;
+      }
       _refreshSub ??= _push.onTokenRefresh.listen(
         (fresh) => _queueRegistration(fresh, generation),
         onError: (Object error, StackTrace stackTrace) =>
@@ -67,10 +73,12 @@ class PushSessionSync {
     final token = _registeredToken;
     _registeredToken = null;
     if (token == null) return;
+    removalUnconfirmed = false;
     try {
       await _repository.unregisterDevice(token);
       _log.debug('[push] token unregistered');
     } catch (error, stackTrace) {
+      removalUnconfirmed = true;
       _log.warning('[push] unregister failed', error, stackTrace);
     }
   }

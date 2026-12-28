@@ -7,7 +7,6 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
-import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
 import 'package:bonde/features/auth/presentation/sign_up_screen.dart';
@@ -70,6 +69,7 @@ class _RecordingApiClient extends ApiClient {
   final _InMemoryTokenStorage tokenStorage;
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   Object? nextError;
+  bool missingToken = false;
 
   @override
   Future<Response<T>> post<T>(
@@ -88,7 +88,7 @@ class _RecordingApiClient extends ApiClient {
       data:
           <String, dynamic>{
                 'status': 'pending',
-                'registrationToken': 'reg-token-123',
+                'registrationToken': missingToken ? '   ' : 'reg-token-123',
               }
               as T,
     );
@@ -193,10 +193,10 @@ void main() {
         tester.widget<TextField>(find.byType(TextField).at(2));
     expect(passwordField().obscureText, isTrue);
 
-    await tester.tap(find.byIcon(Icons.visibility_off_outlined));
+    await tester.tap(find.byTooltip('Show password'));
     await tester.pump();
     expect(passwordField().obscureText, isFalse);
-    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
+    expect(find.byTooltip('Hide password'), findsOneWidget);
   });
 
   testWidgets(
@@ -205,7 +205,7 @@ void main() {
       final harness = await pumpSignUp(tester);
       await fillValidForm(tester);
 
-      await tester.tap(find.widgetWithText(BondeButton, 'Sign Up'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Sign Up'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 600));
@@ -255,7 +255,7 @@ void main() {
 
     await fillValidForm(tester);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Sign Up'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign Up'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -264,9 +264,38 @@ void main() {
     expect(find.text('Verify Email'), findsNothing);
   });
 
+  testWidgets(
+    'missing registration token shows error and permits a successful retry',
+    (tester) async {
+      final harness = await pumpSignUp(tester);
+      harness.apiClient.missingToken = true;
+      await fillValidForm(tester);
+      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Sign Up'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Sign Up'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('We could not start verification. Please try again.'),
+        findsOneWidget,
+      );
+      expect(find.text('Verify Email'), findsNothing);
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Sign Up'))
+            .onPressed,
+        isNotNull,
+      );
+      harness.apiClient.missingToken = false;
+      await tester.tap(find.widgetWithText(FilledButton, 'Sign Up'));
+      await tester.pumpAndSettle();
+      expect(harness.apiClient.postedBodies, hasLength(2));
+      expect(find.text('Verify Email'), findsOneWidget);
+    },
+  );
+
   testWidgets('tap on Sign In navigates to login', (tester) async {
     await pumpSignUp(tester);
 
+    await tester.ensureVisible(find.text('Sign In'));
     await tester.tap(find.text('Sign In'));
     await tester.pumpAndSettle();
 

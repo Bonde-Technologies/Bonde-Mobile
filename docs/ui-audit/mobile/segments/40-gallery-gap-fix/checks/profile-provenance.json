@@ -1,0 +1,61 @@
+{
+  "scope": "The inherited legacy Profile comparison fixture was included in the initial batch. Its capture body is identical to the current Profile fixture; final frames are replayed by current widgets after each legacy configuration completes. The legacy fixture is archived as text and cannot be selected in future sweeps.",
+  "configs": {
+    "390": {
+      "baseline_last": 74,
+      "current_first": 238,
+      "current_replays_after_baseline": true
+    },
+    "320": {
+      "baseline_last": 99,
+      "current_first": 306,
+      "current_replays_after_baseline": true
+    },
+    "360150": {
+      "baseline_last": 131,
+      "current_first": 337,
+      "current_replays_after_baseline": true
+    },
+    "414": {
+      "baseline_last": 162,
+      "current_first": 377,
+      "current_replays_after_baseline": true
+    },
+    "430200": {
+      "baseline_last": 199,
+      "current_first": 413,
+      "current_replays_after_baseline": true
+    },
+    "landscape": {
+      "baseline_last": 235,
+      "current_first": 446,
+      "current_replays_after_baseline": true
+    },
+    "foldable": {
+      "baseline_last": 285,
+      "current_first": 462,
+      "current_replays_after_baseline": true
+    },
+    "320200": {
+      "baseline_last": 317,
+      "current_first": 480,
+      "current_replays_after_baseline": true
+    },
+    "notched": {
+      "baseline_last": 350,
+      "current_first": 492,
+      "current_replays_after_baseline": true
+    },
+    "notched200": {
+      "baseline_last": 389,
+      "current_first": 505,
+      "current_replays_after_baseline": true
+    },
+    "keyboard": {
+      "baseline_last": 411,
+      "current_first": 518,
+      "current_replays_after_baseline": true
+    }
+  },
+  "body_identical": true
+}

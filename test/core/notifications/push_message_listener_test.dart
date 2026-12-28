@@ -4,15 +4,22 @@ import 'package:bonde/core/notifications/notification_models.dart';
 import 'package:bonde/core/notifications/push_message_listener.dart';
 import 'package:bonde/core/notifications/push_service.dart';
 import 'package:bonde/core/widgets/bonde_notification_banner.dart';
+import 'package:bonde/features/auth/presentation/session_cubit.dart';
+import 'package:bonde/features/notifications/notification_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/asset_mock.dart';
+import '../../helpers/passcode_entry_fakes.dart';
 import '../../helpers/set_design_size.dart';
 
 /// [PushService] fake whose foreground stream is driven by a broadcast
 /// [StreamController] so tests can emit incoming pushes on demand.
+class _Notifications extends Mock implements NotificationCubit {}
+
 class _FakePushService implements PushService {
   // ignore: close_sinks
   final StreamController<NotificationMessage> messages =
@@ -49,11 +56,19 @@ class _FakePushService implements PushService {
   Future<void> dispose() async {}
 }
 
-Future<void> pumpListener(WidgetTester tester, {Widget? background}) async {
+Future<void> pumpListener(
+  WidgetTester tester, {
+  Widget? background,
+  EntrySession? entry,
+}) async {
   setDesignSize(tester);
   mockImageAssets(tester);
+  final session = entry ?? EntrySession(unlocked: true);
+  if (entry == null) addTearDown(session.close);
   await tester.pumpWidget(
     MaterialApp(
+      builder: (_, child) =>
+          BlocProvider<SessionCubit>.value(value: session.cubit, child: child!),
       home: Stack(
         fit: StackFit.expand,
         children: <Widget>[
@@ -209,5 +224,57 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(BondeNotificationBanner), findsNothing);
+  });
+  testWidgets('changing accounts clears current and queued private banners', (
+    tester,
+  ) async {
+    final entry = EntrySession(unlocked: true);
+    addTearDown(entry.close);
+    await pumpListener(tester, entry: entry);
+    fake.messages.add(const NotificationMessage(title: 'Account A alert'));
+    fake.messages.add(const NotificationMessage(title: 'Queued A alert'));
+    await tester.pumpAndSettle();
+    expect(find.text('Account A alert'), findsOneWidget);
+    entry.replace(id: 'account-b');
+    await tester.pumpAndSettle();
+    expect(find.byType(BondeNotificationBanner), findsNothing);
+    await tester.pump(const Duration(seconds: 6));
+    expect(find.text('Queued A alert'), findsNothing);
+  });
+  testWidgets('locked sessions never show private foreground content', (
+    tester,
+  ) async {
+    final entry = EntrySession();
+    addTearDown(entry.close);
+    await pumpListener(tester, entry: entry);
+    fake.messages.add(const NotificationMessage(title: 'Private alert'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BondeNotificationBanner), findsNothing);
+  });
+  testWidgets('background clears private banners and queued content', (
+    tester,
+  ) async {
+    await pumpListener(tester);
+    fake.messages.add(const NotificationMessage(title: 'Private alert'));
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.byType(BondeNotificationBanner), findsNothing);
+  });
+  testWidgets('root account replacement invalidates shared unread reads', (
+    tester,
+  ) async {
+    final notifications = _Notifications();
+    GetIt.I.registerSingleton<NotificationCubit>(notifications);
+    addTearDown(() => GetIt.I.unregister<NotificationCubit>());
+    final entry = EntrySession(unlocked: true);
+    addTearDown(entry.close);
+    await pumpListener(tester, entry: entry);
+    verifyNever(notifications.reset);
+    entry.replace(id: 'replacement');
+    await tester.pumpAndSettle();
+    verify(notifications.reset).called(1);
   });
 }

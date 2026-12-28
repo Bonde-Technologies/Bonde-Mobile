@@ -1,0 +1,69 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart
+docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:13:66: Error: Member not found: 'compactScale'.
+        .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
+                                                                 ^^^^^^^^^^^^
+docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:168:34: Error: Member not found: 'BondeMetrics.compactFontSize'.
+          fontSize: BondeMetrics.compactFontSize(16),
+                                 ^^^^^^^^^^^^^^^
+00:00 +0 -1: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart [E]
+  Failed to load "/home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart":
+  Compilation failed for testPath=/home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:13:66: Error: Member not found: 'compactScale'.
+          .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
+                                                                   ^^^^^^^^^^^^
+  docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:168:34: Error: Member not found: 'BondeMetrics.compactFontSize'.
+            fontSize: BondeMetrics.compactFontSize(16),
+                                   ^^^^^^^^^^^^^^^
+  .
+00:00 +0 -2: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1009:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 733:19                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 726:19                      _CustomZone.run
+  dart:async/zone.dart 625:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 666:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+00:00 +0 -2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart: record actual default and large-text component geometry
+docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:13:66: Error: Member not found: 'compactScale'.
+        .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
+                                                                 ^^^^^^^^^^^^
+docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:168:34: Error: Member not found: 'BondeMetrics.compactFontSize'.
+          fontSize: BondeMetrics.compactFontSize(16),
+                                 ^^^^^^^^^^^^^^^
+00:05 +1 -3: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart [E]
+  Failed to load "/home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart":
+  Compilation failed for testPath=/home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:13:66: Error: Member not found: 'compactScale'.
+          .apply(fontFamily: 'Geist', fontSizeFactor: BondeMetrics.compactScale)
+                                                                   ^^^^^^^^^^^^
+  docs/ui-audit/mobile/segments/39-consolidated-final-mobile-fix/before-widgets/app_theme.dart:168:34: Error: Member not found: 'BondeMetrics.compactFontSize'.
+            fontSize: BondeMetrics.compactFontSize(16),
+                                   ^^^^^^^^^^^^^^^
+  .
+00:13 +1 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:16 +2 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320: actual purchase -> checkout error -> same pending order
+00:17 +3 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 360150: actual purchase -> checkout error -> same pending order
+00:18 +4 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 414: actual purchase -> checkout error -> same pending order
+00:19 +5 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 430200: actual purchase -> checkout error -> same pending order
+00:20 +6 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: landscape: actual purchase -> checkout error -> same pending order
+00:21 +7 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: foldable: actual purchase -> checkout error -> same pending order
+00:21 +8 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320200: actual purchase -> checkout error -> same pending order
+00:22 +9 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: notched: actual purchase -> checkout error -> same pending order
+00:23 +10 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: notched200: actual purchase -> checkout error -> same pending order
+00:24 +11 -3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: keyboard: actual purchase -> checkout error -> same pending order
+00:24 +12 -3: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart

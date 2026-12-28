@@ -1,0 +1,11 @@
+Analyzing 2 items...
+
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • lib/features/profile/presentation/billing_screens.dart:51:27 • curly_braces_in_flow_control_structures
+   info • Method invocation or property access on a 'dynamic' target. Try giving the target a type • lib/features/profile/presentation/billing_screens.dart:405:51 • avoid_dynamic_calls
+   info • Sort directive sections alphabetically. Try sorting the directives • test/helpers/avatar_fixture.dart:6:1 • directives_ordering
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • test/helpers/billing_fixtures.dart:86:9 • curly_braces_in_flow_control_structures
+warning • Unused import: 'package:flutter/material.dart'. Try removing the import directive • test/helpers/checkout_webview_fixture.dart:2:8 • unused_import
+   info • Parameters ''params' and 'platform'' could be super parameters. Trying converting ''params' and 'platform'' to super parameters • test/helpers/checkout_webview_fixture.dart:25:3 • use_super_parameters
+   info • Statements in an if should be enclosed in a block. Try wrapping the statement in a block • test/helpers/checkout_webview_fixture.dart:42:7 • curly_braces_in_flow_control_structures
+
+7 issues found. (ran in 11.6s)

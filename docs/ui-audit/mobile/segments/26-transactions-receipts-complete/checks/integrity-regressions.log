@@ -1,0 +1,16 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/transactions/transaction_integrity_test.dart
+00:00 +0: calendar filter uses the day displayed in the profile timezone
+00:00 +1: failed filter includes declined without treating it as completed
+00:00 +2: new subscription uses supplied facts without inventing absent dates
+00:00 +3: retired export cannot open native share after asynchronous PDF preparation
+00:00 +4: late private detail read is hidden on account replacement
+00:01 +5: mismatched detail response cannot show another record
+00:02 +6: same widget changes record and ignores older response false
+00:02 +7: late private receipt read is hidden on account replacement
+00:02 +8: mismatched receipt response cannot show another record
+00:02 +9: same widget changes record and ignores older response true
+00:02 +10: feed deduplicates records from adjacent pages
+00:03 +11: repeated detail taps push one exact record
+00:03 +12: support confirmation closes once and opens one destination
+00:04 +13: older share completion cannot release the newer record busy latch
+00:05 +14: All tests passed!

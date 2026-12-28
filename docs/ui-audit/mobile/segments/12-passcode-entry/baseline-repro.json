@@ -1,0 +1,21 @@
+{
+  "source_commit": "39620ab",
+  "checks": [
+    {
+      "id": "PSC-026",
+      "result": "reproduced",
+      "evidence": "Empty callback after native success;enabled preference=false;zero preference/capability probes;zero validation POSTs."
+    },
+    {
+      "id": "PSC-027",
+      "result": "reproduced",
+      "evidence": "Archived success callback fires while backgrounded."
+    },
+    {
+      "id": "PSC-028",
+      "result": "reproduced",
+      "evidence": "Archived validate completes normally for HTTP200 valid:false."
+    }
+  ],
+  "log": "baseline-repro.log"
+}

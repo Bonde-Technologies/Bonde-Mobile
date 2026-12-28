@@ -1,0 +1,124 @@
+{
+  "title": "Legacy Banking & activity handoff ownership",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "d714497",
+  "status": "implemented_pending_visual_native_live_review",
+  "visual_approval": "pending",
+  "master_findings": 431,
+  "prior_430_finding_objects_preserved": true,
+  "new_findings": [
+    "KYC-021"
+  ],
+  "finding_ids": [
+    "KYC-018",
+    "KYC-020",
+    "KYC-021",
+    "KYC-013",
+    "KYC-014"
+  ],
+  "changes": {
+    "KYC-018": "Legacy setup now owns account/session revision,current route,lifecycle and transport at each async boundary. One-shot form settlement,reverse-transition waiting and pinned Close/Continue prevent stale dismissal/mutation.",
+    "KYC-020": "Legacy status parser fails closed on malformed/incomplete status. Explicit customer:null permits supported fresh setup;uncertain submission must refresh/reconcile before retry.",
+    "KYC-021": "Readiness and wallet/card callers share immutable intent ownership. Stale readiness/access/quote replies cannot continue;known setup/PIN navigation waits for reverse completion. Financial server-PIN,proof,idempotency and recoverable keys are preserved.",
+    "KYC-013": "Bank READY and cardholder READY remain independent;actual completed:true cardholder acknowledgement is accepted without initiating banking again.",
+    "KYC-014": "Paused/session-changed,unknown/uncertain and unavailable consent states recover via status checks. Hosted consent launches only from explicit action;return refresh does not initiate."
+  },
+  "figma": {
+    "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1223-11222",
+    "context": "Continuation of the reviewed KYC entry/submission segment and approved BVN banking flow. Legacy Banking & activity has no claimed pixel-equivalent Figma frame;this batch fixes owned handoff/recovery and accessible form actions. Previous new-route Figma entry/receipt UI is retained."
+  },
+  "product_decision": "Keep the approved existing banking journey:BVN only,required legal/contact/address details and explicit Flutterwave consent. No NIN collection or provider contract change.",
+  "verification": {
+    "regression": {
+      "passed": 797,
+      "skipped": 2,
+      "log": "regression.log",
+      "note": "Controlled providers/session/storage. Existing2 QA app-lock override skips;no override enabled. Includes final source and authenticated card-list return fixture."
+    },
+    "repository_recovery": {
+      "passed": 13,
+      "log": "repository-recovery.log",
+      "note": "Overlaps regression. Late proof/rebinding,late accepted operation and delayed404 rejection lookup retain ownership/recovery boundaries."
+    },
+    "setup_ownership": {
+      "passed": 34,
+      "log": "ownership.log",
+      "note": "Overlaps regression. Legacy setup interruption matrix plus existing Flutterwave consent/validation/recovery checks."
+    },
+    "baseline_reproduction": {
+      "passed": 2,
+      "log": "baseline-repro.log",
+      "scope": "Archived post-disposal phone completion initiates banking;archived delayed READY resumes disposed caller."
+    },
+    "responsive": {
+      "configurations": 11,
+      "before_cases": 88,
+      "after_cases": 88,
+      "states": [
+        "banking",
+        "form-empty",
+        "form-filled",
+        "interrupted",
+        "uncertain",
+        "pending",
+        "ready",
+        "unknown-status"
+      ],
+      "shots": [
+        "top",
+        "action"
+      ],
+      "png_per_phase": 176,
+      "png_total": 352,
+      "checks": "No render exceptions;after action hit-testable and form Close/Continue reachable.320–600px,foldable,notched landscape,150%/200% text and keyboard300px. Continue above safe/keyboard inset. No external launches;interrupted pre-initiation starts0;uncertain and unknown status disable new setup. Synthetic local operations only."
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "log": "app-build.log"
+    }
+  },
+  "policy": {
+    "owner": "Captured authenticated account,session revision,email/passcode gates,foreground/current route. Unexpected cover,background,session change or disposal retires irreversibly. Real production callers dispose their stored leases with State. Standalone ensureFinanceReady without supplied State-owned lease drops a disposed-context reply and cancels when it returns;immediate route-disposal transport cancellation is only claimed for stored production leases.",
+    "known_navigation": "Owned form/calendar/setup/server-PIN transitions are allowed. Continuation waits for reverse completion;unknown cover retires. Close/Back cannot pop the presenter or a cover.",
+    "uncertainty": "Cancellation cannot undo an accepted server request. Refresh authoritative status and reconcile an existing request before retry. No automatic initiation on resume and no automatic hosted-consent launch.",
+    "financial_recovery": "Proof and idempotency key storage remain mandatory. Before a new mutation or key cleanup,check the captured scope;retired late accepted/rejection-lookup replies leave the saved key recoverable. Cards use invocation-local Zone scope rather than mutating the singleton repository owner.",
+    "status": "Only explicit customer:null means fresh PENDING;incomplete,non-map or missing/unknown status fails closed. Bank-only readiness does not require cardholder READY."
+  },
+  "source_files": {
+    "lib/features/cards/create_card_cubit.dart": "c1c7e6f866f5af827ef061b9e01a0f8a965deee4d3807f69ad0623e27126351d",
+    "lib/features/cards/data/cards_repository.dart": "8ec7bdfe8434fa4eea2de495442340ff9082c854e85576c96575be2b01b014a1",
+    "lib/features/cards/presentation/create_card_screen.dart": "ec1e3b15e84b6ed9fda6cc784ce80eb9e3d6ea56267211c2c487dacff8056911",
+    "lib/features/finance/finance_handoff_owner.dart": "60dd8eab13262aa293934880a9cdfb33d0537c3b06553423fe5dd7498b5be25f",
+    "lib/features/finance/finance_repository.dart": "34cce5f698e0a404d9d74812dd6b042e05a769761382f5394eb84450366df373",
+    "lib/features/finance/finance_setup_screen.dart": "489d306eb83e9ce715cca8e640fdc9db197ee27b63adf9e6226ed3b08be6da57",
+    "lib/features/wallet/presentation/wallet_flow_screens.dart": "3979e8231307a63de844485eb6a1efd80f12b016760c486097d26792538429f6",
+    "lib/features/wallet/presentation/wallet_screen.dart": "cfdb3350060af04927f8b9e6a6ba6a9f3350caf235391f594098aa63aa4fbdeb",
+    "test/features/cards/cards_screen_test.dart": "4a175467c9ab84062826ded0d5f52cf2c26b11cff2bca0633d8557fead3c26cc",
+    "test/features/cards/create_card_screen_test.dart": "07998cd5684a1ee2e354ba7cd948db1f696d53cfb40bbcd1da4d597a4de0fa66",
+    "test/features/finance/finance_handoff_owner_test.dart": "9e477ddf65087a99cbaaf64483306e0d899e395ac945b2f0f1d48c0ae1a51002",
+    "test/features/finance/finance_repository_ownership_test.dart": "ba04a17df2504fa91b35ac95a2458beb9d2a42afa1c4580682cb00f612a71a1c",
+    "test/features/finance/finance_test.dart": "79fa11ad8a3682111d6607c8d59bc4649be9bdeede350ad9483522cc6e609644",
+    "test/features/finance/flutterwave_test.dart": "bf97ee96daa57b8a19525e22b8c73c51f2d4ec60969603eee933e5f981235061",
+    "test/features/finance/legacy_banking_handoff_test.dart": "3a3633321685f32bd2155b8d8f844e4391f69b0aa458970243f67e8d100330f9",
+    "test/features/wallet/wallet_screens_test.dart": "ad7008cd41b4e573318eef98a136a752df931b71df4f7758ed72c6563ca87713",
+    "test/helpers/finance_owner_fixture.dart": "45dc2df8d3938d786c12ba24a94aaf06217a5977eb89c26e8c2108bf21b267e1",
+    "test/helpers/legacy_finance_fakes.dart": "c20072735ad22751a3e783d5cec274d317e66da686a0d24469e80156efbe2a93",
+    "test/helpers/passcode_entry_fakes.dart": "c57a50c6dd187a55656716a942607ca3d4a70ef34a56670d445e07deb3eac48a"
+  },
+  "limitations": [
+    "All identity,HTTP,session,storage and launcher outcomes are controlled/synthetic. No actual bank/card creation,live consent,identity transmission or funding occurred.",
+    "Responsive checks are real Flutter widget renders with simulated viewport,text,safe-area and keyboard insets. Physical Android/iOS,native hosted-browser return and hardware accessibility remain unverified.",
+    "No claim of exact Figma styling for the whole legacy Banking & activity screen;its existing layout is retained apart from reachable actions and truthful recovery/status copy.",
+    "User visual approval is pending. Home and later segment implementation has not started."
+  ],
+  "next_fix": {
+    "title": "Home header,balance and verification reminder",
+    "scope": "docs/ui-audit/mobile/next-fix-home-header-balance.md",
+    "status": "proposed_only_not_started"
+  }
+}

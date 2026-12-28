@@ -1,0 +1,121 @@
+{
+  "title": "Passcode Create/Confirm UI and guarded setup flow",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implemented_pending_visual_review_live_native_pending",
+  "visual_approval": "pending",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "48f25c6",
+  "master_findings": 422,
+  "prior_420_records_preserved": true,
+  "new_findings": [
+    "PSC-024",
+    "PSC-025"
+  ],
+  "finding_ids": [
+    "PSC-001",
+    "PSC-002",
+    "PSC-003",
+    "PSC-004",
+    "PSC-005",
+    "PSC-006",
+    "PSC-018",
+    "PSC-020",
+    "PSC-022",
+    "PSC-024",
+    "PSC-025"
+  ],
+  "changes": {
+    "PSC-001": "Create/Confirm use an in-app numeric keypad and four indicators. No TextField, focusable text client, system keyboard dependency or redundant form-submit action. Hardware digit/backspace keys and screen-reader buttons are supported.",
+    "PSC-002": "Entry is concealed by count-only dots/semantics. Raw PIN strings are not rendered or stored in local recovery state; background/cover clears unfinished entry and disposal clears references. Capture digits are dummy fixture values only.",
+    "PSC-003": "Removed the extra lock badge above the setup heading.",
+    "PSC-004": "Removed ordinary Continue/Confirm buttons. Four Create digits advance once; four matching confirmation digits save once. Explicit recovery/continuation actions appear only in failed-save or failed-handoff states.",
+    "PSC-005": "24px Geist700 heading and14px #C8C8C9 supporting copy, with natural wrapping and inherited text scaling; no density-scaled setup typography.",
+    "PSC-006": "High heading,16.08px dots and86px keypad arranged to the390px reference; content is constrained and scrollable rather than vertically shrunk on short/landscape screens. Root Back remains disabled when mandatory setup has no previous route; confirmation Back resets entry and saving blocks Back.",
+    "PSC-018": "Use the functional numeric sequence1–9/0. Correct the duplicated7 in the Create/Confirm reference; Entry is unchanged.",
+    "PSC-020": "Explicit persistent mismatch guidance and live-region feedback replace a600ms color-only reset. Wrong confirmation clears immediately, keeps the chosen Create PIN only in memory, and accepts a fresh confirmation; stale key callbacks cannot seed the new state.",
+    "PSC-022": "Create/Confirm now draw the measured300px orange ellipse with15% layer opacity ×49% fill and80px blur over #141313. Entry and the Success backdrop remain for later parts; this is partial scope for the shared background observation.",
+    "PSC-024": "409 and an existence-positive retry probe mark the passcode as existing and require the existing unlock flow, with protected routes locked. No automatic unlock, success sheet or biometrics offer. Existing Entry biometric/caller policy is separately tracked by PSC-023.",
+    "PSC-025": "Owned one-shot save with cancel token, captured account/session revision and guarded foreground/result handoff. Saving disables input/delete/Back. Failures clear PIN references and persist visible Retry Setup guidance; retry checks status before new entry, requiring unlock if a passcode exists. Saved passcode/failed offer continuation retries handoff without another creation POST. No real account mutation was performed."
+  },
+  "figma": {
+    "section": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=373-6269",
+    "create": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=373-6270",
+    "confirm": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=523-15210",
+    "observed": "Read-only live Figma frame/canvas inspection on2026-12-26. Both390×847.36; #141313 base; no extra badge/manual CTA; Create/Confirm dots and four-row keypad. Reference repeats7 in the third row; implementation uses7,8,9. Recorded audit measured24px heading,86px keys,34.4px Geist700 digits and16.08px dots."
+  },
+  "verification": {
+    "regression": {
+      "passed": 393,
+      "skipped": 2,
+      "skipped_scope": "Existing QA-only app-lock override cases; no QA override is enabled in this run.",
+      "log": "regression.log"
+    },
+    "focused": {
+      "passed": 109,
+      "log": "focused.log",
+      "overlap": "Passcode and actual router checks overlap the full393-check suite; do not sum."
+    },
+    "responsive": {
+      "before_cases": 70,
+      "after_cases": 70,
+      "configurations": 10,
+      "states": [
+        "create-empty",
+        "create-partial",
+        "confirm-empty",
+        "confirm-partial",
+        "mismatch",
+        "saving",
+        "failure"
+      ],
+      "captures_per_phase": 140,
+      "captures_total": 280,
+      "fonts": [
+        "Geist",
+        "Inter",
+        "MaterialIcons"
+      ],
+      "checks": "No rendering exceptions; scroll to action/keypad; final action hit-testable; dummy-only masked input and request counts verified. Captured with forced150%/200% text independent of the existing app-wide text-scale clamp."
+    },
+    "analysis": "analysis.log",
+    "normal_android_build": {
+      "entrypoint": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "app-build.log"
+    }
+  },
+  "flow_checks": [
+    "Four masked digits advance once; matching confirmation creates once",
+    "Correct keypad sequence, delete, hardware keyboard, count-only accessible entry",
+    "Persistent mismatch until new entry; stale key callbacks cannot populate another step",
+    "Back resets confirmation and cannot bypass a required root; save blocks keys/delete/Back",
+    "Generic/validation/timeout errors remain retryable; retry probes existence before new entry",
+    "Existence/409 locks protected routes and never shows creation success or offers biometrics",
+    "Background/cover clears unfinished secrets; save result waits for foreground",
+    "Disposal cancels transport and suppresses late success; new login invalidates old result",
+    "Saved passcode plus offer-preference failure retries continuation without a second POST",
+    "Once-per-device biometric offer recorded before navigation and skipped when already offered/unavailable"
+  ],
+  "source_files": {
+    "lib/features/passcode/presentation/passcode_setup_screen.dart": "9d33d393706fe6179fbcd60dd959734d5e170b6d290e4580dccbababf66ff1c6",
+    "lib/features/passcode/data/passcode_repository.dart": "4170364066786233defe011747b74431eb1a20a10de213f27138622847c08705",
+    "lib/features/auth/presentation/session_cubit.dart": "ce988d6289c30076ed86cea078720f81e3199c0c280903c18b47c1cbcdbc7c6a",
+    "test/features/passcode/passcode_setup_screen_test.dart": "aa8fdb44abe2f2531ba95f18133a2238efac655e7084ea661d4283a21793b3d7",
+    "test/core/router/app_router_test.dart": "cd89b02c99fccf0a1ae5456a71d902c88eaa49072d28b95de07b12f668a037d8"
+  },
+  "limitations": [
+    "All entry values, API results, storage and capability checks are controlled fixtures. No real passcode was created/validated, no live server/account mutation and no native biometric prompt was executed.",
+    "Before images are Flutter widget renders; they do not include a physical device system keyboard. After uses no editable client/system keyboard. Native screen-reader and hardware behavior still need device validation.",
+    "Entry/keypad, existing biometric/caller authorization policy (PSC-023), and Success-sheet styling/settlement are separate later parts. The conflict path uses the existing unlock flow; it does not redesign that flow.",
+    "Original420 finding observations remain unchanged; progress and visual approval are separate. PSC-022 is partial because Entry/Success background treatment is unchanged.",
+    "Functional reference correction:7,8,9 replaces the duplicated7. Root Back is disabled when mandatory setup has no prior route; error/saving/recovery states extend the static reference."
+  ],
+  "next_fix": "docs/ui-audit/mobile/next-fix-passcode-entry.md"
+}

@@ -1,0 +1,35 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:00 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:00 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:00 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:00 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:01 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: all shell tabs select their actual destination and Back returns from a pushed detail
+00:04 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: locked detail intent survives real router and explicit unlock Home handoff
+00:05 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/router/mobile_integration_test.dart: unknown cold restore retains read destination through hydration and unlock
+00:05 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:06 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:06 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:06 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived locked destination is lost after unlock
+00:08 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived retained Wallet never reads replacement account
+00:09 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived fallback displays raw query data
+00:09 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived central action continues after account replacement
+00:10 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/28-mobile-integration-signoff/harness/baseline_regressions_test.dart: archived stale 401 replays a POST with replacement bearer
+00:10 +33: All tests passed!

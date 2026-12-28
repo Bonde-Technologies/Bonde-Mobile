@@ -1,19 +1,10 @@
 import 'package:flutter/material.dart';
-
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/date_helpers.dart';
-import '../../../../core/utils/responsive.dart';
-import '../../../../core/widgets/bonde_approval_card_button.dart';
-import '../../../../core/widgets/bonde_status_chip.dart';
 import '../../data/approval_item.dart';
 import 'approval_avatar.dart';
+import 'approval_design.dart';
 
-/// Approval Center row card.
-///
-/// While an approval is [ApprovalStatus.pending] the card shows the
-/// inline Approve/Decline actions (an optimistic `PATCH` re-tints it on tap);
-/// decided cards render as a single tinted row — green for approved, red for
-/// declined — matching the reference feed.
 class ApprovalCard extends StatelessWidget {
   const ApprovalCard({
     super.key,
@@ -24,194 +15,207 @@ class ApprovalCard extends StatelessWidget {
     this.isApproving = false,
     this.isDeclining = false,
   });
-
   final ApprovalItem item;
-  final VoidCallback? onTap;
-  final VoidCallback? onApprove;
-  final VoidCallback? onDecline;
-  final bool isApproving;
-  final bool isDeclining;
+  final VoidCallback? onTap, onApprove, onDecline;
+  final bool isApproving, isDeclining;
+  static String _age(DateTime created) {
+    final elapsed = DateHelpers.display(
+      DateTime.now(),
+    ).difference(DateHelpers.display(created));
+    if (elapsed.inMinutes < 1) return 'Just now';
+    if (elapsed.inMinutes < 60) {
+      return '${elapsed.inMinutes} min${elapsed.inMinutes == 1 ? '' : 's'} ago';
+    }
+    if (elapsed.inHours < 24) {
+      return '${elapsed.inHours} hour${elapsed.inHours == 1 ? '' : 's'} ago';
+    }
+    return DateHelpers.relative(created);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final pending = item.status == ApprovalStatus.pending;
-
-    final (Color fill, Color border) = switch (item.status) {
-      ApprovalStatus.pending => (Brand.surfaceContainer, Brand.outline),
-      ApprovalStatus.approved => (
-        Brand.success.withValues(alpha: 0.16),
-        Brand.success.withValues(alpha: 0.45),
-      ),
-      ApprovalStatus.declined => (
-        Brand.error.withValues(alpha: 0.16),
-        Brand.error.withValues(alpha: 0.45),
-      ),
+    final pending = item.status == ApprovalStatus.pending,
+        busy = isApproving || isDeclining;
+    final color = switch (item.status) {
+      ApprovalStatus.pending => const Color(0xFF1B1B1D),
+      ApprovalStatus.approved => const Color(0xFF192013),
+      ApprovalStatus.declined => const Color(0xFF291819),
     };
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 240),
-      curve: Curves.easeOut,
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(context.dsR(16)),
-        border: Border.all(color: border),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(context.dsR(16)),
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              context.dsW(14),
-              context.dsH(14),
-              context.dsW(14),
-              context.dsH(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _topRow(context),
-                SizedBox(height: context.dsH(10)),
-                _noteRow(context),
-                if (pending) ...<Widget>[
-                  SizedBox(height: context.dsH(14)),
-                  _actions(context),
-                ],
-              ],
-            ),
-          ),
+    final border = switch (item.status) {
+      ApprovalStatus.pending => const Color(0xFF232225),
+      ApprovalStatus.approved => const Color(0xFF344A2B),
+      ApprovalStatus.declined => const Color(0xFF4E272B),
+    };
+    final header = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ApprovalAvatar(
+          letter: item.avatarLetter,
+          seed: item.avatarSeed,
+          size: 40,
         ),
-      ),
-    );
-  }
-
-  Widget _topRow(BuildContext context) => Row(
-    children: <Widget>[
-      ApprovalAvatar(
-        letter: item.avatarLetter,
-        seed: item.avatarSeed,
-        size: context.dsR(40),
-      ),
-      SizedBox(width: context.dsW(12)),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              item.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Brand.onSurface,
-                fontSize: context.dsSp(15),
-                fontWeight: FontWeight.w600,
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                item.title,
+                style: approvalType(14, weight: FontWeight.w600),
               ),
-            ),
-            SizedBox(height: context.dsH(4)),
-            Row(
-              children: <Widget>[
-                _statusChip(context),
-                SizedBox(width: context.dsW(8)),
-                Flexible(
-                  child: Text(
-                    item.billingTag,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Brand.onSurfaceVariant,
-                      fontSize: context.dsSp(11),
-                      fontWeight: FontWeight.w500,
-                    ),
+              const SizedBox(height: 4),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF29292B),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  item.billingTag,
+                  style: approvalType(10, color: Brand.onSurfaceVariant),
+                ),
+              ),
+              if (!pending)
+                Text(
+                  item.status.name.toUpperCase(),
+                  style: approvalType(
+                    10,
+                    color: item.status == ApprovalStatus.approved
+                        ? Brand.success
+                        : Brand.error,
                   ),
                 ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      SizedBox(width: context.dsW(8)),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: <Widget>[
-          Text(
-            item.amountDisplay,
-            style: TextStyle(
-              color: Brand.onSurface,
-              fontSize: context.dsSp(15),
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          Text(
-            DateHelpers.timeAgo(item.createdAt),
-            style: TextStyle(
-              color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(11),
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    ],
-  );
-
-  Widget _statusChip(BuildContext context) {
-    final (String label, Color color) = switch (item.status) {
-      ApprovalStatus.pending => ('REQUESTED', Brand.secondary),
-      ApprovalStatus.approved => ('APPROVED', Brand.success),
-      ApprovalStatus.declined => ('DECLINED', Brand.error),
-    };
-
-    return BondeStatusChip(label: label, color: color, compact: true);
-  }
-
-  Widget _noteRow(BuildContext context) {
-    final note = item.notes?.trim();
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Icon(
-          Icons.auto_awesome_rounded,
-          size: context.dsW(14),
-          color: Brand.secondary.withValues(alpha: 0.9),
-        ),
-        SizedBox(width: context.dsW(8)),
-        Expanded(
-          child: Text(
-            note?.isNotEmpty ?? false
-                ? note!
-                : 'This approval is waiting for your decision.',
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Brand.onSurfaceVariant,
-              fontSize: context.dsSp(13),
-              height: 1.35,
-            ),
+            ],
           ),
         ),
       ],
     );
+    final amount = Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(
+          item.amountDisplay,
+          style: approvalType(14, weight: FontWeight.w700),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          _age(item.createdAt),
+          style: approvalType(11, color: Brand.onSurfaceVariant),
+        ),
+      ],
+    );
+    return Material(
+      color: color,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: busy ? null : onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LayoutBuilder(
+                builder: (_, box) {
+                  final stack =
+                      box.maxWidth < 310 ||
+                      MediaQuery.textScalerOf(context).scale(14) > 20;
+                  return stack
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            header,
+                            const SizedBox(height: 8),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: amount,
+                            ),
+                          ],
+                        )
+                      : Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: header),
+                            const SizedBox(width: 8),
+                            amount,
+                          ],
+                        );
+                },
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Divider(height: 1, color: Color(0xFF242326)),
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.auto_awesome_outlined,
+                    size: 16,
+                    color: Brand.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      pending
+                          ? (item.notes?.trim().isNotEmpty == true
+                                ? item.notes!
+                                : item.decisionSummary)
+                          : item.decisionSummary,
+                      style: approvalType(12, color: Brand.onSurfaceVariant),
+                    ),
+                  ),
+                ],
+              ),
+              if (pending) ...[
+                const SizedBox(height: 16),
+                LayoutBuilder(
+                  builder: (_, box) {
+                    final buttons = [
+                      ApprovalButton(
+                        label: 'Decline',
+                        onPressed: busy ? null : onDecline,
+                      ),
+                      ApprovalButton(
+                        label: item.thresholdWarning
+                            ? 'Review request'
+                            : 'Approve',
+                        primary: true,
+                        onPressed: busy
+                            ? null
+                            : item.thresholdWarning
+                            ? onTap
+                            : onApprove,
+                      ),
+                    ];
+                    if (box.maxWidth < 250 ||
+                        MediaQuery.textScalerOf(context).scale(14) > 20) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          buttons[0],
+                          const SizedBox(height: 8),
+                          buttons[1],
+                        ],
+                      );
+                    }
+                    return Row(
+                      children: [
+                        Expanded(child: buttons[0]),
+                        const SizedBox(width: 8),
+                        Expanded(child: buttons[1]),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
   }
-
-  Widget _actions(BuildContext context) => Row(
-    children: <Widget>[
-      Expanded(
-        child: BondeApprovalCardButton.solid(
-          label: 'Approve',
-          icon: Icons.thumb_up_alt_outlined,
-          onPressed: onApprove,
-          isLoading: isApproving,
-        ),
-      ),
-      SizedBox(width: context.dsW(12)),
-      Expanded(
-        child: BondeApprovalCardButton.destructive(
-          label: 'Decline',
-          icon: Icons.thumb_down_alt_outlined,
-          onPressed: onDecline,
-          isLoading: isDeclining,
-        ),
-      ),
-    ],
-  );
 }

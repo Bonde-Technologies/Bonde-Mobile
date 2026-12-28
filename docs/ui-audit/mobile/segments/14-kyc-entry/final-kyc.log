@@ -1,0 +1,31 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/finance/kyc_entry_screen_test.dart
+00:00 +0: entry has BVN card and explanatory NIN, no NIN collection or initiation
+00:01 +1: digits only, eleven maximum; invalid BVN cannot advance
+00:02 +2: BVN reveal keeps accessible edit actions and redacts value
+00:02 +3: matching complete details require consent and submit only supported BVN payload once
+00:03 +4: calendar is owned; selection returns to legal details without clearing BVN
+00:04 +5: PROCESSING never offers a new initiation
+00:04 +6: REVIEW never offers a new initiation
+00:04 +7: READY never offers a new initiation
+00:04 +8: UNKNOWN never offers a new initiation
+00:04 +9: unavailable configuration can refresh; no initiation
+00:04 +10: load failure is retryable without submission
+00:04 +11: delayed submission loses authority on background
+00:05 +12: delayed submission loses authority on cover
+00:05 +13: delayed submission loses authority on account
+00:06 +14: delayed submission loses authority on dispose
+00:07 +15: uncertain submission must reconcile before retrying; server pending request recovered
+00:07 +16: explicit rejection retains details for deliberate correction and retry
+00:08 +17: server status changed before Continue blocks duplicate initiation
+00:08 +18: external consent return reconciles existing request and supports launcher failure retry
+00:08 +19: consent URL host validation prevents unsafe launch
+00:08 +20: leaving during delayed profile never initiates verification
+00:09 +21: leaving during delayed phone never initiates verification
+00:09 +22: explicit hosted consent return refreshes one existing request
+00:09 +23: old account data from overview is rejected before profile or mutation
+00:09 +24: ready banking status remains truthful when new setup capability is off
+00:09 +25: system Back at a deep-linked root entry returns to Profile
+00:10 +26: real repository boundary sends one consented BVN request with owned cancellation
+00:10 +27: covering a status-only page does not invent a lost identity draft
+00:10 +28: Back from details returns to identifiers; root entry Back returns to Profile
+00:10 +29: All tests passed!

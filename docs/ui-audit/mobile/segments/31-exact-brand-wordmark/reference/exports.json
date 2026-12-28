@@ -1,0 +1,39 @@
+{
+  "source": "Original Figma UI SVG exports;receipt download Vector.svg,About download BONDE.zip member Profilr/Bonde wordmark.svg. No redraw,recolor or SVG path edit.",
+  "export_limits": "Figma rounds SVG viewport bounds to whole pixels;logical frame sizes are measured separately. BoxFit.contain preserves the exported vector proportions.",
+  "references": {
+    "receipt": {
+      "node": "1815:29791",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1815-29791",
+      "logical_size": [
+        78.79,
+        24.48
+      ],
+      "export_viewbox": [
+        79,
+        25
+      ],
+      "svg_sha256": "873cf804495d27029d87470663f7f75e62f96e7a60a69fb40adb065a3b1215dc",
+      "compiled_sha256": "84d60cd7369bad75eecf0a00081a28720dc00d6281d7b6de74a9cc03d184869d",
+      "source": "reference/receipt-original.svg"
+    },
+    "about": {
+      "node": "1764:23448",
+      "url": "https://www.figma.com/design/w7wZnCbK6WARyEf8tmW3mI/BONDE?node-id=1764-23448",
+      "logical_size": [
+        130,
+        40.42
+      ],
+      "export_viewbox": [
+        130,
+        41
+      ],
+      "brand_group_node": "1764:23447",
+      "brand_group_padding_y": 32,
+      "brand_group_gap": 16,
+      "svg_sha256": "88180e7f5f795e1b90711bd6f6d3e6c7b5724ce38c53d394ca5ac51bc40d002e",
+      "compiled_sha256": "3e7a828d22e847d233c2af61969503f4621900c456cd001f2a1db905069c01ee",
+      "source": "reference/about-original.svg"
+    }
+  }
+}

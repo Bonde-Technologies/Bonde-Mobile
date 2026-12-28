@@ -1,0 +1,78 @@
+{
+  "lib/features/chats/data/chat_models.dart": {
+    "sha256": "049b318802d3382f9ab17e45f5474d38659d794ab4da6926653afbc32c43594d",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/data/chat_models.dart"
+  },
+  "lib/features/chats/data/payment_preview.dart": {
+    "sha256": "6097aa491930be5282f5ff1dc72e4f20196446f52cd3fe2168a3f057b8f8c8fe",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/data/payment_preview.dart"
+  },
+  "lib/features/chats/data/chats_repository.dart": {
+    "sha256": "f2d31d45038779e09d5bd53d5b023d1517d0a778501621e103ad5812020126da",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/data/chats_repository.dart"
+  },
+  "lib/features/chats/data/subscription_catalog.dart": {
+    "sha256": "ee2a1434a21c423b4b501ba56523cf057e90851db12062fb7a861189da532b50",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/data/subscription_catalog.dart"
+  },
+  "lib/features/chats/presentation/voice_recording_dialog.dart": {
+    "sha256": "0c31c5dd2d64541412619e0005c4a93ff7a9971a5fa35b9718f92bb6d7febc9a",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/voice_recording_dialog.dart"
+  },
+  "lib/features/chats/presentation/chat_payment_screen.dart": {
+    "sha256": "ad2d81f4dabfe485fb320d44a97e2813abaef50cf6d009cea081dac3af99d1a8",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/chat_payment_screen.dart"
+  },
+  "lib/features/chats/presentation/merchant_browser_screen.dart": {
+    "sha256": "124a7d8bb6593dca46a13e0f83139b6a2d2813bfe94f03aae8daf5971575b416",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/merchant_browser_screen.dart"
+  },
+  "lib/features/chats/presentation/chat_history_screen.dart": {
+    "sha256": "4aa9920762c03250a946d14520bc5d8beae9b8bb72806c6cc275409da5eb5386",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/chat_history_screen.dart"
+  },
+  "lib/features/chats/presentation/subscription_reminders_screen.dart": {
+    "sha256": "53b446fded1e562ca3c5594955c8654835fd073302dc32e8f85f984258e0605c",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/subscription_reminders_screen.dart"
+  },
+  "lib/features/chats/presentation/service_purchase_screen.dart": {
+    "sha256": "85cb5f8ebfa01fe58d67a88ca467c7a2fe87d15ab9efc717cbc5475bce59ec0f",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/service_purchase_screen.dart"
+  },
+  "lib/features/chats/presentation/chat_screen.dart": {
+    "sha256": "f83dfcec51d2c8a0b388b91498f994a8972192aa072ee4536f85d884ec210dd4",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/chat_screen.dart"
+  },
+  "lib/features/chats/presentation/chat_cubit.dart": {
+    "sha256": "a0a250e50ff52f3f51bec4956b916a63d080f678a55865a3dbd4d00edaf7493c",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/chat_cubit.dart"
+  },
+  "lib/features/chats/presentation/service_orders_screen.dart": {
+    "sha256": "292ef3fcd888e70c360257f25388a555377af14363b415568cff22daf584705e",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/service_orders_screen.dart"
+  },
+  "lib/features/chats/presentation/widgets/chat_subscription_card.dart": {
+    "sha256": "f61f89aafd2f43052d394db3d6915fb1c609d5491312f16ebd066cf157ec7137",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/widgets/chat_subscription_card.dart"
+  },
+  "lib/features/chats/presentation/widgets/chat_discovery_card.dart": {
+    "sha256": "2f4bb20017ba5c19b5edd964ef29a2816d89e1f6277a073610fffe4815c6d943",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/widgets/chat_discovery_card.dart"
+  },
+  "lib/features/chats/presentation/widgets/payment_preview_details.dart": {
+    "sha256": "3146f8c3bbe41f4879630b2bef4d89c0fcd8c44b62673ecf75d168c0c41db190",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/widgets/payment_preview_details.dart"
+  },
+  "lib/features/chats/presentation/widgets/chat_product_card.dart": {
+    "sha256": "f2f4f04cd9a32f6f251cc6695d41891c093100674e5c53a9c23f47a86e6f850c",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/chats/presentation/widgets/chat_product_card.dart"
+  },
+  "lib/core/widgets/bonde_chat_input_box.dart": {
+    "sha256": "cfa2cf099cdcdd17e944a89b8ba2ae1d20c943de417f6389785355582e39672b",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/core/widgets/bonde_chat_input_box.dart"
+  },
+  "lib/features/profile/presentation/address_form_sheet.dart": {
+    "sha256": "263d7ad676a9902e28e13d1b9eb7ac416b2b9ed9677b4c7a415c7b391055cd0c",
+    "archive": "docs/ui-audit/mobile/segments/21-ai-complete/harness/before/lib/features/profile/presentation/address_form_sheet.dart"
+  }
+}

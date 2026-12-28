@@ -1,0 +1,110 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/measure_density_test.dart: record actual default and large-text component geometry
+00:04 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 390 packs
+00:06 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 390 packs-empty
+00:07 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 390 manual-renewal
+00:08 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: 390 legacy-card
+00:10 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: 390 legacy-card
+00:11 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: 390 legacy-card
+00:12 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 390 history-detail
+00:12 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: 320200 legacy-card
+00:13 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/legacy_method_capture_test.dart: 320200 legacy-card
+00:13 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 390 checkout-error
+00:13 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320 packs
+00:14 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320 packs-empty
+00:15 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320 manual-renewal
+00:15 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320 cancel-race
+00:16 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:17 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:18 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:19 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:19 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:20 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:21 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:21 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:22 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 390: actual purchase -> checkout error -> same pending order
+00:22 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 360150 cancel-unknown
+00:23 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320: actual purchase -> checkout error -> same pending order
+00:24 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320: actual purchase -> checkout error -> same pending order
+00:24 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320: actual purchase -> checkout error -> same pending order
+00:24 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 360150 checkout-error
+00:25 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 360150: actual purchase -> checkout error -> same pending order
+00:26 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 360150: actual purchase -> checkout error -> same pending order
+00:26 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 360150: actual purchase -> checkout error -> same pending order
+00:26 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 414 manual-renewal
+00:27 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 414: actual purchase -> checkout error -> same pending order
+00:28 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 414 cancel-race
+00:28 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 430200: actual purchase -> checkout error -> same pending order
+00:29 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 430200: actual purchase -> checkout error -> same pending order
+00:30 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 430200: actual purchase -> checkout error -> same pending order
+00:30 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 414 credits
+00:30 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: landscape: actual purchase -> checkout error -> same pending order
+00:31 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: landscape: actual purchase -> checkout error -> same pending order
+00:31 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 430200 packs
+00:31 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: foldable: actual purchase -> checkout error -> same pending order
+00:32 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: foldable: actual purchase -> checkout error -> same pending order
+00:33 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: foldable: actual purchase -> checkout error -> same pending order
+00:34 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 430200 cancel-race
+00:34 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320200: actual purchase -> checkout error -> same pending order
+00:35 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: 320200: actual purchase -> checkout error -> same pending order
+00:35 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 430200 history-detail
+00:36 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: notched: actual purchase -> checkout error -> same pending order
+00:37 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: notched: actual purchase -> checkout error -> same pending order
+00:37 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 430200 checkout-error
+00:37 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: notched200: actual purchase -> checkout error -> same pending order
+00:38 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: notched200: actual purchase -> checkout error -> same pending order
+00:38 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: landscape packs-empty
+00:39 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: keyboard: actual purchase -> checkout error -> same pending order
+00:39 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: keyboard: actual purchase -> checkout error -> same pending order
+00:40 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/checkout_return_test.dart: keyboard: actual purchase -> checkout error -> same pending order
+00:40 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: landscape cancel-unknown
+00:41 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: landscape history-detail
+00:41 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: landscape credits
+00:42 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: landscape checkout-error
+00:42 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable packs
+00:43 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable packs-empty
+00:44 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:45 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: wider phones gain room without enlarging type and widgets
+00:45 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable cancel-race
+00:45 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable cancel-race
+00:45 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:46 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: reference-density form keeps full tap targets in light mode
+00:47 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable history-detail
+00:47 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable history-detail
+00:47 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:48 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/widgets/compact_layout_test.dart: navigation and verification fit a short phone at 1.0x text
+00:48 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable checkout-error
+00:48 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: foldable checkout-error
+00:48 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 packs
+00:49 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 packs-empty
+00:49 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 manual-renewal
+00:50 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 cancel-race
+00:51 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 cancel-unknown
+00:51 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 history-detail
+00:52 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 credits
+00:52 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: 320200 checkout-error
+00:53 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched packs
+00:53 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched packs-empty
+00:54 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched manual-renewal
+00:54 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched cancel-race
+00:55 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched cancel-unknown
+00:55 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched history-detail
+00:56 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched credits
+00:56 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched checkout-error
+00:57 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 packs
+00:57 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 packs-empty
+00:58 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 manual-renewal
+00:58 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 cancel-race
+00:59 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 cancel-unknown
+00:59 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 history-detail
+01:00 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 credits
+01:00 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: notched200 checkout-error
+01:00 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard packs
+01:01 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard packs-empty
+01:01 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard manual-renewal
+01:02 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard cancel-race
+01:02 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard cancel-unknown
+01:03 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard history-detail
+01:04 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard credits
+01:04 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/40-gallery-gap-fix/density/harness/billing_capture_test.dart: keyboard checkout-error
+01:05 +108: All tests passed!

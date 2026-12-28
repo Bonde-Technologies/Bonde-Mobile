@@ -1,4 +1,6 @@
 import 'package:intl/intl.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 import '../services/profile_preferences.dart';
 
 /// Date-time display utilities.
@@ -12,12 +14,24 @@ class DateHelpers {
   static DateFormat get _full => DateFormat(
     '${ProfilePreferences.instance.value['dateFormat'] ?? 'dd MMM yyyy'}, hh:mm a',
   );
-  static DateTime display(DateTime dt) =>
-      switch (ProfilePreferences.instance.value['timeZone']) {
-        'UTC' => dt.toUtc(),
-        'Africa/Lagos' => dt.toUtc().add(const Duration(hours: 1)),
-        _ => dt.toLocal(),
-      };
+  static bool _zonesReady = false;
+  static DateTime display(DateTime dt) {
+    final zone = ProfilePreferences.instance.value['timeZone'];
+    if (zone == 'UTC') return dt.toUtc();
+    if (const [
+      'Africa/Lagos',
+      'Europe/London',
+      'America/New_York',
+    ].contains(zone)) {
+      if (!_zonesReady) {
+        tzdata.initializeTimeZones();
+        _zonesReady = true;
+      }
+      return tz.TZDateTime.from(dt, tz.getLocation(zone as String));
+    }
+    return dt.toLocal();
+  }
+
   static final _relativeShort = DateFormat('MMM d');
 
   /// `12 Sep 2026`
@@ -41,8 +55,8 @@ class DateHelpers {
     if (diff.inMinutes < 1) return 'Just now';
     if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
     if (diff.inHours < 24) return '${diff.inHours}h ago';
-    final today = DateTime(now.year, now.month, now.day);
-    final target = DateTime(local.year, local.month, local.day);
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final target = DateTime.utc(local.year, local.month, local.day);
     final days = today.difference(target).inDays;
     if (days == 0) return 'Just now';
     if (days == 1) return 'Yesterday';
@@ -53,8 +67,8 @@ class DateHelpers {
   static String relative(DateTime dt) {
     final now = display(DateTime.now());
     final local = display(dt);
-    final today = DateTime(now.year, now.month, now.day);
-    final target = DateTime(local.year, local.month, local.day);
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final target = DateTime.utc(local.year, local.month, local.day);
     final diff = today.difference(target).inDays;
     if (diff == 0) return 'Today';
     if (diff == 1) return 'Yesterday';

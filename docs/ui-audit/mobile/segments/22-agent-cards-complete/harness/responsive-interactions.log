@@ -1,0 +1,25 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/cards/cards_screen_test.dart: disposing the list screen discards a pending account response
+00:02 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 390 responsive creation footer stays reachable above the keyboard
+00:05 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 390 responsive category search selects and dismisses once
+00:08 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 320 responsive creation footer stays reachable above the keyboard
+00:09 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 320 responsive category search selects and dismisses once
+00:10 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 360150 responsive creation footer stays reachable above the keyboard
+00:12 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 360150 responsive category search selects and dismisses once
+00:14 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 414 responsive creation footer stays reachable above the keyboard
+00:15 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 414 responsive category search selects and dismisses once
+00:16 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 430200 responsive creation footer stays reachable above the keyboard
+00:17 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 430200 responsive category search selects and dismisses once
+00:18 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: landscape responsive creation footer stays reachable above the keyboard
+00:19 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: landscape responsive category search selects and dismisses once
+00:20 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: foldable responsive creation footer stays reachable above the keyboard
+00:21 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: foldable responsive category search selects and dismisses once
+00:22 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 320200 responsive creation footer stays reachable above the keyboard
+00:22 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: 320200 responsive category search selects and dismisses once
+00:23 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: notched responsive creation footer stays reachable above the keyboard
+00:24 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: notched responsive category search selects and dismisses once
+00:24 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: notched200 responsive creation footer stays reachable above the keyboard
+00:25 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: notched200 responsive category search selects and dismisses once
+00:25 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: keyboard responsive creation footer stays reachable above the keyboard
+00:25 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/22-agent-cards-complete/harness/capture_after_test.dart: keyboard responsive category search selects and dismisses once
+00:26 +23: All tests passed!

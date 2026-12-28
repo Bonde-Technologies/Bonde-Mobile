@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:bonde/core/errors/api_failure.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/features/finance/finance_repository.dart';
@@ -10,6 +11,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../helpers/finance_owner_fixture.dart';
+
 class MockApi extends Mock implements ApiClient {}
 
 class MockStorage extends Mock implements FlutterSecureStorage {}
@@ -20,6 +23,7 @@ Response<T> response<T>(T value) => Response(
 );
 
 void main() {
+  setUpAll(() => registerFallbackValue(CancelToken()));
   test(
     'retries the same financial command with the original encrypted idempotency key',
     () async {
@@ -41,7 +45,10 @@ void main() {
         pending = null;
       });
       when(
-        () => api.get<Map<String, dynamic>>('/finance/overview'),
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => response({'userId': 'user'}));
       when(
         () => api.post<Map<String, dynamic>>(
@@ -106,7 +113,10 @@ void main() {
         };
         var cleared = false;
         when(
-          () => api.get<Map<String, dynamic>>('/finance/overview'),
+          () => api.get<Map<String, dynamic>>(
+            '/finance/overview',
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => response({'userId': 'user'}));
         when(() => storage.read(key: any(named: 'key'))).thenAnswer(
           (_) async => jsonEncode({
@@ -180,7 +190,10 @@ void main() {
         () => storage.delete(key: any(named: 'key')),
       ).thenAnswer((_) async {});
       when(
-        () => api.get<Map<String, dynamic>>('/finance/overview'),
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => response({'userId': 'user'}));
       when(
         () => api.get<Map<String, dynamic>>('/finance/operation-key/old-key'),
@@ -278,14 +291,24 @@ void main() {
     'banking setup respects provider availability and exposes recovery activity',
     (tester) async {
       final api = MockApi(), storage = MockStorage();
-      when(() => api.get<Map<String, dynamic>>('/finance/overview')).thenAnswer(
+      when(
+        () => api.get<Map<String, dynamic>>(
+          '/finance/overview',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => response({
           'userId': 'user',
           'capabilities': {'configured': false},
           'customer': {'status': 'PENDING'},
         }),
       );
-      when(() => api.get<List<dynamic>>('/finance/operations')).thenAnswer(
+      when(
+        () => api.get<List<dynamic>>(
+          '/finance/operations',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => response(<dynamic>[
           {
             'id': 'op',
@@ -301,10 +324,13 @@ void main() {
         () => storage.read(key: any(named: 'key')),
       ).thenAnswer((_) async => null);
       await tester.pumpWidget(
-        MaterialApp(
-          home: FinanceSetupScreen(
-            repository: FinanceRepository(api, storage: storage),
+        ownedFinance(
+          MaterialApp(
+            home: FinanceSetupScreen(
+              repository: FinanceRepository(api, storage: storage),
+            ),
           ),
+          id: 'user',
         ),
       );
       await tester.pumpAndSettle();

@@ -1,7 +1,6 @@
 import 'package:bonde/core/theme/app_palette.dart';
 import 'package:bonde/core/utils/date_helpers.dart';
 import 'package:bonde/core/utils/responsive.dart';
-import 'package:bonde/core/widgets/bonde_approval_card_button.dart';
 import 'package:flutter/material.dart';
 
 import '../data/notification_item.dart';
@@ -41,18 +40,13 @@ class NotificationCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-        context.dsW(16),
-        context.dsH(14),
-        context.dsW(16),
-        context.dsH(14),
-      ),
+      padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 16.0),
       decoration: BoxDecoration(
-        color: unread ? Brand.primaryContainer : Brand.surfaceContainer,
-        borderRadius: BorderRadius.circular(context.dsR(16)),
+        color: unread ? const Color(0x14FF4B00) : Brand.surfaceContainer,
+        borderRadius: BorderRadius.circular(16.0),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(context.dsR(16)),
+        borderRadius: BorderRadius.circular(16.0),
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,25 +62,27 @@ class NotificationCard extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         item.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: Brand.onSurface,
+                          fontSize: 14,
+                          height: 1.3,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       SizedBox(height: context.dsH(4)),
                       Text(
                         item.content,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
+
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Brand.onSurfaceVariant,
+                          color: const Color(0xFFC8C8C9),
+                          fontSize: 12,
+                          height: 1.5,
                         ),
                       ),
                       SizedBox(height: context.dsH(6)),
                       Text(
-                        DateHelpers.relative(item.createdAt),
+                        DateHelpers.timeAgo(item.createdAt),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: Brand.onSurfaceVariant,
                           fontSize: context.dsSp(12),
@@ -95,42 +91,37 @@ class NotificationCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (unread) ...<Widget>[
-                  SizedBox(width: context.dsW(8)),
-                  Padding(
-                    padding: EdgeInsets.only(top: context.dsH(6)),
-                    child: Container(
-                      width: context.dsW(8),
-                      height: context.dsW(8),
-                      decoration: const BoxDecoration(
-                        color: Brand.primary,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                ],
               ],
             ),
             if (item.isApprovalDecision) ...<Widget>[
-              SizedBox(height: context.dsH(14)),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: BondeApprovalCardButton.solid(
-                      label: 'Approve',
-                      isLoading: isApproving,
-                      onPressed: isApproving || isDeclining ? null : onApprove,
+              const SizedBox(height: 16.0),
+              const Divider(color: Color(0xFF38302D)),
+              Text(
+                'This alert may have been resolved. Review the current request before deciding.',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: isApproving || isDeclining ? null : onApprove,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(44, 44),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    textStyle: const TextStyle(
+                      fontFamily: 'Geist',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  SizedBox(width: context.dsW(12)),
-                  Expanded(
-                    child: BondeApprovalCardButton.destructive(
-                      label: 'Decline',
-                      isLoading: isDeclining,
-                      onPressed: isApproving || isDeclining ? null : onDecline,
-                    ),
+                  child: const Text(
+                    'Review request',
+                    textAlign: TextAlign.center,
                   ),
-                ],
+                ),
               ),
             ],
           ],
@@ -154,7 +145,7 @@ class _IconTile extends StatelessWidget {
       color: unread
           ? Brand.primary.withValues(alpha: 0.18)
           : Brand.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(context.dsR(14)),
+      shape: BoxShape.circle,
     ),
     padding: EdgeInsets.all(context.dsW(10)),
     child: Image.asset(notificationIconAsset(item), fit: BoxFit.contain),

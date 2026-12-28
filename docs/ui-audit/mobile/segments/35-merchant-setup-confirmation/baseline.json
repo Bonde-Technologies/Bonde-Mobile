@@ -1,0 +1,12 @@
+{
+  "commit": "3d62be9",
+  "original_sha256": {
+    "lib/features/cards/presentation/merchant_setup_screen.dart": "32465f2449db75859dc1b16b4f0129b9c101232b9468c8fd875c12bda3c49914",
+    "lib/features/cards/presentation/card_details_screen.dart": "208b6acce6093fe4117f6ed3880b6043637322a47f860d15d1c21a76d5ab5805"
+  },
+  "archive_sha256": {
+    "harness/before/lib/features/cards/presentation/merchant_setup_screen.dart": "283cbeb32ce5eb0e301f318c8334ce1e46b8430cd4e18f4082c5b2bfb5bd6b56",
+    "harness/before-original/card_details_screen.dart.txt": "208b6acce6093fe4117f6ed3880b6043637322a47f860d15d1c21a76d5ab5805"
+  },
+  "note": "Exact original source except import paths resolved to existing package dependencies."
+}

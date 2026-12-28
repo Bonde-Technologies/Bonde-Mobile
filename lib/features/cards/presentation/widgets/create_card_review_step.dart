@@ -31,12 +31,7 @@ class CreateCardReviewStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BondeScrollableBody(
-    padding: EdgeInsets.fromLTRB(
-      context.dsW(20),
-      context.dsH(8),
-      context.dsW(20),
-      context.dsH(24),
-    ),
+    padding: EdgeInsets.fromLTRB(16.0, context.dsH(8), 16.0, 18.0),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -49,23 +44,6 @@ class CreateCardReviewStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              if (state.brand != null) ...[
-                _ReviewRow(
-                  icon: CardAssets.cardName,
-                  label: 'Card network',
-                  value: state.brand!,
-                  onEdit: onEdit == null
-                      ? null
-                      : () => onEdit!(CreateCardStep.details),
-                ),
-                _divider(context),
-              ],
-              _ReviewRow(
-                icon: CardAssets.cardName,
-                label: 'Issuance fee',
-                value: '${state.issueFee} NGN',
-              ),
-              _divider(context),
               _ReviewRow(
                 icon: CardAssets.variantIcon(state.variant),
                 label: 'Card Type',
@@ -92,6 +70,24 @@ class CreateCardReviewStep extends StatelessWidget {
                 ),
               ],
               ..._typeRows(context),
+              _divider(context),
+              if (state.brand != null) ...[
+                _ReviewRow(
+                  icon: CardAssets.cardName,
+                  label: 'Card network',
+                  value: state.brand!,
+                  onEdit: onEdit == null
+                      ? null
+                      : () => onEdit!(CreateCardStep.details),
+                ),
+                _divider(context),
+              ],
+              _ReviewRow(
+                icon: CardAssets.cardName,
+                label: 'Issuance fee',
+                value: '${state.issueFee} NGN',
+              ),
+              _divider(context),
             ],
           ),
         ),
@@ -214,7 +210,7 @@ extension on CreateCardReviewStep {
 }
 
 Widget _divider(BuildContext context) => Padding(
-  padding: EdgeInsets.symmetric(vertical: context.dsH(12)),
+  padding: EdgeInsets.symmetric(vertical: context.dsH(6)),
   child: const Divider(height: 1, color: Brand.outline),
 );
 
@@ -247,6 +243,7 @@ class _ReviewRow extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
+                fontFamilyFallback: const ['Inter'],
                 color: Brand.onSurfaceVariant,
                 fontSize: context.dsSp(11),
               ),
@@ -254,19 +251,21 @@ class _ReviewRow extends StatelessWidget {
             SizedBox(height: context.dsH(2)),
             Text(
               value,
-              style: TextStyle(
+              style: const TextStyle(
+                fontFamilyFallback: ['Inter'],
                 color: Brand.onSurface,
-                fontSize: context.dsSp(15),
-                fontWeight: FontWeight.w700,
+                fontSize: 14.0,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
         ),
       ),
       if (onEdit != null)
-        GestureDetector(
-          onTap: onEdit,
-          child: Icon(
+        IconButton(
+          tooltip: 'Edit rule',
+          onPressed: onEdit,
+          icon: Icon(
             Icons.edit_outlined,
             color: Brand.primary,
             size: context.dsW(18),
@@ -288,21 +287,20 @@ class _SwitchSummaryRow extends StatelessWidget {
   final bool value;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: <Widget>[
+  Widget build(BuildContext context) => Wrap(
+    spacing: 12,
+    runSpacing: 8,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
       _IconBox(icon: icon),
-      SizedBox(width: context.dsW(12)),
-      Expanded(
-        child: Text(
-          label,
-          style: TextStyle(
-            color: Brand.onSurface,
-            fontSize: context.dsSp(15),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+      Text(
+        label,
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       ),
-      Switch(value: value, activeThumbColor: Brand.primary, onChanged: null),
+      Text(
+        value ? 'On · edit in rules' : 'Off · edit in rules',
+        style: const TextStyle(fontSize: 12, color: Brand.onSurfaceVariant),
+      ),
     ],
   );
 }
@@ -347,9 +345,10 @@ class _Banner extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: TextStyle(
+            style: const TextStyle(
+              fontFamilyFallback: ['Inter'],
               color: Brand.primary,
-              fontSize: context.dsSp(13),
+              fontSize: 12.0,
               height: 1.35,
             ),
           ),

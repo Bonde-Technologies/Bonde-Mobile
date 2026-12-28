@@ -1,31 +1,39 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../core/di/di.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/services/app_processing.dart';
-import '../../../core/services/biometric_enrollment.dart';
+import '../../../core/services/biometric_enrollment_recovery.dart';
 import '../../../core/services/biometric_service.dart';
 import '../../../core/utils/date_helpers.dart';
 import '../../../core/widgets/bonde_passcode_key.dart';
 import '../../../core/widgets/bonde_scaffold.dart';
 import '../../../core/widgets/bonde_screen_background.dart';
 import '../../../core/widgets/bonde_scrollable_body.dart';
+import '../../approvals/presentation/approval_action_owner.dart';
 import '../../auth/presentation/session_cubit.dart';
+import '../../biometrics/presentation/biometric_enrollment_scope.dart';
 import '../../passcode/data/passcode_repository.dart';
+import '../data/profile_request_scope.dart';
 import 'approval_settings_screen.dart';
 import 'profile_preferences.dart';
 import 'profile_widgets.dart';
 
 class SecurityScreen extends StatefulWidget {
-  const SecurityScreen({super.key});
+  const SecurityScreen({super.key, this.enrollment});
+  final BiometricEnrollmentRecovery? enrollment;
   @override
   State<SecurityScreen> createState() => _SecurityScreenState();
 }
 
 class _SecurityScreenState extends State<SecurityScreen> {
   bool _busy = false;
+  BiometricEnrollmentRecovery _enrollment(BuildContext context) =>
+      widget.enrollment ??
+      enrollmentFor(context, getIt<BiometricService>(), getIt<ApiClient>());
 
   Future<bool> _perform(
     BuildContext context,
@@ -33,8 +41,17 @@ class _SecurityScreenState extends State<SecurityScreen> {
   ) async {
     if (_busy) return false;
     setState(() => _busy = true);
+    final session = profileSession(context);
+    final account = session?.state;
+    final scope = ProfileRequestScope(
+      () =>
+          mounted &&
+          session?.isClosed == false &&
+          identical(session?.state, account),
+    );
     try {
-      await AppProcessing.instance.run(action);
+      await scope.run(() => AppProcessing.instance.run(action));
+      scope.check();
       return true;
     } catch (e) {
       if (context.mounted) profileMessage(context, profileError(e));
@@ -44,32 +61,38 @@ class _SecurityScreenState extends State<SecurityScreen> {
     }
   }
 
-  Future<void> _confirmBiometrics(String reason) async {
+  Future<BiometricOutcome> _confirmBiometrics(String reason) async {
     final service = getIt<BiometricService>();
     if (!await service.isBiometricAvailable()) {
       throw const FormatException(
         'Biometrics are unavailable. Add Face ID or a fingerprint in your device settings, then try again.',
       );
     }
-    if (!await service.authenticate(reason: reason)) {
+    final outcome = await service.verification(reason: reason);
+    if (!outcome.succeeded) {
       throw const FormatException(
         'Biometric confirmation was not completed. Your setting has not changed.',
       );
     }
+    return outcome;
   }
 
   @override
   Widget build(BuildContext context) => ProfilePage(
     title: 'Security',
-    load: (r) async => {
-      ...await r.get('/profile/preferences'),
-      'biometric': await getIt<BiometricService>().isBiometricEnabled(),
+    load: (r) async {
+      final recovery = _enrollment(context);
+      return {
+        ...await r.get('/profile/preferences'),
+        'biometric': await getIt<BiometricService>().isBiometricEnabled(),
+        'biometricPending': await recovery.pending(),
+      };
     },
     builder: (context, p, r, refresh) {
       Future<bool> save(String key, dynamic value) =>
           _perform(context, () async {
             await r.patch('/profile/preferences', {key: value});
-            await ProfilePreferences.instance.update({key: value});
+            await profilePreferencesUpdate({key: value});
             await refresh();
           });
 
@@ -77,10 +100,46 @@ class _SecurityScreenState extends State<SecurityScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const ProfileNotice(
-            'Protect app access and confirm wallet actions with your biometrics or transaction passcode.',
+            'Protect app access with biometrics. Payments still require your transaction passcode.',
             title: 'You’re in control',
             icon: 'security_user',
           ),
+          if (p['biometricPending'] != null)
+            ProfileNotice(
+              p['biometric'] == true
+                  ? 'Your existing biometric access is enabled. Finish confirming the saved setup.'
+                  : 'Biometric setup is unfinished. Your passcode remains available.',
+              title: 'Biometric setup needs attention',
+              icon: 'biometric',
+            ),
+          if (p['biometricPending'] != null)
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => _perform(context, () async {
+                      final pending =
+                          p['biometricPending'] as BiometricEnrollmentPending;
+                      final recovery = _enrollment(context);
+                      try {
+                        if (pending.enabled) {
+                          final result = await _confirmBiometrics(
+                            'Resume biometric setup on Bonde',
+                          );
+                          if (!context.mounted) return;
+                          await recovery.enable(result);
+                        } else {
+                          await recovery.disable();
+                        }
+                      } finally {
+                        await refresh();
+                      }
+                    }),
+              child: Text(
+                (p['biometricPending'] as BiometricEnrollmentPending).enabled
+                    ? 'Resume Setup'
+                    : 'Retry Sync',
+              ),
+            ),
           ProfileGroup(
             title: 'App access',
             children: [
@@ -93,19 +152,20 @@ class _SecurityScreenState extends State<SecurityScreen> {
                   onChanged: _busy
                       ? null
                       : (value) => _perform(context, () async {
-                          if (value) {
-                            await _confirmBiometrics(
-                              'Enable biometric access to Bonde',
-                            );
+                          final recovery = _enrollment(context);
+                          try {
+                            if (value) {
+                              final result = await _confirmBiometrics(
+                                'Enable biometric access to Bonde',
+                              );
+                              if (!context.mounted) return;
+                              await recovery.enable(result);
+                            } else {
+                              await recovery.disable();
+                            }
+                          } finally {
+                            await refresh();
                           }
-                          await recordLocalBiometricEnrollment(
-                            r.api,
-                            enabled: value,
-                          );
-                          await getIt<BiometricService>().setBiometricEnabled(
-                            value,
-                          );
-                          await refresh();
                         }),
                 ),
               ),
@@ -113,7 +173,8 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 'Change password',
                 icon: 'key',
                 subtitle: 'Update your sign-in password',
-                onTap: () => context.push('/app/profile/password'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/password'),
               ),
               ProfileTile(
                 'Auto-lock',
@@ -155,25 +216,17 @@ class _SecurityScreenState extends State<SecurityScreen> {
             title: 'Wallet protection',
             children: [
               ProfileTile(
-                'Purchase approvals',
-                icon: 'security',
-                subtitle: 'Review large purchases and new merchants',
-                onTap: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(
-                    builder: (_) => const ApprovalSettingsScreen(),
-                  ),
-                ),
-              ),
-              ProfileTile(
                 'Transaction passcode',
                 icon: 'security',
                 subtitle: 'Change your 4-digit approval passcode',
-                onTap: () => context.push('/app/profile/passcode'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/passcode'),
               ),
               ProfileTile(
                 'Biometric approvals',
                 icon: 'user_security',
-                subtitle: 'Confirm payments with biometrics',
+                subtitle:
+                    'Extra device confirmation; your passcode is still required',
                 trailing: ValueListenableBuilder<Map<String, dynamic>>(
                   valueListenable: ProfilePreferences.instance,
                   builder: (context, settings, _) => ProfileSwitch(
@@ -186,10 +239,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                                 'Enable biometric transaction approvals',
                               );
                             }
-                            await ProfilePreferences.instance.local(
-                              'biometricApprovals',
-                              value,
-                            );
+                            await profileLocal('biometricApprovals', value);
                           }),
                   ),
                 ),
@@ -198,7 +248,26 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 'Devices & sessions',
                 icon: 'devices',
                 subtitle: 'Review where you’re signed in',
-                onTap: () => context.push('/app/profile/sessions'),
+                onTap: () =>
+                    profilePush<void>(context, '/app/profile/sessions'),
+              ),
+            ],
+          ),
+          ProfileGroup(
+            title: 'Purchase rules',
+            children: [
+              ProfileTile(
+                'Purchase approvals',
+                icon: 'security',
+                subtitle: 'Review large purchases and new merchants',
+                onTap: () => profileNavigate<void>(
+                  context,
+                  () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => const ApprovalSettingsScreen(),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -241,23 +310,26 @@ class _PasswordScreenState extends State<PasswordScreen> {
   bool busy = false;
 
   Future<void> _recoverPassword() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Reset your password?'),
-        content: const Text(
-          'You’ll be signed out to verify your email and choose a new password.',
+    final confirmed = await profileNavigate(
+      context,
+      () => showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Reset your password?'),
+          content: const Text(
+            'You’ll be signed out to verify your email and choose a new password.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Continue'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Continue'),
-          ),
-        ],
       ),
     );
     if (confirmed != true || !mounted) return;
@@ -296,7 +368,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         BondeTextField.password(controller: current, label: 'Current password'),
         Align(
           alignment: Alignment.centerLeft,
-          child: BondeButton.text(
+          child: ProfileButton.text(
             onPressed: busy ? null : _recoverPassword,
             label: 'Forgot current password?',
           ),
@@ -333,7 +405,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         const ProfileCopy(
           'Updating your password signs out other sessions. You’ll remain signed in on this device.',
         ),
-        BondeButton.primary(
+        ProfileButton.primary(
           borderRadius: 28,
           isLoading: busy,
           onPressed: () async {
@@ -389,15 +461,41 @@ class ProfilePasscode extends StatefulWidget {
 }
 
 class _ProfilePasscodeState extends State<ProfilePasscode> {
+  late final lease = ApprovalSessionLease(context);
+  StreamSubscription<dynamic>? subscription;
+  bool retired = false;
+  @override
+  void initState() {
+    super.initState();
+    subscription = lease.changes?.listen((_) {
+      if (!lease.active && mounted) {
+        setState(() {
+          retired = true;
+          pin = '';
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    subscription?.cancel();
+    pin = '';
+    super.dispose();
+  }
+
   String pin = '', error = '';
   bool busy = false;
   Future<void> digit(String digit) async {
-    if (busy || pin.length == 4) return;
+    if (busy || pin.length == 4 || retired || !lease.active) return;
     setState(() => pin += digit);
     if (pin.length == 4) {
       setState(() => busy = true);
       try {
-        await AppProcessing.instance.run(() => widget.onSubmit(pin));
+        await runProfileAction(
+          context,
+          () => AppProcessing.instance.run(() => widget.onSubmit(pin)),
+        );
       } catch (e) {
         if (mounted) setState(() => error = profileError(e));
       } finally {
@@ -413,6 +511,13 @@ class _ProfilePasscodeState extends State<ProfilePasscode> {
 
   @override
   Widget build(BuildContext context) {
+    if (retired || !lease.active) {
+      return const SingleChildScrollView(
+        child: ProfileNotice(
+          'Your session changed. Reopen this screen to continue.',
+        ),
+      );
+    }
     final keypad = Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -529,6 +634,13 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
   int step = 0;
   String current = '', next = '';
   @override
+  void dispose() {
+    current = '';
+    next = '';
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => BondeScaffold(
     title: '',
     toolbarHeight: context.dsH(76),
@@ -551,7 +663,8 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
       onSubmit: (pin) async {
         final repository = getIt<PasscodeRepository>();
         if (step == 0) {
-          await repository.validate(pin);
+          await repository.validate(pin, cancelToken: profileAction?.cancel);
+          ProfileRequestScope.current?.check();
           if (mounted) {
             setState(() {
               current = pin;
@@ -570,7 +683,12 @@ class _ChangePasscodeScreenState extends State<ChangePasscodeScreen> {
           if (pin != next) {
             throw const FormatException('Passcodes do not match.');
           }
-          await repository.update(currentPasscode: current, newPasscode: pin);
+          await repository.update(
+            currentPasscode: current,
+            newPasscode: pin,
+            cancelToken: profileAction?.cancel,
+          );
+          ProfileRequestScope.current?.check();
           current = '';
           next = '';
           if (context.mounted) {
@@ -592,11 +710,11 @@ class SessionsScreen extends StatelessWidget {
     footer: (context, p, r, refresh) {
       final sessions = (p['sessions'] as List? ?? [])
           .cast<Map<String, dynamic>>();
-      return BondeButton.primary(
+      return ProfileButton.primary(
         onPressed: sessions.any((s) => s['current'] != true)
             ? () async {
                 try {
-                  await r.api.delete<dynamic>('/auth/sessions');
+                  await r.delete('/auth/sessions');
                   await refresh();
                 } catch (e) {
                   if (context.mounted) {
@@ -640,7 +758,7 @@ class SessionsScreen extends StatelessWidget {
                 ),
               for (final s in sessions.where((s) => s['current'] == true))
                 ProfileTile(
-                  '${s['userAgent'] ?? 'Current device'}',
+                  profileDeviceName(s['userAgent'], current: true),
                   icon: 'phone',
                   subtitle: 'Bonde app · Active now',
                   value: 'Current',
@@ -657,7 +775,7 @@ class SessionsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ProfileTile(
-                      '${s['userAgent'] ?? 'Other device'}',
+                      profileDeviceName(s['userAgent']),
                       icon: 'phone',
                       subtitle: activity(s),
                       trailing: const Icon(Icons.chevron_right, size: 18),
@@ -667,9 +785,7 @@ class SessionsScreen extends StatelessWidget {
                       child: TextButton(
                         onPressed: () async {
                           try {
-                            await r.api.delete<dynamic>(
-                              '/auth/sessions/${s['id']}',
-                            );
+                            await r.delete('/auth/sessions/${s['id']}');
                             await refresh();
                           } catch (e) {
                             if (context.mounted) {
@@ -696,4 +812,16 @@ class SessionsScreen extends StatelessWidget {
       );
     },
   );
+}
+
+/// Friendly, conservative labels; never expose raw request headers as names.
+String profileDeviceName(Object? raw, {bool current = false}) {
+  final agent = '$raw'.toLowerCase();
+  if (agent.contains('iphone')) return 'iPhone';
+  if (agent.contains('ipad')) return 'iPad';
+  if (agent.contains('android')) return 'Android device';
+  if (agent.contains('windows')) return 'Windows device';
+  if (agent.contains('macintosh') || agent.contains('mac os')) return 'Mac';
+  if (agent.contains('linux')) return 'Linux device';
+  return current ? 'Current device' : 'Other device';
 }

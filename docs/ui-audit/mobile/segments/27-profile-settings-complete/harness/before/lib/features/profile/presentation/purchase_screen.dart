@@ -1,0 +1,791 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:bonde/core/config/app_config.dart';
+import 'package:bonde/core/di/di.dart';
+import 'package:bonde/core/router/app_routes.dart';
+import 'package:bonde/core/services/biometric_approval.dart';
+import 'package:bonde/core/services/biometric_service.dart';
+import 'package:bonde/core/widgets/bonde_detail_row.dart';
+import 'package:bonde/features/wallet/data/wallet_repository.dart';
+import 'billing_common.dart';
+import 'hosted_checkout_screen.dart';
+import 'profile_preferences.dart';
+import 'profile_widgets.dart';
+import 'security_screens.dart';
+
+String newPurchaseKey() {
+  final r = Random.secure();
+  final b = List<int>.generate(16, (_) => r.nextInt(256));
+  b[6] = (b[6] & 15) | 64;
+  b[8] = (b[8] & 63) | 128;
+  final s = b.map((n) => n.toRadixString(16).padLeft(2, '0')).join();
+  return '${s.substring(0, 8)}-${s.substring(8, 12)}-${s.substring(12, 16)}-${s.substring(16, 20)}-${s.substring(20)}';
+}
+
+class PurchaseScreen extends StatefulWidget {
+  const PurchaseScreen({
+    super.key,
+    required this.productId,
+    this.consent = false,
+  });
+  final String productId;
+  final bool consent;
+  @override
+  State<PurchaseScreen> createState() => _PurchaseScreenState();
+}
+
+class _PurchaseScreenState extends State<PurchaseScreen> {
+  late final String keyId;
+  @override
+  void initState() {
+    super.initState();
+    final saved =
+        ProfilePreferences.instance.value['purchase.${widget.productId}'];
+    keyId = saved is Map<String, dynamic>
+        ? saved['key'] as String
+        : newPurchaseKey();
+    if (saved is Map<String, dynamic>) {
+      orderId = saved['id'] as String?;
+      method = saved['method'] as String?;
+    }
+  }
+
+  Future<void> remember() => ProfilePreferences.instance.local(
+    'purchase.${widget.productId}',
+    {'key': keyId, 'id': orderId, 'method': method},
+  );
+
+  String? method, cardId, orderId;
+  Map<String, dynamic>? order;
+  bool busy = false;
+  bool presentingResult = false;
+  @override
+  Widget build(BuildContext context) => ProfilePage(
+    title: 'Review Purchase',
+    load: (r) async {
+      final data = await loadBilling(r);
+      if (orderId != null) order = await r.get('/billing/orders/$orderId');
+      return data;
+    },
+    builder: (context, p, r, refresh) {
+      final catalog = p['catalog'] as Map<String, dynamic>;
+      final products = <Map<String, dynamic>>[
+        catalog['premium'] as Map<String, dynamic>,
+        if (catalog['annual'] is Map) catalog['annual'] as Map<String, dynamic>,
+        ...(catalog['packs'] as List).cast<Map<String, dynamic>>(),
+      ];
+      final matches = products
+          .where((product) => product['id'] == widget.productId)
+          .toList();
+      if (matches.isEmpty) {
+        return const ProfileNotice(
+          'This product is no longer available. Choose a current plan or credit pack.',
+        );
+      }
+      final product = matches.first;
+      final premium = widget.productId.startsWith('premium-');
+      final pricing = method == 'BANK_TRANSFER'
+          ? (order != null
+                    ? order!['checkoutPricing']
+                    : product['bankTransferQuote'])
+                as Map?
+          : null;
+      final amount = billingMoney(
+        pricing?['totalToSend'] ?? order?['amount'] ?? product['amount'],
+      );
+      final c = p['credits'] as Map<String, dynamic>;
+      final methods = catalog['methods'] as Map<String, dynamic>;
+      Future<void> changeMethod() async {
+        if (busy) return;
+        setState(() => busy = true);
+        try {
+          if (orderId != null) {
+            final current = await r.get('/billing/orders/$orderId');
+            if (current['status'] == 'SUCCESS') {
+              if (mounted) setState(() => order = current);
+              await refresh();
+              return;
+            }
+            if (current['status'] == 'PENDING') {
+              final cancelled = await r.post(
+                '/billing/orders/$orderId/cancel',
+                {},
+              );
+              if (cancelled['status'] != 'CANCELLED') {
+                if (mounted) setState(() => order = cancelled);
+                await refresh();
+                return;
+              }
+            }
+          }
+          if (!mounted) return;
+          setState(() {
+            order = null;
+            method = null;
+            cardId = null;
+          });
+          await remember();
+        } catch (error) {
+          if (context.mounted) profileMessage(context, profileError(error));
+        } finally {
+          if (mounted) setState(() => busy = false);
+        }
+      }
+
+      Future<void> pay() async {
+        setState(() => busy = true);
+        try {
+          // Reconcile the same order after an interrupted response before offering retry.
+          if (orderId != null) {
+            order = await r.get('/billing/orders/$orderId');
+            if (order!['status'] == 'SUCCESS') {
+              await refresh();
+              return;
+            }
+          }
+          await remember();
+          if (order == null || order!['status'] != 'PENDING') {
+            order = await r.post('/billing/orders', {
+              'idempotencyKey': keyId,
+              'productId': widget.productId,
+              'paymentMethod': method,
+              'recurringConsent': widget.consent,
+              if (cardId != null) 'cardId': cardId,
+            });
+          }
+          orderId = order!['id'] as String;
+          await remember();
+          if (!await confirmBiometricApproval(
+            () => getIt<BiometricService>(),
+          )) {
+            throw const FormatException(
+              'Biometric confirmation was not completed. No charge was made.',
+            );
+          }
+          if (!context.mounted) return;
+          setState(() => busy = false);
+          var result = await profileSheet<Map<String, dynamic>>(
+            context,
+            ProfilePasscode(
+              subtitle: method == 'BANK_TRANSFER'
+                  ? 'Pay ${billingMoney(order!['amount'])} by secure bank transfer${order!['checkoutPricing'] != null ? ' (includes processing fees and VAT)' : ''}'
+                  : 'Enter your passcode to confirm this purchase',
+              onSubmit: (pin) async {
+                final paid = await r.post('/billing/orders/$orderId/confirm', {
+                  'passcode': pin,
+                  if (order!['checkoutPricing'] != null)
+                    'acceptedPaymentAmount': order!['amount'],
+                });
+                if (context.mounted) Navigator.pop(context, paid);
+              },
+            ),
+          );
+          if (result != null &&
+              result['checkout'] is Map &&
+              result['status'] == 'PENDING') {
+            if (!context.mounted) return;
+            await Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => HostedCheckoutScreen(
+                  checkout: Map<String, dynamic>.from(
+                    result!['checkout'] as Map,
+                  ),
+                  returnHost: Uri.parse(getIt<AppConfig>().apiBaseUrl).host,
+                ),
+              ),
+            );
+            try {
+              result = await r.post('/billing/orders/$orderId/reconcile', {});
+            } catch (_) {
+              if (context.mounted) {
+                profileMessage(
+                  context,
+                  'Payment is not confirmed yet. Check its status before making another purchase.',
+                );
+              }
+            }
+          }
+          if (result != null &&
+              !['SUCCESS', 'FAIL'].contains(result['status'])) {
+            setState(() => order = result);
+            await refresh();
+            if (context.mounted) {
+              profileMessage(
+                context,
+                'Payment is still pending. Resume this checkout or check its status before making another purchase.',
+              );
+            }
+            return;
+          }
+          if (result != null) {
+            setState(() {
+              order = result;
+              presentingResult = true;
+            });
+            if (result['status'] == 'SUCCESS') {
+              walletRevision.value++;
+              try {
+                result['nextBillingDate'] = (await r.get(
+                  '/billing/summary',
+                ))['periodEnd'];
+              } catch (_) {
+                /* A confirmed purchase remains successful if renewal details are unavailable. */
+              }
+              await refresh();
+            }
+            if (!context.mounted) return;
+            final next = await profileSheet<String>(
+              context,
+              _PurchaseResult(
+                order: result,
+                premium: premium,
+                currentPlan: p['plan'] as String? ?? 'FREE',
+                currentBalance: creditCount(c['total']),
+                nextBillingDate: result['nextBillingDate'] as String?,
+                onRetry: () => Navigator.pop(context, 'retry'),
+                onChange: () => Navigator.pop(context, 'change'),
+              ),
+            );
+            if (!mounted) return;
+            setState(() => presentingResult = false);
+            if (next == 'retry') {
+              setState(() => order = null);
+              await pay();
+            }
+            if (next == 'change') {
+              await changeMethod();
+            }
+          }
+        } catch (e) {
+          if (context.mounted) profileMessage(context, profileError(e));
+        } finally {
+          if (mounted) setState(() => busy = false);
+        }
+      }
+
+      if (!presentingResult &&
+          (order?['status'] == 'SUCCESS' || order?['status'] == 'FAIL')) {
+        return _PurchaseResult(
+          order: order!,
+          premium: premium,
+          currentPlan: p['plan'] as String? ?? 'FREE',
+          currentBalance: creditCount(c['total']),
+          nextBillingDate: p['periodEnd'] as String?,
+          onRetry: () {
+            setState(() => order = null);
+            pay();
+          },
+          onChange: changeMethod,
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: context.dsH(24)),
+          Center(
+            child: Image.asset(
+              premium
+                  ? 'assets/icons/chat/payment_image.png'
+                  : 'assets/icons/profile/ai_credit.png',
+              width: context.dsR(56),
+              height: context.dsR(56),
+            ),
+          ),
+          SizedBox(height: context.dsH(20)),
+          Center(
+            child: ProfileCopy(
+              premium ? 'Move to premium' : '${product['credits']} AI Credits',
+              heading: true,
+            ),
+          ),
+          Text(
+            premium
+                ? 'Premium is not active yet. Your current ${p['plan'] == 'PREMIUM' ? 'Premium' : 'Free'} plan stays active until payment is confirmed.'
+                : 'One-time credit pack. Separate from your wallet and subscription.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: context.dsSp(12),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          SizedBox(height: context.dsH(24)),
+          _PurchaseSummary(
+            children: [
+              _PurchaseDetail(
+                premium ? 'Current plan' : 'Credit pack',
+                value: premium
+                    ? '${p['plan'] == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
+                    : '${product['credits']} credits',
+              ),
+              if (pricing != null) ...[
+                _PurchaseDetail(
+                  'Product price',
+                  value: billingMoney(pricing['productAmount']),
+                ),
+                _PurchaseDetail(
+                  'Flutterwave fee',
+                  value: billingMoney(pricing['flutterwaveFee']),
+                ),
+                _PurchaseDetail(
+                  'VAT on processing fee',
+                  value: billingMoney(pricing['vat']),
+                ),
+              ],
+              _PurchaseDetail('Total', value: amount),
+              _PurchaseDetail(
+                'Payment method',
+                value: method == null
+                    ? 'Choose payment method'
+                    : method == 'WALLET'
+                    ? 'Bonde wallet'
+                    : 'Bank transfer',
+              ),
+              if (!premium)
+                _PurchaseDetail(
+                  'Current balance',
+                  value: '${c['total']} credits',
+                ),
+            ],
+          ),
+          ProfileGroup(
+            title: 'Payment Method',
+            uppercaseTitle: false,
+            children: [
+              if (method != null) ...[
+                ProfileTile(
+                  method == 'WALLET' ? 'Bonde wallet' : 'Bank transfer',
+                  subtitle: method == 'WALLET'
+                      ? 'Pay from your wallet balance'
+                      : method == 'BANK_TRANSFER'
+                      ? 'Transfer from your bank using the displayed account details'
+                      : 'Selected Agent Card',
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: busy ? null : changeMethod,
+                    child: const Text('Change'),
+                  ),
+                ),
+              ] else ...[
+                ProfileTile(
+                  'Bank transfer',
+                  subtitle: methods['bankTransfer'] == true
+                      ? 'Transfer from your bank using the displayed account details.'
+                      : 'secure bank-transfer checkout is not configured',
+                  onTap: methods['bankTransfer'] == true
+                      ? () => setState(() {
+                          method = 'BANK_TRANSFER';
+                          cardId = null;
+                        })
+                      : null,
+                ),
+                ProfileTile(
+                  'Bonde wallet',
+                  subtitle: 'Pay from your wallet balance',
+                  trailing: method == 'WALLET'
+                      ? const Icon(Icons.check, color: Colors.deepOrange)
+                      : null,
+                  onTap: () => setState(() {
+                    method = 'WALLET';
+                    cardId = null;
+                  }),
+                ),
+              ],
+            ],
+          ),
+          if (catalog['billingEnabled'] != true)
+            const ProfileNotice(
+              'Payments are temporarily unavailable. No charge will be made.',
+            ),
+          if (method == 'CARD' && methods['card'] != true)
+            const ProfileNotice(
+              'Bonde card payment processing is not configured. You can pay with your wallet.',
+            ),
+          SizedBox(height: context.dsH(32)),
+          BondeButton.primary(
+            borderRadius: 28,
+            isLoading: busy,
+            onPressed:
+                (method == 'WALLET' && methods['wallet'] == true) ||
+                    (method == 'BANK_TRANSFER' &&
+                        methods['bankTransfer'] == true)
+                ? pay
+                : null,
+            label: method == 'BANK_TRANSFER' && order?['status'] == 'PENDING'
+                ? 'Resume checkout'
+                : 'Pay $amount',
+          ),
+          if (orderId != null && method == 'BANK_TRANSFER')
+            BondeButton.text(
+              label: 'Check payment status',
+              onPressed: busy
+                  ? null
+                  : () async {
+                      try {
+                        final checked = await r.post(
+                          '/billing/orders/$orderId/reconcile',
+                          {},
+                        );
+                        if (mounted) setState(() => order = checked);
+                        if (checked['status'] == 'SUCCESS') {
+                          walletRevision.value++;
+                          await refresh();
+                          if (context.mounted) {
+                            profileMessage(
+                              context,
+                              'Payment confirmed. Your purchase is active.',
+                            );
+                          }
+                        } else if (context.mounted) {
+                          profileMessage(context, 'Payment is still pending.');
+                        }
+                      } catch (e) {
+                        if (context.mounted) {
+                          profileMessage(context, profileError(e));
+                        }
+                      }
+                    },
+            ),
+          if (orderId != null)
+            BondeButton.text(
+              onPressed: () async {
+                try {
+                  final latest = await r.get('/billing/orders/$orderId');
+                  if (latest['status'] == 'SUCCESS') {
+                    if (mounted) setState(() => order = latest);
+                    walletRevision.value++;
+                    await refresh();
+                    return;
+                  }
+                  if (latest['status'] == 'PENDING') {
+                    await r.post('/billing/orders/$orderId/cancel');
+                  }
+                  if (mounted) {
+                    setState(() {
+                      orderId = null;
+                      order = null;
+                    });
+                  }
+                  await remember();
+                } catch (e) {
+                  if (context.mounted) profileMessage(context, profileError(e));
+                }
+              },
+              label: 'Cancel pending purchase',
+            ),
+        ],
+      );
+    },
+  );
+}
+
+class _PurchaseResult extends StatelessWidget {
+  const _PurchaseResult({
+    required this.order,
+    required this.premium,
+    required this.currentPlan,
+    required this.currentBalance,
+    required this.onRetry,
+    required this.onChange,
+    this.nextBillingDate,
+  });
+  final Map<String, dynamic> order;
+  final bool premium;
+  final String currentPlan, currentBalance;
+  final String? nextBillingDate;
+  final VoidCallback onRetry, onChange;
+  @override
+  Widget build(BuildContext context) {
+    if (order['status'] != 'SUCCESS') {
+      return _PurchaseFailure(
+        order: order,
+        premium: premium,
+        currentPlan: currentPlan,
+        currentBalance: currentBalance,
+        onRetry: onRetry,
+        onChange: onChange,
+      );
+    }
+    void navigate(String path, {bool replace = false}) {
+      final router = GoRouter.of(context);
+      if (ModalRoute.of(context) is PopupRoute) Navigator.pop(context);
+      if (replace) {
+        router.go(path);
+      } else {
+        router.push(path);
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(height: context.dsH(28)),
+        Center(
+          child: Image.asset(
+            'assets/icons/wallet/withdrawal_successful.png',
+            width: BondeMetrics.sheetIconSize(context),
+            height: BondeMetrics.sheetIconSize(context),
+          ),
+        ),
+        SizedBox(height: context.dsH(24)),
+        Center(
+          child: ProfileCopy(
+            premium ? 'BONDE Premium' : 'AI Credits',
+            heading: true,
+          ),
+        ),
+        Center(
+          child: ProfileCopy(
+            premium
+                ? 'Premium subscription · ${order['productId'] == 'premium-annual' ? 'Annual' : 'Monthly'}'
+                : 'Credit package purchase',
+          ),
+        ),
+        Center(
+          child: ProfileCopy(
+            '-${billingMoney(order['amount'])}',
+            heading: true,
+          ),
+        ),
+        const Center(
+          child: Text('Successful', style: TextStyle(color: Color(0xFF43B02A))),
+        ),
+        SizedBox(height: context.dsH(20)),
+        _PurchaseSummary(
+          title: 'Transaction activity',
+          plain: true,
+          children: [
+            _PurchaseDetail(
+              'Transaction type',
+              value: premium ? 'Premium subscription' : 'AI credit purchase',
+            ),
+            _PurchaseDetail(
+              premium ? 'Service provider' : 'Package',
+              value: premium
+                  ? 'BONDE'
+                  : '${order['productName'] ?? order['productId']}',
+            ),
+            if (!premium)
+              _PurchaseDetail(
+                'Credits purchased',
+                value: '${order['credits']} credits',
+              ),
+            _PurchaseDetail(
+              'Total charged',
+              value: billingMoney(order['amount']),
+              emphasized: true,
+            ),
+            if (premium && nextBillingDate != null)
+              _PurchaseDetail(
+                'Next billing date',
+                value: billingDate(nextBillingDate),
+              ),
+            BondeDetailRow(
+              label: 'Transaction ID',
+              value: '${order['transactionId'] ?? order['id']}',
+              copy: true,
+              fontSize: 12,
+              copyButtonSize: 24,
+            ),
+            _PurchaseDetail(
+              'Payment method',
+              value: order['paymentMethod'] == 'WALLET'
+                  ? 'BONDE Wallet'
+                  : '${order['paymentMethod']}',
+            ),
+          ],
+        ),
+        BondeButton.primary(
+          borderRadius: 28,
+          label: 'Done',
+          onPressed: () async {
+            await ProfilePreferences.instance.local(
+              'purchase.${order['productId']}',
+              null,
+            );
+            if (context.mounted) {
+              navigate(
+                '/app/profile/${premium ? 'billing' : 'credits'}',
+                replace: true,
+              );
+            }
+          },
+        ),
+        BondeButton.text(
+          label: 'View Receipt',
+          foregroundColor: Theme.of(context).colorScheme.onSurface,
+          onPressed: order['transactionId'] is String
+              ? () => navigate(
+                  AppRoutes.transactionReceipt.withArg(
+                    order['transactionId'] as String,
+                  ),
+                )
+              : null,
+        ),
+      ],
+    );
+  }
+}
+
+class _PurchaseFailure extends StatelessWidget {
+  const _PurchaseFailure({
+    required this.order,
+    required this.premium,
+    required this.currentPlan,
+    required this.currentBalance,
+    required this.onRetry,
+    required this.onChange,
+  });
+  final Map<String, dynamic> order;
+  final bool premium;
+  final String currentPlan, currentBalance;
+  final VoidCallback onRetry, onChange;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Center(
+        child: Image.asset(
+          'assets/icons/chat/caution_image.png',
+          width: BondeMetrics.sheetIconSize(context),
+          height: BondeMetrics.sheetIconSize(context),
+        ),
+      ),
+      SizedBox(height: context.dsH(24)),
+      Center(
+        child: ProfileCopy(
+          premium ? 'Upgrade payment failed' : 'Payment failed',
+          heading: true,
+        ),
+      ),
+      Text(
+        premium
+            ? 'Payment is confirmed failed. Your ${currentPlan == 'PREMIUM' ? 'Premium' : 'Free'} plan is unchanged.'
+            : 'Your payment is confirmed failed. No AI credits were added.',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.dsSp(13),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+      SizedBox(height: context.dsH(24)),
+      _PurchaseSummary(
+        children: [
+          _PurchaseDetail(
+            premium ? 'Current plan' : 'Credit pack',
+            value: premium
+                ? '${currentPlan == 'PREMIUM' ? 'Premium' : 'Free'} · Active'
+                : '${order['credits']} credits',
+          ),
+          if (premium)
+            const _PurchaseDetail(
+              'Premium allowance added',
+              value: '0 credits added',
+            ),
+          _PurchaseDetail('Total', value: billingMoney(order['amount'])),
+          if (!premium)
+            _PurchaseDetail(
+              'Current balance',
+              value: '$currentBalance credits',
+            ),
+          _PurchaseDetail(
+            'Payment method',
+            value: order['paymentMethod'] == 'WALLET'
+                ? 'Bonde wallet'
+                : '${order['paymentMethod']}',
+          ),
+        ],
+      ),
+      ProfileNotice(
+        premium
+            ? 'You can retry this upgrade safely using the same subscription purchase identity, or update your payment method.'
+            : 'Retry is available because failure is confirmed. We reuse the same purchase identity to avoid duplicate charges or credit grants.',
+        title: premium
+            ? 'No Premium allowance was added'
+            : 'It’s safe to retry this purchase',
+      ),
+      ProfileCopy(
+        premium
+            ? 'Wallet funding, existing cards and history stay available on Free.'
+            : 'Your wallet, cards and subscription have not changed. You can safely return without retrying.',
+      ),
+      BondeButton.primary(
+        borderRadius: 28,
+        onPressed: onRetry,
+        label: premium ? 'Retry upgrade' : 'Retry payment',
+      ),
+      BondeButton.text(
+        onPressed: onChange,
+        label: 'Change payment method',
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+      ),
+    ],
+  );
+}
+
+/// Monetary summaries use compact label/value rows, without navigation styling.
+class _PurchaseDetail extends StatelessWidget {
+  const _PurchaseDetail(
+    this.label, {
+    required this.value,
+    this.emphasized = false,
+  });
+  final String label, value;
+  final bool emphasized;
+  @override
+  Widget build(BuildContext context) => BondeDetailRow(
+    label: label,
+    value: value,
+    fontSize: 12,
+    emphasized: emphasized,
+    valueColor: emphasized ? const Color(0xFF43B02A) : null,
+  );
+}
+
+class _PurchaseSummary extends StatelessWidget {
+  const _PurchaseSummary({
+    required this.children,
+    this.title,
+    this.plain = false,
+  });
+  final List<Widget> children;
+  final String? title;
+  final bool plain;
+  @override
+  Widget build(BuildContext context) {
+    final rows = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    );
+    if (!plain) {
+      return ProfileGroup(
+        children: [
+          Padding(padding: EdgeInsets.all(context.dsW(16)), child: rows),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Divider(color: Theme.of(context).colorScheme.outlineVariant),
+        if (title != null)
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: context.dsH(12)),
+            child: Text(
+              title!,
+              style: TextStyle(
+                fontSize: context.dsSp(12),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        rows,
+        SizedBox(height: context.dsH(20)),
+      ],
+    );
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "TXN-019": "Original Figma SVG from node1815:29791 now replaces the receipt bitmap,precompiled without path edits. Logical78.79×24.48 frame,#FF4B00 and real receipt data/export behavior retained.44 current/baseline capture cases span11 configurations;existing PNG/PDF and ownership regressions pass. Native share-destination/device validation remains C03.",
+  "PRF-035": "Original About wordmark from Figma1764:23448 now renders as a precompiled vector at logical130×40.42. Brand group1764:23447 supplies measured32px vertical padding and16px gaps. Existing package version,legal links and natural scrolling/text growth remain. Exact-asset export blocker is resolved;user visual/physical/iOS review remains pending."
+}

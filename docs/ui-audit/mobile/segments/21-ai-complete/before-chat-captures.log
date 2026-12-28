@@ -1,0 +1,165 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_before_test.dart
+00:00 +0: 390 AI welcome and typed composer captures
+00:01 +1: 390 AI pending response capture
+00:02 +2: 390 AI single preview and approved item captures
+00:02 +3: 390 AI multi-result review sheet capture
+00:03 +4: 390 AI reopened approved item capture
+00:03 +5: 390 AI remaining credits 20 capture
+00:03 +6: 390 AI remaining credits 0 capture
+00:03 +7: 390 AI item preview FLIGHT capture
+00:04 +8: 390 AI item preview SUBSCRIPTION capture
+00:04 +9: 390 AI item preview SOFTWARE capture
+00:05 +10: 390 AI chat history captures
+00:05 +11: 320 AI welcome and typed composer captures
+00:05 +12: 320 AI pending response capture
+00:05 +13: 320 AI single preview and approved item captures
+00:06 +14: 320 AI multi-result review sheet capture
+00:06 +15: 320 AI reopened approved item capture
+00:06 +16: 320 AI remaining credits 20 capture
+00:07 +17: 320 AI remaining credits 0 capture
+00:07 +18: 320 AI item preview FLIGHT capture
+00:07 +19: 320 AI item preview SUBSCRIPTION capture
+00:08 +20: 320 AI item preview SOFTWARE capture
+00:08 +21: 320 AI chat history captures
+00:08 +22: 360150 AI welcome and typed composer captures
+00:08 +23: 360150 AI pending response capture
+00:09 +24: 360150 AI single preview and approved item captures
+00:09 +25: 360150 AI multi-result review sheet capture
+00:09 +26: 360150 AI reopened approved item capture
+00:10 +27: 360150 AI remaining credits 20 capture
+00:10 +28: 360150 AI remaining credits 0 capture
+00:10 +29: 360150 AI item preview FLIGHT capture
+00:10 +30: 360150 AI item preview SUBSCRIPTION capture
+00:10 +31: 360150 AI item preview SOFTWARE capture
+00:11 +32: 360150 AI chat history captures
+00:11 +33: 414 AI welcome and typed composer captures
+00:11 +34: 414 AI pending response capture
+00:12 +35: 414 AI single preview and approved item captures
+00:12 +36: 414 AI multi-result review sheet capture
+00:12 +37: 414 AI reopened approved item capture
+00:12 +38: 414 AI remaining credits 20 capture
+00:13 +39: 414 AI remaining credits 0 capture
+00:13 +40: 414 AI item preview FLIGHT capture
+00:13 +41: 414 AI item preview SUBSCRIPTION capture
+00:13 +42: 414 AI item preview SOFTWARE capture
+00:14 +43: 414 AI chat history captures
+00:14 +44: 430200 AI welcome and typed composer captures
+00:14 +45: 430200 AI pending response capture
+00:15 +46: 430200 AI single preview and approved item captures
+00:15 +47: 430200 AI multi-result review sheet capture
+00:15 +48: 430200 AI reopened approved item capture
+00:15 +49: 430200 AI remaining credits 20 capture
+00:16 +50: 430200 AI remaining credits 0 capture
+00:16 +51: 430200 AI item preview FLIGHT capture
+00:16 +52: 430200 AI item preview SUBSCRIPTION capture
+00:17 +53: 430200 AI item preview SOFTWARE capture
+00:17 +54: 430200 AI chat history captures
+00:17 +55: landscape AI welcome and typed composer captures
+00:17 +56: landscape AI pending response capture
+00:17 +57: landscape AI single preview and approved item captures
+00:18 +58: landscape AI multi-result review sheet capture
+
+Warning: A call to tap() with finder "Found 1 widget with text "Sony WH-1000XM5": [
+  Text("Sony WH-1000XM5", inherit: true, size: 14.0, weight: 700, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(177.0, 66.7)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#d7940 relayoutBoundary=up39
+The hit test result at that offset is: HitTestResult(_RenderColoredBox#c9623@Offset(177.0, 10.7), RenderStack#4d0d1@Offset(177.0, 10.7), RenderCustomMultiChildLayoutBox#06dfc@Offset(177.0, 66.7), _RenderInkFeatures#efe9d@Offset(177.0, 66.7), RenderPhysicalModel#e8e20@Offset(177.0, 66.7), RenderPointerListener#cfa6e@Offset(177.0, 66.7), RenderSemanticsGestureHandler#79b97@Offset(177.0, 66.7), RenderSemanticsAnnotations#f2d4c@Offset(177.0, 66.7), RenderRepaintBoundary#094c0@Offset(177.0, 66.7), RenderIgnorePointer#b06e9@Offset(177.0, 66.7), RenderAnimatedOpacity#f2faf@Offset(177.0, 66.7), RenderAnimatedOpacity#ea2c0@Offset(177.0, 66.7), _RenderColoredBox#9df9c@Offset(177.0, 66.7), RenderAnimatedOpacity#933ee@Offset(177.0, 66.7), RenderIgnorePointer#4787a@Offset(177.0, 66.7), RenderAnimatedOpacity#53795@Offset(177.0, 66.7), RenderRepaintBoundary#91d73@Offset(177.0, 66.7), RenderSemanticsAnnotations#44989@Offset(177.0, 66.7), RenderOffstage#adb26@Offset(177.0, 66.7), RenderSemanticsAnnotations#6f042@Offset(177.0, 66.7), _RenderTheater#965ce@Offset(177.0, 66.7), RenderAbsorbPointer#c54d3@Offset(177.0, 66.7), RenderPointerListener#2d796@Offset(177.0, 66.7), RenderSemanticsAnnotations#4f814@Offset(177.0, 66.7), RenderSemanticsAnnotations#d6e40@Offset(177.0, 66.7), RenderSemanticsAnnotations#8f33e@Offset(177.0, 66.7), RenderSemanticsAnnotations#44460@Offset(177.0, 66.7), RenderTapRegionSurface#58dcc@Offset(177.0, 66.7), RenderSemanticsAnnotations#4e354@Offset(177.0, 66.7), RenderSemanticsAnnotations#cbd27@Offset(177.0, 66.7), RenderRepaintBoundary#4060e@Offset(177.0, 66.7), HitTestEntry<HitTestTarget>#83da3(_ReusableRenderView#a8d38), HitTestEntry<HitTestTarget>#dad91(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      register.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_before_test.dart:87:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:18 +59: landscape AI reopened approved item capture
+00:18 +60: landscape AI remaining credits 20 capture
+00:18 +61: landscape AI remaining credits 0 capture
+00:19 +62: landscape AI item preview FLIGHT capture
+00:19 +63: landscape AI item preview SUBSCRIPTION capture
+00:19 +64: landscape AI item preview SOFTWARE capture
+00:19 +65: landscape AI chat history captures
+00:20 +66: foldable AI welcome and typed composer captures
+00:20 +67: foldable AI pending response capture
+00:20 +68: foldable AI single preview and approved item captures
+00:20 +69: foldable AI multi-result review sheet capture
+00:21 +70: foldable AI reopened approved item capture
+00:21 +71: foldable AI remaining credits 20 capture
+00:21 +72: foldable AI remaining credits 0 capture
+00:21 +73: foldable AI item preview FLIGHT capture
+00:22 +74: foldable AI item preview SUBSCRIPTION capture
+00:22 +75: foldable AI item preview SOFTWARE capture
+00:22 +76: foldable AI chat history captures
+00:23 +77: 320200 AI welcome and typed composer captures
+00:23 +78: 320200 AI pending response capture
+00:23 +79: 320200 AI single preview and approved item captures
+00:23 +80: 320200 AI multi-result review sheet capture
+00:24 +81: 320200 AI reopened approved item capture
+00:24 +82: 320200 AI remaining credits 20 capture
+00:24 +83: 320200 AI remaining credits 0 capture
+00:24 +84: 320200 AI item preview FLIGHT capture
+00:25 +85: 320200 AI item preview SUBSCRIPTION capture
+00:25 +86: 320200 AI item preview SOFTWARE capture
+00:25 +87: 320200 AI chat history captures
+00:25 +88: notched AI welcome and typed composer captures
+00:26 +89: notched AI pending response capture
+00:26 +90: notched AI single preview and approved item captures
+00:26 +91: notched AI multi-result review sheet capture
+
+Warning: A call to tap() with finder "Found 1 widget with text "Sony WH-1000XM5": [
+  Text("Sony WH-1000XM5", inherit: true, size: 14.0, weight: 700, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(299.0, 107.7)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#a2b90 relayoutBoundary=up39
+The hit test result at that offset is: HitTestResult(_RenderColoredBox#007d6@Offset(299.0, 51.7), RenderStack#b6009@Offset(299.0, 51.7), RenderCustomMultiChildLayoutBox#d75e4@Offset(299.0, 107.7), _RenderInkFeatures#d5acc@Offset(299.0, 107.7), RenderPhysicalModel#dd991@Offset(299.0, 107.7), RenderPointerListener#5cf59@Offset(299.0, 107.7), RenderSemanticsGestureHandler#c4eb4@Offset(299.0, 107.7), RenderSemanticsAnnotations#a9283@Offset(299.0, 107.7), RenderRepaintBoundary#91bee@Offset(299.0, 107.7), RenderIgnorePointer#02a91@Offset(299.0, 107.7), RenderAnimatedOpacity#1576f@Offset(299.0, 107.7), RenderAnimatedOpacity#41cd8@Offset(299.0, 107.7), _RenderColoredBox#71411@Offset(299.0, 107.7), RenderAnimatedOpacity#7f0db@Offset(299.0, 107.7), RenderIgnorePointer#89ee5@Offset(299.0, 107.7), RenderAnimatedOpacity#9e355@Offset(299.0, 107.7), RenderRepaintBoundary#53900@Offset(299.0, 107.7), RenderSemanticsAnnotations#d93ab@Offset(299.0, 107.7), RenderOffstage#b5266@Offset(299.0, 107.7), RenderSemanticsAnnotations#a1769@Offset(299.0, 107.7), _RenderTheater#78c97@Offset(299.0, 107.7), RenderAbsorbPointer#c81aa@Offset(299.0, 107.7), RenderPointerListener#50b06@Offset(299.0, 107.7), RenderSemanticsAnnotations#aef90@Offset(299.0, 107.7), RenderSemanticsAnnotations#c7f0f@Offset(299.0, 107.7), RenderSemanticsAnnotations#bcef1@Offset(299.0, 107.7), RenderSemanticsAnnotations#1079a@Offset(299.0, 107.7), RenderTapRegionSurface#7cfea@Offset(299.0, 107.7), RenderSemanticsAnnotations#8836b@Offset(299.0, 107.7), RenderSemanticsAnnotations#cb666@Offset(299.0, 107.7), RenderRepaintBoundary#003ba@Offset(299.0, 107.7), HitTestEntry<HitTestTarget>#b200d(_ReusableRenderView#a8d38), HitTestEntry<HitTestTarget>#3691f(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      register.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/21-ai-complete/harness/capture_before_test.dart:87:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:27 +92: notched AI reopened approved item capture
+00:27 +93: notched AI remaining credits 20 capture
+00:27 +94: notched AI remaining credits 0 capture
+00:27 +95: notched AI item preview FLIGHT capture
+00:28 +96: notched AI item preview SUBSCRIPTION capture
+00:28 +97: notched AI item preview SOFTWARE capture
+00:28 +98: notched AI chat history captures
+00:28 +99: notched200 AI welcome and typed composer captures
+00:29 +100: notched200 AI pending response capture
+00:29 +101: notched200 AI single preview and approved item captures
+00:29 +102: notched200 AI multi-result review sheet capture
+00:30 +103: notched200 AI reopened approved item capture
+00:30 +104: notched200 AI remaining credits 20 capture
+00:30 +105: notched200 AI remaining credits 0 capture
+00:30 +106: notched200 AI item preview FLIGHT capture
+00:30 +107: notched200 AI item preview SUBSCRIPTION capture
+00:31 +108: notched200 AI item preview SOFTWARE capture
+00:31 +109: notched200 AI chat history captures
+00:31 +110: keyboard AI welcome and typed composer captures
+00:31 +111: keyboard AI pending response capture
+00:32 +112: keyboard AI single preview and approved item captures
+00:32 +113: keyboard AI multi-result review sheet capture
+00:32 +114: keyboard AI reopened approved item capture
+00:32 +115: keyboard AI remaining credits 20 capture
+00:33 +116: keyboard AI remaining credits 0 capture
+00:33 +117: keyboard AI item preview FLIGHT capture
+00:33 +118: keyboard AI item preview SUBSCRIPTION capture
+00:33 +119: keyboard AI item preview SOFTWARE capture
+00:34 +120: keyboard AI chat history captures
+00:34 +121: All tests passed!

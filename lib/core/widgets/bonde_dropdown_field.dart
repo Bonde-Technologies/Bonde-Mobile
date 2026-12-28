@@ -21,6 +21,7 @@ class BondeDropdownField<T> extends StatefulWidget {
     this.prefixIcon,
     this.onChanged,
     this.enabled = true,
+    this.selectedTextStyle,
   });
 
   final List<DropdownMenuItem<T>> items;
@@ -31,6 +32,7 @@ class BondeDropdownField<T> extends StatefulWidget {
   final IconData? prefixIcon;
   final ValueChanged<T>? onChanged;
   final bool enabled;
+  final TextStyle? selectedTextStyle;
 
   @override
   State<BondeDropdownField<T>> createState() => _BondeDropdownFieldState<T>();
@@ -98,10 +100,12 @@ class _BondeDropdownFieldState<T> extends State<BondeDropdownField<T>> {
                       alignment: Alignment.centerLeft,
                       child: selected != null
                           ? DefaultTextStyle(
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: context.dsSp(16),
-                              ),
+                              style:
+                                  widget.selectedTextStyle ??
+                                  TextStyle(
+                                    color: Colors.white,
+                                    fontSize: context.dsSp(16),
+                                  ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               child: selected.child,

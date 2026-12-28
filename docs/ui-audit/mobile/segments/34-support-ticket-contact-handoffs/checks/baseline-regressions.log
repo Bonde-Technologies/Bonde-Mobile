@@ -1,0 +1,115 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart
+00:00 +0: history outage keeps FAQ and contact available
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "How can we help?": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart:180:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart line 180
+The test description was:
+  history outage keeps FAQ and contact available
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -1: history outage keeps FAQ and contact available [E]
+  Test failed. See exception logs above.
+  The test description was: history outage keeps FAQ and contact available
+
+00:01 +0 -1: created request opens the returned ticket and Back restores Help
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: '/app/profile/support/22222222-2222-4222-8222-222222222222'
+  Actual: '/app/profile/support'
+   Which: is different. Both strings start the same, but the actual value is missing the following
+trailing characters: /22222222- ...
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart:193:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart line 193
+The test description was:
+  created request opens the returned ticket and Back restores Help
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -2: created request opens the returned ticket and Back restores Help [E]
+  Test failed. See exception logs above.
+  The test description was: created request opens the returned ticket and Back restores Help
+
+00:02 +0 -2: reply failure remains visible after snackbar duration and preserves draft
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Unable to complete this request. Please try
+again.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart:312:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart line 312
+The test description was:
+  reply failure remains visible after snackbar duration and preserves draft
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -3: reply failure remains visible after snackbar duration and preserves draft [E]
+  Test failed. See exception logs above.
+  The test description was: reply failure remains visible after snackbar duration and preserves draft
+
+00:02 +0 -3: same-account revision retires an unfinished ticket read
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Your session changed. Reopen Profile to
+continue.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart:429:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart line 429
+The test description was:
+  same-account revision retires an unfinished ticket read
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -4: same-account revision retires an unfinished ticket read [E]
+  Test failed. See exception logs above.
+  The test description was: same-account revision retires an unfinished ticket read
+
+00:02 +0 -4: Some tests failed.
+
+Failing tests:
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart: created request opens the returned ticket and Back restores Help
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart: history outage keeps FAQ and contact available
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart: reply failure remains visible after snackbar duration and preserves draft
+  /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/34-support-ticket-contact-handoffs/harness/baseline_regressions_test.dart: same-account revision retires an unfinished ticket read

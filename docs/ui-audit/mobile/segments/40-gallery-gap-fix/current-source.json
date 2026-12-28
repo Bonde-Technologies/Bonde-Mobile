@@ -1,0 +1,32 @@
+{
+  "implementation_baseline": "65df6903",
+  "source_sha256": {
+    "lib/core/theme/app_theme.dart": "2edc94ea52342e53071eb700b7da947229f51ec27515c5382fce4dd9ee7aeb1f",
+    "lib/core/widgets/bonde_amount.dart": "a0632e08bd14e1c9437b28d09ccd596b560d193ea94b7974cb3e68df367d5b70",
+    "lib/core/widgets/bonde_bottom_nav_bar.dart": "530f2bfec4acd96d27eb8172dbcfb7d702f73b63d3c3e0ca97bf28cff9898cb0",
+    "lib/core/widgets/bonde_button.dart": "b053c3a0900b718e256090f87e904953882df8fb3157793fa64980837337fb13",
+    "lib/core/widgets/bonde_heading.dart": "be23107de18a8f5fbc028b46d81ced1055785bbc4bd3d7e3e6f166d9a31572d2",
+    "lib/core/widgets/empty_state.dart": "6b8517480ceba043f84b0d19ee3dc8e45ec21463130fc92845b4969eda74e49a",
+    "lib/features/biometrics/presentation/enable_biometrics_screen.dart": "5a30409ca06077968b4687b75b48aabaa3e486a665e7f93d42b1b6485e99c878",
+    "lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart": "7fd6681039a0b1c4c5af65e8da07ec5aa9fcb8c487f8b1b71962c36a33a099c9",
+    "lib/features/cards/presentation/cards_screen.dart": "ee53bb033b0c2a340a1a28c0a44f5c56d6f9a967eba663725bfc6bdbe11b5f2e",
+    "lib/features/home/presentation/widgets/home_balance_card.dart": "20b709625adf667ddd9aa0ee220119ec546682b35d3f45d2d8b4560ff788e2c2",
+    "lib/features/notifications/presentation/notifications_screen.dart": "49d8e0cfffeb2f18bb783dfe7abefc100e8e6d38cc32d48cbe31f7497ad06c63",
+    "lib/features/profile/presentation/billing_screens.dart": "07919aace7c54864ebb5efcf9c551776f41256ce326f11bdfe3fcb17c83ce6ce",
+    "lib/features/profile/presentation/hosted_checkout_screen.dart": "47a0e6f00e835889d57a22511cd68c6b3e66dfcb231375632b1a890d288d454c",
+    "lib/features/profile/presentation/profile_widgets.dart": "130774f1dc2cd5fe0b1154837b3df78c1d599011e2df5d8aa962c30f784cd6a3",
+    "lib/features/transactions/presentation/transaction_detail_screen.dart": "dbd663b25a1169c63c9dd90b4219840766ff79eea08e4b75c44d03ea58d1c9ab",
+    "lib/features/transactions/presentation/transaction_receipt_screen.dart": "996085624ee3199a24460ba365e87cc83db505fc2670720b9d377dc753a24007",
+    "lib/features/transactions/presentation/transactions_screen.dart": "040157b1026ce8fce55885fe00fd6789119d54640e2b27d6752eee980071ba02",
+    "lib/features/wallet/presentation/wallet_flow_screens.dart": "6f97de83804aa5bb9232d374a6c13c7955d20a34700371e00ff77d05374a9d21",
+    "lib/features/wallet/presentation/wallet_screen.dart": "8ca1b5eaf7ab9a3f85c7a3e8e517e5c371c6f9ff7dfda785fc8311886ad3d428",
+    "test/core/widgets/bonde_bottom_nav_bar_test.dart": "0559fcf286c2985f384d05b6735570d42d3da79bf4dbcda92f200492c9e33b0d",
+    "test/core/widgets/bonde_button_test.dart": "26fc561932b0da62565e6b0d54321e543be59f5fae0299b4deb28e4f1b755497",
+    "test/core/widgets/compact_layout_test.dart": "e86517cf4364b9768ef9c83d110e98ade568af35a6631ccee84b695f40c2b8f9",
+    "test/core/widgets/gallery_readability_test.dart": "9fba7c075056f5f2a10ec1da1ae964da88087c2ffc844f8ef2c6235e0ff6f447",
+    "test/features/cards/cards_screen_test.dart": "b1ee9758259df32e43ca3c15e82b053747f26383c7e52acf462de610f254c219",
+    "test/features/home/home_screen_test.dart": "87fe73ad4585b73c1d510524e67dfaed7950f4f88e9b6cb53321c7f4003f3449",
+    "test/features/profile/profile_flow_test.dart": "df6712429a522154894a702246b2e0e8a28c757da83bc93c81f23d4cdac5a29a",
+    "test/features/wallet/wallet_screens_test.dart": "08627667770483fb0db19dd29d2de059b5e72c931943713b90395212d4290739"
+  }
+}

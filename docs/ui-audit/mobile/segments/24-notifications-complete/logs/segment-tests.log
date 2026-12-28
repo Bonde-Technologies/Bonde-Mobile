@@ -1,0 +1,217 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_repository_test.dart
+00:00 +0: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_repository_test.dart: push registration matches the ANDROID API enum
+00:00 +1: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_repository_test.dart: push registration matches the IOS API enum
+00:00 +2: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_repository_test.dart: unsupported platforms do not send an invalid API platform
+00:01 +3: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: server total survives a partial loaded page
+00:01 +4: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: read is confirmed and deduplicated; failed writes retain unread
+00:01 +5: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: previous account write completion cannot alter new feed or count
+00:01 +6: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: failed count becomes unknown and retries instead of displaying zero
+00:01 +7: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: filter switch clears old data and a failed filter is not a false empty feed
+00:01 +8: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: page response captured before read cannot resurrect unread item
+00:02 +9: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: read-all deduplicates and rechecks concurrent incoming unread total
+00:02 +10: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: reading approval does not decide it; malformed metadata is safe
+00:02 +11: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_integrity_test.dart: push targets reject path injection and support non-entity routes
+00:02 +12: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: unread indicator uses the server total independently of loaded items
+00:02 +13: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: failed unread checks preserve the last known indicator
+00:03 +14: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: reset clears unread status and ignores a previous account response
+00:03 +15: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: reading the last unread notification clears the indicator
+00:03 +16: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: mark all read clears unread status only after success
+00:03 +17: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: load passes the given filter through to the repository
+00:03 +18: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: a null filter requests the full feed
+00:03 +19: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: loadMore keeps paging with the filter set by load
+00:03 +20: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: markRead transitions an unread item to read
+00:03 +21: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: a first-page failure with no data emits a failure state
+00:03 +22: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: a load failure with data preserves the list and surfaces the error
+00:03 +23: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: a late filter response cannot replace the newest selection
+00:03 +24: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: a rejected mark-read restores the unread state
+00:03 +25: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_cubit_test.dart: reset prevents an old account response from restoring the feed
+00:04 +26: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +27: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +28: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +29: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +30: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +31: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +32: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +33: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +34: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:05 +35: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: back reaches Home after direct entry
+00:08 +36: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_router_targets_test.dart: actual router replaces approval details when a push changes entity ID
+00:09 +37: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_router_targets_test.dart: actual router replaces approval details when a push changes entity ID
+00:09 +38: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_router_targets_test.dart: actual router replaces approval details when a push changes entity ID
+00:10 +39: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_router_targets_test.dart: actual router replaces approval details when a push changes entity ID
+00:10 +40: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_router_targets_test.dart: actual router replaces approval details when a push changes entity ID
+00:11 +41: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_router_targets_test.dart: actual router replaces approval details when a push changes entity ID
+00:11 +42: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: renders the pre-prompt copy
+00:11 +43: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: renders the pre-prompt copy
+00:11 +44: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: renders the pre-prompt copy
+00:12 +45: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: renders the pre-prompt copy
+00:12 +46: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: renders the pre-prompt copy
+00:12 +47: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/notifications/push_navigation_test.dart: locked push waits for existing passcode gate before routing
+00:12 +48: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/notifications/push_navigation_test.dart: locked push waits for existing passcode gate before routing
+00:12 +49: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Continue requests permission and lands on the list, dropping the pre-prompt
+00:12 +50: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Continue requests permission and lands on the list, dropping the pre-prompt
+00:12 +51: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Continue requests permission and lands on the list, dropping the pre-prompt
+00:13 +52: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Continue requests permission and lands on the list, dropping the pre-prompt
+00:13 +53: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Continue requests permission and lands on the list, dropping the pre-prompt
+00:13 +54: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notifications_screen_test.dart: Review request opens the matching approval and refreshes on return
+00:13 +55: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a grant from Continue shows no settings hint
+00:13 +56: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a grant from Continue shows no settings hint
+00:13 +57: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: permission grant respects disabled device push preference
+00:13 +58: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a denied Continue lands on the list and points at device settings
+00:14 +59: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a denied Continue lands on the list and points at device settings
+00:14 +60: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a denied Continue lands on the list and points at device settings
+00:14 +61: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a denied Continue lands on the list and points at device settings
+00:14 +62: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: a denied Continue lands on the list and points at device settings
+00:14 +63: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Not Right Now lands on the list without asking
+00:14 +64: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: renders without overflow on a small phone
+00:14 +65: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: Continue is single flight and account replacement retires permission result
+00:14 +66: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: permission exception leaves an explicit retry and optional exit
+00:15 +67: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: leaving during the OS request cannot navigate or register later
+00:15 +68: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/features/notifications/notification_permission_screen_test.dart: covering the introduction retires a delayed permission response
+00:15 +69: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/notifications/push_message_listener_test.dart: shows a system banner for a foreground message
+00:15 +70: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/notifications/push_message_listener_test.dart: shows a system banner for a foreground message
+00:17 +71: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/notifications/push_message_listener_test.dart: incoming banner stays compact and leaves the page usable
+00:17 +72: /home/pappy-coder/Projects/bonde/Bonde-Mobile/test/core/notifications/push_message_listener_test.dart: auto-dismisses then promotes the next queued message
+00:18 +73: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:18 +74: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:18 +75: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:18 +76: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:18 +77: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:18 +78: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:18 +79: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:19 +80: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:19 +81: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission introduction
+00:20 +82: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/baseline_regressions_test.dart: baseline: permission result replaces a covering route
+00:22 +83: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/baseline_router_regressions_test.dart: baseline: router retains previous approval when entity ID changes
+00:22 +84: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/baseline_router_regressions_test.dart: baseline: router retains previous approval when entity ID changes
+00:22 +85: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 feed empty
+00:23 +86: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 feed failure
+00:23 +87: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 permission retry
+00:23 +88: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 read alert keeps review
+00:24 +89: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 read failure preserves notification
+00:24 +90: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 count outage
+00:24 +91: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 read all busy
+00:25 +92: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 full generic message
+00:26 +93: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 pagination pending
+00:26 +94: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 390 pagination failure
+00:26 +95: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 permission introduction
+00:27 +96: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 feed all unread
+00:27 +97: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 feed empty
+00:27 +98: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 feed failure
+00:28 +99: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 permission retry
+00:28 +100: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 read alert keeps review
+00:28 +101: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 read failure preserves notification
+00:29 +102: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 count outage
+00:29 +103: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 read all busy
+00:29 +104: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 full generic message
+00:29 +105: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 pagination pending
+00:30 +106: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320 pagination failure
+00:30 +107: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 permission introduction
+00:30 +108: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 feed all unread
+00:31 +109: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 feed empty
+00:31 +110: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 feed failure
+00:31 +111: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 permission retry
+00:32 +112: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 read alert keeps review
+00:32 +113: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 read failure preserves notification
+00:32 +114: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 count outage
+00:32 +115: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 read all busy
+00:33 +116: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 full generic message
+00:33 +117: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 pagination pending
+00:33 +118: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 360150 pagination failure
+00:33 +119: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 permission introduction
+00:34 +120: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 feed all unread
+00:34 +121: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 feed empty
+00:34 +122: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 feed failure
+00:35 +123: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 permission retry
+00:35 +124: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 read alert keeps review
+00:35 +125: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 read failure preserves notification
+00:35 +126: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 count outage
+00:36 +127: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 read all busy
+00:36 +128: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 full generic message
+00:37 +129: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 pagination pending
+00:37 +130: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 414 pagination failure
+00:37 +131: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 permission introduction
+00:38 +132: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 feed all unread
+00:38 +133: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 feed empty
+00:38 +134: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 feed failure
+00:38 +135: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 permission retry
+00:39 +136: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 read alert keeps review
+00:39 +137: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 read failure preserves notification
+00:39 +138: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 count outage
+00:39 +139: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 read all busy
+00:40 +140: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 full generic message
+00:40 +141: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 pagination pending
+00:40 +142: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 430200 pagination failure
+00:41 +143: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape permission introduction
+00:41 +144: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape feed all unread
+00:41 +145: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape feed empty
+00:42 +146: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape feed failure
+00:42 +147: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape permission retry
+00:42 +148: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape read alert keeps review
+00:42 +149: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape read failure preserves notification
+00:42 +150: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape count outage
+00:43 +151: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape read all busy
+00:43 +152: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape full generic message
+00:43 +153: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape pagination pending
+00:44 +154: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: landscape pagination failure
+00:44 +155: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable permission introduction
+00:44 +156: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable feed all unread
+00:45 +157: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable feed empty
+00:45 +158: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable feed failure
+00:45 +159: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable permission retry
+00:45 +160: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable read alert keeps review
+00:46 +161: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable read failure preserves notification
+00:46 +162: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable count outage
+00:46 +163: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable read all busy
+00:47 +164: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable full generic message
+00:47 +165: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable pagination pending
+00:47 +166: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: foldable pagination failure
+00:47 +167: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 permission introduction
+00:48 +168: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 feed all unread
+00:48 +169: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 feed empty
+00:48 +170: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 feed failure
+00:48 +171: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 permission retry
+00:49 +172: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 read alert keeps review
+00:49 +173: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 read failure preserves notification
+00:49 +174: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 count outage
+00:49 +175: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 read all busy
+00:50 +176: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 full generic message
+00:50 +177: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 pagination pending
+00:50 +178: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: 320200 pagination failure
+00:51 +179: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched permission introduction
+00:51 +180: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched feed all unread
+00:51 +181: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched feed empty
+00:52 +182: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched feed failure
+00:52 +183: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched permission retry
+00:52 +184: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched read alert keeps review
+00:52 +185: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched read failure preserves notification
+00:52 +186: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched count outage
+00:53 +187: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched read all busy
+00:53 +188: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched full generic message
+00:53 +189: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched pagination pending
+00:54 +190: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched pagination failure
+00:54 +191: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 permission introduction
+00:54 +192: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 feed all unread
+00:55 +193: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 feed empty
+00:55 +194: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 feed failure
+00:55 +195: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 permission retry
+00:55 +196: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 read alert keeps review
+00:55 +197: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 read failure preserves notification
+00:56 +198: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 count outage
+00:56 +199: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 read all busy
+00:56 +200: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 full generic message
+00:56 +201: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 pagination pending
+00:57 +202: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: notched200 pagination failure
+00:57 +203: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard permission introduction
+00:57 +204: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard feed all unread
+00:58 +205: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard feed empty
+00:58 +206: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard feed failure
+00:58 +207: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard permission retry
+00:58 +208: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard read alert keeps review
+00:58 +209: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard read failure preserves notification
+00:58 +210: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard count outage
+00:59 +211: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard read all busy
+00:59 +212: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard full generic message
+00:59 +213: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard pagination pending
+01:00 +214: /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/24-notifications-complete/harness/capture_after_test.dart: keyboard pagination failure
+01:00 +215: All tests passed!

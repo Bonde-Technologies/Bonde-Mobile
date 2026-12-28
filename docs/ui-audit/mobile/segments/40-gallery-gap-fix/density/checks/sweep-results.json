@@ -1,0 +1,110 @@
+[
+  {
+    "batch": 1,
+    "harnesses": [
+      "01-splash-onboarding_test.dart",
+      "02-login-signup_test.dart",
+      "03-forgot-password_test.dart",
+      "04-email-phone-verification_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 48.0,
+    "log": "checks/sweep-1.log",
+    "passed_cases": 91
+  },
+  {
+    "batch": 2,
+    "harnesses": [
+      "05-biometrics-setup_test.dart",
+      "06-biometrics-scans_test.dart",
+      "07-biometrics-results_test.dart",
+      "10-biometrics-enrollment_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 94.8,
+    "log": "checks/sweep-2.log",
+    "passed_cases": 212
+  },
+  {
+    "batch": 3,
+    "harnesses": [
+      "11-passcode-create-confirm_test.dart",
+      "12-passcode-entry_test.dart",
+      "13-passcode-success_test.dart",
+      "14-kyc-entry_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 101.1,
+    "log": "checks/sweep-3.log",
+    "passed_cases": 281
+  },
+  {
+    "batch": 4,
+    "harnesses": [
+      "15-kyc-submission_test.dart",
+      "17-unified-banking-details_test.dart",
+      "20-home-complete_test.dart",
+      "21-ai-complete_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 173.3,
+    "log": "checks/sweep-4-final.log",
+    "initial_log": "checks/sweep-4.log",
+    "reason": "Refresh owning-theme headers after live Figma 16px/500 calibration.",
+    "passed_cases": 318
+  },
+  {
+    "batch": 5,
+    "harnesses": [
+      "22-agent-cards-complete_test.dart",
+      "23-approval-center-complete_test.dart",
+      "24-notifications-complete_test.dart",
+      "25-wallet-complete_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 248.7,
+    "log": "checks/sweep-5-final.log",
+    "initial_log": "checks/sweep-5.log",
+    "reason": "Refresh owning-theme headers after live Figma 16px/500 calibration.",
+    "passed_cases": 990
+  },
+  {
+    "batch": 6,
+    "harnesses": [
+      "26-transactions-receipts-complete_test.dart",
+      "27-profile-settings-complete_test.dart",
+      "28-mobile-integration-signoff_test.dart",
+      "33-service-orders-subscription-assistance-capture_current_test_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 189.9,
+    "log": "checks/sweep-6-final.log",
+    "initial_log": "checks/sweep-6.log",
+    "reason": "Refresh owning-theme headers after live Figma 16px/500 calibration.",
+    "passed_cases": 1046
+  },
+  {
+    "batch": 7,
+    "harnesses": [
+      "33-service-orders-subscription-assistance-capture_reminder_current_test_test.dart",
+      "34-support-ticket-contact-handoffs-capture_current_test_test.dart",
+      "35-merchant-setup-confirmation-capture_current_test_test.dart",
+      "36-secure-card-display-return-capture_current_test_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 124.9,
+    "log": "checks/sweep-7.log",
+    "passed_cases": 316
+  },
+  {
+    "batch": 8,
+    "harnesses": [
+      "37-profile-media-avatar-capture_current_test_test.dart",
+      "38-profile-appearance-preferences-capture_current_test_test.dart"
+    ],
+    "exit_code": 0,
+    "seconds": 104.7,
+    "log": "checks/sweep-8.log",
+    "passed_cases": 253
+  }
+]

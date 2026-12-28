@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-27",
+  "user_message": "I approve all that needs approval",
+  "scope": [
+    "FGR-001 through FGR-008: prior implemented UI fixes",
+    "APP-001 through APP-014: reviewed adapted UI states, appearance and responsive interaction choices"
+  ],
+  "density_instruction": "Fix the remaining compact density to match Figma; preserve responsive reflow.",
+  "new_density_images": "To be supplied with the completed correction; approval of previous review is not claimed as a review of unseen images.",
+  "excludes": [
+    "VAL-001 through VAL-006 remain deferred by the UI-only instruction",
+    "DEF-001 through DEF-003: signing, association publication, signed OS links, stores and deployment remain deferred"
+  ]
+}

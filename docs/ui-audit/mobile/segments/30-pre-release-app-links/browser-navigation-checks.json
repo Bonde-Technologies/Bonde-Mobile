@@ -1,0 +1,10 @@
+{
+  "help": {
+    "verifiedPath": "/contact",
+    "submitted": false
+  },
+  "website": {
+    "verifiedUrl": "http://127.0.0.1:4311/"
+  },
+  "fallbackQueryStripped": true
+}

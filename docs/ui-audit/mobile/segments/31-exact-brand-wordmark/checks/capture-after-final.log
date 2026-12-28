@@ -1,0 +1,26 @@
+00:00 +0: loading /home/pappy-coder/Projects/bonde/Bonde-Mobile/docs/ui-audit/mobile/segments/31-exact-brand-wordmark/harness/capture_after_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 390 after about
+00:01 +1: 390 after receipt
+00:02 +2: 320 after about
+00:02 +3: 320 after receipt
+00:02 +4: 360150 after about
+00:03 +5: 360150 after receipt
+00:03 +6: 414 after about
+00:03 +7: 414 after receipt
+00:04 +8: 430200 after about
+00:04 +9: 430200 after receipt
+00:04 +10: landscape after about
+00:05 +11: landscape after receipt
+00:05 +12: foldable after about
+00:06 +13: foldable after receipt
+00:06 +14: 320200 after about
+00:06 +15: 320200 after receipt
+00:07 +16: notched after about
+00:07 +17: notched after receipt
+00:07 +18: notched200 after about
+00:07 +19: notched200 after receipt
+00:08 +20: keyboard after about
+00:08 +21: keyboard after receipt
+00:08 +22: (tearDownAll)
+00:08 +22: All tests passed!

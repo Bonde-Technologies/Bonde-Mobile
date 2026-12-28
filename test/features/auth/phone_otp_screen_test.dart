@@ -8,7 +8,6 @@ import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/services/ui_feedback_service.dart';
 import 'package:bonde/core/storage/token_storage.dart';
 import 'package:bonde/core/theme/app_theme.dart';
-import 'package:bonde/core/widgets/bonde_button.dart';
 import 'package:bonde/features/auth/data/auth_bloc.dart';
 import 'package:bonde/features/auth/presentation/phone_otp_screen.dart';
 import 'package:bonde/features/auth/presentation/session_cubit.dart';
@@ -72,6 +71,8 @@ class _RecordingApiClient extends ApiClient {
   final List<Map<String, dynamic>> postedBodies = <Map<String, dynamic>>[];
   final List<String> postedPaths = <String>[];
   Object? nextError;
+  bool verifiedReply = true;
+  bool deliveryConfirmed = true;
 
   @override
   Future<Response<T>> get<T>(
@@ -115,9 +116,11 @@ class _RecordingApiClient extends ApiClient {
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
       data:
-          <String, dynamic>{
-                'status': path == Endpoints.otpSend ? 'sent' : 'verified',
-              }
+          (path == Endpoints.otpSend
+                  ? <String, dynamic>{
+                      'status': deliveryConfirmed ? 'sent' : 'failed',
+                    }
+                  : <String, dynamic>{'verified': verifiedReply})
               as T,
     );
     await null;
@@ -154,6 +157,7 @@ class _Harness {
         GoRoute(
           path: AppRoutes.phoneOtp,
           builder: (_, state) => PhoneOtpScreen(
+            clock: tester.binding.clock.now,
             phone: state.uri.queryParameters['phone'] ?? '',
             bloc: bloc,
           ),
@@ -204,9 +208,9 @@ void main() {
       await pumpScreen(tester);
 
       expect(find.byType(Image), findsWidgets);
-      expect(find.text('Enter Code'), findsOneWidget);
+      expect(find.text('Verify Your Phone'), findsOneWidget);
       expect(
-        find.textContaining('+2348•••••••78', findRichText: true),
+        find.textContaining('+2348 ••••••• 78', findRichText: true),
         findsOneWidget,
       );
       expect(find.byType(TextField), findsNWidgets(6));
@@ -243,7 +247,7 @@ void main() {
         tester.widget<FilledButton>(find.byType(FilledButton));
     expect(verifyButton().enabled, isFalse);
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
     await tester.pump();
     expect(harness.apiClient.postedBodies, isEmpty);
 
@@ -261,7 +265,7 @@ void main() {
     final harness = await pumpScreen(tester);
     await fillDigits(tester, '482103');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
@@ -284,13 +288,13 @@ void main() {
     );
     await fillDigits(tester, '999999');
 
-    await tester.tap(find.widgetWithText(BondeButton, 'Verify'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.text('Invalid verification code'), findsOneWidget);
-    expect(find.text('Enter Code'), findsOneWidget);
+    expect(find.text('Verify Your Phone'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
@@ -323,4 +327,51 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
   });
+  testWidgets('unconfirmed phone verification response does not advance', (
+    tester,
+  ) async {
+    final harness = await pumpScreen(tester);
+    harness.apiClient.verifiedReply = false;
+    await fillDigits(tester, '820156');
+    await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Could not confirm phone verification. Please try again.'),
+      findsOneWidget,
+    );
+    expect(find.text('Verify Your Phone'), findsOneWidget);
+    expect(find.text('Home'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+  testWidgets(
+    'unconfirmed SMS resend allows immediate retry without clearing code',
+    (tester) async {
+      final harness = await pumpScreen(tester);
+      harness.apiClient.deliveryConfirmed = false;
+      await fillDigits(tester, '820156');
+      await tester.pump(const Duration(seconds: 60));
+      await tester.tap(find.text('Resend code'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining(
+          'We could not confirm that a verification code was sent.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Resend code'))
+            .onPressed,
+        isNotNull,
+      );
+      expect(
+        tester
+            .widgetList<TextField>(find.byType(TextField))
+            .map((x) => x.controller!.text)
+            .join(),
+        '820156',
+      );
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

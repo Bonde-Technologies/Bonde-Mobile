@@ -1,0 +1,1097 @@
+{
+  "baseline": "077dfa5",
+  "configuration_count": 11,
+  "pixel_ratio": 1,
+  "mapping": "The baseline had no editor;each new media state is compared with its original owning Profile viewport. Only entry and return have owning-screen counterparts. No legacy media editor is fabricated.",
+  "records": [
+    {
+      "phase": "before",
+      "path": "before/320-entry.png",
+      "sha256": "dc6fd69ae385b17332691d647412008d17a2ed1bca03452868e46d48dcb71b29",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/320200-entry.png",
+      "sha256": "55f16d6506e855e92d9e5bfa02abf0e993cebac293362136222d29c07b7544ce",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/360150-entry.png",
+      "sha256": "27b68abe8807da6b2c73ee2206b723c31fe77f59ffa04af1f4148144d5d08025",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/390-entry.png",
+      "sha256": "98fc0e5cea9640629475a5cddbd9a6fe8430483ba031e4aa86d9f8b05801bf88",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/414-entry.png",
+      "sha256": "df91203d41d2d2fd221a37186b34b5256e6940955be6257c08b3638d7ba69411",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/430200-entry.png",
+      "sha256": "ab00a6462553dff068eaf4745698022177ba44843d5d8977a9f1bc695de94dd4",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/foldable-entry.png",
+      "sha256": "f61ef0df70d0a163d65902d334f574a62f230d19c4bebc3d1f4839c1cabc1566",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/keyboard-entry.png",
+      "sha256": "0f37dbde99063275bf459c6af7f0db05a4d335f5daa5a99b93287e151c78cf27",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/landscape-entry.png",
+      "sha256": "d795d1e65618abbcbb0eb53453ecd8fd72bfe29137baea7b724daad56561f761",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched-entry.png",
+      "sha256": "97521e6bae9f22b09acf637d42ff26a5fb78711af9517201acd9153bfc041a04",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "before",
+      "path": "before/notched200-entry.png",
+      "sha256": "35b03870a5d7d093c6bacece16279d30ba8d3ca4ae525a072ba4eb788229114d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-choose.png",
+      "sha256": "23c8318a51de49cb0b575bee47e9eaf9fd8fe57593629a797845b0c7a512ce54",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-controls.png",
+      "sha256": "cc2c3959f5110f868743d048d35016f551f703a5e99f0b1d859116f36f299d40",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-entry.png",
+      "sha256": "3449f52f39f1d261e5458ea8140657da10a0d3bceb2a7c7b740aed0b226042c9",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-failure.png",
+      "sha256": "7518829b020e32d30f5a323df3aa691fb78573d6823473f5762021661719211e",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-permission.png",
+      "sha256": "b18b830282e68442717e66e8f8e7ffe4e3d29b40382d9a1145057da82520579b",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-preview.png",
+      "sha256": "417c67f1d66f17d7d0929f1392ee63931f870125ba49885d47b3e15fb96b6274",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-return.png",
+      "sha256": "97bcb4db9e628fd6ccaf47474eddc6f8a88188f599b4bd7177e2663363292b2d",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-saved.png",
+      "sha256": "e0ed745e13c0b8bd8a9ed03bfabbfacd167abc52ef4f0518a9501207535568d5",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-uncertain.png",
+      "sha256": "0cbc6cab9aa1dab54017f8d55a1be5f9c96488a5085b357f2966b882bcf9a3e5",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320-uploading.png",
+      "sha256": "915c55d136e1fd8df774059c943bc6f47c38036789e8ec6b852d55e2f6752ef8",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-choose.png",
+      "sha256": "1e5f507b46b424579269706788e2023222b34d0affc20f90b25d02fd3ce32394",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-controls.png",
+      "sha256": "795d2ef838223aad4541641845b981ac79d26cd953bc055332b57b17600e5e17",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-entry.png",
+      "sha256": "cbb5a610ca7f0d3d9496d6a6871185fc12a8cde940920d6d00331b538856ac13",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-failure.png",
+      "sha256": "0fa8ac5266cec28d2d6bbf608a914f93c0a983ffd42f8f9708c0bdb2f4e4a16a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-permission.png",
+      "sha256": "1635bff3d47d2684e7b974d2f2903d98ab8452b0c898c230234b3428b430c226",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-preview.png",
+      "sha256": "0fa8ac5266cec28d2d6bbf608a914f93c0a983ffd42f8f9708c0bdb2f4e4a16a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-return.png",
+      "sha256": "52aa13e524e210e0601f4ebed4ac1b8039858ba4dc28641c65cf49ec3c5c710e",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-saved.png",
+      "sha256": "8b7b0c12a485782eaa21a13e2d3adf45a79dc10e835b5165d5f3a40f44e46128",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-uncertain.png",
+      "sha256": "0fa8ac5266cec28d2d6bbf608a914f93c0a983ffd42f8f9708c0bdb2f4e4a16a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/320200-uploading.png",
+      "sha256": "0fa8ac5266cec28d2d6bbf608a914f93c0a983ffd42f8f9708c0bdb2f4e4a16a",
+      "dimensions": [
+        320,
+        568
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-choose.png",
+      "sha256": "c3e31b058d840602ebcca77cc5a147aa5832cfb8a8129062d20f60380207ccd4",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-controls.png",
+      "sha256": "d18ed81de0c1afda447ba0f8576988925269dd82bedef898d28be4d59fe3e65b",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-entry.png",
+      "sha256": "df7b7b17f52c19efd6e070354b61de99a1753ac4a42181942ff2021b1c94d4b3",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-failure.png",
+      "sha256": "fc9ee24235ca88f8ff2d6e123d8d11c3a37fa70fed0295d4c1b2719e9e1a883c",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-permission.png",
+      "sha256": "15d34c03faa1df3bcb2ac7f8ac2f6f1601389e8b7cfc3fd3b29a921455a885da",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-preview.png",
+      "sha256": "fc9ee24235ca88f8ff2d6e123d8d11c3a37fa70fed0295d4c1b2719e9e1a883c",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-return.png",
+      "sha256": "96f39688493482f7a1b1cf3bb2836162f21fe813b3c562494767e5991be9d406",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-saved.png",
+      "sha256": "3e64eb8b74f8068098afce0505c35aa623880e41f94dae05b78a6db9b81e192d",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-uncertain.png",
+      "sha256": "fc9ee24235ca88f8ff2d6e123d8d11c3a37fa70fed0295d4c1b2719e9e1a883c",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/360150-uploading.png",
+      "sha256": "fc9ee24235ca88f8ff2d6e123d8d11c3a37fa70fed0295d4c1b2719e9e1a883c",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-choose.png",
+      "sha256": "939bc03e7ef27fce27dd33f04362abc31f20a7e8ee9659d0cdd3b6a6685b5fbf",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-controls.png",
+      "sha256": "48fc8b3a719473148664adc7421dbd297a0b44a2c79f9699813c5ec6b94dc0a7",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-entry.png",
+      "sha256": "07c7c1b90601783a07eb92f68db4c837cb5910107015add17f5413f9bfff829f",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-failure.png",
+      "sha256": "c7087f88b280460978d187cff181b04446c602187468e179998e98bc61008f1a",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-permission.png",
+      "sha256": "0d30e9a7f697057da99fb4bcb896a2b73e7880a3607d4dd1c2d7b547f0eb81c1",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-preview.png",
+      "sha256": "b14d0faa207bdca708ab736f027a1449ebe14caa7e4db727267b72c59903d05c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-return.png",
+      "sha256": "66e080768e2423bf60c6348968b748c59f4ee7dff90894748f25a7bf6c295a7c",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-saved.png",
+      "sha256": "278c42ee706a2cfda068671a94fe61f582b659f072569cdbc33ac4e43a3a42c0",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-uncertain.png",
+      "sha256": "b181148bde95c7c79d09ce3c87d0f555369c876c2c47f11fae0a1b5575ac064b",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/390-uploading.png",
+      "sha256": "2af0730e4c4fc83cbdb7e3dc3d1c79395a43d9f13bf900923e5e2aa485f77293",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-choose.png",
+      "sha256": "da6dd002dc6dfa16403727be4556536d1a4ba8670698c1d7e8428a31236e7ce2",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-controls.png",
+      "sha256": "f1bc05dd37f631edfa600f41f1fe2d1456471dec0248744bdc9f122001b31c00",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-entry.png",
+      "sha256": "56396e7e67af3e64756233be96db44bde7bab98af7d328aa169111d81dd800af",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-failure.png",
+      "sha256": "2ea08a777e9568d3d752c32723cb026f3439aca8510a5558d57a5024be3bc4cf",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-permission.png",
+      "sha256": "b935315747378c316cbbc1d8ac44d353e128cb7a7d2579f61d9807154b096a8f",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-preview.png",
+      "sha256": "a4d60cca31c6161a003e9eda2c08eaeb4f2e0e91f749496def2d93709a5b5f26",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-return.png",
+      "sha256": "d3682c9d4030ac2e1078994a5baa8b52df1a7e1766da0e99217943e37f8ab1f0",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-saved.png",
+      "sha256": "1c3581609bf0bffbc215d598f2e1de6067f20a92381240d2f08f0d1530ef177a",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-uncertain.png",
+      "sha256": "7ad03c8eeb7e03b07fe5b9784d755c45160db704a7d96b8cf39bbfe93b9dbc70",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/414-uploading.png",
+      "sha256": "5a2263a2f8fc6f62be29fab183eecd5b3be2b8f70664e1d14d9cd01eabaf2e5c",
+      "dimensions": [
+        414,
+        896
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-choose.png",
+      "sha256": "149c4ff9dc7ecc9e234eebef78012e8b614e6b36d8e788f59da7161b45716e28",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-controls.png",
+      "sha256": "6181f83eed4b75cd40b576a581bdbab3835ee13089002e88b73136243688dd2e",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-entry.png",
+      "sha256": "e5e2cf94d76c60290b76da2533f256031541444506b796e91a13b608f7d91490",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-failure.png",
+      "sha256": "52be8d48a24618715fa455e079f7565693eb767c56ec5bc65cfe2f3aaca4ca35",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-permission.png",
+      "sha256": "3c30ab63d1c7b9a6d0d256e3f03b19b0d8c0de96df306c2c70bf28503b74513e",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-preview.png",
+      "sha256": "517667aea9fee803fd309650011dc6c2496729ce1640600b488c0495484e52bb",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-return.png",
+      "sha256": "e0b6e57c6650a4007292786dead04814ddd63d7147e9ba435b20271e713a2866",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-saved.png",
+      "sha256": "d20038db5b1894151b06b2fb237a48dea8602304b5d73b762d5e51fede200647",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-uncertain.png",
+      "sha256": "32c5c48342eaddf2b52faaa5f15cf4ceacf7009673e947eb40712b6f4178bacd",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/430200-uploading.png",
+      "sha256": "846c01f1211171004fba04d4ad5e261bd96ebe4e196fd391d333c735b63c8c86",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-choose.png",
+      "sha256": "e183493fcd28b6ee8a2c10e693c0a93b3f7219ac13d8b9f376077c5cff8d5fb3",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-controls.png",
+      "sha256": "afd943fc0852875058b66183c177e1cee6ecdec25dbcfe246d2c1350199a78e4",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-entry.png",
+      "sha256": "b1731095db7deb56e00104c1174234ba02ee04a3432a1916ae3f324298d676d7",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-failure.png",
+      "sha256": "08ccde08d5ef6598ff1dcc41a899ef1c9890c73f5c3d1909ffaa94ca9a917123",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-permission.png",
+      "sha256": "83277bb34916f24257f2e563770f11cdc119d53cfe4639a70314d01ef91e514d",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-preview.png",
+      "sha256": "d271aa04899200f5ade4bfcdddfd13093a3984fcfef1281e06e500e509657f7e",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-return.png",
+      "sha256": "927aae1f37d80e7dd64dfd1c90048c001af9ae3e9bd6d8871caf1926b0f9e123",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-saved.png",
+      "sha256": "478f587221c107c220915f036dfe9eb793155c6d00188f5a8e0da4b1838eae9b",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-uncertain.png",
+      "sha256": "080cfcaa5c95ac2acb19e8e17be18c339d9cec0f38b2c14cbb4983311cd0fc62",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/foldable-uploading.png",
+      "sha256": "7950605952706808e6744f8ee22e93c15eba16d224e61b68477659a88e6fa754",
+      "dimensions": [
+        600,
+        960
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-choose.png",
+      "sha256": "939bc03e7ef27fce27dd33f04362abc31f20a7e8ee9659d0cdd3b6a6685b5fbf",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-controls.png",
+      "sha256": "d4338184eadc34895f6bccf17854c90293d79af4cb3582157108e542e7495368",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-entry.png",
+      "sha256": "707b9026f3c93ae6a380e72717e036f4c59cadd54c32f617eef5418505dfc9cf",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-failure.png",
+      "sha256": "74b42a4a38d075a26b7e27a11793ed7764e16d6c77f594f6495803183c5575be",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-permission.png",
+      "sha256": "0d30e9a7f697057da99fb4bcb896a2b73e7880a3607d4dd1c2d7b547f0eb81c1",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-preview.png",
+      "sha256": "74b42a4a38d075a26b7e27a11793ed7764e16d6c77f594f6495803183c5575be",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-return.png",
+      "sha256": "fba498bd1bee796608d8b4f5804fb817dada70c25915002eb317560c7b626215",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-saved.png",
+      "sha256": "f6294ed0e99dc411611f72d6e8226a4650b4900ef1f8bb492a2e13bb6e297d3d",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-uncertain.png",
+      "sha256": "74b42a4a38d075a26b7e27a11793ed7764e16d6c77f594f6495803183c5575be",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/keyboard-uploading.png",
+      "sha256": "74b42a4a38d075a26b7e27a11793ed7764e16d6c77f594f6495803183c5575be",
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-choose.png",
+      "sha256": "a985258f9134316f383fbd595f5ac3d74e9d63447feb30930094737ea5cf8cd7",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-controls.png",
+      "sha256": "153d7cd192074d275343d9b0c96b58d9f45b7afb2ae8cd31d579f0e6bca9573b",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-entry.png",
+      "sha256": "fb7cf5def5779ea1c11c398958dccd29efe769c2bbcf9fa78e2e498927926059",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-failure.png",
+      "sha256": "72d48d259b83d5a6b94e5e70fbd559d08369e5c115730c75ae9bf7fbc5720622",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-permission.png",
+      "sha256": "2c4f7c562a39ea122bd81b26ae229f45abe78e0a23c245249c2eebcf1a76274d",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-preview.png",
+      "sha256": "72d48d259b83d5a6b94e5e70fbd559d08369e5c115730c75ae9bf7fbc5720622",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-return.png",
+      "sha256": "0ef96fb01c847d770d8d3f27c2515e2b519a5765a87373cfc4195bacda2b6478",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-saved.png",
+      "sha256": "721b242f3c0b16a59cf5691b0a52d8074051a22eadf78e27a0bd68748196eeea",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-uncertain.png",
+      "sha256": "72d48d259b83d5a6b94e5e70fbd559d08369e5c115730c75ae9bf7fbc5720622",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/landscape-uploading.png",
+      "sha256": "72d48d259b83d5a6b94e5e70fbd559d08369e5c115730c75ae9bf7fbc5720622",
+      "dimensions": [
+        568,
+        320
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-choose.png",
+      "sha256": "0df9a5216da748ed07789db35a49515e9889629776f2083524ad298a40d3be11",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-controls.png",
+      "sha256": "904503c4e4d8814b7b15758266d81f12555efaf178f7ab9f2290e5ad46f448e6",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-entry.png",
+      "sha256": "9e3734fb3d244e54e2ccc3ac25e3207f1dd49325505fb707e16e80bf44700d80",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-failure.png",
+      "sha256": "620ee27ea14762968bd8f79e289a4b1dce68e4626f0f1be6fc0134aa7b3aeda7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-permission.png",
+      "sha256": "896fcb9436839ba7930ca57395018073c699f8135120d6e475ed20144cdd5a9d",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-preview.png",
+      "sha256": "620ee27ea14762968bd8f79e289a4b1dce68e4626f0f1be6fc0134aa7b3aeda7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-return.png",
+      "sha256": "b9fe2acae06f24f3f1b2dc193d76dab8f891fc7c897f92c3626874264a62babb",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-saved.png",
+      "sha256": "48a68e0c7a66db82197c53f9fcfb43a6df7532006e99e188bdcc6d7d341a928b",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-uncertain.png",
+      "sha256": "620ee27ea14762968bd8f79e289a4b1dce68e4626f0f1be6fc0134aa7b3aeda7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched-uploading.png",
+      "sha256": "620ee27ea14762968bd8f79e289a4b1dce68e4626f0f1be6fc0134aa7b3aeda7",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-choose.png",
+      "sha256": "650c6e05566b9f6bcc18a112ec0bb22dcd986116b11e77e2635c13407b502c5c",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-controls.png",
+      "sha256": "d814eb26b0cde5fe02b5edf95d505f22ce51ee70a3cd672f8b243dac7abb89d6",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-entry.png",
+      "sha256": "4b76391324badf0fdd4acc783d08ca068ff655d80449cdaed8e63956f2731cda",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-failure.png",
+      "sha256": "6da6d4eb8dc44aee5a82d2719caec13fd1789bdc444ac54ae6db3a5a6627a4c0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-permission.png",
+      "sha256": "4b80faf093f2a37d05014fd47184202d775a52d1d1064cb4c4823fa0f25b0a66",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-preview.png",
+      "sha256": "6da6d4eb8dc44aee5a82d2719caec13fd1789bdc444ac54ae6db3a5a6627a4c0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-return.png",
+      "sha256": "67218480bb2a9a3258d17bab430a87163aa7275e3dbebf9311914f0c8efa84cd",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-saved.png",
+      "sha256": "a4460f00cfb7d146b3455810cf749390cf82475511daf40c85889111935a81a4",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-uncertain.png",
+      "sha256": "6da6d4eb8dc44aee5a82d2719caec13fd1789bdc444ac54ae6db3a5a6627a4c0",
+      "dimensions": [
+        844,
+        390
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "after/notched200-uploading.png",
+      "sha256": "6da6d4eb8dc44aee5a82d2719caec13fd1789bdc444ac54ae6db3a5a6627a4c0",
+      "dimensions": [
+        844,
+        390
+      ]
+    }
+  ]
+}

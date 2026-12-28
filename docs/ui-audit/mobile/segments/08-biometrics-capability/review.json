@@ -1,0 +1,82 @@
+{
+  "title": "Native Biometrics capability and error states",
+  "date_local": "2026-12-26",
+  "timezone": "Africa/Lagos",
+  "status": "implementation_complete_visual_review_available",
+  "approval": "pending",
+  "branch": "feat/mobile-figma-ui-remediation",
+  "source_before_commit": "dc2ac31",
+  "master_findings": 418,
+  "prior_418_records_preserved": true,
+  "new_findings": [],
+  "changes": {
+    "BIO-023": "Typed capability and verification outcomes retain no hardware, no enrollment, unavailable, cancellation, busy, temporary/permanent lockout and unconfirmed responses. Accurate guidance/action replaces generic sensor-cleanliness advice. Cancellation uses neutral information; lockout/enrollment return to setup rather than immediate retry. Saving failures have separate wording. Bool callers remain compatible. Capability probes do not diagnose absent hardware/enrollment from ambiguous bool/empty results: false becomes unavailable, empty becomes neutral notReady guidance for settings/permission/unlock. Definite no-hardware/not-enrolled messages require explicit OS error codes. Native auth outcomes still distinguish cancellation, busy, lockout and unconfirmed response; An unsuccessful OS verification never reaches enrollment writes; save/report partial failures remain BIO-034.",
+    "BIO-024": "Setup probes enrolled modalities, refreshes on resume and scan return, rechecks Continue, and uses a generic Device Biometrics card/route for strength/iris/unknown modality reports. No automatic Recommended claim or front-camera scanning promise. OS chooses the sensor; all confirmed local metadata is DEVICE because local_auth does not identify the actual successful modality. Existing backend local DTO supports DEVICE."
+  },
+  "next_fix": "docs/ui-audit/mobile/next-fix-biometrics-prompt.md",
+  "limitations": [
+    "Capability/error designs extend the existing reviewed Figma typography, colors and card/sheet patterns; new copy and states require visual review.",
+    "No real account/server writes or biometric enrollment. Native preview uses synthetic service outcomes; real capability probing is read-only.",
+    "Physical-device and iOS runtime validation remain pending.",
+    "2800ms prompt delay, native cancellation ownership and server/local enrollment reconciliation remain separate next parts."
+  ],
+  "verification": {
+    "regression_suite": {
+      "passed": 241,
+      "log": "regression.log",
+      "scope": "Biometrics, passcode setup, platform facade, routers and profile security"
+    },
+    "responsive": {
+      "cases_per_phase": 100,
+      "configurations": 10,
+      "scenarios": 10,
+      "png_per_phase": 200,
+      "fonts": "Real Geist + Inter + MaterialIcons",
+      "states": "generic, face, fingerprint, no hardware, not enrolled, ambiguous not-ready, unavailable, canceled, temporary lockout, locked out",
+      "checks": "Top and scrolled action positions; no layout exceptions, no auth on setup, no unsuccessful enrollment reports/writes",
+      "logs": [
+        "captures-before.log",
+        "captures-after.log",
+        "captures-not-ready-before.log",
+        "captures-not-ready-after.log"
+      ]
+    },
+    "analysis": "No issues found (final source)",
+    "android_build": {
+      "status": "passed",
+      "entry_point": "lib/main.dart",
+      "flavor": "dev",
+      "mode": "debug",
+      "architectures": [
+        "android-arm",
+        "android-arm64",
+        "android-x64"
+      ],
+      "log": "app-build.log",
+      "note": "Normal application entry point rebuilt after isolated preview; existing Firebase Kotlin migration warning remains nonblocking."
+    },
+    "native": {
+      "passed": 11,
+      "evidence": "native/checks.json",
+      "actual_plugin_probe": "NATIVE CAPABILITY: notReady",
+      "scope": "Synthetic Android preview UI/flows plus read-only actual capability query; final fingerprint-only accessibility labels checked.",
+      "real_authentication_or_enrollment": false,
+      "emulator_cleanup": "Stopped owned read-only emulator after checks"
+    },
+    "platform_contract": {
+      "local_auth": "3.0.2",
+      "Android": "local_auth_android2.2.0",
+      "Darwin": "local_auth_darwin2.0.4",
+      "probe_policy": "Capability probes do not diagnose absent hardware/enrollment from ambiguous bool/empty results: false becomes unavailable, empty becomes neutral notReady guidance for settings/permission/unlock. Definite no-hardware/not-enrolled messages require explicit OS error codes. Native auth outcomes still distinguish cancellation, busy, lockout and unconfirmed response; An unsuccessful OS verification never reaches enrollment writes; save/report partial failures remain BIO-034."
+    }
+  },
+  "source_files": {
+    "lib/core/services/biometric_service.dart": "97e2e2cb508139322b68d8ba0c08e04d57be4e4470d59f49aad4cc4b01792071",
+    "lib/core/services/biometric_outcome.dart": "12edb32adddcd751c24ea39a62d952ccdaa6b6910f11817ed363bb51b85ef2af",
+    "lib/core/router/app_routes.dart": "9a1832fc54373dd2f3554624e06c862163e9e6b4d3f2e8331d797a3a4a4f8721",
+    "lib/core/router/app_router.dart": "683e8f61fcce4bdc14d58ab8a7d981f510842ebfff2e84d8be711d09a8174601",
+    "lib/features/biometrics/presentation/enable_biometrics_screen.dart": "71355814675a4e6385b2bacc6f1e3c6b32b22b23d076d575a114264f95dc41c3",
+    "lib/features/biometrics/presentation/widgets/biometric_scan_screen.dart": "0b4628360ff60464b32a5cd43655216de275ad32407e740ed1ef2f39c1096a91",
+    "lib/features/biometrics/presentation/widgets/biometric_result_bottom_sheet.dart": "aa09c036d08ba9136ecc2fa5b93eabe0c5636389f9cf8303163202831ffd4791"
+  }
+}
