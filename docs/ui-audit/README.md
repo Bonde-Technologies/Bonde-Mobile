@@ -16,3 +16,8 @@ flutter test --no-pub --dart-define=PHASE=after docs/ui-audit/mobile/segments/03
 ```
 
 The recovery capture harness writes to the repository-relative evidence directory. Earlier harnesses retain their original workspace output locations for historical reproduction.
+
+
+## Deployment ownership handoff — 2026-12-28
+
+Public Bonde repository/build environments and the Backend/Admin/Web Vercel handoff are tracked in [the deployment checklist](../deployment/README.md). Approved mobile UI and historical gallery proofs remain intact. Production signing, app-store distribution and deferred provider acceptance remain deferred.

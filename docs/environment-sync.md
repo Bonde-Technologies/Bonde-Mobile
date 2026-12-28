@@ -1,5 +1,7 @@
 # Vercel environments and checked deployments
 
+> Current rollout: see [deployment setup](deployment/README.md) for the approved pre-release sandbox exception, Bonde public Git sources, native Git release setup, and remaining gates. The older CI-only instructions below describe the previous deployment path.
+
 Staging domains (branch `staging`, Vercel Preview):
 
 - API: https://staging-api.usebonde.com
