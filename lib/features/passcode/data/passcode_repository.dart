@@ -20,7 +20,14 @@ class PasscodeRepository {
   /// Whether the user has a passcode set (`GET /passcode`).
   Future<bool> hasPasscode() async {
     final response = await _api.get<Map<String, dynamic>>(Endpoints.passcode);
-    return response.data?['hasPasscode'] as bool? ?? false;
+    final exists = response.data?['hasPasscode'];
+    if (exists is! bool) {
+      throw const ApiFailure(
+        kind: FailureKind.server,
+        message: 'Could not confirm passcode status. Please try again.',
+      );
+    }
+    return exists;
   }
 
   /// One-time setup (`POST /passcode`). 409 when already set.

@@ -105,6 +105,15 @@ GoRouter createRouter(SessionCubit sessionCubit) {
       // cheap gate: `passcodeSet` lands in stage 1, so a restored user reaches
       // `/enter-passcode` before the profile has even finished loading.
       if (sessionState is SessionAuthenticated) {
+        if (sessionState.passcodeSet == null &&
+            location == AppRoutes.enterPasscode) {
+          return AppRoutes.home;
+        }
+        // A stale unlock route must never ask for a PIN that does not exist.
+        if (sessionState.passcodeSet == false &&
+            location == AppRoutes.enterPasscode) {
+          return AppRoutes.passcodeSetup;
+        }
         final onEnterPasscode = location == AppRoutes.enterPasscode;
         // `/passcode-setup` is the *other* half of this decision and must not be
         // interrupted by the unlock prompt, or a user creating their passcode

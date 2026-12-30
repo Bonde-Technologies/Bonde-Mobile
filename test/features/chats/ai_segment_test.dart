@@ -83,6 +83,38 @@ void main() {
       await cubit.close();
     },
   );
+  for (final invalid in [
+    <String, dynamic>{},
+    {'spendable': -1},
+    {'spendable': '10'},
+    {'spendable': 0.5},
+  ]) {
+    test(
+      'invalid balance $invalid is unavailable, never zero credits',
+      () async {
+        final repo = Repo();
+        when(repo.credits).thenAnswer((_) async => invalid);
+        final cubit = ChatCubit(repo);
+        await cubit.refreshCredits();
+        expect(cubit.state.creditsUnavailable, isTrue);
+        expect(cubit.state.remainingCredits, isNull);
+        await cubit.close();
+      },
+    );
+  }
+
+  test('a confirmed welcome allowance enables the first AI message', () async {
+    final repo = Repo();
+    when(
+      repo.credits,
+    ).thenAnswer((_) async => {'welcome': 10, 'total': 10, 'spendable': 10});
+    final cubit = ChatCubit(repo);
+    await cubit.refreshCredits();
+    expect(cubit.state.remainingCredits, 10);
+    expect(cubit.state.canChat, isTrue);
+    await cubit.close();
+  });
+
   test(
     'an old session cannot continue from credit check into chat creation',
     () async {

@@ -314,6 +314,36 @@ void main() {
   });
 
   group('fresh sign-in', () {
+    test('a fresh account without a PIN is marked for setup', () async {
+      final cubit = build();
+      await pumpEventQueue();
+      await cubit.onAuthSuccess(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        expiry: DateTime.now().add(const Duration(hours: 1)),
+      );
+      await Future<void>.delayed(settle);
+      expect((cubit.state as SessionAuthenticated).passcodeSet, isFalse);
+      await cubit.close();
+    });
+
+    test(
+      'a fresh login with unreadable passcode status clears tokens',
+      () async {
+        when(() => passcodes.hasPasscode()).thenThrow(_networkFailure());
+        final cubit = build();
+        await pumpEventQueue();
+        await cubit.onAuthSuccess(
+          accessToken: 'access',
+          refreshToken: 'refresh',
+          expiry: DateTime.now().add(const Duration(hours: 1)),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 1100));
+        expect(cubit.state, const SessionState.loggedOut());
+        expect(await storage.readAccessToken(), isNull);
+        await cubit.close();
+      },
+    );
     test('lands in the authenticated state', () async {
       final cubit = build();
       await pumpEventQueue();

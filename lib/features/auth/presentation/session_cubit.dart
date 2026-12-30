@@ -9,6 +9,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/notifications/push_session_sync.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../passcode/data/passcode_repository.dart';
+
 /// Bootstraps and manages the global authentication session.
 ///
 /// On startup: restores session from [TokenStorage] → emits
@@ -137,6 +138,11 @@ class SessionCubit extends Cubit<SessionState> {
   Future<void> _settleFreshLogin({required String accessToken}) async {
     final generation = _generation;
     final passcodeSet = await _resolvePasscodeSet();
+    if (isClosed || generation != _generation) return;
+    if (passcodeSet == null) {
+      await _failBoot();
+      return;
+    }
     final stored = await (
       _tokenStorage.readAccessToken(),
       _tokenStorage.readRefreshToken(),

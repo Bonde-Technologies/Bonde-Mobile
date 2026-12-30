@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:bonde/core/config/app_config.dart';
+import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/di/di.dart';
 import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
+import 'package:bonde/core/router/app_back_button_dispatcher.dart';
 import 'package:bonde/core/router/app_router.dart';
 import 'package:bonde/core/router/app_routes.dart';
 import 'package:bonde/core/storage/offline_cache.dart';
@@ -339,6 +341,57 @@ void main() {
       }
     });
   }
+
+  testWidgets('real shell tabs keep system Back history', (tester) async {
+    setDesignSize(tester);
+    mockImageAssets(tester);
+    installQuickPayloads();
+    final cubit = _ControllableSessionCubit();
+    addTearDown(cubit.close);
+    await tester.pump();
+    cubit.forceState(_authenticated());
+    final router = createRouter(cubit);
+    final dispatcher = AppBackButtonDispatcher(
+      router: router,
+      session: cubit,
+      navigatorKey: AppGlobals.navigatorKey,
+    );
+    addTearDown(() {
+      dispatcher.dispose();
+      router.dispose();
+    });
+    router.go(AppRoutes.home);
+    await tester.pumpWidget(
+      BlocProvider<SessionCubit>.value(
+        value: cubit,
+        child: MaterialApp.router(
+          routerDelegate: router.routerDelegate,
+          routeInformationParser: router.routeInformationParser,
+          routeInformationProvider: router.routeInformationProvider,
+          backButtonDispatcher: dispatcher,
+          onNavigationNotification: dispatcher.onNavigationNotification,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final tab in ['Wallet', 'Transaction']) {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(BondeBottomNavBar),
+          matching: find.text(tab),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(router.state.uri.path, AppRoutes.transactions);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, AppRoutes.wallet);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, AppRoutes.home);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   for (final destination in quickDestinations) {
     testWidgets(
@@ -1549,6 +1602,32 @@ void main() {
   });
 
   group('the passcode unlock gate', () {
+    testWidgets(
+      'an account without a PIN recovers a stale unlock route into setup',
+      (tester) async {
+        final location = await resolve(
+          tester,
+          _authenticated(
+            passcodeSet: false,
+            passcodeUnlocked: false,
+            isRestoredSession: true,
+          ),
+          AppRoutes.enterPasscode,
+        );
+        expect(location, AppRoutes.passcodeSetup);
+      },
+    );
+
+    testWidgets('an unresolved passcode never shows the unlock form', (
+      tester,
+    ) async {
+      final location = await resolveWithoutSettling(
+        tester,
+        _authenticatedUnhydrated(),
+        AppRoutes.enterPasscode,
+      );
+      expect(location, AppRoutes.home);
+    });
     // Restoring a live session must not hand the user the dashboard outright:
     // the passcode is what confirms it is really them.
     testWidgets('a restored, locked session is sent to enter-passcode', (

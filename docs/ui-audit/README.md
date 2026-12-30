@@ -21,3 +21,7 @@ The recovery capture harness writes to the repository-relative evidence director
 ## Deployment ownership handoff — 2026-12-28
 
 Public Bonde repository/build environments and the Backend/Admin/Web Vercel handoff are tracked in [the deployment checklist](../deployment/README.md). Approved mobile UI and historical gallery proofs remain intact. Production signing, app-store distribution and deferred provider acceptance remain deferred.
+
+## Signup and Back-navigation follow-up — 2026-12-30
+
+Passcode recovery, the one-time AI allowance and safe system Back are tracked in [the integration follow-up](mobile/integration/2026-12-30/README.md). Work remains on `chore/bonde-deployment-setup`; deployment and mobile distribution are separate release steps.

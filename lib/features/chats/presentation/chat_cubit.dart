@@ -81,15 +81,23 @@ class ChatCubit extends Cubit<ChatState> {
     emit(state.copyWith(checkingCredits: true));
     try {
       final credits = await repository.credits();
+      final available = credits['spendable'] ?? credits['total'];
+      if (available is! num ||
+          !available.isFinite ||
+          available < 0 ||
+          available != available.truncateToDouble()) {
+        throw const ApiFailure(
+          kind: FailureKind.server,
+          message: 'Could not confirm your AI credits. Please try again.',
+        );
+      }
       if (_alive) {
         final clearCreditError =
             _lastCreditError != null && state.error == _lastCreditError;
         _lastCreditError = null;
         emit(
           state.copyWith(
-            remainingCredits:
-                (credits['spendable'] as num? ?? credits['total'] as num? ?? 0)
-                    .toInt(),
+            remainingCredits: available.toInt(),
             checkingCredits: false,
             creditsUnavailable: false,
             clearError: clearCreditError,

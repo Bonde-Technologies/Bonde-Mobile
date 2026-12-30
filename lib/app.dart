@@ -9,6 +9,7 @@ import 'core/network/api_client.dart';
 import 'core/network/dio_provider.dart';
 import 'core/notifications/push_message_listener.dart';
 import 'core/notifications/push_session_sync.dart';
+import 'core/router/app_back_button_dispatcher.dart';
 import 'core/router/app_router.dart';
 import 'core/services/app_processing.dart';
 import 'core/services/connectivity_cubit.dart';
@@ -46,6 +47,7 @@ class BondeApp extends StatefulWidget {
 class _BondeAppState extends State<BondeApp> {
   late final SessionCubit _sessionCubit;
   late final GoRouter _router;
+  late final AppBackButtonDispatcher _backButtonDispatcher;
 
   @override
   void initState() {
@@ -68,6 +70,11 @@ class _BondeAppState extends State<BondeApp> {
     // Built once. Recreating the router on every theme change discarded the
     // navigation stack and re-ran the whole redirect from scratch.
     _router = createRouter(_sessionCubit);
+    _backButtonDispatcher = AppBackButtonDispatcher(
+      router: _router,
+      session: _sessionCubit,
+      navigatorKey: AppGlobals.navigatorKey,
+    );
     _router.routeInformationProvider.addListener(_processingRouteChanged);
     _processingRouteChanged();
   }
@@ -79,6 +86,7 @@ class _BondeAppState extends State<BondeApp> {
   @override
   void dispose() {
     _router.routeInformationProvider.removeListener(_processingRouteChanged);
+    _backButtonDispatcher.dispose();
     _router.dispose();
     getIt<DioProvider>().sessionEpoch = null;
     getIt<DioProvider>().onSessionExpired = null;
@@ -129,7 +137,12 @@ class _BondeAppState extends State<BondeApp> {
           theme: BondeTheme.light(),
           darkTheme: BondeTheme.dark(),
           themeMode: themeMode,
-          routerConfig: _router,
+          routerDelegate: _router.routerDelegate,
+          routeInformationParser: _router.routeInformationParser,
+          routeInformationProvider: _router.routeInformationProvider,
+          backButtonDispatcher: _backButtonDispatcher,
+          onNavigationNotification:
+              _backButtonDispatcher.onNavigationNotification,
           builder: (context, child) => BondeAppTextScaling(
             child: ProfileSessionPreferences(
               child: BondeProcessingOverlay(
