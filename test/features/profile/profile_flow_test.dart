@@ -33,18 +33,17 @@ const _profile = {
 };
 const _catalog = {
   'free': {'welcomeCredits': 10},
-  'premium': {'id': 'premium-monthly', 'amount': '6000.00', 'credits': 100},
+  'premium': {'id': 'premium-monthly', 'amount': '2000.00', 'credits': 20},
   'annual': {
     'id': 'premium-annual',
-    'amount': '72000.00',
-    'credits': 1200,
-    'monthlyCredits': 100,
+    'amount': '24000.00',
+    'credits': 240,
+    'monthlyCredits': 20,
   },
   'packs': [
-    {'id': 'starter-10', 'amount': '5000.00', 'credits': 10},
-    {'id': 'pack-50', 'amount': '6000.00', 'credits': 50},
-    {'id': 'pack-60', 'amount': '6500.00', 'credits': 60},
-    {'id': 'pack-70', 'amount': '7000.00', 'credits': 70},
+    {'id': 'starter-10', 'amount': '1000.00', 'credits': 10},
+    {'id': 'pack-20', 'amount': '2000.00', 'credits': 20},
+    {'id': 'pack-30', 'amount': '3000.00', 'credits': 30},
   ],
   'billingEnabled': true,
   'methods': {'wallet': true, 'card': false, 'bankTransfer': false},
@@ -277,12 +276,12 @@ void main() {
       await pump(tester, const PlanScreen());
       await tester.tap(find.text('Annual billing'));
       await tester.pumpAndSettle();
-      expect(find.text('₦72,000.00 / year'), findsOneWidget);
-      expect(find.text('100 AI credits each month'), findsOneWidget);
+      expect(find.text('₦24,000.00 / year'), findsOneWidget);
+      expect(find.text('20 AI credits each month'), findsOneWidget);
       await pump(tester, const UpgradeScreen(annual: true));
       expect(find.text('BONDE Premium · Annual'), findsOneWidget);
-      expect(find.textContaining('100 AI credits each month.'), findsOneWidget);
-      expect(find.textContaining('₦72,000.00/year'), findsOneWidget);
+      expect(find.textContaining('20 AI credits each month.'), findsOneWidget);
+      expect(find.textContaining('₦24,000.00/year'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -296,8 +295,8 @@ void main() {
       ),
     );
     await pump(tester, const BillingScreen());
-    expect(find.textContaining('₦72,000.00/year.'), findsOneWidget);
-    expect(find.textContaining('₦6,000.00/month.'), findsNothing);
+    expect(find.textContaining('₦24,000.00/year.'), findsOneWidget);
+    expect(find.textContaining('₦2,000.00/month.'), findsNothing);
     expect(tester.takeException(), isNull);
   });
   testWidgets(
@@ -312,10 +311,10 @@ void main() {
               {
                 ...(_catalog['packs'] as List).first as Map<String, dynamic>,
                 'bankTransferQuote': {
-                  'productAmount': '5000.00',
-                  'totalToSend': '5109.86',
-                  'flutterwaveFee': '102.20',
-                  'vat': '7.66',
+                  'productAmount': '1000.00',
+                  'totalToSend': '1021.97',
+                  'flutterwaveFee': '20.44',
+                  'vat': '1.53',
                 },
               },
             ],
@@ -335,9 +334,9 @@ void main() {
       );
       expect(find.text('Flutterwave fee'), findsOneWidget);
       expect(find.text('VAT on processing fee'), findsOneWidget);
-      expect(find.text('₦5,109.86'), findsOneWidget);
-      expect(find.text('₦102.20'), findsOneWidget);
-      expect(find.text('₦7.66'), findsOneWidget);
+      expect(find.text('₦1,021.97'), findsOneWidget);
+      expect(find.text('₦20.44'), findsOneWidget);
+      expect(find.text('₦1.53'), findsOneWidget);
       expect(find.text('Card Number'), findsNothing);
       expect(find.text('CVV'), findsNothing);
       expect(tester.takeException(), isNull);
@@ -411,7 +410,7 @@ void main() {
         'productId': 'starter-10',
         'status': 'PENDING',
         'paymentMethod': 'BANK_TRANSFER',
-        'amount': '5000.00',
+        'amount': '1000.00',
         'credits': 10,
       };
       await ProfilePreferences.instance.local('purchase.starter-10', {
@@ -486,7 +485,7 @@ void main() {
         const CreditPacksScreen(),
         const BillingScreen(),
         const SettingsScreen(),
-        const PurchaseScreen(productId: 'pack-50'),
+        const PurchaseScreen(productId: 'pack-20'),
       ]) {
         await pump(tester, screen, size: size);
         expect(tester.takeException(), isNull);
@@ -518,7 +517,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text('100 AI credits per monthly billing period'),
+        find.text('20 AI credits per monthly billing period'),
         findsOneWidget,
       );
       await pump(tester, const CreditsScreen());
@@ -705,11 +704,11 @@ void main() {
       mockImageAssets(tester);
       final pending = <String, dynamic>{
         'id': 'order-one',
-        'productId': 'pack-50',
+        'productId': 'pack-20',
         'kind': 'CREDITS',
-        'amount': '6000.00',
+        'amount': '2000.00',
         'currency': 'NGN',
-        'credits': 50,
+        'credits': 20,
         'status': 'PENDING',
         'paymentMethod': 'WALLET',
         'transactionId': null,
@@ -750,7 +749,7 @@ void main() {
         routes: [
           GoRoute(
             path: '/purchase',
-            builder: (_, _) => const PurchaseScreen(productId: 'pack-50'),
+            builder: (_, _) => const PurchaseScreen(productId: 'pack-20'),
           ),
           GoRoute(
             path: '/app/transactions/:id/receipt',
@@ -770,8 +769,8 @@ void main() {
       await tester.ensureVisible(find.text('Bonde wallet').last);
       await tester.tap(find.text('Bonde wallet').last);
       await tester.pump();
-      await tester.ensureVisible(find.text('Pay ₦6,000.00'));
-      await tester.tap(find.text('Pay ₦6,000.00'));
+      await tester.ensureVisible(find.text('Pay ₦2,000.00'));
+      await tester.tap(find.text('Pay ₦2,000.00'));
       await tester.pumpAndSettle();
       verifyNever(
         () => api.post<dynamic>(
@@ -784,7 +783,7 @@ void main() {
         await tester.pump();
       }
       await tester.pumpAndSettle();
-      expect(find.text('50 credits'), findsWidgets);
+      expect(find.text('20 credits'), findsWidgets);
       expect(find.text('Credit package purchase'), findsOneWidget);
       await tester.ensureVisible(find.text('View Receipt'));
       await tester.tap(find.text('View Receipt'));
@@ -800,9 +799,9 @@ void main() {
         'id': 'order-one',
         'productId': 'premium-annual',
         'kind': 'PREMIUM',
-        'amount': '72000.00',
+        'amount': '24000.00',
         'currency': 'NGN',
-        'credits': 1200,
+        'credits': 240,
         'status': 'PENDING',
         'paymentMethod': 'WALLET',
         'transactionId': null,
@@ -866,8 +865,8 @@ void main() {
       await tester.ensureVisible(find.text('Bonde wallet').last);
       await tester.tap(find.text('Bonde wallet').last);
       await tester.pump();
-      await tester.ensureVisible(find.text('Pay ₦72,000.00'));
-      await tester.tap(find.text('Pay ₦72,000.00'));
+      await tester.ensureVisible(find.text('Pay ₦24,000.00'));
+      await tester.tap(find.text('Pay ₦24,000.00'));
       await tester.pumpAndSettle();
       verifyNever(
         () => api.post<dynamic>(
@@ -955,9 +954,9 @@ void main() {
       const Offset(0, -500),
     );
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('70 credits'));
+    await tester.ensureVisible(find.text('30 credits'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('70 credits'));
+    await tester.tap(find.text('30 credits'));
     await tester.pumpAndSettle();
     expect(tester.getCenter(action), before);
     expect(action.hitTestable(), findsOneWidget);

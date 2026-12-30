@@ -65,15 +65,15 @@ void main() {
     };
     catalog = {
       'free': {'welcomeCredits': 10},
-      'premium': {'id': 'premium-monthly', 'amount': '6000.00', 'credits': 100},
+      'premium': {'id': 'premium-monthly', 'amount': '2000.00', 'credits': 20},
       'annual': {
         'id': 'premium-annual',
-        'amount': '72000.00',
+        'amount': '24000.00',
         'monthlyCredits': 37,
         'credits': 444,
       },
       'packs': [
-        {'id': 'pack-50', 'amount': '6000.00', 'credits': 50},
+        {'id': 'pack-20', 'amount': '2000.00', 'credits': 20},
       ],
       'billingEnabled': true,
       'methods': {'wallet': true, 'bankTransfer': false, 'card': false},
@@ -122,11 +122,11 @@ void main() {
   }
 
   Future<void> cacheWallet() => ProfilePreferences.instance.local(
-    'purchase.pack-50',
+    'purchase.pack-20',
     {'key': 'stable-purchase-key', 'method': 'WALLET'},
   );
   Finder pay() => find.byWidgetPredicate(
-    (w) => w is BondeButton && w.label == 'Pay ₦6,000.00',
+    (w) => w is BondeButton && w.label == 'Pay ₦2,000.00',
   );
   testWidgets('new phone is verified even when the old number was verified', (
     t,
@@ -168,21 +168,21 @@ void main() {
   testWidgets('billing-disabled cached wallet cannot submit', (t) async {
     await cacheWallet();
     catalog['billingEnabled'] = false;
-    await mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await mount(t, const PurchaseScreen(productId: 'pack-20'));
     expect(t.widget<BondeButton>(pay()).onPressed, isNull);
     verifyNever(() => api.post<dynamic>(any(), data: any(named: 'data')));
   });
   testWidgets('unavailable wallet method cannot submit', (t) async {
     await cacheWallet();
     (catalog['methods'] as Map)['wallet'] = false;
-    await mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await mount(t, const PurchaseScreen(productId: 'pack-20'));
     expect(t.widget<BondeButton>(pay()).onPressed, isNull);
   });
   testWidgets('billing is rechecked inside a previously enabled callback', (
     t,
   ) async {
     await cacheWallet();
-    await mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await mount(t, const PurchaseScreen(productId: 'pack-20'));
     final action = t.widget<BondeButton>(pay()).onPressed!;
     catalog['billingEnabled'] = false;
     action();
@@ -200,7 +200,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('37 AI credits each month'), findsOneWidget);
-    expect(find.textContaining('100 AI credits are released'), findsNothing);
+    expect(find.textContaining('20 AI credits are released'), findsNothing);
   });
   testWidgets('missing authenticated session fails closed', (t) async {
     mockImageAssets(t);
@@ -272,7 +272,7 @@ void main() {
     expect(find.textContaining('Your session changed'), findsOneWidget);
   });
   testWidgets('wrong product order is never rendered or confirmed', (t) async {
-    await ProfilePreferences.instance.local('purchase.pack-50', {
+    await ProfilePreferences.instance.local('purchase.pack-20', {
       'key': 'stable',
       'id': 'order',
       'method': 'WALLET',
@@ -282,10 +282,10 @@ void main() {
         'id': 'order',
         'productId': 'premium-monthly',
         'status': 'SUCCESS',
-        'amount': '6000.00',
+        'amount': '2000.00',
       }),
     );
-    await mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await mount(t, const PurchaseScreen(productId: 'pack-20'));
     expect(find.textContaining('could not be verified'), findsOneWidget);
     expect(find.text('Successful'), findsNothing);
     verifyNever(() => api.post<dynamic>(any(), data: any(named: 'data')));
@@ -293,12 +293,12 @@ void main() {
   testWidgets('malformed remembered purchase falls back without crashing', (
     t,
   ) async {
-    await ProfilePreferences.instance.local('purchase.pack-50', {
+    await ProfilePreferences.instance.local('purchase.pack-20', {
       'key': 12,
       'id': false,
       'method': 7,
     });
-    await mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await mount(t, const PurchaseScreen(productId: 'pack-20'));
     expect(t.takeException(), isNull);
     expect(find.text('Bonde wallet'), findsOneWidget);
   });
@@ -310,7 +310,7 @@ void main() {
       when(
         () => api.post<dynamic>('/billing/orders', data: any(named: 'data')),
       ).thenAnswer((_) => gate.future);
-      await mount(t, const PurchaseScreen(productId: 'pack-50'));
+      await mount(t, const PurchaseScreen(productId: 'pack-20'));
       final submit = t.widget<BondeButton>(pay()).onPressed!;
       submit();
       submit();
@@ -320,7 +320,7 @@ void main() {
       ).called(1);
       await t.pumpWidget(const SizedBox.shrink());
       gate.complete(
-        response({'id': 'order', 'productId': 'pack-50', 'status': 'PENDING'}),
+        response({'id': 'order', 'productId': 'pack-20', 'status': 'PENDING'}),
       );
       await t.pumpAndSettle();
       verifyNever(
@@ -330,11 +330,11 @@ void main() {
         ),
       );
       expect(
-        (ProfilePreferences.instance.value['purchase.pack-50'] as Map)['key'],
+        (ProfilePreferences.instance.value['purchase.pack-20'] as Map)['key'],
         'stable-purchase-key',
       );
       expect(
-        (ProfilePreferences.instance.value['purchase.pack-50'] as Map)['id'],
+        (ProfilePreferences.instance.value['purchase.pack-20'] as Map)['id'],
         isNull,
       );
       expect(t.takeException(), isNull);

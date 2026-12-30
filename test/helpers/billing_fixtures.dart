@@ -40,30 +40,29 @@ class BillingFixture {
   };
   final catalog = <String, dynamic>{
     'free': {'welcomeCredits': 10},
-    'premium': {'id': 'premium-monthly', 'amount': '6000.00', 'credits': 100},
+    'premium': {'id': 'premium-monthly', 'amount': '2000.00', 'credits': 20},
     'annual': {
       'id': 'premium-annual',
-      'amount': '72000.00',
-      'credits': 1200,
-      'monthlyCredits': 100,
+      'amount': '24000.00',
+      'credits': 240,
+      'monthlyCredits': 20,
     },
     'packs': [
-      {'id': 'pack-10', 'amount': '5000.00', 'credits': 10},
-      {'id': 'pack-50', 'amount': '6000.00', 'credits': 50},
-      {'id': 'pack-60', 'amount': '6500.00', 'credits': 60},
-      {'id': 'pack-70', 'amount': '7000.00', 'credits': 70},
+      {'id': 'starter-10', 'amount': '1000.00', 'credits': 10},
+      {'id': 'pack-20', 'amount': '2000.00', 'credits': 20},
+      {'id': 'pack-30', 'amount': '3000.00', 'credits': 30},
     ],
     'methods': {'wallet': true, 'bankTransfer': true, 'card': false},
     'billingEnabled': true,
   };
   final order = <String, dynamic>{
     'id': 'order-1',
-    'productId': 'pack-50',
-    'productName': '50 AI credits',
+    'productId': 'pack-20',
+    'productName': '20 AI credits',
     'kind': 'CREDITS',
     'status': 'PENDING',
-    'amount': '6000.00',
-    'credits': 50,
+    'amount': '2000.00',
+    'credits': 20,
     'paymentMethod': 'WALLET',
     'createdAt': '2026-12-27T12:00:00Z',
   };
@@ -111,7 +110,7 @@ class BillingFixture {
   }
 
   Future<void> rememberOrder() =>
-      ProfilePreferences.instance.local('purchase.pack-50', {
+      ProfilePreferences.instance.local('purchase.pack-20', {
         'key': 'synthetic-stable-identity',
         'id': 'order-1',
         'method': order['paymentMethod'],

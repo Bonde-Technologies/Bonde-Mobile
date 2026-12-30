@@ -31,7 +31,7 @@ void main() {
     (t) async {
       await f.rememberOrder();
       f.cancelStatus = 'SUCCESS';
-      await f.mount(t, const PurchaseScreen(productId: 'pack-50'));
+      await f.mount(t, const PurchaseScreen(productId: 'pack-20'));
       await billingReveal(t, 'Cancel pending purchase');
       await t.tap(find.text('Cancel pending purchase'));
       await t.pumpAndSettle();
@@ -39,7 +39,7 @@ void main() {
       expect(find.text('Purchase ID'), findsOneWidget);
       expect(find.text('Transaction ID'), findsNothing);
       expect(
-        (ProfilePreferences.instance.value['purchase.pack-50'] as Map)['id'],
+        (ProfilePreferences.instance.value['purchase.pack-20'] as Map)['id'],
         'order-1',
       );
       expect(f.cancels, 1);
@@ -50,7 +50,7 @@ void main() {
   ) async {
     await f.rememberOrder();
     f.failCancel = true;
-    await f.mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await f.mount(t, const PurchaseScreen(productId: 'pack-20'));
     await billingReveal(t, 'Cancel pending purchase');
     await t.tap(find.text('Cancel pending purchase'));
     await t.pumpAndSettle();
@@ -59,7 +59,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      (ProfilePreferences.instance.value['purchase.pack-50'] as Map)['id'],
+      (ProfilePreferences.instance.value['purchase.pack-20'] as Map)['id'],
       'order-1',
     );
     await billingReveal(t, 'Check payment status');
@@ -75,12 +75,12 @@ void main() {
     'confirmed cancellation clears ID and creates a fresh explicit intent',
     (t) async {
       await f.rememberOrder();
-      await f.mount(t, const PurchaseScreen(productId: 'pack-50'));
+      await f.mount(t, const PurchaseScreen(productId: 'pack-20'));
       await billingReveal(t, 'Cancel pending purchase');
       await t.tap(find.text('Cancel pending purchase'));
       await t.pumpAndSettle();
       final saved =
-          ProfilePreferences.instance.value['purchase.pack-50'] as Map;
+          ProfilePreferences.instance.value['purchase.pack-20'] as Map;
       expect(saved['id'], isNull);
       expect(saved['key'], isNot('synthetic-stable-identity'));
     },
@@ -88,7 +88,7 @@ void main() {
   testWidgets('pending cancellation disables duplicate controls', (t) async {
     await f.rememberOrder();
     f.cancelGate = Completer<void>();
-    await f.mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await f.mount(t, const PurchaseScreen(productId: 'pack-20'));
     await billingReveal(t, 'Cancel pending purchase');
     await t.tap(find.text('Cancel pending purchase'));
     await t.pump();
@@ -126,12 +126,12 @@ void main() {
     t,
   ) async {
     await f.rememberOrder();
-    await f.mount(t, const PurchaseScreen(productId: 'pack-50'));
+    await f.mount(t, const PurchaseScreen(productId: 'pack-20'));
     await billingReveal(t, 'Change');
     await t.tap(find.text('Change'));
     await t.pumpAndSettle();
     expect(
-      (ProfilePreferences.instance.value['purchase.pack-50'] as Map)['id'],
+      (ProfilePreferences.instance.value['purchase.pack-20'] as Map)['id'],
       isNull,
     );
     expect(f.cancels, 1);
@@ -177,7 +177,7 @@ void main() {
       routes: [
         GoRoute(path: '/', builder: (_, _) => const CreditPacksScreen()),
         GoRoute(
-          path: '/app/profile/purchase/pack-10',
+          path: '/app/profile/purchase/starter-10',
           builder: (context, _) => Scaffold(
             body: TextButton(
               onPressed: () {
@@ -278,11 +278,11 @@ void main() {
     (t) async {
       f.order['paymentMethod'] = 'CARD';
       await f.rememberOrder();
-      await f.mount(t, const PurchaseScreen(productId: 'pack-50'));
+      await f.mount(t, const PurchaseScreen(productId: 'pack-20'));
       expect(find.text('Bonde card'), findsNWidgets(2));
       expect(find.text('Bank transfer'), findsNothing);
       final pay = find.byWidgetPredicate(
-        (w) => w is BondeButton && w.label == 'Pay ₦6,000.00',
+        (w) => w is BondeButton && w.label == 'Pay ₦2,000.00',
       );
       expect(t.widget<BondeButton>(pay).onPressed, isNull);
       verifyNever(

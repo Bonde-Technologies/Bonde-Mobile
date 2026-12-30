@@ -248,7 +248,7 @@ void main() {
       test(path, () => expect(readDestination(Uri.parse(path)), path));
     }
     for (final path in [
-      '/app/profile/purchase/pack-50?consent=true',
+      '/app/profile/purchase/pack-20?consent=true',
       '/app/withdraw',
       'https://example.test/app/home',
       '//example.test/app/home',

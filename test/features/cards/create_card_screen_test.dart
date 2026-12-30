@@ -112,13 +112,13 @@ void main() {
           customerReady: true,
           defaultBrand: 'Verve',
           programmes: [
-            CardProgramme(brand: 'Verve', issueFee: '1000.00'),
+            CardProgramme(brand: 'Verve', issueFee: '500.00'),
             CardProgramme(brand: 'MasterCard', issueFee: '5.00'),
           ],
         ),
       );
       await pumpScreen(tester);
-      expect(find.text('Issuance fee: 1000.00 NGN'), findsOneWidget);
+      expect(find.text('Issuance fee: 500.00 NGN'), findsOneWidget);
       expect(find.text('Visa'), findsNothing);
       expect(find.text('Mastercard'), findsNothing);
       expect(cubit.cardRequest.brand, 'Verve');
