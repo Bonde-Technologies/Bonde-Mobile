@@ -2,6 +2,7 @@ import 'package:bonde/core/config/app_config.dart';
 import 'package:bonde/core/config/app_globals.dart';
 import 'package:bonde/core/constants/endpoints.dart';
 import 'package:bonde/core/errors/api_failure.dart';
+import 'package:bonde/core/models/session_state.dart';
 import 'package:bonde/core/network/api_client.dart';
 import 'package:bonde/core/network/dio_provider.dart';
 import 'package:bonde/core/router/app_routes.dart';
@@ -91,14 +92,16 @@ class _RecordingApiClient extends ApiClient {
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
       data:
-          <String, dynamic>{
-                'id': 'u-1',
-                'email': 'amina@bonde.app',
-                'phone': '0800111222',
-                'emailVerified': true,
-                'phoneVerified': phoneVerified,
-                'role': 'USER',
-              }
+          (path == Endpoints.passcode
+                  ? <String, dynamic>{'hasPasscode': true}
+                  : <String, dynamic>{
+                      'id': 'u-1',
+                      'email': 'amina@bonde.app',
+                      'phone': '0800111222',
+                      'emailVerified': true,
+                      'phoneVerified': phoneVerified,
+                      'role': 'USER',
+                    })
               as T,
     );
     await null;
@@ -399,6 +402,8 @@ void main() {
       'code': '123456',
     });
     expect(harness.tokenStorage.accessToken, 'access-token-123');
+    expect(harness.session.state, isA<SessionAuthenticated>());
+    expect((harness.session.state as SessionAuthenticated).passcodeSet, isTrue);
     expect(find.text('Home'), findsOneWidget);
   });
 
